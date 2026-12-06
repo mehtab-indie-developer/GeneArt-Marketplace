@@ -347,8 +347,14 @@ function initInterfaceSounds() {
   document.addEventListener("click", event => {
     const target = event.target.closest("button, a, select, .asset-card");
     if (!target || target.id === "soundToggle" || target.disabled || target.getAttribute("aria-disabled") === "true") return;
-    if (target.matches("button, a, select, .asset-card")) playInterfaceSound(target.matches(".asset-card, .asset-view, .category-card") ? "open" : "click");
-  }, true);
+    if (target.matches("button, a, select, .asset-card")) {
+  playInterfaceSound(
+    target.dataset.sound === "open" ||
+    target.matches(".asset-card, .asset-view, .category-card")
+      ? "open"
+      : "click"
+  );
+}, true);
   window.addEventListener("scroll", () => {
     if (!soundEnabled || !audioContext || audioContext.state !== "running" || document.body.classList.contains("modal-open")) return;
     const currentY = window.scrollY;
