@@ -381,8 +381,13 @@ document.addEventListener("click", event => {
   if (assetCardElement && !event.target.closest("[data-save]")) { showAsset(assetCardElement.dataset.asset); return; }
   const modalSave = event.target.closest("[data-modal-save]");
   if (modalSave) { const id = modalSave.dataset.modalSave; toggleSaved(id); showAsset(id); return; }
-  if (event.target.closest("[data-modal-close]")) { closeModal(); return; }
-});
+  if (event.key === "Escape") {
+  if (!$("#aboutDocumentary").hidden) {
+    closeAboutDocumentary();
+  } else if (!$("#modalBackdrop").hidden) {
+    closeModal();
+  }
+}
 
 $("#assetSearch").addEventListener("input", event => { state.search = event.target.value.trim(); renderAssets(); });
 $("#typeFilter").addEventListener("change", event => { state.type = event.target.value; renderAssets(); });
