@@ -1,9 +1,0 @@
-{
-  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
-  "name": "geneart-marketplace-new",
-  "compatibility_date": "2026-12-07",
-  "assets": {
-    "directory": "./",
-    "html_handling": "auto-trailing-slash"
-  }
-}
