@@ -388,6 +388,15 @@ $("#emptyClear").addEventListener("click", clearFilters);
 $("#savedOpen").addEventListener("click", showSaved);
 $("#supportButton").addEventListener("click", showSupport);
 $("#footerSupport").addEventListener("click", showSupport);
+$("#aboutDocumentaryButton").addEventListener(
+  "click",
+  showAboutDocumentary
+);
+
+$("#aboutDocumentaryClose").addEventListener(
+  "click",
+  closeAboutDocumentary
+);
 $("#modalClose").addEventListener("click", closeModal);
 $("#modalBackdrop").addEventListener("click", event => { if (event.target === $("#modalBackdrop")) closeModal(); });
 document.addEventListener("keydown", event => {
