@@ -1,0 +1,624 @@
+/* ==========================================================
+   GENEART MARKETPLACE — STABLE FRONT-END
+   Edit CATEGORIES and ASSETS below to customize the library.
+   No framework, package installation or build command needed.
+   ========================================================== */
+
+'use strict';
+
+const CATEGORIES = [
+  { name: 'Textures & Materials', image: 'assets/categories/textures-materials.webp', mark: 'TX' },
+  { name: '3D Models', image: 'assets/categories/3d-models.webp', mark: '3D' },
+  { name: '3D Anime Models', image: 'assets/categories/3d-anime-models.webp', mark: 'AN' },
+  { name: 'VRoid / VRM', image: 'assets/categories/vroid-vrm.webp', mark: 'VR' },
+  { name: 'Apps & Games', image: 'assets/categories/apps-games.webp', mark: 'GM' },
+  { name: 'Tools', image: 'assets/categories/tools.webp', mark: 'TL' },
+  { name: 'Art', image: 'assets/categories/art.webp', mark: 'AR' },
+  { name: 'Music', image: 'assets/categories/music.webp', mark: 'MU' },
+  { name: 'Sound', image: 'assets/categories/sound.webp', mark: 'SO' },
+  { name: 'VFX', image: 'assets/categories/vfx.webp', mark: 'FX' },
+  { name: 'Animation', image: 'assets/categories/animation.webp', mark: 'AM' },
+  { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' }
+];
+
+// Demo entries show how a finished listing will look. Add real URLs before publishing.
+const ASSETS = [
+  {
+    id: 'aurora-glass', name: 'Aurora Glass Material Set', category: 'Textures & Materials', type: '3d', price: 'Free',
+    image: 'assets/previews/aurora-materials.svg',
+    description: 'A luminous material study featuring layered reflections, cool iridescent gradients and a polished glass finish. This listing demonstrates how material packs can be presented in the GeneArt library.',
+    format: 'PNG · Material files', fileSize: 'Preview only', compatibility: 'Example targets — verify before use',
+    platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }],
+    license: 'Demo listing — license not yet assigned', tags: ['glass', 'material', 'PBR', 'iridescent'], featured: true, date: '2026-11-18', downloads: []
+  },
+  {
+    id: 'sentinel-guardian', name: 'Sentinel Guardian — 3D Concept', category: '3D Models', type: '3d', price: 'Paid',
+    image: 'assets/previews/sentinel-character.svg',
+    description: 'A futuristic guardian character concept prepared to demonstrate a detailed 3D asset listing. A production listing should include model previews, mesh details, rig information and verified file formats.',
+    format: 'FBX · GLB (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
+    platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }],
+    license: 'Demo listing — license not yet assigned', tags: ['character', 'sci-fi', 'robot', '3D'], featured: true, date: '2026-11-22', downloads: []
+  },
+  {
+    id: 'celestial-avatar', name: 'Celestial Avatar Concept', category: '3D Anime Models', type: '3d', price: 'Free',
+    image: 'assets/previews/celestial-avatar.svg',
+    description: 'An anime-inspired avatar concept for showcasing model previews, avatar specifications and supported character applications. Add actual model files and permissions before publishing.',
+    format: 'VRM · FBX (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
+    platforms: [{ name: 'VRoid Studio', icon: 'V' }, { name: 'Blender', icon: 'B' }, { name: 'Unity', icon: '◈' }],
+    license: 'Demo listing — license not yet assigned', tags: ['anime', 'avatar', 'character', 'VRM'], featured: true, date: '2026-11-20', downloads: []
+  },
+  {
+    id: 'orbit-game-kit', name: 'Orbit Game Interface Kit', category: 'UI', type: 'tool', price: 'Paid',
+    image: 'assets/previews/pulse-ui.svg',
+    description: 'A futuristic interface concept featuring modular HUD panels, status indicators and interface components. A complete listing can include source files, previews and supported design or game-engine versions.',
+    format: 'PNG · SVG · Figma (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
+    platforms: [{ name: 'Figma', icon: 'F' }, { name: 'Unity', icon: '◈' }, { name: 'Unreal Engine', icon: 'U' }],
+    license: 'Demo listing — license not yet assigned', tags: ['UI', 'HUD', 'interface', 'game'], featured: true, date: '2026-11-16', downloads: []
+  },
+  {
+    id: 'nebula-artwork', name: 'Nebula — Abstract Artwork', category: 'Art', type: 'art', price: 'Free',
+    image: 'assets/previews/nebula-art.svg',
+    description: 'A space-inspired abstract artwork preview. Image listings can provide resolution, color profile, file type, license and a full-size preview for visitors.',
+    format: 'PNG · JPG (example)', fileSize: 'Preview only', compatibility: 'Windows · macOS · Web',
+    platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Web', icon: '◎' }],
+    license: 'Demo listing — license not yet assigned', tags: ['space', 'abstract', 'art', 'nebula'], featured: true, date: '2026-11-24', downloads: []
+  },
+  {
+    id: 'waveform-atmosphere', name: 'Waveform Atmosphere', category: 'Sound', type: 'audio', price: 'Paid',
+    image: 'assets/previews/waveform-sound.svg',
+    description: 'A sample ambience and sound-effects listing. Audio entries can show duration, sample rate, channels, file format and an audio preview before visitors choose a download.',
+    format: 'WAV · MP3 (example)', fileSize: 'Not supplied', compatibility: 'General audio applications',
+    platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Web', icon: '◎' }],
+    license: 'Demo listing — license not yet assigned', tags: ['sound', 'ambience', 'audio', 'waveform'], featured: false, date: '2026-11-12', downloads: []
+  },
+  {
+    id: 'motion-curves', name: 'Motion Design Toolkit', category: 'Animation', type: 'motion', price: 'Free',
+    image: 'assets/previews/motion-toolkit.svg',
+    description: 'A motion-design toolkit concept for showcasing animation resources, workflow helpers and technical specifications such as frame rate, duration and included project files.',
+    format: 'MP4 · MOV · Project files (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
+    platforms: [{ name: 'Blender', icon: 'B' }, { name: 'After Effects', icon: 'Ae' }, { name: 'DaVinci Resolve', icon: 'D' }],
+    license: 'Demo listing — license not yet assigned', tags: ['animation', 'motion', 'workflow'], featured: false, date: '2026-11-10', downloads: []
+  },
+  {
+    id: 'vroid-studio', name: 'VRoid Character Study', category: 'VRoid / VRM', type: '3d', price: 'Paid',
+    image: 'assets/previews/vrm-character.svg',
+    description: 'A stylized avatar concept for the VRoid / VRM category. Final listings should explain model structure, expression sets, rigging, permissions and supported applications.',
+    format: 'VRM · VRoid project (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
+    platforms: [{ name: 'VRoid Studio', icon: 'V' }, { name: 'Unity', icon: '◈' }, { name: 'Blender', icon: 'B' }],
+    license: 'Demo listing — license not yet assigned', tags: ['VRoid', 'VRM', 'avatar', 'VTuber'], featured: false, date: '2026-11-08', downloads: []
+  },
+  {
+    id: 'vfx-particles', name: 'Prism Particle Effects', category: 'VFX', type: 'motion', price: 'Free',
+    image: 'assets/previews/vfx-prism.svg',
+    description: 'A visual-effects concept focused on particle systems, glowing accents and realtime visual experiments. A detailed listing can specify simulation settings, plugins and engine versions.',
+    format: 'Project files · PNG sequence (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
+    platforms: [{ name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }, { name: 'Blender', icon: 'B' }],
+    license: 'Demo listing — license not yet assigned', tags: ['VFX', 'particles', 'glow', 'realtime'], featured: false, date: '2026-11-06', downloads: []
+  },
+  {
+    id: 'music-atmosphere', name: 'Digital Atmosphere — Music', category: 'Music', type: 'audio', price: 'Paid',
+    image: 'assets/previews/waveform-sound.svg',
+    description: 'A sample music listing layout. A finished product should include track length, file quality, loops or stems, usage terms and a preview sample.',
+    format: 'WAV · MP3 (example)', fileSize: 'Not supplied', compatibility: 'General audio applications',
+    platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Web', icon: '◎' }],
+    license: 'Demo listing — license not yet assigned', tags: ['music', 'ambient', 'soundtrack'], featured: false, date: '2026-11-04', downloads: []
+  },
+  {
+    id: 'toolkit-utility', name: 'Production Workflow Utility', category: 'Tools', type: 'tool', price: 'Free',
+    image: 'assets/previews/motion-toolkit.svg',
+    description: 'A placeholder for production utilities, pipeline helpers and workflow resources. Software listings should clearly show version, operating system, setup information and requirements.',
+    format: 'App package (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
+    platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Web', icon: '◎' }],
+    license: 'Demo listing — license not yet assigned', tags: ['tool', 'utility', 'workflow'], featured: false, date: '2026-11-02', downloads: []
+  },
+  {
+    id: 'indie-game-pack', name: 'Indie Game Starter Pack', category: 'Apps & Games', type: 'tool', price: 'Paid',
+    image: 'assets/previews/orbit-game.svg',
+    description: 'A sample game-resource listing for testing discovery and detailed product information. A live entry should specify platform, system requirements, release version and verified download source.',
+    format: 'Game resource package (example)', fileSize: 'Not supplied', compatibility: 'Windows · macOS (example)',
+    platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }],
+    license: 'Demo listing — license not yet assigned', tags: ['game', 'indie', 'starter', 'app'], featured: false, date: '2026-10-29', downloads: []
+  }
+];
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const STORAGE_KEY = 'geneart_saved_assets_v2';
+const SOUND_KEY = 'geneart_interface_sound_v1';
+const state = {
+  category: 'all', quickFilter: 'all', search: '', type: 'all', price: 'all', sort: 'featured',
+  saved: readSaved(), soundEnabled: readSoundPreference()
+};
+let toastTimer = 0;
+let lastFocusedElement = null;
+let audioContext = null;
+let lastScrollSound = 0;
+
+function readSaved() {
+  try {
+    const data = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
+    return Array.isArray(data) ? data.filter(id => typeof id === 'string') : [];
+  } catch (_) { return []; }
+}
+function persistSaved() {
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved)); }
+  catch (error) { console.warn('GeneArt could not save favourites in this browser.', error); }
+}
+function readSoundPreference() {
+  try { return window.localStorage.getItem(SOUND_KEY) !== 'off'; }
+  catch (_) { return true; }
+}
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+}
+function safeDownloadURL(rawUrl) {
+  const candidate = String(rawUrl || '').trim();
+  if (!candidate) return '';
+  try {
+    const parsed = new URL(candidate, window.location.href);
+    return ['http:', 'https:'].includes(parsed.protocol) ? candidate : '';
+  } catch (_) { return ''; }
+}
+function showToast(message) {
+  const toast = $('#toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2300);
+}
+function hideLoader() {
+  const loader = $('#pageLoader');
+  if (loader) loader.classList.add('is-done');
+}
+
+/* Soft interface audio is synthesized locally; no audio files or autoplay are used. */
+function getAudioContext() {
+  if (!state.soundEnabled) return null;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return null;
+  try {
+    if (!audioContext) audioContext = new AudioContextClass();
+    if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+    return audioContext;
+  } catch (_) { return null; }
+}
+function playInterfaceSound(kind = 'click') {
+  const context = getAudioContext();
+  if (!context) return;
+  const now = context.currentTime;
+  const isOpen = kind === 'open';
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(isOpen ? 520 : 720, now);
+  oscillator.frequency.exponentialRampToValueAtTime(isOpen ? 760 : 540, now + (isOpen ? 0.16 : 0.075));
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(isOpen ? 0.035 : 0.018, now + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + (isOpen ? 0.2 : 0.105));
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  oscillator.start(now);
+  oscillator.stop(now + (isOpen ? 0.22 : 0.12));
+}
+function updateSoundButton() {
+  const button = $('#soundToggle');
+  if (!button) return;
+  button.setAttribute('aria-pressed', String(state.soundEnabled));
+  button.setAttribute('aria-label', state.soundEnabled ? 'Turn interface sounds off' : 'Turn interface sounds on');
+  button.title = state.soundEnabled ? 'Interface sounds on' : 'Interface sounds off';
+  button.classList.toggle('is-muted', !state.soundEnabled);
+}
+
+function categoryCard(category) {
+  return `<button class="category-card" type="button" data-category="${escapeHTML(category.name)}" aria-label="Browse ${escapeHTML(category.name)}">
+    <span class="category-art" aria-hidden="true"><span class="category-fallback">${escapeHTML(category.mark)}</span><img src="${escapeHTML(category.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove();this.parentElement.classList.add('image-failed')"></span>
+    <span class="category-meta"><strong>${escapeHTML(category.name)}</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+  </button>`;
+}
+function renderCategories() {
+  const grid = $('#categoryGrid');
+  if (grid) grid.innerHTML = CATEGORIES.map(categoryCard).join('');
+}
+function assetCard(asset) {
+  const saved = state.saved.includes(asset.id);
+  const priceClass = asset.price === 'Free' ? 'free' : '';
+  return `<article class="asset-card">
+    <a class="asset-card-link" href="#asset-${escapeHTML(asset.id)}" data-open-asset="${escapeHTML(asset.id)}" aria-label="Open ${escapeHTML(asset.name)} details">
+      <div class="asset-preview">
+        <img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" loading="lazy" onerror="this.style.opacity='.18';this.alt='Preview unavailable'">
+        <span class="asset-kind">${escapeHTML(asset.category)}</span>
+        <span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span>
+      </div>
+      <div class="asset-body">
+        <span class="asset-category">${escapeHTML(asset.category)}</span>
+        <h3 title="${escapeHTML(asset.name)}">${escapeHTML(asset.name)}</h3>
+        <div class="asset-foot"><span class="asset-price ${priceClass}">${escapeHTML(asset.price)}</span><span class="asset-card-arrow" aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+    <button class="asset-save ${saved ? 'is-saved' : ''}" type="button" data-save="${escapeHTML(asset.id)}" aria-label="${saved ? 'Remove from' : 'Save to'} saved assets" aria-pressed="${saved}">${saved ? '♥' : '♡'}</button>
+  </article>`;
+}
+function filteredAssets() {
+  let list = ASSETS.filter(asset => {
+    const searchable = `${asset.name} ${asset.category} ${asset.description} ${asset.tags.join(' ')} ${asset.platforms.map(platform => platform.name).join(' ')}`.toLowerCase();
+    const matchesSearch = !state.search || searchable.includes(state.search.toLowerCase());
+    const matchesCategory = state.category === 'all' || asset.category === state.category;
+    const matchesType = state.type === 'all' || asset.type === state.type;
+    const matchesPrice = state.price === 'all' || asset.price.toLowerCase() === state.price;
+    const matchesQuick = state.quickFilter === 'all' ||
+      (state.quickFilter === 'free' && asset.price === 'Free') ||
+      (state.quickFilter === 'featured' && asset.featured) ||
+      (state.quickFilter === 'saved' && state.saved.includes(asset.id));
+    return matchesSearch && matchesCategory && matchesType && matchesPrice && matchesQuick;
+  });
+  if (state.sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
+  else if (state.sort === 'newest') list.sort((a, b) => b.date.localeCompare(a.date));
+  else list.sort((a, b) => Number(b.featured) - Number(a.featured));
+  return list;
+}
+function renderAssets() {
+  const grid = $('#assetGrid');
+  if (!grid) return;
+  const list = filteredAssets();
+  grid.innerHTML = list.map(assetCard).join('');
+  const empty = $('#emptyState');
+  if (empty) empty.hidden = list.length !== 0;
+  grid.hidden = list.length === 0;
+  const results = $('#resultsLabel');
+  if (results) results.textContent = `${list.length} ${list.length === 1 ? 'asset' : 'assets'} · ${state.category === 'all' ? 'all categories' : state.category}`;
+  const count = $('#savedCount');
+  if (count) { count.textContent = state.saved.length; count.hidden = state.saved.length === 0; }
+  $$('.filter-chip').forEach(button => button.classList.toggle('active', button.dataset.filter === state.quickFilter));
+}
+function syncControls() {
+  const pairs = [['#assetSearch', state.search], ['#typeFilter', state.type], ['#priceFilter', state.price], ['#sortSelect', state.sort]];
+  pairs.forEach(([selector, value]) => { const control = $(selector); if (control) control.value = value; });
+}
+function clearFilters() {
+  Object.assign(state, { category: 'all', quickFilter: 'all', search: '', type: 'all', price: 'all', sort: 'featured' });
+  syncControls();
+  renderAssets();
+}
+function openModal(content) {
+  const backdrop = $('#modalBackdrop');
+  const contentHost = $('#modalContent');
+  const panel = $('.modal-panel');
+  if (!backdrop || !contentHost || !panel) return;
+  lastFocusedElement = document.activeElement;
+  panel.classList.remove('features-modal-panel');
+  contentHost.innerHTML = content;
+  backdrop.hidden = false;
+  document.body.classList.add('modal-open');
+  panel.focus({ preventScroll: true });
+}
+function closeModal() {
+  const backdrop = $('#modalBackdrop');
+  if (!backdrop || backdrop.hidden) return;
+  backdrop.hidden = true;
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.remove('features-modal-panel');
+  document.body.classList.remove('modal-open');
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus({ preventScroll: true });
+}
+function platformMarkup(platform) {
+  return `<span class="platform-chip"><i>${escapeHTML(platform.icon || '•')}</i><span>${escapeHTML(platform.name)}</span></span>`;
+}
+function downloadMarkup(asset) {
+  const validDownloads = (Array.isArray(asset.downloads) ? asset.downloads : [])
+    .map(item => ({ ...item, safeUrl: safeDownloadURL(item.url) }))
+    .filter(item => item.safeUrl);
+  if (!validDownloads.length) {
+    return `<div class="download-unavailable"><div class="download-state-icon">↓</div><div><strong>Download not connected yet</strong><small>This is a demonstration listing. Add the real file URL in the ASSETS section of app.js to activate downloads.</small></div><button class="download-disabled" type="button" disabled>Unavailable</button></div>`;
+  }
+  return `<div class="download-options">${validDownloads.map(item => `<a class="download-option" href="${escapeHTML(item.safeUrl)}" target="_blank" rel="noopener noreferrer" download><span class="download-option-icon">${escapeHTML(item.icon || '↓')}</span><span><strong>${escapeHTML(item.label || 'Download')}</strong><small>${escapeHTML(item.platform || item.format || 'File')}</small></span><b>↓</b></a>`).join('')}</div>`;
+}
+function showAsset(id) {
+  const asset = ASSETS.find(item => item.id === id);
+  if (!asset) return;
+  const saved = state.saved.includes(asset.id);
+  const platforms = asset.platforms.map(platformMarkup).join('');
+  const tags = asset.tags.map(tag => `<span class="detail-tag">#${escapeHTML(tag)}</span>`).join('');
+  openModal(`<div class="asset-detail-page">
+    <div class="detail-topline"><span>GENEART / ASSET LIBRARY</span><span>${escapeHTML(asset.category.toUpperCase())}</span></div>
+    <div class="detail-hero-grid">
+      <div class="detail-visual"><img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" onerror="this.alt='Preview unavailable';this.style.opacity='.2'"><span class="detail-visual-shine"></span><span class="detail-visual-label">ASSET PREVIEW / 01</span></div>
+      <div class="detail-heading">
+        <div class="detail-category-line">${escapeHTML(asset.category)} <span>·</span> ${escapeHTML(asset.type.toUpperCase())}</div>
+        <h2 id="modalTitle">${escapeHTML(asset.name)}</h2>
+        <div class="detail-price-line"><strong class="${asset.price === 'Free' ? 'free' : ''}">${escapeHTML(asset.price)}</strong><span>DEMO LISTING</span></div>
+        <p class="detail-description">${escapeHTML(asset.description)}</p>
+        <div class="detail-heading-actions"><button class="button button-dark" type="button" data-modal-save="${escapeHTML(asset.id)}">${saved ? '♥ Saved to library' : '♡ Save to library'}</button><span class="detail-live-note"><i></i> PREVIEW AVAILABLE</span></div>
+      </div>
+    </div>
+    <div class="detail-section-heading"><span>01 / SPECIFICATIONS</span><i></i></div>
+    <div class="detail-spec-grid">
+      <div><small>CATEGORY</small><strong>${escapeHTML(asset.category)}</strong></div>
+      <div><small>PRICE</small><strong>${escapeHTML(asset.price)}</strong></div>
+      <div><small>FILE FORMAT</small><strong>${escapeHTML(asset.format)}</strong></div>
+      <div><small>FILE SIZE</small><strong>${escapeHTML(asset.fileSize)}</strong></div>
+      <div><small>LICENSE</small><strong>${escapeHTML(asset.license)}</strong></div>
+      <div><small>RELEASE DATE</small><strong>${escapeHTML(asset.date)}</strong></div>
+    </div>
+    <div class="detail-section-heading"><span>02 / PLATFORMS & COMPATIBILITY</span><i></i></div>
+    <p class="detail-section-note">Example platform tags for this sample listing. Verify exact support and version requirements before publishing.</p>
+    <div class="platform-list">${platforms}</div>
+    <div class="detail-section-heading"><span>03 / TAGS</span><i></i></div>
+    <div class="detail-tags">${tags}</div>
+    <div class="detail-section-heading"><span>04 / DOWNLOAD OPTIONS</span><i></i></div>
+    <div class="detail-download-panel">${downloadMarkup(asset)}</div>
+    <div class="detail-bottom-actions"><button class="button button-outline" type="button" data-modal-close>Close asset view</button><span>GENEART / DIGITAL ASSET MARKETPLACE</span></div>
+  </div>`);
+}
+function showSaved() {
+  const savedAssets = ASSETS.filter(asset => state.saved.includes(asset.id));
+  openModal(`<div class="modal-info"><div class="eyebrow">YOUR PERSONAL SHORTLIST</div><h2 id="modalTitle">Saved assets</h2><p>${savedAssets.length ? 'Your saved sample listings are collected here on this device.' : 'You have not saved any assets yet. Select the heart on an asset card to add one here.'}</p></div><div class="asset-grid saved-modal-grid">${savedAssets.map(assetCard).join('')}</div>`);
+}
+function showSupport() {
+  openModal(`<div class="modal-info"><div class="eyebrow">GENEART / COMMUNITY</div><h2 id="modalTitle">Support the GeneArt project.</h2><p>Thank you for supporting the continued development of GeneArt and its digital marketplace.</p><div class="support-modal-grid"><a class="support-link" href="https://buymeacoffee.com/zgenenetworkstudio" target="_blank" rel="noopener noreferrer"><strong>Buy Me a Coffee ↗</strong><small>Project support</small></a><a class="support-link" href="https://ko-fi.com/zgenenetwork" target="_blank" rel="noopener noreferrer"><strong>Ko-fi ↗</strong><small>Project support</small></a><a class="support-link" href="https://www.patreon.com/cw/ZGeneNetworkStudio" target="_blank" rel="noopener noreferrer"><strong>Patreon ↗</strong><small>Membership page</small></a></div></div>`);
+}
+function showFeatures() {
+  const featureItems = [
+    { name: 'Animato', detail: '3D Character Animation', image: 'assets/features/cards/animato.webp', number: '01' },
+    { name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
+    { name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
+    { name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
+    { name: 'GTV', detail: 'Video Entertainment', image: 'assets/features/cards/gtv.webp', number: '05' }
+  ];
+
+  openModal(`<div class="features-popup-content">
+    <div class="features-popup-heading">
+      <div><div class="eyebrow">GENEART / FEATURED TOOLS</div><h2 id="modalTitle">Explore the <em>GeneArt features.</em></h2><p>Choose an experience to preview. These feature destinations will be connected in a future update.</p></div>
+      <span class="features-popup-count">05 EXPERIENCES</span>
+    </div>
+    <div class="features-tile-grid" aria-label="GeneArt feature previews">
+      ${featureItems.map(item => `<button class="feature-tile" type="button" data-feature-name="${escapeHTML(item.name)}" aria-label="${escapeHTML(item.name)} — ${escapeHTML(item.detail)}. Coming soon.">
+        <img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">
+        <span class="feature-tile-badge"><i></i> FEATURE ${item.number}</span>
+        <span class="feature-tile-arrow" aria-hidden="true">↗</span>
+      </button>`).join('')}
+    </div>
+    <div class="features-popup-foot"><span>GENEART / FEATURE SHOWCASE</span><span>INTERACTIVE DESTINATIONS COMING LATER</span></div>
+  </div>`);
+
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.add('features-modal-panel');
+  $$('[data-feature-name]', $('#modalContent')).forEach(button => {
+    button.addEventListener('click', () => {
+      showToast(`${button.dataset.featureName} will be connected in a future update.`);
+    });
+  });
+}
+function toggleSaved(id) {
+  if (state.saved.includes(id)) {
+    state.saved = state.saved.filter(item => item !== id);
+    showToast('Removed from saved assets');
+  } else {
+    state.saved.push(id);
+    showToast('Added to saved assets');
+  }
+  persistSaved();
+  renderAssets();
+}
+function chooseCategory(name) {
+  state.category = name;
+  state.quickFilter = 'all';
+  renderAssets();
+  const section = $('#explore');
+  if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function showAbout() {
+  const overlay = $('#aboutOverlay');
+  if (!overlay) return;
+  lastFocusedElement = document.activeElement;
+  overlay.hidden = false;
+  document.body.classList.add('about-open');
+  overlay.focus({ preventScroll: true });
+}
+function closeAbout() {
+  const overlay = $('#aboutOverlay');
+  if (!overlay || overlay.hidden) return;
+  overlay.hidden = true;
+  document.body.classList.remove('about-open');
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus({ preventScroll: true });
+}
+
+function initSound() {
+  updateSoundButton();
+  const soundToggle = $('#soundToggle');
+  if (soundToggle) {
+    soundToggle.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      try { window.localStorage.setItem(SOUND_KEY, state.soundEnabled ? 'on' : 'off'); } catch (_) {}
+      updateSoundButton();
+      if (state.soundEnabled) playInterfaceSound('open');
+      showToast(state.soundEnabled ? 'Interface sounds enabled' : 'Interface sounds muted');
+    });
+  }
+  document.addEventListener('click', event => {
+    if (!state.soundEnabled || event.target.closest('#soundToggle')) return;
+    const interactive = event.target.closest('button, a, .asset-card, .category-card, select');
+    if (!interactive) return;
+    playInterfaceSound(interactive.matches('.asset-card, .category-card, [data-open-asset]') ? 'open' : 'click');
+  }, true);
+  window.addEventListener('scroll', () => {
+    const now = performance.now();
+    if (!state.soundEnabled || now - lastScrollSound < 850 || window.scrollY < 80) return;
+    lastScrollSound = now;
+    playInterfaceSound('scroll');
+  }, { passive: true });
+}
+
+
+function initHeroShowcase() {
+  const root = $('[data-hero-showcase]');
+  if (!root) return;
+  const slides = $$('[data-hero-slide]', root);
+  const dots = $$('[data-hero-dot]', root);
+  const counter = $('[data-hero-count]', root);
+  const progress = $('[data-hero-progress]', root);
+  const previous = $('[data-hero-prev]', root);
+  const next = $('[data-hero-next]', root);
+  if (slides.length < 2) return;
+
+  const duration = 6200;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+  let timer = null;
+  let paused = false;
+
+  function setProgress() {
+    if (!progress || reducedMotion || paused || document.hidden) return;
+    progress.style.animation = 'none';
+    void progress.offsetWidth;
+    progress.style.animation = `heroShowcaseProgress ${duration}ms linear forwards`;
+  }
+
+  function stopTimer() {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+    if (progress) progress.style.animationPlayState = 'paused';
+  }
+
+  function schedule() {
+    stopTimer();
+    if (reducedMotion || paused || document.hidden) return;
+    setProgress();
+    timer = window.setInterval(() => show(current + 1), duration);
+  }
+
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.classList.toggle('is-active', active);
+      if (active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    if (counter) counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    schedule();
+  }
+
+  if (previous) previous.addEventListener('click', () => show(current - 1));
+  if (next) next.addEventListener('click', () => show(current + 1));
+  dots.forEach(dot => dot.addEventListener('click', () => show(Number(dot.dataset.heroDot) || 0)));
+  root.addEventListener('pointerenter', () => { paused = true; stopTimer(); });
+  root.addEventListener('pointerleave', () => { paused = false; schedule(); });
+  root.addEventListener('focusin', () => { paused = true; stopTimer(); });
+  root.addEventListener('focusout', event => {
+    if (!root.contains(event.relatedTarget)) { paused = false; schedule(); }
+  });
+  document.addEventListener('visibilitychange', schedule);
+  show(0);
+}
+
+function initEvents() {
+  document.addEventListener('click', event => {
+    const saveButton = event.target.closest('[data-save]');
+    if (saveButton) { event.stopPropagation(); toggleSaved(saveButton.dataset.save); return; }
+
+    const categoryButton = event.target.closest('[data-category]');
+    if (categoryButton) { chooseCategory(categoryButton.dataset.category); return; }
+
+    const assetCardElement = event.target.closest('[data-open-asset]');
+    if (assetCardElement) { event.preventDefault(); showAsset(assetCardElement.dataset.openAsset); return; }
+
+    const modalSave = event.target.closest('[data-modal-save]');
+    if (modalSave) { const id = modalSave.dataset.modalSave; toggleSaved(id); showAsset(id); return; }
+
+    if (event.target.closest('[data-modal-close]')) { closeModal(); return; }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if ($('#aboutOverlay') && !$('#aboutOverlay').hidden) closeAbout();
+      else if ($('#modalBackdrop') && !$('#modalBackdrop').hidden) closeModal();
+    }
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      const search = $('#assetSearch');
+      if (search) { event.preventDefault(); search.focus(); }
+    }
+  });
+
+  const search = $('#assetSearch');
+  if (search) search.addEventListener('input', event => { state.search = event.target.value.trim(); renderAssets(); });
+  const type = $('#typeFilter');
+  if (type) type.addEventListener('change', event => { state.type = event.target.value; renderAssets(); });
+  const price = $('#priceFilter');
+  if (price) price.addEventListener('change', event => { state.price = event.target.value; renderAssets(); });
+  const sort = $('#sortSelect');
+  if (sort) sort.addEventListener('change', event => { state.sort = event.target.value; renderAssets(); });
+  const filters = $('#filterRow');
+  if (filters) filters.addEventListener('click', event => {
+    const button = event.target.closest('[data-filter]');
+    if (!button) return;
+    state.quickFilter = button.dataset.filter;
+    state.category = 'all';
+    renderAssets();
+  });
+  ['#clearFilters', '#emptyClear'].forEach(selector => { const button = $(selector); if (button) button.addEventListener('click', clearFilters); });
+  const saved = $('#savedOpen');
+  if (saved) saved.addEventListener('click', showSaved);
+  ['#supportButton', '#footerSupport'].forEach(selector => { const button = $(selector); if (button) button.addEventListener('click', showSupport); });
+  const featuresButton = $('#featuresButton');
+  if (featuresButton) featuresButton.addEventListener('click', showFeatures);
+  const mobileFeaturesButton = $('#mobileFeaturesButton');
+  if (mobileFeaturesButton) mobileFeaturesButton.addEventListener('click', () => {
+    const menuButton = $('#mobileMenuButton');
+    const mobileNav = $('#mobileNav');
+    if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+    if (mobileNav) mobileNav.hidden = true;
+    showFeatures();
+  });
+  const aboutButton = $('#aboutButton');
+  if (aboutButton) aboutButton.addEventListener('click', showAbout);
+  const aboutClose = $('#aboutClose');
+  if (aboutClose) aboutClose.addEventListener('click', closeAbout);
+  const aboutExploreLink = $('#aboutExploreLink');
+  if (aboutExploreLink) aboutExploreLink.addEventListener('click', closeAbout);
+  const closeButton = $('#modalClose');
+  if (closeButton) closeButton.addEventListener('click', closeModal);
+  const backdrop = $('#modalBackdrop');
+  if (backdrop) backdrop.addEventListener('click', event => { if (event.target === backdrop) closeModal(); });
+  const aboutOverlay = $('#aboutOverlay');
+  if (aboutOverlay) aboutOverlay.addEventListener('click', event => { if (event.target === aboutOverlay) closeAbout(); });
+
+  const menuButton = $('#mobileMenuButton');
+  const mobileNav = $('#mobileNav');
+  if (menuButton && mobileNav) {
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      mobileNav.hidden = isOpen;
+    });
+    $$('a', mobileNav).forEach(link => link.addEventListener('click', () => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      mobileNav.hidden = true;
+    }));
+  }
+}
+
+function initGeneArt() {
+  // Release the loader first so a later runtime issue cannot trap the visitor behind it.
+  window.setTimeout(hideLoader, 1000);
+  window.addEventListener('load', () => window.setTimeout(hideLoader, 200), { once: true });
+  window.addEventListener('error', hideLoader);
+  initEvents();
+  initSound();
+  initHeroShowcase();
+  renderCategories();
+  renderAssets();
+  const year = $('#currentYear');
+  if (year) year.textContent = new Date().getFullYear();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initGeneArt, { once: true });
+} else {
+  initGeneArt();
+}
