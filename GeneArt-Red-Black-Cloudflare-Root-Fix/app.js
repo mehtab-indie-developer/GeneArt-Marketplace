@@ -217,6 +217,24 @@ function showSaved() {
 }
 function showSupport() {
   openModal(`<div class="modal-info"><div class="eyebrow">GENEART / COMMUNITY</div><h2 id="modalTitle">Support the GeneArt project.</h2><p>Thank you for supporting the continued development of GeneArt and its digital marketplace.</p><div class="support-modal-grid"><a class="support-link" href="https://buymeacoffee.com/zgenenetworkstudio" target="_blank" rel="noopener noreferrer"><strong>Buy Me a Coffee ↗</strong><small>Project support</small></a><a class="support-link" href="https://ko-fi.com/zgenenetwork" target="_blank" rel="noopener noreferrer"><strong>Ko-fi ↗</strong><small>Project support</small></a><a class="support-link" href="https://www.patreon.com/cw/ZGeneNetworkStudio" target="_blank" rel="noopener noreferrer"><strong>Patreon ↗</strong><small>Membership page</small></a></div></div>`);
+}function showAboutDocumentary() {
+  const page = $("#aboutDocumentary");
+
+  page.hidden = false;
+  document.body.classList.add("documentary-open");
+
+  page.focus({ preventScroll: true });
+}
+
+function closeAboutDocumentary() {
+  const page = $("#aboutDocumentary");
+
+  if (page.hidden) return;
+
+  page.hidden = true;
+  document.body.classList.remove("documentary-open");
+
+  $("#aboutDocumentaryButton").focus({ preventScroll: true });
 }
 function toggleSaved(id) {
   if (state.saved.includes(id)) { state.saved = state.saved.filter(item => item !== id); showToast("Removed from saved assets"); }
