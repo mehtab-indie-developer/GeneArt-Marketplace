@@ -1993,3 +1993,22 @@ body.about-open{overflow:hidden}
 .material-detail-page .mat-map-card:hover{border-color:rgba(173,132,255,.55);transform:translateY(-2px)}
 .material-detail-page .mat-map-card:focus-visible{outline:2px solid #b99aff;outline-offset:3px}
 @media(max-width:760px){.material-detail-page .mat-map-thumb,.material-detail-page .mat-map-image{aspect-ratio:1/1}}
+
+
+/* Material Lab studio upgrade: larger viewport and brighter, clearer preview */
+.material-detail-page .mat-workspace{grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);gap:16px}
+.material-detail-page .mat-viewer-panel{padding:16px}
+.material-detail-page .mat-stage{height:clamp(480px,62vh,680px);min-height:480px;background:radial-gradient(ellipse at 50% 46%,rgba(113,107,196,.42),transparent 52%),radial-gradient(ellipse at 50% 100%,rgba(44,192,215,.2),transparent 60%),linear-gradient(145deg,#10172a,#080d19 70%)}
+.material-detail-page .mat-stage-glow{width:68%;height:25%;left:16%;bottom:8%;background:rgba(100,122,255,.32);filter:blur(48px)}
+.material-detail-page .mat-light-controls{gap:7px;padding:10px 12px}
+.material-detail-page .mat-light-controls button{padding:7px 10px;font-size:10px}
+.material-detail-page .mat-light-controls input[type=range]{width:125px}
+@media(max-width:850px){
+ .material-detail-page .mat-workspace{grid-template-columns:1fr}
+ .material-detail-page .mat-stage{height:clamp(390px,58vh,560px);min-height:390px}
+}
+@media(max-width:560px){
+ .material-detail-page .mat-stage{height:380px;min-height:380px}
+ .material-detail-page .mat-light-controls{width:100%}
+ .material-detail-page .mat-light-controls input[type=range]{flex:1;min-width:80px}
+}
