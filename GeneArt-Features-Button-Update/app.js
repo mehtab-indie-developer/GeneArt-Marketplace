@@ -459,8 +459,8 @@ function initMaterialViewer() {
   const applyMap=kind=>{
     activeMap=kind;
     const texture=paint(kind);
-    [material.map,material.normalMap,material.roughnessMap,material.metalnessMap].forEach(t=>{if(t)t.dispose();});
-    material.map=null;material.normalMap=null;material.roughnessMap=null;material.metalnessMap=null;
+    [material.map,material.normalMap,material.roughnessMap,material.metalnessMap,material.bumpMap].forEach(t=>{if(t)t.dispose();});
+    material.map=null;material.normalMap=null;material.roughnessMap=null;material.metalnessMap=null;material.bumpMap=null;
     if(kind==='normal'){material.normalMap=texture;material.map=paint('base');}
     else if(kind==='roughness'){material.roughnessMap=texture;material.map=paint('base');}
     else if(kind==='metallic'){material.metalnessMap=texture;material.map=paint('base');}
