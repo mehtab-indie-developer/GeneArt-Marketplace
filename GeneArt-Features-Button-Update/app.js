@@ -237,12 +237,41 @@ function updateSoundButton() {
   button.title = state.soundEnabled ? 'Interface sounds on' : 'Interface sounds off';
   button.classList.toggle('is-muted', !state.soundEnabled);
 }
-
 function categoryCard(category) {
-  return `<button class="category-card" type="button" data-category="${escapeHTML(category.name)}" aria-label="Browse ${escapeHTML(category.name)}">
-    <span class="category-art" aria-hidden="true"><span class="category-fallback">${escapeHTML(category.mark)}</span><img src="${escapeHTML(category.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove();this.parentElement.classList.add('image-failed')"></span>
-    <span class="category-meta"><strong>${escapeHTML(category.name)}</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
-  </button>`;
+  const art = `
+    <span class="category-art">
+      <span class="category-fallback">
+        ${escapeHTML(category.mark)}
+      </span>
+      <img src="${escapeHTML(category.image)}"
+           alt=""
+           loading="lazy"
+           decoding="async"
+           onerror="this.remove();this.parentElement.classList.add('image-failed')">
+    </span>`;
+
+  if (category.artwork) {
+    return `
+      <div class="category-card category-card-artwork"
+           aria-disabled="true">
+        ${art}
+        <span class="category-meta">
+          <strong>18+ artwork</strong>
+          <span class="category-arrow">🔒</span>
+        </span>
+      </div>`;
+  }
+
+  return `
+    <button class="category-card"
+      type="button"
+      data-category="${escapeHTML(category.name)}">
+      ${art}
+      <span class="category-meta">
+        <strong>${escapeHTML(category.name)}</strong>
+        <span class="category-arrow">↗</span>
+      </span>
+    </button>`;
 }
 function renderCategories() {
   const grid = $('#categoryGrid');
