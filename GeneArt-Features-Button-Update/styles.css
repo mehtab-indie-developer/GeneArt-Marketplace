@@ -1981,3 +1981,15 @@ body.about-open{overflow:hidden}
 .mat-stage-loading.is-error{color:#ffcf9b;background:rgba(7,9,17,.9);padding:18px;text-align:center;line-height:1.5}
 @media(max-width:850px){.mat-workspace{grid-template-columns:1fr}.mat-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mat-map-thumb,.mat-map-image{min-height:0}}
 @media(max-width:560px){.mat-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mat-map-thumb{min-height:0}}
+
+
+/* Material Lab: larger, clear square map selectors */
+.material-detail-page .mat-map-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.material-detail-page .mat-map-card{padding:10px;border-radius:11px;cursor:pointer;min-height:0}
+.material-detail-page .mat-map-thumb{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:8px;margin-bottom:9px}
+.material-detail-page .mat-map-image{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.material-detail-page .mat-map-card strong{font-size:12px;line-height:1.35}
+.material-detail-page .mat-map-card small{font-size:9px;letter-spacing:.08em}
+.material-detail-page .mat-map-card:hover{border-color:rgba(173,132,255,.55);transform:translateY(-2px)}
+.material-detail-page .mat-map-card:focus-visible{outline:2px solid #b99aff;outline-offset:3px}
+@media(max-width:760px){.material-detail-page .mat-map-thumb,.material-detail-page .mat-map-image{aspect-ratio:1/1}}
