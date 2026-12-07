@@ -461,7 +461,7 @@ function initMaterialViewer() {
     const info=descriptions[kind];
     const name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
     if(name)name.textContent=info[0];if(desc)desc.textContent=info[1];
-    $('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{
+    $$('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{
       const on=btn.dataset.materialMap===kind;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
     });
   };
@@ -471,7 +471,7 @@ function initMaterialViewer() {
     if(mesh){mesh.geometry.dispose();scene.remove(mesh);}
     mesh=new THREE.Mesh(geometry,material);scene.add(mesh);
     const label=$('[data-material-shape-label]');if(label)label.textContent=next.toUpperCase()+' / PBR';
-    $('[data-material-shape]',stage.closest('.material-detail-page')).forEach(btn=>{
+    $$('[data-material-shape]',stage.closest('.material-detail-page')).forEach(btn=>{
       const on=btn.dataset.materialShape===next;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
     });
   };
