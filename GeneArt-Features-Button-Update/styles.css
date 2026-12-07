@@ -1729,3 +1729,56 @@ body.about-open{overflow:hidden}
     animation: none !important;
   }
 }
+
+
+/* About panel studio credit */
+.about-brand-credit{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  max-width:100%;
+  padding:8px 15px 8px 9px;
+  border:1px solid rgba(166,124,255,.22);
+  border-radius:999px;
+  background:linear-gradient(110deg,rgba(27,23,48,.92),rgba(13,17,29,.94));
+  box-shadow:0 8px 24px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.06);
+}
+.about-brand-credit img{
+  display:block;
+  flex:0 0 42px;
+  width:42px!important;
+  height:38px;
+  aspect-ratio:auto!important;
+  object-fit:contain;
+  margin:0;
+  padding:0;
+  border-radius:7px;
+  background:transparent;
+  box-shadow:none!important;
+}
+.about-brand-credit span{
+  display:block;
+  color:#b7a1ec;
+  font-size:9px;
+  line-height:1.45;
+  letter-spacing:.105em;
+  font-weight:750;
+  text-align:left;
+  white-space:nowrap;
+}
+.about-brand-credit strong{
+  color:#fff;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.015em;
+  margin-left:4px;
+}
+@media(max-width:560px){
+  .about-brand-credit{gap:8px;padding:7px 11px 7px 8px}
+  .about-brand-credit img{flex-basis:36px;width:36px!important;height:33px}
+  .about-brand-credit span{font-size:8px}
+  .about-brand-credit strong{font-size:10px}
+}
