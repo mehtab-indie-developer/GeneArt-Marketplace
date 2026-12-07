@@ -21,7 +21,7 @@ const CATEGORIES = [
   { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' },
 { 
   name: '18+ Artwork',
-  image: 'assets/categories/18+ Neon Art Gallery Showcase.webp',
+  image: 'assets/categories/art.webp',
   mark: '18+',
   restricted: true
 },
@@ -250,16 +250,19 @@ function categoryCard(category) {
            onerror="this.remove();this.parentElement.classList.add('image-failed')">
     </span>`;
 
-  if (category.artwork) {
+  if (category.restricted) {
     return `
-      <div class="category-card category-card-artwork"
-           aria-disabled="true">
+      <button class="category-card category-card-restricted"
+              type="button"
+              data-age-gate-open
+              aria-haspopup="dialog"
+              aria-label="Open age restriction information">
         ${art}
         <span class="category-meta">
-          <strong>18+ artwork</strong>
+          <strong>18+ Restricted</strong>
           <span class="category-arrow">🔒</span>
         </span>
-      </div>`;
+      </button>`;
   }
 
   return `
@@ -273,6 +276,29 @@ function categoryCard(category) {
       </span>
     </button>`;
 }
+function showAgeGate() {
+  const existing = $('#geneartAgeGate');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'age-gate-backdrop';
+  overlay.id = 'geneartAgeGate';
+  overlay.innerHTML = `
+    <section class="age-gate-panel" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle" tabindex="-1">
+      <span class="age-gate-mark" aria-hidden="true">18+</span>
+      <div class="age-gate-kicker">GENEART CONTENT NOTICE</div>
+      <h2 id="ageGateTitle">Age-restricted category</h2>
+      <p>This area is intended only for adults. Are you 18 years of age or older?</p>
+      <div class="age-gate-actions">
+        <button type="button" class="age-gate-no" data-age-gate-no>NO — GO BACK</button>
+        <button type="button" class="age-gate-yes" data-age-gate-yes>YES, I AM 18+</button>
+      </div>
+      <p class="age-gate-status" data-age-gate-status hidden>This category is currently locked on GeneArt. Age confirmation does not unlock restricted material.</p>
+    </section>`;
+  document.body.appendChild(overlay);
+  overlay.querySelector('[data-age-gate-no]')?.focus();
+}
+
 function renderCategories() {
   const grid = $('#categoryGrid');
   if (grid) grid.innerHTML = CATEGORIES.map(categoryCard).join('');
@@ -1024,6 +1050,35 @@ function initHeroShowcase() {
 
 function initEvents() {
   document.addEventListener('click', event => {
+    const ageOpen = event.target.closest('[data-age-gate-open]');
+    if (ageOpen) { event.preventDefault(); showAgeGate(); return; }
+
+    const ageNo = event.target.closest('[data-age-gate-no]');
+    if (ageNo) {
+      const gate = $('#geneartAgeGate');
+      if (gate) gate.remove();
+      state.category = 'all';
+      renderAssets();
+      window.location.hash = '#top';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const ageYes = event.target.closest('[data-age-gate-yes]');
+    if (ageYes) {
+      const status = $('[data-age-gate-status]');
+      if (status) status.hidden = false;
+      ageYes.disabled = true;
+      ageYes.textContent = 'SECTION STILL LOCKED';
+      return;
+    }
+
+    if (event.target.closest('[data-age-gate-close]')) {
+      const gate = $('#geneartAgeGate');
+      if (gate) gate.remove();
+      return;
+    }
+
     const saveButton = event.target.closest('[data-save]');
     if (saveButton) { event.stopPropagation(); toggleSaved(saveButton.dataset.save); return; }
 
@@ -1053,6 +1108,8 @@ function initEvents() {
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
+      const ageGate = $('#geneartAgeGate');
+      if (ageGate) ageGate.remove();
       if ($('#aboutOverlay') && !$('#aboutOverlay').hidden) closeAbout();
       else if ($('#modalBackdrop') && !$('#modalBackdrop').hidden) closeModal();
     }
