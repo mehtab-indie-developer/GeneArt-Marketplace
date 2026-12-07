@@ -1089,17 +1089,21 @@ function initEvents() {
 /* Site background themes — changes page backdrops only. */
 const SITE_THEME_KEY = 'geneart_site_background_theme_v1';
 const SITE_THEMES = ['dark', 'white', 'sky', 'purple', 'poison'];
+function applySiteTheme(theme) {
+  const next = SITE_THEMES.includes(theme) ? theme : 'dark';
+  document.documentElement.dataset.siteTheme = next;
+  document.body.dataset.siteTheme = next;
+  $('[data-site-theme-select]').forEach(select => { select.value = next; });
+}
 function initSiteTheme() {
   let saved = 'dark';
   try { const stored = window.localStorage.getItem(SITE_THEME_KEY); if (SITE_THEMES.includes(stored)) saved = stored; } catch (_) {}
-  document.body.dataset.siteTheme = saved;
-  $$('[data-site-theme-select]').forEach(select => {
-    select.value = saved;
+  applySiteTheme(saved);
+  $('[data-site-theme-select]').forEach(select => {
     select.addEventListener('change', () => {
       const next = SITE_THEMES.includes(select.value) ? select.value : 'dark';
-      document.body.dataset.siteTheme = next;
+      applySiteTheme(next);
       try { window.localStorage.setItem(SITE_THEME_KEY, next); } catch (_) {}
-      $$('[data-site-theme-select]').forEach(other => { other.value = next; });
       showToast('Background theme: ' + ({dark:'Dark',white:'White',sky:'Sky Blue',purple:'Dark Purple',poison:'Poison Green'}[next]));
     });
   });
