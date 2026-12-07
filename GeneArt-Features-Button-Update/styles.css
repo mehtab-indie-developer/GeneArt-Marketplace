@@ -2053,3 +2053,45 @@ body.about-open{overflow:hidden}
   border-color:rgba(220,135,255,.78);
   box-shadow:0 0 13px rgba(173,83,255,.22),inset 0 0 12px rgba(238,55,91,.1);
 }
+
+
+/* Material Lab — animated sci-fi preview environments */
+.material-detail-page .mat-stage{position:relative;isolation:isolate;background:#050713;overflow:hidden}
+.material-detail-page .mat-space-scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:1;transition:opacity .45s ease}
+.material-detail-page .mat-space-stars{position:absolute;inset:-18%;opacity:.78;background-image:radial-gradient(1.4px 1.4px at 12% 18%,rgba(255,255,255,.9) 45%,transparent 70%),radial-gradient(1px 1px at 73% 26%,rgba(206,190,255,.9) 45%,transparent 70%),radial-gradient(1.5px 1.5px at 42% 72%,rgba(255,255,255,.85) 45%,transparent 70%),radial-gradient(1px 1px at 88% 81%,rgba(255,155,195,.8) 45%,transparent 70%),radial-gradient(1px 1px at 24% 88%,rgba(175,206,255,.8) 45%,transparent 70%);background-size:190px 170px,230px 210px,270px 240px,210px 190px,250px 220px;animation:matStarDrift 46s linear infinite}
+.material-detail-page .mat-space-nebula{position:absolute;inset:-22%;background:radial-gradient(ellipse at 17% 28%,rgba(224,40,104,.22),transparent 31%),radial-gradient(ellipse at 79% 22%,rgba(120,66,255,.28),transparent 34%),radial-gradient(ellipse at 55% 82%,rgba(43,104,204,.19),transparent 38%),radial-gradient(ellipse at 48% 46%,rgba(72,37,122,.18),transparent 46%);filter:blur(22px);animation:matNebulaDrift 24s ease-in-out infinite alternate}
+.material-detail-page .mat-space-grid{position:absolute;left:-20%;right:-20%;bottom:-48%;height:82%;opacity:0;transform:perspective(360px) rotateX(63deg);transform-origin:50% 0;background-image:linear-gradient(rgba(125,107,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(125,107,255,.28) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);transition:opacity .5s ease}
+.material-detail-page .mat-space-orbit{position:absolute;left:50%;top:48%;width:min(74%,650px);height:38%;border:1px solid rgba(161,126,255,.22);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);box-shadow:0 0 22px rgba(128,73,255,.08),inset 0 0 18px rgba(238,63,128,.05);animation:matOrbitFloat 17s ease-in-out infinite alternate}
+.material-detail-page .mat-space-orbit-b{width:min(58%,510px);height:55%;transform:translate(-50%,-50%) rotate(48deg);border-color:rgba(245,88,151,.2);animation-duration:22s;animation-direction:alternate-reverse}
+.material-detail-page .mat-stage-glow{z-index:1;pointer-events:none}
+.material-detail-page .mat-three-canvas{z-index:2}
+.material-detail-page .mat-stage-loading{z-index:3}
+.material-detail-page .mat-stage-caption{z-index:4}
+.material-detail-page .mat-stage[data-material-environment="grid"] .mat-space-grid{opacity:.72}
+.material-detail-page .mat-stage[data-material-environment="grid"] .mat-space-stars{opacity:.42}
+.material-detail-page .mat-stage[data-material-environment="grid"] .mat-space-nebula{opacity:.45}
+.material-detail-page .mat-stage[data-material-environment="nebula"] .mat-space-nebula{filter:blur(14px);opacity:1}
+.material-detail-page .mat-stage[data-material-environment="nebula"] .mat-space-stars{opacity:.95}
+.material-detail-page .mat-stage[data-material-environment="cyber"]{background:linear-gradient(145deg,#090c1b,#10102b 55%,#160b24)}
+.material-detail-page .mat-stage[data-material-environment="cyber"] .mat-space-grid{opacity:.42;transform:perspective(360px) rotateX(63deg) translateY(-8%)}
+.material-detail-page .mat-stage[data-material-environment="cyber"] .mat-space-nebula{background:linear-gradient(112deg,transparent 20%,rgba(244,52,116,.2) 43%,transparent 48%,rgba(109,86,255,.23) 70%,transparent 78%);filter:blur(10px);animation-duration:12s}
+.material-detail-page .mat-stage[data-material-environment="cyber"] .mat-space-orbit{width:86%;height:52%;border-radius:18px;transform:translate(-50%,-50%) rotate(-12deg);border-color:rgba(100,211,255,.2)}
+.material-detail-page .mat-stage[data-material-environment="holo"] .mat-space-orbit{width:56%;height:68%;border-color:rgba(108,225,255,.38);box-shadow:0 0 30px rgba(77,199,255,.13),inset 0 0 25px rgba(155,88,255,.12)}
+.material-detail-page .mat-stage[data-material-environment="holo"] .mat-space-orbit-b{width:70%;height:42%;border-color:rgba(235,89,164,.32)}
+.material-detail-page .mat-stage[data-material-environment="holo"] .mat-space-nebula{background:radial-gradient(ellipse at 50% 50%,rgba(62,174,255,.19),transparent 44%),radial-gradient(ellipse at 16% 30%,rgba(241,61,133,.18),transparent 35%),radial-gradient(ellipse at 85% 72%,rgba(139,73,255,.2),transparent 35%);filter:blur(18px)}
+.material-detail-page .mat-environment-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px;width:100%;padding:10px 12px;border:1px solid rgba(171,112,255,.2);border-radius:10px;background:rgba(7,10,20,.72);box-shadow:inset 0 0 18px rgba(111,73,190,.06)}
+.material-detail-page .mat-environment-controls>span{font-size:10px;font-weight:850;letter-spacing:.1em;color:#aeb9ce;margin-right:4px}
+.material-detail-page .mat-environment-controls button{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(163,177,210,.18);border-radius:8px;background:rgba(20,25,42,.86);color:#cbd4e8;font-size:10px;font-weight:750;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.material-detail-page .mat-environment-controls button:hover{transform:translateY(-1px);border-color:rgba(181,145,255,.55);color:#fff}
+.material-detail-page .mat-environment-controls button.is-active{border-color:rgba(190,142,255,.8);background:linear-gradient(120deg,rgba(117,65,190,.3),rgba(37,113,157,.2));color:#fff;box-shadow:0 0 15px rgba(142,83,230,.16)}
+.material-detail-page .mat-env-icon{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid rgba(215,219,255,.5);box-shadow:inset 0 0 5px rgba(255,255,255,.2)}
+.material-detail-page .mat-env-space{background:radial-gradient(circle at 35% 35%,#f7d7ff 0 8%,#9d62ff 18%,#17152e 72%)}
+.material-detail-page .mat-env-grid{border-radius:3px;background:linear-gradient(rgba(161,128,255,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(161,128,255,.8) 1px,transparent 1px);background-size:5px 5px}
+.material-detail-page .mat-env-nebula{background:linear-gradient(135deg,#ed4c9b,#8d55ff 55%,#18234b)}
+.material-detail-page .mat-env-cyber{border-radius:3px;background:linear-gradient(135deg,#f34a81 0 25%,#11182c 25% 65%,#43c7e9 65%)}
+.material-detail-page .mat-env-holo{background:radial-gradient(ellipse,#8beaff 0 10%,#7556ff 38%,#17162d 72%)}
+@keyframes matStarDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(5%,3%,0)}}
+@keyframes matNebulaDrift{0%{transform:translate3d(-2%,-1%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.12)}}
+@keyframes matOrbitFloat{0%{margin-top:-1.2%}100%{margin-top:1.2%}}
+@media(max-width:850px){.material-detail-page .mat-environment-controls{gap:6px}.material-detail-page .mat-environment-controls>span{width:100%}}
+@media(prefers-reduced-motion:reduce){.material-detail-page .mat-space-stars,.material-detail-page .mat-space-nebula,.material-detail-page .mat-space-orbit{animation:none!important}.material-detail-page .mat-space-grid{transition:none!important}}
