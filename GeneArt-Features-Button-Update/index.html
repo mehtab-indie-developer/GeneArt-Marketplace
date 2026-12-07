@@ -10,8 +10,8 @@
   <link rel="preload" as="image" href="assets/branding/geneart-logo.webp">
   <link rel="preload" as="image" href="assets/categories/vroid-vrm.webp">
   <!-- Feature tiles load their own individual images when the popup opens. -->
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=geneart-categories-20261207-3">
+  <script src="app.js?v=geneart-categories-20261207-3" defer></script>
 </head>
 <body>
   <div class="site-reflections" aria-hidden="true"><span></span><span></span></div>
@@ -148,7 +148,56 @@
           <div><div class="eyebrow">FIND YOUR MEDIUM</div><h2>Explore by <em>category.</em></h2><p>Explore the full range of digital content and production resources.</p></div>
           <a class="subtle-link" href="#explore">View all resources <span>↗</span></a>
         </div>
-        <div class="category-grid" id="categoryGrid" aria-live="polite"></div>
+        <div class="category-grid" id="categoryGrid" aria-live="polite">
+          <button class="category-card" type="button" data-category="Textures &amp; Materials" aria-label="Browse Textures &amp; Materials">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">TX</span><img src="assets/categories/textures-materials.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>Textures &amp; Materials</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="3D Models" aria-label="Browse 3D Models">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">3D</span><img src="assets/categories/3d-models.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>3D Models</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="3D Anime Models" aria-label="Browse 3D Anime Models">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">AN</span><img src="assets/categories/3d-anime-models.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>3D Anime Models</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="VRoid / VRM" aria-label="Browse VRoid / VRM">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">VR</span><img src="assets/categories/vroid-vrm.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>VRoid / VRM</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="Apps &amp; Games" aria-label="Browse Apps &amp; Games">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">GM</span><img src="assets/categories/apps-games.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>Apps &amp; Games</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="Tools" aria-label="Browse Tools">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">TL</span><img src="assets/categories/tools.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>Tools</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="Art" aria-label="Browse Art">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">AR</span><img src="assets/categories/art.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>Art</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="Music" aria-label="Browse Music">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">MU</span><img src="assets/categories/music.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>Music</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="Sound" aria-label="Browse Sound">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">SO</span><img src="assets/categories/sound.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>Sound</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="VFX" aria-label="Browse VFX">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">FX</span><img src="assets/categories/vfx.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>VFX</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="Animation" aria-label="Browse Animation">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">AM</span><img src="assets/categories/animation.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>Animation</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+          <button class="category-card" type="button" data-category="UI" aria-label="Browse UI">
+            <span class="category-art" aria-hidden="true"><span class="category-fallback">UI</span><img src="assets/categories/ui.webp" alt="" loading="eager" decoding="async"></span>
+            <span class="category-meta"><strong>UI</strong><span class="category-arrow" aria-hidden="true">↗</span></span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -166,9 +215,9 @@
             <label class="sr-only" for="sortSelect">Sort assets</label><select id="sortSelect"><option value="featured">Featured</option><option value="newest">Newest</option><option value="az">Name: A–Z</option></select>
           </div>
         </div>
-        <div class="active-filter-line"><span id="resultsLabel">Showing curated picks</span><button id="clearFilters" type="button">Clear filters <span>×</span></button></div>
+        <div class="active-filter-line"><span id="resultsLabel">Showing curated picks</span></div>
         <div class="asset-grid" id="assetGrid"></div>
-        <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No matching assets</h3><p>Try another search or clear your filters.</p><button class="button button-outline" id="emptyClear" type="button">Clear filters</button></div>
+        <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No matching assets</h3><p>Try another search or category.</p></div>
         <div class="demo-footnote">Preview catalogue only — connect your real listings, licenses and download destinations before launch.</div>
       </div>
     </section>
