@@ -319,9 +319,187 @@ function downloadMarkup(asset) {
   }
   return `<div class="download-options">${validDownloads.map(item => `<a class="download-option" href="${escapeHTML(item.safeUrl)}" target="_blank" rel="noopener noreferrer" download><span class="download-option-icon">${escapeHTML(item.icon || '↓')}</span><span><strong>${escapeHTML(item.label || 'Download')}</strong><small>${escapeHTML(item.platform || item.format || 'File')}</small></span><b>↓</b></a>`).join('')}</div>`;
 }
+
+function materialMapCanvas(kind) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  const palettes = {
+    base: ['#10152c','#27c4c9','#9b59e8'],
+    normal: ['#37205f','#b67cff','#31c8e8'],
+    roughness: ['#171923','#777b88','#e6e7ee'],
+    metallic: ['#10121b','#6e778c','#f4f6ff'],
+    ao: ['#070910','#45495a','#b8bac7'],
+    height: ['#11131d','#737b91','#f5f5fb']
+  };
+  const p = palettes[kind] || palettes.base;
+  const g = ctx.createLinearGradient(0,0,256,256);
+  g.addColorStop(0,p[0]); g.addColorStop(.5,p[1]); g.addColorStop(1,p[2]);
+  ctx.fillStyle = g; ctx.fillRect(0,0,256,256);
+  for(let i=0;i<38;i++){
+    const x=(i*67)%256, y=(i*113)%256;
+    ctx.beginPath(); ctx.arc(x,y,8+(i%6)*4,0,Math.PI*2);
+    ctx.fillStyle = kind==='normal' ? 'rgba(220,190,255,.18)' : 'rgba(255,255,255,'+(0.025+(i%4)*.018)+')';
+    ctx.fill();
+  }
+  ctx.strokeStyle = kind==='normal' ? 'rgba(230,210,255,.28)' : 'rgba(255,255,255,.12)';
+  ctx.lineWidth=2;
+  for(let y=18;y<256;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(70,y-22,160,y+24,256,y-8);ctx.stroke();}
+  return canvas;
+}
+function showMaterialAsset(asset) {
+  const saved = state.saved.includes(asset.id);
+  const channels = [
+    ['base','Base Color'],['normal','Normal'],['roughness','Roughness'],
+    ['metallic','Metallic'],['ao','Ambient Occlusion'],['height','Height']
+  ];
+  const channelButtons = channels.map(([key,label],index)=>`
+    <button class="mat-map-card ${index===0?'is-active':''}" type="button" data-material-map="${key}" aria-pressed="${index===0}">
+      <span class="mat-map-thumb mat-map-${key}"></span><strong>${label}</strong><small>${key.toUpperCase()} MAP</small>
+    </button>`).join('');
+  const related = ASSETS.filter(item=>item.category==='Textures & Materials' && item.id!==asset.id);
+  const relatedMarkup = related.length ? related.map(item=>`
+    <button class="mat-related-card" type="button" data-open-asset="${escapeHTML(item.id)}">
+      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
+      <span><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.format)}</small></span><b>↗</b>
+    </button>`).join('') : `
+      <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art"></div><span><strong>More material studies</strong><small>Additional texture packs will appear here</small></span></div>
+      <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art alt"></div><span><strong>Surface collection</strong><small>Coming with the next asset upload</small></span></div>
+      <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art third"></div><span><strong>Procedural materials</strong><small>Coming with the next asset upload</small></span></div>`;
+  openModal(`
+    <div class="material-detail-page">
+      <div class="mat-topbar"><div><span class="mat-kicker">GENEART / MATERIAL LAB</span><span class="mat-breadcrumb">TEXTURES & MATERIALS <i>/</i> PBR PREVIEW</span></div><span class="mat-demo-tag"><i></i> INTERACTIVE DEMO</span></div>
+      <div class="mat-title-row"><div><h2 id="modalTitle">${escapeHTML(asset.name)}</h2><p>Inspect the surface, switch texture maps and explore the material in real time.</p></div><button class="mat-save-button" type="button" data-modal-save="${escapeHTML(asset.id)}">${saved?'♥ Saved':'♡ Save asset'}</button></div>
+      <section class="mat-workspace">
+        <div class="mat-viewer-panel">
+          <div class="mat-viewer-head"><span><i></i> LIVE MATERIAL VIEWPORT</span><span class="mat-viewer-hint">DRAG TO ROTATE</span></div>
+          <div class="mat-stage" data-material-stage>
+            <div class="mat-stage-glow"></div>
+            <canvas class="mat-three-canvas" data-material-canvas aria-label="Interactive 3D material preview"></canvas>
+            <div class="mat-stage-loading" data-material-loading><span></span> Preparing 3D material preview…</div>
+            <div class="mat-stage-caption"><span data-material-shape-label>SPHERE / PBR</span><span>GENEART MATERIAL LAB</span></div>
+          </div>
+          <div class="mat-view-controls">
+            <div class="mat-shape-switch" role="group" aria-label="Preview shape">
+              <button class="is-active" type="button" data-material-shape="sphere" aria-pressed="true">◉ Sphere</button>
+              <button type="button" data-material-shape="cube" aria-pressed="false">◇ Cube</button>
+              <button type="button" data-material-reset>↺ Reset</button>
+            </div>
+            <span class="mat-drag-tip">Click and drag to inspect</span>
+          </div>
+        </div>
+        <aside class="mat-maps-panel">
+          <div class="mat-panel-heading"><div><span>TEXTURE CHANNELS</span><small>Choose a map to inspect</small></div><b>06 MAPS</b></div>
+          <div class="mat-map-grid">${channelButtons}</div>
+          <div class="mat-channel-note"><span class="mat-channel-indicator"></span><div><strong data-material-channel-name>Base Color</strong><small data-material-channel-description>Surface color and visual finish</small></div></div>
+        </aside>
+      </section>
+      <section class="mat-info-grid">
+        <div class="mat-description-panel"><span class="mat-section-label">ABOUT THIS MATERIAL</span><p>${escapeHTML(asset.description)}</p><div class="mat-tag-row">${asset.tags.map(t=>'<span>#'+escapeHTML(t)+'</span>').join('')}</div></div>
+        <div class="mat-spec-panel"><span class="mat-section-label">ASSET SPECIFICATIONS</span><div class="mat-spec-list">
+          <div><small>FORMAT</small><strong>${escapeHTML(asset.format)}</strong></div>
+          <div><small>FILE SIZE</small><strong>${escapeHTML(asset.fileSize)}</strong></div>
+          <div><small>LICENSE</small><strong>${escapeHTML(asset.license)}</strong></div>
+          <div><small>COMPATIBILITY</small><strong>${escapeHTML(asset.compatibility||'Blender · Unreal Engine · Unity')}</strong></div>
+        </div></div>
+      </section>
+      <section class="mat-download-row"><div><span class="mat-section-label">GET THIS ASSET</span><strong>Download the material package</strong><small>Choose an available file host below. Links will activate when the real asset is added.</small></div><div class="mat-download-actions">${downloadMarkup(asset)}</div></section>
+      <section class="mat-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>More textures & materials</h3></div><span>RELATED MATERIALS</span></div><div class="mat-related-grid">${relatedMarkup}</div></section>
+      <div class="mat-footer-line"><span>GENEART MATERIAL LAB</span><span>PREVIEW CONTENT · SAMPLE MATERIAL ONLY</span></div>
+    </div>`);
+  const panel=$('.modal-panel');
+  if(panel) panel.classList.add('material-viewer-panel');
+  initMaterialViewer();
+}
+function initMaterialViewer() {
+  const canvas=$('[data-material-canvas]');
+  const stage=$('[data-material-stage]');
+  const loading=$('[data-material-loading]');
+  if(!canvas||!stage) return;
+  const descriptions={
+    base:['Base Color','Surface color and visual finish'],
+    normal:['Normal','Surface direction and fine detail'],
+    roughness:['Roughness','Controls how soft or sharp reflections appear'],
+    metallic:['Metallic','Metalness response across the surface'],
+    ao:['Ambient Occlusion','Contact shadows and surface depth'],
+    height:['Height','Raised and recessed surface detail']
+  };
+  let activeMap='base', shape='sphere', renderer, scene, camera, mesh, material, frame=0, dragging=false, lastX=0,lastY=0,rotX=-.2,rotY=.4;
+  const paint=kind=>new THREE.CanvasTexture(materialMapCanvas(kind));
+  const applyMap=kind=>{
+    activeMap=kind;
+    const texture=paint(kind);
+    if(material.map) material.map.dispose();
+    if(material.normalMap) material.normalMap.dispose();
+    if(material.roughnessMap) material.roughnessMap.dispose();
+    if(material.metalnessMap) material.metalnessMap.dispose();
+    if(kind==='normal'){material.normalMap=texture;material.map=paint('base');material.color.set('#ffffff');}
+    else if(kind==='roughness'){material.roughnessMap=texture;material.map=paint('base');material.color.set('#ffffff');}
+    else if(kind==='metallic'){material.metalnessMap=texture;material.map=paint('base');material.color.set('#ffffff');}
+    else {material.map=texture;material.color.set('#ffffff');}
+    material.roughness=kind==='roughness'?.92:(kind==='metallic'?.22:.38);
+    material.metalness=kind==='metallic'?.9:.28;
+    material.needsUpdate=true;
+    const info=descriptions[kind];
+    const name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
+    if(name)name.textContent=info[0];if(desc)desc.textContent=info[1];
+    $('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{
+      const on=btn.dataset.materialMap===kind;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
+    });
+  };
+  const setShape=next=>{
+    shape=next;
+    const geometry=next==='cube'?new THREE.BoxGeometry(2.15,2.15,2.15,5,5,5):new THREE.SphereGeometry(1.42,96,96);
+    if(mesh){mesh.geometry.dispose();scene.remove(mesh);}
+    mesh=new THREE.Mesh(geometry,material);scene.add(mesh);
+    const label=$('[data-material-shape-label]');if(label)label.textContent=next.toUpperCase()+' / PBR';
+    $('[data-material-shape]',stage.closest('.material-detail-page')).forEach(btn=>{
+      const on=btn.dataset.materialShape===next;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
+    });
+  };
+  const start=()=>{
+    if(!window.THREE){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';s.onload=boot;s.onerror=()=>{if(loading)loading.textContent='3D preview could not load. Check your connection and refresh.';};document.head.appendChild(s);}
+    else boot();
+  };
+  const boot=()=>{
+    if(!window.THREE||!canvas.isConnected)return;
+    try{
+      scene=new THREE.Scene();scene.background=null;
+      camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,0,6.3);
+      renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+      scene.add(new THREE.HemisphereLight(0xb9d7ff,0x1c1533,2.0));
+      const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(3,4,5);scene.add(key);
+      const rim=new THREE.PointLight(0x8d59ff,34,12);rim.position.set(-3,1,2);scene.add(rim);
+      const cyan=new THREE.PointLight(0x35cfff,24,10);cyan.position.set(2,-2,2);scene.add(cyan);
+      material=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.38,metalness:.28});
+      setShape('sphere');applyMap('base');
+      const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+      new ResizeObserver(resize).observe(stage);resize();
+      if(loading)loading.remove();
+      const animate=()=>{
+        if(!canvas.isConnected||!$('#modalBackdrop')||$('#modalBackdrop').hidden){cancelAnimationFrame(frame);return;}
+        if(!dragging){rotY+=.0032;}
+        mesh.rotation.x=rotX;mesh.rotation.y=rotY;
+        renderer.render(scene,camera);frame=requestAnimationFrame(animate);
+      };animate();
+    }catch(err){if(loading)loading.textContent='Your browser could not start the 3D preview.';}
+  };
+  stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId);});
+  stage.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.009;rotX+=(e.clientY-lastY)*.009;lastX=e.clientX;lastY=e.clientY;});
+  const stop=()=>{dragging=false;};stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);
+  const root=stage.closest('.material-detail-page');
+  root.addEventListener('click',e=>{
+    const map=e.target.closest('[data-material-map]');if(map&&material)applyMap(map.dataset.materialMap);
+    const sh=e.target.closest('[data-material-shape]');if(sh&&material)setShape(sh.dataset.materialShape);
+    if(e.target.closest('[data-material-reset]')){rotX=-.2;rotY=.4;setShape('sphere');}
+  });
+  start();
+}
+
 function showAsset(id) {
   const asset = ASSETS.find(item => item.id === id);
   if (!asset) return;
+  if (asset.category === 'Textures & Materials') { showMaterialAsset(asset); return; }
   const saved = state.saved.includes(asset.id);
   const platforms = asset.platforms.map(platformMarkup).join('');
   const tags = asset.tags.map(tag => `<span class="detail-tag">#${escapeHTML(tag)}</span>`).join('');
