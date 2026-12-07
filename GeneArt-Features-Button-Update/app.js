@@ -451,6 +451,7 @@ function initMaterialViewer() {
     if(material.normalMap) material.normalMap.dispose();
     if(material.roughnessMap) material.roughnessMap.dispose();
     if(material.metalnessMap) material.metalnessMap.dispose();
+    material.map=null;material.normalMap=null;material.roughnessMap=null;material.metalnessMap=null;
     if(kind==='normal'){material.normalMap=texture;material.map=paint('base');material.color.set('#ffffff');}
     else if(kind==='roughness'){material.roughnessMap=texture;material.map=paint('base');material.color.set('#ffffff');}
     else if(kind==='metallic'){material.metalnessMap=texture;material.map=paint('base');material.color.set('#ffffff');}
