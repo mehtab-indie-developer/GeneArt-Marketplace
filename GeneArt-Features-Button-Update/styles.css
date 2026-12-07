@@ -1372,3 +1372,252 @@ body.about-open{overflow:hidden}
     transition:none!important;
   }
 }
+
+/* ===================================
+   GENEART SOCIAL LINKS
+   NEON REFLECTION SYSTEM
+=================================== */
+
+.ga-social-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 65px 20px 28px;
+  margin-top: 35px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 20% 50%,rgba(128,75,255,.10),transparent 45%),
+    radial-gradient(ellipse at 80% 50%,rgba(40,147,255,.10),transparent 45%);
+  border-top: 1px solid rgba(160,130,255,.16);
+}
+
+.ga-social-section::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(
+    transparent,
+    rgba(145,83,255,.12),
+    transparent 35%,
+    rgba(40,154,255,.10),
+    transparent 70%,
+    rgba(255,60,110,.10),
+    transparent
+  );
+  filter: blur(60px);
+  animation: gaSocialAmbient 24s linear infinite;
+}
+
+.ga-social-heading > span {
+  color: #a98aff;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .22em;
+}
+
+.ga-social-heading h2 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: clamp(22px,4vw,34px);
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+
+.ga-social-heading h2 em {
+  font-style: normal;
+  background: linear-gradient(95deg,#b18aff,#55baff,#ff668f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ga-social-heading p {
+  color: #a5a2b4;
+  font-size: 12px;
+  margin: 0 0 30px;
+}
+
+.ga-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.ga-social-link {
+  --ga-brand: #a88aff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 66px;
+  height: 66px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(172,145,255,.23);
+  border-radius: 17px;
+  color: #eeeaff;
+  background: linear-gradient(145deg,#171626,#0c0d17);
+  text-decoration: none;
+  box-shadow: 0 7px 20px rgba(0,0,0,.22);
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+.ga-social-link[data-brand="x"] { --ga-brand:#ffffff; }
+.ga-social-link[data-brand="facebook"] { --ga-brand:#1877f2; }
+.ga-social-link[data-brand="twitch"] { --ga-brand:#9146ff; }
+.ga-social-link[data-brand="bluesky"] { --ga-brand:#39a5ff; }
+.ga-social-link[data-brand="reddit"] { --ga-brand:#ff5700; }
+.ga-social-link[data-brand="instagram"] { --ga-brand:#e76cbb; }
+.ga-social-link[data-brand="youtube"] { --ga-brand:#ff0033; }
+.ga-social-link[data-brand="github"] { --ga-brand:#c5b8ff; }
+
+.ga-social-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .10;
+  background: radial-gradient(circle at 50% 100%,var(--ga-brand),transparent 70%);
+  transition: opacity .35s ease;
+}
+
+.ga-social-link::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -80%;
+  left: -100%;
+  width: 65%;
+  height: 260%;
+  pointer-events: none;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.22),
+    var(--ga-brand),
+    transparent
+  );
+  opacity: .2;
+  animation: gaSocialReflection 5.5s ease-in-out infinite;
+}
+
+.ga-social-link svg {
+  position: relative;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  transition:
+    transform .35s ease,
+    color .35s ease,
+    filter .35s ease;
+}
+
+.ga-social-link span {
+  position: relative;
+  z-index: 2;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: .03em;
+}
+
+.ga-social-link:hover {
+  transform: translateY(-7px) scale(1.06);
+  color: var(--ga-brand);
+  border-color: var(--ga-brand);
+  box-shadow:
+    0 0 12px color-mix(in srgb,var(--ga-brand) 35%,transparent),
+    0 0 28px color-mix(in srgb,var(--ga-brand) 22%,transparent),
+    0 12px 25px rgba(0,0,0,.35);
+}
+
+.ga-social-link:hover::before {
+  opacity: .30;
+}
+
+.ga-social-link:hover svg {
+  transform: scale(1.17);
+  filter: drop-shadow(0 0 7px var(--ga-brand));
+}
+
+.ga-social-link:hover::after {
+  animation-duration: .8s;
+  opacity: .7;
+}
+
+.ga-social-link:focus-visible {
+  outline: 2px solid #b995ff;
+  outline-offset: 5px;
+}
+
+.ga-social-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 38px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: #817e91;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+@keyframes gaSocialReflection {
+  0%,15% {
+    left: -100%;
+  }
+  85%,100% {
+    left: 150%;
+  }
+}
+
+@keyframes gaSocialAmbient {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media(max-width:600px) {
+  .ga-social-section {
+    padding: 48px 14px 22px;
+  }
+
+  .ga-social-links {
+    gap: 10px;
+  }
+
+  .ga-social-link {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+  }
+
+  .ga-social-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .ga-social-section::before,
+  .ga-social-link::after {
+    animation: none;
+  }
+
+  .ga-social-link,
+  .ga-social-link svg {
+    transition: none;
+  }
+}
