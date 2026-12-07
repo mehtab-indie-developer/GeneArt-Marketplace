@@ -404,8 +404,16 @@ function showMaterialAsset(asset) {
               <button class="is-active" type="button" data-material-shape="sphere" aria-pressed="true">◉ Sphere</button>
               <button type="button" data-material-shape="cube" aria-pressed="false">◇ Cube</button>
               <button type="button" data-material-reset>↺ Reset</button>
+              <button class="mat-apply-all" type="button" data-material-apply-all>＋ Apply all maps</button>
             </div>
-            <span class="mat-drag-tip">Click and drag to inspect</span>
+            <div class="mat-light-controls">
+              <span>LIGHTING</span>
+              <button type="button" data-material-light="dark" aria-pressed="false">Dark</button>
+              <button class="is-active" type="button" data-material-light="bright" aria-pressed="true">Bright</button>
+              <label for="mat-light-range">Brightness</label>
+              <input id="mat-light-range" data-material-brightness type="range" min="25" max="160" value="100" aria-label="Preview brightness">
+            </div>
+            <span class="mat-drag-tip">Drag to rotate · adjust lighting to inspect the finish</span>
           </div>
         </div>
         <aside class="mat-maps-panel">
@@ -446,7 +454,7 @@ function initMaterialViewer() {
     ao:['Ambient Occlusion','Contact shadows and surface depth'],
     height:['Height','Raised and recessed surface detail']
   };
-  let activeMap='base',shape='sphere',renderer,scene,camera,mesh,material,frame=0,dragging=false,lastX=0,lastY=0,rotX=-.2,rotY=.4,resizeObserver;
+  let activeMap='base',shape='sphere',renderer,scene,camera,mesh,material,frame=0,dragging=false,lastX=0,lastY=0,rotX=-.2,rotY=.4,resizeObserver,hemisphere,keyLight,rimLight,cyanLight,brightness=1,lightMode='bright';
   const paint=kind=>new THREE.CanvasTexture(materialMapCanvas(kind));
   const applyMap=kind=>{
     activeMap=kind;
@@ -467,6 +475,24 @@ function initMaterialViewer() {
       const on=btn.dataset.materialMap===kind;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
     });
   };
+  const applyAllMaps=()=>{
+    const base=paint('base'),normal=paint('normal'),rough=paint('roughness'),metal=paint('metallic'),height=paint('height');
+    [material.map,material.normalMap,material.roughnessMap,material.metalnessMap,material.bumpMap].forEach(t=>{if(t)t.dispose();});
+    material.map=base;material.normalMap=normal;material.roughnessMap=rough;material.metalnessMap=metal;material.bumpMap=height;material.bumpScale=.075;
+    material.color.set('#ffffff');material.roughness=.42;material.metalness=.45;material.needsUpdate=true;activeMap='all';
+    $('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{btn.classList.remove('is-active');btn.setAttribute('aria-pressed','false');});
+    const name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
+    if(name)name.textContent='All texture maps';if(desc)desc.textContent='Base color, normal, roughness, metallic and height applied together';
+    showToast('All available texture maps applied');
+  };
+  const setBrightness=value=>{
+    brightness=Number(value)/100;
+    const factor=lightMode==='dark'?.48:1;
+    if(hemisphere)hemisphere.intensity=1.25*brightness*factor;
+    if(keyLight)keyLight.intensity=2.2*brightness*factor;
+    if(rimLight)rimLight.intensity=23*brightness*factor;
+    if(cyanLight)cyanLight.intensity=17*brightness*factor;
+  };
   const setShape=next=>{
     shape=next;
     const geometry=next==='cube'?new THREE.BoxGeometry(2.15,2.15,2.15,5,5,5):new THREE.SphereGeometry(1.42,96,96);
@@ -485,12 +511,13 @@ function initMaterialViewer() {
       renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
       renderer.outputColorSpace=THREE.SRGBColorSpace;
-      scene.add(new THREE.HemisphereLight(0xb9d7ff,0x1c1533,2.0));
-      const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(3,4,5);scene.add(key);
-      const rim=new THREE.PointLight(0x8d59ff,34,12);rim.position.set(-3,1,2);scene.add(rim);
-      const cyan=new THREE.PointLight(0x35cfff,24,10);cyan.position.set(2,-2,2);scene.add(cyan);
+      hemisphere=new THREE.HemisphereLight(0xb9d7ff,0x1c1533,1.25);scene.add(hemisphere);
+      keyLight=new THREE.DirectionalLight(0xffffff,2.2);keyLight.position.set(3,4,5);scene.add(keyLight);
+      rimLight=new THREE.PointLight(0x8d59ff,23,12);rimLight.position.set(-3,1,2);scene.add(rimLight);
+      cyanLight=new THREE.PointLight(0x35cfff,17,10);cyanLight.position.set(2,-2,2);scene.add(cyanLight);
       material=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.38,metalness:.28});
-      setShape('sphere');applyMap(activeMap);
+      setShape('sphere');applyMap(activeMap);setBrightness(100);
+      const brightnessInput=$('[data-material-brightness]',root);if(brightnessInput)brightnessInput.addEventListener('input',e=>setBrightness(e.target.value));
       const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
       if('ResizeObserver'in window){resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);}
       window.addEventListener('resize',resize,{passive:true});resize();
@@ -527,6 +554,9 @@ function initMaterialViewer() {
     if(copy){copyTextToClipboard(copy.dataset.copyLicense).then(()=>showToast('License type copied')).catch(()=>showToast('Could not copy license type'));return;}
     const map=e.target.closest('[data-material-map]');if(map&&material)applyMap(map.dataset.materialMap);
     const sh=e.target.closest('[data-material-shape]');if(sh&&material)setShape(sh.dataset.materialShape);
+    if(e.target.closest('[data-material-apply-all]')&&material)applyAllMaps();
+    const light=e.target.closest('[data-material-light]');
+    if(light){lightMode=light.dataset.materialLight;$('[data-material-light]',root).forEach(btn=>{const on=btn===light;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});const slider=$('[data-material-brightness]',root);setBrightness(slider?slider.value:100);}
     if(e.target.closest('[data-material-reset]')){rotX=-.2;rotY=.4;setShape('sphere');}
   });
   start();
