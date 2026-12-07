@@ -2022,3 +2022,34 @@ body.about-open{overflow:hidden}
 .material-detail-page .mat-shape-switch [data-material-zoom-out]:hover{border-color:rgba(105,220,255,.7);box-shadow:0 0 13px rgba(65,205,245,.16)}
 .material-detail-page .mat-stage{cursor:grab}
 .material-detail-page .mat-stage:active{cursor:grabbing}
+
+
+/* Material Lab preview — red and violet ambient glow */
+.material-detail-page .mat-stage{
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(171,112,255,.28);
+  box-shadow:inset 0 0 55px rgba(107,45,180,.16),0 0 24px rgba(145,55,220,.12),0 0 42px rgba(238,55,91,.08);
+  background:
+    radial-gradient(ellipse at 13% 18%,rgba(235,45,88,.25),transparent 37%),
+    radial-gradient(ellipse at 88% 20%,rgba(153,75,255,.3),transparent 40%),
+    radial-gradient(ellipse at 52% 92%,rgba(100,54,190,.22),transparent 48%),
+    radial-gradient(ellipse at 50% 46%,rgba(40,30,70,.34),transparent 58%),
+    linear-gradient(145deg,#100d1b 0%,#090d19 58%,#140b20 100%);
+}
+.material-detail-page .mat-stage-glow{
+  background:linear-gradient(110deg,rgba(245,55,93,.55),rgba(143,76,255,.62));
+  opacity:.72;
+  filter:blur(58px);
+}
+.material-detail-page .mat-light-controls{
+  border-color:rgba(171,112,255,.28);
+  box-shadow:0 0 18px rgba(146,69,220,.1),inset 0 0 18px rgba(238,55,91,.045);
+}
+.material-detail-page .mat-light-controls button{
+  border-color:rgba(174,117,255,.24);
+}
+.material-detail-page .mat-light-controls button.is-active{
+  border-color:rgba(220,135,255,.78);
+  box-shadow:0 0 13px rgba(173,83,255,.22),inset 0 0 12px rgba(238,55,91,.1);
+}
