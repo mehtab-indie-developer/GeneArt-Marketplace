@@ -1848,3 +1848,15 @@ body.about-open{overflow:hidden}
 @media(max-width:560px){.modal-backdrop:has(.material-viewer-panel){padding:0}.modal-panel.material-viewer-panel{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding:15px}.mat-title-row{align-items:flex-start}.mat-title-row h2{font-size:23px}.mat-stage{height:260px}.mat-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mat-map-thumb{height:62px}.mat-related-grid{grid-template-columns:1fr}.mat-spec-list{gap:10px}.mat-topbar{align-items:flex-start}.mat-demo-tag{font-size:7px}.mat-download-actions{min-width:0;width:100%}.mat-download-actions .download-options{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mat-map-thumb:after,.mat-stage-loading span{animation:none}}
 
+
+/* Material Lab related items — large square preview tiles */
+.mat-related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mat-related-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:9px;position:relative;overflow:hidden;min-height:0}
+.mat-related-card img,.mat-related-art{width:100%;height:auto;aspect-ratio:1/1;flex:0 0 auto;border-radius:7px;object-fit:cover}
+.mat-related-card span{width:100%;display:flex;flex-direction:column;gap:5px;padding:2px 3px 4px}
+.mat-related-card strong{font-size:10px}.mat-related-card small{font-size:8px}
+.mat-related-card>b{position:absolute;right:14px;bottom:17px}
+.mat-related-placeholder .mat-related-art{background:radial-gradient(circle at 30% 28%,#b4fff5 0,#3a9cae 13%,#20324f 38%,#17152b 72%,#070a12 100%)}
+.mat-related-placeholder .mat-related-art.alt{background:repeating-linear-gradient(135deg,rgba(235,214,255,.25) 0 2px,transparent 2px 13px),radial-gradient(circle at 65% 35%,#b2a5ff,#533c8a 30%,#15223c 72%,#080a12)}
+.mat-related-placeholder .mat-related-art.third{background:radial-gradient(ellipse at 50% 50%,#e3f5ff 0,#9ba9c6 8%,#3b526e 18%,#111b30 48%,#090b14 75%)}
+@media(max-width:560px){.mat-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mat-related-card img,.mat-related-art{aspect-ratio:1/1}}
