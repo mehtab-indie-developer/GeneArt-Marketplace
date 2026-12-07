@@ -1748,9 +1748,12 @@ body.about-open{overflow:hidden}
 }
 .about-brand-credit img{
   display:block;
-  flex:0 0 42px;
-  width:42px!important;
-  height:38px;
+  visibility:visible!important;
+  opacity:1!important;
+  filter:none!important;
+  flex:0 0 54px;
+  width:54px!important;
+  height:46px!important;
   aspect-ratio:auto!important;
   object-fit:contain;
   margin:0;
