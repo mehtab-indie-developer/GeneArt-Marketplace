@@ -1621,3 +1621,111 @@ body.about-open{overflow:hidden}
     transition: none;
   }
 }
+
+/* GENEART SOCIAL FOOTER - CONTINUOUS LIGHT EFFECT */
+
+.social-connect {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+}
+
+.social-connect > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Moving purple-blue-red reflection across footer */
+
+.social-connect::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -100%;
+  bottom: -100%;
+  left: -65%;
+  width: 35%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(159,105,255,.13),
+    rgba(67,180,255,.19),
+    rgba(255,75,135,.13),
+    transparent
+  );
+
+  transform: rotate(16deg);
+  animation: geneartFooterLight 8s ease-in-out infinite;
+}
+
+/* Continuous reflection on each icon */
+
+.social-icon-frame::before {
+  animation: geneartIconReflection 6s ease-in-out infinite;
+}
+
+/* Individual platform glow */
+
+.social-link:hover .social-icon-frame {
+  transform: translateY(-7px) scale(1.10);
+  box-shadow:
+    0 0 12px var(--social-brand),
+    0 0 28px color-mix(
+      in srgb,
+      var(--social-brand) 35%,
+      transparent
+    ),
+    0 15px 30px rgba(0,0,0,.4);
+}
+
+.social-link:hover svg {
+  transform: scale(1.18);
+}
+
+/* Animations */
+
+@keyframes geneartFooterLight {
+  0%, 15% {
+    left: -65%;
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  85%, 100% {
+    left: 130%;
+    opacity: 0;
+  }
+}
+
+@keyframes geneartIconReflection {
+  0%, 15% {
+    transform: translateX(-75%) rotate(18deg);
+  }
+
+  85%, 100% {
+    transform: translateX(75%) rotate(18deg);
+  }
+}
+
+/* Mobile */
+
+@media(max-width:560px) {
+  .social-connect {
+    border-radius: 14px;
+  }
+}
+
+/* Accessibility */
+
+@media(prefers-reduced-motion:reduce) {
+  .social-connect::after,
+  .social-icon-frame::before {
+    animation: none !important;
+  }
+}
