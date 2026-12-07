@@ -1860,3 +1860,16 @@ body.about-open{overflow:hidden}
 .mat-related-placeholder .mat-related-art.alt{background:repeating-linear-gradient(135deg,rgba(235,214,255,.25) 0 2px,transparent 2px 13px),radial-gradient(circle at 65% 35%,#b2a5ff,#533c8a 30%,#15223c 72%,#080a12)}
 .mat-related-placeholder .mat-related-art.third{background:radial-gradient(ellipse at 50% 50%,#e3f5ff 0,#9ba9c6 8%,#3b526e 18%,#111b30 48%,#090b14 75%)}
 @media(max-width:560px){.mat-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mat-related-card img,.mat-related-art{aspect-ratio:1/1}}
+
+
+/* Material Lab — license copy and creator profile details */
+.mat-license-copy-row{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.mat-license-copy-row strong{flex:1;min-width:0;overflow-wrap:anywhere}
+.mat-license-copy-row button{flex:0 0 auto;padding:6px 9px;border:1px solid rgba(173,132,255,.35);border-radius:6px;background:rgba(116,78,185,.18);color:#d9c8ff;font-size:7px;font-weight:900;letter-spacing:.12em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.mat-license-copy-row button:hover{background:rgba(116,78,185,.34);border-color:rgba(190,157,255,.7);transform:translateY(-1px)}
+.mat-creator-cell{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.mat-creator-link{display:inline-flex;align-items:center;gap:5px;color:#9edff3;font-size:8px;font-weight:850;letter-spacing:.08em;text-decoration:none}
+.mat-creator-link:hover{color:#fff;text-decoration:underline}
+.mat-creator-unavailable{color:#77839c;font-size:8px}
+.mat-map-card,.mat-shape-switch button,.mat-related-card{cursor:pointer}
+.mat-three-canvas{pointer-events:auto}
