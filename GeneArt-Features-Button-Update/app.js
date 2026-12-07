@@ -374,9 +374,10 @@ function showMaterialAsset(asset) {
     ['base','Base Color'],['normal','Normal'],['roughness','Roughness'],
     ['metallic','Metallic'],['ao','Ambient Occlusion'],['height','Height']
   ];
-  const channelButtons = channels.map(([key,label],index)=>{const mapSrc=asset.materialMaps&&asset.materialMaps[key];const missing=asset.materialMaps&&!mapSrc;return `
-    <button class="mat-map-card ${index===0?'is-active':''}" type="button" data-material-map="${key}" aria-pressed="${index===0}" ${missing?'disabled title="This map was not included in the uploaded preview set"':''}>
-      ${mapSrc?`<img class="mat-map-thumb mat-map-image" src="${escapeHTML(mapSrc)}" alt="${escapeHTML(label)} texture map" loading="lazy">`:`<span class="mat-map-thumb mat-map-${key}"></span>`}<strong>${label}</strong><small>${missing?'NOT UPLOADED':key.toUpperCase()+' MAP'}</small>
+  const availableMaps = asset.materialMaps ? channels.filter(([key]) => Boolean(asset.materialMaps[key])) : channels;
+  const channelButtons = availableMaps.map(([key,label],index)=>{const mapSrc=asset.materialMaps&&asset.materialMaps[key];return `
+    <button class="mat-map-card ${index===0?'is-active':''}" type="button" data-material-map="${key}" aria-pressed="${index===0}">
+      ${mapSrc?`<img class="mat-map-thumb mat-map-image" src="${escapeHTML(mapSrc)}" alt="${escapeHTML(label)} texture map" loading="eager" decoding="async">`:`<span class="mat-map-thumb mat-map-${key}"></span>`}<strong>${label}</strong><small>${key.toUpperCase()} MAP</small>
     </button>`;}).join('');
   const related = ASSETS.filter(item=>item.category==='Textures & Materials' && item.id!==asset.id);
   const relatedMarkup = related.length ? related.map((item,index)=>`
@@ -418,7 +419,7 @@ function showMaterialAsset(asset) {
           </div>
         </div>
         <aside class="mat-maps-panel">
-          <div class="mat-panel-heading"><div><span>TEXTURE CHANNELS</span><small>Choose a map to inspect</small></div><b>06 MAPS</b></div>
+          <div class="mat-panel-heading"><div><span>TEXTURE CHANNELS</span><small>Choose a map to inspect</small></div><b>${availableMaps.length.toString().padStart(2,'0')} MAPS</b></div>
           <div class="mat-map-grid">${channelButtons}</div>
           <div class="mat-channel-note"><span class="mat-channel-indicator"></span><div><strong data-material-channel-name>Base Color</strong><small data-material-channel-description>Surface color and visual finish</small></div></div>
         </aside>
@@ -457,7 +458,7 @@ function initMaterialViewer(asset) {
     height:['Height','Raised and recessed surface detail']
   };
   let activeMap='base',shape='sphere',renderer,scene,camera,mesh,material,frame=0,dragging=false,lastX=0,lastY=0,rotX=-.2,rotY=.4,resizeObserver,hemisphere,keyLight,rimLight,cyanLight,brightness=1,lightMode='bright';
-  const textureLoader=new THREE.TextureLoader();
+  let textureLoader=null;
   const realMaps=asset&&asset.materialMaps?asset.materialMaps:null;
   const loadedMaps={};
   const loadRealMap=(kind)=>new Promise((resolve,reject)=>{const url=realMaps&&realMaps[kind];if(!url){reject(new Error('Map not uploaded'));return;}if(loadedMaps[kind]){resolve(loadedMaps[kind]);return;}textureLoader.load(url,texture=>{texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=kind==='base'?THREE.SRGBColorSpace:THREE.NoColorSpace;loadedMaps[kind]=texture;resolve(texture);},undefined,reject);});
@@ -466,7 +467,7 @@ function initMaterialViewer(asset) {
   const applyMap=async kind=>{
     activeMap=kind;
     clearMaterialMaps();
-    const baseTexture=realMaps?await loadRealMap('base').catch(()=>paint('base')):paint('base');
+    const baseTexture=realMaps?await loadRealMap('base'):paint('base');
     material.map=baseTexture;
     if(realMaps&&kind==='base'){} 
     else if(realMaps&&kind==='roughness'){const packed=await loadRealMap('roughness');material.roughnessMap=packed;material.roughness=.85;}
@@ -486,7 +487,7 @@ function initMaterialViewer(asset) {
     });
   };
   const applyAllMaps=async()=>{
-    if(realMaps){clearMaterialMaps();material.map=await loadRealMap('base').catch(()=>paint('base'));material.roughnessMap=await loadRealMap('roughness').catch(()=>null);material.metalnessMap=await loadRealMap('metallic').catch(()=>null);material.aoMap=await loadRealMap('ao').catch(()=>null);material.bumpMap=await loadRealMap('height').catch(()=>null);material.bumpScale=.065;material.aoMapIntensity=1.15;material.roughness=.82;material.metalness=.35;}
+    if(realMaps){clearMaterialMaps();material.map=await loadRealMap('base');material.roughnessMap=realMaps.roughness?await loadRealMap('roughness'):null;material.metalnessMap=realMaps.metallic?await loadRealMap('metallic'):null;material.aoMap=realMaps.ao?await loadRealMap('ao'):null;material.bumpMap=realMaps.height?await loadRealMap('height'):null;material.bumpScale=.065;material.aoMapIntensity=1.15;material.roughness=.82;material.metalness=.35;}
     else{const base=paint('base'),normal=paint('normal'),rough=paint('roughness'),metal=paint('metallic'),height=paint('height');clearMaterialMaps();material.map=base;material.normalMap=normal;material.roughnessMap=rough;material.metalnessMap=metal;material.bumpMap=height;material.bumpScale=.075;material.roughness=.42;material.metalness=.45;}
     material.color.set('#ffffff');material.needsUpdate=true;activeMap='all';
     $('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{btn.classList.remove('is-active');btn.setAttribute('aria-pressed','false');});
@@ -543,16 +544,17 @@ function initMaterialViewer(asset) {
       animate();
     }catch(err){
       console.error('GeneArt Material Lab 3D preview failed:',err);
-      if(loading)loading.textContent='3D preview unavailable: '+(err&&err.message?err.message:'WebGL initialization failed');
+      if(loading){loading.textContent='3D preview could not start. Please refresh the page.';loading.classList.add('is-error');}
     }
   };
   const start=async()=>{
     try{
       if(!THREE)THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+      textureLoader=new THREE.TextureLoader();
       boot();
     }catch(err){
       console.error('GeneArt could not load Three.js:',err);
-      if(loading)loading.textContent='Could not load the 3D engine. Check your connection and refresh.';
+      if(loading){loading.textContent='3D engine could not load. Check your connection and refresh.';loading.classList.add('is-error');}
     }
   };
   stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId);});
