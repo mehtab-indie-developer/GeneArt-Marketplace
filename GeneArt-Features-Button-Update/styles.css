@@ -1888,3 +1888,57 @@ body.about-open{overflow:hidden}
 .mat-related-copy small{font-size:7px;color:#8792a8}
 .mat-related-copy em{font-size:7px;font-style:normal;font-weight:850;letter-spacing:.1em;color:#9edff3;margin-top:3px}
 .mat-three-canvas{touch-action:none}
+
+
+/* Material Lab readability and studio controls refresh */
+.material-detail-page{color:#f5f6ff;font-size:13px;line-height:1.6}
+.material-detail-page button,.material-detail-page input{font:inherit}
+.mat-kicker,.mat-section-label{font-size:10px;letter-spacing:.14em}
+.mat-breadcrumb,.mat-demo-tag{font-size:10px}
+.mat-title-row h2{font-size:clamp(27px,3.4vw,39px);line-height:1.15;letter-spacing:-.04em}
+.mat-title-row p{font-size:13px;line-height:1.65;color:#b4bdd0}
+.mat-save-button{font-size:11px;padding:10px 15px}
+.mat-viewer-head>span:first-child{font-size:10px;letter-spacing:.1em}
+.mat-viewer-hint,.mat-drag-tip{font-size:10px;color:#aab4ca}
+.mat-panel-heading>div>span{font-size:11px;letter-spacing:.12em}
+.mat-panel-heading small{font-size:11px;color:#aeb8cb}
+.mat-panel-heading>b{font-size:9px}
+.mat-map-card{padding:8px;gap:5px}
+.mat-map-card strong{font-size:12px;line-height:1.35}
+.mat-map-card small{font-size:9px;letter-spacing:.09em;color:#aab5ca}
+.mat-channel-note{padding:12px}
+.mat-channel-note strong{font-size:12px}
+.mat-channel-note small{font-size:10px;line-height:1.5;color:#aeb8cb}
+.mat-description-panel,.mat-spec-panel{padding:18px}
+.mat-description-panel p{font-size:13px;line-height:1.75;color:#c5ccda}
+.mat-tag-row span{font-size:10px}
+.mat-spec-list small{font-size:9px;letter-spacing:.12em;color:#9da8bf}
+.mat-spec-list strong{font-size:12px;line-height:1.55;color:#f1f3fb}
+.mat-license-copy-row button{font-size:9px;padding:7px 10px}
+.mat-creator-link,.mat-creator-unavailable{font-size:10px}
+.mat-download-row{padding:16px 18px}
+.mat-download-row>div:first-child strong{font-size:14px}
+.mat-download-row>div:first-child small{font-size:11px;line-height:1.6;color:#aeb8cb}
+.mat-related-heading h3{font-size:21px;line-height:1.25}
+.mat-related-heading>span{font-size:9px}
+.mat-related-copy strong{font-size:13px;line-height:1.4}
+.mat-related-copy small{font-size:10px;color:#aab5ca}
+.mat-related-copy p{font-size:11px;line-height:1.55;color:#bac3d4;margin:2px 0 0}
+.mat-related-copy em{font-size:9px;letter-spacing:.08em}
+.mat-footer-line{font-size:9px}
+.mat-view-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}
+.mat-shape-switch{display:flex;flex-wrap:wrap;gap:7px}
+.mat-shape-switch button,.mat-light-controls button{padding:8px 11px;border:1px solid rgba(163,177,210,.2);border-radius:8px;background:#151a2a;color:#dbe2f2;font-size:11px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s}
+.mat-shape-switch button:hover,.mat-light-controls button:hover{border-color:rgba(165,140,255,.6);background:#20233a}
+.mat-shape-switch button.is-active,.mat-light-controls button.is-active{background:linear-gradient(135deg,rgba(115,83,190,.42),rgba(38,131,151,.24));border-color:rgba(171,148,255,.65);color:#fff}
+.mat-shape-switch .mat-apply-all{background:linear-gradient(120deg,rgba(30,143,153,.24),rgba(116,80,190,.3));border-color:rgba(83,203,210,.4);color:#c9fbff}
+.mat-light-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(148,166,204,.16);border-radius:9px;background:rgba(10,15,26,.65)}
+.mat-light-controls>span,.mat-light-controls label{font-size:10px;font-weight:800;letter-spacing:.08em;color:#aeb9ce}
+.mat-light-controls button{padding:6px 10px;font-size:10px}
+.mat-light-controls input[type=range]{width:100px;accent-color:#a78bfa;cursor:pointer}
+.mat-related-card.is-loading{pointer-events:none;opacity:.78;position:relative}
+.mat-related-card.is-loading:after{content:"";position:absolute;inset:0;border-radius:10px;background:rgba(5,8,17,.78);background-image:radial-gradient(circle,rgba(5,8,17,.2),rgba(5,8,17,.82));z-index:4}
+.mat-related-card.is-loading:before{content:"";position:absolute;z-index:5;left:50%;top:34%;width:28px;height:28px;margin:-14px;border:3px solid rgba(255,255,255,.2);border-top-color:#9ceeff;border-right-color:#b79aff;border-radius:50%;animation:mat-card-spin .75s linear infinite}
+@keyframes mat-card-spin{to{transform:rotate(360deg)}}
+@media(max-width:850px){.mat-light-controls{width:100%}.mat-light-controls input[type=range]{flex:1;min-width:80px}}
+@media(max-width:560px){.mat-title-row h2{font-size:25px}.mat-title-row p{font-size:12px}.mat-related-copy strong{font-size:12px}.mat-related-copy p{font-size:10px}.mat-shape-switch button{font-size:10px}.mat-view-controls{align-items:flex-start}}
