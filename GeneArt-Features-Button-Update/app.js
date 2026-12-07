@@ -464,25 +464,38 @@ function initMaterialViewer(asset) {
   const loadRealMap=(kind)=>new Promise((resolve,reject)=>{const url=realMaps&&realMaps[kind];if(!url){reject(new Error('Map not uploaded'));return;}if(loadedMaps[kind]){resolve(loadedMaps[kind]);return;}textureLoader.load(url,texture=>{texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=kind==='base'?THREE.SRGBColorSpace:THREE.NoColorSpace;loadedMaps[kind]=texture;resolve(texture);},undefined,reject);});
   const paint=kind=>new THREE.CanvasTexture(materialMapCanvas(kind));
   const clearMaterialMaps=()=>{['map','normalMap','roughnessMap','metalnessMap','aoMap','bumpMap'].forEach(key=>{if(material[key]){if(!Object.values(loadedMaps).includes(material[key]))material[key].dispose();material[key]=null;}});};
+  let mapRequestId=0;
   const applyMap=async kind=>{
+    if(!material)return;
+    const requestId=++mapRequestId;
     activeMap=kind;
-    clearMaterialMaps();
+    // Load the selected source before clearing the current material, so a slow
+    // image request never leaves the sphere blank or stuck on an old channel.
     const baseTexture=realMaps?await loadRealMap('base'):paint('base');
+    let selectedTexture=null;
+    if(realMaps&&kind==='roughness')selectedTexture=await loadRealMap('roughness');
+    else if(realMaps&&kind==='metallic')selectedTexture=await loadRealMap('metallic');
+    else if(realMaps&&kind==='ao')selectedTexture=await loadRealMap('ao');
+    else if(realMaps&&kind==='height')selectedTexture=await loadRealMap('height');
+    else if(!realMaps&&kind==='normal')selectedTexture=paint('normal');
+    else if(!realMaps&&kind==='roughness')selectedTexture=paint('roughness');
+    else if(!realMaps&&kind==='metallic')selectedTexture=paint('metallic');
+    if(requestId!==mapRequestId||!material)return;
+    clearMaterialMaps();
     material.map=baseTexture;
-    if(realMaps&&kind==='base'){} 
-    else if(realMaps&&kind==='roughness'){const packed=await loadRealMap('roughness');material.roughnessMap=packed;material.roughness=.85;}
-    else if(realMaps&&kind==='metallic'){const packed=await loadRealMap('metallic');material.metalnessMap=packed;material.metalness=.8;}
-    else if(realMaps&&kind==='ao'){material.aoMap=await loadRealMap('ao');material.aoMapIntensity=1.15;}
-    else if(realMaps&&kind==='height'){material.bumpMap=await loadRealMap('height');material.bumpScale=.065;}
-    else if(!realMaps&&kind==='normal'){material.normalMap=paint('normal');}
-    else if(!realMaps&&kind==='roughness'){material.roughnessMap=paint('roughness');}
-    else if(!realMaps&&kind==='metallic'){material.metalnessMap=paint('metallic');}
+    if(realMaps&&kind==='roughness'){material.roughnessMap=selectedTexture;material.roughness=.85;}
+    else if(realMaps&&kind==='metallic'){material.metalnessMap=selectedTexture;material.metalness=.8;}
+    else if(realMaps&&kind==='ao'){material.aoMap=selectedTexture;material.aoMapIntensity=1.15;}
+    else if(realMaps&&kind==='height'){material.bumpMap=selectedTexture;material.bumpScale=.065;}
+    else if(!realMaps&&kind==='normal')material.normalMap=selectedTexture;
+    else if(!realMaps&&kind==='roughness')material.roughnessMap=selectedTexture;
+    else if(!realMaps&&kind==='metallic')material.metalnessMap=selectedTexture;
     material.color.set('#ffffff');
     if(!realMaps){material.roughness=kind==='roughness'?.92:(kind==='metallic'?.22:.38);material.metalness=kind==='metallic'?.9:.28;}
     material.needsUpdate=true;
     const info=descriptions[kind],name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
     if(name)name.textContent=info[0];if(desc)desc.textContent=info[1];
-    $$('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{
+    $('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{
       const on=btn.dataset.materialMap===kind;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
     });
   };
@@ -549,12 +562,16 @@ function initMaterialViewer(asset) {
   };
   const start=async()=>{
     try{
-      if(!THREE)THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+      if(!THREE){
+        try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}
+        catch(firstError){THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js');}
+      }
+      if(!THREE||!THREE.WebGLRenderer||!THREE.TextureLoader)throw new Error('Three.js modules did not expose the required WebGL classes');
       textureLoader=new THREE.TextureLoader();
       boot();
     }catch(err){
       console.error('GeneArt could not load Three.js:',err);
-      if(loading){loading.textContent='3D engine could not load. Check your connection and refresh.';loading.classList.add('is-error');}
+      if(loading){loading.textContent='3D preview could not load. Please check your connection and refresh.';loading.classList.add('is-error');}
     }
   };
   stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId);});
@@ -566,7 +583,12 @@ function initMaterialViewer(asset) {
     if(copy){copyTextToClipboard(copy.dataset.copyLicense).then(()=>showToast('License type copied')).catch(()=>showToast('Could not copy license type'));return;}
     if(e.target.closest('[data-open-material-download]')){const dialog=$('[data-material-download-dialog]',root);if(dialog)dialog.hidden=false;return;}
     if(e.target.closest('[data-close-material-download]')){const dialog=$('[data-material-download-dialog]',root);if(dialog)dialog.hidden=true;return;}
-    const map=e.target.closest('[data-material-map]');if(map&&material)applyMap(map.dataset.materialMap);
+    const map=e.target.closest('[data-material-map]');
+    if(map){
+      if(!material){showToast('3D preview is still starting. Try again in a moment.');return;}
+      applyMap(map.dataset.materialMap).catch(err=>{console.error('Could not apply selected texture map:',err);showToast('This texture map could not be loaded.');});
+      return;
+    }
     const sh=e.target.closest('[data-material-shape]');if(sh&&material)setShape(sh.dataset.materialShape);
     if(e.target.closest('[data-material-apply-all]')&&material)applyAllMaps();
     const light=e.target.closest('[data-material-light]');
