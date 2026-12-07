@@ -2095,3 +2095,14 @@ body.about-open{overflow:hidden}
 @keyframes matOrbitFloat{0%{margin-top:-1.2%}100%{margin-top:1.2%}}
 @media(max-width:850px){.material-detail-page .mat-environment-controls{gap:6px}.material-detail-page .mat-environment-controls>span{width:100%}}
 @media(prefers-reduced-motion:reduce){.material-detail-page .mat-space-stars,.material-detail-page .mat-space-nebula,.material-detail-page .mat-space-orbit{animation:none!important}.material-detail-page .mat-space-grid{transition:none!important}}
+
+
+/* Material Lab inline resolution selector and GeneArt support popup */
+.mat-download-inline{display:flex;align-items:center;gap:9px}
+.mat-download-inline select{flex:1;min-width:0;min-height:42px;padding:0 12px;border:1px solid rgba(155,139,225,.34);border-radius:9px;background:#111626;color:#edf0ff;font-size:11px;outline:none}
+.mat-download-inline select:focus{border-color:#b58cff;box-shadow:0 0 0 3px rgba(160,105,255,.15)}
+.mat-download-inline select option{background:#111626;color:#edf0ff}
+.mat-download-status{margin:15px 0;padding:12px 13px;border:1px solid rgba(153,128,219,.2);border-radius:10px;background:rgba(126,91,190,.09);color:#c7cbe0;font-size:12px;line-height:1.6}
+.mat-support-continue{width:100%;margin-top:2px}
+.mat-support-continue:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
+@media(max-width:560px){.mat-download-inline{max-width:100%;min-width:0;flex-wrap:wrap}.mat-download-inline select,.mat-download-inline button{width:100%}}
