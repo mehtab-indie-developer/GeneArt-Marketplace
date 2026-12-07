@@ -118,7 +118,10 @@ const ASSETS = [
     format: 'Game resource package (example)', fileSize: 'Not supplied', compatibility: 'Windows · macOS (example)',
     platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }],
     license: 'Demo listing — license not yet assigned', tags: ['game', 'indie', 'starter', 'app'], featured: false, date: '2026-10-29', downloads: []
-  }
+  },
+  {id:'obsidian-alloy',name:'Obsidian Alloy Material',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/previews/aurora-materials.svg',description:'A dark metallic sample surface with subtle brushed reflections. Demo material entry for testing the interactive Material Lab.',format:'PBR texture set · Demo',fileSize:'Preview only',compatibility:'Blender · Unreal Engine · Unity (example)',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'Demo listing — license not yet assigned',creatorName:'GeneArt Demo',creatorUrl:'',tags:['metal','alloy','PBR','dark'],featured:false,date:'2026-12-07',downloads:[]},
+  {id:'prism-ceramic',name:'Prismatic Ceramic Material',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/previews/aurora-materials.svg',description:'A glossy ceramic sample with luminous color shifts and a smooth reflective finish. Demo material entry for testing the interactive Material Lab.',format:'PBR texture set · Demo',fileSize:'Preview only',compatibility:'Blender · Unreal Engine · Unity (example)',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'Demo listing — license not yet assigned',creatorName:'GeneArt Demo',creatorUrl:'',tags:['ceramic','glossy','PBR','iridescent'],featured:false,date:'2026-12-07',downloads:[]},
+  {id:'carbon-weave',name:'Carbon Weave Material',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/previews/aurora-materials.svg',description:'A woven carbon-fiber inspired sample with a patterned surface. Demo material entry for testing the interactive Material Lab.',format:'PBR texture set · Demo',fileSize:'Preview only',compatibility:'Blender · Unreal Engine · Unity (example)',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'Demo listing — license not yet assigned',creatorName:'GeneArt Demo',creatorUrl:'',tags:['carbon','weave','fiber','PBR'],featured:false,date:'2026-12-07',downloads:[]}
 ];
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -375,10 +378,10 @@ function showMaterialAsset(asset) {
       <span class="mat-map-thumb mat-map-${key}"></span><strong>${label}</strong><small>${key.toUpperCase()} MAP</small>
     </button>`).join('');
   const related = ASSETS.filter(item=>item.category==='Textures & Materials' && item.id!==asset.id);
-  const relatedMarkup = related.length ? related.map(item=>`
-    <button class="mat-related-card" type="button" data-open-asset="${escapeHTML(item.id)}">
-      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
-      <span><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.format)}</small></span><b>↗</b>
+  const relatedMarkup = related.length ? related.map((item,index)=>`
+    <button class="mat-related-card" type="button" data-open-asset="${escapeHTML(item.id)}" aria-label="Open ${escapeHTML(item.name)} in Material Lab">
+      <span class="mat-related-preview mat-related-preview-${index%3}" aria-hidden="true"></span>
+      <span class="mat-related-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.format)}</small><em>OPEN MATERIAL LAB ↗</em></span>
     </button>`).join('') : `
       <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art"></div><span><strong>More material studies</strong><small>Additional texture packs will appear here</small></span></div>
       <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art alt"></div><span><strong>Surface collection</strong><small>Coming with the next asset upload</small></span></div>
