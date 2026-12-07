@@ -433,7 +433,8 @@ function initMaterialViewer() {
   const canvas=$('[data-material-canvas]');
   const stage=$('[data-material-stage]');
   const loading=$('[data-material-loading]');
-  if(!canvas||!stage) return;
+  if(!canvas||!stage)return;
+  let THREE=window.THREE||null;
   const descriptions={
     base:['Base Color','Surface color and visual finish'],
     normal:['Normal','Surface direction and fine detail'],
@@ -442,25 +443,22 @@ function initMaterialViewer() {
     ao:['Ambient Occlusion','Contact shadows and surface depth'],
     height:['Height','Raised and recessed surface detail']
   };
-  let activeMap='base', shape='sphere', renderer, scene, camera, mesh, material, frame=0, dragging=false, lastX=0,lastY=0,rotX=-.2,rotY=.4;
+  let activeMap='base',shape='sphere',renderer,scene,camera,mesh,material,frame=0,dragging=false,lastX=0,lastY=0,rotX=-.2,rotY=.4,resizeObserver;
   const paint=kind=>new THREE.CanvasTexture(materialMapCanvas(kind));
   const applyMap=kind=>{
     activeMap=kind;
     const texture=paint(kind);
-    if(material.map) material.map.dispose();
-    if(material.normalMap) material.normalMap.dispose();
-    if(material.roughnessMap) material.roughnessMap.dispose();
-    if(material.metalnessMap) material.metalnessMap.dispose();
+    [material.map,material.normalMap,material.roughnessMap,material.metalnessMap].forEach(t=>{if(t)t.dispose();});
     material.map=null;material.normalMap=null;material.roughnessMap=null;material.metalnessMap=null;
-    if(kind==='normal'){material.normalMap=texture;material.map=paint('base');material.color.set('#ffffff');}
-    else if(kind==='roughness'){material.roughnessMap=texture;material.map=paint('base');material.color.set('#ffffff');}
-    else if(kind==='metallic'){material.metalnessMap=texture;material.map=paint('base');material.color.set('#ffffff');}
-    else {material.map=texture;material.color.set('#ffffff');}
+    if(kind==='normal'){material.normalMap=texture;material.map=paint('base');}
+    else if(kind==='roughness'){material.roughnessMap=texture;material.map=paint('base');}
+    else if(kind==='metallic'){material.metalnessMap=texture;material.map=paint('base');}
+    else material.map=texture;
+    material.color.set('#ffffff');
     material.roughness=kind==='roughness'?.92:(kind==='metallic'?.22:.38);
     material.metalness=kind==='metallic'?.9:.28;
     material.needsUpdate=true;
-    const info=descriptions[kind];
-    const name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
+    const info=descriptions[kind],name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
     if(name)name.textContent=info[0];if(desc)desc.textContent=info[1];
     $$('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{
       const on=btn.dataset.materialMap===kind;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
@@ -476,36 +474,50 @@ function initMaterialViewer() {
       const on=btn.dataset.materialShape===next;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
     });
   };
-  const start=()=>{
-    if(!window.THREE){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';s.onload=boot;s.onerror=()=>{if(loading)loading.textContent='3D preview could not load. Check your connection and refresh.';};document.head.appendChild(s);}
-    else boot();
-  };
   const boot=()=>{
-    if(!window.THREE||!canvas.isConnected)return;
+    if(!THREE||!canvas.isConnected)return;
     try{
-      scene=new THREE.Scene();scene.background=null;
+      scene=new THREE.Scene();
       camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,0,6.3);
-      renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+      renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+      renderer.outputColorSpace=THREE.SRGBColorSpace;
       scene.add(new THREE.HemisphereLight(0xb9d7ff,0x1c1533,2.0));
       const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(3,4,5);scene.add(key);
       const rim=new THREE.PointLight(0x8d59ff,34,12);rim.position.set(-3,1,2);scene.add(rim);
       const cyan=new THREE.PointLight(0x35cfff,24,10);cyan.position.set(2,-2,2);scene.add(cyan);
       material=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.38,metalness:.28});
-      setShape('sphere');applyMap('base');
+      setShape('sphere');applyMap(activeMap);
       const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
-      new ResizeObserver(resize).observe(stage);resize();
+      if('ResizeObserver'in window){resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);}
+      window.addEventListener('resize',resize,{passive:true});resize();
       if(loading)loading.remove();
       const animate=()=>{
-        if(!canvas.isConnected||!$('#modalBackdrop')||$('#modalBackdrop').hidden){cancelAnimationFrame(frame);return;}
-        if(!dragging){rotY+=.0032;}
-        mesh.rotation.x=rotX;mesh.rotation.y=rotY;
+        if(!canvas.isConnected||!$('#modalBackdrop')||$('#modalBackdrop').hidden){
+          cancelAnimationFrame(frame);if(resizeObserver)resizeObserver.disconnect();renderer.dispose();return;
+        }
+        if(!dragging)rotY+=.008;
+        if(mesh){mesh.rotation.x=rotX;mesh.rotation.y=rotY;}
         renderer.render(scene,camera);frame=requestAnimationFrame(animate);
-      };animate();
-    }catch(err){if(loading)loading.textContent='Your browser could not start the 3D preview.';}
+      };
+      animate();
+    }catch(err){
+      console.error('GeneArt Material Lab 3D preview failed:',err);
+      if(loading)loading.textContent='3D preview unavailable: '+(err&&err.message?err.message:'WebGL initialization failed');
+    }
+  };
+  const start=async()=>{
+    try{
+      if(!THREE)THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+      boot();
+    }catch(err){
+      console.error('GeneArt could not load Three.js:',err);
+      if(loading)loading.textContent='Could not load the 3D engine. Check your connection and refresh.';
+    }
   };
   stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId);});
   stage.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.009;rotX+=(e.clientY-lastY)*.009;lastX=e.clientX;lastY=e.clientY;});
-  const stop=()=>{dragging=false;};stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);
+  const stop=()=>{dragging=false;};stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);stage.addEventListener('lostpointercapture',stop);
   const root=stage.closest('.material-detail-page');
   root.addEventListener('click',e=>{
     const copy=e.target.closest('[data-copy-license]');
