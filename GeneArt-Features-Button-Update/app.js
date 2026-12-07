@@ -19,7 +19,12 @@ const CATEGORIES = [
   { name: 'VFX', image: 'assets/categories/vfx.webp', mark: 'FX' },
   { name: 'Animation', image: 'assets/categories/animation.webp', mark: 'AM' },
   { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' },
-
+{ 
+  name: '18+ Artwork',
+  image: 'assets/categories/18+ Neon Art Gallery Showcase.webp',
+  mark: '18+',
+  restricted: true
+},
 ];
 
 // Demo entries show how a finished listing will look. Add real URLs before publishing.
