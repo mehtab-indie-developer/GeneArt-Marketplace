@@ -381,7 +381,7 @@ function showMaterialAsset(asset) {
   const relatedMarkup = related.length ? related.map((item,index)=>`
     <button class="mat-related-card" type="button" data-open-asset="${escapeHTML(item.id)}" aria-label="Open ${escapeHTML(item.name)} in Material Lab">
       <span class="mat-related-preview mat-related-preview-${index%3}" aria-hidden="true"></span>
-      <span class="mat-related-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.format)}</small><em>OPEN MATERIAL LAB ↗</em></span>
+      <span class="mat-related-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.format)} · ${escapeHTML(item.price)}</small><p>${escapeHTML(item.description)}</p><em>OPEN MATERIAL LAB ↗</em></span>
     </button>`).join('') : `
       <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art"></div><span><strong>More material studies</strong><small>Additional texture packs will appear here</small></span></div>
       <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art alt"></div><span><strong>Surface collection</strong><small>Coming with the next asset upload</small></span></div>
@@ -898,7 +898,15 @@ function initEvents() {
     if (categoryButton) { chooseCategory(categoryButton.dataset.category); return; }
 
     const assetCardElement = event.target.closest('[data-open-asset]');
-    if (assetCardElement) { event.preventDefault(); showAsset(assetCardElement.dataset.openAsset); return; }
+    if (assetCardElement) {
+      event.preventDefault();
+      if(assetCardElement.classList.contains('is-loading'))return;
+      assetCardElement.classList.add('is-loading');
+      assetCardElement.setAttribute('aria-busy','true');
+      const openId=assetCardElement.dataset.openAsset;
+      window.setTimeout(()=>showAsset(openId),90);
+      return;
+    }
 
     const modalSave = event.target.closest('[data-modal-save]');
     if (modalSave) { const id = modalSave.dataset.modalSave; toggleSaved(id); showAsset(id); return; }
