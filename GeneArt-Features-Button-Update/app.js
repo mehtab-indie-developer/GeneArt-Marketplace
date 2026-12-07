@@ -647,11 +647,11 @@ function initMaterialViewer(asset) {
     if(environment){
       const mode=environment.dataset.materialEnvironmentChoice;
       stage.dataset.materialEnvironment=mode;
-      $('[data-material-environment-choice]',root).forEach(btn=>{const on=btn===environment;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});
+      $$('[data-material-environment-choice]',root).forEach(btn=>{const on=btn===environment;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});
       return;
     }
     const light=e.target.closest('[data-material-light]');
-    if(light){lightMode=light.dataset.materialLight;$('[data-material-light]',root).forEach(btn=>{const on=btn===light;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});const slider=$('[data-material-brightness]',root);setBrightness(slider?slider.value:100);}
+    if(light){lightMode=light.dataset.materialLight;$$('[data-material-light]',root).forEach(btn=>{const on=btn===light;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});const slider=$('[data-material-brightness]',root);setBrightness(slider?slider.value:100);}
     if(e.target.closest('[data-material-zoom-in]'))setZoom(zoom-.55);
     if(e.target.closest('[data-material-zoom-out]'))setZoom(zoom+.55);
     if(e.target.closest('[data-material-reset]')){rotX=-.2;rotY=.4;setZoom(6.3);setShape('sphere');}
