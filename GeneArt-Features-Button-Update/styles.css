@@ -2218,3 +2218,12 @@ html[data-site-theme="poison"]{background:#26320b!important}
   .category-card{animation:none!important}
   .category-card::after{animation:none!important}
 }
+.category-card-restricted {
+  cursor: not-allowed;
+  animation: categoryCardEnter .52s ease both;
+}
+
+.category-card-restricted:hover {
+  transform: none;
+  cursor: not-allowed;
+}
