@@ -355,8 +355,118 @@ function showSaved() {
   openModal(`<div class="modal-info"><div class="eyebrow">YOUR PERSONAL SHORTLIST</div><h2 id="modalTitle">Saved assets</h2><p>${savedAssets.length ? 'Your saved sample listings are collected here on this device.' : 'You have not saved any assets yet. Select the heart on an asset card to add one here.'}</p></div><div class="asset-grid saved-modal-grid">${savedAssets.map(assetCard).join('')}</div>`);
 }
 function showSupport() {
-  openModal(`<div class="modal-info"><div class="eyebrow">GENEART / COMMUNITY</div><h2 id="modalTitle">Support the GeneArt project.</h2><p>Thank you for supporting the continued development of GeneArt and its digital marketplace.</p><div class="support-modal-grid"><a class="support-link" href="https://buymeacoffee.com/zgenenetworkstudio" target="_blank" rel="noopener noreferrer"><strong>Buy Me a Coffee ↗</strong><small>Project support</small></a><a class="support-link" href="https://ko-fi.com/zgenenetwork" target="_blank" rel="noopener noreferrer"><strong>Ko-fi ↗</strong><small>Project support</small></a><a class="support-link" href="https://www.patreon.com/cw/ZGeneNetworkStudio" target="_blank" rel="noopener noreferrer"><strong>Patreon ↗</strong><small>Membership page</small></a></div></div>`);
+  openModal(`<div class="support-popup">
+
+    <div class="support-popup-scene" aria-hidden="true">
+      <span class="support-orb support-orb-one"></span>
+      <span class="support-orb support-orb-two"></span>
+      <span class="support-orbit support-orbit-one"></span>
+      <span class="support-orbit support-orbit-two"></span>
+      <span class="support-grid-lines"></span>
+      <span class="support-particle support-particle-one"></span>
+      <span class="support-particle support-particle-two"></span>
+      <span class="support-particle support-particle-three"></span>
+    </div>
+
+    <div class="support-popup-content">
+
+      <div class="support-popup-topline">
+        <div class="support-popup-brand">
+          <span class="support-popup-mark">GA</span>
+          <span>
+            <strong>GENEART</strong>
+            <small>COMMUNITY / SUPPORT CENTER</small>
+          </span>
+        </div>
+
+        <span class="support-live-status">
+          <i></i> SUPPORT CHANNELS OPEN
+        </span>
+      </div>
+
+      <div class="support-popup-heading">
+        <div class="support-kicker">
+          BACK THE CREATIVE FRONTIER
+        </div>
+
+        <h2 id="modalTitle">
+          POWER THE <em>NEXT WAVE.</em>
+        </h2>
+
+        <p>
+          Help us keep building a place for digital artists,
+          makers and imaginative projects. Your support
+          helps GeneArt grow.
+        </p>
+      </div>
+
+      <div class="support-energy-divider">
+        <span></span>
+      </div>
+
+      <div class="support-options-heading">
+        <span>01 / CHOOSE YOUR SUPPORT CHANNEL</span>
+        <span>EXTERNAL SUPPORT LINKS</span>
+      </div>
+
+      <div class="support-modal-grid">
+
+        <a class="support-link support-link-coffee"
+           href="https://buymeacoffee.com/zgenenetworkstudio"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <span class="support-link-icon">☕</span>
+
+          <span class="support-link-copy">
+            <strong>BUY ME A COFFEE</strong>
+            <small>Give the project a boost</small>
+          </span>
+
+          <span class="support-link-arrow">↗</span>
+        </a>
+
+        <a class="support-link support-link-kofi"
+           href="https://ko-fi.com/zgenenetwork"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <span class="support-link-icon">✦</span>
+
+          <span class="support-link-copy">
+            <strong>SUPPORT ON KO-FI</strong>
+            <small>Back independent creativity</small>
+          </span>
+
+          <span class="support-link-arrow">↗</span>
+        </a>
+
+        <a class="support-link support-link-patreon"
+           href="https://www.patreon.com/cw/ZGeneNetworkStudio"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <span class="support-link-icon">◈</span>
+
+          <span class="support-link-copy">
+            <strong>JOIN ON PATREON</strong>
+            <small>Support the long journey</small>
+          </span>
+
+          <span class="support-link-arrow">↗</span>
+        </a>
+
+      </div>
+
+      <div class="support-popup-footer">
+        <span>✧ BUILT FOR DIGITAL CREATIVITY</span>
+        <span>GENEART / THANK YOU</span>
+      </div>
+
+    </div>
+  </div>`);
 }
+
 function showFeatures() {
   const featureItems = [
     { name: 'Animato', detail: '3D Character Animation', image: 'assets/features/cards/animato.webp', number: '01' },
