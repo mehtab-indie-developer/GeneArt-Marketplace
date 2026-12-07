@@ -122,7 +122,7 @@ const ASSETS = [
   {id:'obsidian-alloy',name:'Obsidian Alloy Material',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/previews/aurora-materials.svg',description:'A dark metallic sample surface with subtle brushed reflections. Demo material entry for testing the interactive Material Lab.',format:'PBR texture set · Demo',fileSize:'Preview only',compatibility:'Blender · Unreal Engine · Unity (example)',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'Demo listing — license not yet assigned',creatorName:'GeneArt Demo',creatorUrl:'',tags:['metal','alloy','PBR','dark'],featured:false,date:'2026-12-07',downloads:[]},
   {id:'prism-ceramic',name:'Prismatic Ceramic Material',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/previews/aurora-materials.svg',description:'A glossy ceramic sample with luminous color shifts and a smooth reflective finish. Demo material entry for testing the interactive Material Lab.',format:'PBR texture set · Demo',fileSize:'Preview only',compatibility:'Blender · Unreal Engine · Unity (example)',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'Demo listing — license not yet assigned',creatorName:'GeneArt Demo',creatorUrl:'',tags:['ceramic','glossy','PBR','iridescent'],featured:false,date:'2026-12-07',downloads:[]},
   {id:'carbon-weave',name:'Carbon Weave Material',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/previews/aurora-materials.svg',description:'A woven carbon-fiber inspired sample with a patterned surface. Demo material entry for testing the interactive Material Lab.',format:'PBR texture set · Demo',fileSize:'Preview only',compatibility:'Blender · Unreal Engine · Unity (example)',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'Demo listing — license not yet assigned',creatorName:'GeneArt Demo',creatorUrl:'',tags:['carbon','weave','fiber','PBR'],featured:false,date:'2026-12-07',downloads:[]},
-  {id:'clean-asphalt',name:'Clean Asphalt',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/previews/aurora-materials.svg',description:'Clean Asphalt is a PBR surface texture set. The listing will provide separate 1K and 2K ZIP packages. Preview imagery and the actual downloadable ZIP files will be connected after the texture maps are uploaded.',format:'PBR texture set · ZIP',fileSize:'1K ZIP + 2K ZIP',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'License to be specified by creator',creatorName:'Creator details pending',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:''},{label:'2K',size:'2048 × 2048',url:''}],tags:['asphalt','road','concrete','PBR'],featured:true,date:'2026-12-07',downloads:[]}
+  {id:'clean-asphalt',name:'Clean Asphalt',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_diff_1k.webp',materialMaps:{base:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_diff_1k.webp',roughness:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_arm_1k.webp',metallic:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_arm_1k.webp',ao:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_ao_1k.webp',height:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_disp_1k.webp'},description:'Clean Asphalt PBR surface material. Inspect the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab preview.',format:'PBR texture set · ZIP',fileSize:'1K maps uploaded · 2K package pending',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'License to be specified by creator',creatorName:'Creator details pending',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:''},{label:'2K',size:'2048 × 2048',url:''}],tags:['asphalt','road','concrete','PBR'],featured:true,date:'2026-12-07',downloads:[]}
 ];
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -374,10 +374,10 @@ function showMaterialAsset(asset) {
     ['base','Base Color'],['normal','Normal'],['roughness','Roughness'],
     ['metallic','Metallic'],['ao','Ambient Occlusion'],['height','Height']
   ];
-  const channelButtons = channels.map(([key,label],index)=>`
-    <button class="mat-map-card ${index===0?'is-active':''}" type="button" data-material-map="${key}" aria-pressed="${index===0}">
-      <span class="mat-map-thumb mat-map-${key}"></span><strong>${label}</strong><small>${key.toUpperCase()} MAP</small>
-    </button>`).join('');
+  const channelButtons = channels.map(([key,label],index)=>{const mapSrc=asset.materialMaps&&asset.materialMaps[key];const missing=asset.materialMaps&&!mapSrc;return `
+    <button class="mat-map-card ${index===0?'is-active':''}" type="button" data-material-map="${key}" aria-pressed="${index===0}" ${missing?'disabled title="This map was not included in the uploaded preview set"':''}>
+      ${mapSrc?`<img class="mat-map-thumb mat-map-image" src="${escapeHTML(mapSrc)}" alt="${escapeHTML(label)} texture map" loading="lazy">`:`<span class="mat-map-thumb mat-map-${key}"></span>`}<strong>${label}</strong><small>${missing?'NOT UPLOADED':key.toUpperCase()+' MAP'}</small>
+    </button>`;}).join('');
   const related = ASSETS.filter(item=>item.category==='Textures & Materials' && item.id!==asset.id);
   const relatedMarkup = related.length ? related.map((item,index)=>`
     <button class="mat-related-card" type="button" data-open-asset="${escapeHTML(item.id)}" aria-label="Open ${escapeHTML(item.name)} in Material Lab">
@@ -440,9 +440,9 @@ function showMaterialAsset(asset) {
     </div>`);
   const panel=$('.modal-panel');
   if(panel) panel.classList.add('material-viewer-panel');
-  initMaterialViewer();
+  initMaterialViewer(asset);
 }
-function initMaterialViewer() {
+function initMaterialViewer(asset) {
   const canvas=$('[data-material-canvas]');
   const stage=$('[data-material-stage]');
   const loading=$('[data-material-loading]');
@@ -457,19 +457,27 @@ function initMaterialViewer() {
     height:['Height','Raised and recessed surface detail']
   };
   let activeMap='base',shape='sphere',renderer,scene,camera,mesh,material,frame=0,dragging=false,lastX=0,lastY=0,rotX=-.2,rotY=.4,resizeObserver,hemisphere,keyLight,rimLight,cyanLight,brightness=1,lightMode='bright';
+  const textureLoader=new THREE.TextureLoader();
+  const realMaps=asset&&asset.materialMaps?asset.materialMaps:null;
+  const loadedMaps={};
+  const loadRealMap=(kind)=>new Promise((resolve,reject)=>{const url=realMaps&&realMaps[kind];if(!url){reject(new Error('Map not uploaded'));return;}if(loadedMaps[kind]){resolve(loadedMaps[kind]);return;}textureLoader.load(url,texture=>{texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=kind==='base'?THREE.SRGBColorSpace:THREE.NoColorSpace;loadedMaps[kind]=texture;resolve(texture);},undefined,reject);});
   const paint=kind=>new THREE.CanvasTexture(materialMapCanvas(kind));
-  const applyMap=kind=>{
+  const clearMaterialMaps=()=>{['map','normalMap','roughnessMap','metalnessMap','aoMap','bumpMap'].forEach(key=>{if(material[key]){if(!Object.values(loadedMaps).includes(material[key]))material[key].dispose();material[key]=null;}});};
+  const applyMap=async kind=>{
     activeMap=kind;
-    const texture=paint(kind);
-    [material.map,material.normalMap,material.roughnessMap,material.metalnessMap,material.bumpMap].forEach(t=>{if(t)t.dispose();});
-    material.map=null;material.normalMap=null;material.roughnessMap=null;material.metalnessMap=null;material.bumpMap=null;
-    if(kind==='normal'){material.normalMap=texture;material.map=paint('base');}
-    else if(kind==='roughness'){material.roughnessMap=texture;material.map=paint('base');}
-    else if(kind==='metallic'){material.metalnessMap=texture;material.map=paint('base');}
-    else material.map=texture;
+    clearMaterialMaps();
+    const baseTexture=realMaps?await loadRealMap('base').catch(()=>paint('base')):paint('base');
+    material.map=baseTexture;
+    if(realMaps&&kind==='base'){} 
+    else if(realMaps&&kind==='roughness'){const packed=await loadRealMap('roughness');material.roughnessMap=packed;material.roughness=.85;}
+    else if(realMaps&&kind==='metallic'){const packed=await loadRealMap('metallic');material.metalnessMap=packed;material.metalness=.8;}
+    else if(realMaps&&kind==='ao'){material.aoMap=await loadRealMap('ao');material.aoMapIntensity=1.15;}
+    else if(realMaps&&kind==='height'){material.bumpMap=await loadRealMap('height');material.bumpScale=.065;}
+    else if(!realMaps&&kind==='normal'){material.normalMap=paint('normal');}
+    else if(!realMaps&&kind==='roughness'){material.roughnessMap=paint('roughness');}
+    else if(!realMaps&&kind==='metallic'){material.metalnessMap=paint('metallic');}
     material.color.set('#ffffff');
-    material.roughness=kind==='roughness'?.92:(kind==='metallic'?.22:.38);
-    material.metalness=kind==='metallic'?.9:.28;
+    if(!realMaps){material.roughness=kind==='roughness'?.92:(kind==='metallic'?.22:.38);material.metalness=kind==='metallic'?.9:.28;}
     material.needsUpdate=true;
     const info=descriptions[kind],name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
     if(name)name.textContent=info[0];if(desc)desc.textContent=info[1];
@@ -477,11 +485,10 @@ function initMaterialViewer() {
       const on=btn.dataset.materialMap===kind;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
     });
   };
-  const applyAllMaps=()=>{
-    const base=paint('base'),normal=paint('normal'),rough=paint('roughness'),metal=paint('metallic'),height=paint('height');
-    [material.map,material.normalMap,material.roughnessMap,material.metalnessMap,material.bumpMap].forEach(t=>{if(t)t.dispose();});
-    material.map=base;material.normalMap=normal;material.roughnessMap=rough;material.metalnessMap=metal;material.bumpMap=height;material.bumpScale=.075;
-    material.color.set('#ffffff');material.roughness=.42;material.metalness=.45;material.needsUpdate=true;activeMap='all';
+  const applyAllMaps=async()=>{
+    if(realMaps){clearMaterialMaps();material.map=await loadRealMap('base').catch(()=>paint('base'));material.roughnessMap=await loadRealMap('roughness').catch(()=>null);material.metalnessMap=await loadRealMap('metallic').catch(()=>null);material.aoMap=await loadRealMap('ao').catch(()=>null);material.bumpMap=await loadRealMap('height').catch(()=>null);material.bumpScale=.065;material.aoMapIntensity=1.15;material.roughness=.82;material.metalness=.35;}
+    else{const base=paint('base'),normal=paint('normal'),rough=paint('roughness'),metal=paint('metallic'),height=paint('height');clearMaterialMaps();material.map=base;material.normalMap=normal;material.roughnessMap=rough;material.metalnessMap=metal;material.bumpMap=height;material.bumpScale=.075;material.roughness=.42;material.metalness=.45;}
+    material.color.set('#ffffff');material.needsUpdate=true;activeMap='all';
     $('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{btn.classList.remove('is-active');btn.setAttribute('aria-pressed','false');});
     const name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
     if(name)name.textContent='All texture maps';if(desc)desc.textContent='Base color, normal, roughness, metallic and height applied together';
@@ -498,6 +505,7 @@ function initMaterialViewer() {
   const setShape=next=>{
     shape=next;
     const geometry=next==='cube'?new THREE.BoxGeometry(2.15,2.15,2.15,5,5,5):new THREE.SphereGeometry(1.42,96,96);
+    if(geometry.attributes.uv)geometry.setAttribute('uv2',geometry.attributes.uv.clone());
     if(mesh){mesh.geometry.dispose();scene.remove(mesh);}
     mesh=new THREE.Mesh(geometry,material);scene.add(mesh);
     const label=$('[data-material-shape-label]');if(label)label.textContent=next.toUpperCase()+' / PBR';
@@ -518,7 +526,7 @@ function initMaterialViewer() {
       rimLight=new THREE.PointLight(0x8d59ff,23,12);rimLight.position.set(-3,1,2);scene.add(rimLight);
       cyanLight=new THREE.PointLight(0x35cfff,17,10);cyanLight.position.set(2,-2,2);scene.add(cyanLight);
       material=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.38,metalness:.28});
-      setShape('sphere');applyMap(activeMap);setBrightness(100);
+      setShape('sphere');applyMap(activeMap).catch(err=>console.warn('Texture map could not be loaded:',err));setBrightness(100);
       const brightnessInput=$('[data-material-brightness]',root);if(brightnessInput)brightnessInput.addEventListener('input',e=>setBrightness(e.target.value));
       const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
       if('ResizeObserver'in window){resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);}
