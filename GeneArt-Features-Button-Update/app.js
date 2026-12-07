@@ -21,7 +21,7 @@ const CATEGORIES = [
   { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' },
 { 
   name: '18+ Artwork',
-  image: 'assets/categories/art.webp',
+  image: 'assets/categories/18+ Neon Art Gallery Showcase.webp',
   mark: '18+',
   restricted: true
 },
