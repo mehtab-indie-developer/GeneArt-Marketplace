@@ -408,6 +408,9 @@ function showMaterialAsset(asset) {
             <div class="mat-shape-switch" role="group" aria-label="Preview shape">
               <button class="is-active" type="button" data-material-shape="sphere" aria-pressed="true">◉ Sphere</button>
               <button type="button" data-material-shape="cube" aria-pressed="false">◇ Cube</button>
+              <button type="button" data-material-zoom-out aria-label="Zoom out">−</button>
+              <button type="button" data-material-zoom-in aria-label="Zoom in">＋</button>
+              <span class="mat-zoom-value" data-material-zoom-value>100%</span>
               <button type="button" data-material-reset>↺ Reset</button>
               <button class="mat-apply-all" type="button" data-material-apply-all>＋ Apply all maps</button>
             </div>
@@ -463,7 +466,7 @@ function initMaterialViewer(asset) {
     ao:['Ambient Occlusion','Contact shadows and surface depth'],
     height:['Height','Raised and recessed surface detail']
   };
-  let activeMap='base',shape='sphere',renderer,scene,camera,mesh,material,frame=0,dragging=false,lastX=0,lastY=0,rotX=-.2,rotY=.4,resizeObserver,hemisphere,keyLight,rimLight,cyanLight,fillLight,brightness=1,lightMode='studio';
+  let activeMap='base',shape='sphere',renderer,scene,camera,mesh,material,frame=0,dragging=false,lastX=0,lastY=0,rotX=-.2,rotY=.4,resizeObserver,hemisphere,keyLight,rimLight,cyanLight,fillLight,brightness=1,lightMode='studio',zoom=6.3;
   let textureLoader=null;
   const realMaps=asset&&asset.materialMaps?asset.materialMaps:null;
   const loadedMaps={};
@@ -541,6 +544,12 @@ function initMaterialViewer(asset) {
     if(cyanLight){cyanLight.intensity=22*level;cyanLight.color.set(preset.fill);}
     if(fillLight)fillLight.intensity=13*level;
   };
+  const setZoom=next=>{
+    zoom=Math.max(3.25,Math.min(10.5,Number(next)||6.3));
+    if(camera){camera.position.z=zoom;camera.updateProjectionMatrix();}
+    const readout=$('[data-material-zoom-value]',root);
+    if(readout)readout.textContent=Math.round((6.3/zoom)*100)+'%';
+  };
   const setShape=next=>{
     shape=next;
     const geometry=next==='cube'?new THREE.BoxGeometry(2.15,2.15,2.15,5,5,5):new THREE.SphereGeometry(1.42,96,96);
@@ -600,6 +609,11 @@ function initMaterialViewer(asset) {
       if(loading){loading.textContent='3D preview could not load. Please check your connection and refresh.';loading.classList.add('is-error');}
     }
   };
+  stage.addEventListener('wheel',e=>{
+    if(!camera)return;
+    e.preventDefault();
+    setZoom(zoom+(e.deltaY>0?.38:-.38));
+  },{passive:false});
   stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId);});
   stage.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.009;rotX+=(e.clientY-lastY)*.009;lastX=e.clientX;lastY=e.clientY;});
   const stop=()=>{dragging=false;};stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);stage.addEventListener('lostpointercapture',stop);
@@ -622,7 +636,9 @@ function initMaterialViewer(asset) {
     if(e.target.closest('[data-material-apply-all]')&&material)applyAllMaps();
     const light=e.target.closest('[data-material-light]');
     if(light){lightMode=light.dataset.materialLight;$('[data-material-light]',root).forEach(btn=>{const on=btn===light;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});const slider=$('[data-material-brightness]',root);setBrightness(slider?slider.value:100);}
-    if(e.target.closest('[data-material-reset]')){rotX=-.2;rotY=.4;setShape('sphere');}
+    if(e.target.closest('[data-material-zoom-in]'))setZoom(zoom-.55);
+    if(e.target.closest('[data-material-zoom-out]'))setZoom(zoom+.55);
+    if(e.target.closest('[data-material-reset]')){rotX=-.2;rotY=.4;setZoom(6.3);setShape('sphere');}
   });
   start();
 }
