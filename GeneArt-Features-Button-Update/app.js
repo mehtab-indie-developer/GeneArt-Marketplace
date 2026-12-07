@@ -18,7 +18,9 @@ const CATEGORIES = [
   { name: 'Sound', image: 'assets/categories/sound.webp', mark: 'SO' },
   { name: 'VFX', image: 'assets/categories/vfx.webp', mark: 'FX' },
   { name: 'Animation', image: 'assets/categories/animation.webp', mark: 'AM' },
-  { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' }
+  { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' },
+  { name: 'Paintings & Illustrations', image: 'assets/categories/art.webp', mark: 'PI' },
+  { name: '3D Sculptures & Digital Art', image: 'assets/categories/3d-models.webp', mark: 'SD' }
 ];
 
 // Demo entries show how a finished listing will look. Add real URLs before publishing.
