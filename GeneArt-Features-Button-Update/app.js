@@ -173,15 +173,21 @@ function hideLoader() {
 }
 
 /* Soft interface audio is synthesized locally; no audio files or autoplay are used. */
-function getAudioContext() {
-  if (!state.soundEnabled) return null;
+function unlockAudioFromGesture() {
+  if (!state.soundEnabled) return Promise.resolve(null);
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) return null;
+  if (!AudioContextClass) return Promise.resolve(null);
   try {
     if (!audioContext) audioContext = new AudioContextClass();
-    if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
-    return audioContext;
-  } catch (_) { return null; }
+    if (audioContext.state === 'suspended') {
+      return audioContext.resume().then(() => audioContext).catch(() => null);
+    }
+    return Promise.resolve(audioContext);
+  } catch (_) { return Promise.resolve(null); }
+}
+function getAudioContext() {
+  if (!state.soundEnabled || !audioContext || audioContext.state !== 'running') return null;
+  return audioContext;
 }
 function playInterfaceSound(kind = 'click') {
   const context = getAudioContext();
@@ -536,24 +542,36 @@ function closeAbout() {
 function initSound() {
   updateSoundButton();
   const soundToggle = $('#soundToggle');
+
   if (soundToggle) {
     soundToggle.addEventListener('click', () => {
       state.soundEnabled = !state.soundEnabled;
       try { window.localStorage.setItem(SOUND_KEY, state.soundEnabled ? 'on' : 'off'); } catch (_) {}
       updateSoundButton();
-      if (state.soundEnabled) playInterfaceSound('open');
+
+      if (state.soundEnabled) {
+        unlockAudioFromGesture().then(context => {
+          if (context) playInterfaceSound('open');
+        });
+      }
       showToast(state.soundEnabled ? 'Interface sounds enabled' : 'Interface sounds muted');
     });
   }
+
   document.addEventListener('click', event => {
     if (!state.soundEnabled || event.target.closest('#soundToggle')) return;
     const interactive = event.target.closest('button, a, .asset-card, .category-card, select');
     if (!interactive) return;
-    playInterfaceSound(interactive.matches('.asset-card, .category-card, [data-open-asset]') ? 'open' : 'click');
+
+    unlockAudioFromGesture().then(context => {
+      if (!context) return;
+      playInterfaceSound(interactive.matches('.asset-card, .category-card, [data-open-asset]') ? 'open' : 'click');
+    });
   }, true);
+
   window.addEventListener('scroll', () => {
     const now = performance.now();
-    if (!state.soundEnabled || now - lastScrollSound < 850 || window.scrollY < 80) return;
+    if (!state.soundEnabled || !audioContext || audioContext.state !== 'running' || now - lastScrollSound < 850 || window.scrollY < 80) return;
     lastScrollSound = now;
     playInterfaceSound('scroll');
   }, { passive: true });
