@@ -1873,3 +1873,18 @@ body.about-open{overflow:hidden}
 .mat-creator-unavailable{color:#77839c;font-size:8px}
 .mat-map-card,.mat-shape-switch button,.mat-related-card{cursor:pointer}
 .mat-three-canvas{pointer-events:auto}
+
+
+/* Material Lab related examples: square clickable previews */
+.mat-related-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:10px;min-width:0;cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.mat-related-card:hover{transform:translateY(-3px);border-color:rgba(157,130,255,.48);box-shadow:0 12px 28px rgba(0,0,0,.24),0 0 20px rgba(120,91,210,.1)}
+.mat-related-preview{display:block;width:100%;aspect-ratio:1/1;flex:0 0 auto;border-radius:7px;overflow:hidden;background-color:#151a2a;background-size:cover;position:relative}
+.mat-related-preview:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 34%,rgba(0,0,0,.24));mix-blend-mode:screen;pointer-events:none}
+.mat-related-preview-0{background-image:repeating-linear-gradient(115deg,transparent 0 7px,rgba(220,235,255,.18) 8px 10px,transparent 11px 17px),radial-gradient(ellipse at 35% 28%,#9aabc4,#353d55 38%,#080d19 78%)}
+.mat-related-preview-1{background-image:radial-gradient(ellipse at 28% 25%,rgba(255,255,255,.9),transparent 18%),linear-gradient(135deg,#2b174f,#6b4ca3 42%,#27a8ad 68%,#101728)}
+.mat-related-preview-2{background-image:repeating-linear-gradient(45deg,#252d3d 0 4px,#080c15 4px 8px),repeating-linear-gradient(-45deg,transparent 0 5px,rgba(100,210,225,.4) 5px 7px)}
+.mat-related-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;width:100%}
+.mat-related-copy strong{font-size:9px;line-height:1.4}
+.mat-related-copy small{font-size:7px;color:#8792a8}
+.mat-related-copy em{font-size:7px;font-style:normal;font-weight:850;letter-spacing:.1em;color:#9edff3;margin-top:3px}
+.mat-three-canvas{touch-action:none}
