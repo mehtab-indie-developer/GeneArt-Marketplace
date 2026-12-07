@@ -398,7 +398,8 @@ function showMaterialAsset(asset) {
       <section class="mat-workspace">
         <div class="mat-viewer-panel">
           <div class="mat-viewer-head"><span><i></i> LIVE MATERIAL VIEWPORT</span><span class="mat-viewer-hint">DRAG TO ROTATE</span></div>
-          <div class="mat-stage" data-material-stage>
+          <div class="mat-stage" data-material-stage data-material-environment="space">
+            <div class="mat-space-scene" aria-hidden="true"><div class="mat-space-stars"></div><div class="mat-space-nebula"></div><div class="mat-space-grid"></div><div class="mat-space-orbit mat-space-orbit-a"></div><div class="mat-space-orbit mat-space-orbit-b"></div></div>
             <div class="mat-stage-glow"></div>
             <canvas class="mat-three-canvas" data-material-canvas aria-label="Interactive 3D material preview"></canvas>
             <div class="mat-stage-loading" data-material-loading><span></span> Preparing 3D material preview…</div>
@@ -424,7 +425,15 @@ function showMaterialAsset(asset) {
               <label for="mat-light-range">Brightness</label>
               <input id="mat-light-range" data-material-brightness type="range" min="25" max="160" value="100" aria-label="Preview brightness">
             </div>
-            <span class="mat-drag-tip">Drag to rotate · adjust lighting to inspect the finish</span>
+            <div class="mat-environment-controls" role="group" aria-label="Preview environment">
+              <span>ENVIRONMENT</span>
+              <button class="is-active" type="button" data-material-environment-choice="space" aria-pressed="true"><i class="mat-env-icon mat-env-space"></i>Deep Space</button>
+              <button type="button" data-material-environment-choice="grid" aria-pressed="false"><i class="mat-env-icon mat-env-grid"></i>Sci-Fi Grid</button>
+              <button type="button" data-material-environment-choice="nebula" aria-pressed="false"><i class="mat-env-icon mat-env-nebula"></i>Nebula</button>
+              <button type="button" data-material-environment-choice="cyber" aria-pressed="false"><i class="mat-env-icon mat-env-cyber"></i>Cyber Lab</button>
+              <button type="button" data-material-environment-choice="holo" aria-pressed="false"><i class="mat-env-icon mat-env-holo"></i>Holographic</button>
+            </div>
+            <span class="mat-drag-tip">Drag to rotate · adjust lighting and environment to inspect the finish</span>
           </div>
         </div>
         <aside class="mat-maps-panel">
@@ -634,6 +643,13 @@ function initMaterialViewer(asset) {
     }
     const sh=e.target.closest('[data-material-shape]');if(sh&&material)setShape(sh.dataset.materialShape);
     if(e.target.closest('[data-material-apply-all]')&&material)applyAllMaps();
+    const environment=e.target.closest('[data-material-environment-choice]');
+    if(environment){
+      const mode=environment.dataset.materialEnvironmentChoice;
+      stage.dataset.materialEnvironment=mode;
+      $('[data-material-environment-choice]',root).forEach(btn=>{const on=btn===environment;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});
+      return;
+    }
     const light=e.target.closest('[data-material-light]');
     if(light){lightMode=light.dataset.materialLight;$('[data-material-light]',root).forEach(btn=>{const on=btn===light;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});const slider=$('[data-material-brightness]',root);setBrightness(slider?slider.value:100);}
     if(e.target.closest('[data-material-zoom-in]'))setZoom(zoom-.55);
