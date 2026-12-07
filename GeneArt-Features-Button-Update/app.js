@@ -318,6 +318,9 @@ function closeModal() {
   const backdrop = $('#modalBackdrop');
   if (!backdrop || backdrop.hidden) return;
   backdrop.hidden = true;
+  $$('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item=>{
+    item.classList.remove('is-loading');item.removeAttribute('aria-busy');
+  });
   const panel = $('.modal-panel');
   if (panel) panel.classList.remove('features-modal-panel');
   document.body.classList.remove('modal-open');
@@ -411,7 +414,10 @@ function showMaterialAsset(asset) {
             <div class="mat-light-controls">
               <span>LIGHTING</span>
               <button type="button" data-material-light="dark" aria-pressed="false">Dark</button>
-              <button class="is-active" type="button" data-material-light="bright" aria-pressed="true">Bright</button>
+              <button type="button" data-material-light="bright" aria-pressed="false">Bright</button>
+              <button class="is-active" type="button" data-material-light="studio" aria-pressed="true">Studio</button>
+              <button type="button" data-material-light="warm" aria-pressed="false">Warm</button>
+              <button type="button" data-material-light="cool" aria-pressed="false">Cool</button>
               <label for="mat-light-range">Brightness</label>
               <input id="mat-light-range" data-material-brightness type="range" min="25" max="160" value="100" aria-label="Preview brightness">
             </div>
@@ -457,11 +463,22 @@ function initMaterialViewer(asset) {
     ao:['Ambient Occlusion','Contact shadows and surface depth'],
     height:['Height','Raised and recessed surface detail']
   };
-  let activeMap='base',shape='sphere',renderer,scene,camera,mesh,material,frame=0,dragging=false,lastX=0,lastY=0,rotX=-.2,rotY=.4,resizeObserver,hemisphere,keyLight,rimLight,cyanLight,brightness=1,lightMode='bright';
+  let activeMap='base',shape='sphere',renderer,scene,camera,mesh,material,frame=0,dragging=false,lastX=0,lastY=0,rotX=-.2,rotY=.4,resizeObserver,hemisphere,keyLight,rimLight,cyanLight,fillLight,brightness=1,lightMode='studio';
   let textureLoader=null;
   const realMaps=asset&&asset.materialMaps?asset.materialMaps:null;
   const loadedMaps={};
-  const loadRealMap=(kind)=>new Promise((resolve,reject)=>{const url=realMaps&&realMaps[kind];if(!url){reject(new Error('Map not uploaded'));return;}if(loadedMaps[kind]){resolve(loadedMaps[kind]);return;}textureLoader.load(url,texture=>{texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=kind==='base'?THREE.SRGBColorSpace:THREE.NoColorSpace;loadedMaps[kind]=texture;resolve(texture);},undefined,reject);});
+  const loadRealMap=(kind)=>new Promise((resolve,reject)=>{
+    const source=realMaps&&realMaps[kind];
+    if(!source){reject(new Error('No uploaded file is assigned to the '+kind+' channel.'));return;}
+    if(loadedMaps[kind]){resolve(loadedMaps[kind]);return;}
+    let url;
+    try{url=new URL(source,document.baseURI).href;}catch(_){reject(new Error('Invalid texture URL for '+kind+': '+source));return;}
+    textureLoader.load(url,texture=>{
+      texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+      texture.colorSpace=kind==='base'?THREE.SRGBColorSpace:THREE.NoColorSpace;
+      loadedMaps[kind]=texture;resolve(texture);
+    },undefined,error=>reject(new Error('Could not load '+kind+' texture at '+url)));
+  });
   const paint=kind=>new THREE.CanvasTexture(materialMapCanvas(kind));
   const clearMaterialMaps=()=>{['map','normalMap','roughnessMap','metalnessMap','aoMap','bumpMap'].forEach(key=>{if(material[key]){if(!Object.values(loadedMaps).includes(material[key]))material[key].dispose();material[key]=null;}});};
   let mapRequestId=0;
@@ -510,11 +527,19 @@ function initMaterialViewer(asset) {
   };
   const setBrightness=value=>{
     brightness=Number(value)/100;
-    const factor=lightMode==='dark'?.48:1;
-    if(hemisphere)hemisphere.intensity=1.25*brightness*factor;
-    if(keyLight)keyLight.intensity=2.2*brightness*factor;
-    if(rimLight)rimLight.intensity=23*brightness*factor;
-    if(cyanLight)cyanLight.intensity=17*brightness*factor;
+    const presets={
+      dark:{factor:.52,key:'#d7dfff',rim:'#8d59ff',fill:'#35cfff'},
+      bright:{factor:1.18,key:'#ffffff',rim:'#a978ff',fill:'#45dfff'},
+      studio:{factor:1.35,key:'#fff4df',rim:'#9c7bff',fill:'#65dff5'},
+      warm:{factor:1.2,key:'#ffd3a1',rim:'#ff9a62',fill:'#ffe2b7'},
+      cool:{factor:1.28,key:'#d9eaff',rim:'#6f82ff',fill:'#39dfff'}
+    };
+    const preset=presets[lightMode]||presets.studio,level=brightness*preset.factor;
+    if(hemisphere)hemisphere.intensity=1.65*level;
+    if(keyLight){keyLight.intensity=3.2*level;keyLight.color.set(preset.key);}
+    if(rimLight){rimLight.intensity=29*level;rimLight.color.set(preset.rim);}
+    if(cyanLight){cyanLight.intensity=22*level;cyanLight.color.set(preset.fill);}
+    if(fillLight)fillLight.intensity=13*level;
   };
   const setShape=next=>{
     shape=next;
@@ -535,10 +560,11 @@ function initMaterialViewer(asset) {
       renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
       renderer.outputColorSpace=THREE.SRGBColorSpace;
-      hemisphere=new THREE.HemisphereLight(0xb9d7ff,0x1c1533,1.25);scene.add(hemisphere);
-      keyLight=new THREE.DirectionalLight(0xffffff,2.2);keyLight.position.set(3,4,5);scene.add(keyLight);
-      rimLight=new THREE.PointLight(0x8d59ff,23,12);rimLight.position.set(-3,1,2);scene.add(rimLight);
-      cyanLight=new THREE.PointLight(0x35cfff,17,10);cyanLight.position.set(2,-2,2);scene.add(cyanLight);
+      hemisphere=new THREE.HemisphereLight(0xdceaff,0x34304f,1.65);scene.add(hemisphere);
+      keyLight=new THREE.DirectionalLight(0xfff4df,3.2);keyLight.position.set(3,4,5);scene.add(keyLight);
+      rimLight=new THREE.PointLight(0x9c7bff,29,12);rimLight.position.set(-3,1,2);scene.add(rimLight);
+      cyanLight=new THREE.PointLight(0x65dff5,22,10);cyanLight.position.set(2,-2,2);scene.add(cyanLight);
+      fillLight=new THREE.PointLight(0xffffff,13,14);fillLight.position.set(0,-3,4);scene.add(fillLight);
       material=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.38,metalness:.28});
       setShape('sphere');applyMap(activeMap).catch(err=>console.warn('Texture map could not be loaded:',err));setBrightness(100);
       const brightnessInput=$('[data-material-brightness]',root);if(brightnessInput)brightnessInput.addEventListener('input',e=>setBrightness(e.target.value));
@@ -586,7 +612,10 @@ function initMaterialViewer(asset) {
     const map=e.target.closest('[data-material-map]');
     if(map){
       if(!material){showToast('3D preview is still starting. Try again in a moment.');return;}
-      applyMap(map.dataset.materialMap).catch(err=>{console.error('Could not apply selected texture map:',err);showToast('This texture map could not be loaded.');});
+      applyMap(map.dataset.materialMap).catch(err=>{
+        console.error('Could not apply selected texture map:',err);
+        showToast('Texture could not load. Check the uploaded image path.');
+      });
       return;
     }
     const sh=e.target.closest('[data-material-shape]');if(sh&&material)setShape(sh.dataset.materialShape);
@@ -940,7 +969,11 @@ function initEvents() {
       assetCardElement.classList.add('is-loading');
       assetCardElement.setAttribute('aria-busy','true');
       const openId=assetCardElement.dataset.openAsset;
-      window.setTimeout(()=>showAsset(openId),90);
+      window.setTimeout(()=>{
+        assetCardElement.classList.remove('is-loading');
+        assetCardElement.removeAttribute('aria-busy');
+        showAsset(openId);
+      },90);
       return;
     }
 
