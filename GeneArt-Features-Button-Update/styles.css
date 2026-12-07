@@ -1820,6 +1820,8 @@ body.about-open{overflow:hidden}
 .mat-map-card{min-width:0;text-align:left;padding:7px;border:1px solid rgba(147,157,192,.14);border-radius:9px;background:#0c101b;color:#e6e4f2;transition:.2s}
 .mat-map-card.is-active{border-color:rgba(173,132,255,.65);background:linear-gradient(145deg,rgba(109,72,174,.22),rgba(27,99,134,.12));box-shadow:0 0 18px rgba(139,95,225,.13)}
 .mat-map-thumb{display:block;height:clamp(55px,8vh,78px);border-radius:5px;margin-bottom:7px;background-size:cover;position:relative;overflow:hidden}
+.mat-map-image{width:100%;object-fit:cover;object-position:center;display:block;background:#151922;border:1px solid rgba(255,255,255,.08)}
+.mat-map-card:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.35)}
 .mat-map-thumb:after{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.18),transparent 60%);transform:translateX(-70%);animation:matThumbShine 6s ease-in-out infinite}
 @keyframes matThumbShine{50%,100%{transform:translateX(70%)}}
 .mat-map-base{background:radial-gradient(circle at 25% 25%,#46d6d2,#26345b 48%,#a15ae0)}
