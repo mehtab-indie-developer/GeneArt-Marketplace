@@ -1093,13 +1093,13 @@ function applySiteTheme(theme) {
   const next = SITE_THEMES.includes(theme) ? theme : 'dark';
   document.documentElement.dataset.siteTheme = next;
   document.body.dataset.siteTheme = next;
-  $('[data-site-theme-select]').forEach(select => { select.value = next; });
+  Array.from(document.querySelectorAll('[data-site-theme-select]')).forEach(select => { select.value = next; });
 }
 function initSiteTheme() {
   let saved = 'dark';
   try { const stored = window.localStorage.getItem(SITE_THEME_KEY); if (SITE_THEMES.includes(stored)) saved = stored; } catch (_) {}
   applySiteTheme(saved);
-  $('[data-site-theme-select]').forEach(select => {
+  Array.from(document.querySelectorAll('[data-site-theme-select]')).forEach(select => {
     select.addEventListener('change', () => {
       const next = SITE_THEMES.includes(select.value) ? select.value : 'dark';
       applySiteTheme(next);
