@@ -29,7 +29,7 @@ const ASSETS = [
     description: 'A luminous material study featuring layered reflections, cool iridescent gradients and a polished glass finish. This listing demonstrates how material packs can be presented in the GeneArt library.',
     format: 'PNG · Material files', fileSize: 'Preview only', compatibility: 'Example targets — verify before use',
     platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }],
-    license: 'Demo listing — license not yet assigned', tags: ['glass', 'material', 'PBR', 'iridescent'], featured: true, date: '2026-11-18', downloads: []
+    license: 'Demo listing — license not yet assigned', creatorName: 'GeneArt Demo', creatorUrl: '', tags: ['glass', 'material', 'PBR', 'iridescent'], featured: true, date: '2026-11-18', downloads: []
   },
   {
     id: 'sentinel-guardian', name: 'Sentinel Guardian — 3D Concept', category: '3D Models', type: '3d', price: 'Paid',
@@ -158,6 +158,18 @@ function safeDownloadURL(rawUrl) {
     const parsed = new URL(candidate, window.location.href);
     return ['http:', 'https:'].includes(parsed.protocol) ? candidate : '';
   } catch (_) { return ''; }
+}
+function copyTextToClipboard(value) {
+  const text = String(value ?? '');
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((resolve, reject) => {
+    const field = document.createElement('textarea');
+    field.value = text; field.setAttribute('readonly', '');
+    field.style.position = 'fixed'; field.style.opacity = '0';
+    document.body.appendChild(field); field.select();
+    const copied = document.execCommand('copy'); field.remove();
+    copied ? resolve() : reject(new Error('Clipboard copy was blocked'));
+  });
 }
 function showToast(message) {
   const toast = $('#toast');
@@ -349,6 +361,11 @@ function materialMapCanvas(kind) {
 }
 function showMaterialAsset(asset) {
   const saved = state.saved.includes(asset.id);
+  const creatorName = escapeHTML(asset.creatorName || asset.creator || 'Creator');
+  const creatorUrl = safeDownloadURL(asset.creatorUrl);
+  const creatorMarkup = creatorUrl
+    ? `<a class="mat-creator-link" href="${escapeHTML(creatorUrl)}" target="_blank" rel="noopener noreferrer">VIEW CREATOR PAGE ↗</a>`
+    : `<span class="mat-creator-unavailable">Creator page not provided</span>`;
   const channels = [
     ['base','Base Color'],['normal','Normal'],['roughness','Roughness'],
     ['metallic','Metallic'],['ao','Ambient Occlusion'],['height','Height']
@@ -399,8 +416,9 @@ function showMaterialAsset(asset) {
         <div class="mat-spec-panel"><span class="mat-section-label">ASSET SPECIFICATIONS</span><div class="mat-spec-list">
           <div><small>FORMAT</small><strong>${escapeHTML(asset.format)}</strong></div>
           <div><small>FILE SIZE</small><strong>${escapeHTML(asset.fileSize)}</strong></div>
-          <div><small>LICENSE</small><strong>${escapeHTML(asset.license)}</strong></div>
+          <div class="mat-license-cell"><small>LICENSE TYPE</small><div class="mat-license-copy-row"><strong>${escapeHTML(asset.license)}</strong><button type="button" data-copy-license="${escapeHTML(asset.license)}">COPY</button></div></div>
           <div><small>COMPATIBILITY</small><strong>${escapeHTML(asset.compatibility||'Blender · Unreal Engine · Unity')}</strong></div>
+          <div class="mat-creator-cell"><small>CREATOR</small><strong>${creatorName}</strong>${creatorMarkup}</div>
         </div></div>
       </section>
       <section class="mat-download-row"><div><span class="mat-section-label">GET THIS ASSET</span><strong>Download the material package</strong><small>Choose an available file host below. Links will activate when the real asset is added.</small></div><div class="mat-download-actions">${downloadMarkup(asset)}</div></section>
@@ -489,6 +507,8 @@ function initMaterialViewer() {
   const stop=()=>{dragging=false;};stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);
   const root=stage.closest('.material-detail-page');
   root.addEventListener('click',e=>{
+    const copy=e.target.closest('[data-copy-license]');
+    if(copy){copyTextToClipboard(copy.dataset.copyLicense).then(()=>showToast('License type copied')).catch(()=>showToast('Could not copy license type'));return;}
     const map=e.target.closest('[data-material-map]');if(map&&material)applyMap(map.dataset.materialMap);
     const sh=e.target.closest('[data-material-shape]');if(sh&&material)setShape(sh.dataset.materialShape);
     if(e.target.closest('[data-material-reset]')){rotX=-.2;rotY=.4;setShape('sphere');}
