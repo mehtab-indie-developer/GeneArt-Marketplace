@@ -1942,3 +1942,25 @@ body.about-open{overflow:hidden}
 @keyframes mat-card-spin{to{transform:rotate(360deg)}}
 @media(max-width:850px){.mat-light-controls{width:100%}.mat-light-controls input[type=range]{flex:1;min-width:80px}}
 @media(max-width:560px){.mat-title-row h2{font-size:25px}.mat-title-row p{font-size:12px}.mat-related-copy strong{font-size:12px}.mat-related-copy p{font-size:10px}.mat-shape-switch button{font-size:10px}.mat-view-controls{align-items:flex-start}}
+
+
+/* Clean Asphalt resolution chooser */
+.mat-open-download{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border:1px solid rgba(112,214,221,.45);border-radius:9px;background:linear-gradient(120deg,rgba(31,142,153,.32),rgba(112,77,181,.35));color:#f2fbff;font-size:11px;font-weight:900;letter-spacing:.08em;cursor:pointer;transition:transform .2s,border-color .2s,filter .2s}
+.mat-open-download:hover{transform:translateY(-2px);border-color:rgba(145,237,239,.8);filter:brightness(1.15)}
+.mat-download-dialog[hidden]{display:none}
+.mat-download-dialog{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px}
+.mat-download-dialog-backdrop{position:absolute;inset:0;background:rgba(3,5,12,.78);backdrop-filter:blur(9px)}
+.mat-download-dialog-card{position:relative;z-index:1;width:min(100%,440px);padding:26px;border:1px solid rgba(155,139,225,.35);border-radius:17px;background:linear-gradient(145deg,#171a2b,#0b101c 75%);box-shadow:0 25px 90px rgba(0,0,0,.6)}
+.mat-download-dialog-close{position:absolute;right:13px;top:10px;width:32px;height:32px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.05);color:#e9edfa;font-size:22px;cursor:pointer}
+.mat-download-dialog-card h3{margin:8px 0 5px;color:#f5f6ff;font-size:24px;letter-spacing:-.035em}
+.mat-download-dialog-card>p{margin:0 0 18px;color:#aeb9cd;font-size:13px;line-height:1.6}
+.mat-resolution-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mat-resolution-option{display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px 13px;border:1px solid rgba(155,170,205,.2);border-radius:12px;background:rgba(255,255,255,.035);color:#f1f4ff;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.mat-resolution-option[href]:hover{transform:translateY(-2px);border-color:rgba(109,224,224,.6);background:rgba(49,151,164,.12)}
+.mat-resolution-option strong{font-size:22px;letter-spacing:-.03em}
+.mat-resolution-option span{font-size:11px;color:#aeb8cb}
+.mat-resolution-option b{margin-top:7px;color:#9fe8ed;font-size:9px;line-height:1.4;letter-spacing:.07em}
+.mat-resolution-option.is-pending{opacity:.72}
+.mat-resolution-option.is-pending b{color:#c4a9ff}
+.mat-download-note{display:block;margin-top:16px;color:#8794aa;font-size:10px;line-height:1.55}
+@media(max-width:480px){.mat-resolution-options{grid-template-columns:1fr}.mat-download-dialog-card{padding:22px}}
