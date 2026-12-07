@@ -1966,3 +1966,18 @@ body.about-open{overflow:hidden}
 .mat-resolution-option.is-pending b{color:#c4a9ff}
 .mat-download-note{display:block;margin-top:16px;color:#8794aa;font-size:10px;line-height:1.55}
 @media(max-width:480px){.mat-resolution-options{grid-template-columns:1fr}.mat-download-dialog-card{padding:22px}}
+
+
+/* Material Lab map gallery — larger square real-image previews */
+.mat-workspace{grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);align-items:stretch;gap:14px}
+.mat-maps-panel{min-width:0}
+.mat-map-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mat-map-card{padding:10px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.mat-map-thumb{width:100%;height:auto;aspect-ratio:1/1;min-height:112px;margin:0;background-size:cover}
+.mat-map-image{height:auto;aspect-ratio:1/1;object-fit:cover;image-rendering:auto}
+.mat-map-thumb:after{display:none}
+.mat-map-card strong{font-size:12px}
+.mat-map-card small{font-size:9px}
+.mat-stage-loading.is-error{color:#ffcf9b;background:rgba(7,9,17,.9);padding:18px;text-align:center;line-height:1.5}
+@media(max-width:850px){.mat-workspace{grid-template-columns:1fr}.mat-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mat-map-thumb,.mat-map-image{min-height:0}}
+@media(max-width:560px){.mat-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mat-map-thumb{min-height:0}}
