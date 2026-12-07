@@ -2012,3 +2012,13 @@ body.about-open{overflow:hidden}
  .material-detail-page .mat-light-controls{width:100%}
  .material-detail-page .mat-light-controls input[type=range]{flex:1;min-width:80px}
 }
+
+
+/* Material Lab zoom controls */
+.material-detail-page .mat-zoom-value{display:inline-flex;align-items:center;justify-content:center;min-width:42px;color:#b9c5e3;font-size:9px;font-weight:800;letter-spacing:.04em}
+.material-detail-page .mat-shape-switch [data-material-zoom-in],
+.material-detail-page .mat-shape-switch [data-material-zoom-out]{width:31px;height:31px;padding:0;font-size:17px;line-height:1;border-color:rgba(105,205,235,.28);background:rgba(35,90,115,.2);color:#b8f2ff}
+.material-detail-page .mat-shape-switch [data-material-zoom-in]:hover,
+.material-detail-page .mat-shape-switch [data-material-zoom-out]:hover{border-color:rgba(105,220,255,.7);box-shadow:0 0 13px rgba(65,205,245,.16)}
+.material-detail-page .mat-stage{cursor:grab}
+.material-detail-page .mat-stage:active{cursor:grabbing}
