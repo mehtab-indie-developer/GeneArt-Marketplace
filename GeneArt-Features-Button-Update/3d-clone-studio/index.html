@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <title>3D Clone Studio · GeneArt</title>
+  <meta name="description" content="Read, duplicate, inspect and edit 3D models in the GeneArt browser-based 3D Clone Studio.">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar">
+      <div class="brand-cluster">
+        <a class="back-link" href="../index.html" aria-label="Back to GeneArt marketplace">← <span>GeneArt</span></a>
+        <span class="brand-divider"></span>
+        <div class="studio-brand">
+          <span class="brand-mark">3D</span>
+          <span><strong>CLONE STUDIO</strong><small>REFERENCE · DUPLICATE · EDIT</small></span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="connection-indicator"><i></i> BROWSER WORKSPACE</span>
+        <button class="top-action" id="sourceDownloadBtn" type="button" disabled>Download source</button>
+        <button class="primary-action" id="exportCloneBtn" type="button" disabled><span>↓</span> Export clone</button>
+      </div>
+    </header>
+
+    <main class="studio-workspace">
+      <aside class="panel explorer-panel">
+        <div class="panel-title-row">
+          <div><span class="panel-kicker">PROJECT</span><h2>Scene explorer</h2></div>
+          <span class="panel-count" id="objectCount">0</span>
+        </div>
+        <div class="scene-root">
+          <span class="scene-root-icon">▣</span>
+          <span><strong id="sceneName">Untitled scene</strong><small>LOCAL WORKSPACE</small></span>
+        </div>
+        <div class="tree-heading"><span>OBJECT HIERARCHY</span><span>VISIBILITY</span></div>
+        <div id="sceneTree" class="scene-tree">
+          <div class="tree-empty"><span>◇</span><p>Your model objects will appear here.</p></div>
+        </div>
+        <div class="explorer-footer">
+          <div class="mini-stat"><span>Meshes</span><strong id="meshCount">—</strong></div>
+          <div class="mini-stat"><span>Materials</span><strong id="materialCount">—</strong></div>
+          <div class="mini-stat"><span>Triangles</span><strong id="triangleCount">—</strong></div>
+        </div>
+      </aside>
+
+      <section class="viewport-column">
+        <div class="viewport-toolbar">
+          <div class="toolbar-group">
+            <button class="tool-button active" type="button" data-transform="translate" title="Move object">↔ <span>Move</span></button>
+            <button class="tool-button" type="button" data-transform="rotate" title="Rotate object">⟳ <span>Rotate</span></button>
+            <button class="tool-button" type="button" data-transform="scale" title="Scale object">⤢ <span>Scale</span></button>
+          </div>
+          <div class="toolbar-separator"></div>
+          <div class="toolbar-group">
+            <button class="tool-button compact active" id="viewCloneBtn" type="button">Clone</button>
+            <button class="tool-button compact" id="viewReferenceBtn" type="button">Reference</button>
+            <button class="tool-button compact" id="viewCompareBtn" type="button">Compare</button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="toolbar-group view-actions">
+            <button class="icon-tool" id="wireframeBtn" type="button" title="Toggle wireframe">◇</button>
+            <button class="icon-tool active" id="gridBtn" type="button" title="Toggle grid">▦</button>
+            <button class="icon-tool" id="frameBtn" type="button" title="Frame model">⌗</button>
+          </div>
+        </div>
+
+        <div class="viewport-wrap" id="viewportWrap">
+          <div id="viewport" class="viewport"></div>
+          <div class="viewport-vignette" aria-hidden="true"></div>
+          <div class="viewport-label"><span class="live-dot"></span><span id="viewportModeLabel">CLONE VIEW</span><span class="viewport-label-divider"></span><span id="viewportObjectLabel">NO MODEL LOADED</span></div>
+
+          <div class="empty-workspace" id="emptyWorkspace">
+            <div class="empty-orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="empty-cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+            <div class="empty-copy"><span class="eyebrow">GENEART / 3D WORKSPACE</span><h1>Bring a model.<br><em>Keep its exact form.</em></h1><p>Load a supported 3D file. The studio reads its available scene data and creates a separate editable clone.</p></div>
+            <div class="import-options">
+              <button class="import-card" id="emptyDeviceUpload" type="button">
+                <span class="import-icon">↑</span><span><strong>Upload from device</strong><small>3D model + optional sidecar files</small></span><b>↗</b>
+              </button>
+              <button class="import-card" id="emptyUrlUpload" type="button">
+                <span class="import-icon">↗</span><span><strong>Import from direct link</strong><small>Public file URL with browser CORS access</small></span><b>↗</b>
+              </button>
+            </div>
+            <div class="format-note"><span>SUPPORTED IMPORT</span> GLB · GLTF · FBX · OBJ / MTL · STL · PLY · 3MF · DAE · 3DS</div>
+          </div>
+
+          <div class="loading-overlay" id="loadingOverlay" hidden>
+            <div class="loader-orb"></div><strong id="loadingTitle">Reading model data</strong><span id="loadingMessage">Preparing geometry and materials…</span>
+          </div>
+
+          <div class="viewport-bottom-tools">
+            <span><kbd>Left drag</kbd> Orbit</span><span><kbd>Right drag</kbd> Pan</span><span><kbd>Scroll</kbd> Zoom</span>
+          </div>
+        </div>
+
+        <div class="viewport-statusbar">
+          <div><span class="status-dot" id="statusDot"></span><span id="statusText">Waiting for a reference model</span></div>
+          <div class="statusbar-right"><span id="selectionStatus">Nothing selected</span><span class="status-divider"></span><span id="fileSizeStatus">—</span></div>
+        </div>
+      </section>
+
+      <aside class="panel inspector-panel">
+        <div class="panel-title-row inspector-heading">
+          <div><span class="panel-kicker">MODEL DATA</span><h2>Inspector</h2></div>
+          <span class="inspector-live">LIVE</span>
+        </div>
+        <div class="inspector-tabs" role="tablist" aria-label="Inspector panels">
+          <button class="inspector-tab active" data-panel-tab="inspect" type="button" role="tab" aria-selected="true">Inspect</button>
+          <button class="inspector-tab" data-panel-tab="materials" type="button" role="tab" aria-selected="false">Materials</button>
+          <button class="inspector-tab" data-panel-tab="textures" type="button" role="tab" aria-selected="false">Textures</button>
+        </div>
+        <div class="inspector-content" id="inspectorContent">
+          <div class="inspector-empty"><span>◈</span><strong>Nothing to inspect yet</strong><p>Upload a model and select an object to explore its geometry, transforms and materials.</p></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="studio-footer">
+      <span>GENEART <i>×</i> 3D CLONE STUDIO</span>
+      <span>Original reference remains unchanged in this session</span>
+      <span>LOCAL PROCESSING <i class="footer-pulse"></i></span>
+    </footer>
+  </div>
+
+  <input id="modelFileInput" type="file" hidden multiple accept=".glb,.gltf,.fbx,.obj,.mtl,.stl,.ply,.3mf,.dae,.3ds,.png,.jpg,.jpeg,.webp,.bmp,.tga">
+  <input id="textureFileInput" type="file" hidden accept="image/*">
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
