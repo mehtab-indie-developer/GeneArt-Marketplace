@@ -526,6 +526,8 @@ function closeModal() {
   const panel = $('.modal-panel');
   if (panel) panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel');
   document.body.classList.remove('modal-open');
+  document.body.style.removeProperty('overflow');
+  document.documentElement.style.removeProperty('overflow');
   if (returnToHome) {
     window.location.hash = '#top';
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -1281,9 +1283,9 @@ function showFeatures() {
           <small>Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.</small>
         </div>
         <div class="feature-app-actions">
-          <button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>
+          ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
           <button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>
-          <small>Buttons will activate when a working web version or standalone app is ready.</small>
+          <small>${item.id === 'converthub' ? 'Open the ConvertHub interface preview. Conversion engines are not connected yet.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
         </div>
       </section>
     </section>`;
@@ -1475,6 +1477,12 @@ function initHeroShowcase() {
 }
 
 function initEvents() {
+  document.addEventListener('click', event => {
+    const launchConvertHub = event.target.closest?.('[data-launch-converthub]');
+    if (!launchConvertHub) return;
+    event.preventDefault();
+    window.location.href = 'converthub/index.html';
+  }, true);
   // Capture the modal exit before any other handler can intercept it.
   document.addEventListener('click', event => {
     const exitControl = event.target.closest?.('#modalClose, [data-ga-object-close]');
