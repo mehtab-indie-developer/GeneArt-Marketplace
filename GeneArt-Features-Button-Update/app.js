@@ -592,13 +592,10 @@ function showMaterialAsset(asset) {
         </aside>
       </section>
       <section class="mat-info-grid">
-        <div class="mat-description-panel"><span class="mat-section-label">ABOUT THIS MATERIAL</span><p>${escapeHTML(asset.description)}</p><div class="mat-tag-row">${(asset.subcategories||[]).map(t=>'<span>'+escapeHTML(t)+'</span>').join('')}</div></div>
-        <div class="mat-spec-panel"><span class="mat-section-label">ASSET SPECIFICATIONS</span><div class="mat-spec-list">
-          <div><small>FORMAT</small><strong>${escapeHTML(asset.format)}</strong></div>
-          <div><small>FILE SIZE</small><strong>${escapeHTML(asset.fileSize)}</strong></div>
-          <div class="mat-license-cell"><small>LICENSE TYPE</small><div class="mat-license-copy-row"><strong>${escapeHTML(asset.license)}</strong><button type="button" data-copy-license="${escapeHTML(asset.license)}">COPY</button></div></div>
-          <div><small>COMPATIBILITY</small><strong>${escapeHTML(asset.compatibility||'Blender · Unreal Engine · Unity')}</strong></div>
-          <div class="mat-creator-cell"><small>CREATOR</small><strong>${creatorName}</strong>${creatorMarkup}</div>
+        <div class="mat-spec-panel mat-spec-panel-minimal"><span class="mat-section-label">MATERIAL DETAILS</span><div class="mat-spec-list">
+          <div><small>SUBCATEGORIES</small><strong>${(asset.subcategories||[]).length ? (asset.subcategories||[]).map(t=>escapeHTML(t)).join(' · ') : '—'}</strong></div>
+          <div><small>FORMAT</small><strong>${escapeHTML(asset.format||'—')}</strong></div>
+          <div><small>LICENCE</small><strong>${escapeHTML(asset.license||'—')}</strong></div>
         </div></div>
       </section>
       <section class="mat-download-row"><div><span class="mat-section-label">GET THIS ASSET</span><strong>Download the material package</strong><small>${(asset.resolutions||[]).some(item=>item.kind==='folder')?'Choose 1K or 2K to open its Drive folder, then choose Download in Drive.':'Choose 1K or 2K, then download directly from GeneArt.'}</small></div><div class="mat-download-actions mat-download-inline"><select data-material-resolution aria-label="Select texture resolution"><option value="">Select resolution</option>${(asset.resolutions||[]).map(item=>`<option value="${escapeHTML(item.label)}" ${item.url?'':'disabled'}>${escapeHTML(item.label)} · ${item.url?(item.kind==='folder'?'Drive folder':'ZIP ready'):'ZIP not uploaded yet'}</option>`).join('')}</select><button class="mat-open-download" type="button" data-download-material>${(asset.resolutions||[]).some(item=>item.kind==='folder')?'↗ OPEN DRIVE FOLDER':'↓ DOWNLOAD'}</button></div></section>
