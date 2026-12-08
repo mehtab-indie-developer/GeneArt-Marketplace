@@ -506,7 +506,7 @@ function openModal(content) {
   const panel = $('.modal-panel');
   if (!backdrop || !contentHost || !panel) return;
   lastFocusedElement = document.activeElement;
-  panel.classList.remove('features-modal-panel');
+  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel');
   contentHost.innerHTML = content;
   panel.scrollTop = 0;
   contentHost.scrollTop = 0;
@@ -518,13 +518,13 @@ function openModal(content) {
 function closeModal() {
   const backdrop = $('#modalBackdrop');
   if (!backdrop || backdrop.hidden) return;
-  const returnToHome = !!$('.modal-panel.ga-model-modal-panel');
+  const returnToHome = !!$('.modal-panel.ga-model-modal-panel, .modal-panel.material-viewer-panel');
   backdrop.hidden = true;
   $('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item=>{
     item.classList.remove('is-loading');item.removeAttribute('aria-busy');
   });
   const panel = $('.modal-panel');
-  if (panel) panel.classList.remove('features-modal-panel','ga-model-modal-panel');
+  if (panel) panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel');
   document.body.classList.remove('modal-open');
   if (returnToHome) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
