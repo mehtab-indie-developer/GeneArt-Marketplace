@@ -794,7 +794,7 @@ function initMaterialViewer(asset) {
 }
 
 function showAsset(id) {
-  const asset = ASSETS.find(item => item.id === id);
+  const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
   if (asset.category === 'Textures & Materials') { showMaterialAsset(asset); return; }
   const saved = state.saved.includes(asset.id);
