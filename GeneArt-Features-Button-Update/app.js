@@ -386,11 +386,29 @@ function filteredAssets() {
   else list.sort((a, b) => Number(b.featured) - Number(a.featured));
   return list;
 }
+function bindAssetOpeners(root) {
+  if (!root) return;
+  $('[data-open-asset]', root).forEach(element => {
+    if (element.dataset.assetOpenBound === 'true') return;
+    element.dataset.assetOpenBound = 'true';
+    element.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const id = element.dataset.openAsset;
+      if (!id || !ASSETS.some(item => item && item.id === id)) {
+        showToast('This material could not be found. Please refresh the page.');
+        return;
+      }
+      showAsset(id);
+    });
+  });
+}
 function renderAssets() {
   const grid = $('#assetGrid');
   if (!grid) return;
   const list = filteredAssets();
   grid.innerHTML = list.map(assetCard).join('');
+  bindAssetOpeners(grid);
   const empty = $('#emptyState');
   if (empty) empty.hidden = list.length !== 0;
   grid.hidden = list.length === 0;
@@ -568,6 +586,7 @@ function showMaterialAsset(asset) {
     </div>`);
   const panel=$('.modal-panel');
   if(panel) panel.classList.add('material-viewer-panel');
+  bindAssetOpeners($('#modalContent'));
   initMaterialViewer(asset);
 }
 function initMaterialViewer(asset) {
