@@ -2551,3 +2551,23 @@ html[data-site-theme="poison"]{background:#26320b!important}
   background:linear-gradient(145deg,#715019,#3e2b0b)!important;
   box-shadow:inset 0 1px 2px rgba(255,255,255,.18),0 1px 2px rgba(66,42,8,.22);
 }
+
+
+/* Small verified-style texture badges: homepage preview cards only. */
+.ga-texture-badges{
+  top:8px!important;left:8px!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;gap:4px!important;max-width:calc(100% - 16px)!important;
+}
+.ga-texture-badge{
+  min-height:16px!important;padding:2px 5px!important;gap:3px!important;border-radius:999px!important;
+  font-size:6.5px!important;line-height:1!important;letter-spacing:.035em!important;font-weight:900!important;
+  box-shadow:0 1px 5px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.65)!important;
+  backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+}
+.ga-texture-badge-cc0 svg{width:10px!important;height:10px!important;flex:0 0 10px!important}
+.ga-texture-badge-2k{min-width:23px;justify-content:center!important}
+@media(max-width:560px){
+  .ga-texture-badges{top:6px!important;left:6px!important;gap:3px!important}
+  .ga-texture-badge{min-height:15px!important;padding:2px 4px!important;font-size:6px!important}
+  .ga-texture-badge-cc0 svg{width:9px!important;height:9px!important;flex-basis:9px!important}
+}
