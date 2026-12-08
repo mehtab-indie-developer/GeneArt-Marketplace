@@ -365,7 +365,7 @@ function textureBadgeMarkup(asset, compact = false) {
   const hasCC0 = /^CC0(?:\\s|$)/i.test(String(asset.license || '').trim());
   const has2K = Array.isArray(asset.resolutions) && asset.resolutions.some(item => item && item.label === '2K' && typeof item.url === 'string' && item.url.trim());
   if (!hasCC0 && !has2K) return '';
-  const cc0 = hasCC0 ? '<span class="ga-texture-badge ga-texture-badge-cc0" title="CC0 license listed for this texture"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.7 16.2 4v5.1c0 4.1-2.5 7.3-6.2 9.2-3.7-1.9-6.2-5.1-6.2-9.2V4L10 1.7Z"/><path d="m6.8 9.9 2.1 2.1 4.4-4.5"/></svg>CC0 LICENSE</span>' : '';
+  const cc0 = hasCC0 ? '<span class="ga-texture-badge ga-texture-badge-cc0" title="CC0 license listed for this texture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.5 2.2 1.4 2.6-.2 1.1 2.4 2.2 1.5-.5 2.6.5 2.6-2.2 1.5-1.1 2.4-2.6-.2L12 17l-2.2-1.4-2.6.2-1.1-2.4-2.2-1.5.5-2.6-.5-2.6 2.2-1.5 1.1-2.4 2.6.2L12 1.5Z"/><path d="m8.2 9.7 2.4 2.4 5.2-5.2"/></svg>CC0 LICENSE</span>' : '';
   const twoK = has2K ? '<span class="ga-texture-badge ga-texture-badge-2k"><b>2K</b> AVAILABLE</span>' : '';
   return '<span class="ga-texture-badges' + (compact ? ' ga-texture-badges-compact' : '') + '" aria-label="Texture license and resolution information">' + cc0 + twoK + '</span>';
 }
