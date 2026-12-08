@@ -347,10 +347,14 @@ function showAgeGate() {
 
 function renderCategories() {
   const grid = $('#categoryGrid');
-  if (grid) {
-    grid.innerHTML = CATEGORIES.map(categoryCard).join('');
-    bindCategoryOpeners(grid);
-  }
+  if (!grid) return;
+  grid.innerHTML = CATEGORIES.map(categoryCard).join('');
+  $('[data-category]', grid).forEach(button => {
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      chooseCategory(button.dataset.category);
+    });
+  });
 }
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
@@ -389,34 +393,22 @@ function filteredAssets() {
   else list.sort((a, b) => Number(b.featured) - Number(a.featured));
   return list;
 }
-function bindCategoryOpeners(root) {
-  if (!root || root.dataset.categoryClickBound === 'true') return;
-  root.dataset.categoryClickBound = 'true';
-  root.addEventListener('click', event => {
-    const origin = event.target && event.target.nodeType === 1 ? event.target : event.target?.parentElement;
-    const button = origin && origin.closest('[data-category]');
-    if (!button || !root.contains(button)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    chooseCategory(button.dataset.category);
-  }, true);
-}
 function bindAssetOpeners(root) {
-  if (!root || root.dataset.assetClickBound === 'true') return;
-  root.dataset.assetClickBound = 'true';
-  root.addEventListener('click', event => {
-    const origin = event.target && event.target.nodeType === 1 ? event.target : event.target?.parentElement;
-    const opener = origin && origin.closest('[data-open-asset]');
-    if (!opener || !root.contains(opener)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    const id = opener.dataset.openAsset;
-    if (!id || !ASSETS.some(item => item && item.id === id)) {
-      showToast('This material could not be found. Please refresh the page.');
-      return;
-    }
-    showAsset(id);
-  }, true);
+  if (!root) return;
+  $('[data-open-asset]', root).forEach(opener => {
+    if (opener.dataset.assetClickBound === 'true') return;
+    opener.dataset.assetClickBound = 'true';
+    opener.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const id = opener.dataset.openAsset;
+      if (!id || !ASSETS.some(item => item && item.id === id)) {
+        showToast('This material could not be found. Please refresh the page.');
+        return;
+      }
+      showAsset(id);
+    });
+  });
 }
 function renderAssets() {
   const grid = $('#assetGrid');
@@ -1171,21 +1163,6 @@ function initEvents() {
 
     const categoryButton = event.target.closest('[data-category]');
     if (categoryButton) { chooseCategory(categoryButton.dataset.category); return; }
-
-    // Open asset cards immediately. Avoid delayed handlers on elements that
-    // may be replaced when a related material is selected inside the modal.
-    const assetCardElement = event.target.closest('[data-open-asset]');
-    if (assetCardElement) {
-      event.preventDefault();
-      event.stopPropagation();
-      const openId = assetCardElement.dataset.openAsset;
-      if (!openId || !ASSETS.some(item => item && item.id === openId)) {
-        showToast('This material could not be found. Please refresh the page.');
-        return;
-      }
-      showAsset(openId);
-      return;
-    }
 
     const modalSave = event.target.closest('[data-modal-save]');
     if (modalSave) { const id = modalSave.dataset.modalSave; toggleSaved(id); showAsset(id); return; }
