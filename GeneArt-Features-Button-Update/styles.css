@@ -2599,3 +2599,27 @@ html[data-site-theme="poison"]{background:#26320b!important}
 .mat-related-preview .ga-texture-badges{top:auto!important;left:auto!important;right:6px!important;bottom:6px!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:4px!important;max-width:calc(100% - 12px)!important}
 .mat-related-preview .ga-texture-badge{min-height:18px;padding:4px 6px;gap:3px;font-size:6px;letter-spacing:.045em}
 .mat-related-preview .ga-texture-badge-cc0 svg{width:9px;height:9px;flex-basis:9px}
+
+
+/* Fix related-material badge stretching caused by the card's generic span flex rule. */
+.mat-related-preview .ga-texture-badges{
+  flex:0 0 auto!important;
+  width:auto!important;
+  align-self:flex-end!important;
+  flex-direction:row!important;
+}
+.mat-related-preview .ga-texture-badge{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:16px!important;
+  padding:2px 5px!important;
+  font-size:6px!important;
+  line-height:1!important;
+}
+.mat-related-preview .ga-texture-badge span{
+  display:inline!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+}
