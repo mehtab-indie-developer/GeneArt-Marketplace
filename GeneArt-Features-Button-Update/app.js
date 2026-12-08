@@ -139,7 +139,7 @@ const ASSETS = [
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-const STORAGE_KEY = 'geneart_saved_assets_v2';
+const STORAGE_KEY = 'geneart_saved_assets_v3';
 const SOUND_KEY = 'geneart_interface_sound_v1';
 const state = {
   category: 'all', subcategory: 'all', quickFilter: 'all', search: '', type: 'all', price: 'all', sort: 'featured',
