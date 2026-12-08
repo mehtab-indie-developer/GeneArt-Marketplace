@@ -1026,8 +1026,10 @@ function initProceduralModelViewer(asset) {
   stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercancel',stopDrag);stage.addEventListener('lostpointercapture',stopDrag);stage.addEventListener('contextmenu',event=>event.preventDefault());
   const start=async()=>{
     try{
-      if(!THREE){try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}catch(firstError){THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js');}}
+      if(!THREE){try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}catch(firstError){try{THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js');}catch(secondError){THREE=await import('https://esm.sh/three@0.160.0');}}}
       if(!THREE||!THREE.WebGLRenderer||!THREE.MeshStandardMaterial)throw new Error('Three.js did not expose viewer classes');
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      if(!stage.isConnected||!page.isConnected)return;
       createScene();resize();if(typeof ResizeObserver!=='undefined'){resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);}else window.addEventListener('resize',resize,{passive:true});
       const triangles=robot.children.reduce((sum,part)=>{if(!part.isMesh)return sum;const geo=part.geometry,count=geo.index?geo.index.count:geo.getAttribute('position').count;return sum+Math.floor(count/3);},0);
       const triangleLabel=page.querySelector('[data-ga-model-triangles]');if(triangleLabel)triangleLabel.textContent=triangles.toLocaleString()+' triangles';
