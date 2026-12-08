@@ -518,14 +518,21 @@ function openModal(content) {
 function closeModal() {
   const backdrop = $('#modalBackdrop');
   if (!backdrop || backdrop.hidden) return;
+  const returnToHome = !!$('.modal-panel.ga-model-modal-panel');
   backdrop.hidden = true;
-  $$('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item=>{
+  $('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item=>{
     item.classList.remove('is-loading');item.removeAttribute('aria-busy');
   });
   const panel = $('.modal-panel');
   if (panel) panel.classList.remove('features-modal-panel','ga-model-modal-panel');
   document.body.classList.remove('modal-open');
-  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus({ preventScroll: true });
+  if (returnToHome) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const home = $('#top') || document.querySelector('.site-header');
+    if (home) home.focus?.({ preventScroll: true });
+  } else if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus({ preventScroll: true });
+  }
 }
 function platformMarkup(platform) {
   return `<span class="platform-chip"><i>${escapeHTML(platform.icon || '•')}</i><span>${escapeHTML(platform.name)}</span></span>`;
@@ -955,6 +962,8 @@ function initProceduralModelViewer(asset) {
     const rim=new THREE.PointLight(0x28aaff,28,12);rim.position.set(-4,3,1);scene.add(rim);
     const back=new THREE.PointLight(0x5778ff,18,10);back.position.set(2,4,-4);scene.add(back);
     const accent=new THREE.PointLight(0x4b8fff,9,8);accent.position.set(0,1,4);scene.add(accent);
+    const redAccent=new THREE.PointLight(0xff315d,22,11);redAccent.position.set(4,2.4,2.5);scene.add(redAccent);
+    const purpleAccent=new THREE.PointLight(0xa34cff,25,12);purpleAccent.position.set(-3.5,4,-2.5);scene.add(purpleAccent);
     const grid=new THREE.GridHelper(16,32,0x277aa7,0x173a56);grid.position.y=-.025;grid.material.transparent=true;grid.material.opacity=.3;scene.add(grid);
     const halo=new THREE.Mesh(new THREE.RingGeometry(1.75,1.78,120),new THREE.MeshBasicMaterial({color:0x36b7ed,transparent:true,opacity:.48,side:THREE.DoubleSide}));halo.rotation.x=-Math.PI/2;halo.position.y=.002;scene.add(halo);
     robot=new THREE.Group();robot.name='GeneArt_Sentinel_Guardian_Test';scene.add(robot);
