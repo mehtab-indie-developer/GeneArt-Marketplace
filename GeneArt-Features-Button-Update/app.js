@@ -424,6 +424,9 @@ function openModal(content) {
   lastFocusedElement = document.activeElement;
   panel.classList.remove('features-modal-panel');
   contentHost.innerHTML = content;
+  panel.scrollTop = 0;
+  contentHost.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'auto' });
   backdrop.hidden = false;
   document.body.classList.add('modal-open');
   panel.focus({ preventScroll: true });
