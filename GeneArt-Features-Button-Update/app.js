@@ -882,7 +882,8 @@ function showTest3DModelAsset(asset) {
       '<header class="ga-model-header"><div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">'+escapeHTML(asset.name)+'</h2><p>Procedural specimen · Interactive 3D inspection test</p></div><div class="ga-model-header-badges"><span class="ga-model-badge">OBJ TEST</span><span class="ga-model-badge ga-model-badge-test">DEMO / NOT LICENSED</span><button class="ga-model-save" type="button" data-modal-save="'+escapeHTML(asset.id)+'">'+(saved?'♥ SAVED':'♡ SAVE')+'</button></div></header>'+
       '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE SPECIMEN</span><span data-ga-model-status>INITIALISING VIEWPORT</span></div>'+
         '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage><canvas data-ga-model-canvas aria-label="Rotatable procedural 3D robot model"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GA-3D-0001</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> BUILDING TEST SPECIMEN…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>'+
-        '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div></section>'+
+        '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>'+
+        '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>'+
       '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">'+modeMarkup+'</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original blue alloy, titanium and luminous cyan details</small></div></section>'+
       '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / SPECIMEN PROFILE</span><small>COMPACT TECHNICAL RECORD</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Calculating…</strong></div><div><small>MODEL TYPE</small><strong>Procedural mesh</strong></div><div><small>RIGGING</small><strong>Static test · No rig</strong></div><div><small>TEXTURE SET</small><strong>No image maps</strong></div><div><small>COMPATIBILITY</small><strong>Three.js · OBJ</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>Demonstration only · Not assigned</strong><span>CREATOR</span><strong>GeneArt Test Specimen</strong></div></section>'+
       '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>TEST EXPORT</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Export test specimen</strong><small>Generate an OBJ mesh file from the live test model.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Select model export format"><option value="OBJ">OBJ · Test mesh</option><option value="GLB" disabled>GLB · Awaiting real model</option><option value="FBX" disabled>FBX · Awaiting real model</option></select><button type="button" data-ga-model-download>↓ DOWNLOAD OBJ</button></div></div></section>'+
@@ -925,6 +926,16 @@ function initProceduralModelViewer(asset) {
       offset+=positions.count;geometry.dispose();
     });
     return lines.join('\n')+'\n';
+  };
+  const setBackground=mode=>{
+    const allowed=['dark','light','sky','space'];
+    if(!allowed.includes(mode))return;
+    stage.dataset.background=mode;
+    page.querySelectorAll('[data-ga-model-background]').forEach(button=>{
+      const active=button.dataset.gaModelBackground===mode;
+      button.classList.toggle('is-active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
   };
   const setMode=mode=>{
     if(!robot)return;
@@ -1006,6 +1017,8 @@ function initProceduralModelViewer(asset) {
     const distance=THREE.MathUtils.clamp(camera.position.distanceTo(look)*factor,4.2,12.5);camera.position.copy(look.add(direction.multiplyScalar(distance)));camera.lookAt(0,1.85,0);
   };
   page.addEventListener('click',event=>{
+    const backgroundButton=event.target.closest('[data-ga-model-background]');
+    if(backgroundButton){setBackground(backgroundButton.dataset.gaModelBackground);return;}
     const modeButton=event.target.closest('[data-ga-model-mode]');
     if(modeButton){setMode(modeButton.dataset.gaModelMode);return;}
     const control=event.target.closest('[data-ga-model-action]');
@@ -1379,6 +1392,13 @@ function initHeroShowcase() {
 
 function initEvents() {
   document.addEventListener('click', event => {
+    const closeViewerButton = event.target.closest('#modalClose');
+    if (closeViewerButton) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeModal();
+      return;
+    }
     const genericDownload = event.target.closest('a.download-option[download]');
     if (genericDownload) {
       const downloadName = genericDownload.querySelector('strong')?.textContent || 'GeneArt asset';
