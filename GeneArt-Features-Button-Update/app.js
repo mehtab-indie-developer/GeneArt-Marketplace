@@ -512,29 +512,70 @@ function openModal(content) {
   contentHost.scrollTop = 0;
   window.scrollTo({ top: 0, behavior: 'auto' });
   backdrop.hidden = false;
+  backdrop.removeAttribute('aria-hidden');
   document.body.classList.add('modal-open');
   panel.focus({ preventScroll: true });
+}
+function restoreHomeScroll() {
+  const html = document.documentElement;
+  const body = document.body;
+
+  body.classList.remove('modal-open');
+  body.style.removeProperty('overflow');
+  body.style.removeProperty('overflow-y');
+  body.style.removeProperty('position');
+  body.style.removeProperty('top');
+  body.style.removeProperty('width');
+  html.style.removeProperty('overflow');
+  html.style.removeProperty('overflow-y');
+  html.style.removeProperty('position');
+  html.style.removeProperty('top');
+
+  // Remove any stale modal scroll lock and return to the top immediately.
+  const previousScrollBehavior = html.style.scrollBehavior;
+  html.style.scrollBehavior = 'auto';
+  const goHome = () => {
+    if (window.location.hash !== '#top') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search + '#top');
+    }
+    if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+    body.scrollTop = 0;
+    html.scrollTop = 0;
+    window.scrollTo(0, 0);
+  };
+  goHome();
+  window.requestAnimationFrame(() => {
+    goHome();
+    html.style.scrollBehavior = previousScrollBehavior;
+  });
 }
 function closeModal() {
   const backdrop = $('#modalBackdrop');
   if (!backdrop) return;
   const returnToHome = !!($('.modal-panel.ga-model-modal-panel, .modal-panel.material-viewer-panel, .modal-panel.features-modal-panel') || $('[data-ga-object-close]'));
+
+  // Hide the overlay before releasing the page scroll lock.
   backdrop.hidden = true;
-  $('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item=>{
-    item.classList.remove('is-loading');item.removeAttribute('aria-busy');
+  backdrop.setAttribute('aria-hidden', 'true');
+  $('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item => {
+    item.classList.remove('is-loading');
+    item.removeAttribute('aria-busy');
   });
+
   const panel = $('.modal-panel');
-  if (panel) panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel');
-  document.body.classList.remove('modal-open');
-  document.body.style.removeProperty('overflow');
-  document.documentElement.style.removeProperty('overflow');
+  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel');
+
   if (returnToHome) {
-    window.location.hash = '#top';
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    restoreHomeScroll();
     const home = $('#top') || document.querySelector('.site-header');
     if (home) home.focus?.({ preventScroll: true });
-  } else if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-    lastFocusedElement.focus({ preventScroll: true });
+  } else {
+    document.body.classList.remove('modal-open');
+    document.body.style.removeProperty('overflow');
+    document.documentElement.style.removeProperty('overflow');
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus({ preventScroll: true });
+    }
   }
 }
 function platformMarkup(platform) {
@@ -1489,29 +1530,7 @@ function initEvents() {
     if (!exitControl) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-
-    const featureLauncherOpen = !!document.querySelector('#modalContent .feature-app-launcher');
     closeModal();
-
-    if (featureLauncherOpen) {
-      const backdrop = document.getElementById('modalBackdrop');
-      const panel = backdrop?.querySelector('.modal-panel');
-      if (backdrop) backdrop.hidden = true;
-      if (panel) panel.classList.remove('features-modal-panel');
-      document.body.classList.remove('modal-open');
-      window.location.hash = '#top';
-      const goHome = () => {
-        const home = document.getElementById('top') || document.querySelector('.site-header');
-        if (home) home.scrollIntoView({ block: 'start', behavior: 'instant' });
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      };
-      goHome();
-      window.requestAnimationFrame(goHome);
-    } else if (exitControl.matches('[data-ga-object-close]')) {
-      window.location.hash = '#top';
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
-    }
   }, true);
   document.addEventListener('click', event => {
     const closeViewerButton = event.target.closest('#modalClose');
