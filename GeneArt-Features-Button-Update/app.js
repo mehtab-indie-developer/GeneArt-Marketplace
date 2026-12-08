@@ -1138,18 +1138,18 @@ function initEvents() {
     const categoryButton = event.target.closest('[data-category]');
     if (categoryButton) { chooseCategory(categoryButton.dataset.category); return; }
 
+    // Open asset cards immediately. Avoid delayed handlers on elements that
+    // may be replaced when a related material is selected inside the modal.
     const assetCardElement = event.target.closest('[data-open-asset]');
     if (assetCardElement) {
       event.preventDefault();
-      if(assetCardElement.classList.contains('is-loading'))return;
-      assetCardElement.classList.add('is-loading');
-      assetCardElement.setAttribute('aria-busy','true');
-      const openId=assetCardElement.dataset.openAsset;
-      window.setTimeout(()=>{
-        assetCardElement.classList.remove('is-loading');
-        assetCardElement.removeAttribute('aria-busy');
-        showAsset(openId);
-      },90);
+      event.stopPropagation();
+      const openId = assetCardElement.dataset.openAsset;
+      if (!openId || !ASSETS.some(item => item && item.id === openId)) {
+        showToast('This material could not be found. Please refresh the page.');
+        return;
+      }
+      showAsset(openId);
       return;
     }
 
