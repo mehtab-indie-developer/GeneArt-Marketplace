@@ -518,7 +518,7 @@ function openModal(content) {
 function closeModal() {
   const backdrop = $('#modalBackdrop');
   if (!backdrop) return;
-  const returnToHome = !!($('.modal-panel.ga-model-modal-panel, .modal-panel.material-viewer-panel') || $('[data-ga-object-close]'));
+  const returnToHome = !!($('.modal-panel.ga-model-modal-panel, .modal-panel.material-viewer-panel, .modal-panel.features-modal-panel') || $('[data-ga-object-close]'));
   backdrop.hidden = true;
   $('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item=>{
     item.classList.remove('is-loading');item.removeAttribute('aria-busy');
