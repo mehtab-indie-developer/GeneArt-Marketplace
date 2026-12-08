@@ -2369,3 +2369,137 @@ html[data-site-theme="poison"]{background:#26320b!important}
 @media(prefers-reduced-motion:reduce){
   .age-gate-backdrop{animation:none}
 }
+
+/* GeneArt branded 5-second download confirmation — shared by material and regular downloads */
+.ga-download-overlay{
+  position:fixed;
+  inset:0;
+  z-index:20000;
+  display:grid;
+  place-items:center;
+  padding:22px;
+  background:radial-gradient(ellipse at 50% 42%,rgba(94,39,76,.26),transparent 42%),rgba(3,4,10,.84);
+  backdrop-filter:blur(14px);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .28s ease,visibility .28s ease;
+}
+.ga-download-overlay[hidden]{display:none}
+.ga-download-overlay.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+.ga-download-card{
+  width:min(430px,100%);
+  padding:34px 30px 25px;
+  border:1px solid rgba(255,75,103,.30);
+  border-radius:22px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(230,39,73,.16),transparent 54%),linear-gradient(150deg,#17151c,#090b12 72%);
+  box-shadow:0 32px 100px rgba(0,0,0,.68),0 0 55px rgba(227,29,67,.13),inset 0 1px rgba(255,255,255,.07);
+  color:#fff;
+  text-align:center;
+  transform:translateY(13px) scale(.975);
+  transition:transform .38s cubic-bezier(.2,.8,.2,1);
+}
+.ga-download-overlay.is-visible .ga-download-card{transform:translateY(0) scale(1)}
+.ga-download-bird{
+  position:relative;
+  width:112px;
+  height:112px;
+  margin:0 auto 22px;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+}
+.ga-download-bird img{
+  position:relative;
+  z-index:2;
+  width:78px;
+  height:78px;
+  object-fit:contain;
+  border-radius:18px;
+  filter:drop-shadow(0 0 13px rgba(255,61,91,.38)) drop-shadow(0 0 25px rgba(78,183,224,.22));
+  animation:gaDownloadBirdFlight 1.35s ease-in-out infinite;
+}
+.ga-download-orbit{
+  position:absolute;
+  inset:5px;
+  border:1px solid rgba(255,91,118,.38);
+  border-left-color:rgba(107,210,230,.9);
+  border-bottom-color:transparent;
+  border-radius:50%;
+  box-shadow:0 0 20px rgba(230,53,83,.13);
+  animation:gaDownloadOrbit 3.2s linear infinite;
+}
+.ga-download-orbit-two{
+  inset:16px;
+  border-color:rgba(130,201,234,.22);
+  border-right-color:rgba(255,92,120,.75);
+  border-top-color:transparent;
+  animation-duration:2.2s;
+  animation-direction:reverse;
+}
+.ga-download-kicker{
+  display:block;
+  margin-bottom:10px;
+  color:#ff8497;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.2em;
+}
+.ga-download-card h2{
+  margin:0 0 9px;
+  color:#fff;
+  font-size:clamp(20px,4vw,25px);
+  font-weight:900;
+  letter-spacing:.045em;
+}
+.ga-download-card p{
+  min-height:21px;
+  margin:0 0 24px;
+  color:#aeb8c9;
+  font-size:11px;
+  line-height:1.65;
+}
+.ga-download-progress{
+  width:100%;
+  height:4px;
+  overflow:hidden;
+  border-radius:99px;
+  background:rgba(255,255,255,.11);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.4);
+}
+.ga-download-progress span{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#ed294f,#ff8796 52%,#6acfe2);
+  transform:scaleX(0);
+  transform-origin:left center;
+  box-shadow:0 0 14px rgba(255,69,104,.5);
+}
+@keyframes gaDownloadProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gaDownloadBirdFlight{
+  0%,100%{transform:translate3d(0,2px,0) rotate(-4deg) scale(.98)}
+  50%{transform:translate3d(0,-11px,0) rotate(4deg) scale(1.045)}
+}
+@keyframes gaDownloadOrbit{to{transform:rotate(360deg)}}
+.ga-download-foot{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:13px;
+  color:#727f95;
+  font-size:7px;
+  font-weight:850;
+  letter-spacing:.17em;
+}
+@media(max-width:480px){
+  .ga-download-card{padding:28px 22px 22px;border-radius:18px}
+  .ga-download-bird{width:98px;height:98px}
+  .ga-download-bird img{width:70px;height:70px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ga-download-card,.ga-download-bird img,.ga-download-orbit{transition:none;animation:none}
+  .ga-download-progress span{animation:none!important;transform:scaleX(1)}
+}
+
