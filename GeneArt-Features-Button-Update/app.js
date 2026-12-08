@@ -1475,15 +1475,35 @@ function initHeroShowcase() {
 }
 
 function initEvents() {
-  // Capture the Object Chamber exit before any viewport/control handlers can intercept it.
+  // Capture the modal exit before any other handler can intercept it.
   document.addEventListener('click', event => {
     const exitControl = event.target.closest?.('#modalClose, [data-ga-object-close]');
     if (!exitControl) return;
     event.preventDefault();
     event.stopImmediatePropagation();
+
+    const featureLauncherOpen = !!document.querySelector('#modalContent .feature-app-launcher');
     closeModal();
-    window.location.hash = '#top';
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
+    if (featureLauncherOpen) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const panel = backdrop?.querySelector('.modal-panel');
+      if (backdrop) backdrop.hidden = true;
+      if (panel) panel.classList.remove('features-modal-panel');
+      document.body.classList.remove('modal-open');
+      window.location.hash = '#top';
+      const goHome = () => {
+        const home = document.getElementById('top') || document.querySelector('.site-header');
+        if (home) home.scrollIntoView({ block: 'start', behavior: 'instant' });
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      };
+      goHome();
+      window.requestAnimationFrame(goHome);
+    } else if (exitControl.matches('[data-ga-object-close]')) {
+      window.location.hash = '#top';
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+    }
   }, true);
   document.addEventListener('click', event => {
     const closeViewerButton = event.target.closest('#modalClose');
