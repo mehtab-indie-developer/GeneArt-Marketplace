@@ -2521,3 +2521,33 @@ html[data-site-theme="poison"]{background:#26320b!important}
 .mat-map-image-wrap .mat-map-thumb{width:100%;height:100%;margin:0}
 .mat-map-image-wrap .ga-texture-badges{top:4px;left:4px}
 @media(max-width:560px){.ga-texture-badges{top:7px;left:7px;gap:4px}.ga-texture-badge{min-height:22px;padding:4px 7px;font-size:7px}}
+
+
+/* GeneArt premium gold verification-style texture badges. */
+.ga-texture-badge{
+  color:#3d2a08!important;
+  border:1px solid #fff0b4!important;
+  background:linear-gradient(112deg,#fff4bd 0%,#e9bf5c 18%,#fff0b0 36%,#c8922e 58%,#f8df91 78%,#d2a13c 100%)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.58)!important;
+  box-shadow:0 0 0 1px rgba(100,68,12,.45),0 0 15px rgba(236,190,75,.32),0 5px 15px rgba(0,0,0,.31),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(111,72,8,.22)!important;
+}
+.ga-texture-badge-cc0{
+  border-color:#fff4c8!important;
+  background:linear-gradient(112deg,#fff5c9 0%,#efc65c 22%,#ffefad 43%,#bd8623 68%,#f8dd8c 100%)!important;
+}
+.ga-texture-badge-cc0 svg{
+  fill:rgba(141,91,13,.18)!important;
+  stroke:#4c3308!important;
+  stroke-width:1.85!important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.5));
+}
+.ga-texture-badge-2k{
+  border-color:#fff1bc!important;
+  background:linear-gradient(112deg,#fff1b3 0%,#d7a43a 25%,#ffedaa 46%,#b9801e 72%,#f5d778 100%)!important;
+}
+.ga-texture-badge-2k b{
+  color:#fff4cf!important;
+  border:1px solid rgba(255,241,195,.46);
+  background:linear-gradient(145deg,#715019,#3e2b0b)!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.18),0 1px 2px rgba(66,42,8,.22);
+}
