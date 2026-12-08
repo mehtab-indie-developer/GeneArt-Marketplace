@@ -2827,3 +2827,35 @@ html[data-site-theme="poison"]{background:#26320b!important}
 @media(max-width:760px){.ga-model-viewport-shell{height:clamp(310px,52vh,430px)}.ga-model-modes{grid-template-columns:repeat(4,minmax(0,1fr))}.ga-model-spec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.modal-backdrop:has(.ga-model-detail-page){padding:5px}.modal-panel.ga-model-modal-panel{width:100%;max-height:98vh;padding:13px;border-radius:15px}.ga-model-viewport-shell{height:330px}.ga-model-camera-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ga-model-camera-tools button{padding:5px 3px;font-size:7px}.ga-model-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ga-model-mode-readout>strong{margin-left:0}.ga-model-download-controls{width:100%}.ga-model-download-controls select,.ga-model-download-controls button{flex:1;min-width:0}}
 @media(prefers-reduced-motion:reduce){.ga-model-viewport-shell::before,.ga-model-loading>span{animation:none!important}.ga-model-camera-tools button,.ga-model-mode{transition:none!important}}
+
+
+/* Object Chamber visibility and scrolling reliability */
+.modal-backdrop:has(.ga-model-detail-page){
+  display:block;
+  padding:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  place-items:initial;
+  overscroll-behavior:contain;
+}
+.modal-panel.ga-model-modal-panel{
+  display:block;
+  width:min(1220px,100%);
+  min-height:100vh;
+  max-height:none;
+  margin:0 auto;
+  overflow:visible;
+  padding:clamp(16px,2.2vw,30px);
+  border-radius:0;
+  scrollbar-width:auto;
+}
+@media(max-width:560px){
+  .modal-backdrop:has(.ga-model-detail-page){padding:0}
+  .modal-panel.ga-model-modal-panel{
+    width:100%;
+    min-height:100vh;
+    max-height:none;
+    padding:14px;
+    border-radius:0;
+  }
+}
