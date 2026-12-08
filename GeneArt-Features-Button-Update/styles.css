@@ -2576,3 +2576,20 @@ html[data-site-theme="poison"]{background:#26320b!important}
 .mat-info-grid:has(.mat-spec-panel-minimal){grid-template-columns:1fr}
 .mat-spec-panel-minimal .mat-spec-list{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:560px){.mat-spec-panel-minimal .mat-spec-list{grid-template-columns:1fr}}
+
+/* Position compact texture badges inside the bottom-right of the homepage preview image. */
+.asset-preview .ga-texture-badges{
+  position:absolute!important;
+  top:auto!important;
+  left:auto!important;
+  right:8px!important;
+  bottom:8px!important;
+  z-index:5!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:4px!important;
+  max-width:calc(100% - 16px)!important;
+}
+@media(max-width:560px){.asset-preview .ga-texture-badges{right:6px!important;bottom:6px!important;left:auto!important;top:auto!important}}
