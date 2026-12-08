@@ -360,16 +360,15 @@ function renderCategories() {
     });
   });
 }
-function textureBadgeMarkup(asset, compact = false) {
+function textureBadgeMarkup(asset) {
   if (!asset || asset.category !== 'Textures & Materials') return '';
-  const hasCC0 = /^CC0(?:\\s|$)/i.test(String(asset.license || '').trim());
+  const hasCC0 = String(asset.license || '').trim().toUpperCase().startsWith('CC0');
   const has2K = Array.isArray(asset.resolutions) && asset.resolutions.some(item => item && item.label === '2K' && typeof item.url === 'string' && item.url.trim());
   if (!hasCC0 && !has2K) return '';
-  const cc0 = hasCC0 ? '<span class="ga-texture-badge ga-texture-badge-cc0" title="CC0 license listed for this texture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.5 2.2 1.4 2.6-.2 1.1 2.4 2.2 1.5-.5 2.6.5 2.6-2.2 1.5-1.1 2.4-2.6-.2L12 17l-2.2-1.4-2.6.2-1.1-2.4-2.2-1.5.5-2.6-.5-2.6 2.2-1.5 1.1-2.4 2.6.2L12 1.5Z"/><path d="m8.2 9.7 2.4 2.4 5.2-5.2"/></svg>CC0 LICENSE</span>' : '';
-  const twoK = has2K ? '<span class="ga-texture-badge ga-texture-badge-2k"><b>2K</b> AVAILABLE</span>' : '';
-  return '<span class="ga-texture-badges' + (compact ? ' ga-texture-badges-compact' : '') + '" aria-label="Texture license and resolution information">' + cc0 + twoK + '</span>';
+  const cc0 = hasCC0 ? '<span class="ga-texture-badge ga-texture-badge-cc0" title="CC0 license"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.2 11 2.5l2.4-.1 1 2.2 2 1.4-.4 2.4.4 2.4-2 1.4-1 2.2-2.4-.1L9 15.6l-2-1.3-2.4.1-1-2.2-2-1.4.4-2.4-.4-2.4 2-1.4 1-2.2 2.4.1L9 1.2Z"/><path d="m5.7 8.8 2.1 2.1 4.5-4.5"/></svg><span>CC0</span></span>' : '';
+  const twoK = has2K ? '<span class="ga-texture-badge ga-texture-badge-2k">2K</span>' : '';
+  return '<span class="ga-texture-badges" aria-label="Texture license and resolution">' + cc0 + twoK + '</span>';
 }
-
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const priceClass = asset.price === 'Free' ? 'free' : '';
@@ -530,12 +529,12 @@ function showMaterialAsset(asset) {
   const availableMaps = asset.materialMaps ? channels.filter(([key]) => Boolean(asset.materialMaps[key])) : channels;
   const channelButtons = availableMaps.map(([key,label],index)=>{const mapSrc=asset.materialMaps&&asset.materialMaps[key];return `
     <button class="mat-map-card ${index===0?'is-active':''}" type="button" data-material-map="${key}" aria-pressed="${index===0}">
-      ${mapSrc?`<span class="mat-map-image-wrap"><img class="mat-map-thumb mat-map-image" src="${escapeHTML(mapSrc)}" alt="${escapeHTML(label)} texture map" loading="eager" decoding="async">${textureBadgeMarkup(asset,true)}</span>`:`<span class="mat-map-thumb mat-map-${key}"></span>`}<strong>${label}</strong><small>${key.toUpperCase()} MAP</small>
+      ${mapSrc?`<span class="mat-map-image-wrap"><img class="mat-map-thumb mat-map-image" src="${escapeHTML(mapSrc)}" alt="${escapeHTML(label)} texture map" loading="eager" decoding="async"></span>`:`<span class="mat-map-thumb mat-map-${key}"></span>`}<strong>${label}</strong><small>${key.toUpperCase()} MAP</small>
     </button>`;}).join('');
   const related = ASSETS.filter(item=>item.category==='Textures & Materials' && item.id!==asset.id);
   const relatedMarkup = related.length ? related.map((item,index)=>`
     <button class="mat-related-card" type="button" data-open-asset="${escapeHTML(item.id)}" aria-label="Open ${escapeHTML(item.name)} in Material Lab">
-      <span class="mat-related-preview"><img src="${escapeHTML(item.image)}" alt="" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.classList.add('image-failed')">${textureBadgeMarkup(item)}</span>
+      <span class="mat-related-preview"><img src="${escapeHTML(item.image)}" alt="" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.classList.add('image-failed')"></span>
       <span class="mat-related-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.format)} · ${escapeHTML(item.price)}</small><p>${escapeHTML(item.description)}</p><em>OPEN MATERIAL LAB ↗</em></span>
     </button>`).join('') : `
       <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art"></div><span><strong>More material studies</strong><small>Additional texture packs will appear here</small></span></div>
