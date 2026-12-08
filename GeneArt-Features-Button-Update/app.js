@@ -347,7 +347,10 @@ function showAgeGate() {
 
 function renderCategories() {
   const grid = $('#categoryGrid');
-  if (grid) grid.innerHTML = CATEGORIES.map(categoryCard).join('');
+  if (grid) {
+    grid.innerHTML = CATEGORIES.map(categoryCard).join('');
+    bindCategoryOpeners(grid);
+  }
 }
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
@@ -386,22 +389,34 @@ function filteredAssets() {
   else list.sort((a, b) => Number(b.featured) - Number(a.featured));
   return list;
 }
+function bindCategoryOpeners(root) {
+  if (!root || root.dataset.categoryClickBound === 'true') return;
+  root.dataset.categoryClickBound = 'true';
+  root.addEventListener('click', event => {
+    const origin = event.target && event.target.nodeType === 1 ? event.target : event.target?.parentElement;
+    const button = origin && origin.closest('[data-category]');
+    if (!button || !root.contains(button)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    chooseCategory(button.dataset.category);
+  }, true);
+}
 function bindAssetOpeners(root) {
-  if (!root) return;
-  $$('[data-open-asset]', root).forEach(element => {
-    if (element.dataset.assetOpenBound === 'true') return;
-    element.dataset.assetOpenBound = 'true';
-    element.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopPropagation();
-      const id = element.dataset.openAsset;
-      if (!id || !ASSETS.some(item => item && item.id === id)) {
-        showToast('This material could not be found. Please refresh the page.');
-        return;
-      }
-      showAsset(id);
-    });
-  });
+  if (!root || root.dataset.assetClickBound === 'true') return;
+  root.dataset.assetClickBound = 'true';
+  root.addEventListener('click', event => {
+    const origin = event.target && event.target.nodeType === 1 ? event.target : event.target?.parentElement;
+    const opener = origin && origin.closest('[data-open-asset]');
+    if (!opener || !root.contains(opener)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const id = opener.dataset.openAsset;
+    if (!id || !ASSETS.some(item => item && item.id === id)) {
+      showToast('This material could not be found. Please refresh the page.');
+      return;
+    }
+    showAsset(id);
+  }, true);
 }
 function renderAssets() {
   const grid = $('#assetGrid');
@@ -652,7 +667,7 @@ function initMaterialViewer(asset) {
     material.needsUpdate=true;
     const info=descriptions[kind],name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
     if(name)name.textContent=info[0];if(desc)desc.textContent=info[1];
-    $('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{
+    $$('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{
       const on=btn.dataset.materialMap===kind;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
     });
   };
@@ -660,7 +675,7 @@ function initMaterialViewer(asset) {
     if(realMaps){clearMaterialMaps();material.map=await loadRealMap('base');material.roughnessMap=realMaps.roughness?await loadRealMap('roughness'):null;material.metalnessMap=realMaps.metallic?await loadRealMap('metallic'):null;material.aoMap=realMaps.ao?await loadRealMap('ao'):null;material.bumpMap=realMaps.height?await loadRealMap('height'):null;material.bumpScale=.065;material.aoMapIntensity=1.15;material.roughness=.82;material.metalness=.35;}
     else{const base=paint('base'),normal=paint('normal'),rough=paint('roughness'),metal=paint('metallic'),height=paint('height');clearMaterialMaps();material.map=base;material.normalMap=normal;material.roughnessMap=rough;material.metalnessMap=metal;material.bumpMap=height;material.bumpScale=.075;material.roughness=.42;material.metalness=.45;}
     material.color.set('#ffffff');material.needsUpdate=true;activeMap='all';
-    $('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{btn.classList.remove('is-active');btn.setAttribute('aria-pressed','false');});
+    $$('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{btn.classList.remove('is-active');btn.setAttribute('aria-pressed','false');});
     const name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
     if(name)name.textContent='All texture maps';if(desc)desc.textContent='Base color, normal, roughness, metallic and height applied together';
     showToast('All available texture maps applied');
