@@ -1220,36 +1220,118 @@ function showSupport() {
 
 function showFeatures() {
   const featureItems = [
-    { name: 'Animato', detail: '3D Character Animation', image: 'assets/features/cards/animato.webp', number: '01' },
-    { name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
-    { name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
-    { name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
-    { name: 'GTV', detail: 'Video Entertainment', image: 'assets/features/cards/gtv.webp', number: '05' },
-    { name: '3D Clone Studio', detail: '3D Model Cloning & Texture Studio', image: 'assets/features/cards/3d-clone-studio.svg', number: '06' }
+    { id: 'animato', name: 'Animato', detail: '3D Character Animation', image: 'assets/features/cards/animato.webp', number: '01' },
+    { id: 'converthub', name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
+    { id: 'vtuber-kit', name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
+    { id: 'vibeedit', name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
+    { id: 'gtv', name: 'GTV', detail: 'Video Entertainment', image: 'assets/features/cards/gtv.webp', number: '05' },
+    { id: '3d-clone-studio', name: '3D Clone Studio', detail: '3D Model Cloning & Texture Studio', image: 'assets/features/cards/3d-clone-studio.svg', number: '06' }
   ];
 
-  openModal(`<div class="features-popup-content">
+  const renderFeatureDetail = item => `
+    <section class="feature-app-detail" aria-live="polite">
+      <header class="feature-app-identity">
+        <div class="feature-app-identity-art">
+          <img src="${escapeHTML(item.image)}" alt="Existing GeneArt feature artwork for ${escapeHTML(item.name)}">
+        </div>
+        <div class="feature-app-identity-copy">
+          <span class="feature-app-kicker">FEATURE ${item.number} / GENEART APPLICATION</span>
+          <h3>${escapeHTML(item.name)}</h3>
+          <p>${escapeHTML(item.detail)}</p>
+        </div>
+        <span class="feature-app-status"><i></i> NOT CONNECTED YET</span>
+      </header>
+
+      <section class="feature-app-preview-section" aria-label="Tool preview image spaces">
+        <div class="feature-app-section-heading">
+          <div>
+            <span>01 / TOOL PREVIEWS</span>
+            <h4>Application screenshots</h4>
+            <p>These spaces are reserved for real screenshots from the tools we build.</p>
+          </div>
+          <small>NO PREVIEW IMAGES ADDED</small>
+        </div>
+        <div class="feature-app-preview-grid">
+          <div class="feature-app-preview-slot">
+            <span class="feature-app-preview-index">PREVIEW 01</span>
+            <span class="feature-app-preview-plus" aria-hidden="true">+</span>
+            <strong>Tool image space</strong>
+            <small>Real screenshot to be added</small>
+          </div>
+          <div class="feature-app-preview-slot">
+            <span class="feature-app-preview-index">PREVIEW 02</span>
+            <span class="feature-app-preview-plus" aria-hidden="true">+</span>
+            <strong>Tool image space</strong>
+            <small>Real screenshot to be added</small>
+          </div>
+          <div class="feature-app-preview-slot">
+            <span class="feature-app-preview-index">PREVIEW 03</span>
+            <span class="feature-app-preview-plus" aria-hidden="true">+</span>
+            <strong>Tool image space</strong>
+            <small>Real screenshot to be added</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-app-bottom">
+        <div class="feature-app-about">
+          <span>02 / INFORMATION</span>
+          <h4>About ${escapeHTML(item.name)}</h4>
+          <p>${escapeHTML(item.detail)}</p>
+          <small>Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.</small>
+        </div>
+        <div class="feature-app-actions">
+          <button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>
+          <button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>
+          <small>Buttons will activate when a working web version or standalone app is ready.</small>
+        </div>
+      </section>
+    </section>`;
+
+  openModal(`<div class="features-popup-content feature-app-launcher">
     <div class="features-popup-heading">
-      <div><div class="eyebrow">GENEART / FEATURED TOOLS</div><h2 id="modalTitle">Explore the <em>GeneArt features.</em></h2><p>Choose an experience to preview. These feature destinations will be connected in a future update.</p></div>
-      <span class="features-popup-count">06 EXPERIENCES</span>
+      <div>
+        <div class="eyebrow">GENEART / APPLICATIONS</div>
+        <h2>Explore the <em>GeneArt apps.</em></h2>
+        <p>Select any app to view its layout, real tool-preview spaces and confirmed information.</p>
+      </div>
+      <span class="features-popup-count">06 APPLICATIONS</span>
     </div>
-    <div class="features-tile-grid" aria-label="GeneArt feature previews">
-      ${featureItems.map(item => `<button class="feature-tile" type="button" data-feature-name="${escapeHTML(item.name)}" aria-label="${escapeHTML(item.name)} — ${escapeHTML(item.detail)}. Coming soon.">
-        <img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">
-        <span class="feature-tile-badge"><i></i> FEATURE ${item.number}</span>
-        <span class="feature-tile-arrow" aria-hidden="true">↗</span>
+
+    <div class="feature-app-switcher" role="group" aria-label="Choose a GeneArt application">
+      ${featureItems.map(item => `<button class="feature-app-tab" type="button" data-feature-id="${escapeHTML(item.id)}" aria-pressed="false" aria-label="Show ${escapeHTML(item.name)}">
+        <span class="feature-app-tab-art"><img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async"></span>
+        <strong>${escapeHTML(item.name)}</strong>
+        <small>${escapeHTML(item.detail)}</small>
       </button>`).join('')}
     </div>
-    <div class="features-popup-foot"><span>GENEART / FEATURE SHOWCASE</span><span>INTERACTIVE DESTINATIONS COMING LATER</span></div>
+
+    <div id="featureAppDetail"></div>
+    <div class="features-popup-foot">
+      <span>GENEART / FEATURE APPLICATIONS</span>
+      <span>REAL TOOL PREVIEWS WILL BE ADDED AS EACH APP IS BUILT</span>
+    </div>
   </div>`);
 
   const panel = $('.modal-panel');
   if (panel) panel.classList.add('features-modal-panel');
-  $$('[data-feature-name]', $('#modalContent')).forEach(button => {
-    button.addEventListener('click', () => {
-      showToast(`${button.dataset.featureName} will be connected in a future update.`);
+
+  const detailHost = $('#featureAppDetail', $('#modalContent'));
+  const tabButtons = $$('[data-feature-id]', $('#modalContent'));
+  const activateFeature = id => {
+    const selected = featureItems.find(item => item.id === id) || featureItems[5];
+    tabButtons.forEach(button => {
+      const active = button.dataset.featureId === selected.id;
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    if (detailHost) detailHost.innerHTML = renderFeatureDetail(selected);
+  };
+
+  tabButtons.forEach(button => {
+    button.addEventListener('click', () => activateFeature(button.dataset.featureId));
   });
+
+  activateFeature('3d-clone-studio');
 }
 function toggleSaved(id) {
   if (state.saved.includes(id)) {
