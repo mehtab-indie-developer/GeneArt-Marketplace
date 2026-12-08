@@ -2859,3 +2859,53 @@ html[data-site-theme="poison"]{background:#26320b!important}
     border-radius:0;
   }
 }
+
+
+/* Object Chamber final polish: readable type, hidden scrollbar, red/purple energy */
+.modal-backdrop:has(.ga-model-detail-page){
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.modal-backdrop:has(.ga-model-detail-page)::-webkit-scrollbar,
+.modal-panel.ga-model-modal-panel::-webkit-scrollbar,
+.modal-panel.ga-model-modal-panel *::-webkit-scrollbar{display:none;width:0;height:0}
+.modal-panel.ga-model-modal-panel{scrollbar-width:none;-ms-overflow-style:none;overflow-y:visible}
+.ga-model-detail-page{color:#eaf5ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.ga-model-title-block h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(29px,3.4vw,40px);line-height:1.16;letter-spacing:-.02em}
+.ga-model-title-block p{font-size:12px;color:#b4c8d9}
+.ga-model-kicker,.ga-model-section-heading>span{font-size:10px;letter-spacing:.16em}
+.ga-model-viewport-label{font-size:10px}
+.ga-model-viewport-label>span:last-child{font-size:9px}
+.ga-model-hud{font-size:9px}
+.ga-model-camera-tools button{font-size:10px;min-height:38px}
+.ga-model-camera-tools button b{font-size:16px}
+.ga-model-section-heading small,.ga-model-mode-readout>span,.ga-model-mode-readout>small{font-size:10px}
+.ga-model-mode{min-height:58px;font-size:10px}
+.ga-model-mode svg{width:20px;height:20px}
+.ga-model-mode-readout>strong{font-size:12px}
+.ga-model-mode-readout>small{color:#b6c9d9}
+.ga-model-spec-grid small,.ga-model-meta-line>span{font-size:9px}
+.ga-model-spec-grid strong,.ga-model-meta-line>strong{font-size:11px;color:#edf7ff}
+.ga-model-download-copy strong{font-size:14px}
+.ga-model-download-copy small{font-size:11px;color:#b5c8d8}
+.ga-model-download-controls select,.ga-model-download-controls button{font-size:11px;min-height:40px}
+.ga-model-footer{font-size:9px}
+.ga-model-viewport-shell{
+  box-shadow:0 12px 35px rgba(0,0,0,.34),0 0 28px rgba(255,44,91,.13),0 0 42px rgba(151,65,255,.16),0 0 25px rgba(40,155,220,.13);
+}
+.ga-model-viewport{
+  background:
+    radial-gradient(ellipse at 17% 24%,rgba(255,48,95,.20),transparent 34%),
+    radial-gradient(ellipse at 84% 23%,rgba(155,65,255,.22),transparent 37%),
+    radial-gradient(ellipse at 50% 43%,rgba(39,118,168,.27),transparent 44%),
+    radial-gradient(ellipse at 50% 100%,rgba(40,102,160,.13),transparent 55%),
+    linear-gradient(145deg,#0a1928,#08121e 57%,#0c192b);
+}
+.ga-model-viewport-shell::before{
+  background:conic-gradient(from 0deg,transparent 0 18%,rgba(255,55,104,.95) 25%,rgba(166,75,255,.95) 35%,rgba(74,190,255,.9) 43%,transparent 52% 72%,rgba(164,75,255,.7) 82%,transparent 91%);
+}
+@media(max-width:560px){
+  .ga-model-title-block h2{font-size:27px}
+  .ga-model-camera-tools button{font-size:9px}
+  .ga-model-hud{font-size:8px}
+}
