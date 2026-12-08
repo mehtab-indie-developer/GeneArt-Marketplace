@@ -517,8 +517,8 @@ function openModal(content) {
 }
 function closeModal() {
   const backdrop = $('#modalBackdrop');
-  if (!backdrop || backdrop.hidden) return;
-  const returnToHome = !!$('.modal-panel.ga-model-modal-panel, .modal-panel.material-viewer-panel');
+  if (!backdrop) return;
+  const returnToHome = !!($('.modal-panel.ga-model-modal-panel, .modal-panel.material-viewer-panel') || $('[data-ga-object-close]'));
   backdrop.hidden = true;
   $('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item=>{
     item.classList.remove('is-loading');item.removeAttribute('aria-busy');
@@ -527,7 +527,8 @@ function closeModal() {
   if (panel) panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel');
   document.body.classList.remove('modal-open');
   if (returnToHome) {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.location.hash = '#top';
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     const home = $('#top') || document.querySelector('.site-header');
     if (home) home.focus?.({ preventScroll: true });
   } else if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
@@ -879,7 +880,7 @@ function showTest3DModelAsset(asset) {
   const modeMarkup=modes.map((m,i)=>'<button class="ga-model-mode '+(i===0?'is-active':'')+'" type="button" data-ga-model-mode="'+m.id+'" aria-pressed="'+(i===0)+'">'+m.icon+'<span>'+m.label+'</span></button>').join('');
   openModal(
     '<div class="ga-model-detail-page">'+
-      '<header class="ga-model-header"><div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">'+escapeHTML(asset.name)+'</h2><p>Procedural specimen · Interactive 3D inspection test</p></div><div class="ga-model-header-badges"><span class="ga-model-badge">OBJ TEST</span><span class="ga-model-badge ga-model-badge-test">DEMO / NOT LICENSED</span><button class="ga-model-save" type="button" data-modal-save="'+escapeHTML(asset.id)+'">'+(saved?'♥ SAVED':'♡ SAVE')+'</button></div></header>'+
+      '<header class="ga-model-header"><button class="ga-model-exit" type="button" data-ga-object-close aria-label="Close Object Chamber and return to home">× <span>BACK TO HOME</span></button><div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">'+escapeHTML(asset.name)+'</h2><p>Procedural specimen · Interactive 3D inspection test</p></div><div class="ga-model-header-badges"><span class="ga-model-badge">OBJ TEST</span><span class="ga-model-badge ga-model-badge-test">DEMO / NOT LICENSED</span><button class="ga-model-save" type="button" data-modal-save="'+escapeHTML(asset.id)+'">'+(saved?'♥ SAVED':'♡ SAVE')+'</button></div></header>'+
       '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE SPECIMEN</span><span data-ga-model-status>INITIALISING VIEWPORT</span></div>'+
         '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage><canvas data-ga-model-canvas aria-label="Rotatable procedural 3D robot model"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GA-3D-0001</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> BUILDING TEST SPECIMEN…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>'+
         '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>'+
@@ -1391,6 +1392,16 @@ function initHeroShowcase() {
 }
 
 function initEvents() {
+  // Capture the Object Chamber exit before any viewport/control handlers can intercept it.
+  document.addEventListener('click', event => {
+    const exitControl = event.target.closest?.('#modalClose, [data-ga-object-close]');
+    if (!exitControl) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    closeModal();
+    window.location.hash = '#top';
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, true);
   document.addEventListener('click', event => {
     const closeViewerButton = event.target.closest('#modalClose');
     if (closeViewerButton) {
