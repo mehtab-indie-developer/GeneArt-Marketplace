@@ -3863,3 +3863,15 @@ html[data-site-theme="poison"]{background:#26320b!important}
 .modal-backdrop[hidden] {
   display: none !important;
 }
+
+
+/* Reliable Features close control: keep the X above the full-screen content and clickable. */
+.features-modal-panel .modal-close{
+  z-index:10060 !important;
+  pointer-events:auto !important;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.modal-backdrop[hidden]{
+  display:none !important;
+}
