@@ -2571,3 +2571,8 @@ html[data-site-theme="poison"]{background:#26320b!important}
   .ga-texture-badge{min-height:15px!important;padding:2px 4px!important;font-size:6px!important}
   .ga-texture-badge-cc0 svg{width:9px!important;height:9px!important;flex-basis:9px!important}
 }
+
+/* Minimal texture metadata: only subcategories, format and licence */
+.mat-info-grid:has(.mat-spec-panel-minimal){grid-template-columns:1fr}
+.mat-spec-panel-minimal .mat-spec-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.mat-spec-panel-minimal .mat-spec-list{grid-template-columns:1fr}}
