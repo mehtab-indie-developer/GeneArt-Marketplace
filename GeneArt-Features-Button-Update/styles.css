@@ -2909,3 +2909,132 @@ html[data-site-theme="poison"]{background:#26320b!important}
   .ga-model-camera-tools button{font-size:9px}
   .ga-model-hud{font-size:8px}
 }
+
+/* ==========================================================
+   GENEART MATERIAL LAB — FINAL VIEWER POLISH
+   Keep scrolling usable while hiding browser scrollbars.
+   Restore the red / purple ambient preview lighting.
+   ========================================================== */
+.modal-backdrop:has(.modal-panel.material-viewer-panel){
+  overflow:hidden;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.modal-backdrop:has(.material-viewer-panel)::-webkit-scrollbar,
+.modal-panel.material-viewer-panel::-webkit-scrollbar,
+.modal-panel.material-viewer-panel *::-webkit-scrollbar{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
+.modal-panel.material-viewer-panel,
+.modal-panel.material-viewer-panel *{
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.modal-panel.material-viewer-panel{
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scroll-behavior:smooth;
+}
+.material-detail-page{
+  color:#f5f6ff;
+  font-size:14px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.material-detail-page .mat-kicker,
+.material-detail-page .mat-breadcrumb,
+.material-detail-page .mat-demo-tag,
+.material-detail-page .mat-viewer-head>span:first-child,
+.material-detail-page .mat-viewer-hint,
+.material-detail-page .mat-drag-tip,
+.material-detail-page .mat-section-label{
+  font-size:11px;
+  line-height:1.5;
+}
+.material-detail-page .mat-map-card strong,
+.material-detail-page .mat-channel-note strong,
+.material-detail-page .mat-spec-list strong{
+  font-size:13px;
+  line-height:1.5;
+}
+.material-detail-page .mat-map-card small,
+.material-detail-page .mat-channel-note small,
+.material-detail-page .mat-spec-list small{
+  font-size:10px;
+  line-height:1.5;
+}
+.material-detail-page .mat-download-row>div:first-child>strong{
+  font-size:15px;
+  line-height:1.45;
+}
+.material-detail-page .mat-download-row>div:first-child>small{
+  font-size:12px;
+  line-height:1.6;
+}
+.material-detail-page .mat-related-copy strong{
+  font-size:14px;
+  line-height:1.45;
+}
+.material-detail-page .mat-related-copy small{
+  font-size:11px;
+  line-height:1.5;
+}
+.material-detail-page .mat-related-copy p{
+  font-size:12px;
+  line-height:1.65;
+}
+.material-detail-page .mat-related-copy em{
+  font-size:10px;
+  line-height:1.5;
+}
+.material-detail-page .mat-footer-line,
+.material-detail-page .mat-related-heading>span{
+  font-size:10px;
+}
+
+/* The previous environment rule flattened the stage to a solid navy.
+   Put the color back beneath the transparent 3D canvas and animate it gently. */
+.material-detail-page .mat-stage{
+  background:
+    radial-gradient(ellipse at 13% 20%,rgba(245,45,104,.34),transparent 38%),
+    radial-gradient(ellipse at 88% 18%,rgba(151,76,255,.38),transparent 41%),
+    radial-gradient(ellipse at 52% 92%,rgba(112,49,212,.30),transparent 48%),
+    radial-gradient(ellipse at 50% 47%,rgba(67,33,102,.32),transparent 60%),
+    linear-gradient(145deg,#13091d 0%,#080d1b 58%,#16091f 100%)!important;
+  border-color:rgba(183,121,255,.46);
+  box-shadow:
+    inset 0 0 65px rgba(133,51,190,.2),
+    0 0 26px rgba(232,49,112,.16),
+    0 0 48px rgba(124,69,255,.16);
+}
+.material-detail-page .mat-stage::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 24%,rgba(244,45,103,.21),transparent 36%),
+    radial-gradient(ellipse at 85% 23%,rgba(143,72,255,.25),transparent 39%),
+    radial-gradient(ellipse at 54% 100%,rgba(98,41,192,.19),transparent 48%);
+  animation:matAmbientPulse 8s ease-in-out infinite alternate;
+}
+.material-detail-page .mat-stage-glow{
+  z-index:1;
+  background:linear-gradient(110deg,rgba(245,55,105,.68),rgba(143,76,255,.72));
+  opacity:.8;
+  filter:blur(58px);
+}
+.material-detail-page .mat-three-canvas{z-index:2}
+.material-detail-page .mat-stage-loading{z-index:3}
+.material-detail-page .mat-stage-caption{z-index:4}
+@keyframes matAmbientPulse{
+  0%{opacity:.55;transform:scale(1)}
+  100%{opacity:1;transform:scale(1.035)}
+}
+@media(prefers-reduced-motion:reduce){
+  .material-detail-page .mat-stage::after{animation:none}
+}
