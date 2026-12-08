@@ -3377,3 +3377,223 @@ html[data-site-theme="poison"]{background:#26320b!important}
 @media(prefers-reduced-motion:reduce){
   .feature-app-tab{transition:none}
 }
+
+
+/* FEATURE APP ICON POLISH
+   Preserve the existing six feature images, show each without cropping,
+   keep every label readable, and add a restrained glass reflection. */
+.features-popup-content.feature-app-launcher{
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+.feature-app-switcher{
+  gap:12px;
+  align-items:stretch;
+}
+.feature-app-tab{
+  position:relative;
+  min-height:174px;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  padding:11px 10px 12px;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(132,178,226,.34);
+  border-radius:16px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.075),transparent 36%),
+    linear-gradient(155deg,rgba(26,39,68,.94),rgba(8,13,28,.98));
+  box-shadow:
+    0 12px 26px rgba(0,0,0,.28),
+    inset 0 1px rgba(255,255,255,.16),
+    inset 0 -1px rgba(102,156,224,.08);
+}
+.feature-app-tab::before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  z-index:-1;
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(105,208,255,.08),transparent 42%,rgba(177,130,255,.08));
+  pointer-events:none;
+}
+.feature-app-tab:hover{
+  border-color:rgba(105,207,255,.82);
+  box-shadow:
+    0 16px 32px rgba(0,0,0,.34),
+    0 0 22px rgba(70,174,255,.17),
+    inset 0 1px rgba(255,255,255,.24);
+}
+.feature-app-tab[aria-pressed="true"]{
+  border-color:#83e0ff;
+  background:
+    linear-gradient(145deg,rgba(91,192,255,.17),transparent 48%),
+    linear-gradient(155deg,rgba(29,67,105,.98),rgba(23,20,57,.99));
+  box-shadow:
+    0 0 0 1px rgba(110,212,255,.3),
+    0 0 26px rgba(66,168,255,.24),
+    0 15px 28px rgba(0,0,0,.34),
+    inset 0 1px rgba(255,255,255,.25);
+}
+.feature-app-tab-art{
+  position:relative;
+  flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:94px;
+  padding:5px;
+  box-sizing:border-box;
+  overflow:hidden;
+  border:1px solid rgba(131,199,242,.32);
+  border-radius:12px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(76,173,255,.19),transparent 66%),
+    linear-gradient(145deg,#0d1c36,#080d1e 72%);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.16),
+    inset 0 -12px 22px rgba(0,0,0,.2),
+    0 5px 16px rgba(0,0,0,.23);
+}
+.feature-app-tab-art::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  border-radius:inherit;
+  border-top:1px solid rgba(255,255,255,.24);
+  background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 40%,rgba(89,190,255,.05));
+  pointer-events:none;
+}
+.feature-app-tab-art::after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  top:-65%;
+  left:-72%;
+  width:43%;
+  height:230%;
+  transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.04) 22%,rgba(221,247,255,.38) 48%,rgba(125,199,255,.2) 62%,transparent);
+  filter:blur(4px);
+  opacity:0;
+  pointer-events:none;
+  animation:featureAppIconGlassSweep 7.2s ease-in-out infinite;
+}
+.feature-app-tab:nth-child(2) .feature-app-tab-art::after{animation-delay:-1.2s}
+.feature-app-tab:nth-child(3) .feature-app-tab-art::after{animation-delay:-2.4s}
+.feature-app-tab:nth-child(4) .feature-app-tab-art::after{animation-delay:-3.6s}
+.feature-app-tab:nth-child(5) .feature-app-tab-art::after{animation-delay:-4.8s}
+.feature-app-tab:nth-child(6) .feature-app-tab-art::after{animation-delay:-6s}
+@keyframes featureAppIconGlassSweep{
+  0%,14%{left:-72%;opacity:0}
+  25%{opacity:.95}
+  55%,100%{left:135%;opacity:0}
+}
+.feature-app-tab-art img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  image-rendering:auto;
+  filter:brightness(1.08) saturate(1.08) contrast(1.04);
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+.feature-app-tab strong{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:2.25em;
+  overflow:visible;
+  color:#fff;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:clamp(10px,.95vw,12px);
+  font-weight:850;
+  line-height:1.17;
+  letter-spacing:.005em;
+  text-align:center;
+  text-wrap:balance;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-shadow:0 1px 9px rgba(0,0,0,.65);
+}
+.feature-app-tab small{
+  display:block;
+  width:100%;
+  min-height:2.65em;
+  overflow:visible;
+  color:#c2cce0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:clamp(8px,.76vw,9.5px);
+  font-weight:650;
+  line-height:1.35;
+  text-align:center;
+  text-wrap:balance;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.feature-app-tab[aria-pressed="true"] strong{color:#dff8ff}
+.feature-app-tab[aria-pressed="true"] small{color:#d6eaff}
+.feature-app-tab:focus-visible{
+  outline:2px solid #a2eaff;
+  outline-offset:3px;
+}
+.feature-app-identity-art{
+  display:grid;
+  place-items:center;
+  padding:5px;
+  box-sizing:border-box;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(82,177,255,.18),transparent 68%),
+    #070b18;
+}
+.feature-app-identity-art img{
+  object-fit:contain;
+  object-position:center;
+  filter:brightness(1.06) contrast(1.04);
+}
+.feature-app-identity-copy h3,
+.feature-app-section-heading h4,
+.feature-app-about h4{
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-weight:850;
+  text-wrap:balance;
+}
+.feature-app-identity-copy p,
+.feature-app-section-heading p,
+.feature-app-about p,
+.feature-app-about>small,
+.feature-app-actions>small{
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+.feature-app-section-heading p,
+.feature-app-about>small,
+.feature-app-actions>small{
+  color:#aebbd0;
+}
+.feature-app-status{
+  color:#d2d9e7;
+  font-weight:800;
+}
+@media(max-width:900px){
+  .feature-app-tab{min-height:166px}
+  .feature-app-tab-art{height:88px}
+}
+@media(max-width:480px){
+  .feature-app-tab{
+    min-height:154px;
+    padding:9px 8px 10px;
+    gap:7px;
+  }
+  .feature-app-tab-art{height:82px}
+  .feature-app-tab strong{font-size:11px;min-height:2.2em}
+  .feature-app-tab small{font-size:9px;min-height:2.6em}
+}
+@media(prefers-reduced-motion:reduce){
+  .feature-app-tab-art::after{animation:none;display:none}
+}
