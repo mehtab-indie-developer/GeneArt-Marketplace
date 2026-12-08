@@ -3597,3 +3597,60 @@ html[data-site-theme="poison"]{background:#26320b!important}
 @media(prefers-reduced-motion:reduce){
   .feature-app-tab-art::after{animation:none;display:none}
 }
+
+
+/* FEATURE APP FULLSCREEN VIEWPORT
+   Fill the browser window and visually hide scrollbars without disabling scrolling. */
+.modal-backdrop:has(.features-popup-content.feature-app-launcher){
+  display:block;
+  padding:0;
+  overflow:hidden;
+  overscroll-behavior:contain;
+}
+.modal-panel.features-modal-panel{
+  display:block;
+  position:relative;
+  box-sizing:border-box;
+  width:100vw;
+  max-width:none;
+  height:100vh;
+  height:100dvh;
+  min-height:100vh;
+  max-height:none;
+  margin:0;
+  padding:clamp(14px,2.1vw,28px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  border-radius:0;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  overscroll-behavior-y:contain;
+}
+.modal-panel.features-modal-panel::-webkit-scrollbar,
+.modal-panel.features-modal-panel *::-webkit-scrollbar{
+  display:none;
+  width:0;
+  height:0;
+}
+.modal-panel.features-modal-panel .modal-close{
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.features-popup-content.feature-app-launcher{
+  width:min(1480px,100%);
+  min-height:calc(100% - 10px);
+  margin:0 auto;
+  padding-top:clamp(4px,1vh,14px);
+  padding-bottom:18px;
+}
+@media(max-width:700px){
+  .modal-panel.features-modal-panel{
+    padding:12px;
+    padding-bottom:max(12px,env(safe-area-inset-bottom));
+  }
+  .features-popup-content.feature-app-launcher{
+    min-height:0;
+    padding-bottom:calc(16px + env(safe-area-inset-bottom));
+  }
+}
