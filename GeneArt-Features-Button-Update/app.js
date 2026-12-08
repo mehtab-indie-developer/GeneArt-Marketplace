@@ -388,7 +388,7 @@ function filteredAssets() {
 }
 function bindAssetOpeners(root) {
   if (!root) return;
-  $('[data-open-asset]', root).forEach(element => {
+  $$('[data-open-asset]', root).forEach(element => {
     if (element.dataset.assetOpenBound === 'true') return;
     element.dataset.assetOpenBound = 'true';
     element.addEventListener('click', event => {
