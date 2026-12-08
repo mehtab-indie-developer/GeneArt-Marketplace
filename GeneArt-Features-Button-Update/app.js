@@ -349,7 +349,7 @@ function renderCategories() {
   const grid = $('#categoryGrid');
   if (!grid) return;
   grid.innerHTML = CATEGORIES.map(categoryCard).join('');
-  $('[data-category]', grid).forEach(button => {
+  $$('[data-category]', grid).forEach(button => {
     button.addEventListener('click', event => {
       event.preventDefault();
       chooseCategory(button.dataset.category);
@@ -395,7 +395,7 @@ function filteredAssets() {
 }
 function bindAssetOpeners(root) {
   if (!root) return;
-  $('[data-open-asset]', root).forEach(opener => {
+  $$('[data-open-asset]', root).forEach(opener => {
     if (opener.dataset.assetClickBound === 'true') return;
     opener.dataset.assetClickBound = 'true';
     opener.addEventListener('click', event => {
