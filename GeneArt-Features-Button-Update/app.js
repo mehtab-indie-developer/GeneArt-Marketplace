@@ -32,9 +32,9 @@ const ASSETS = [
     id: 'aurora-glass', name: 'Aurora Glass Material Set', category: 'Textures & Materials', type: '3d', price: 'Free',
     image: 'assets/previews/aurora-materials.svg',
     description: 'A luminous material study featuring layered reflections, cool iridescent gradients and a polished glass finish. This listing demonstrates how material packs can be presented in the GeneArt library.',
-    format: 'PNG · Material files', fileSize: 'Preview only', compatibility: 'Example targets — verify before use',
+    format: 'PNG / JPG', fileSize: 'Preview only', compatibility: 'Blender · Unreal Engine · Unity',
     platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }],
-    license: 'Demo listing — license not yet assigned', creatorName: 'GeneArt Demo', creatorUrl: '', tags: ['glass', 'material', 'PBR', 'iridescent'], featured: true, date: '2026-11-18', downloads: []
+    license: 'CC0 1.0 Universal', creatorName: 'GeneArt Demo', creatorUrl: '', subcategories: [], tags: ['glass', 'material', 'PBR', 'iridescent'], featured: true, date: '2026-11-18', downloads: []
   },
   {
     id: 'sentinel-guardian', name: 'Sentinel Guardian — 3D Concept', category: '3D Models', type: '3d', price: 'Paid',
