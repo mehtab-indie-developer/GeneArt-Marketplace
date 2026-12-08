@@ -3857,3 +3857,9 @@ html[data-site-theme="poison"]{background:#26320b!important}
 @media(prefers-reduced-motion:reduce){
   .feature-app-tab,.feature-app-tab-art img{transition:none!important}
 }
+
+
+/* FIX: hidden modal backdrops must always stay hidden, including :has() fullscreen variants. */
+.modal-backdrop[hidden] {
+  display: none !important;
+}
