@@ -142,6 +142,7 @@ const state = {
   saved: readSaved(), soundEnabled: readSoundPreference()
 };
 let toastTimer = 0;
+let downloadAnimationTimer = 0;
 let lastFocusedElement = null;
 let audioContext = null;
 let lastScrollSound = 0;
@@ -190,6 +191,51 @@ function showToast(message) {
   toast.classList.add('show');
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2300);
+}
+function showGeneArtDownloadAnimation(assetName, resolution) {
+  let overlay = $('#geneartDownloadOverlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'geneartDownloadOverlay';
+    overlay.className = 'ga-download-overlay';
+    overlay.hidden = true;
+    overlay.innerHTML = `
+      <div class="ga-download-card" role="status" aria-live="polite">
+        <div class="ga-download-bird">
+          <span class="ga-download-orbit ga-download-orbit-one"></span>
+          <span class="ga-download-orbit ga-download-orbit-two"></span>
+          <img src="assets/branding/geneart-logo.webp" alt="GeneArt">
+        </div>
+        <span class="ga-download-kicker">GENEART / DIGITAL ASSET DELIVERY</span>
+        <h2 data-ga-download-title>DOWNLOAD STARTED</h2>
+        <p data-ga-download-detail></p>
+        <div class="ga-download-progress" aria-hidden="true"><span data-ga-download-progress></span></div>
+        <div class="ga-download-foot"><span>DOWNLOAD STARTED</span><span>GENEART</span></div>
+      </div>`;
+    document.body.appendChild(overlay);
+  }
+
+  const detail = $('[data-ga-download-detail]', overlay);
+  if (detail) detail.textContent = [assetName, resolution].filter(Boolean).join(' · ') + ' is being sent to your browser.';
+  const progress = $('[data-ga-download-progress]', overlay);
+
+  window.clearTimeout(downloadAnimationTimer);
+  overlay.hidden = false;
+  overlay.classList.remove('is-visible');
+  if (progress) progress.style.animation = 'none';
+  void overlay.offsetWidth;
+
+  window.requestAnimationFrame(() => {
+    overlay.classList.add('is-visible');
+    if (progress) progress.style.animation = 'gaDownloadProgress 5s linear forwards';
+  });
+
+  downloadAnimationTimer = window.setTimeout(() => {
+    overlay.classList.remove('is-visible');
+    window.setTimeout(() => {
+      if (!overlay.classList.contains('is-visible')) overlay.hidden = true;
+    }, 280);
+  }, 5000);
 }
 function hideLoader() {
   const loader = $('#pageLoader');
@@ -692,7 +738,7 @@ function initMaterialViewer(asset) {
   root.addEventListener('click',e=>{
     const copy=e.target.closest('[data-copy-license]');
     if(copy){copyTextToClipboard(copy.dataset.copyLicense).then(()=>showToast('License type copied')).catch(()=>showToast('Could not copy license type'));return;}
-    if(e.target.closest('[data-download-material]')){const select=$('[data-material-resolution]',root);const chosen=(asset.resolutions||[]).find(item=>item.label===(select&&select.value));if(!chosen||!chosen.url){showToast('Choose an available texture resolution first.');return;}const directUrl=safeDownloadURL(chosen.url);if(!directUrl){showToast('This download link is not valid.');return;}const link=document.createElement('a');link.href=directUrl;link.style.display='none';if(chosen.kind==='folder'){link.target='_blank';link.rel='noopener noreferrer';}else{link.download='';}document.body.appendChild(link);link.click();link.remove();showToast(chosen.kind==='folder'?'Opening '+asset.name+' '+chosen.label+' Drive folder. Choose Download in Drive.':'Starting '+asset.name+' '+chosen.label+' download…');return;}
+    if(e.target.closest('[data-download-material]')){const select=$('[data-material-resolution]',root);const chosen=(asset.resolutions||[]).find(item=>item.label===(select&&select.value));if(!chosen||!chosen.url){showToast('Choose an available texture resolution first.');return;}const directUrl=safeDownloadURL(chosen.url);if(!directUrl){showToast('This download link is not valid.');return;}const link=document.createElement('a');link.href=directUrl;link.style.display='none';if(chosen.kind==='folder'){link.target='_blank';link.rel='noopener noreferrer';}else{link.download='';}document.body.appendChild(link);link.click();link.remove();showGeneArtDownloadAnimation(asset.name,chosen.label);return;}
     const map=e.target.closest('[data-material-map]');
     if(map){
       if(!material){showToast('3D preview is still starting. Try again in a moment.');return;}
@@ -1049,6 +1095,13 @@ function initHeroShowcase() {
 
 function initEvents() {
   document.addEventListener('click', event => {
+    const genericDownload = event.target.closest('a.download-option[download]');
+    if (genericDownload) {
+      const downloadName = genericDownload.querySelector('strong')?.textContent || 'GeneArt asset';
+      const downloadFormat = genericDownload.querySelector('small')?.textContent || 'Download';
+      showGeneArtDownloadAnimation(downloadName, downloadFormat);
+    }
+
     const ageOpen = event.target.closest('[data-age-gate-open]');
     if (ageOpen) { event.preventDefault(); showAgeGate(); return; }
 
