@@ -1224,13 +1224,14 @@ function showFeatures() {
     { name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
     { name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
     { name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
-    { name: 'GTV', detail: 'Video Entertainment', image: 'assets/features/cards/gtv.webp', number: '05' }
+    { name: 'GTV', detail: 'Video Entertainment', image: 'assets/features/cards/gtv.webp', number: '05' },
+    { name: '3D Clone Studio', detail: '3D Model Cloning & Texture Studio', image: 'assets/features/cards/3d-clone-studio.svg', number: '06' }
   ];
 
   openModal(`<div class="features-popup-content">
     <div class="features-popup-heading">
       <div><div class="eyebrow">GENEART / FEATURED TOOLS</div><h2 id="modalTitle">Explore the <em>GeneArt features.</em></h2><p>Choose an experience to preview. These feature destinations will be connected in a future update.</p></div>
-      <span class="features-popup-count">05 EXPERIENCES</span>
+      <span class="features-popup-count">06 EXPERIENCES</span>
     </div>
     <div class="features-tile-grid" aria-label="GeneArt feature previews">
       ${featureItems.map(item => `<button class="feature-tile" type="button" data-feature-name="${escapeHTML(item.name)}" aria-label="${escapeHTML(item.name)} — ${escapeHTML(item.detail)}. Coming soon.">
