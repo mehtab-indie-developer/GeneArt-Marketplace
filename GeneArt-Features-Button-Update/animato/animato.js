@@ -28,17 +28,21 @@ const downloadBlob = (blob, filename) => {
   setTimeout(() => URL.revokeObjectURL(url), 1200);
 };
 
+let animatoBootStage = "loading Three.js modules";
 (async function bootAnimato() {
   const loading = $("#viewportLoading");
   const viewport = $("#viewport");
   try {
+    animatoBootStage = "loading Three.js core";
     const THREE = await import("three");
+    animatoBootStage = "loading Three.js editor modules";
     const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
     const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
     const { FBXLoader } = await import("three/addons/loaders/FBXLoader.js");
     const { TransformControls } = await import("three/addons/controls/TransformControls.js");
     const { GLTFExporter } = await import("three/addons/exporters/GLTFExporter.js");
 
+    animatoBootStage = "creating the 3D scene";
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x24262a);
     scene.fog = new THREE.Fog(0x24262a, 10, 23);
@@ -46,6 +50,7 @@ const downloadBlob = (blob, filename) => {
     const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 100);
     camera.position.set(4.1, 3.15, 6.1);
 
+    animatoBootStage = "creating the WebGL renderer";
     let renderer;
     let rendererInitError = null;
     const rendererOptions = [
@@ -2250,12 +2255,29 @@ const downloadBlob = (blob, filename) => {
     updateTimeUI();
     $("#viewportLoading").classList.add("done");
   } catch (error) {
-    console.error("Animato could not initialize its 3D workspace.", error);
+    console.error("Animato startup failed at: " + animatoBootStage, error);
+    let webgl2 = false;
+    let webgl1 = false;
+    try {
+      const probe = document.createElement("canvas");
+      webgl2 = !!probe.getContext("webgl2");
+      webgl1 = !!(probe.getContext("webgl") || probe.getContext("experimental-webgl"));
+    } catch {}
+    const detail = "Stage: " + animatoBootStage + " | " + (error?.name || "Error") + ": " + (error?.message || String(error)) +
+      " | WebGL2: " + (webgl2 ? "available" : "unavailable") + " | WebGL1: " + (webgl1 ? "available" : "unavailable");
     if (loading) {
       loading.classList.add("done");
-      loading.innerHTML = '<strong>3D preview could not start</strong><small>Check your WebGL support and internet connection, then refresh.</small>';
+      loading.replaceChildren();
+      const heading = document.createElement("strong");
+      heading.textContent = "3D preview could not start";
+      const message = document.createElement("small");
+      message.textContent = detail;
+      message.style.maxWidth = "min(760px, 90%)";
+      message.style.textAlign = "center";
+      message.style.lineHeight = "1.6";
+      loading.append(heading, message);
       loading.classList.remove("done");
     }
-    toast("3D workspace could not start. Check WebGL and your internet connection.");
+    toast("3D startup failed. " + (error?.message || "Check browser graphics support."));
   }
 })();
