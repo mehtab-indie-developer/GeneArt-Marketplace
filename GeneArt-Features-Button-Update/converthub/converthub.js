@@ -187,7 +187,59 @@ async function modelEngine(file,action){
  return [{name:stem(file.name)+'.stl',blob:new Blob([new STLExport.STLExporter().parse(group,{binary:true})],{type:'model/stl'})}];
 }
 // 2D to 3D relief: raster luminance to binary STL triangles
-function reliefStl(canvas){const W=96,H=96,tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;tmp.getContext('2d').drawImage(canvas,0,0,W,H);const px=tmp.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data,h=new Float32Array(W*H);for(let i=0;i<h.length;i++){const k=i*4,lum=(px[k]*.2126+px[k+1]*.7152+px[k+2]*.0722)/255;h[i]=Math.max(0,(lum*px[k+3]/255-.06)*7);}const n=(W-1)*(H-1)*2,ab=new ArrayBuffer(84+n*50),v=new DataView(ab),header=new TextEncoder().encode('GeneArt ConvertHub relief mesh');header.forEach((x,i)=>v.setUint8(i,x));v.setUint32(80,n,true);let o=84;const pt=(x,y,z)=>[x-W/2,y-H/2,z];const tri=(a,b,c)=>{const A=b.map((x,i)=>x-a[i]),B=c.map((x,i)=>x-a[i]);let N=[A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]],L=Math.hypot(...N)||1;N.forEach(x=>{v.setFloat32(o,x/L,true);o+=4;});[a,b,c].forEach(p=>p.forEach(x=>{v.setFloat32(o,x,true);o+=4;}));v.setUint16(o,0,true);o+=2;};for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){const a=pt(x,y,h[y*W+x]),b=pt(x+1,y,h[y*W+x+1]),c=pt(x,y+1,h[(y+1)*W+x]),d=pt(x+1,y+1,h[(y+1)*W+x+1]);tri(a,c,b);tri(b,c,d);}return new Blob([ab],{type:'model/stl'});}
+function reliefStl(canvas){
+ const W=96,H=96,baseZ=-1.2,minTopZ=.12;
+ const temp=document.createElement('canvas');temp.width=W;temp.height=H;
+ temp.getContext('2d').drawImage(canvas,0,0,W,H);
+ const pixels=temp.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data;
+ const heights=new Float32Array(W*H);
+ for(let i=0;i<heights.length;i++){
+  const k=i*4,alpha=pixels[k+3]/255;
+  const luminance=(pixels[k]*.2126+pixels[k+1]*.7152+pixels[k+2]*.0722)/255;
+  heights[i]=minTopZ+Math.max(0,(luminance*alpha-.06)*7);
+ }
+ const topTriangles=(W-1)*(H-1)*2;
+ const sideSegments=2*(W-1)+2*(H-1);
+ const triangleCount=topTriangles+sideSegments*2+2;
+ const buffer=new ArrayBuffer(84+triangleCount*50),view=new DataView(buffer);
+ const header=new TextEncoder().encode('GeneArt ConvertHub closed height relief solid');
+ header.forEach((byte,index)=>view.setUint8(index,byte));
+ view.setUint32(80,triangleCount,true);
+ let offset=84;
+ const point=(x,y,z)=>[x-W/2,y-H/2,z];
+ const top=(x,y)=>point(x,y,heights[y*W+x]);
+ const bottom=(x,y)=>point(x,y,baseZ);
+ const triangle=(a,b,c)=>{
+  const u=b.map((value,i)=>value-a[i]),v=c.map((value,i)=>value-a[i]);
+  const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  const length=Math.hypot(...normal)||1;
+  normal.forEach(value=>{view.setFloat32(offset,value/length,true);offset+=4;});
+  [a,b,c].forEach(vertex=>vertex.forEach(value=>{view.setFloat32(offset,value,true);offset+=4;}));
+  view.setUint16(offset,0,true);offset+=2;
+ };
+ // Raised top surface.
+ for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){
+  const a=top(x,y),b=top(x+1,y),c=top(x,y+1),d=top(x+1,y+1);
+  triangle(a,c,b);triangle(b,c,d);
+ }
+ // Four vertical walls close the edge of the height field.
+ for(let x=0;x<W-1;x++){
+  triangle(top(x,0),top(x+1,0),bottom(x+1,0));
+  triangle(top(x,0),bottom(x+1,0),bottom(x,0));
+  triangle(top(x+1,H-1),top(x,H-1),bottom(x,H-1));
+  triangle(top(x+1,H-1),bottom(x,H-1),bottom(x+1,H-1));
+ }
+ for(let y=0;y<H-1;y++){
+  triangle(top(0,y+1),top(0,y),bottom(0,y));
+  triangle(top(0,y+1),bottom(0,y),bottom(0,y+1));
+  triangle(top(W-1,y),top(W-1,y+1),bottom(W-1,y+1));
+  triangle(top(W-1,y),bottom(W-1,y+1),bottom(W-1,y));
+ }
+ // Flat bottom cap.
+ const b00=bottom(0,0),b10=bottom(W-1,0),b11=bottom(W-1,H-1),b01=bottom(0,H-1);
+ triangle(b00,b11,b10);triangle(b00,b01,b11);
+ return new Blob([buffer],{type:'model/stl'});
+}
 async function reliefEngine(f,a){let c;if(a==='text-stl'){const t=$('#textInput').value.trim();if(!t)throw new Error('Enter text before generating the 3D relief.');c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,512,256);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='bold 76px Arial';x.fillText(t.slice(0,18),256,128,480);}else{if(!f)throw new Error('Choose an image or SVG first.');c=await imageCanvas(f);}return [{name:(a==='text-stl'?'text':stem(f.name))+'-relief.stl',blob:reliefStl(c)}];}
 // Vector: SVG raster/minify and basic geographic point/line formats
 async function vectorEngine(f,a){const t=await f.text();if(a==='svg-minify')return [{name:stem(f.name)+'.min.svg',blob:new Blob([t.replace(/<!--[\s\S]*?-->/g,'').replace(/>\s+</g,'><').replace(/\s{2,}/g,' ').trim()],{type:'image/svg+xml'})}];if(a==='svg-png'){const url=URL.createObjectURL(new Blob([t],{type:'image/svg+xml'}));try{const im=await new Promise((ok,no)=>{const x=new Image();x.onload=()=>ok(x);x.onerror=()=>no(new Error('SVG could not be rendered.'));x.src=url;});const c=document.createElement('canvas');c.width=im.naturalWidth||1024;c.height=im.naturalHeight||1024;c.getContext('2d').drawImage(im,0,0);return [{name:stem(f.name)+'.png',blob:await toBlob(c,'image/png')}];}finally{URL.revokeObjectURL(url);}}if(a==='geojson-csv'){let d;try{d=JSON.parse(t);}catch(_){throw new Error('Invalid GeoJSON.');}const fs=d.type==='FeatureCollection'?d.features:[d],rows=[['type','longitude','latitude','properties']];fs.forEach(x=>{if(x.geometry?.type==='Point')rows.push(['Point',x.geometry.coordinates[0],x.geometry.coordinates[1],JSON.stringify(x.properties||{})]);});if(rows.length===1)throw new Error('This first GeoJSON to CSV route supports Point features only.');const csv=rows.map(r=>r.map(v=>csvCell(v,',')).join(',')).join('\n');return [{name:stem(f.name)+'.csv',blob:new Blob([csv],{type:'text/csv'})}];}if(a==='kml-geojson'){const d=new DOMParser().parseFromString(t,'application/xml');if(d.querySelector('parsererror'))throw new Error('KML could not be parsed.');const features=[];d.querySelectorAll('Placemark').forEach(p=>{const n=p.querySelector('name')?.textContent||'',point=p.querySelector('Point coordinates'),line=p.querySelector('LineString coordinates'),node=point||line;if(!node)return;const coords=node.textContent.trim().split(/\s+/).map(s=>s.split(',').slice(0,2).map(Number));features.push({type:'Feature',properties:{name:n},geometry:{type:point?'Point':'LineString',coordinates:point?coords[0]:coords}});});return [{name:stem(f.name)+'.geojson',blob:new Blob([JSON.stringify({type:'FeatureCollection',features},null,2)],{type:'application/geo+json'})}];}if(a==='geojson-kml'){let d;try{d=JSON.parse(t);}catch(_){throw new Error('Invalid GeoJSON.');}const fs=d.type==='FeatureCollection'?d.features:[d],marks=fs.map(f=>{const g=f.geometry;if(!g)return '';const coords=g.type==='Point'?[g.coordinates]:g.type==='LineString'?g.coordinates:null;if(!coords)return '';const c=coords.map(x=>x[0]+','+x[1]+',0').join(' ');return '<Placemark><name>'+esc(f.properties?.name||'Feature')+'</name><'+(g.type==='Point'?'Point><coordinates>'+c+'</coordinates></Point>':'LineString><coordinates>'+c+'</coordinates></LineString>')+'</Placemark>';}).join('');return [{name:stem(f.name)+'.kml',blob:new Blob(['<?xml version="1.0"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document>'+marks+'</Document></kml>'],{type:'application/vnd.google-earth.kml+xml'})}];}throw new Error('Unsupported vector action.');}
