@@ -227,6 +227,7 @@ const downloadBlob = (blob, filename) => {
     let objectURL = null;
     let transferSourceRoot = null;
     let transferSourceClips = [];
+    let transferMappings = [];
     let transferSourceURL = null;
     let secondaryRoot = null;
     let secondaryMixer = null;
@@ -288,7 +289,7 @@ const downloadBlob = (blob, filename) => {
     function setActionButtons(name) {
       $$("[data-action]").forEach(button => button.classList.toggle("active", button.dataset.action === name));
       const readable = name.charAt(0).toUpperCase() + name.slice(1);
-      $("#activeMotionLabel").textContent = name.toUpperCase() + (name === "idle" || name === "walk" || name === "run" || name === "dance" ? " / LOOP" : " / ACTION");
+      $("#activeMotionLabel").textContent = name.toUpperCase() + (["idle","walk","run","sprint","sneak","dance","crouch","sit"].includes(name) ? " / LOOP" : " / ACTION");
       $("#trackClipLabel").textContent = readable;
     }
 
@@ -296,7 +297,10 @@ const downloadBlob = (blob, filename) => {
       const patterns = {
         idle: /idle|stand|rest|breath/i, walk: /walk|stroll/i, run: /run|sprint|jog/i,
         jump: /jump|leap/i, fight: /punch|attack|fight|combat|hit/i, dodge: /dodge|roll|evade/i,
-        wave: /wave|hello|greet/i, dance: /dance|groove/i
+        wave: /wave|hello|greet/i, dance: /dance|groove/i,
+        sprint: /sprint|fast run/i, crouch: /crouch|duck/i, sneak: /sneak|stealth/i,
+        kick: /kick/i, stumble: /stumble|hit reaction|fall/i, salute: /salute/i,
+        clap: /clap|applause/i, celebrate: /celebrate|victory/i, bow: /bow/i, sit: /sit|rest seated/i
       };
       return importedClips.find(clip => patterns[name] && patterns[name].test(clip.name)) || (importedClips.length === 1 ? importedClips[0] : null);
     }
@@ -420,6 +424,84 @@ const downloadBlob = (blob, filename) => {
         r.rightArm.rotation.x = -Math.sin(t * 5) * 0.3;
         r.leftLeg.rotation.x = Math.sin(t * 5) * 0.45;
         r.rightLeg.rotation.x = -Math.sin(t * 5) * 0.45;
+      } else if (activeAction === "sprint") {
+        const stride = Math.sin(t * 10.5);
+        r.root.position.y = Math.abs(stride) * 0.09;
+        r.body.rotation.x = -0.2;
+        r.leftLeg.rotation.x = stride * 1.05;
+        r.rightLeg.rotation.x = -stride * 1.05;
+        r.leftShin.rotation.x = Math.max(0, -stride) * 1.2;
+        r.rightShin.rotation.x = Math.max(0, stride) * 1.2;
+        r.leftArm.rotation.x = -stride * 0.95;
+        r.rightArm.rotation.x = stride * 0.95;
+      } else if (activeAction === "crouch") {
+        r.root.position.y = -0.12;
+        r.body.rotation.x = 0.24;
+        r.leftLeg.rotation.x = 0.8;
+        r.rightLeg.rotation.x = 0.8;
+        r.leftShin.rotation.x = -1.0;
+        r.rightShin.rotation.x = -1.0;
+        r.leftArm.rotation.z = -0.35;
+        r.rightArm.rotation.z = 0.35;
+      } else if (activeAction === "sneak") {
+        const stride = Math.sin(t * 3.4);
+        r.root.position.y = -0.07 + Math.abs(stride) * 0.025;
+        r.body.rotation.x = 0.2;
+        r.leftLeg.rotation.x = stride * 0.34;
+        r.rightLeg.rotation.x = -stride * 0.34;
+        r.leftArm.rotation.x = -stride * 0.28;
+        r.rightArm.rotation.x = stride * 0.28;
+      } else if (activeAction === "kick") {
+        const strike = Math.max(0, Math.sin(t * 3.3));
+        r.body.rotation.y = -0.16;
+        r.body.rotation.x = -0.06;
+        r.rightLeg.rotation.x = -1.35 * strike;
+        r.rightShin.rotation.x = 0.22 + 0.25 * strike;
+        r.leftLeg.rotation.x = 0.16;
+        r.leftArm.rotation.z = -0.55;
+        r.rightArm.rotation.z = 0.35;
+      } else if (activeAction === "stumble") {
+        r.body.rotation.x = -0.32 + Math.sin(t * 5) * 0.12;
+        r.body.rotation.z = Math.sin(t * 4.5) * 0.2;
+        r.root.position.y = Math.abs(Math.sin(t * 4.5)) * 0.04;
+        r.leftArm.rotation.z = -1.15;
+        r.rightArm.rotation.z = 1.15;
+        r.leftLeg.rotation.x = -0.28;
+        r.rightLeg.rotation.x = 0.42;
+      } else if (activeAction === "salute") {
+        r.rightArm.rotation.z = 1.75;
+        r.rightArm.rotation.x = -0.25;
+        r.rightFore.rotation.x = -0.65;
+        r.rightFore.rotation.z = 0.12;
+      } else if (activeAction === "clap") {
+        const beat = Math.abs(Math.sin(t * 5.2));
+        r.leftArm.rotation.x = -0.9;
+        r.rightArm.rotation.x = -0.9;
+        r.leftArm.rotation.z = -0.5 + beat * 0.12;
+        r.rightArm.rotation.z = 0.5 - beat * 0.12;
+        r.leftFore.rotation.x = -0.35;
+        r.rightFore.rotation.x = -0.35;
+      } else if (activeAction === "celebrate") {
+        const bounce = Math.abs(Math.sin(t * 4.5));
+        r.root.position.y = bounce * 0.16;
+        r.leftArm.rotation.z = -2.15;
+        r.rightArm.rotation.z = 2.15;
+        r.leftArm.rotation.x = -0.35;
+        r.rightArm.rotation.x = -0.35;
+        r.body.rotation.z = Math.sin(t * 4.5) * 0.08;
+      } else if (activeAction === "bow") {
+        r.body.rotation.x = 0.42 + Math.sin(t * 1.4) * 0.035;
+        r.leftArm.rotation.z = -0.18;
+        r.rightArm.rotation.z = 0.18;
+      } else if (activeAction === "sit") {
+        r.root.position.y = -0.24;
+        r.body.rotation.x = -0.08;
+        r.leftLeg.rotation.x = 1.15;
+        r.rightLeg.rotation.x = 1.15;
+        r.leftShin.rotation.x = -1.1;
+        r.rightShin.rotation.x = -1.1;
+        r.leftArm.rotation.x = -0.22;
+        r.rightArm.rotation.x = -0.22;
       }
     }
 
@@ -770,10 +852,11 @@ const downloadBlob = (blob, filename) => {
       const host=$("#transferMapList");if(!host)return;
       if(!transferSourceRoot){host.innerHTML='<div class="mode-empty">Import an animated GLB or FBX in the left panel. Animato will compare source bones with the target character.</div>';return;}
       const sources=collectBones(transferSourceRoot),targets=collectBones(targetModelRoot||activeRoot);
-      if(!sources.length||!targets.length){host.innerHTML='<div class="mode-empty">Both source and target need bone-based rigs. Source: '+sources.length+' · Target: '+targets.length+'.</div>';return;}
-      const mappings=sources.map(source=>({sourceName:source.name,targetName:targets.find(target=>normalizeBoneKey(target.name)===normalizeBoneKey(source.name))?.name||""}));
-      host.innerHTML=mappings.slice(0,24).map(mapping=>'<label class="mode-map-row"><span>'+safeText(mapping.sourceName)+'</span><select data-map-source="'+safeText(mapping.sourceName)+'"><option value="">— Not mapped —</option>'+targets.map(target=>'<option value="'+safeText(target.name)+'" '+(target.name===mapping.targetName?"selected":"")+'>'+safeText(target.name)+'</option>').join("")+'</select></label>').join("");
-      $("#transferMatchCount").textContent=mappings.filter(item=>item.targetName).length+" / "+mappings.length+" MATCHED";
+      if(!sources.length||!targets.length){transferMappings=[];host.innerHTML='<div class="mode-empty">Both source and target need bone-based rigs. Source: '+sources.length+' · Target: '+targets.length+'.</div>';return;}
+      const previous=new Map(transferMappings.map(mapping=>[mapping.sourceName,mapping.targetName]));
+      transferMappings=sources.map(source=>({sourceName:source.name,targetName:previous.get(source.name)??targets.find(target=>normalizeBoneKey(target.name)===normalizeBoneKey(source.name))?.name||""}));
+      host.innerHTML=transferMappings.slice(0,24).map(mapping=>'<label class="mode-map-row"><span>'+safeText(mapping.sourceName)+'</span><select data-map-source="'+safeText(mapping.sourceName)+'"><option value="">— Not mapped —</option>'+targets.map(target=>'<option value="'+safeText(target.name)+'" '+(target.name===mapping.targetName?"selected":"")+'>'+safeText(target.name)+'</option>').join("")+'</select></label>').join("");
+      $("#transferMatchCount").textContent=transferMappings.filter(item=>item.targetName).length+" / "+transferMappings.length+" MATCHED";
     }
     function renderFaceControls(){
       const host=$("#faceMorphList");if(!host)return;
@@ -783,6 +866,24 @@ const downloadBlob = (blob, filename) => {
     function renderWorkspacePanels(){
       const mode=activeWorkspace;
       $("#leftPanelTitle").textContent=modeNames[mode]||modeNames.live;
+      const descriptions={
+        live:"Play ready-made actions and control your character in real time.",
+        motion:"Compose a performance from clips and tune timing on the timeline.",
+        transfer:"Bring in a source animation, map its skeleton and apply motion to a target.",
+        rig:"Inspect the hierarchy, select bones and edit transforms or copy animation tracks.",
+        face:"Adjust facial morph targets and apply expression presets.",
+        objects:"Load props and attach them to character bones.",
+        vfx:"Tune viewport particles, accent lighting and preview effects.",
+        camera:"Frame the character, tune the lens and save reusable views.",
+        multi:"Stage a second character and preview a two-actor scene.",
+        export:"Export the character, capture the viewport or save project settings."
+      };
+      const contextTitle=$("#workspaceContextTitle");
+      const contextDescription=$("#workspaceContextDescription");
+      const contextStatus=$("#workspaceContextStatus");
+      if(contextTitle)contextTitle.textContent=(modeNames[mode]||modeNames.live).toUpperCase();
+      if(contextDescription)contextDescription.textContent=descriptions[mode]||descriptions.live;
+      if(contextStatus)contextStatus.textContent=uploadedModel?"CHARACTER LOADED":"SAMPLE PREVIEW";
       $("#motion-library").hidden=!["live","motion"].includes(mode);
       $("#sequence-section").hidden=!["live","motion"].includes(mode);
       modeSidebar.hidden=mode==="live";
@@ -936,7 +1037,7 @@ const downloadBlob = (blob, filename) => {
       if(!uploadedModel||!targetModelRoot||!collectBones(targetModelRoot).length){toast("Import a rigged target character before transferring animation.");return;}
       const clip=transferSourceClips[Number($("#transferClipSelect")?.value||0)];
       if(!clip){toast("Choose a source animation clip.");return;}
-      const map=new Map($$("#transferMapList select[data-map-source]").map(select=>[select.dataset.mapSource,select.value]));
+      const map=new Map(transferMappings.map(item=>[item.sourceName,item.targetName]));
       const sourceBones=collectBones(transferSourceRoot).slice().sort((a,b)=>b.name.length-a.name.length);
       const tracks=[];
       clip.tracks.forEach(track=>{
@@ -1048,7 +1149,8 @@ const downloadBlob = (blob, filename) => {
         case "play-sequence":playSequenceNow();break;
         case "clear-sequence":sequence=[];sequencePlaying=false;sequenceIndex=-1;timelineTime=0;renderSequence();renderWorkspacePanels();toast("Sequence cleared.");break;
         case "stop-playback":$("#stopButton").click();break;
-        case "analyze-transfer":case "auto-map":renderTransferMappings();toast("Bone mapping analyzed.");break;
+        case "analyze-transfer":renderTransferMappings();toast("Bone mapping analyzed.");break;
+        case "auto-map":transferMappings=[];renderTransferMappings();toast("Automatic bone mapping refreshed.");break;
         case "apply-transfer":applyAnimationTransfer();break;
         case "copy-bone-animation":copyBoneAnimationTrack();break;
         case "detach-transform":transformControls.detach();toast("Transform gizmo detached.");break;
