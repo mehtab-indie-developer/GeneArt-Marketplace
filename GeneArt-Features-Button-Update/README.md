@@ -97,10 +97,10 @@ Then open `http://localhost:8000`.
 2. Create a new empty GitHub repository, or replace the contents of the repository you intend to use.
 3. Upload the *contents* of this folder directly to the repository root. `index.html`, `app.js`, `styles.css` and `wrangler.jsonc` should be visible on the repository homepage. Do not upload an extra enclosing folder.
 4. Commit to `main`.
-5. In Cloudflare Workers Builds, set the repository root directory to the default / blank, leave the build command blank, and use `npx wrangler deploy` as the deploy command.
+5. In Cloudflare Workers Builds, set the repository root directory to `GeneArt-Features-Button-Update` (this is where `wrangler.jsonc` lives), leave the build command blank, and use `npx wrangler deploy` as the deploy command.
 6. After deployment completes, hard-refresh the site with `Ctrl + Shift + R`.
 
-The Wrangler configuration points `assets.directory` to `./`, which is the directory containing `index.html`, `styles.css`, `app.js` and the `assets/` folder.
+The repository keeps the deployable website inside `GeneArt-Features-Button-Update/`. The Wrangler configuration in that folder points `assets.directory` to `./`, which contains `index.html`, `styles.css`, `app.js`, the `animato/` page and the `assets/` folder.
 
 
 ## Features popup
