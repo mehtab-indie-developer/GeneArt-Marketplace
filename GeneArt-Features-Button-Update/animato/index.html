@@ -17,7 +17,7 @@
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261209-pro-workspaces-02"></script>
+  <script type="module" src="animato.js?v=20261209-pro-workspaces-03"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -113,6 +113,11 @@
             <button class="action-card" type="button" data-action="sit" data-category="expression"><span class="action-art">▣</span><span class="action-copy"><strong>Sit</strong><small>Resting pose</small></span><span class="action-add" data-add-action="sit" title="Add Sit">＋</span></button>
           </div>
           <div class="library-note"><span class="note-spark">✧</span><span>Sample motions animate the built-in rig. Imported models play their embedded animation clips.</span></div>
+          <section class="imported-clips-panel" id="importedClipsPanel" hidden>
+            <div class="section-heading-row"><span class="section-label">IMPORTED CLIPS</span><span class="supported-tag" id="importedClipCount">0 CLIPS</span></div>
+            <select id="importedClipSelect" aria-label="Choose an embedded model animation"><option value="">No embedded clips</option></select>
+            <div class="mode-actions"><button class="mode-button primary" id="playImportedClipButton" type="button">▶ Play selected clip</button><button class="mode-button" id="stopImportedClipButton" type="button">■ Stop</button></div>
+          </section>
         </section>
 
         <section class="sequence-section" id="sequence-section">
