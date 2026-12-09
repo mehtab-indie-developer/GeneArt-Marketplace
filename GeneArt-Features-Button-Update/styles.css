@@ -4001,3 +4001,18 @@ html[data-site-theme="poison"]{background:#26320b!important}
 
 /* Real preview image for 3D model cards */
 .ga-model-card-art.ga-model-card-poster>img{position:absolute;inset:0;z-index:1;width:100%;height:100%;min-height:0;display:block;object-fit:cover;opacity:.96}.ga-model-card-art.ga-model-card-poster>small{z-index:3;padding:7px 0;background:linear-gradient(transparent,rgba(5,12,26,.84))}
+
+/* Sketchfab-style rendered 3D model cards and live GeneArt model viewer */
+.ga-model-card-art.ga-model-card-live{position:relative;display:block;min-height:190px;background:radial-gradient(ellipse at 50% 46%,rgba(68,151,194,.22),transparent 55%),linear-gradient(145deg,#071725,#0b1020 70%,#151329);overflow:hidden}
+.ga-model-card-art.ga-model-card-live::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(rgba(115,204,241,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(115,204,241,.04) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.ga-model-card-viewer{position:absolute;inset:0;z-index:1;width:100%;height:100%;min-height:190px;display:block;background:transparent;--poster-color:transparent;pointer-events:none}
+.ga-model-card-loading{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:8px;color:#9ee3ff;font-size:8px;font-weight:900;letter-spacing:.14em;text-shadow:0 2px 12px #000;pointer-events:none}
+.ga-model-card-loading.is-hidden{display:none}
+.ga-model-card-loading.is-error{color:#ffc0c9}
+.ga-model-card-art.ga-model-card-live>small,.ga-model-card-art.ga-model-card-poster>small{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:10px 4px 9px;text-align:center;color:#b9eaff;font-size:7px;font-weight:950;letter-spacing:.19em;background:linear-gradient(transparent,rgba(5,12,26,.88));pointer-events:none}
+.ga-model-card-snapshot{position:absolute;inset:0;z-index:1;width:100%;height:100%;min-height:190px;display:block;object-fit:cover;background:radial-gradient(ellipse at 50% 46%,rgba(68,151,194,.22),transparent 55%),#081424}
+.ga-model-live-viewer{display:block;background:transparent;--poster-color:transparent;--progress-bar-color:#71dcff;--progress-mask:#0a1725;outline:none}
+.ga-model-viewport{position:relative}
+.ga-model-viewport canvas{display:none!important}
+.ga-model-viewport .ga-model-live-viewer{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.ga-model-viewport .ga-model-loading{z-index:4}
