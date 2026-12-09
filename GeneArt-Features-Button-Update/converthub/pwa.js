@@ -1,0 +1,61 @@
+(() => {
+  'use strict';
+  let installPrompt = null;
+  const button = document.getElementById('installAppButton');
+  const help = document.getElementById('installHelp');
+  const standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+
+  if (standalone && button) {
+    button.hidden = true;
+  }
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    if (button) {
+      button.hidden = false;
+      button.textContent = 'Install app';
+      button.dataset.ready = 'true';
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    if (button) button.hidden = true;
+    if (help) {
+      help.hidden = false;
+      help.textContent = 'ConvertHub has been installed on this device.';
+    }
+  });
+
+  if (button) {
+    button.addEventListener('click', async () => {
+      if (installPrompt) {
+        installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        if (help) {
+          help.hidden = false;
+          help.textContent = choice.outcome === 'accepted'
+            ? 'Installation accepted. Look for ConvertHub in your apps.'
+            : 'Installation was cancelled. You can install it later from your browser menu.';
+        }
+        installPrompt = null;
+        button.dataset.ready = 'false';
+        return;
+      }
+      if (help) {
+        help.hidden = false;
+        help.textContent = /iphone|ipad|ipod/i.test(navigator.userAgent)
+          ? 'On iPhone or iPad: open this page in Safari, tap Share, then choose Add to Home Screen.'
+          : 'In Chrome or Edge: open the browser menu and choose Install ConvertHub or Apps → Install this site as an app.';
+      }
+    });
+  }
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    const script = document.currentScript;
+    const workerUrl = new URL('sw.js', script.src);
+    navigator.serviceWorker.register(workerUrl.href, { scope: workerUrl.pathname.replace(/sw\.js$/, '') })
+      .catch(error => console.warn('ConvertHub app-shell caching could not be enabled:', error));
+  }
+})();
