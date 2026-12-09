@@ -45,6 +45,7 @@ const ASSETS = [
     image: 'assets/previews/sentinel-character.svg',
     modelViewer: 'drive-gltf',
     modelViewerUrl: 'assets/3dmodel/scene.gltf',
+    fallbackModelViewerUrl: 'assets/LowPoly_Anime_Character_CyberStyle.usdz',
     modelResolutions: [
       { label: 'USDZ · 4K', size: '4K USDZ', url: 'assets/LowPoly_Anime_Character_CyberStyle.usdz', filename: 'LowPoly_Anime_Character_CyberStyle.usdz', default: true }
     ],
@@ -1099,20 +1100,39 @@ function init3DModelViewer(asset) {
       }
       if (!THREE || !THREE.WebGLRenderer) throw new Error('Three.js could not be loaded.');
 
-      const isUSDZModel = String(asset.modelViewerUrl || '').toLowerCase().split('?')[0].endsWith('.usdz');
-      const loaderFile = isUSDZModel ? 'USDLoader.js' : 'GLTFLoader.js';
-      const LoaderClassName = isUSDZModel ? 'USDLoader' : 'GLTFLoader';
-      let LoaderModule;
-      try {
-        LoaderModule = await import('https://cdn.jsdelivr.net/npm/three@0.183.0/examples/jsm/loaders/' + loaderFile);
-      } catch (firstLoaderError) {
-        LoaderModule = await import('https://unpkg.com/three@0.183.0/examples/jsm/loaders/' + loaderFile);
-      }
-      const ActiveLoader = LoaderModule && LoaderModule[LoaderClassName];
-      if (!ActiveLoader) throw new Error(LoaderClassName + ' is unavailable.');
+      const loadModelFile = async modelUrl => {
+        const absoluteModelUrl = new URL(modelUrl, document.baseURI).href;
+        const sourceIsUSDZ = absoluteModelUrl.toLowerCase().split('?')[0].endsWith('.usdz');
+        const loaderFile = sourceIsUSDZ ? 'USDLoader.js' : 'GLTFLoader.js';
+        const LoaderClassName = sourceIsUSDZ ? 'USDLoader' : 'GLTFLoader';
+        let LoaderModule;
+        try {
+          LoaderModule = await import('https://cdn.jsdelivr.net/npm/three@0.183.0/examples/jsm/loaders/' + loaderFile);
+        } catch (firstLoaderError) {
+          try {
+            LoaderModule = await import('https://unpkg.com/three@0.183.0/examples/jsm/loaders/' + loaderFile);
+          } catch (secondLoaderError) {
+            throw new Error(LoaderClassName + ' could not load from either CDN: ' + (secondLoaderError?.message || firstLoaderError?.message || 'module unavailable'));
+          }
+        }
+        const ActiveLoader = LoaderModule && LoaderModule[LoaderClassName];
+        if (!ActiveLoader) throw new Error(LoaderClassName + ' is unavailable.');
 
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      if (!stage.isConnected || !page.isConnected) return;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        if (!stage.isConnected || !page.isConnected) throw new Error('The model viewer was closed before loading completed.');
+
+        const loader = new ActiveLoader();
+        if (typeof loader.setCrossOrigin === 'function') loader.setCrossOrigin('anonymous');
+        const loaded = await new Promise((resolve, reject) => {
+          loader.load(absoluteModelUrl, resolve, event => {
+            if (event && event.total && loading) {
+              const percent = Math.max(0, Math.min(99, Math.round((event.loaded / event.total) * 100)));
+              loading.textContent = 'LOADING ' + (sourceIsUSDZ ? 'USDZ BACKUP' : 'glTF MODEL') + '… ' + percent + '%';
+            }
+          }, reject);
+        });
+        return { loaded, isUSDZModel: sourceIsUSDZ, url: absoluteModelUrl };
+      };
 
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(38, 1, 0.01, 10000);
@@ -1137,18 +1157,23 @@ function init3DModelViewer(asset) {
       redLight.position.set(3, 1, 5);
       scene.add(redLight);
 
-      const loader = new ActiveLoader();
-      if (!isUSDZModel && typeof loader.setCrossOrigin === 'function') loader.setCrossOrigin('anonymous');
-      const loadedModel = await new Promise((resolve, reject) => {
-        loader.load(asset.modelViewerUrl, resolve, event => {
-          if (event && event.total && loading) {
-            const percent = Math.max(0, Math.min(99, Math.round((event.loaded / event.total) * 100)));
-            loading.textContent = 'LOADING ' + (isUSDZModel ? 'USDZ' : 'glTF') + '… ' + percent + '%';
-          }
-        }, reject);
-      });
+      let modelResult;
+      let primaryLoadError = null;
+      try {
+        modelResult = await loadModelFile(asset.modelViewerUrl);
+      } catch (error) {
+        primaryLoadError = error;
+        if (!asset.fallbackModelViewerUrl) throw error;
+        if (loading) {
+          loading.textContent = 'GLTF PREVIEW UNAVAILABLE · LOADING USDZ BACKUP…';
+          loading.classList.remove('is-error', 'is-hidden');
+        }
+        modelResult = await loadModelFile(asset.fallbackModelViewerUrl);
+      }
       if (!stage.isConnected || !page.isConnected) return;
-
+      const isUSDZModel = modelResult.isUSDZModel;
+      const loadedModel = modelResult.loaded;
+      if (primaryLoadError && status) status.textContent = 'USDZ BACKUP LOADED';
       const modelScene = isUSDZModel ? loadedModel : loadedModel && loadedModel.scene;
       const modelAnimations = loadedModel && loadedModel.animations ? loadedModel.animations : [];
       if (!modelScene || !modelScene.isObject3D) throw new Error('The model file loaded, but its 3D scene is empty or unsupported.');
@@ -1228,7 +1253,7 @@ function init3DModelViewer(asset) {
         window.addEventListener('resize', resize, { passive: true });
       }
       if (loading) loading.classList.add('is-hidden');
-      if (status) status.textContent = isUSDZModel ? 'USDZ MODEL READY' : 'glTF MODEL READY';
+      if (status) status.textContent = primaryLoadError ? 'USDZ BACKUP READY' : (isUSDZModel ? 'USDZ MODEL READY' : 'glTF MODEL READY');
       animate();
     } catch (error) {
       console.error('GeneArt 3D model load failed:', error);
