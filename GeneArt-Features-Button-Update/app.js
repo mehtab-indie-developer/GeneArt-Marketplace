@@ -197,17 +197,70 @@ function safeDownloadURL(rawUrl) {
     return ['http:', 'https:'].includes(parsed.protocol) ? candidate : '';
   } catch (_) { return ''; }
 }
-function copyTextToClipboard(value) {
+async function copyTextToClipboard(value) {
   const text = String(value ?? '');
-  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-  return new Promise((resolve, reject) => {
-    const field = document.createElement('textarea');
-    field.value = text; field.setAttribute('readonly', '');
-    field.style.position = 'fixed'; field.style.opacity = '0';
-    document.body.appendChild(field); field.select();
-    const copied = document.execCommand('copy'); field.remove();
-    copied ? resolve() : reject(new Error('Clipboard copy was blocked'));
-  });
+  if (!text.trim()) throw new Error('No license text is available to copy.');
+
+  if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      // Use the legacy copy method when browser permissions block Clipboard API.
+    }
+  }
+
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.setAttribute('readonly', '');
+  field.setAttribute('aria-hidden', 'true');
+  field.style.position = 'fixed';
+  field.style.left = '-9999px';
+  field.style.top = '0';
+  field.style.opacity = '0';
+  document.body.appendChild(field);
+  field.focus();
+  field.select();
+  field.setSelectionRange(0, field.value.length);
+
+  let copied = false;
+  try {
+    copied = typeof document.execCommand === 'function' && document.execCommand('copy');
+  } finally {
+    field.remove();
+  }
+  if (!copied) throw new Error('Clipboard copy was blocked by the browser.');
+  return true;
+}
+async function handleLicenseCopy(button) {
+  if (!button || button.disabled) return;
+  const license = button.dataset.copyLicense || '';
+  if (!license.trim() || license === '—' || license === 'Not supplied') {
+    showToast('No license information is available to copy.');
+    return;
+  }
+
+  const originalLabel = button.dataset.copyLabel || button.textContent.trim() || 'COPY';
+  button.dataset.copyLabel = originalLabel;
+  button.disabled = true;
+  button.textContent = 'COPYING…';
+  try {
+    await copyTextToClipboard(license);
+    button.textContent = 'COPIED ✓';
+    button.classList.add('is-copied');
+    button.setAttribute('aria-label', 'License copied');
+    showToast('License copied: ' + license);
+  } catch (error) {
+    button.textContent = 'RETRY';
+    showToast('Could not copy license. Check your browser permissions.');
+  }
+  window.setTimeout(() => {
+    if (!button.isConnected) return;
+    button.disabled = false;
+    button.textContent = originalLabel;
+    button.classList.remove('is-copied');
+    button.setAttribute('aria-label', 'Copy license');
+  }, 1600);
 }
 function showToast(message) {
   const toast = $('#toast');
@@ -805,7 +858,7 @@ function showMaterialAsset(asset) {
         <div class="mat-spec-panel mat-spec-panel-minimal"><span class="mat-section-label">MATERIAL DETAILS</span><div class="mat-spec-list">
           <div><small>SUBCATEGORIES</small><strong>${(asset.subcategories||[]).length ? (asset.subcategories||[]).map(t=>escapeHTML(t)).join(' · ') : '—'}</strong></div>
           <div><small>FORMAT</small><strong>${escapeHTML(asset.format||'—')}</strong></div>
-          <div><small>LICENCE</small><strong>${escapeHTML(asset.license||'—')}</strong></div>
+          <div><small>LICENCE</small><div class="mat-license-copy-row"><strong>${escapeHTML(asset.license||'—')}</strong><button type="button" data-copy-license="${escapeHTML(asset.license||'')}" aria-label="Copy license" title="Copy license">COPY</button></div></div>
         </div></div>
       </section>
       <section class="mat-download-row"><div><span class="mat-section-label">GET THIS ASSET</span><strong>Download the material package</strong><small>${(asset.resolutions||[]).some(item=>item.kind==='folder')?'Choose 1K or 2K to open its Drive folder, then choose Download in Drive.':'Choose 1K or 2K, then download directly from GeneArt.'}</small></div><div class="mat-download-actions mat-download-inline"><select data-material-resolution aria-label="Select texture resolution"><option value="">Select resolution</option>${(asset.resolutions||[]).map(item=>`<option value="${escapeHTML(item.label)}" ${item.url?'':'disabled'}>${escapeHTML(item.label)} · ${item.url?(item.kind==='folder'?'Drive folder':'ZIP ready'):'ZIP not uploaded yet'}</option>`).join('')}</select><button class="mat-open-download" type="button" data-download-material>${(asset.resolutions||[]).some(item=>item.kind==='folder')?'↗ OPEN DRIVE FOLDER':'↓ DOWNLOAD'}</button></div></section>
@@ -984,8 +1037,6 @@ function initMaterialViewer(asset) {
   const stop=()=>{dragging=false;};stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);stage.addEventListener('lostpointercapture',stop);
   const root=stage.closest('.material-detail-page');
   root.addEventListener('click',e=>{
-    const copy=e.target.closest('[data-copy-license]');
-    if(copy){copyTextToClipboard(copy.dataset.copyLicense).then(()=>showToast('License type copied')).catch(()=>showToast('Could not copy license type'));return;}
     if(e.target.closest('[data-download-material]')){const select=$('[data-material-resolution]',root);const chosen=(asset.resolutions||[]).find(item=>item.label===(select&&select.value));if(!chosen||!chosen.url){showToast('Choose an available texture resolution first.');return;}const directUrl=safeDownloadURL(chosen.url);if(!directUrl){showToast('This download link is not valid.');return;}const link=document.createElement('a');link.href=directUrl;link.style.display='none';if(chosen.kind==='folder'){link.target='_blank';link.rel='noopener noreferrer';}else{link.download='';}document.body.appendChild(link);link.click();link.remove();showGeneArtDownloadAnimation(asset.name,chosen.label);return;}
     const map=e.target.closest('[data-material-map]');
     if(map){
@@ -1047,7 +1098,7 @@ function show3DModelAsset(asset) {
         '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>' +
         '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>' +
       '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">' + modeMarkup + '</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original imported model materials and textures</small></div></section>' +
-      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>FBX · GLB · glTF · USDZ</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
+      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>FBX · GLB · glTF · USDZ</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(asset.license || '') + '" aria-label="Copy license" title="Copy license">COPY</button><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
       '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose download format</strong><small>FBX, GLB and glTF download directly. No Google Drive folder or preview page is opened.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ OPEN glTF FOLDER</button></div></div></section>' +
       '<footer class="ga-model-footer"><span>GENEART / OBJECT CHAMBER</span><span>INSPECT · ROTATE · EXAMINE</span></footer>' +
     '</div>'
@@ -1341,7 +1392,7 @@ function showAsset(id) {
       <div><small>PRICE</small><strong>${escapeHTML(asset.price)}</strong></div>
       <div><small>FILE FORMAT</small><strong>${escapeHTML(asset.format)}</strong></div>
       <div><small>FILE SIZE</small><strong>${escapeHTML(asset.fileSize)}</strong></div>
-      <div><small>LICENSE</small><strong>${escapeHTML(asset.license)}</strong></div>
+      <div><small>LICENSE</small><div class="ga-license-value"><strong>${escapeHTML(asset.license)}</strong><button class="ga-license-copy" type="button" data-copy-license="${escapeHTML(asset.license || '')}" aria-label="Copy license" title="Copy license">COPY</button></div></div>
       <div><small>RELEASE DATE</small><strong>${escapeHTML(asset.date)}</strong></div>
     </div>
     <div class="detail-section-heading"><span>02 / PLATFORMS & COMPATIBILITY</span><i></i></div>
@@ -1868,6 +1919,12 @@ function initEvents() {
     closeModal();
   }, true);
   document.addEventListener('click', event => {
+    const licenseCopyButton = event.target.closest?.('[data-copy-license]');
+    if (licenseCopyButton) {
+      event.preventDefault();
+      handleLicenseCopy(licenseCopyButton);
+      return;
+    }
     const closeViewerButton = event.target.closest('#modalClose');
     if (closeViewerButton) {
       event.preventDefault();
