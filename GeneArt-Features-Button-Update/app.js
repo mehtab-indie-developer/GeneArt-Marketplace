@@ -45,6 +45,7 @@ const ASSETS = [
     image: 'assets/previews/sentinel-character.svg',
     modelViewer: 'drive-gltf',
     modelViewerUrl: 'assets/3dmodel/scene.gltf',
+    modelModes: ['original', 'clay', 'no-texture', 'base-color'],
     fallbackModelViewerUrl: 'assets/LowPoly_Anime_Character_CyberStyle.usdz',
     modelResolutions: [
       { label: 'FBX', size: 'ZIP archive · direct download', url: 'https://drive.google.com/uc?export=download&id=1GU28eVsSmgx0t89r5Un6q2Hs2SYXINDx', direct: true, downloadName: 'LowPoly_Anime_Character_CyberStyle_FBX.zip', downloadLabel: 'FBX ZIP' },
@@ -1078,13 +1079,11 @@ function show3DModelAsset(asset) {
     { id: 'original', label: 'Original', icon: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.6 8-4.6M12 12v9"/></svg>' },
     { id: 'clay', label: 'Clay', icon: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/></svg>' },
     { id: 'no-texture', label: 'No Texture', icon: '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.2A11 11 0 0 1 21 12s-3.5 6-9 6a10 10 0 0 1-4.1-.9"/></svg>' },
-    { id: 'base-color', label: 'Base Color', icon: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7Z"/></svg>' },
-    { id: 'normal', label: 'Normal', icon: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></svg>' },
-    { id: 'metallic', label: 'Metallic', icon: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.6 8-4.6M12 12v9"/></svg>' },
-    { id: 'roughness', label: 'Roughness', icon: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg>' },
-    { id: 'wireframe', label: 'Wireframe', icon: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.6 8-4.6M12 12v9M8 5.2l8 13.6M16 5.2 8 18.8"/></svg>' }
+    { id: 'base-color', label: 'Base Color', icon: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7Z"/></svg>' }
   ];
-  const modeMarkup = modes.map((m, i) =>
+  const supportedModes = Array.isArray(asset.modelModes) ? asset.modelModes : ['original'];
+  const availableModes = modes.filter(mode => supportedModes.includes(mode.id));
+  const modeMarkup = availableModes.map((m, i) =>
     '<button class="ga-model-mode ' + (i === 0 ? 'is-active' : '') + '" type="button" data-ga-model-mode="' + m.id + '" aria-pressed="' + (i === 0) + '">' + m.icon + '<span>' + m.label + '</span></button>'
   ).join('');
   const resolutions = Array.isArray(asset.modelResolutions) ? asset.modelResolutions : [];
@@ -1102,7 +1101,7 @@ function show3DModelAsset(asset) {
       '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE 3D MODEL</span><span data-ga-model-status>LOADING glTF CHARACTER</span></div>' +
         '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage data-background="dark"><canvas data-ga-model-canvas aria-label="Interactive 3D character model"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GENEART-3D</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> LOADING HIGH-RESOLUTION MODEL…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>' +
         '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>' +
-        '<div class="ga-model-animation-tools"><span class="ga-model-animation-heading"><i></i> ANIMATION</span><button type="button" class="is-active" data-ga-model-animation="idle" aria-pressed="true" disabled>Idle</button><button type="button" data-ga-model-animation="walk" aria-pressed="false" disabled>Walk</button><button type="button" class="ga-model-playback-button" data-ga-model-playback aria-pressed="false" disabled>Ⅱ Pause</button><small data-ga-model-animation-status>LOADING ANIMATIONS…</small></div>' +
+        '<div class="ga-model-animation-tools" role="group" aria-label="Character animation controls"><span class="ga-model-animation-heading"><i></i> ANIMATION</span><div class="ga-model-animation-switch"><button type="button" class="is-active" data-ga-model-animation="idle" aria-pressed="true" disabled><i></i><span>IDLE</span></button><button type="button" data-ga-model-animation="walk" aria-pressed="false" disabled><i></i><span>WALK</span></button></div><button type="button" class="ga-model-playback-button" data-ga-model-playback aria-pressed="false" disabled><span aria-hidden="true">Ⅱ</span> PAUSE</button><small data-ga-model-animation-status>LOADING ANIMATIONS…</small></div>' +
         '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>' +
       '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">' + modeMarkup + '</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original imported model materials and textures</small></div></section>' +
       '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>FBX · GLB · glTF · USDZ</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy license" title="Copy license">COPY</button><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
@@ -1156,7 +1155,7 @@ function init3DModelViewer(asset) {
     const playbackButton = page.querySelector('[data-ga-model-playback]');
     if (playbackButton) {
       playbackButton.disabled = false;
-      playbackButton.textContent = 'Ⅱ Pause';
+      playbackButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> PAUSE';
       playbackButton.setAttribute('aria-pressed', 'false');
     }
     const animationStatus = page.querySelector('[data-ga-model-animation-status]');
@@ -1168,36 +1167,16 @@ function init3DModelViewer(asset) {
     original: ['ORIGINAL MATERIAL', 'Original imported character materials and textures'],
     clay: ['CLAY / NEUTRAL', 'Neutral matte surface for checking the character silhouette'],
     'no-texture': ['NO TEXTURE', 'Texture maps removed for a clean geometry inspection'],
-    'base-color': ['BASE COLOR', 'Original character base-colour texture maps'],
-    normal: ['NORMAL', 'Normal-map data is retained in the source model'],
-    metallic: ['METALLIC', 'Metallic material response'],
-    roughness: ['ROUGHNESS', 'Matte surface response'],
-    wireframe: ['WIREFRAME', 'Wireframe preview is not available in the lightweight viewer']
+    'base-color': ['BASE COLOR', 'Original character base-colour texture maps']
   };
 
   const setMode = mode => {
-    if (!viewer || !isLoaded) return;
-    if (mode === 'wireframe' || mode === 'normal') {
-      const info = modeInfo[mode];
-      const label = page.querySelector('[data-ga-model-mode-label]');
-      const description = page.querySelector('[data-ga-model-mode-description]');
-      if (label) label.textContent = info[0];
-      if (description) description.textContent = info[1];
-      showToast(mode === 'wireframe'
-        ? 'Wireframe rendering is not supported by this lightweight viewer.'
-        : 'The model keeps its original normal-map data; a separate normal-colour pass is unavailable.');
-      page.querySelectorAll('[data-ga-model-mode]').forEach(button => {
-        const active = button.dataset.gaModelMode === currentMode;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-      return;
-    }
+    if (!viewer || !isLoaded || !modeInfo[mode] || !supportedModes.includes(mode)) return;
 
     materialSnapshots.forEach(snapshot => {
       const pbr = snapshot.material.pbrMetallicRoughness;
       if (!pbr) return;
-      if (mode === 'original' || mode === 'base-color' || mode === 'metallic' || mode === 'roughness') {
+      if (mode === 'original' || mode === 'base-color') {
         if (snapshot.baseColorTextureInfo && snapshot.baseColorTexture) snapshot.baseColorTextureInfo.setTexture(snapshot.baseColorTexture);
         if (snapshot.metallicRoughnessTextureInfo && snapshot.metallicRoughnessTexture) snapshot.metallicRoughnessTextureInfo.setTexture(snapshot.metallicRoughnessTexture);
         pbr.setBaseColorFactor(snapshot.baseColorFactor);
@@ -1209,12 +1188,6 @@ function init3DModelViewer(asset) {
         pbr.setBaseColorFactor(mode === 'clay' ? [0.58, 0.64, 0.70, 1] : [0.68, 0.73, 0.78, 1]);
         pbr.setMetallicFactor(0);
         pbr.setRoughnessFactor(0.92);
-      }
-
-      if (mode === 'metallic') pbr.setMetallicFactor(1);
-      if (mode === 'roughness') {
-        pbr.setMetallicFactor(0);
-        pbr.setRoughnessFactor(1);
       }
     });
 
@@ -1394,7 +1367,7 @@ function init3DModelViewer(asset) {
       } else {
         if (typeof viewer.pause === 'function') viewer.pause();
         animationPaused = true;
-        playbackButton.textContent = '▶ Play';
+        playbackButton.innerHTML = '<span aria-hidden="true">▶</span> PLAY';
         playbackButton.setAttribute('aria-pressed', 'true');
         const animationStatus = page.querySelector('[data-ga-model-animation-status]');
         if (animationStatus) animationStatus.textContent = 'PAUSED · ' + (currentAnimation === 'walk' ? 'WALK' : 'IDLE');
