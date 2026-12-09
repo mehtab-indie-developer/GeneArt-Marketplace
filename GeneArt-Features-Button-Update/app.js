@@ -1282,7 +1282,7 @@ function showFeatures() {
           <h3>${escapeHTML(item.name)}</h3>
           <p>${escapeHTML(item.detail)}</p>
         </div>
-        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : 'NOT CONNECTED YET'}</span>
+        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'animato' ? 'EXAMPLE WORKSPACE' : 'NOT CONNECTED YET'}</span>
       </header>
 
       <section class="feature-app-preview-section" aria-label="Application screenshots">
@@ -1331,9 +1331,9 @@ function showFeatures() {
           <small>Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.</small>
         </div>
         <div class="feature-app-actions">
-          ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
+          ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'animato' ? '<button class="feature-app-use" type="button" data-launch-animato>Open Studio <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
           ${item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Download App <span aria-hidden="true">↓</span></button>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>'}
-          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
+          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'animato' ? 'Open the interactive example workspace. Test the built-in rig or upload a rigged GLB / FBX model with embedded animation clips.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
         </div>
       </section>
     </section>`;
@@ -1381,7 +1381,7 @@ function showFeatures() {
     button.addEventListener('click', () => activateFeature(button.dataset.featureId));
   });
 
-  activateFeature('3d-clone-studio');
+  activateFeature('animato');
 }
 function toggleSaved(id) {
   if (state.saved.includes(id)) {
@@ -1526,6 +1526,12 @@ function initHeroShowcase() {
 
 function initEvents() {
   document.addEventListener('click', event => {
+    const launchAnimato = event.target.closest?.('[data-launch-animato]');
+    if (launchAnimato) {
+      event.preventDefault();
+      window.location.href = 'animato/index.html';
+      return;
+    }
     const installConvertHub = event.target.closest?.('[data-launch-converthub-install]');
     if (installConvertHub) {
       event.preventDefault();
