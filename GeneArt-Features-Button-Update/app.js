@@ -1101,7 +1101,7 @@ function init3DModelViewer(asset) {
       }
       if (!THREE || !THREE.WebGLRenderer) throw new Error('Three.js could not be loaded.');
 
-      const isUSDZModel = /\\.usdz(?:$|\\?)/i.test(asset.modelViewerUrl || '');
+      const isUSDZModel = String(asset.modelViewerUrl || '').toLowerCase().split('?')[0].endsWith('.usdz');
       const loaderFile = isUSDZModel ? 'USDLoader.js' : 'GLTFLoader.js';
       const LoaderClassName = isUSDZModel ? 'USDLoader' : 'GLTFLoader';
       let LoaderModule;
