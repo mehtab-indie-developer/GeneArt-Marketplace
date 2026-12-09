@@ -33,6 +33,8 @@ let animatoBootStage = "loading Three.js modules";
   const loading = $("#viewportLoading");
   const viewport = $("#viewport");
   try {
+    const refreshButton = $("#refreshAppButton");
+    refreshButton?.addEventListener("click", () => window.location.reload());
     animatoBootStage = "loading Three.js core";
     const THREE = await import("three");
     animatoBootStage = "loading Three.js editor modules";
