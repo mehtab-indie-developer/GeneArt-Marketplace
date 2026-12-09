@@ -11,7 +11,7 @@ const CFG={
  documents:{title:'Document Converter',tag:'DOCUMENT STUDIO',accent:'#aa8af7',icon:'▣',desc:'Convert text and DOCX content to web-friendly formats. Complex styling may change.',accept:'.txt,.md,.html,.htm,.docx',actions:[['txt-html','TXT to HTML'],['html-txt','HTML to TXT'],['md-html','Markdown to HTML'],['docx-html','DOCX to HTML'],['docx-txt','DOCX to TXT']]},
  data:{title:'Data Converter',tag:'DATA WORKBENCH',accent:'#4fa8ff',icon:'{}',desc:'Convert CSV, JSON, XML, YAML and TSV data locally with validation.',accept:'.csv,.tsv,.json,.xml,.yaml,.yml,.txt',actions:[['csv-json','CSV to JSON'],['json-csv','JSON to CSV'],['xml-json','XML to JSON'],['json-xml','JSON to XML'],['yaml-json','YAML to JSON'],['json-yaml','JSON to YAML'],['tsv-csv','TSV to CSV'],['csv-tsv','CSV to TSV']]},
  archives:{title:'Archive Tools',tag:'ARCHIVE DESK',accent:'#e9bc56',icon:'▱',desc:'Create and extract ZIP archives, and compress or decompress GZIP files.',accept:'.zip,.gz,.gzip,*/*',multi:true,actions:[['zip','Create ZIP archive'],['unzip','Extract ZIP archive'],['gzip','Compress to GZIP'],['gunzip','Decompress GZIP']]},
- '3d-models':{title:'3D Model Converter',tag:'3D MODEL LAB',accent:'#48c8e8',icon:'⬡',desc:'Import common mesh formats and export GLB, OBJ or STL. Advanced rigs and materials may not survive every route.',accept:'.glb,.gltf,.obj,.stl,.ply',actions:[['glb','Export as GLB'],['obj','Export as OBJ'],['stl','Export as STL']]},
+ '3d-models':{title:'3D Model Converter',tag:'3D MODEL LAB',accent:'#48c8e8',icon:'⬡',desc:'Import common mesh formats and export GLB, OBJ or STL. Advanced rigs and materials may not survive every route.',accept:'.glb,.obj,.stl,.ply',actions:[['glb','Export as GLB'],['obj','Export as OBJ'],['stl','Export as STL']]},
  '2d-to-3d':{title:'2D to 3D',tag:'DEPTH WORKSHOP',accent:'#52c7b0',icon:'◇',desc:'Generate a basic relief mesh from an image or text. This is height-map modelling, not AI full-object reconstruction.',accept:'image/*,.svg',actions:[['image-stl','Image to 3D relief (STL)'],['text-stl','Text to 3D relief (STL)']]},
  vector:{title:'Vector & Technical',tag:'VECTOR STUDIO',accent:'#d18cff',icon:'⌗',desc:'Convert SVG graphics and common geographic formats using local browser tools.',accept:'.svg,.geojson,.json,.kml,.xml,.csv',actions:[['svg-png','SVG to PNG'],['svg-minify','Optimise SVG markup'],['geojson-csv','GeoJSON to CSV (Point features)'],['kml-geojson','KML to GeoJSON (Point / LineString)'],['geojson-kml','GeoJSON to KML (Point / LineString)']]}
 };
@@ -82,7 +82,33 @@ async function videoEngine(file){if(!window.MediaRecorder)throw new Error('Media
 async function pdfLib(){await loadScript('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js');if(!window.PDFLib)throw new Error('PDF library failed to initialise.');return window.PDFLib;}
 async function pdfEngine(fs,action){const P=await pdfLib(),D=P.PDFDocument;if(action==='images-pdf'){const d=await D.create();for(const f of fs){const a=await f.arrayBuffer();let im;if(f.type==='image/png'||/\.png$/i.test(f.name))im=await d.embedPng(a);else if(f.type==='image/jpeg'||/\.jpe?g$/i.test(f.name))im=await d.embedJpg(a);else throw new Error('Images to PDF supports PNG and JPG/JPEG.');const p=d.addPage([im.width,im.height]);p.drawImage(im,{x:0,y:0,width:im.width,height:im.height});}return [{name:'images-to-pdf.pdf',blob:new Blob([await d.save()],{type:'application/pdf'})}];}const list=fs.filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name));if(!list.length)throw new Error('Choose at least one PDF.');if(action==='merge'){if(list.length<2)throw new Error('Select two or more PDFs to merge.');const d=await D.create();for(const f of list){const s=await D.load(await f.arrayBuffer()),pages=await d.copyPages(s,s.getPageIndices());pages.forEach(p=>d.addPage(p));}return [{name:'merged.pdf',blob:new Blob([await d.save()],{type:'application/pdf'})}];}if(action==='split'){const out=[];for(const f of list){const s=await D.load(await f.arrayBuffer());for(let i=0;i<s.getPageCount();i++){const d=await D.create(),[p]=await d.copyPages(s,[i]);d.addPage(p);out.push({name:stem(f.name)+'-page-'+(i+1)+'.pdf',blob:new Blob([await d.save()],{type:'application/pdf'})});}}return out;}await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');if(!window.pdfjsLib)throw new Error('PDF.js failed to load.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const out=[];for(const f of list){const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;if(action==='text'){let t='';for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),c=await p.getTextContent();t+='\n--- Page '+i+' ---\n'+c.items.map(x=>x.str).join(' ')+'\n';}out.push({name:stem(f.name)+'.txt',blob:new Blob([t],{type:'text/plain;charset=utf-8'})});}else{const ff=await loadModule('https://esm.sh/fflate@0.8.4'),files={};for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),vp=p.getViewport({scale:1.4}),c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;files['page-'+i+'.png']=new Uint8Array(await (await toBlob(c,'image/png')).arrayBuffer());}out.push({name:stem(f.name)+'-pages.zip',blob:new Blob([ff.zipSync(files)],{type:'application/zip'})});}}return out;}
 // Documents: plain text/HTML/Markdown and DOCX extraction
-async function documentEngine(f,action){const t=await f.text();if(action==='txt-html')return [{name:stem(f.name)+'.html',blob:new Blob(['<!doctype html><meta charset="utf-8"><article style="font:16px/1.7 system-ui;max-width:780px;margin:40px auto;white-space:pre-wrap">'+esc(t)+'</article>'],{type:'text/html;charset=utf-8'})}];if(action==='html-txt'){const d=new DOMParser().parseFromString(t,'text/html');return [{name:stem(f.name)+'.txt',blob:new Blob([d.body.innerText||d.body.textContent||''],{type:'text/plain;charset=utf-8'})}];}if(action==='md-html'){const h=esc(t).replace(/^### (.+)$/gm,'<h3>$1</h3>').replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/^# (.+)$/gm,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replace(/\n/g,'<br>');return [{name:stem(f.name)+'.html',blob:new Blob(['<!doctype html><meta charset="utf-8"><main>'+h+'</main>'],{type:'text/html;charset=utf-8'})}];}if(action==='docx-html'||action==='docx-txt'){await loadScript('https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js');if(!window.mammoth)throw new Error('DOCX reading engine failed to load.');const ab=await f.arrayBuffer();if(action==='docx-html'){const r=await mammoth.convertToHtml({arrayBuffer:ab});return [{name:stem(f.name)+'.html',blob:new Blob([r.value],{type:'text/html;charset=utf-8'})}];}const r=await mammoth.extractRawText({arrayBuffer:ab});return [{name:stem(f.name)+'.txt',blob:new Blob([r.value],{type:'text/plain;charset=utf-8'})}];}throw new Error('Unsupported document action.');}
+async function documentEngine(f,action){
+ if(action==='docx-html'||action==='docx-txt'){
+  await loadScript('https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js');
+  if(!window.mammoth)throw new Error('DOCX reading engine failed to load.');
+  const arrayBuffer=await f.arrayBuffer();
+  if(action==='docx-html'){
+   const result=await mammoth.convertToHtml({arrayBuffer});
+   return [{name:stem(f.name)+'.html',blob:new Blob([result.value],{type:'text/html;charset=utf-8'})}];
+  }
+  const result=await mammoth.extractRawText({arrayBuffer});
+  return [{name:stem(f.name)+'.txt',blob:new Blob([result.value],{type:'text/plain;charset=utf-8'})}];
+ }
+ const text=await f.text();
+ if(action==='txt-html'){
+  const html='<!doctype html><meta charset="utf-8"><article style="font:16px/1.7 system-ui;max-width:780px;margin:40px auto;white-space:pre-wrap">'+esc(text)+'</article>';
+  return [{name:stem(f.name)+'.html',blob:new Blob([html],{type:'text/html;charset=utf-8'})}];
+ }
+ if(action==='html-txt'){
+  const doc=new DOMParser().parseFromString(text,'text/html');
+  return [{name:stem(f.name)+'.txt',blob:new Blob([doc.body.innerText||doc.body.textContent||''],{type:'text/plain;charset=utf-8'})}];
+ }
+ if(action==='md-html'){
+  const html=esc(text).replace(/^### (.+)$/gm,'<h3>$1</h3>').replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/^# (.+)$/gm,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replace(/\n/g,'<br>');
+  return [{name:stem(f.name)+'.html',blob:new Blob(['<!doctype html><meta charset="utf-8"><main>'+html+'</main>'],{type:'text/html;charset=utf-8'})}];
+ }
+ throw new Error('Unsupported document action.');
+}
 // Data: CSV/TSV, JSON, XML and YAML
 function parseTable(t,delim){const rows=[];let row=[],cell='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){cell+='"';i++;}else if(c==='"')q=false;else cell+=c;}else if(c==='"')q=true;else if(c===delim){row.push(cell);cell='';}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}else cell+=c;}if(cell.length||row.length){row.push(cell.replace(/\r$/,''));rows.push(row);}return rows.filter(r=>r.some(v=>v.length));}
 function csvCell(v,delim=','){const s=typeof v==='object'&&v!==null?JSON.stringify(v):String(v??'');return (s.includes('"')||s.includes('\n')||s.includes('\r')||s.includes(delim))?'"'+s.replace(/"/g,'""')+'"':s;}
@@ -92,9 +118,74 @@ function xmlObj(el){const attrs=el.attributes?.length?{'@attributes':Object.from
 function jsonXml(v,n='root'){const tag=String(n).replace(/[^A-Za-z0-9_.-]/g,'_')||'item';if(Array.isArray(v))return v.map(x=>jsonXml(x,'item')).join('');if(v&&typeof v==='object')return '<'+tag+'>'+Object.entries(v).map(([k,x])=>jsonXml(x,k)).join('')+'</'+tag+'>';return '<'+tag+'>'+esc(v??'')+'</'+tag+'>';}
 async function dataEngine(f,a){const t=await f.text();let out,ext,mime='text/plain;charset=utf-8';if(a==='csv-json'){out=JSON.stringify(tableObjects(parseTable(t,',')),null,2);ext='json';mime='application/json';}else if(a==='tsv-csv'){out=parseTable(t,'\t').map(r=>r.map(v=>csvCell(v,',')).join(',')).join('\n');ext='csv';mime='text/csv';}else if(a==='csv-tsv'){out=parseTable(t,',').map(r=>r.map(v=>csvCell(v,'\t')).join('\t')).join('\n');ext='tsv';mime='text/tab-separated-values';}else if(a==='json-csv'){let d;try{d=JSON.parse(t);}catch(_){throw new Error('The file is not valid JSON.');}out=objectsCsv(d);ext='csv';mime='text/csv';}else if(a==='xml-json'){const d=new DOMParser().parseFromString(t,'application/xml');if(d.querySelector('parsererror'))throw new Error('XML parsing failed.');out=JSON.stringify({[d.documentElement.tagName]:xmlObj(d.documentElement)},null,2);ext='json';mime='application/json';}else if(a==='json-xml'){let d;try{d=JSON.parse(t);}catch(_){throw new Error('The file is not valid JSON.');}out='<?xml version="1.0" encoding="UTF-8"?>\n'+jsonXml(d);ext='xml';mime='application/xml';}else{const y=await loadModule('https://esm.sh/js-yaml@5.5.1');if(a==='yaml-json'){out=JSON.stringify(y.load(t),null,2);ext='json';mime='application/json';}else{let d;try{d=JSON.parse(t);}catch(_){throw new Error('The file is not valid JSON.');}out=y.dump(d);ext='yaml';mime='text/yaml';}}return [{name:stem(f.name)+'.'+ext,blob:new Blob([out],{type:mime})}];}
 // Archive: ZIP and GZIP using fflate
-async function archiveEngine(fs,a){const z=await loadModule('https://esm.sh/fflate@0.8.4');if(a==='zip'){const o={};for(const f of fs)o[f.name.split('/').pop()]=new Uint8Array(await f.arrayBuffer());return [{name:'converthub-archive.zip',blob:new Blob([z.zipSync(o,{level:6})],{type:'application/zip'})}];}const f=fs[0],data=new Uint8Array(await f.arrayBuffer());if(a==='unzip'){const entries=z.unzipSync(data),out=[];for(const [name,v] of Object.entries(entries))out.push({name:name.split('/').pop()||'extracted-file',blob:new Blob([v])});if(!out.length)throw new Error('No files were found in this ZIP archive.');return out;}if(a==='gzip')return [{name:f.name+'.gz',blob:new Blob([z.gzipSync(data)],{type:'application/gzip'})}];if(a==='gunzip')return [{name:f.name.replace(/\.gz(ip)?$/i,'')||'decompressed-file',blob:new Blob([z.gunzipSync(data)])}];throw new Error('Unsupported archive action.');}
+async function archiveEngine(fs,action){
+ const z=await loadModule('https://esm.sh/fflate@0.8.4');
+ if(action==='zip'){
+  if(!fs.length)throw new Error('Choose files to add to the ZIP archive.');
+  const entries={};
+  for(const file of fs){
+   const name=file.name.split('/').pop();
+   if(entries[name])throw new Error('Two selected files have the same name. Rename one file before creating the ZIP.');
+   entries[name]=new Uint8Array(await file.arrayBuffer());
+  }
+  return [{name:'converthub-archive.zip',blob:new Blob([z.zipSync(entries,{level:6})],{type:'application/zip'})}];
+ }
+ if(action==='unzip'){
+  const outputs=[];
+  for(const file of fs){
+   const entries=z.unzipSync(new Uint8Array(await file.arrayBuffer()));
+   const items=Object.entries(entries);
+   if(!items.length)throw new Error(file.name+' contains no files.');
+   for(const [entryName,data] of items){
+    const base=entryName.split('/').pop()||'extracted-file';
+    outputs.push({name:stem(file.name)+'-'+base,blob:new Blob([data])});
+   }
+  }
+  return outputs;
+ }
+ if(action==='gzip'){
+  const outputs=[];
+  for(const file of fs)outputs.push({name:file.name+'.gz',blob:new Blob([z.gzipSync(new Uint8Array(await file.arrayBuffer()))],{type:'application/gzip'})});
+  return outputs;
+ }
+ if(action==='gunzip'){
+  const outputs=[];
+  for(const file of fs){
+   const name=file.name.replace(/\.gz(ip)?$/i,'')||'decompressed-file';
+   outputs.push({name,blob:new Blob([z.gunzipSync(new Uint8Array(await file.arrayBuffer()))])});
+  }
+  return outputs;
+ }
+ throw new Error('Unsupported archive action.');
+}
 // 3D: Three.js loaders and exporters
-async function modelEngine(f,a){const base='https://cdn.jsdelivr.net/npm/three@0.187.0/';const T=await loadModule(base+'build/three.module.js');const mods=await Promise.all(['loaders/GLTFLoader.js','loaders/OBJLoader.js','loaders/STLLoader.js','loaders/PLYLoader.js','exporters/GLTFExporter.js','exporters/OBJExporter.js','exporters/STLExporter.js'].map(p=>loadModule(base+'examples/jsm/'+p)));const [G,O,S,P,GE,OE,SE]=mods,ext=f.name.split('.').pop().toLowerCase(),buf=await f.arrayBuffer(),group=new T.Group();if(ext==='glb'||ext==='gltf'){const v=await new Promise((ok,no)=>new G.GLTFLoader().parse(buf,'',ok,no));group.add(v.scene);}else if(ext==='obj')group.add(new O.OBJLoader().parse(new TextDecoder().decode(buf)));else{let g;if(ext==='stl')g=new S.STLLoader().parse(buf);else if(ext==='ply')g=new P.PLYLoader().parse(buf);else throw new Error('Supported inputs: GLB, GLTF, OBJ, STL and PLY.');g.computeVertexNormals();group.add(new T.Mesh(g,new T.MeshStandardMaterial({color:0xc7d9ef,roughness:.7,side:T.DoubleSide})));}if(!group.children.length)throw new Error('No mesh was detected in the selected model.');if(a==='glb'){const v=await new GE.GLTFExporter().parseAsync(group,{binary:true});return [{name:stem(f.name)+'.glb',blob:new Blob([v],{type:'model/gltf-binary'})}];}if(a==='obj')return [{name:stem(f.name)+'.obj',blob:new Blob([new OE.OBJExporter().parse(group)],{type:'text/plain'})}];return [{name:stem(f.name)+'.stl',blob:new Blob([new SE.STLExporter().parse(group,{binary:true})],{type:'model/stl'})}];}
+async function modelEngine(file,action){
+ const base='https://cdn.jsdelivr.net/npm/three@0.187.0/';
+ const THREE=await loadModule(base+'build/three.module.js');
+ const modules=await Promise.all(['loaders/GLTFLoader.js','loaders/OBJLoader.js','loaders/STLLoader.js','loaders/PLYLoader.js','exporters/GLTFExporter.js','exporters/OBJExporter.js','exporters/STLExporter.js'].map(p=>loadModule(base+'examples/jsm/'+p)));
+ const [GLTF,OBJ,STL,PLY,GLTFExport,OBJExport,STLExport]=modules;
+ const ext=file.name.split('.').pop().toLowerCase(),buffer=await file.arrayBuffer(),group=new THREE.Group();
+ if(ext==='glb'){
+  const parsed=await new GLTF.GLTFLoader().parseAsync(buffer,'');
+  group.add(parsed.scene);
+ }else if(ext==='obj'){
+  group.add(new OBJ.OBJLoader().parse(new TextDecoder().decode(buffer)));
+ }else{
+  let geometry;
+  if(ext==='stl')geometry=new STL.STLLoader().parse(buffer);
+  else if(ext==='ply')geometry=new PLY.PLYLoader().parse(buffer);
+  else throw new Error('Supported inputs: GLB, OBJ, STL and PLY. GLTF files with separate texture or BIN files are not included in this first browser engine.');
+  geometry.computeVertexNormals();
+  group.add(new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:0xc7d9ef,roughness:.7,side:THREE.DoubleSide})));
+ }
+ if(!group.children.length)throw new Error('No mesh was detected in this file.');
+ if(action==='glb'){
+  const data=await new GLTFExport.GLTFExporter().parseAsync(group,{binary:true});
+  return [{name:stem(file.name)+'.glb',blob:new Blob([data],{type:'model/gltf-binary'})}];
+ }
+ if(action==='obj')return [{name:stem(file.name)+'.obj',blob:new Blob([new OBJExport.OBJExporter().parse(group)],{type:'text/plain'})}];
+ return [{name:stem(file.name)+'.stl',blob:new Blob([new STLExport.STLExporter().parse(group,{binary:true})],{type:'model/stl'})}];
+}
 // 2D to 3D relief: raster luminance to binary STL triangles
 function reliefStl(canvas){const W=96,H=96,tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;tmp.getContext('2d').drawImage(canvas,0,0,W,H);const px=tmp.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data,h=new Float32Array(W*H);for(let i=0;i<h.length;i++){const k=i*4,lum=(px[k]*.2126+px[k+1]*.7152+px[k+2]*.0722)/255;h[i]=Math.max(0,(lum*px[k+3]/255-.06)*7);}const n=(W-1)*(H-1)*2,ab=new ArrayBuffer(84+n*50),v=new DataView(ab),header=new TextEncoder().encode('GeneArt ConvertHub relief mesh');header.forEach((x,i)=>v.setUint8(i,x));v.setUint32(80,n,true);let o=84;const pt=(x,y,z)=>[x-W/2,y-H/2,z];const tri=(a,b,c)=>{const A=b.map((x,i)=>x-a[i]),B=c.map((x,i)=>x-a[i]);let N=[A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]],L=Math.hypot(...N)||1;N.forEach(x=>{v.setFloat32(o,x/L,true);o+=4;});[a,b,c].forEach(p=>p.forEach(x=>{v.setFloat32(o,x,true);o+=4;}));v.setUint16(o,0,true);o+=2;};for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){const a=pt(x,y,h[y*W+x]),b=pt(x+1,y,h[y*W+x+1]),c=pt(x,y+1,h[(y+1)*W+x]),d=pt(x+1,y+1,h[(y+1)*W+x+1]);tri(a,c,b);tri(b,c,d);}return new Blob([ab],{type:'model/stl'});}
 async function reliefEngine(f,a){let c;if(a==='text-stl'){const t=$('#textInput').value.trim();if(!t)throw new Error('Enter text before generating the 3D relief.');c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,512,256);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='bold 76px Arial';x.fillText(t.slice(0,18),256,128,480);}else{if(!f)throw new Error('Choose an image or SVG first.');c=await imageCanvas(f);}return [{name:(a==='text-stl'?'text':stem(f.name))+'-relief.stl',blob:reliefStl(c)}];}
