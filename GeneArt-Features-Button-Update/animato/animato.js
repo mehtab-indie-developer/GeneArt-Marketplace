@@ -998,7 +998,7 @@ let animatoBootStage = "loading Three.js modules";
       renderImportedClipControls();
       if (activeWorkspace === "rig") renderWorkspacePanels();
       refreshPackageAnimationButton();
-      $("#clipCount").textContent = importedClips.length + " CLIPS";
+      if($("#clipCount"))$("#clipCount").textContent=importedClips.length+" CLIPS";
       $("#workspaceStatus").textContent = "Animation scan complete · " + clipCount + " clip(s) imported";
       toast(clipCount
         ? "Imported " + clipCount + " animation clip(s)" + (failedCount ? " · " + failedCount + " file(s) skipped" : "") + "."
@@ -1100,7 +1100,8 @@ let animatoBootStage = "loading Three.js modules";
     loading.classList.add("done");
 
 
-    // Blender-style workspace switcher and functional feature panels.
+    animatoBootStage = "wiring editor controls";
+    // Focused editor workflows and functional feature panels.
     const modeSidebar = $("#workspaceSidebar");
     const propertyHost = $("#propertyContent");
     const defaultPropertyMarkup = propertyHost.innerHTML;
@@ -2257,6 +2258,7 @@ let animatoBootStage = "loading Three.js modules";
     renderSequence();
     updateTimeUI();
     $("#viewportLoading").classList.add("done");
+    animatoBootStage = "ready";
   } catch (error) {
     console.error("Animato startup failed at: " + animatoBootStage, error);
     let webgl2 = false;
