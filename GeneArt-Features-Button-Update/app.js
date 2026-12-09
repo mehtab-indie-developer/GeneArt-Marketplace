@@ -1566,8 +1566,8 @@ function showFeatures() {
         </div>
         <div class="feature-app-actions">
           ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'animato' ? '<button class="feature-app-use" type="button" data-launch-animato>Open Studio <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
-          ${item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Download App <span aria-hidden="true">↓</span></button>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>'}
-          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'animato' ? 'Open the interactive example workspace. Test the built-in rig or upload a rigged GLB / FBX model with embedded animation clips.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
+          ${item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Download App <span aria-hidden="true">↓</span></button>' : item.id === 'animato' ? '<button class="feature-app-download" type="button" data-launch-animato-install aria-label="Open Animato app installation">Download App <span aria-hidden="true">↓</span></button>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>'}
+          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'animato' ? 'Open Animato’s install screen. Use Install Animato to add the standalone app when your browser supports installation.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
         </div>
       </section>
     </section>`;
@@ -1849,6 +1849,12 @@ function initEvents() {
     if (launchAnimato) {
       event.preventDefault();
       window.location.href = 'animato/index.html';
+      return;
+    }
+    const installAnimato = event.target.closest?.('[data-launch-animato-install]');
+    if (installAnimato) {
+      event.preventDefault();
+      window.location.href = 'animato/index.html?install=1#installAppButton';
       return;
     }
     const installConvertHub = event.target.closest?.('[data-launch-converthub-install]');
