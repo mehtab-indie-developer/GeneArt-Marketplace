@@ -798,6 +798,8 @@ const downloadBlob = (blob, filename) => {
         toast("Could not prepare the selected model package.");
         return;
       }
+      const previousModelState = $("#modelState").textContent;
+      const hadPreviousCharacter = !!activeRoot;
       $("#workspaceStatus").textContent = "Loading " + file.name + " with " + companionFiles.length + " package file(s)…";
       $("#modelState").textContent = "Loading model and companion assets…";
       loading.classList.remove("done");
@@ -857,10 +859,15 @@ const downloadBlob = (blob, filename) => {
         console.error(error);
         // Failed pending imports must not revoke assets belonging to the currently active model.
         bundle.urls.forEach(url => URL.revokeObjectURL(url));
-        $("#modelState").textContent = "Import failed";
-        $("#workspaceStatus").textContent = "Import failed";
+        $("#modelState").textContent = hadPreviousCharacter ? previousModelState : "Import failed";
+        $("#workspaceStatus").textContent = hadPreviousCharacter
+          ? "New import failed · previous character kept"
+          : "Import failed";
         loading.classList.add("done");
-        toast("Could not load this package. Check the model file and matching texture / .bin files, or re-export as FBX / glTF from Unreal.");
+        refreshPackageAnimationButton();
+        toast(hadPreviousCharacter
+          ? "Could not load the new package. Your previous character is still loaded."
+          : "Could not load this package. Check the model file and matching resources, or re-export from Unreal as FBX / glTF.");
       };
       if (extension === "fbx") {
         new FBXLoader(bundle.manager).load(bundle.modelUrl, root => onSuccess(root, root.animations || []), undefined, onError);
