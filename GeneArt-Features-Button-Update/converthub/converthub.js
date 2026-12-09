@@ -25,8 +25,11 @@ function resultMarkup(item){const u=URL.createObjectURL(item.blob);let preview='
 function buildUI(root,id,c){
  root.style.setProperty('--accent',c.accent);
  const actions=c.actions.map(a=>'<option value="'+a[0]+'">'+a[1]+'</option>').join('');
+ const visualMap={image:'image',audio:'audio',video:'video',pdf:'pdf',documents:'documents',data:'data',archives:'archives','3d-models':'models3d','2d-to-3d':'depth',vector:'vector'};
+ const visualFile=visualMap[id];
  root.innerHTML='<div class="tool-wrap"><header class="tool-top"><a class="hub-brand" href="../index.html"><span class="hub-mark">↔</span><span>GENEART <b>/ ConvertHub</b></span></a><div class="tool-top-actions"><button class="install-app-button" id="installAppButton" type="button">Install app ↓</button><a class="hub-back" href="../index.html">All tools</a></div></header><p class="install-help" id="installHelp" hidden aria-live="polite"></p>'+
  '<main class="tool-main"><div class="tool-heading"><div><div class="eyebrow">'+c.tag+'</div><h1>'+c.title+'</h1><p>'+c.desc+'</p></div><span class="tool-symbol">'+c.icon+'</span></div>'+
+ '<div class="tool-visual-preview"><img src="../visuals/'+visualFile+'.svg" alt="'+esc(c.title)+' illustrative preview" loading="lazy" decoding="async"></div>'+
  '<div class="workflow-strip"><div><b>01</b><span>Choose files</span></div><i></i><div><b>02</b><span>Choose action</span></div><i></i><div><b>03</b><span>Convert & save</span></div></div>'+
  '<section class="work-card"><div class="work-card-head"><div><span class="section-kicker">YOUR WORKSPACE</span><h2>Start a conversion</h2><p>Files are processed in this browser; they are not sent to a conversion server.</p></div><span class="step-tag">STEP 01</span></div>'+
  '<label class="file-drop" id="dropZone" for="fileInput"><span class="drop-icon">＋</span><strong>Drop files here or <u>browse your device</u></strong><small id="fileSummary">Choose a local file to begin</small><input id="fileInput" type="file" accept="'+c.accept+'" '+(c.multi?'multiple':'')+'></label>'+
