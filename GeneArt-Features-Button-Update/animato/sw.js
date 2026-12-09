@@ -1,15 +1,15 @@
 'use strict';
 
-const CACHE_NAME = 'geneart-animato-shell-v3';
+const CACHE_NAME = 'geneart-animato-shell-v4';
 const ENGINE_CACHE = CACHE_NAME + '-engines';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './animato-icon.svg',
-  './animato.css?v=20261209-viewport-recovery-02',
-  './animato.js?v=20261209-viewport-recovery-02',
-  './pwa.js?v=20261209-viewport-recovery-02',
+  './animato.css?v=20261210-refresh-control-01',
+  './animato.js?v=20261210-refresh-control-01',
+  './pwa.js?v=20261210-refresh-control-01',
   '../assets/features/cards/animato.webp'
 ];
 
