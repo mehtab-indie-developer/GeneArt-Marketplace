@@ -229,6 +229,9 @@ const downloadBlob = (blob, filename) => {
     let companionObjectURLs = [];
     let pendingModelFiles = [];
     let pendingModelCandidates = [];
+    let activePackageFiles = [];
+    let loadedModelFile = null;
+    let importedPackageAnimationFiles = new Set();
     let transferSourceRoot = null;
     let transferSourceClips = [];
     let transferMappings = [];
@@ -660,6 +663,9 @@ const downloadBlob = (blob, filename) => {
       }
       companionObjectURLs.forEach(url => URL.revokeObjectURL(url));
       companionObjectURLs = [];
+      activePackageFiles = [];
+      loadedModelFile = null;
+      importedPackageAnimationFiles = new Set();
     }
 
     function normalizeImportedRoot(root) {
@@ -800,6 +806,9 @@ const downloadBlob = (blob, filename) => {
           clearCurrentModel();
           objectURL = bundle.modelUrl;
           companionObjectURLs = bundle.urls.filter(url => url !== bundle.modelUrl);
+          activePackageFiles = companionFiles.slice();
+          loadedModelFile = file;
+          importedPackageAnimationFiles = new Set();
           let hasSkeleton = false;
           loaded.traverse(child => { if (child.isSkinnedMesh || child.skeleton) hasSkeleton = true; });
           const wrapper = normalizeImportedRoot(loaded);
@@ -827,6 +836,7 @@ const downloadBlob = (blob, filename) => {
           const packageLabel = companionFiles.length + " files linked";
           $("#modelState").textContent = (hasSkeleton ? "Rig detected" : "No rig detected") + " · " + packageLabel + " · " + importedClips.length + " clips";
           $("#workspaceStatus").textContent = "Model ready · " + packageLabel + " · " + importedClips.length + " clips";
+          refreshPackageAnimationButton();
           setCameraView("perspective");
           $("#modelReady").title = "Imported model ready";
           loading.classList.add("done");
@@ -857,6 +867,83 @@ const downloadBlob = (blob, filename) => {
       }
     }
 
+
+    function getPendingPackageAnimationFiles() {
+      return activePackageFiles.filter(file => file !== loadedModelFile &&
+        /\.(fbx|glb|gltf)$/i.test(file.name) &&
+        !importedPackageAnimationFiles.has(file));
+    }
+
+    function refreshPackageAnimationButton() {
+      const button = $("#importPackageAnimations");
+      const status = $("#packageAnimationStatus");
+      if (!button || !status) return;
+      const candidates = getPendingPackageAnimationFiles();
+      button.disabled = !uploadedModel || !candidates.length;
+      button.textContent = candidates.length
+        ? "＋ Import " + candidates.length + " companion animation file(s)"
+        : "✓ No unimported animation files";
+      status.textContent = candidates.length
+        ? "Other FBX / GLB / glTF files in this selected package can be scanned for embedded animation clips."
+        : (uploadedModel
+          ? "No additional model files remain in this package. Use Retarget & Transfer to load an animation file separately."
+          : "Load the main character first to scan companion animation files.");
+    }
+
+    async function importPackageAnimations() {
+      const files = getPendingPackageAnimationFiles();
+      if (!files.length) {
+        toast("There are no unimported companion model files in this package.");
+        return;
+      }
+      const button = $("#importPackageAnimations");
+      button.disabled = true;
+      let clipCount = 0;
+      let failedCount = 0;
+      for (let index = 0; index < files.length; index++) {
+        const file = files[index];
+        $("#packageAnimationStatus").textContent =
+          "Scanning " + (index + 1) + " / " + files.length + " · " + file.name;
+        const bundle = createModelAssetBundle(activePackageFiles, file);
+        try {
+          const clips = await new Promise((resolve, reject) => {
+            const done = (root, animations) => resolve(animations || []);
+            const fail = error => reject(error || new Error("Could not load " + file.name));
+            const ext = file.name.split(".").pop().toLowerCase();
+            if (ext === "fbx") {
+              new FBXLoader(bundle.manager).load(bundle.modelUrl, root => done(root, root.animations || []), undefined, fail);
+            } else {
+              new GLTFLoader(bundle.manager).load(bundle.modelUrl, gltf => done(gltf.scene, gltf.animations || []), undefined, fail);
+            }
+          });
+          importedPackageAnimationFiles.add(file);
+          if (clips.length) {
+            const label = file.name.replace(/\.[^.]+$/, "");
+            clips.forEach((clip, clipIndex) => {
+              const copy = clip.clone();
+              copy.name = label + " / " + (clip.name || ("Clip " + (clipIndex + 1)));
+              importedClips.push(copy);
+              clipCount++;
+            });
+          }
+        } catch (error) {
+          console.warn("Animato companion animation import failed:", file.name, error);
+          importedPackageAnimationFiles.add(file);
+          failedCount++;
+        } finally {
+          bundle.urls.forEach(url => URL.revokeObjectURL(url));
+        }
+      }
+      renderImportedClipControls();
+      if (activeWorkspace === "rig") renderWorkspacePanels();
+      refreshPackageAnimationButton();
+      $("#clipCount").textContent = importedClips.length + " CLIPS";
+      $("#workspaceStatus").textContent = "Animation scan complete · " + clipCount + " clip(s) imported";
+      toast(clipCount
+        ? "Imported " + clipCount + " animation clip(s)" + (failedCount ? " · " + failedCount + " file(s) skipped" : "") + "."
+        : "No embedded clips found in those files. Check the FBX export settings.");
+    }
+
     function restoreSampleRig() {
       clearCurrentModel();
       if (sampleRig.root.parent) sampleRig.root.parent.remove(sampleRig.root);
@@ -870,6 +957,7 @@ const downloadBlob = (blob, filename) => {
       activeAnimationClip = null;
       targetModelRoot = null;
       renderImportedClipControls();
+      refreshPackageAnimationButton();
       $("#modelName").textContent = "Sample Character";
       $("#modelState").textContent = "Built-in preview rig";
       $("#propertyModelName").textContent = "Sample Character";
@@ -1598,6 +1686,7 @@ const downloadBlob = (blob, filename) => {
       if (!file) { toast("Choose a valid FBX / GLB / glTF model first."); return; }
       loadUserModel(file, pendingModelFiles);
     });
+    $("#importPackageAnimations").addEventListener("click", importPackageAnimations);
     const dropzone = $("#dropzone");
     ["dragenter", "dragover"].forEach(type => dropzone.addEventListener(type, event => {
       event.preventDefault();
