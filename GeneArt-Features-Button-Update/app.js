@@ -55,7 +55,7 @@ const ASSETS = [
     featured: true,
     date: '2026-12-09',
     downloads: []
-  }
+  },
   {
     id: 'celestial-avatar', name: 'Celestial Avatar Concept', category: '3D Anime Models', type: '3d', price: 'Free',
     image: 'assets/previews/celestial-avatar.svg',
@@ -1326,7 +1326,7 @@ function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
   if (asset.category === 'Textures & Materials') { showMaterialAsset(asset); return; }
-  if (asset.category === '3D Models' && asset.modelViewer === 'drive-gltf') { showTest3DModelAsset(asset); return; }
+  if (asset.category === '3D Models' && asset.modelViewer === 'drive-gltf') { show3DModelAsset(asset); return; }
   const saved = state.saved.includes(asset.id);
   const platforms = asset.platforms.map(platformMarkup).join('');
   const tags = asset.tags.map(tag => `<span class="detail-tag">#${escapeHTML(tag)}</span>`).join('');
