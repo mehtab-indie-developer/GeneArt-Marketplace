@@ -1496,7 +1496,7 @@ function showFeatures() {
         <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'animato' ? 'EXAMPLE WORKSPACE' : 'NOT CONNECTED YET'}</span>
       </header>
 
-      <section class="feature-app-preview-section" aria-label="Application screenshots">
+      <section class="feature-app-preview-section" aria-label="Application workflow previews">
         <div class="feature-app-section-heading">
           <div>
             <span>01 / TOOL PREVIEWS</span>
