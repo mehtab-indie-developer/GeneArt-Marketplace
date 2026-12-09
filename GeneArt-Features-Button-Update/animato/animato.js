@@ -229,8 +229,13 @@ const downloadBlob = (blob, filename) => {
     let transferSourceClips = [];
     let transferMappings = [];
     let transferSourceURL = null;
+    let transferSourceMixer = null;
+    let transferSourceFileName = "";
+    let transferTargetPositionSnapshot = null;
+    let transferCameraSnapshot = null;
     let secondaryRoot = null;
     let secondaryMixer = null;
+    let secondaryClips = [];
     let secondaryURL = null;
     let attachedPropRoot = null;
     let attachedPropURL = null;
@@ -694,6 +699,7 @@ const downloadBlob = (blob, filename) => {
           setCameraView("perspective");
           $("#modelReady").title = "Imported model ready";
           loading.classList.add("done");
+          if (activeWorkspace === "transfer" && transferSourceRoot) setTransferComparison(true);
           if (activeWorkspace !== "live") renderWorkspacePanels();
         } catch (error) {
           clearCurrentModel();
@@ -741,6 +747,7 @@ const downloadBlob = (blob, filename) => {
       $("#workspaceStatus").textContent = "Sample rig ready";
       setAction("idle");
       setCameraView("perspective");
+      if (activeWorkspace === "transfer" && transferSourceRoot) setTransferComparison(true);
       if (activeWorkspace !== "live") renderWorkspacePanels();
     }
 
@@ -761,6 +768,7 @@ const downloadBlob = (blob, filename) => {
       controls.update();
       particles.rotation.y += delta * 0.012;
       if (secondaryMixer) secondaryMixer.update(delta);
+      if (transferSourceMixer && activeWorkspace === "transfer") transferSourceMixer.update(delta);
       if (isPlaying) {
         timelineTime += delta * speed;
         actionTime += delta;
@@ -905,7 +913,7 @@ const downloadBlob = (blob, filename) => {
           '<input id="transferSourceInput" type="file" accept=".glb,.fbx" hidden>'+
           '<div class="model-current"><span class="model-file-icon">SRC</span><span class="model-current-copy"><strong id="transferSourceName">'+safeText(transferSourceRoot?"Animation source":"No source selected")+'</strong><small id="transferSourceInfo">'+transferSourceClips.length+' animation clip(s)</small></span></div>'+
           '<label class="mode-field"><span>Source animation clip</span><select id="transferClipSelect">'+transferSourceClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(transferSourceClips.length?"hidden":"selected")+'>No clips found</option></select></label>'+
-          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="analyze-transfer">Analyze bone mapping</button></div>'+
+          '<div class="mode-actions"><button class="mode-button" data-mode-action="play-source">▶ Preview source</button><button class="mode-button" data-mode-action="stop-source">■ Stop source</button><button class="mode-button primary" data-mode-action="analyze-transfer">Analyze bone mapping</button></div>'+
           '<p class="mode-note">Target: '+safeText($("#modelName").textContent)+'. Transfer maps compatible bone animation tracks by name. A rigged target model is required.</p>',
         rig:
           '<div class="workspace-panel-title">SKELETON HIERARCHY <small id="rigNodeCount">0 BONES</small></div>'+
@@ -923,6 +931,8 @@ const downloadBlob = (blob, filename) => {
           '<label class="dropzone" for="propInput"><span class="upload-symbol">＋</span><strong>Import prop / weapon</strong><small>GLB or FBX object file</small></label><input id="propInput" type="file" accept=".glb,.fbx" hidden>'+
           '<label class="mode-field"><span>Attach to bone</span><select id="propAnchorSelect">'+(targetBoneOptions()||'<option value="">Character root</option>')+'</select></label>'+
           '<label class="mode-field"><span>Prop size · <b id="propScaleValue">1.00×</b></span><input type="range" id="propScale" min=".1" max="3" step=".05" value="1"></label>'+
+          '<div class="mode-transform-grid"><span>LOCAL POSITION</span><label>X<input id="propOffsetX" type="number" step=".01" value="0"></label><label>Y<input id="propOffsetY" type="number" step=".01" value="0"></label><label>Z<input id="propOffsetZ" type="number" step=".01" value="0"></label><span>LOCAL ROTATION · DEG</span><label>X<input id="propRotateX" type="number" step="5" value="0"></label><label>Y<input id="propRotateY" type="number" step="5" value="0"></label><label>Z<input id="propRotateZ" type="number" step="5" value="0"></label></div>'+
+          '<div class="mode-actions"><button class="mode-button" data-mode-action="reset-prop-transform">Reset prop offset</button></div>'+
           '<div class="mode-actions"><button class="mode-button primary" data-mode-action="attach-prop">Attach prop</button><button class="mode-button danger" data-mode-action="remove-prop">Remove prop</button></div>'+
           '<p class="mode-note" id="propStatus">Import a prop, choose a character bone, and attach it.</p>',
         vfx:
@@ -942,8 +952,11 @@ const downloadBlob = (blob, filename) => {
         multi:
           '<div class="workspace-panel-title">SECOND CHARACTER <small>DUAL ACTOR VIEW</small></div>'+
           '<label class="dropzone" for="secondModelInput"><span class="upload-symbol">＋</span><strong>Import second character</strong><small>GLB or FBX model</small></label><input id="secondModelInput" type="file" accept=".glb,.fbx" hidden>'+
-          '<div class="mode-actions"><button class="mode-button danger" data-mode-action="remove-secondary">Remove second character</button><button class="mode-button" data-mode-action="swap-actors">Swap actor positions</button></div>'+
-          '<p class="mode-note">'+(secondaryRoot?"Second character is loaded in the scene.":"Load a second character to stage two actors. Embedded clips can play independently.")+'</p>',
+          '<label class="mode-field"><span>Actor B animation</span><select id="secondaryClipSelect">'+secondaryClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(secondaryClips.length?"hidden":"selected")+'>No embedded clips</option></select></label>'+
+          '<label class="mode-field"><span>Playback speed · <b id="secondarySpeedValue">1.00×</b></span><input type="range" id="secondarySpeed" min=".25" max="2" step=".05" value="1" '+(secondaryClips.length?"":"disabled")+'></label>'+
+          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="play-secondary" '+(secondaryClips.length?"":"disabled")+'>▶ Play Actor B</button><button class="mode-button" data-mode-action="stop-secondary" '+(secondaryClips.length?"":"disabled")+'>■ Stop</button></div>'+
+          '<div class="mode-actions"><button class="mode-button danger" data-mode-action="remove-secondary">Remove Actor B</button><button class="mode-button" data-mode-action="swap-actors">Swap positions</button></div>'+
+          '<p class="mode-note">'+(secondaryRoot?"Actor B is loaded · "+secondaryClips.length+" animation clip(s).":"Load a second character to stage two actors. The selected embedded clip can be played independently.")+'</p>',
         export:
           '<div class="workspace-panel-title">OUTPUT TOOLS <small>LOCAL EXPORT</small></div>'+
           '<div class="mode-actions"><button class="mode-button primary" data-mode-action="export-glb">Export character GLB</button><button class="mode-button" data-mode-action="export-png">Capture PNG</button><button class="mode-button" data-mode-action="export-video">Record WebM</button><button class="mode-button" data-mode-action="export-json">Save project setup</button></div>'+
@@ -977,6 +990,7 @@ const downloadBlob = (blob, filename) => {
     }
     function switchWorkspace(mode){
       if(!modeNames[mode])return;
+      if(activeWorkspace==="transfer" && mode!=="transfer")setTransferComparison(false);
       activeWorkspace=mode;
       $$(".workspace-tab").forEach(button=>{
         const selected=button.dataset.workspace===mode;
@@ -984,6 +998,7 @@ const downloadBlob = (blob, filename) => {
         button.setAttribute("aria-current",selected?"page":"false");
       });
       renderWorkspacePanels();
+      if(mode==="transfer" && transferSourceRoot)setTransferComparison(true);
       toast(modeNames[mode]+" workspace");
     }
     function playSequenceNow(){
@@ -991,20 +1006,76 @@ const downloadBlob = (blob, filename) => {
       sequencePlaying=true;sequenceIndex=0;timelineTime=0;actionTime=0;isPlaying=true;
       setAction(sequence[0]);$("#playButton").textContent="Ⅱ";updateTimeUI();
     }
+    function setTransferComparison(enabled){
+      const frame=$("#viewportFrame");
+      const labels=$("#viewportRoleLabels");
+      if(enabled && transferSourceRoot && activeRoot){
+        if(!transferTargetPositionSnapshot)transferTargetPositionSnapshot=activeRoot.position.clone();
+        if(!transferCameraSnapshot)transferCameraSnapshot={
+          position:camera.position.clone(),target:controls.target.clone(),fov:camera.fov
+        };
+        transferSourceRoot.visible=true;
+        transferSourceRoot.position.x=-1.45;
+        activeRoot.position.x=1.45;
+        camera.position.set(0,2.9,9.2);
+        controls.target.set(0,1.25,0);
+        camera.fov=42;camera.updateProjectionMatrix();controls.update();
+        frame.classList.add("is-transfer-comparison");
+        if(labels)labels.hidden=false;
+      }else{
+        if(transferSourceRoot)transferSourceRoot.visible=false;
+        if(transferTargetPositionSnapshot && activeRoot)activeRoot.position.copy(transferTargetPositionSnapshot);
+        transferTargetPositionSnapshot=null;
+        if(transferCameraSnapshot){
+          camera.position.copy(transferCameraSnapshot.position);
+          controls.target.copy(transferCameraSnapshot.target);
+          camera.fov=transferCameraSnapshot.fov;
+          camera.updateProjectionMatrix();controls.update();
+        }
+        transferCameraSnapshot=null;
+        frame.classList.remove("is-transfer-comparison");
+        if(labels)labels.hidden=true;
+      }
+    }
+    function playTransferSourceClip(){
+      if(!transferSourceMixer || !transferSourceClips.length){toast("The source file has no embedded animation clips.");return;}
+      const clip=transferSourceClips[Number($("#transferClipSelect")?.value||0)];
+      if(!clip){toast("Choose a source animation clip first.");return;}
+      transferSourceMixer.stopAllAction();
+      const action=transferSourceMixer.clipAction(clip);action.reset();action.enabled=true;
+      action.setLoop(THREE.LoopRepeat,Infinity);action.play();
+      toast("Previewing source animation: "+clip.name+".");
+    }
+    function stopTransferSourceClip(){
+      if(transferSourceMixer)transferSourceMixer.stopAllAction();
+      toast("Source animation preview stopped.");
+    }
     function loadTransferSource(file){
       if(!file)return;
       const ext=file.name.split(".").pop().toLowerCase();
       if(!["glb","fbx"].includes(ext)){toast("Choose an animated GLB or FBX file.");return;}
+      if(transferSourceRoot)scene.remove(transferSourceRoot);
+      if(transferSourceMixer)transferSourceMixer.stopAllAction();
+      transferSourceMixer=null;transferSourceRoot=null;transferSourceClips=[];transferMappings=[];
       if(transferSourceURL)URL.revokeObjectURL(transferSourceURL);
-      transferSourceURL=URL.createObjectURL(file);
+      transferSourceURL=URL.createObjectURL(file);transferSourceFileName=file.name;
+      $("#workspaceStatus").textContent="Loading source animation…";
       const done=(root,clips)=>{
-        transferSourceRoot=root;transferSourceClips=clips||[];
+        transferSourceClips=clips||[];
+        transferSourceRoot=normalizeImportedRoot(root);
+        transferSourceRoot.name="Animation Source";
+        transferSourceRoot.position.x=-1.45;
+        scene.add(transferSourceRoot);
+        transferSourceMixer=transferSourceClips.length?new THREE.AnimationMixer(root):null;
         $("#transferSourceName").textContent=file.name;
-        $("#transferSourceInfo").textContent=collectBones(root).length+" bones · "+transferSourceClips.length+" clip(s)";
+        $("#transferSourceInfo").textContent=collectBones(transferSourceRoot).length+" bones · "+transferSourceClips.length+" clip(s)";
         $("#transferClipSelect").innerHTML=transferSourceClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")||'<option value="">No animation clips found</option>';
-        renderTransferMappings();toast("Source animation loaded.");
+        if(activeWorkspace==="transfer")setTransferComparison(true);
+        renderTransferMappings();
+        $("#workspaceStatus").textContent=transferSourceClips.length?"Source character ready · "+transferSourceClips.length+" clips":"Source character loaded · no clips";
+        toast("Source character loaded into comparison view.");
       };
-      const fail=error=>{console.error(error);toast("Could not read the source animation file.");};
+      const fail=error=>{console.error(error);if(transferSourceURL)URL.revokeObjectURL(transferSourceURL);transferSourceURL=null;$("#workspaceStatus").textContent="Source import failed";toast("Could not read the source file. Check that it is a valid GLB or FBX.");};
       if(ext==="fbx")new FBXLoader().load(transferSourceURL,root=>done(root,root.animations||[]),undefined,fail);
       else new GLTFLoader().load(transferSourceURL,gltf=>done(gltf.scene,gltf.animations||[]),undefined,fail);
     }
@@ -1067,9 +1138,9 @@ const downloadBlob = (blob, filename) => {
       removeSecondaryModel();secondaryURL=URL.createObjectURL(file);
       const done=(root,clips)=>{
         const wrapper=normalizeImportedRoot(root);wrapper.position.x=1.5;
-        secondaryRoot=wrapper;scene.add(secondaryRoot);
-        secondaryMixer=clips.length?new THREE.AnimationMixer(root):null;
-        if(secondaryMixer&&clips[0])secondaryMixer.clipAction(clips[0]).play();
+        secondaryRoot=wrapper;scene.add(secondaryRoot);secondaryClips=clips||[];
+        secondaryMixer=secondaryClips.length?new THREE.AnimationMixer(root):null;
+        if(secondaryMixer&&secondaryClips[0])secondaryMixer.clipAction(secondaryClips[0]).play();
         $("#workspaceStatus").textContent="Two characters in scene";
         if(activeWorkspace==="multi")renderWorkspacePanels();toast("Second character added.");
       };
@@ -1077,9 +1148,22 @@ const downloadBlob = (blob, filename) => {
       if(ext==="fbx")new FBXLoader().load(secondaryURL,root=>done(root,root.animations||[]),undefined,fail);
       else new GLTFLoader().load(secondaryURL,gltf=>done(gltf.scene,gltf.animations||[]),undefined,fail);
     }
+    function playSecondaryAnimation(){
+      if(!secondaryMixer||!secondaryClips.length){toast("Actor B has no embedded animation clips.");return;}
+      const clip=secondaryClips[Number($("#secondaryClipSelect")?.value||0)];
+      if(!clip){toast("Choose an Actor B animation clip.");return;}
+      secondaryMixer.stopAllAction();
+      const action=secondaryMixer.clipAction(clip);action.reset();action.enabled=true;
+      action.setLoop(THREE.LoopRepeat,Infinity);action.timeScale=Number($("#secondarySpeed")?.value||1);action.play();
+      toast("Actor B playing: "+clip.name+".");
+    }
+    function stopSecondaryAnimation(){
+      if(secondaryMixer)secondaryMixer.stopAllAction();
+      toast("Actor B animation stopped.");
+    }
     function removeSecondaryModel(){
       if(secondaryRoot)scene.remove(secondaryRoot);secondaryRoot=null;
-      if(secondaryMixer)secondaryMixer.stopAllAction();secondaryMixer=null;
+      if(secondaryMixer)secondaryMixer.stopAllAction();secondaryMixer=null;secondaryClips=[];
       if(secondaryURL)URL.revokeObjectURL(secondaryURL);secondaryURL=null;
       if(activeWorkspace==="multi")renderWorkspacePanels();
     }
@@ -1098,14 +1182,21 @@ const downloadBlob = (blob, filename) => {
       if(ext==="fbx")new FBXLoader().load(attachedPropURL,root=>done(root),undefined,fail);
       else new GLTFLoader().load(attachedPropURL,gltf=>done(gltf.scene),undefined,fail);
     }
+    function updateAttachedPropTransform(){
+      if(!attachedPropRoot)return;
+      const number=id=>Number($("#"+id)?.value||0);
+      attachedPropRoot.position.set(number("propOffsetX"),number("propOffsetY"),number("propOffsetZ"));
+      const radians=Math.PI/180;
+      attachedPropRoot.rotation.set(number("propRotateX")*radians,number("propRotateY")*radians,number("propRotateZ")*radians);
+      attachedPropRoot.scale.setScalar(Number($("#propScale")?.value||1)*.35);
+    }
     function attachProp(){
       if(!attachedPropRoot){toast("Import a prop first.");return;}
       const anchorName=$("#propAnchorSelect")?.value||"";let anchor=activeRoot;
       if(anchorName&&targetModelRoot)targetModelRoot.traverse(node=>{if(node.isBone&&node.name===anchorName)anchor=node;});
       if(attachedPropRoot.parent)attachedPropRoot.parent.remove(attachedPropRoot);
       anchor.add(attachedPropRoot);attachedPropAnchor=anchor.name||"Character root";
-      attachedPropRoot.position.set(0,0,0);attachedPropRoot.rotation.set(0,0,0);
-      attachedPropRoot.scale.setScalar(Number($("#propScale")?.value||1)*.35);
+      updateAttachedPropTransform();
       if($("#attachedPropAnchorName"))$("#attachedPropAnchorName").textContent=attachedPropAnchor;
       toast("Prop attached to "+attachedPropAnchor+".");
     }
@@ -1149,6 +1240,8 @@ const downloadBlob = (blob, filename) => {
         case "play-sequence":playSequenceNow();break;
         case "clear-sequence":sequence=[];sequencePlaying=false;sequenceIndex=-1;timelineTime=0;renderSequence();renderWorkspacePanels();toast("Sequence cleared.");break;
         case "stop-playback":$("#stopButton").click();break;
+        case "play-source":playTransferSourceClip();break;
+        case "stop-source":stopTransferSourceClip();break;
         case "analyze-transfer":renderTransferMappings();toast("Bone mapping analyzed.");break;
         case "auto-map":transferMappings=[];renderTransferMappings();toast("Automatic bone mapping refreshed.");break;
         case "apply-transfer":applyAnimationTransfer();break;
@@ -1170,6 +1263,7 @@ const downloadBlob = (blob, filename) => {
         case "face-blink":setFacePreset("blink");break;
         case "attach-prop":attachProp();break;
         case "remove-prop":removeProp();break;
+        case "reset-prop-transform":["propOffsetX","propOffsetY","propOffsetZ","propRotateX","propRotateY","propRotateZ"].forEach(id=>{if($("#"+id))$("#"+id).value="0";});updateAttachedPropTransform();toast("Prop transform reset.");break;
         case "vfx-burst":
           particles.visible=true;particles.material.opacity=.95;particles.scale.setScalar(2.3);
           setTimeout(()=>{particles.scale.setScalar(Number($("#vfxScale")?.value||1));particles.material.opacity=Number($("#vfxIntensity")?.value||.43);},850);
@@ -1189,6 +1283,8 @@ const downloadBlob = (blob, filename) => {
         }
         case "focus-character":controls.target.set(0,1.2,0);controls.update();setCameraView("perspective");break;
         case "reset-camera":setCameraView("perspective");camera.fov=39;camera.updateProjectionMatrix();if($("#cameraFov"))$("#cameraFov").value="39";break;
+        case "play-secondary":playSecondaryAnimation();break;
+        case "stop-secondary":stopSecondaryAnimation();break;
         case "remove-secondary":removeSecondaryModel();toast("Second character removed.");break;
         case "swap-actors":
           if(!secondaryRoot){toast("Load a second character first.");break;}
@@ -1245,9 +1341,11 @@ const downloadBlob = (blob, filename) => {
     modeSidebar.addEventListener("input",event=>{
       if(event.target.id==="boneSearch")renderRigSidebar();
       if(event.target.id==="segmentDuration"){segmentDuration=Number(event.target.value);$("#segmentDurationValue").textContent=segmentDuration.toFixed(1)+"s";const stats=modeSidebar.querySelectorAll(".mode-stat strong");if(stats[1])stats[1].textContent=(sequence.length*segmentDuration).toFixed(1)+"s";updateTimeUI();}
-      if(event.target.id==="propScale")$("#propScaleValue").textContent=Number(event.target.value).toFixed(2)+"×";
+      if(event.target.id==="propScale"){$("#propScaleValue").textContent=Number(event.target.value).toFixed(2)+"×";if(attachedPropRoot)updateAttachedPropTransform();}
+      if(["propOffsetX","propOffsetY","propOffsetZ","propRotateX","propRotateY","propRotateZ"].includes(event.target.id))updateAttachedPropTransform();
       if(event.target.id==="vfxIntensity"){particles.material.opacity=Number(event.target.value);$("#vfxIntensityValue").textContent=Number(event.target.value).toFixed(2);}
       if(event.target.id==="vfxScale"){$("#vfxScaleValue").textContent=Number(event.target.value).toFixed(2)+"×";particles.scale.setScalar(Number(event.target.value));}
+      if(event.target.id==="secondarySpeed"){const value=Number(event.target.value);if(secondaryMixer)secondaryMixer.timeScale=value;$("#secondarySpeedValue").textContent=value.toFixed(2)+"×";}
       if(event.target.id==="cameraFov"){camera.fov=Number(event.target.value);camera.updateProjectionMatrix();$("#cameraFovValue").textContent=camera.fov+"°";$("#cameraFovReadout").textContent=camera.fov+"°";}
       if(event.target.matches("[data-morph-index]")){
         const item=findMorphTargets().find(entry=>entry.index===Number(event.target.dataset.morphIndex)&&entry.name===event.target.dataset.morphName);
