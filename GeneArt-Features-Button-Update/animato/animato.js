@@ -677,16 +677,26 @@ let animatoBootStage = "loading Three.js modules";
       updateTimeUI();toast("Playing imported clip: "+clip.name+".");
     }
     function setImportedModelInfo(file, clips, hasSkeleton) {
-      $("#modelName").textContent = file.name;
-      $("#propertyModelName").textContent = file.name;
-      $("#modelState").textContent = clips.length ? "Rig + " + clips.length + " animation clip(s)" : "Model loaded · no embedded clips";
-      $("#propertyModelType").textContent = "Imported 3D model";
-      $("#skeletonValue").textContent = hasSkeleton ? "RIG DETECTED" : "NO RIG FOUND";
-      $("#skeletonValue").className = hasSkeleton ? "good-value" : "";
-      $("#clipCount").textContent = clips.length + " CLIPS";
-      $("#fileFormat").textContent = file.name.toLowerCase().endsWith(".fbx") ? "FBX" : "GLB";
-      $("#modelReady").style.color = "#6cd5ad";
-      $("#workspaceStatus").textContent = clips.length ? "Model ready · " + clips.length + " clips" : "Model ready · no motion clips";
+      const modelName=$("#modelName");
+      const modelState=$("#modelState");
+      const propertyModelName=$("#propertyModelName");
+      const propertyModelType=$("#propertyModelType");
+      const skeletonValue=$("#skeletonValue");
+      const clipCount=$("#clipCount");
+      const fileFormat=$("#fileFormat");
+      const modelReady=$("#modelReady");
+      if(modelName)modelName.textContent=file.name;
+      if(modelState)modelState.textContent=clips.length?"Rig + "+clips.length+" animation clip(s)":"Model loaded · no embedded clips";
+      if(propertyModelName)propertyModelName.textContent=file.name;
+      if(propertyModelType)propertyModelType.textContent="Imported 3D model";
+      if(skeletonValue){
+        skeletonValue.textContent=hasSkeleton?"RIG DETECTED":"NO RIG FOUND";
+        skeletonValue.className=hasSkeleton?"good-value":"";
+      }
+      if(clipCount)clipCount.textContent=clips.length+" CLIPS";
+      if(fileFormat)fileFormat.textContent=file.name.toLowerCase().endsWith(".fbx")?"FBX":file.name.toLowerCase().endsWith(".gltf")?"GLTF":"GLB";
+      if(modelReady)modelReady.style.color="#6cd5ad";
+      $("#workspaceStatus").textContent=clips.length?"Model ready · "+clips.length+" clips":"Model ready · no motion clips";
     }
 
     function clearCurrentModel() {
@@ -887,7 +897,7 @@ let animatoBootStage = "loading Three.js modules";
           $("#modelReady").title = "Imported model ready";
           loading.classList.add("done");
           if (activeWorkspace === "transfer" && transferSourceRoot) setTransferComparison(true);
-          if (activeWorkspace !== "live") renderWorkspacePanels();
+          renderWorkspacePanels();
           toast("Loaded " + file.name + " with " + companionFiles.length + " package file(s).");
         } catch (error) {
           clearCurrentModel();
@@ -1009,19 +1019,18 @@ let animatoBootStage = "loading Three.js modules";
       targetModelRoot = null;
       renderImportedClipControls();
       refreshPackageAnimationButton();
-      $("#modelName").textContent = "Sample Character";
-      $("#modelState").textContent = "Built-in preview rig";
-      $("#propertyModelName").textContent = "Sample Character";
-      $("#propertyModelType").textContent = "Procedural demo rig";
-      $("#skeletonValue").textContent = "DEMO RIG";
-      $("#skeletonValue").className = "good-value";
-      $("#clipCount").textContent = "08 DEMO";
-      $("#fileFormat").textContent = "INTERNAL";
-      $("#workspaceStatus").textContent = "Sample rig ready";
+      if($("#modelName"))$("#modelName").textContent="Sample Character";
+      if($("#modelState"))$("#modelState").textContent="Built-in preview rig";
+      if($("#propertyModelName"))$("#propertyModelName").textContent="Sample Character";
+      if($("#propertyModelType"))$("#propertyModelType").textContent="Procedural demo rig";
+      if($("#skeletonValue")){$("#skeletonValue").textContent="DEMO RIG";$("#skeletonValue").className="good-value";}
+      if($("#clipCount"))$("#clipCount").textContent="08 DEMO";
+      if($("#fileFormat"))$("#fileFormat").textContent="INTERNAL";
+      if($("#workspaceStatus"))$("#workspaceStatus").textContent="Sample rig ready";
       setAction("idle");
       setCameraView("perspective");
       if (activeWorkspace === "transfer" && transferSourceRoot) setTransferComparison(true);
-      if (activeWorkspace !== "live") renderWorkspacePanels();
+      renderWorkspacePanels();
     }
 
     function toggleWireframe() {
