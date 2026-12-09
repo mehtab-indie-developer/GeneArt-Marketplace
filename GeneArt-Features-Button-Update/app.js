@@ -1935,6 +1935,11 @@ function initHeroShowcase() {
 }
 
 function initEvents() {
+  const pageRefreshButton = document.getElementById('pageRefreshButton');
+  if (pageRefreshButton) {
+    pageRefreshButton.addEventListener('click', () => window.location.reload());
+  }
+
   document.addEventListener('click', event => {
     const launchAnimato = event.target.closest?.('[data-launch-animato]');
     if (launchAnimato) {
