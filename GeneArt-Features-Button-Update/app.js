@@ -393,7 +393,7 @@ function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const priceClass = asset.price === 'Free' ? 'free' : '';
   const previewContent = asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
-    ? `<div class="ga-model-card-art" aria-label="3D model preview card"><span class="ga-model-card-orbit"></span><span class="ga-model-card-object"><i></i><b></b><em></em></span><small>3D MODEL / OPEN VIEWER</small></div>`
+    ? `<div class="ga-model-card-art ga-model-card-poster" aria-label="3D model image preview"><img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" loading="eager" onerror="this.style.opacity='.18';this.alt='Preview unavailable'"><small>3D MODEL / OPEN VIEWER</small></div>`
     : `<img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" loading="lazy" onerror="this.style.opacity='.18';this.alt='Preview unavailable'">`;
   return `<article class="asset-card">
     <a class="asset-card-link" href="#asset-${escapeHTML(asset.id)}" data-open-asset="${escapeHTML(asset.id)}" aria-label="Open ${escapeHTML(asset.name)} details">
@@ -976,7 +976,7 @@ function init3DModelViewer(asset) {
   if (!stage || !canvas || !page) return;
 
   let THREE = window.THREE || null;
-  let renderer = null, scene = null, camera = null, modelRoot = null;
+  let renderer = null, scene = null, camera = null, modelRoot = null, nativeViewer = null;
   let mixer = null, clock = null, resizeObserver = null, animationFrame = 0;
   let dragging = false, lastX = 0, lastY = 0, autoRotate = true, disposed = false;
   let fitDistance = 6, modelSize = 2;
@@ -1081,6 +1081,14 @@ function init3DModelViewer(asset) {
   };
 
   const zoomBy = factor => {
+    if (nativeViewer) {
+      const orbit = nativeViewer.getCameraOrbit ? nativeViewer.getCameraOrbit() : null;
+      if (orbit) {
+        const radius = Math.max(0.5, Math.min(100, orbit.radius * factor));
+        nativeViewer.cameraOrbit = orbit.theta + 'rad ' + orbit.phi + 'rad ' + radius + 'm';
+      }
+      return;
+    }
     if (!camera || !THREE) return;
     const target = new THREE.Vector3(0, 0, 0);
     const direction = camera.position.clone().sub(target).normalize();
@@ -1103,17 +1111,14 @@ function init3DModelViewer(asset) {
       const loadModelFile = async modelUrl => {
         const absoluteModelUrl = new URL(modelUrl, document.baseURI).href;
         const sourceIsUSDZ = absoluteModelUrl.toLowerCase().split('?')[0].endsWith('.usdz');
-        const loaderFile = sourceIsUSDZ ? 'USDLoader.js' : 'GLTFLoader.js';
         const LoaderClassName = sourceIsUSDZ ? 'USDLoader' : 'GLTFLoader';
         let LoaderModule;
         try {
-          LoaderModule = await import('https://cdn.jsdelivr.net/npm/three@0.183.0/examples/jsm/loaders/' + loaderFile);
-        } catch (firstLoaderError) {
-          try {
-            LoaderModule = await import('https://unpkg.com/three@0.183.0/examples/jsm/loaders/' + loaderFile);
-          } catch (secondLoaderError) {
-            throw new Error(LoaderClassName + ' could not load from either CDN: ' + (secondLoaderError?.message || firstLoaderError?.message || 'module unavailable'));
-          }
+          LoaderModule = sourceIsUSDZ
+            ? await import('three/addons/loaders/USDLoader.js')
+            : await import('three/addons/loaders/GLTFLoader.js');
+        } catch (loaderError) {
+          throw new Error(LoaderClassName + ' could not load from the configured Three.js import map: ' + (loaderError?.message || 'module unavailable'));
         }
         const ActiveLoader = LoaderModule && LoaderModule[LoaderClassName];
         if (!ActiveLoader) throw new Error(LoaderClassName + ' is unavailable.');
@@ -1256,13 +1261,57 @@ function init3DModelViewer(asset) {
       if (status) status.textContent = primaryLoadError ? 'USDZ BACKUP READY' : (isUSDZModel ? 'USDZ MODEL READY' : 'glTF MODEL READY');
       animate();
     } catch (error) {
-      console.error('GeneArt 3D model load failed:', error);
-      if (loading) {
-        const reason = error && error.message ? error.message : String(error || 'Unknown error');
-        loading.textContent = 'MODEL LOAD FAILED · ' + reason.slice(0, 190);
-        loading.classList.add('is-error');
+      console.error('GeneArt Three.js model preview failed; switching to native model-viewer:', error);
+      try {
+        if (!stage.isConnected || !page.isConnected) return;
+        if (loading) {
+          loading.textContent = 'SWITCHING 3D VIEWER…';
+          loading.classList.remove('is-error', 'is-hidden');
+        }
+        await import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js');
+        await customElements.whenDefined('model-viewer');
+        if (!stage.isConnected || !page.isConnected) return;
+
+        nativeViewer = document.createElement('model-viewer');
+        nativeViewer.setAttribute('src', new URL(asset.modelViewerUrl, document.baseURI).href);
+        nativeViewer.setAttribute('alt', asset.name || 'GeneArt 3D model');
+        nativeViewer.setAttribute('camera-controls', '');
+        nativeViewer.setAttribute('auto-rotate', '');
+        nativeViewer.setAttribute('autoplay', '');
+        nativeViewer.setAttribute('animation-name', 'Armature|Idle');
+        nativeViewer.setAttribute('shadow-intensity', '1');
+        nativeViewer.setAttribute('exposure', '1.15');
+        nativeViewer.setAttribute('interaction-prompt', 'none');
+        nativeViewer.style.cssText = 'position:absolute;inset:0;z-index:1;width:100%;height:100%;background:transparent;--poster-color:transparent;';
+        nativeViewer.addEventListener('load', () => {
+          if (loading) loading.classList.add('is-hidden');
+          if (status) status.textContent = '3D MODEL READY · COMPATIBILITY VIEWER';
+        }, { once: true });
+        nativeViewer.addEventListener('error', event => {
+          console.error('GeneArt model-viewer fallback failed:', event);
+          if (loading) {
+            loading.textContent = 'MODEL FILE COULD NOT BE RENDERED · CHECK THE MODEL FILE URL';
+            loading.classList.add('is-error');
+          }
+          if (status) status.textContent = 'MODEL FILE ERROR';
+        }, { once: true });
+        canvas.style.display = 'none';
+        canvas.insertAdjacentElement('afterend', nativeViewer);
+        nativeViewer.addEventListener('progress', event => {
+          if (loading && !loading.classList.contains('is-hidden')) {
+            const progress = Math.round((event.detail?.totalProgress || 0) * 100);
+            loading.textContent = 'LOADING MODEL… ' + progress + '%';
+          }
+        });
+      } catch (fallbackError) {
+        console.error('GeneArt native model-viewer fallback failed:', fallbackError);
+        if (loading) {
+          const reason = fallbackError && fallbackError.message ? fallbackError.message : String(fallbackError || 'Unknown error');
+          loading.textContent = 'MODEL PREVIEW UNAVAILABLE · ' + reason.slice(0, 150);
+          loading.classList.add('is-error');
+        }
+        if (status) status.textContent = 'MODEL PREVIEW UNAVAILABLE';
       }
-      if (status) status.textContent = 'MODEL LOAD FAILED';
     }
   };
 
@@ -1284,6 +1333,10 @@ function init3DModelViewer(asset) {
         autoRotate = !autoRotate;
         control.classList.toggle('is-active', autoRotate);
         control.setAttribute('aria-pressed', String(autoRotate));
+        if (nativeViewer) {
+          if (autoRotate) nativeViewer.setAttribute('auto-rotate', '');
+          else nativeViewer.removeAttribute('auto-rotate');
+        }
       } else if (action === 'zoom-in') {
         zoomBy(0.84);
       } else if (action === 'zoom-out') {
