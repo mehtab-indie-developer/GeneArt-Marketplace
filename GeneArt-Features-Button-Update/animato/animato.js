@@ -1177,7 +1177,11 @@ const downloadBlob = (blob, filename) => {
       };
       propertyHost.innerHTML=inspector[mode]||"";
       if(mode==="transfer")renderTransferMappings();
-      if(mode==="live")updateCaptureReadouts();
+      if(mode==="live"){
+        if(cameraCapture.recording)setCaptureStatus("Recording body motion","Move through the action smoothly. Select Finish capture to create an animation clip.","RECORDING");
+        else if(cameraCapture.stream)setCaptureStatus("Camera and pose tracker active","Camera remains connected. Calibrate or start another recording when ready.",cameraCapture.lastLandmarks?"POSE TRACKED":"CAMERA ON");
+        updateCaptureReadouts();
+      }
     }
     function switchWorkspace(mode){
       if(!modeNames[mode])return;
