@@ -273,15 +273,35 @@ const downloadBlob = (blob, filename) => {
     scene.add(activeRoot);
 
     function resize() {
-      const width = Math.max(1, viewport.clientWidth);
-      const height = Math.max(1, viewport.clientHeight);
+      const frame = $("#viewportFrame");
+      const rect = frame ? frame.getBoundingClientRect() : viewport.getBoundingClientRect();
+      const width = Math.floor(rect.width || viewport.clientWidth);
+      const height = Math.floor(rect.height || viewport.clientHeight);
+      if (width < 2 || height < 2) return;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
     }
-    resize();
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(viewport);
+    const resizeObserver = new ResizeObserver(() => resize());
+    resizeObserver.observe($("#viewportFrame"));
+    window.addEventListener("resize", resize, { passive:true });
+    requestAnimationFrame(() => {
+      resize();
+      renderer.render(scene, camera);
+    });
+    const workspaceShell = $(".studio-shell");
+    const maximizeViewportButton = $("#maximizeViewport");
+    maximizeViewportButton.addEventListener("click", () => {
+      const expanded = workspaceShell.classList.toggle("viewport-maximized");
+      maximizeViewportButton.setAttribute("aria-pressed", String(expanded));
+      maximizeViewportButton.textContent = expanded ? "⛶ Restore Layout" : "⛶ Expand Viewport";
+      maximizeViewportButton.title = expanded ? "Restore the editor panels" : "Expand the 3D viewport";
+      requestAnimationFrame(() => {
+        resize();
+        controls.update();
+        renderer.render(scene, camera);
+      });
+    });
 
     function setCameraView(view) {
       const target = new THREE.Vector3(0, 1.22, 0);
@@ -2212,6 +2232,7 @@ const downloadBlob = (blob, filename) => {
       if (cameraCapture.raf) cancelAnimationFrame(cameraCapture.raf);
       if (cameraCapture.stream) cameraCapture.stream.getTracks().forEach(track => track.stop());
       resizeObserver.disconnect();
+      window.removeEventListener("resize", resize);
     });
     $("#modelInput").addEventListener("click", () => { $("#modelInput").value = ""; });
     setAction("idle");
