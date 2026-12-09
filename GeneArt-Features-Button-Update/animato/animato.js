@@ -46,10 +46,20 @@ const downloadBlob = (blob, filename) => {
     const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 100);
     camera.position.set(4.1, 3.15, 6.1);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    let renderer;
+    let rendererInitError = null;
+    const rendererOptions = [
+      { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: false },
+      { antialias: false, alpha: false, preserveDrawingBuffer: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: false },
+      { antialias: false, alpha: false, preserveDrawingBuffer: false }
+    ];
+    for (const options of rendererOptions) {
+      try { renderer = new THREE.WebGLRenderer(options); break; }
+      catch (error) { rendererInitError = error; }
+    }
+    if (!renderer) throw new Error("WebGL context creation failed. " + (rendererInitError?.message || "No compatible graphics context was provided."));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.15));
+    renderer.shadowMap.enabled = false;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
@@ -65,14 +75,14 @@ const downloadBlob = (blob, filename) => {
     controls.maxPolarAngle = Math.PI * 0.49;
     controls.update();
     const transformControls = new TransformControls(camera, renderer.domElement);
-    scene.add(transformControls.getHelper());
+    scene.add(typeof transformControls.getHelper === "function" ? transformControls.getHelper() : transformControls);
     transformControls.addEventListener("dragging-changed", event => { controls.enabled = !event.value; });
     let selectedSceneObject = null;
 
     scene.add(new THREE.HemisphereLight(0xd6d9df, 0x44464b, 1.8));
     const keyLight = new THREE.DirectionalLight(0xfff3e4, 3.25);
     keyLight.position.set(4, 7, 4);
-    keyLight.castShadow = true;
+    keyLight.castShadow = false;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.left = -5;
     keyLight.shadow.camera.right = 5;
