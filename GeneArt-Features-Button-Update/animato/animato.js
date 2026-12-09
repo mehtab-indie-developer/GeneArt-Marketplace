@@ -226,6 +226,9 @@ const downloadBlob = (blob, filename) => {
     let importedClips = [];
     let targetModelRoot = null;
     let objectURL = null;
+    let companionObjectURLs = [];
+    let pendingModelFiles = [];
+    let pendingModelCandidates = [];
     let transferSourceRoot = null;
     let transferSourceClips = [];
     let transferMappings = [];
@@ -655,6 +658,8 @@ const downloadBlob = (blob, filename) => {
         URL.revokeObjectURL(objectURL);
         objectURL = null;
       }
+      companionObjectURLs.forEach(url => URL.revokeObjectURL(url));
+      companionObjectURLs = [];
     }
 
     function normalizeImportedRoot(root) {
@@ -688,18 +693,108 @@ const downloadBlob = (blob, filename) => {
       return wrapper;
     }
 
-    function loadUserModel(file) {
-      if (!file) return;
-      const extension = file.name.split(".").pop().toLowerCase();
-      if (extension !== "glb" && extension !== "fbx") {
-        toast("This preview accepts GLB and FBX files.");
+    function assetPathKey(value) {
+      let path = String(value || "").replace(/\\/g, "/").split(/[?#]/)[0];
+      try { path = decodeURIComponent(path); } catch {}
+      return path.replace(/^(\.\/)+/, "").replace(/^\/+/, "").toLowerCase();
+    }
+
+    function createModelAssetBundle(files, mainFile) {
+      const exact = new Map();
+      const basename = new Map();
+      const urls = [];
+      const urlByFile = new Map();
+      for (const file of files) {
+        const url = URL.createObjectURL(file);
+        urls.push(url);
+        urlByFile.set(file, url);
+        const relative = assetPathKey(file.webkitRelativePath || file.name);
+        exact.set(relative, url);
+        const base = relative.split("/").pop();
+        if (!basename.has(base)) basename.set(base, []);
+        basename.get(base).push(url);
+      }
+      const manager = new THREE.LoadingManager();
+      manager.setURLModifier(requested => {
+        if (!requested || /^(blob:|data:|https?:)/i.test(requested)) return requested;
+        const key = assetPathKey(requested);
+        if (exact.has(key)) return exact.get(key);
+        const suffixMatch = [...exact.entries()].find(([path]) => key.endsWith("/" + path) || path.endsWith("/" + key));
+        if (suffixMatch) return suffixMatch[1];
+        const candidates = basename.get(key.split("/").pop()) || [];
+        return candidates.length ? candidates[0] : requested;
+      });
+      return { manager, modelUrl: urlByFile.get(mainFile), urls };
+    }
+
+    function formatBytes(bytes) {
+      if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
+      const units = ["B", "KB", "MB", "GB"];
+      const index = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+      return (bytes / Math.pow(1024, index)).toFixed(index ? 1 : 0) + " " + units[index];
+    }
+
+    function handleModelPackage(fileList) {
+      const files = Array.from(fileList || []).filter(file => file && file.name && file.size >= 0);
+      if (!files.length) return;
+      pendingModelFiles = files;
+      pendingModelCandidates = files.filter(file => /\.(glb|gltf|fbx)$/i.test(file.name));
+      const panel = $("#modelPackagePanel");
+      const selector = $("#packageModelSelect");
+      const loadButton = $("#loadPackageModel");
+      const title = $("#modelPackageTitle");
+      const summary = $("#modelPackageSummary");
+      const textures = files.filter(file => /\.(png|jpe?g|webp|tga|bmp)$/i.test(file.name)).length;
+      const binaries = files.filter(file => /\.bin$/i.test(file.name)).length;
+      const unrealNative = files.filter(file => /\.(uasset|umap|uexp|ubulk)$/i.test(file.name)).length;
+      if (!pendingModelCandidates.length) {
+        panel.hidden = true;
+        const message = unrealNative
+          ? "This folder contains Unreal Editor assets (.uasset/.umap). Export the character as FBX or glTF/GLB from Unreal first, then select that export folder with its textures."
+          : "No supported character model found. Choose a .fbx, .glb or .gltf file, optionally with its texture and .bin files.";
+        $("#modelState").textContent = "No browser-ready model found";
+        $("#workspaceStatus").textContent = "Model package needs an FBX / glTF export";
+        toast(message);
         return;
       }
-      $("#workspaceStatus").textContent = "Loading " + file.name + "…";
-      $("#modelState").textContent = "Loading model…";
+      selector.innerHTML = pendingModelCandidates.map((file, index) => {
+        const rel = file.webkitRelativePath || file.name;
+        return '<option value="' + index + '">' + safeText(rel) + " · " + formatBytes(file.size) + "</option>";
+      }).join("");
+      const modelWord = pendingModelCandidates.length === 1 ? "model" : "models";
+      title.textContent = pendingModelCandidates.length + " " + modelWord + " detected";
+      summary.textContent = files.length + " files · " + textures + " texture files · " + binaries + " binary files · " + unrealNative + " Unreal native files. Choose the character model to load; matching companion resources will be linked automatically.";
+      panel.hidden = false;
+      loadButton.textContent = pendingModelCandidates.length === 1 ? "Load Model" : "Choose & Load Model";
+      if (pendingModelCandidates.length === 1) {
+        loadUserModel(pendingModelCandidates[0], pendingModelFiles);
+      } else {
+        $("#modelState").textContent = pendingModelCandidates.length + " models in package";
+        $("#workspaceStatus").textContent = "Choose the main character model";
+        toast("Package ready. Choose the main character FBX / GLB / glTF, then click Load Model.");
+      }
+    }
+
+    function loadUserModel(file, packageFiles = [file]) {
+      if (!file) return;
+      const extension = file.name.split(".").pop().toLowerCase();
+      if (!["glb", "gltf", "fbx"].includes(extension)) {
+        toast("Choose an FBX, GLB or glTF character model.");
+        return;
+      }
+      const companionFiles = Array.from(packageFiles || [file]);
+      const bundle = createModelAssetBundle(companionFiles, file);
+      if (!bundle.modelUrl) {
+        bundle.urls.forEach(url => URL.revokeObjectURL(url));
+        toast("Could not prepare the selected model package.");
+        return;
+      }
+      $("#workspaceStatus").textContent = "Loading " + file.name + " with " + companionFiles.length + " package file(s)…";
+      $("#modelState").textContent = "Loading model and companion assets…";
       loading.classList.remove("done");
-      const url = URL.createObjectURL(file);
-      objectURL = url;
+      objectURL = bundle.modelUrl;
+      companionObjectURLs = bundle.urls.filter(url => url !== bundle.modelUrl);
+
       const onSuccess = (loaded, clips) => {
         try {
           clearCurrentModel();
@@ -723,15 +818,19 @@ const downloadBlob = (blob, filename) => {
           setImportedModelInfo(file, importedClips, hasSkeleton);
           setAction("idle");
           if (!importedClips.length) {
-            viewportToast("Model loaded. This file has no embedded animation clips.");
+            viewportToast("Model loaded. This file has no embedded animation clips. Use Retarget & Transfer or import an animated FBX.");
           } else {
-            viewportToast("Character loaded. Choose a matching motion clip.");
+            viewportToast("Character loaded. Choose a matching motion clip or select an embedded clip below the library.");
           }
+          const packageLabel = companionFiles.length + " files linked";
+          $("#modelState").textContent = (hasSkeleton ? "Rig detected" : "No rig detected") + " · " + packageLabel + " · " + importedClips.length + " clips";
+          $("#workspaceStatus").textContent = "Model ready · " + packageLabel + " · " + importedClips.length + " clips";
           setCameraView("perspective");
           $("#modelReady").title = "Imported model ready";
           loading.classList.add("done");
           if (activeWorkspace === "transfer" && transferSourceRoot) setTransferComparison(true);
           if (activeWorkspace !== "live") renderWorkspacePanels();
+          toast("Loaded " + file.name + " with " + companionFiles.length + " package file(s).");
         } catch (error) {
           clearCurrentModel();
           console.error(error);
@@ -744,15 +843,17 @@ const downloadBlob = (blob, filename) => {
         console.error(error);
         if (objectURL) URL.revokeObjectURL(objectURL);
         objectURL = null;
+        companionObjectURLs.forEach(url => URL.revokeObjectURL(url));
+        companionObjectURLs = [];
         $("#modelState").textContent = "Import failed";
         $("#workspaceStatus").textContent = "Import failed";
         loading.classList.add("done");
-        toast("Could not load this file. Check that it is a valid GLB or FBX model.");
+        toast("Could not load this package. Check the model file and matching texture / .bin files, or re-export as FBX / glTF from Unreal.");
       };
       if (extension === "fbx") {
-        new FBXLoader().load(url, (root) => onSuccess(root, root.animations || []), undefined, onError);
+        new FBXLoader(bundle.manager).load(bundle.modelUrl, root => onSuccess(root, root.animations || []), undefined, onError);
       } else {
-        new GLTFLoader().load(url, (gltf) => onSuccess(gltf.scene, gltf.animations || []), undefined, onError);
+        new GLTFLoader(bundle.manager).load(bundle.modelUrl, gltf => onSuccess(gltf.scene, gltf.animations || []), undefined, onError);
       }
     }
 
@@ -1482,8 +1583,21 @@ const downloadBlob = (blob, filename) => {
     }));
 
 
-    // UI: model import and drag-and-drop
-    $("#modelInput").addEventListener("change", event => loadUserModel(event.target.files && event.target.files[0]));
+    // UI: model package / folder import and drag-and-drop.
+    $("#modelInput").addEventListener("change", event => {
+      handleModelPackage(event.target.files);
+      event.target.value = "";
+    });
+    $("#chooseModelFolder").addEventListener("click", () => $("#modelFolderInput").click());
+    $("#modelFolderInput").addEventListener("change", event => {
+      handleModelPackage(event.target.files);
+      event.target.value = "";
+    });
+    $("#loadPackageModel").addEventListener("click", () => {
+      const file = pendingModelCandidates[Number($("#packageModelSelect").value || 0)];
+      if (!file) { toast("Choose a valid FBX / GLB / glTF model first."); return; }
+      loadUserModel(file, pendingModelFiles);
+    });
     const dropzone = $("#dropzone");
     ["dragenter", "dragover"].forEach(type => dropzone.addEventListener(type, event => {
       event.preventDefault();
@@ -1500,12 +1614,12 @@ const downloadBlob = (blob, filename) => {
     $("#viewportFrame").addEventListener("drop", event => {
       event.preventDefault();
       $("#viewportDropHint").hidden = true;
-      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
-      if (file) loadUserModel(file);
+      const files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length) handleModelPackage(files);
     });
     dropzone.addEventListener("drop", event => {
-      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
-      if (file) loadUserModel(file);
+      const files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length) handleModelPackage(files);
     });
 
     // Motion selection, filters and action-sequence builder
