@@ -611,6 +611,8 @@ const downloadBlob = (blob, filename) => {
       panel.hidden=!uploadedModel||!importedClips.length;
       select.innerHTML=importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")||'<option value="">No embedded clips</option>';
       if(count)count.textContent=importedClips.length+" CLIPS";
+      const activeIndex=importedClips.indexOf(activeAnimationClip);
+      if(activeIndex>=0)select.value=String(activeIndex);
     }
     function playSelectedImportedClip(){
       if(!activeMixer||!importedClips.length){toast("This model has no embedded animation clips.");return;}
@@ -867,7 +869,7 @@ const downloadBlob = (blob, filename) => {
     const collectNamedNodes = root => {
       const result=[];
       if(root)root.traverse(node=>{if(node.name&&(node.isBone||node.isGroup||node.isMesh))result.push(node);});
-      return result.slice(0,55);
+      return result.slice(0,240);
     };
     const normalizeBoneKey = name => String(name||"").toLowerCase().replace(/mixamorig|armature|skeleton|rig/gi,"").replace(/[^a-z0-9]/g,"");
     const findMorphTargets = () => {
@@ -894,13 +896,13 @@ const downloadBlob = (blob, filename) => {
       if(!sources.length||!targets.length){transferMappings=[];host.innerHTML='<div class="mode-empty">Both source and target need bone-based rigs. Source: '+sources.length+' · Target: '+targets.length+'.</div>';return;}
       const previous=new Map(transferMappings.map(mapping=>[mapping.sourceName,mapping.targetName]));
       transferMappings=sources.map(source=>({sourceName:source.name,targetName:(previous.get(source.name) ?? targets.find(target=>normalizeBoneKey(target.name)===normalizeBoneKey(source.name))?.name) || ""}));
-      host.innerHTML=transferMappings.slice(0,24).map(mapping=>'<label class="mode-map-row"><span>'+safeText(mapping.sourceName)+'</span><select data-map-source="'+safeText(mapping.sourceName)+'"><option value="">— Not mapped —</option>'+targets.map(target=>'<option value="'+safeText(target.name)+'" '+(target.name===mapping.targetName?"selected":"")+'>'+safeText(target.name)+'</option>').join("")+'</select></label>').join("");
+      host.innerHTML=transferMappings.map(mapping=>'<label class="mode-map-row"><span>'+safeText(mapping.sourceName)+'</span><select data-map-source="'+safeText(mapping.sourceName)+'"><option value="">— Not mapped —</option>'+targets.map(target=>'<option value="'+safeText(target.name)+'" '+(target.name===mapping.targetName?"selected":"")+'>'+safeText(target.name)+'</option>').join("")+'</select></label>').join("");
       $("#transferMatchCount").textContent=transferMappings.filter(item=>item.targetName).length+" / "+transferMappings.length+" MATCHED";
     }
     function renderFaceControls(){
       const host=$("#faceMorphList");if(!host)return;
       const morphs=findMorphTargets();
-      host.innerHTML=morphs.length?morphs.slice(0,24).map(item=>'<label class="mode-morph"><span>'+safeText(item.name)+'</span><input type="range" min="0" max="1" step=".01" value="'+Number(item.node.morphTargetInfluences[item.index]||0)+'" data-morph-index="'+item.index+'" data-morph-name="'+safeText(item.name)+'"><b>'+Number(item.node.morphTargetInfluences[item.index]||0).toFixed(2)+'</b></label>').join(""):'<div class="mode-empty">No facial blendshapes found. Upload a model with facial morph targets / visemes to enable expression sliders.</div>';
+      host.innerHTML=morphs.length?morphs.slice(0,80).map(item=>'<label class="mode-morph"><span>'+safeText(item.name)+'</span><input type="range" min="0" max="1" step=".01" value="'+Number(item.node.morphTargetInfluences[item.index]||0)+'" data-morph-index="'+item.index+'" data-morph-name="'+safeText(item.name)+'"><b>'+Number(item.node.morphTargetInfluences[item.index]||0).toFixed(2)+'</b></label>').join(""):'<div class="mode-empty">No facial blendshapes found. Upload a model with facial morph targets / visemes to enable expression sliders.</div>';
     }
     function renderWorkspacePanels(){
       const mode=activeWorkspace;
@@ -1123,7 +1125,9 @@ const downloadBlob = (blob, filename) => {
       if(!tracks.length){toast("No transform animation tracks were found for "+sourceName+".");return;}
       const copied=new THREE.AnimationClip(clip.name+" · "+sourceName+" to "+targetName,clip.duration,tracks);
       importedClips.push(copied);
+      renderImportedClipControls();
       activeMixer.stopAllAction();
+      activeAnimationClip=copied;
       const action=activeMixer.clipAction(copied);action.reset();action.enabled=true;
       action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
       action.clampWhenFinished=!loopEnabled;action.timeScale=speed;action.play();
@@ -1132,6 +1136,7 @@ const downloadBlob = (blob, filename) => {
       $("#trackClipLabel").textContent="Bone copy "+targetName;
       $("#playButton").textContent="Ⅱ";
       $("#workspaceStatus").textContent="Playing copied bone animation";
+      if(activeWorkspace==="rig")renderWorkspacePanels();
       toast("Copied "+tracks.length+" animation track(s) from "+sourceName+" to "+targetName+".");
     }
     function applyAnimationTransfer(){
@@ -1153,7 +1158,9 @@ const downloadBlob = (blob, filename) => {
       if(!tracks.length){toast("No compatible bone tracks matched. Check the bone map and both rig structures.");return;}
       const retargeted=new THREE.AnimationClip(clip.name+" · Retargeted",clip.duration,tracks);
       importedClips.push(retargeted);
+      renderImportedClipControls();
       activeMixer.stopAllAction();
+      activeAnimationClip=retargeted;
       const action=activeMixer.clipAction(retargeted);action.reset();action.enabled=true;
       action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
       action.clampWhenFinished=!loopEnabled;action.timeScale=speed;action.play();
@@ -1253,16 +1260,23 @@ const downloadBlob = (blob, filename) => {
     }
     function exportGLB(){
       if(!activeRoot){toast("No character to export.");return;}
+      const livePosition=activeRoot.position.clone();
+      const wasComparisonOffset=activeWorkspace==="transfer"&&transferTargetPositionSnapshot;
+      if(wasComparisonOffset)activeRoot.position.copy(transferTargetPositionSnapshot);
       new GLTFExporter().parse(activeRoot,result=>{
+        if(wasComparisonOffset)activeRoot.position.copy(livePosition);
         const blob=result instanceof ArrayBuffer?new Blob([result],{type:"model/gltf-binary"}):new Blob([JSON.stringify(result)],{type:"model/gltf+json"});
         downloadBlob(blob,"animato-character.glb");toast("Character GLB export created.");
-      },error=>{console.error(error);toast("GLB export failed for this model.");},{binary:true,animations:importedClips||[]});
+      },error=>{
+        if(wasComparisonOffset)activeRoot.position.copy(livePosition);
+        console.error(error);toast("GLB export failed for this model.");
+      },{binary:true,animations:importedClips||[]});
     }
     function capturePNG(){
       renderer.domElement.toBlob(blob=>{if(blob){downloadBlob(blob,"animato-viewport.png");toast("Viewport PNG exported.");}else toast("Viewport capture failed.");},"image/png");
     }
     function saveProjectJSON(){
-      const project={application:"Animato Studio",version:2,workspace:activeWorkspace,character:$("#modelName").textContent,activeAction,playbackSpeed:speed,loop:loopEnabled,segmentDuration,sequence:sequence.slice(),camera:{position:camera.position.toArray(),fov:camera.fov},savedAt:new Date().toISOString(),note:"Project metadata only. Reselect original model and source files when reopening."};
+      const project={application:"Animato Studio",version:3,workspace:activeWorkspace,character:$("#modelName").textContent,animationClips:importedClips.map(clip=>clip.name),sourceAnimation:transferSourceFileName||null,secondaryCharacter:secondaryRoot?true:false,propAnchor:attachedPropAnchor,activeAction,playbackSpeed:speed,loop:loopEnabled,segmentDuration,sequence:sequence.slice(),camera:{position:camera.position.toArray(),fov:camera.fov},savedAt:new Date().toISOString(),note:"Project metadata only. Reselect original model, animation source and prop files when reopening."};
       downloadBlob(new Blob([JSON.stringify(project,null,2)],{type:"application/json"}),"animato-project.json");toast("Project setup saved as JSON.");
     }
     function runModeAction(action){
