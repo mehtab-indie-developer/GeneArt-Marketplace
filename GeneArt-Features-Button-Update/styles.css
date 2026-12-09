@@ -4170,3 +4170,29 @@ html[data-site-theme="poison"]{background:#26320b!important}
 @media(prefers-reduced-motion:reduce){
   .ga-model-animation-switch>button,.ga-model-playback-button{transition:none}
 }
+
+
+/* Sticky header page refresh control */
+.refresh-button{
+  width:40px;height:40px;flex:0 0 40px;
+  cursor:pointer;transition:transform .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.refresh-button:hover{
+  transform:rotate(18deg);
+}
+.refresh-button:active{
+  transform:rotate(85deg) scale(.94);
+}
+.refresh-button:focus-visible{
+  outline:2px solid var(--cyan);outline-offset:3px;
+}
+.refresh-button svg{
+  width:18px;height:18px;
+}
+@media(max-width:560px){
+  .header-inner{gap:8px}
+  .header-actions{gap:8px}
+  .refresh-button{width:34px;height:34px;flex:0 0 34px}
+  .refresh-button svg{width:17px;height:17px}
+  .brand-copy small{font-size:7px;letter-spacing:.11em}
+}
