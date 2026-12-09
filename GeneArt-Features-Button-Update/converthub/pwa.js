@@ -1,46 +1,50 @@
 (() => {
   'use strict';
+  let deferredInstallPrompt = null;
   const scriptUrl = document.currentScript?.src || new URL('pwa.js', location.href).href;
 
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    const button = document.getElementById('installAppButton');
+    if (button) {
+      button.hidden = false;
+      button.textContent = 'Install app ↓';
+      button.dataset.ready = 'true';
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    const button = document.getElementById('installAppButton');
+    const help = document.getElementById('installHelp');
+    if (button) button.hidden = true;
+    if (help) {
+      help.hidden = false;
+      help.textContent = 'ConvertHub has been installed on this device.';
+    }
+  });
+
   function initialiseInstallExperience() {
-    let installPrompt = null;
     const button = document.getElementById('installAppButton');
     const help = document.getElementById('installHelp');
     const standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
 
     if (standalone && button) button.hidden = true;
-
-    window.addEventListener('beforeinstallprompt', event => {
-      event.preventDefault();
-      installPrompt = event;
-      if (button) {
-        button.hidden = false;
-        button.textContent = 'Install app ↓';
-        button.dataset.ready = 'true';
-      }
-    });
-
-    window.addEventListener('appinstalled', () => {
-      installPrompt = null;
-      if (button) button.hidden = true;
-      if (help) {
-        help.hidden = false;
-        help.textContent = 'ConvertHub has been installed on this device.';
-      }
-    });
+    if (button && deferredInstallPrompt) button.dataset.ready = 'true';
 
     if (button) {
       button.addEventListener('click', async () => {
-        if (installPrompt) {
-          installPrompt.prompt();
-          const choice = await installPrompt.userChoice;
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
           if (help) {
             help.hidden = false;
             help.textContent = choice.outcome === 'accepted'
               ? 'Installation accepted. Look for ConvertHub in your apps.'
               : 'Installation was cancelled. You can install it later from your browser menu.';
           }
-          installPrompt = null;
+          deferredInstallPrompt = null;
           button.dataset.ready = 'false';
           return;
         }
@@ -55,7 +59,7 @@
 
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       const workerUrl = new URL('sw.js', scriptUrl);
-      navigator.serviceWorker.register(workerUrl.href, { scope: workerUrl.pathname.replace(/sw\.js$/, '') })
+      navigator.serviceWorker.register(workerUrl.href, { scope: workerUrl.pathname.replace(/sw\\.js$/, '') })
         .catch(error => console.warn('ConvertHub app-shell caching could not be enabled:', error));
     }
   }
