@@ -261,3 +261,190 @@ a{color:inherit;text-decoration:none}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* =========================================================
+   VISIBILITY & RESPONSIVE WORKSPACE POLISH
+   Larger controls and labels, wider inspectors, safe scrolling.
+   ========================================================= */
+html,body{font-size:14px}
+.topbar{height:62px;flex-basis:62px;padding-inline:20px}
+.brand{min-width:265px;gap:11px}
+.brand-logo{width:32px;height:32px}
+.brand-name{font-size:16px}
+.app-name{font-size:12px}
+.main-menu{font-size:12px;gap:23px}
+.top-button{height:35px;padding-inline:14px;font-size:11px}
+.save-indicator{font-size:9px}
+
+.workspace{
+  grid-template-columns:minmax(270px,294px) minmax(420px,1fr) minmax(285px,314px);
+}
+.tool-panel{min-width:0}
+.left-panel,.right-panel{scrollbar-width:thin;scrollbar-color:#405366 #151c26}
+.left-panel{overflow-y:auto;overflow-x:hidden}
+.left-panel::-webkit-scrollbar,.property-content::-webkit-scrollbar{width:7px}
+.left-panel::-webkit-scrollbar-thumb,.property-content::-webkit-scrollbar-thumb{background:#344658;border-radius:9px}
+.left-panel::-webkit-scrollbar-track,.property-content::-webkit-scrollbar-track{background:#151c26}
+.panel-heading,.properties-header{padding:19px 19px 14px}
+.panel-heading h1,.properties-header h2{font-size:19px}
+.panel-kicker{font-size:9px}
+.asset-import-card{padding:0 18px 17px}
+.import-card-top,.section-heading-row{height:30px}
+.section-label{font-size:9px;letter-spacing:.13em}
+.supported-tag{font-size:9px;padding:5px 7px}
+.dropzone{height:104px;gap:7px}
+.upload-symbol{width:29px;height:29px;font-size:21px}
+.dropzone strong{font-size:11px}
+.dropzone small{font-size:10px}
+.model-current{height:49px;gap:10px}
+.model-file-icon{width:31px;height:31px;font-size:10px}
+.model-current-copy strong{font-size:10px}
+.model-current-copy small{font-size:9px}
+.motion-library{padding:14px 18px 16px;overflow:visible;flex:0 0 auto}
+.library-count{font-size:9px}
+.motion-tabs{margin:9px 0 12px}
+.motion-tab{font-size:9px;padding:7px 3px}
+.action-grid{gap:8px}
+.action-card{height:55px;padding:8px;gap:8px}
+.action-art{width:30px;height:30px;flex-basis:30px;font-size:17px}
+.action-copy strong{font-size:10px}
+.action-copy small{font-size:8.5px}
+.action-add{width:17px;height:17px;font-size:13px}
+.library-note{margin-top:12px;padding:10px}
+.library-note span:last-child{font-size:9px;line-height:1.55}
+.note-spark{font-size:14px}
+.sequence-section{padding:14px 18px;min-height:138px}
+.text-button{font-size:9px}
+.sequence-empty{font-size:9px}
+.sequence-chip{font-size:9px;padding:6px 7px}
+.sequence-play{height:33px;font-size:10px}
+.left-panel-footer{min-height:39px;padding-inline:18px;font-size:8px}
+
+.viewport-toolbar{height:46px;flex-basis:46px;padding-inline:16px}
+.viewport-title strong{font-size:10px}
+.viewport-title small{font-size:10px}
+.view-tool{font-size:9px;height:28px;padding-inline:9px}
+.icon-tool{height:28px;width:29px;font-size:14px}
+.viewport-left-tools{left:15px;top:62px;gap:5px}
+.viewport-tool{width:31px;height:31px;font-size:17px}
+.hud-pill{font-size:8px;padding:7px 9px}
+.hud-coordinate{font-size:9px}
+.orbit-hint{font-size:8px}
+.transport-panel{height:50px;flex-basis:50px;padding-inline:16px}
+.transport-button{width:29px;height:29px;font-size:11px}
+.transport-button.main-play{width:34px;font-size:13px}
+.timecode{font-size:11px;min-width:68px}
+.frame-label{font-size:8px}
+.active-motion-label{font-size:9px}
+.motion-running{font-size:8px}
+.speed-control span{font-size:8px}
+.speed-control b{font-size:9px}
+.speed-control input{width:82px}
+
+.timeline-panel{height:166px;flex-basis:166px;padding-inline:16px}
+.timeline-header{height:40px}
+.timeline-heading strong{font-size:9px}
+.timeline-heading small{font-size:8px}
+.loop-toggle{font-size:9px}
+.timeline-zoom{width:24px;height:24px;font-size:14px}
+.timeline-ruler{font-size:8px;padding-bottom:6px;padding-left:118px}
+.timeline-track-wrap{height:43px}
+.track-label{width:98px;flex-basis:98px;font-size:9px}
+.track-dot{width:7px;height:7px}
+.timeline-track{height:27px}
+.track-clip{font-size:8px}
+.timeline-scrubber{height:12px;width:calc(100% - 108px);margin-left:108px}
+.timeline-footer{font-size:8px;padding-left:108px;margin-top:3px}
+
+.properties-header{padding:19px 18px 14px}
+.properties-header h2{font-size:19px}
+.property-tabs{padding:0 15px 11px}
+.property-tab{height:31px;font-size:9px}
+.property-content{padding:5px 17px 15px}
+.property-section{padding:15px 0}
+.property-section-title{gap:9px;margin-bottom:13px}
+.property-section-title>span{font-size:8px}
+.property-section-title strong{font-size:9px}
+.property-model-preview{width:40px;height:40px;font-size:11px}
+.property-model-card strong{font-size:10px}
+.property-model-card small{font-size:9px}
+.property-row{padding:8px 0;font-size:9px}
+.property-row b{font-size:8px}
+.transform-grid{gap:7px}
+.transform-grid label{font-size:8px}
+.transform-grid input{height:30px;font-size:9px;padding-inline:7px}
+.property-control{gap:8px;margin:12px 0}
+.property-control span{font-size:9px}
+.property-control input{height:15px}
+.pro-tip{padding:12px;margin:14px 0}
+.pro-tip strong{font-size:9px}
+.pro-tip p{font-size:8.5px;line-height:1.6}
+.right-panel-footer{height:36px;flex-basis:36px;font-size:8px}
+.studio-footer{height:22px;flex-basis:22px;font-size:7px;padding-inline:17px}
+
+@media(min-width:1500px){
+  .workspace{grid-template-columns:310px minmax(500px,1fr) 330px}
+  .left-panel .action-card{height:59px}
+}
+@media(max-width:1280px) and (min-width:961px){
+  .workspace{grid-template-columns:258px minmax(390px,1fr) 278px}
+  .brand{min-width:240px}
+  .main-menu{gap:16px}
+  .save-indicator{display:none}
+  .left-panel .action-card{padding-inline:6px}
+}
+@media(max-width:1100px) and (min-width:961px){
+  .workspace{grid-template-columns:240px minmax(350px,1fr) 258px}
+  .topbar{padding-inline:12px;gap:14px}
+  .main-menu{gap:12px;font-size:10px}
+  .brand{min-width:218px}
+  .left-panel .action-card{height:51px;gap:5px}
+  .left-panel .action-art{width:27px;height:27px;flex-basis:27px}
+  .left-panel .action-copy strong{font-size:9px}
+  .left-panel .action-copy small{font-size:8px}
+}
+@media(max-height:760px) and (min-width:961px){
+  .studio-shell{min-height:560px}
+  .left-panel{overflow-y:auto}
+  .motion-library{overflow:visible}
+  .timeline-panel{height:145px;flex-basis:145px}
+  .timeline-track-wrap{height:35px}
+}
+@media(max-width:960px){
+  .topbar{height:60px;flex-basis:60px}
+  .workspace{grid-template-columns:230px minmax(0,1fr)}
+  .left-panel{overflow-y:auto;overflow-x:hidden;min-height:630px}
+  .motion-library{overflow:visible}
+  .right-panel{min-height:390px}
+  .stage-column{min-height:650px}
+  .timeline-panel{height:158px;flex-basis:158px}
+}
+@media(max-width:640px){
+  .topbar{height:56px;flex-basis:56px;padding-inline:8px}
+  .workspace{display:flex;flex-direction:column}
+  .stage-column{height:660px;min-height:600px}
+  .left-panel{min-height:0;overflow:visible}
+  .right-panel{min-height:390px}
+  .panel-heading,.properties-header{padding-inline:16px}
+  .asset-import-card,.motion-library,.sequence-section{padding-inline:16px}
+  .viewport-title strong{font-size:9px}
+  .viewport-toolbar{height:42px;flex-basis:42px}
+  .view-tool{font-size:8px;padding-inline:5px}
+  .icon-tool{width:24px}
+  .transport-panel{height:46px;flex-basis:46px}
+  .timeline-panel{height:150px;flex-basis:150px;padding-inline:9px}
+  .timeline-ruler{padding-left:83px}
+  .track-label{width:64px;flex-basis:64px}
+  .timeline-scrubber{width:calc(100% - 74px);margin-left:74px}
+  .timeline-footer{padding-left:74px}
+  .studio-footer{font-size:6px;padding-inline:8px}
+}
+@media(max-width:380px){
+  .action-card{height:52px;padding:6px;gap:5px}
+  .action-art{width:26px;height:26px;flex-basis:26px}
+  .action-copy strong{font-size:9px}
+  .action-copy small{font-size:8px}
+  .viewport-title strong{letter-spacing:.07em}
+  .view-tool{padding-inline:4px}
+  .hud-coordinate{display:none}
+}
