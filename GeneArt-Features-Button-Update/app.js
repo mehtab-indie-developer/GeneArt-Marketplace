@@ -37,10 +37,11 @@ const ASSETS = [
     price: 'Free',
     image: 'assets/previews/sentinel-character.svg',
     modelViewer: 'drive-gltf',
-    modelViewerUrl: 'https://drive.usercontent.google.com/download?id=1w1xKOd8qud9RBYVaXUosJwYTzIuU77jQ&export=download&confirm=t',
+    modelViewerUrl: 'assets/models/lowpoly_anime_character_cyberstyle.glb',
     modelResolutions: [
-      { label: '1K', size: '1K', url: 'https://drive.usercontent.google.com/download?id=1bCI_O28k647zpNqOzMHAUI6cszADEdWm&export=download&confirm=t' },
-      { label: '4K', size: '4K', url: 'https://drive.usercontent.google.com/download?id=1w1xKOd8qud9RBYVaXUosJwYTzIuU77jQ&export=download&confirm=t' }
+      { label: 'GLB · 4K', size: '4K GLB', url: 'assets/models/lowpoly_anime_character_cyberstyle.glb', filename: 'lowpoly_anime_character_cyberstyle.glb', default: true },
+      { label: 'glTF · 1K', size: '1K glTF', url: 'https://drive.usercontent.google.com/download?id=1bCI_O28k647zpNqOzMHAUI6cszADEdWm&export=download&confirm=t', filename: 'lowpoly_anime_character_1k.gltf' },
+      { label: 'glTF · 4K', size: '4K glTF', url: 'https://drive.usercontent.google.com/download?id=1w1xKOd8qud9RBYVaXUosJwYTzIuU77jQ&export=download&confirm=t', filename: 'lowpoly_anime_character_4k.gltf' }
     ],
     subcategories: ['Characters'],
     description: 'Low-poly anime-inspired cyberstyle character model. Preview the high-resolution 4K model in the GeneArt Object Chamber, or download the available 1K and 4K model files.',
@@ -943,7 +944,7 @@ function show3DModelAsset(asset) {
   ).join('');
   const resolutions = Array.isArray(asset.modelResolutions) ? asset.modelResolutions : [];
   const optionsMarkup = resolutions.map(item =>
-    '<option value="' + escapeHTML(item.label) + '"' + (item.label === '4K' ? ' selected' : '') + '>' +
+    '<option value="' + escapeHTML(item.label) + '"' + ((item.default || item.label === '4K') ? ' selected' : '') + '>' +
     escapeHTML(item.label) + ' · Direct download</option>'
   ).join('');
   openModal(
@@ -1266,7 +1267,7 @@ function init3DModelViewer(asset) {
       return;
     }
     if (event.target.closest('[data-ga-model-download]')) {
-      const selectedLabel = page.querySelector('[data-ga-model-format]')?.value || '4K';
+      const selectedLabel = page.querySelector('[data-ga-model-format]')?.value || 'GLB · 4K';
       const selectedFile = (asset.modelResolutions || []).find(item => item.label === selectedLabel);
       if (!selectedFile || !selectedFile.url) {
         showToast('That model download is not available yet.');
@@ -1274,6 +1275,7 @@ function init3DModelViewer(asset) {
       }
       const directLink = document.createElement('a');
       directLink.href = selectedFile.url;
+      directLink.download = selectedFile.filename || '';
       directLink.target = '_self';
       directLink.rel = 'noopener';
       directLink.style.display = 'none';
@@ -1286,7 +1288,7 @@ function init3DModelViewer(asset) {
   const updateDownloadLabel = () => {
     const select = page.querySelector('[data-ga-model-format]');
     const button = page.querySelector('[data-ga-model-download]');
-    if (select && button) button.textContent = '↓ DOWNLOAD ' + (select.value || '4K');
+    if (select && button) button.textContent = '↓ DOWNLOAD ' + (select.value || 'GLB · 4K');
   };
   const formatSelect = page.querySelector('[data-ga-model-format]');
   if (formatSelect) formatSelect.addEventListener('change', updateDownloadLabel);
