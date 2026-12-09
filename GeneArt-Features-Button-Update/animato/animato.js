@@ -745,6 +745,8 @@ const downloadBlob = (blob, filename) => {
       if (!files.length) return;
       pendingModelFiles = files;
       pendingModelCandidates = files.filter(file => /\.(glb|gltf|fbx)$/i.test(file.name));
+      $("#importPackageAnimations").disabled = true;
+      $("#packageAnimationStatus").textContent = "Load the selected main character model before importing companion animation files.";
       const panel = $("#modelPackagePanel");
       const selector = $("#packageModelSelect");
       const loadButton = $("#loadPackageModel");
