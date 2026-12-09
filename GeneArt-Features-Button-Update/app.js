@@ -389,11 +389,104 @@ function textureBadgeMarkup(asset) {
   const twoK = has2K ? '<span class="ga-texture-badge ga-texture-badge-2k">2K</span>' : '';
   return '<span class="ga-texture-badges" aria-label="Texture license and resolution">' + cc0 + twoK + '</span>';
 }
+
+const GA_MODEL_VIEWER_URL = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
+function ensureGeneArtModelViewer() {
+  if (customElements.get('model-viewer')) return Promise.resolve();
+  if (window.__geneArtModelViewerPromise) return window.__geneArtModelViewerPromise;
+  window.__geneArtModelViewerPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = GA_MODEL_VIEWER_URL;
+    script.onload = () => customElements.whenDefined('model-viewer').then(resolve, reject);
+    script.onerror = () => reject(new Error('The 3D viewer library could not be downloaded.'));
+    document.head.appendChild(script);
+  });
+  return window.__geneArtModelViewerPromise;
+}
+function getGeneArtModelPoster(id) {
+  try { return localStorage.getItem('geneart:model-poster:v2:' + id) || ''; }
+  catch (_) { return ''; }
+}
+function saveGeneArtModelPoster(id, imageData) {
+  if (!imageData || !imageData.startsWith('data:image/')) return;
+  try { localStorage.setItem('geneart:model-poster:v2:' + id, imageData); }
+  catch (_) { /* Keep the live model preview when local storage is unavailable. */ }
+}
+function modelCardPreviewMarkup(asset) {
+  const cachedPoster = getGeneArtModelPoster(asset.id);
+  if (cachedPoster) {
+    return '<div class="ga-model-card-art ga-model-card-poster" aria-label="Rendered 3D model preview">' +
+      '<img class="ga-model-card-snapshot" src="' + escapeHTML(cachedPoster) + '" alt="' + escapeHTML(asset.name) + ' 3D model preview">' +
+      '<small>3D MODEL / OPEN VIEWER</small></div>';
+  }
+  return '<div class="ga-model-card-art ga-model-card-live" aria-label="Live 3D model preview">' +
+    '<model-viewer class="ga-model-card-viewer" data-ga-model-card-viewer data-model-id="' + escapeHTML(asset.id) + '"' +
+      ' src="' + escapeHTML(asset.modelViewerUrl) + '" alt="' + escapeHTML(asset.name) + '"' +
+      ' loading="lazy" reveal="auto" auto-rotate rotation-per-second="18deg" shadow-intensity="1"' +
+      ' exposure="1.08" camera-orbit="0deg 75deg auto" interaction-prompt="none"></model-viewer>' +
+    '<div class="ga-model-card-loading" data-ga-model-card-loading>LOADING CHARACTER PREVIEW</div>' +
+    '<small>3D MODEL / OPEN VIEWER</small></div>';
+}
+function bootGeneArtModelCardPreviews(root) {
+  const viewers = Array.from((root || document).querySelectorAll('model-viewer[data-ga-model-card-viewer]'));
+  if (!viewers.length) return;
+  ensureGeneArtModelViewer().then(() => {
+    viewers.forEach(viewer => {
+      if (viewer.dataset.gaPosterBound === 'true') return;
+      viewer.dataset.gaPosterBound = 'true';
+      const host = viewer.closest('.ga-model-card-art');
+      const loading = host && host.querySelector('[data-ga-model-card-loading]');
+      let captured = false;
+      viewer.addEventListener('progress', event => {
+        if (!loading || captured) return;
+        const percent = Math.round(((event.detail && event.detail.totalProgress) || 0) * 100);
+        loading.textContent = 'LOADING CHARACTER PREVIEW ' + percent + '%';
+      });
+      viewer.addEventListener('load', () => {
+        if (loading) loading.classList.add('is-hidden');
+        if (captured) return;
+        captured = true;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          try {
+            const poster = viewer.toDataURL('image/webp', 0.88);
+            if (!poster || !poster.startsWith('data:image/')) return;
+            saveGeneArtModelPoster(viewer.dataset.modelId, poster);
+            const image = document.createElement('img');
+            image.className = 'ga-model-card-snapshot';
+            image.alt = (viewer.getAttribute('alt') || 'GeneArt 3D model') + ' preview';
+            image.src = poster;
+            viewer.replaceWith(image);
+            if (host) host.classList.add('has-captured-image');
+          } catch (error) {
+            console.warn('GeneArt could not cache the 3D model poster:', error);
+          }
+        }));
+      }, { once: true });
+      viewer.addEventListener('error', () => {
+        if (loading) {
+          loading.textContent = '3D PREVIEW COULD NOT LOAD';
+          loading.classList.add('is-error');
+        }
+      }, { once: true });
+    });
+  }).catch(error => {
+    viewers.forEach(viewer => {
+      const loading = viewer.closest('.ga-model-card-art')?.querySelector('[data-ga-model-card-loading]');
+      if (loading) {
+        loading.textContent = '3D VIEWER UNAVAILABLE';
+        loading.classList.add('is-error');
+      }
+    });
+    console.error('GeneArt model preview runtime error:', error);
+  });
+}
+
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const priceClass = asset.price === 'Free' ? 'free' : '';
   const previewContent = asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
-    ? `<div class="ga-model-card-art ga-model-card-poster" aria-label="3D model image preview"><img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" loading="eager" onerror="this.style.opacity='.18';this.alt='Preview unavailable'"><small>3D MODEL / OPEN VIEWER</small></div>`
+    ? modelCardPreviewMarkup(asset)
     : `<img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" loading="lazy" onerror="this.style.opacity='.18';this.alt='Preview unavailable'">`;
   return `<article class="asset-card">
     <a class="asset-card-link" href="#asset-${escapeHTML(asset.id)}" data-open-asset="${escapeHTML(asset.id)}" aria-label="Open ${escapeHTML(asset.name)} details">
@@ -499,6 +592,7 @@ function renderAssets() {
   const list = filteredAssets();
   grid.innerHTML = list.map(assetCard).join('');
   bindAssetOpeners(grid);
+  bootGeneArtModelCardPreviews(grid);
   const empty = $('#emptyState');
   if (empty) empty.hidden = list.length !== 0;
   grid.hidden = list.length === 0;
@@ -975,60 +1069,70 @@ function init3DModelViewer(asset) {
   const page = $('.ga-model-detail-page');
   if (!stage || !canvas || !page) return;
 
-  let THREE = window.THREE || null;
-  let renderer = null, scene = null, camera = null, modelRoot = null, nativeViewer = null;
-  let mixer = null, clock = null, resizeObserver = null, animationFrame = 0;
-  let dragging = false, lastX = 0, lastY = 0, autoRotate = true, disposed = false;
-  let fitDistance = 6, modelSize = 2;
+  let viewer = null;
+  let autoRotate = true;
+  let materialSnapshots = [];
+  let currentMode = 'original';
+  let isLoaded = false;
 
   const modeInfo = {
-    original: ['ORIGINAL MATERIAL', 'Imported model materials and textures'],
-    clay: ['CLAY / NEUTRAL', 'Neutral matte surface for reading the model silhouette'],
-    'no-texture': ['NO TEXTURE', 'Untextured geometry with a neutral surface'],
-    'base-color': ['BASE COLOR', 'Base color and diffuse texture view'],
-    normal: ['NORMAL', 'Surface normal visualisation'],
+    original: ['ORIGINAL MATERIAL', 'Original imported character materials and textures'],
+    clay: ['CLAY / NEUTRAL', 'Neutral matte surface for checking the character silhouette'],
+    'no-texture': ['NO TEXTURE', 'Texture maps removed for a clean geometry inspection'],
+    'base-color': ['BASE COLOR', 'Original character base-colour texture maps'],
+    normal: ['NORMAL', 'Normal-map data is retained in the source model'],
     metallic: ['METALLIC', 'Metallic material response'],
     roughness: ['ROUGHNESS', 'Matte surface response'],
-    wireframe: ['WIREFRAME', 'Mesh edges and topology']
-  };
-
-  const traverseMeshes = callback => {
-    if (!modelRoot) return;
-    modelRoot.traverse(object => {
-      if (object && object.isMesh) callback(object);
-    });
-  };
-
-  const materialForMode = (source, mode) => {
-    const base = source || new THREE.MeshStandardMaterial({ color: 0x9db8c8 });
-    const map = base.map || null;
-    const color = base.color ? base.color.clone() : new THREE.Color(0x9db8c8);
-    if (mode === 'normal') return new THREE.MeshNormalMaterial();
-    if (mode === 'wireframe') return new THREE.MeshBasicMaterial({ color: 0x70dcff, wireframe: true });
-    if (mode === 'clay') return new THREE.MeshStandardMaterial({ color: 0x9caebd, metalness: 0.02, roughness: 0.88 });
-    if (mode === 'no-texture') return new THREE.MeshStandardMaterial({ color: 0x8797a8, metalness: 0, roughness: 0.95 });
-    if (mode === 'base-color') return new THREE.MeshBasicMaterial({ color: color, map: map });
-    if (mode === 'metallic') return new THREE.MeshStandardMaterial({ color: color, map: map, metalness: 1, roughness: 0.18 });
-    if (mode === 'roughness') return new THREE.MeshStandardMaterial({ color: color, map: map, metalness: 0, roughness: 1 });
-    return base;
+    wireframe: ['WIREFRAME', 'Wireframe preview is not available in the lightweight viewer']
   };
 
   const setMode = mode => {
-    traverseMeshes(mesh => {
-      const original = mesh.userData.gaOriginalMaterial;
-      if (!original) return;
-      if (mode === 'original') {
-        mesh.material = original;
+    if (!viewer || !isLoaded) return;
+    if (mode === 'wireframe' || mode === 'normal') {
+      const info = modeInfo[mode];
+      const label = page.querySelector('[data-ga-model-mode-label]');
+      const description = page.querySelector('[data-ga-model-mode-description]');
+      if (label) label.textContent = info[0];
+      if (description) description.textContent = info[1];
+      showToast(mode === 'wireframe'
+        ? 'Wireframe rendering is not supported by this lightweight viewer.'
+        : 'The model keeps its original normal-map data; a separate normal-colour pass is unavailable.');
+      page.querySelectorAll('[data-ga-model-mode]').forEach(button => {
+        const active = button.dataset.gaModelMode === currentMode;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      return;
+    }
+
+    materialSnapshots.forEach(snapshot => {
+      const pbr = snapshot.material.pbrMetallicRoughness;
+      if (!pbr) return;
+      const colorTextureInfo = pbr.baseColorTexture;
+      const metallicTextureInfo = pbr.metallicRoughnessTexture;
+
+      if (mode === 'original' || mode === 'base-color' || mode === 'metallic' || mode === 'roughness') {
+        if (colorTextureInfo && snapshot.baseColorTexture) colorTextureInfo.setTexture(snapshot.baseColorTexture);
+        if (metallicTextureInfo && snapshot.metallicRoughnessTexture) metallicTextureInfo.setTexture(snapshot.metallicRoughnessTexture);
+        pbr.setBaseColorFactor(snapshot.baseColorFactor);
+        pbr.setMetallicFactor(snapshot.metallicFactor);
+        pbr.setRoughnessFactor(snapshot.roughnessFactor);
       } else {
-        if (!mesh.userData.gaModeMaterials) mesh.userData.gaModeMaterials = {};
-        if (!mesh.userData.gaModeMaterials[mode]) {
-          const sources = Array.isArray(original) ? original : [original];
-          const variants = sources.map(source => materialForMode(source, mode));
-          mesh.userData.gaModeMaterials[mode] = Array.isArray(original) ? variants : variants[0];
-        }
-        mesh.material = mesh.userData.gaModeMaterials[mode];
+        if (colorTextureInfo) colorTextureInfo.setTexture(null);
+        if (metallicTextureInfo) metallicTextureInfo.setTexture(null);
+        pbr.setBaseColorFactor(mode === 'clay' ? [0.58, 0.64, 0.70, 1] : [0.68, 0.73, 0.78, 1]);
+        pbr.setMetallicFactor(0);
+        pbr.setRoughnessFactor(0.92);
+      }
+
+      if (mode === 'metallic') pbr.setMetallicFactor(1);
+      if (mode === 'roughness') {
+        pbr.setMetallicFactor(0);
+        pbr.setRoughnessFactor(1);
       }
     });
+
+    currentMode = mode;
     page.querySelectorAll('[data-ga-model-mode]').forEach(button => {
       const active = button.dataset.gaModelMode === mode;
       button.classList.toggle('is-active', active);
@@ -1051,269 +1155,87 @@ function init3DModelViewer(asset) {
     });
   };
 
-  const resize = () => {
-    if (!renderer || !camera) return;
-    const width = Math.max(1, stage.clientWidth);
-    const height = Math.max(1, stage.clientHeight);
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-  };
-
-  const stop = () => {
-    if (disposed) return;
-    disposed = true;
-    if (animationFrame) cancelAnimationFrame(animationFrame);
-    if (resizeObserver) resizeObserver.disconnect();
-    if (renderer) renderer.dispose();
-  };
-
-  const animate = () => {
-    const backdrop = $('#modalBackdrop');
-    if (!canvas.isConnected || !backdrop || backdrop.hidden) {
-      stop();
-      return;
-    }
-    if (autoRotate && !dragging && modelRoot) modelRoot.rotation.y += 0.004;
-    if (mixer && clock) mixer.update(clock.getDelta());
-    renderer.render(scene, camera);
-    animationFrame = requestAnimationFrame(animate);
-  };
-
   const zoomBy = factor => {
-    if (nativeViewer) {
-      const orbit = nativeViewer.getCameraOrbit ? nativeViewer.getCameraOrbit() : null;
-      if (orbit) {
-        const radius = Math.max(0.5, Math.min(100, orbit.radius * factor));
-        nativeViewer.cameraOrbit = orbit.theta + 'rad ' + orbit.phi + 'rad ' + radius + 'm';
-      }
-      return;
-    }
-    if (!camera || !THREE) return;
-    const target = new THREE.Vector3(0, 0, 0);
-    const direction = camera.position.clone().sub(target).normalize();
-    const distance = THREE.MathUtils.clamp(camera.position.distanceTo(target) * factor, fitDistance * 0.58, fitDistance * 2.6);
-    camera.position.copy(target.add(direction.multiplyScalar(distance)));
-    camera.lookAt(0, 0, 0);
+    if (!viewer || !viewer.loaded || typeof viewer.getCameraOrbit !== 'function') return;
+    const orbit = viewer.getCameraOrbit();
+    const radius = Math.max(0.35, Math.min(80, orbit.radius * factor));
+    viewer.cameraOrbit = orbit.theta + 'rad ' + orbit.phi + 'rad ' + radius + 'm';
   };
 
-  const loadModel = async () => {
-    try {
-      if (!THREE) {
-        try {
-          THREE = await import('https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js');
-        } catch (firstError) {
-          THREE = await import('https://unpkg.com/three@0.183.0/build/three.module.js');
-        }
-      }
-      if (!THREE || !THREE.WebGLRenderer) throw new Error('Three.js could not be loaded.');
-
-      const loadModelFile = async modelUrl => {
-        const absoluteModelUrl = new URL(modelUrl, document.baseURI).href;
-        const sourceIsUSDZ = absoluteModelUrl.toLowerCase().split('?')[0].endsWith('.usdz');
-        const LoaderClassName = sourceIsUSDZ ? 'USDLoader' : 'GLTFLoader';
-        let LoaderModule;
-        try {
-          LoaderModule = sourceIsUSDZ
-            ? await import('three/addons/loaders/USDLoader.js')
-            : await import('three/addons/loaders/GLTFLoader.js');
-        } catch (loaderError) {
-          throw new Error(LoaderClassName + ' could not load from the configured Three.js import map: ' + (loaderError?.message || 'module unavailable'));
-        }
-        const ActiveLoader = LoaderModule && LoaderModule[LoaderClassName];
-        if (!ActiveLoader) throw new Error(LoaderClassName + ' is unavailable.');
-
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        if (!stage.isConnected || !page.isConnected) throw new Error('The model viewer was closed before loading completed.');
-
-        const loader = new ActiveLoader();
-        if (typeof loader.setCrossOrigin === 'function') loader.setCrossOrigin('anonymous');
-        const loaded = await new Promise((resolve, reject) => {
-          loader.load(absoluteModelUrl, resolve, event => {
-            if (event && event.total && loading) {
-              const percent = Math.max(0, Math.min(99, Math.round((event.loaded / event.total) * 100)));
-              loading.textContent = 'LOADING ' + (sourceIsUSDZ ? 'USDZ BACKUP' : 'glTF MODEL') + '… ' + percent + '%';
-            }
-          }, reject);
-        });
-        return { loaded, isUSDZModel: sourceIsUSDZ, url: absoluteModelUrl };
+  const setModelStats = () => {
+    if (!viewer || !viewer.model) return;
+    const animations = Array.isArray(viewer.availableAnimations) ? viewer.availableAnimations : [];
+    const idle = animations.find(name => /idle/i.test(name)) || animations[0] || '';
+    if (idle) {
+      viewer.animationName = idle;
+      viewer.setAttribute('autoplay', '');
+      if (typeof viewer.play === 'function') viewer.play();
+    }
+    const materials = viewer.model.materials || [];
+    materialSnapshots = materials.map(material => {
+      const pbr = material.pbrMetallicRoughness;
+      if (!pbr) return null;
+      return {
+        material,
+        baseColorFactor: Array.from(pbr.baseColorFactor || [1, 1, 1, 1]),
+        metallicFactor: Number(pbr.metallicFactor || 0),
+        roughnessFactor: Number(pbr.roughnessFactor ?? 1),
+        baseColorTexture: pbr.baseColorTexture ? pbr.baseColorTexture.texture : null,
+        metallicRoughnessTexture: pbr.metallicRoughnessTexture ? pbr.metallicRoughnessTexture.texture : null
       };
-
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(38, 1, 0.01, 10000);
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
-      renderer.setClearColor(0x071421, 0);
-
-      scene.add(new THREE.HemisphereLight(0xb8eaff, 0x101b2b, 2.0));
-      const keyLight = new THREE.DirectionalLight(0xe6f6ff, 2.8);
-      keyLight.position.set(4, 7, 6);
-      scene.add(keyLight);
-      const rimLight = new THREE.PointLight(0x28aaff, 26, 100);
-      rimLight.position.set(-4, 3, 2);
-      scene.add(rimLight);
-      const purpleLight = new THREE.PointLight(0xa34cff, 18, 100);
-      purpleLight.position.set(4, 2, -4);
-      scene.add(purpleLight);
-      const redLight = new THREE.PointLight(0xff315d, 14, 100);
-      redLight.position.set(3, 1, 5);
-      scene.add(redLight);
-
-      let modelResult;
-      let primaryLoadError = null;
-      try {
-        modelResult = await loadModelFile(asset.modelViewerUrl);
-      } catch (error) {
-        primaryLoadError = error;
-        if (!asset.fallbackModelViewerUrl) throw error;
-        if (loading) {
-          loading.textContent = 'GLTF PREVIEW UNAVAILABLE · LOADING USDZ BACKUP…';
-          loading.classList.remove('is-error', 'is-hidden');
-        }
-        modelResult = await loadModelFile(asset.fallbackModelViewerUrl);
-      }
-      if (!stage.isConnected || !page.isConnected) return;
-      const isUSDZModel = modelResult.isUSDZModel;
-      const loadedModel = modelResult.loaded;
-      if (primaryLoadError && status) status.textContent = 'USDZ BACKUP LOADED';
-      const modelScene = isUSDZModel ? loadedModel : loadedModel && loadedModel.scene;
-      const modelAnimations = loadedModel && loadedModel.animations ? loadedModel.animations : [];
-      if (!modelScene || !modelScene.isObject3D) throw new Error('The model file loaded, but its 3D scene is empty or unsupported.');
-
-      modelRoot = new THREE.Group();
-      modelRoot.name = 'GeneArt_Imported_Model';
-      scene.add(modelRoot);
-      modelRoot.add(modelScene);
-
-      const bounds = new THREE.Box3().setFromObject(modelScene);
-      const size = new THREE.Vector3();
-      const center = new THREE.Vector3();
-      bounds.getSize(size);
-      bounds.getCenter(center);
-      modelSize = Math.max(size.x, size.y, size.z, 0.01);
-      modelScene.position.sub(center);
-
-      const fov = THREE.MathUtils.degToRad(camera.fov);
-      fitDistance = (modelSize * 0.62) / Math.tan(fov / 2);
-      fitDistance = Math.max(fitDistance * 1.45, 1);
-      camera.near = Math.max(modelSize / 10000, 0.001);
-      camera.far = Math.max(modelSize * 100, 100);
-      camera.position.set(fitDistance * 0.82, fitDistance * 0.46, fitDistance * 1.15);
-      camera.lookAt(0, 0, 0);
-
-      const floorY = -(size.y * 0.52);
-      const gridSize = Math.max(modelSize * 5, 8);
-      const grid = new THREE.GridHelper(gridSize, 40, 0x277aa7, 0x173a56);
-      grid.position.y = floorY;
-      grid.material.transparent = true;
-      grid.material.opacity = 0.24;
-      scene.add(grid);
-
-      let triangleCount = 0;
-      let meshCount = 0;
-      const materialSet = new Set();
-      const textureSet = new Set();
-      traverseMeshes(mesh => {
-        mesh.userData.gaOriginalMaterial = mesh.material;
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        meshCount += 1;
-        const geometry = mesh.geometry;
-        if (geometry) {
-          const position = geometry.getAttribute('position');
-          const count = geometry.index ? geometry.index.count : (position ? position.count : 0);
-          triangleCount += Math.floor(count / 3);
-        }
-        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-        materials.forEach(material => {
-          if (!material) return;
-          materialSet.add(material);
-          ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'].forEach(key => {
-            if (material[key]) textureSet.add(material[key]);
-          });
-        });
-      });
-
-      const triangleLabel = page.querySelector('[data-ga-model-triangles]');
-      if (triangleLabel) triangleLabel.textContent = triangleCount.toLocaleString() + ' triangles · ' + meshCount + ' meshes';
-      const animationLabel = page.querySelector('[data-ga-model-animation-count]');
-      if (animationLabel) animationLabel.textContent = modelAnimations && modelAnimations.length ? modelAnimations.length + ' clips · ' + ((modelAnimations.find(clip => /idle/i.test(clip.name)) || modelAnimations[0]).name.replace(/^.*[|]/, '') + ' playing') : 'No clips';
-      const textureLabel = page.querySelector('[data-ga-model-texture-count]');
-      if (textureLabel) textureLabel.textContent = textureSet.size + ' textures loaded';
-      if (modelAnimations && modelAnimations.length) {
-        mixer = new THREE.AnimationMixer(modelScene);
-        const preferredAnimation = modelAnimations.find(clip => /idle/i.test(clip.name)) || modelAnimations[0];
-        if (preferredAnimation) mixer.clipAction(preferredAnimation).play();
-        clock = new THREE.Clock();
-      }
-
-      resize();
-      if (typeof ResizeObserver !== 'undefined') {
-        resizeObserver = new ResizeObserver(resize);
-        resizeObserver.observe(stage);
-      } else {
-        window.addEventListener('resize', resize, { passive: true });
-      }
-      if (loading) loading.classList.add('is-hidden');
-      if (status) status.textContent = primaryLoadError ? 'USDZ BACKUP READY' : (isUSDZModel ? 'USDZ MODEL READY' : 'glTF MODEL READY');
-      animate();
-    } catch (error) {
-      console.error('GeneArt Three.js model preview failed; switching to native model-viewer:', error);
-      try {
-        if (!stage.isConnected || !page.isConnected) return;
-        if (loading) {
-          loading.textContent = 'SWITCHING 3D VIEWER…';
-          loading.classList.remove('is-error', 'is-hidden');
-        }
-        await import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js');
-        await customElements.whenDefined('model-viewer');
-        if (!stage.isConnected || !page.isConnected) return;
-
-        nativeViewer = document.createElement('model-viewer');
-        nativeViewer.setAttribute('src', new URL(asset.modelViewerUrl, document.baseURI).href);
-        nativeViewer.setAttribute('alt', asset.name || 'GeneArt 3D model');
-        nativeViewer.setAttribute('camera-controls', '');
-        nativeViewer.setAttribute('auto-rotate', '');
-        nativeViewer.setAttribute('autoplay', '');
-        nativeViewer.setAttribute('animation-name', 'Armature|Idle');
-        nativeViewer.setAttribute('shadow-intensity', '1');
-        nativeViewer.setAttribute('exposure', '1.15');
-        nativeViewer.setAttribute('interaction-prompt', 'none');
-        nativeViewer.style.cssText = 'position:absolute;inset:0;z-index:1;width:100%;height:100%;background:transparent;--poster-color:transparent;';
-        nativeViewer.addEventListener('load', () => {
-          if (loading) loading.classList.add('is-hidden');
-          if (status) status.textContent = '3D MODEL READY · COMPATIBILITY VIEWER';
-        }, { once: true });
-        nativeViewer.addEventListener('error', event => {
-          console.error('GeneArt model-viewer fallback failed:', event);
-          if (loading) {
-            loading.textContent = 'MODEL FILE COULD NOT BE RENDERED · CHECK THE MODEL FILE URL';
-            loading.classList.add('is-error');
-          }
-          if (status) status.textContent = 'MODEL FILE ERROR';
-        }, { once: true });
-        canvas.style.display = 'none';
-        canvas.insertAdjacentElement('afterend', nativeViewer);
-        nativeViewer.addEventListener('progress', event => {
-          if (loading && !loading.classList.contains('is-hidden')) {
-            const progress = Math.round((event.detail?.totalProgress || 0) * 100);
-            loading.textContent = 'LOADING MODEL… ' + progress + '%';
-          }
-        });
-      } catch (fallbackError) {
-        console.error('GeneArt native model-viewer fallback failed:', fallbackError);
-        if (loading) {
-          const reason = fallbackError && fallbackError.message ? fallbackError.message : String(fallbackError || 'Unknown error');
-          loading.textContent = 'MODEL PREVIEW UNAVAILABLE · ' + reason.slice(0, 150);
-          loading.classList.add('is-error');
-        }
-        if (status) status.textContent = 'MODEL PREVIEW UNAVAILABLE';
-      }
-    }
+    }).filter(Boolean);
+    const triangleLabel = page.querySelector('[data-ga-model-triangles]');
+    if (triangleLabel) triangleLabel.textContent = 'glTF mesh loaded';
+    const animationLabel = page.querySelector('[data-ga-model-animation-count]');
+    if (animationLabel) animationLabel.textContent = animations.length
+      ? animations.length + ' clips · ' + (idle.replace(/^.*[|]/, '') + ' playing')
+      : 'No clips';
+    const textureLabel = page.querySelector('[data-ga-model-texture-count]');
+    if (textureLabel) textureLabel.textContent = materials.length + ' materials loaded';
   };
+
+  const markLoaded = () => {
+    if (isLoaded) return;
+    isLoaded = true;
+    setModelStats();
+    if (loading) loading.classList.add('is-hidden');
+    if (status) status.textContent = '3D CHARACTER READY';
+  };
+
+  const modelViewer = document.createElement('model-viewer');
+  modelViewer.className = 'ga-model-live-viewer';
+  modelViewer.setAttribute('alt', asset.name || 'GeneArt 3D character');
+  modelViewer.setAttribute('camera-controls', '');
+  modelViewer.setAttribute('auto-rotate', '');
+  modelViewer.setAttribute('rotation-per-second', '18deg');
+  modelViewer.setAttribute('autoplay', '');
+  modelViewer.setAttribute('shadow-intensity', '1.15');
+  modelViewer.setAttribute('shadow-softness', '0.85');
+  modelViewer.setAttribute('exposure', '1.12');
+  modelViewer.setAttribute('environment-image', 'neutral');
+  modelViewer.setAttribute('interaction-prompt', 'none');
+  modelViewer.setAttribute('loading', 'eager');
+  modelViewer.setAttribute('reveal', 'auto');
+  modelViewer.setAttribute('camera-orbit', '0deg 75deg auto');
+  modelViewer.setAttribute('camera-target', 'auto');
+  modelViewer.setAttribute('field-of-view', '30deg');
+  modelViewer.style.cssText = 'position:absolute;inset:0;z-index:2;width:100%;height:100%;background:transparent;--poster-color:transparent;';
+  modelViewer.addEventListener('load', markLoaded);
+  modelViewer.addEventListener('progress', event => {
+    if (!loading || isLoaded) return;
+    const progress = Math.round(((event.detail && event.detail.totalProgress) || 0) * 100);
+    loading.textContent = 'LOADING CHARACTER MODEL… ' + progress + '%';
+  });
+  modelViewer.addEventListener('error', event => {
+    console.error('GeneArt model-viewer failed to load glTF:', event);
+    if (loading) {
+      loading.textContent = 'MODEL LOAD FAILED · CHECK scene.gltf, scene.bin AND TEXTURE FILES';
+      loading.classList.add('is-error');
+    }
+    if (status) status.textContent = 'MODEL FILE ERROR';
+  });
+  canvas.replaceWith(modelViewer);
+  viewer = modelViewer;
 
   page.addEventListener('click', event => {
     const backgroundButton = event.target.closest('[data-ga-model-background]');
@@ -1333,82 +1255,38 @@ function init3DModelViewer(asset) {
         autoRotate = !autoRotate;
         control.classList.toggle('is-active', autoRotate);
         control.setAttribute('aria-pressed', String(autoRotate));
-        if (nativeViewer) {
-          if (autoRotate) nativeViewer.setAttribute('auto-rotate', '');
-          else nativeViewer.removeAttribute('auto-rotate');
-        }
+        if (autoRotate) viewer.setAttribute('auto-rotate', '');
+        else viewer.removeAttribute('auto-rotate');
       } else if (action === 'zoom-in') {
-        zoomBy(0.84);
+        zoomBy(0.82);
       } else if (action === 'zoom-out') {
-        zoomBy(1.19);
-      } else if (action === 'reset' && camera && modelRoot) {
-        modelRoot.rotation.set(0, 0, 0);
-        camera.position.set(fitDistance * 0.82, fitDistance * 0.46, fitDistance * 1.15);
-        camera.lookAt(0, 0, 0);
+        zoomBy(1.22);
+      } else if (action === 'reset') {
+        viewer.cameraOrbit = '0deg 75deg auto';
+        viewer.cameraTarget = 'auto';
+        viewer.fieldOfView = '30deg';
+        if (typeof viewer.updateFraming === 'function') viewer.updateFraming();
       } else if (action === 'fullscreen') {
         if (document.fullscreenElement) document.exitFullscreen?.();
         else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => showToast('Fullscreen is not available in this browser.'));
       }
-      return;
-    }
-    if (event.target.closest('[data-ga-model-download]')) {
-      const selectedLabel = page.querySelector('[data-ga-model-format]')?.value || 'USDZ · 4K';
-      const selectedFile = (asset.modelResolutions || []).find(item => item.label === selectedLabel);
-      if (!selectedFile || !selectedFile.url) {
-        showToast('That model download is not available yet.');
-        return;
-      }
-      const directLink = document.createElement('a');
-      directLink.href = selectedFile.url;
-      directLink.download = selectedFile.filename || '';
-      directLink.target = '_self';
-      directLink.rel = 'noopener';
-      directLink.style.display = 'none';
-      document.body.appendChild(directLink);
-      directLink.click();
-      directLink.remove();
     }
   });
 
-  const updateDownloadLabel = () => {
-    const select = page.querySelector('[data-ga-model-format]');
-    const button = page.querySelector('[data-ga-model-download]');
-    if (select && button) button.textContent = '↓ DOWNLOAD ' + (select.value || 'GLB · 4K');
-  };
-  const formatSelect = page.querySelector('[data-ga-model-format]');
-  if (formatSelect) formatSelect.addEventListener('change', updateDownloadLabel);
-
-  stage.addEventListener('wheel', event => {
-    if (!camera) return;
-    event.preventDefault();
-    zoomBy(event.deltaY > 0 ? 1.08 : 0.92);
-  }, { passive: false });
-  stage.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !modelRoot) return;
-    dragging = true;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    stage.classList.add('is-dragging');
-    stage.setPointerCapture(event.pointerId);
+  ensureGeneArtModelViewer().then(() => {
+    if (!page.isConnected || !viewer.isConnected) return;
+    viewer.setAttribute('src', new URL(asset.modelViewerUrl, document.baseURI).href);
+    if (status) status.textContent = 'LOADING glTF CHARACTER';
+  }).catch(error => {
+    console.error('GeneArt could not start the 3D viewer:', error);
+    if (loading) {
+      loading.textContent = '3D VIEWER COULD NOT START · ' + String(error.message || error).slice(0, 120);
+      loading.classList.add('is-error');
+    }
+    if (status) status.textContent = '3D VIEWER UNAVAILABLE';
   });
-  stage.addEventListener('pointermove', event => {
-    if (!dragging || !modelRoot) return;
-    modelRoot.rotation.y += (event.clientX - lastX) * 0.009;
-    modelRoot.rotation.x = THREE.MathUtils.clamp(modelRoot.rotation.x + (event.clientY - lastY) * 0.007, -0.85, 0.85);
-    lastX = event.clientX;
-    lastY = event.clientY;
-  });
-  const stopDrag = () => {
-    dragging = false;
-    stage.classList.remove('is-dragging');
-  };
-  stage.addEventListener('pointerup', stopDrag);
-  stage.addEventListener('pointercancel', stopDrag);
-  stage.addEventListener('lostpointercapture', stopDrag);
-  stage.addEventListener('contextmenu', event => event.preventDefault());
-
-  loadModel();
 }
+
 function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
