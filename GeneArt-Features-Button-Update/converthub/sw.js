@@ -3,9 +3,8 @@ const CACHE_NAME = 'geneart-converthub-shell-v2';
 const SHELL = [
   './',
   './index.html',
-  './converthub.css?v=20261209-pwa',
-  './converthub.css?v=20261209-engines',
-  './converthub.js?v=20261209-engines',
+  './converthub.css?v=20261209-final-01',
+  './converthub.js?v=20261209-final-01',
   './pwa.js?v=20261209-pwa',
   './manifest.json',
   './icon-192.svg',
