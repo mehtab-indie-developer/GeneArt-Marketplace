@@ -4052,3 +4052,44 @@ html[data-site-theme="poison"]{background:#26320b!important}
   .ga-license-copy,.mat-license-copy-row button{min-height:28px;padding:5px 8px;font-size:7px}
   .mat-license-copy-row,.ga-license-value{flex-wrap:wrap}
 }
+
+
+/* GeneArt model animation selector */
+.ga-model-animation-tools{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px;
+  padding:9px 10px;border:1px solid rgba(103,194,231,.22);border-radius:8px;
+  background:linear-gradient(100deg,rgba(12,54,76,.42),rgba(32,32,69,.35));
+}
+.ga-model-animation-heading{
+  display:inline-flex;align-items:center;gap:6px;margin-right:4px;
+  color:#8dcce8;font-size:7px;font-weight:950;letter-spacing:.14em;
+}
+.ga-model-animation-heading i{
+  width:6px;height:6px;border-radius:50%;background:#61d8ff;
+  box-shadow:0 0 9px rgba(82,205,255,.8);
+}
+.ga-model-animation-tools>button{
+  min-height:29px;padding:6px 12px;border:1px solid rgba(106,178,213,.3);
+  border-radius:6px;background:rgba(10,27,44,.82);color:#a9c9dc;
+  font-family:inherit;font-size:8px;font-weight:900;letter-spacing:.08em;
+  cursor:pointer;transition:all .18s ease;
+}
+.ga-model-animation-tools>button:hover:not(:disabled){
+  border-color:rgba(107,216,255,.78);color:#e6f8ff;
+  background:rgba(25,106,143,.34);box-shadow:0 0 13px rgba(62,183,226,.15);
+}
+.ga-model-animation-tools>button.is-active{
+  border-color:rgba(102,220,255,.82);color:#ecfbff;
+  background:linear-gradient(120deg,rgba(18,130,171,.58),rgba(63,77,160,.52));
+  box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 12px rgba(61,181,229,.14);
+}
+.ga-model-animation-tools>button:disabled{opacity:.42;cursor:not-allowed}
+.ga-model-animation-tools>button:focus-visible{outline:2px solid #77dfff;outline-offset:2px}
+.ga-model-animation-tools>small{
+  margin-left:auto;color:#85a9bd;font-size:7px;font-weight:850;letter-spacing:.1em;
+}
+@media(max-width:480px){
+  .ga-model-animation-tools{gap:5px;padding:8px}
+  .ga-model-animation-heading{width:100%;margin-bottom:2px}
+  .ga-model-animation-tools>small{width:100%;margin-left:0}
+}
