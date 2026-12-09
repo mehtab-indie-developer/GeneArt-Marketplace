@@ -4016,3 +4016,39 @@ html[data-site-theme="poison"]{background:#26320b!important}
 .ga-model-viewport canvas{display:none!important}
 .ga-model-viewport .ga-model-live-viewer{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .ga-model-viewport .ga-model-loading{z-index:4}
+
+
+/* GeneArt license copy controls */
+.ga-license-copy,
+.mat-license-copy-row button{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:27px;padding:5px 10px;border:1px solid rgba(91,190,235,.42);
+  border-radius:6px;background:linear-gradient(135deg,rgba(16,113,158,.22),rgba(91,76,169,.2));
+  color:#aeeaff;font-family:inherit;font-size:7px;font-weight:950;
+  letter-spacing:.12em;white-space:nowrap;cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.ga-license-copy:hover,
+.mat-license-copy-row button:hover{
+  border-color:rgba(111,218,255,.85);background:rgba(33,137,184,.3);
+  box-shadow:0 0 13px rgba(58,185,235,.18);transform:translateY(-1px);
+}
+.ga-license-copy:focus-visible,
+.mat-license-copy-row button:focus-visible{
+  outline:2px solid #75dcff;outline-offset:2px;
+}
+.ga-license-copy:disabled,
+.mat-license-copy-row button:disabled{opacity:.72;cursor:wait;transform:none}
+.ga-license-copy.is-copied,
+.mat-license-copy-row button.is-copied{
+  color:#a9ffd5;border-color:rgba(90,230,169,.65);
+  background:rgba(32,147,99,.2);box-shadow:0 0 12px rgba(68,222,151,.16);
+}
+.mat-license-copy-row{display:flex;align-items:center;gap:8px;min-width:0}
+.mat-license-copy-row strong{flex:1;min-width:0;overflow-wrap:anywhere}
+.ga-license-value{display:flex;align-items:center;gap:8px;min-width:0}
+.ga-license-value strong{flex:1;min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){
+  .ga-license-copy,.mat-license-copy-row button{min-height:28px;padding:5px 8px;font-size:7px}
+  .mat-license-copy-row,.ga-license-value{flex-wrap:wrap}
+}
