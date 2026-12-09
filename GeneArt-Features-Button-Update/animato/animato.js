@@ -853,7 +853,7 @@ const downloadBlob = (blob, filename) => {
         transfer:
           '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>BONE MAPPING</strong><small id="transferMatchCount">0 MATCHED</small></div><div id="transferMapList"></div><div class="mode-actions"><button class="mode-button" data-mode-action="auto-map">Auto map</button><button class="mode-button primary" data-mode-action="apply-transfer">Apply animation transfer</button></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>TRANSFER STATUS</strong></div><div class="property-row"><span>Source rig bones</span><b>'+(transferSourceRoot?collectBones(transferSourceRoot).length:0)+'</b></div><div class="property-row"><span>Target rig bones</span><b>'+collectBones(targetModelRoot||activeRoot).length+'</b></div><p class="mode-note">Bone tracks are copied to mapped target bones by name. Complex proportions and rig constraints may need cleanup.</p></section></div>',
         rig:
-          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>SELECTED NODE</strong></div><div class="property-row"><span>Name</span><b id="selectedNodeName">'+safeText(selectedRigNode?.name||"None")+'</b></div><div class="property-row"><span>Type</span><b id="selectedNodeType">'+(selectedRigNode?.isBone?"BONE":"SCENE NODE")+'</b></div><div class="property-row"><span>Children</span><b id="selectedNodeChildren">'+(selectedRigNode?.children?.length||0)+'</b></div><div class="mode-actions"><button class="mode-button" data-mode-action="select-root">Select character root</button><button class="mode-button" data-mode-action="detach-transform">Detach gizmo</button></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>POSE COPY</strong></div><label class="mode-field"><span>Copy selected transform to</span><select id="poseCopyTarget">'+(targetBoneOptions()||'<option value="">No bones found</option>')+'</select></label><div class="mode-actions"><button class="mode-button primary" data-mode-action="copy-pose">Copy pose transform</button></div><p class="mode-note">Copies current local position, rotation and scale. Use Retarget & Transfer to copy full animation tracks.</p></section></div>',
+          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>SELECTED NODE</strong></div><div class="property-row"><span>Name</span><b id="selectedNodeName">'+safeText(selectedRigNode?.name||"None")+'</b></div><div class="property-row"><span>Type</span><b id="selectedNodeType">'+(selectedRigNode?.isBone?"BONE":"SCENE NODE")+'</b></div><div class="property-row"><span>Children</span><b id="selectedNodeChildren">'+(selectedRigNode?.children?.length||0)+'</b></div><div class="mode-actions"><button class="mode-button" data-mode-action="select-root">Select character root</button><button class="mode-button" data-mode-action="detach-transform">Detach gizmo</button></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>POSE COPY</strong></div><label class="mode-field"><span>Copy selected transform to</span><select id="poseCopyTarget">'+(targetBoneOptions()||'<option value="">No bones found</option>')+'</select></label><div class="mode-actions"><button class="mode-button primary" data-mode-action="copy-pose">Copy pose transform</button></div><p class="mode-note">Copies current local position, rotation and scale.</p></section><section class="property-section"><div class="property-section-title"><span>03</span><strong>BONE ANIMATION COPY</strong></div><label class="mode-field"><span>Animation clip</span><select id="boneAnimClip">'+importedClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'</select></label><label class="mode-field"><span>Copy from bone</span><select id="boneAnimSource">'+(targetBoneOptions()||'<option value="">No bones found</option>')+'</select></label><label class="mode-field"><span>Paste onto bone</span><select id="boneAnimTarget">'+(targetBoneOptions()||'<option value="">No bones found</option>')+'</select></label><div class="mode-actions"><button class="mode-button primary" data-mode-action="copy-bone-animation">Copy animation track</button></div><p class="mode-note">Copies position, rotation and scale keyframes from one bone track to another within the selected animation clip. Requires embedded animation clips.</p></section></div>',
         face:
           '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>FACE RIG STATUS</strong></div><div class="property-row"><span>Morph targets</span><b>'+findMorphTargets().length+'</b></div><div class="mode-actions"><button class="mode-button" data-mode-action="face-blink">Blink</button><button class="mode-button" data-mode-action="face-smile">Smile</button><button class="mode-button" data-mode-action="face-reset">Reset</button></div><p class="mode-note">'+(findMorphTargets().length?"Morph targets detected. Adjust the sliders in the left panel.":"No morph targets detected. Import a blendshape-enabled character for facial controls.")+'</p></section></div>',
         objects:
@@ -905,6 +905,30 @@ const downloadBlob = (blob, filename) => {
       if(ext==="fbx")new FBXLoader().load(transferSourceURL,root=>done(root,root.animations||[]),undefined,fail);
       else new GLTFLoader().load(transferSourceURL,gltf=>done(gltf.scene,gltf.animations||[]),undefined,fail);
     }
+    function copyBoneAnimationTrack(){
+      if(!activeMixer||!importedClips.length){toast("This character has no embedded clips. Use Retarget & Transfer to import animation.");return;}
+      const sourceName=$("#boneAnimSource")?.value,targetName=$("#boneAnimTarget")?.value;
+      if(!sourceName||!targetName){toast("Choose both source and target bones.");return;}
+      if(sourceName===targetName){toast("Choose two different bones.");return;}
+      const clip=importedClips[Number($("#boneAnimClip")?.value||0)];
+      if(!clip){toast("Choose an animation clip.");return;}
+      const tracks=clip.tracks.filter(track=>track.name.startsWith(sourceName+".")||track.name.startsWith(sourceName+"[")).map(track=>{
+        const copy=track.clone();copy.name=targetName+track.name.slice(sourceName.length);return copy;
+      });
+      if(!tracks.length){toast("No transform animation tracks were found for "+sourceName+".");return;}
+      const copied=new THREE.AnimationClip(clip.name+" · "+sourceName+" to "+targetName,clip.duration,tracks);
+      importedClips.push(copied);
+      activeMixer.stopAllAction();
+      const action=activeMixer.clipAction(copied);action.reset();action.enabled=true;
+      action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
+      action.clampWhenFinished=!loopEnabled;action.timeScale=speed;action.play();
+      isPlaying=true;activeAction="bone-copy";timelineTime=0;
+      $("#activeMotionLabel").textContent="BONE COPY / "+targetName.toUpperCase();
+      $("#trackClipLabel").textContent="Bone copy "+targetName;
+      $("#playButton").textContent="Ⅱ";
+      $("#workspaceStatus").textContent="Playing copied bone animation";
+      toast("Copied "+tracks.length+" animation track(s) from "+sourceName+" to "+targetName+".");
+    }
     function applyAnimationTransfer(){
       if(!transferSourceRoot||!transferSourceClips.length){toast("Upload a source model with animation clips first.");return;}
       if(!uploadedModel||!targetModelRoot||!collectBones(targetModelRoot).length){toast("Import a rigged target character before transferring animation.");return;}
@@ -923,6 +947,7 @@ const downloadBlob = (blob, filename) => {
       });
       if(!tracks.length){toast("No compatible bone tracks matched. Check the bone map and both rig structures.");return;}
       const retargeted=new THREE.AnimationClip(clip.name+" · Retargeted",clip.duration,tracks);
+      importedClips.push(retargeted);
       activeMixer.stopAllAction();
       const action=activeMixer.clipAction(retargeted);action.reset();action.enabled=true;
       action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
@@ -1023,6 +1048,7 @@ const downloadBlob = (blob, filename) => {
         case "stop-playback":$("#stopButton").click();break;
         case "analyze-transfer":case "auto-map":renderTransferMappings();toast("Bone mapping analyzed.");break;
         case "apply-transfer":applyAnimationTransfer();break;
+        case "copy-bone-animation":copyBoneAnimationTrack();break;
         case "detach-transform":transformControls.detach();toast("Transform gizmo detached.");break;
         case "select-root":selectedRigNode=activeRoot;transformControls.attach(activeRoot);renderRigSidebar();break;
         case "reset-transform":
