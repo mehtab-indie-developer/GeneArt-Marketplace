@@ -1437,8 +1437,259 @@ const downloadBlob = (blob, filename) => {
       const project={application:"Animato Studio",version:3,workspace:activeWorkspace,character:$("#modelName").textContent,animationClips:importedClips.map(clip=>clip.name),sourceAnimation:transferSourceFileName||null,secondaryCharacter:secondaryRoot?true:false,propAnchor:attachedPropAnchor,activeAction,playbackSpeed:speed,loop:loopEnabled,segmentDuration,sequence:sequence.slice(),camera:{position:camera.position.toArray(),fov:camera.fov},savedAt:new Date().toISOString(),note:"Project metadata only. Reselect original model, animation source and prop files when reopening."};
       downloadBlob(new Blob([JSON.stringify(project,null,2)],{type:"application/json"}),"animato-project.json");toast("Project setup saved as JSON.");
     }
+    const captureBoneSpecs=[
+      {key:"leftArm",from:11,to:13,aliases:["leftarm","leftupperarm"]},
+      {key:"leftForeArm",from:13,to:15,aliases:["leftforearm","leftlowerarm"]},
+      {key:"rightArm",from:12,to:14,aliases:["rightarm","rightupperarm"]},
+      {key:"rightForeArm",from:14,to:16,aliases:["rightforearm","rightlowerarm"]},
+      {key:"leftThigh",from:23,to:25,aliases:["leftupleg","leftthigh"]},
+      {key:"leftShin",from:25,to:27,aliases:["leftleg","leftcalf"]},
+      {key:"rightThigh",from:24,to:26,aliases:["rightupleg","rightthigh"]},
+      {key:"rightShin",from:26,to:28,aliases:["rightleg","rightcalf"]}
+    ];
+    function setCaptureStatus(title,message,poseState){
+      if($("#captureStatusTitle"))$("#captureStatusTitle").textContent=title;
+      if($("#captureStatusText"))$("#captureStatusText").textContent=message;
+      if($("#capturePoseState")){
+        $("#capturePoseState").textContent=poseState||"CAMERA OFF";
+        $("#capturePoseState").classList.toggle("pose-detected",poseState==="POSE TRACKED");
+      }
+      if($("#captureTrackingReadout"))$("#captureTrackingReadout").textContent=poseState==="POSE TRACKED"?"ACTIVE":"OFF";
+    }
+    function updateCaptureReadouts(){
+      if($("#captureBoneCount"))$("#captureBoneCount").textContent=String(cameraCapture.calibration?.length||0);
+      if($("#captureFrameCount"))$("#captureFrameCount").textContent=String(cameraCapture.frames.length);
+      if($("#captureTrackingReadout"))$("#captureTrackingReadout").textContent=cameraCapture.lastLandmarks?"ACTIVE":"OFF";
+    }
+    function getCaptureTargets(){
+      const bones=collectBones(targetModelRoot||activeRoot);
+      const normal=bones.map(bone=>({bone,key:normalizeBoneKey(bone.name)}));
+      return captureBoneSpecs.map(spec=>{
+        const found=normal.find(item=>spec.aliases.some(alias=>item.key.endsWith(alias)||item.key===alias));
+        return found?{...spec,bone:found.bone}:null;
+      }).filter(Boolean);
+    }
+    function poseSegmentAngle(landmarks,from,to){
+      const a=landmarks[from],b=landmarks[to];
+      if(!a||!b||(a.visibility??1)<.35||(b.visibility??1)<.35)return null;
+      return Math.atan2(-(b.y-a.y),b.x-a.x);
+    }
+    function calibrateCameraPose(){
+      if(!cameraCapture.lastLandmarks){toast("Wait until the camera detects your full-body pose.");return;}
+      if(!uploadedModel||!collectBones(targetModelRoot||activeRoot).length){toast("Import a rigged character before calibrating motion.");return;}
+      const targets=getCaptureTargets();
+      if(!targets.length){toast("No supported Mixamo-style arm or leg bones were found on this rig.");return;}
+      cameraCapture.targets=targets;
+      cameraCapture.calibration=targets.map(target=>({
+        ...target,baseAngle:poseSegmentAngle(cameraCapture.lastLandmarks,target.from,target.to),
+        baseQuaternion:target.bone.quaternion.clone()
+      })).filter(item=>item.baseAngle!==null);
+      updateCaptureReadouts();
+      setCaptureStatus("Pose calibrated",cameraCapture.calibration.length+" rig controls mapped. Move naturally in front of the camera, then record.","POSE TRACKED");
+      toast("Motion capture calibrated: "+cameraCapture.calibration.length+" bones mapped.");
+    }
+    function applyCameraPose(landmarks,timestamp){
+      cameraCapture.lastLandmarks=landmarks;
+      if(!cameraCapture.calibration?.length)return;
+      const rotations=[];
+      cameraCapture.calibration.forEach(item=>{
+        const angle=poseSegmentAngle(landmarks,item.from,item.to);
+        if(angle===null)return;
+        const delta=Math.atan2(Math.sin(angle-item.baseAngle),Math.cos(angle-item.baseAngle));
+        const correction=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),delta);
+        item.bone.quaternion.copy(item.baseQuaternion).multiply(correction);
+        rotations.push({name:item.bone.name,quaternion:item.bone.quaternion.toArray()});
+      });
+      if(cameraCapture.recording&&timestamp-cameraCapture.lastSampleAt>=33){
+        cameraCapture.lastSampleAt=timestamp;
+        cameraCapture.frames.push({time:(timestamp-cameraCapture.startedAt)/1000,rotations});
+        updateCaptureReadouts();
+      }
+    }
+    function drawCapturePose(landmarks){
+      const canvas=$("#captureOverlay"),video=$("#captureVideo");
+      if(!canvas||!video||!video.videoWidth)return;
+      if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){
+        canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+      }
+      const ctx=canvas.getContext("2d");
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const links=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+      ctx.save();ctx.translate(canvas.width,0);ctx.scale(-1,1);
+      ctx.lineWidth=Math.max(2,canvas.width*.003);
+      ctx.strokeStyle="rgba(239,174,94,.92)";
+      links.forEach(([a,b])=>{
+        if(!landmarks[a]||!landmarks[b])return;
+        ctx.beginPath();
+        ctx.moveTo(landmarks[a].x*canvas.width,landmarks[a].y*canvas.height);
+        ctx.lineTo(landmarks[b].x*canvas.width,landmarks[b].y*canvas.height);
+        ctx.stroke();
+      });
+      ctx.fillStyle="#fff0d8";
+      [11,12,13,14,15,16,23,24,25,26,27,28].forEach(i=>{
+        const point=landmarks[i];if(!point)return;
+        ctx.beginPath();ctx.arc(point.x*canvas.width,point.y*canvas.height,Math.max(3,canvas.width*.006),0,Math.PI*2);ctx.fill();
+      });
+      ctx.restore();
+    }
+    async function startCameraCapture(){
+      if(!uploadedModel||!collectBones(targetModelRoot||activeRoot).length){
+        toast("First import your rigged target character in the Character panel.");return;
+      }
+      if(!navigator.mediaDevices?.getUserMedia){
+        toast("Camera access requires HTTPS or localhost and a browser with camera support.");return;
+      }
+      try{
+        if(!cameraCapture.stream){
+          cameraCapture.stream=await navigator.mediaDevices.getUserMedia({
+            audio:false,video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}}
+          });
+          const video=$("#captureVideo");
+          video.srcObject=cameraCapture.stream;
+          await video.play();
+        }
+        $("#captureCameraPip").hidden=false;
+        setCaptureStatus("Loading body tracker","Preparing pose tracking. The first model load needs an internet connection.","CAMERA ON");
+        if(!cameraCapture.landmarker){
+          const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+          const fileset=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+          const options={
+            baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"},
+            runningMode:"VIDEO",numPoses:1
+          };
+          try{
+            cameraCapture.landmarker=await vision.PoseLandmarker.createFromOptions(fileset,{
+              ...options,baseOptions:{...options.baseOptions,delegate:"GPU"}
+            });
+          }catch(gpuError){
+            cameraCapture.landmarker=await vision.PoseLandmarker.createFromOptions(fileset,options);
+          }
+        }
+        if(!cameraCapture.raf){
+          const tick=()=>{
+            if(!cameraCapture.stream)return;
+            const video=$("#captureVideo");
+            if(video&&video.readyState>=2&&cameraCapture.landmarker){
+              try{
+                const now=performance.now();
+                const result=cameraCapture.landmarker.detectForVideo(video,now);
+                const landmarks=result.landmarks?.[0];
+                if(landmarks){
+                  drawCapturePose(landmarks);applyCameraPose(landmarks,now);setCapturePoseStatus(true);
+                }else{
+                  const canvas=$("#captureOverlay");
+                  if(canvas)canvas.getContext("2d").clearRect(0,0,canvas.width,canvas.height);
+                  setCapturePoseStatus(false);
+                }
+              }catch(error){console.warn("Pose tracking frame failed",error);}
+            }
+            cameraCapture.raf=requestAnimationFrame(tick);
+          };
+          cameraCapture.raf=requestAnimationFrame(tick);
+        }
+        setCaptureStatus("Camera and pose tracker ready","Stand far enough back to keep your full body visible, then calibrate your neutral pose.","CAMERA ON");
+        toast("Camera motion capture is ready.");
+      }catch(error){
+        console.error("Camera capture could not start",error);
+        setCaptureStatus("Camera setup failed",
+          error.name==="NotAllowedError"?"Allow camera permission in your browser, then try again.":"Check camera access and internet connection, then retry.",
+          "CAMERA ERROR");
+        toast("Could not start camera capture. Check browser permission and connection.");
+      }
+    }
+    function setCapturePoseStatus(detected){
+      if($("#capturePoseState")){
+        $("#capturePoseState").textContent=detected?"POSE TRACKED":"SEARCHING FOR BODY";
+        $("#capturePoseState").classList.toggle("pose-detected",detected);
+      }
+      if($("#captureStatusTitle")&&!cameraCapture.recording&&detected){
+        $("#captureStatusTitle").textContent=cameraCapture.calibration?"Body tracking active":"Body detected · calibrate pose";
+      }
+    }
+    function beginCameraRecording(){
+      if(!cameraCapture.stream||!cameraCapture.landmarker){
+        toast("Enable the camera and wait for pose tracking first.");return;
+      }
+      if(!cameraCapture.calibration?.length){
+        calibrateCameraPose();
+        if(!cameraCapture.calibration?.length)return;
+      }
+      cameraCapture.frames=[];
+      cameraCapture.recording=true;
+      cameraCapture.startedAt=performance.now();
+      cameraCapture.lastSampleAt=0;
+      setCaptureStatus("Recording body motion","Move through the action smoothly. Select Finish capture to create an animation clip.","RECORDING");
+      $("#captureCameraPip")?.classList.add("is-recording");
+      toast("Motion recording started.");
+    }
+    function finishCameraRecording(){
+      cameraCapture.recording=false;
+      $("#captureCameraPip")?.classList.remove("is-recording");
+      if(cameraCapture.frames.length<2){
+        setCaptureStatus("Capture too short","Record longer while your body is visible, then finish again.","CAMERA ON");
+        toast("Not enough motion frames to create a clip.");return;
+      }
+      const names=cameraCapture.calibration?.map(item=>item.bone.name)||[];
+      const times=cameraCapture.frames.map(frame=>frame.time);
+      const tracks=names.map(name=>{
+        const values=[];
+        cameraCapture.frames.forEach(frame=>{
+          const found=frame.rotations.find(rotation=>rotation.name===name);
+          if(found)values.push(...found.quaternion);
+          else{
+            const baseline=cameraCapture.calibration.find(item=>item.bone.name===name);
+            values.push(...(baseline?.baseQuaternion.toArray()||[0,0,0,1]));
+          }
+        });
+        return values.length===times.length*4
+          ?new THREE.QuaternionKeyframeTrack(name+".quaternion",times,values):null;
+      }).filter(Boolean);
+      if(!tracks.length){toast("No bone animation tracks were recorded.");return;}
+      const clip=new THREE.AnimationClip("Camera Capture "+new Date().toLocaleTimeString(),-1,tracks);
+      importedClips.push(clip);
+      if(!activeMixer)activeMixer=new THREE.AnimationMixer(targetModelRoot||activeRoot);
+      renderImportedClipControls();
+      const selector=$("#importedClipSelect");
+      if(selector)selector.value=String(importedClips.length-1);
+      if($("#importedClipsPanel"))$("#importedClipsPanel").hidden=false;
+      activeMixer.stopAllAction();
+      activeAnimationClip=clip;
+      const action=activeMixer.clipAction(clip);
+      action.reset();action.enabled=true;action.setLoop(THREE.LoopRepeat,Infinity);action.play();
+      isPlaying=true;activeAction="camera-capture";$("#playButton").textContent="Ⅱ";
+      $("#activeMotionLabel").textContent="CAMERA CAPTURE / "+clip.name.toUpperCase();
+      $("#trackClipLabel").textContent=clip.name;
+      cameraCapture.calibration.forEach(item=>item.bone.quaternion.copy(item.baseQuaternion));
+      setCaptureStatus("Animation clip created",clip.name+" · "+tracks.length+" bone tracks · "+cameraCapture.frames.length+" samples.","POSE TRACKED");
+      updateCaptureReadouts();
+      toast("Camera motion created as an editable animation clip.");
+    }
+    function stopCameraCapture(){
+      cameraCapture.recording=false;
+      if(cameraCapture.raf)cancelAnimationFrame(cameraCapture.raf);
+      cameraCapture.raf=0;
+      if(cameraCapture.stream){
+        cameraCapture.stream.getTracks().forEach(track=>track.stop());
+        cameraCapture.stream=null;
+      }
+      const video=$("#captureVideo");
+      if(video)video.srcObject=null;
+      if($("#captureCameraPip"))$("#captureCameraPip").hidden=true;
+      cameraCapture.lastLandmarks=null;
+      cameraCapture.calibration=null;
+      cameraCapture.frames=[];
+      if($("#captureOverlay"))$("#captureOverlay").getContext("2d").clearRect(0,0,$("#captureOverlay").width,$("#captureOverlay").height);
+      $("#captureCameraPip")?.classList.remove("is-recording");
+      updateCaptureReadouts();
+      setCaptureStatus("Camera stopped","Enable the camera when you are ready for another capture.","CAMERA OFF");
+    }
     function runModeAction(action){
       switch(action){
+        case "start-camera":startCameraCapture();break;
+        case "stop-camera":stopCameraCapture();break;
+        case "calibrate-camera":calibrateCameraPose();break;
+        case "record-camera":beginCameraRecording();break;
+        case "finish-camera":finishCameraRecording();break;
         case "add-current":addToSequence(activeAction);renderWorkspacePanels();break;
         case "play-sequence":playSequenceNow();break;
         case "clear-sequence":sequence=[];sequencePlaying=false;sequenceIndex=-1;timelineTime=0;renderSequence();renderWorkspacePanels();toast("Sequence cleared.");break;
@@ -1499,6 +1750,14 @@ const downloadBlob = (blob, filename) => {
       }
     }
     modeSidebar.addEventListener("click",event=>{
+      const editorButton=event.target.closest("#playImportedFromEditor,#stopImportedFromEditor");
+      if(editorButton){
+        if(editorButton.id==="playImportedFromEditor")playSelectedImportedClip();
+        else{
+          if(activeMixer)activeMixer.stopAllAction();
+          isPlaying=false;$("#playButton").textContent="▶";toast("Character animation stopped.");
+        }
+      }
       const action=event.target.closest("[data-mode-action]");if(action)runModeAction(action.dataset.modeAction);
       const cameraButton=event.target.closest("[data-camera]");
       if(cameraButton){setCameraView(cameraButton.dataset.camera);return;}
@@ -1543,6 +1802,13 @@ const downloadBlob = (blob, filename) => {
     });
     modeSidebar.addEventListener("input",event=>{
       if(event.target.id==="boneSearch")renderRigSidebar();
+      if(event.target.id==="motionSpeed"){
+        speed=Number(event.target.value);
+        $("#speedSlider").value=String(speed);
+        $("#speedValue").textContent=speed.toFixed(2)+"×";
+        if(activeMixer)activeMixer.timeScale=speed;
+        if($("#motionSpeedLabel"))$("#motionSpeedLabel").textContent=speed.toFixed(2)+"×";
+      }
       if(event.target.id==="segmentDuration"){segmentDuration=Number(event.target.value);$("#segmentDurationValue").textContent=segmentDuration.toFixed(1)+"s";const stats=modeSidebar.querySelectorAll(".mode-stat strong");if(stats[1])stats[1].textContent=(sequence.length*segmentDuration).toFixed(1)+"s";updateTimeUI();}
       if(event.target.id==="propScale"){$("#propScaleValue").textContent=Number(event.target.value).toFixed(2)+"×";if(attachedPropRoot)updateAttachedPropTransform();}
       if(["propOffsetX","propOffsetY","propOffsetZ","propRotateX","propRotateY","propRotateZ"].includes(event.target.id))updateAttachedPropTransform();
