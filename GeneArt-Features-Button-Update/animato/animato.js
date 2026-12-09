@@ -38,8 +38,8 @@ const downloadBlob = (blob, filename) => {
     const { FBXLoader } = await import("three/addons/loaders/FBXLoader.js");
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x151e2a);
-    scene.fog = new THREE.Fog(0x151e2a, 10, 23);
+    scene.background = new THREE.Color(0x24262a);
+    scene.fog = new THREE.Fog(0x24262a, 10, 23);
 
     const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 100);
     camera.position.set(4.1, 3.15, 6.1);
@@ -63,8 +63,8 @@ const downloadBlob = (blob, filename) => {
     controls.maxPolarAngle = Math.PI * 0.49;
     controls.update();
 
-    scene.add(new THREE.HemisphereLight(0xb7d5ed, 0x29313f, 1.65));
-    const keyLight = new THREE.DirectionalLight(0xf0f7ff, 3.1);
+    scene.add(new THREE.HemisphereLight(0xd6d9df, 0x44464b, 1.8));
+    const keyLight = new THREE.DirectionalLight(0xfff3e4, 3.25);
     keyLight.position.set(4, 7, 4);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -73,23 +73,23 @@ const downloadBlob = (blob, filename) => {
     keyLight.shadow.camera.top = 6;
     keyLight.shadow.camera.bottom = -4;
     scene.add(keyLight);
-    const cyanLight = new THREE.PointLight(0x57d2e7, 19, 9, 2);
+    const cyanLight = new THREE.PointLight(0xe5a04a, 8, 9, 2);
     cyanLight.position.set(-3.2, 2.5, -1.7);
     scene.add(cyanLight);
-    const violetLight = new THREE.PointLight(0x8176e9, 14, 8, 2);
+    const violetLight = new THREE.PointLight(0x929aa5, 5, 8, 2);
     violetLight.position.set(3, 2, -2.5);
     scene.add(violetLight);
 
     const ground = new THREE.Mesh(
       new THREE.CircleGeometry(8, 72),
-      new THREE.MeshStandardMaterial({ color: 0x18232e, roughness: 0.87, metalness: 0.08 })
+      new THREE.MeshStandardMaterial({ color: 0x24262a, roughness: 0.87, metalness: 0.08 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.055;
     ground.receiveShadow = true;
     scene.add(ground);
 
-    const grid = new THREE.GridHelper(14, 28, 0x466579, 0x293c4d);
+    const grid = new THREE.GridHelper(14, 28, 0x74787f, 0x44474d);
     grid.position.y = -0.045;
     grid.material.transparent = true;
     grid.material.opacity = 0.52;
@@ -97,7 +97,7 @@ const downloadBlob = (blob, filename) => {
 
     const groundRing = new THREE.Mesh(
       new THREE.RingGeometry(1.28, 1.31, 80),
-      new THREE.MeshBasicMaterial({ color: 0x4ab8c9, transparent: true, opacity: 0.34, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ color: 0xc08845, transparent: true, opacity: 0.34, side: THREE.DoubleSide })
     );
     groundRing.rotation.x = -Math.PI / 2;
     groundRing.position.y = -0.035;
@@ -113,7 +113,7 @@ const downloadBlob = (blob, filename) => {
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
     const particles = new THREE.Points(
       particleGeometry,
-      new THREE.PointsMaterial({ color: 0x9bdfea, size: 0.018, transparent: true, opacity: 0.43, sizeAttenuation: true })
+      new THREE.PointsMaterial({ color: 0xd5a15e, size: 0.018, transparent: true, opacity: 0.43, sizeAttenuation: true })
     );
     scene.add(particles);
 
@@ -121,12 +121,12 @@ const downloadBlob = (blob, filename) => {
       color, metalness: metalness || 0.18, roughness: roughness === undefined ? 0.5 : roughness,
       emissive: emissive || 0x000000, emissiveIntensity: emissive ? 0.65 : 0
     });
-    const bodyMat = mat(0x526578, 0.48, 0.37);
-    const darkMat = mat(0x202a37, 0.52, 0.4);
-    const armorMat = mat(0x35485a, 0.68, 0.32);
-    const accentMat = mat(0x62d0dd, 0.56, 0.28, 0x1b7181);
-    const visorMat = mat(0x182532, 0.68, 0.19);
-    const jointMat = mat(0x96a9b7, 0.62, 0.36);
+    const bodyMat = mat(0x69717a, 0.48, 0.37);
+    const darkMat = mat(0x282b30, 0.52, 0.4);
+    const armorMat = mat(0x474c54, 0.68, 0.32);
+    const accentMat = mat(0xe6a04b, 0.56, 0.28, 0x80501e);
+    const visorMat = mat(0x1c1f23, 0.68, 0.19);
+    const jointMat = mat(0xb0b4ba, 0.62, 0.36);
 
     function makeMesh(geometry, material, parent, position, scale) {
       const mesh = new THREE.Mesh(geometry, material);
