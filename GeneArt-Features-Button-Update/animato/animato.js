@@ -1838,7 +1838,7 @@ let animatoBootStage = "loading Three.js modules";
       if(event.target.id==="speedSliderProperty"){
         const value=Number(event.target.value);speed=value;
         $("#speedSlider").value=String(value);$("#speedValue").textContent=value.toFixed(2)+"×";
-        $("#speedValueProperty").textContent=value.toFixed(2)+"×";if(activeMixer)activeMixer.timeScale=value;
+        const propertySpeedLabel=$("#speedValueProperty");if(propertySpeedLabel)propertySpeedLabel.textContent=value.toFixed(2)+"×";if(activeMixer)activeMixer.timeScale=value;
       }
       if(event.target.id==="blendSlider"){
         const label=event.target.parentElement.querySelector("b");
@@ -1893,8 +1893,12 @@ let animatoBootStage = "loading Three.js modules";
     propertyHost.addEventListener("input",event=>{
       if(event.target.id==="motionSpeed"){
         speed=Number(event.target.value);$("#motionSpeedLabel").textContent=speed.toFixed(2)+"×";
-        $("#speedSlider").value=String(speed);$("#speedSliderProperty").value=String(speed);
-        $("#speedValue").textContent=speed.toFixed(2)+"×";$("#speedValueProperty").textContent=speed.toFixed(2)+"×";
+        const mainSpeedSlider=$("#speedSlider"),propertySpeedSlider=$("#speedSliderProperty");
+        const mainSpeedLabel=$("#speedValue"),propertySpeedLabel=$("#speedValueProperty");
+        if(mainSpeedSlider)mainSpeedSlider.value=String(speed);
+        if(propertySpeedSlider)propertySpeedSlider.value=String(speed);
+        if(mainSpeedLabel)mainSpeedLabel.textContent=speed.toFixed(2)+"×";
+        if(propertySpeedLabel)propertySpeedLabel.textContent=speed.toFixed(2)+"×";
         if(activeMixer)activeMixer.timeScale=speed;
       }
     });
@@ -1956,9 +1960,7 @@ let animatoBootStage = "loading Three.js modules";
       else{transformControls.attach(selectedSceneObject||activeRoot);transformControls.setMode(mode);}
       toast(mode==="select"?"Select tool active":mode.charAt(0).toUpperCase()+mode.slice(1)+" gizmo active");
     }));
-    ["posX","posY","posZ"].forEach((id,index)=>$("#"+id).addEventListener("change",event=>{
-      if(!activeRoot)return;activeRoot.position[["x","y","z"][index]]=Number(event.target.value)||0;
-    }));
+    // Legacy transform inputs were removed from the focused workflow inspector.
 
 
     // UI: model package / folder import and drag-and-drop.
@@ -2106,18 +2108,17 @@ let animatoBootStage = "loading Three.js modules";
     });
     const syncSpeed = value => {
       speed = Number(value);
-      $("#speedSlider").value = String(speed);
-      $("#speedSliderProperty").value = String(speed);
-      $("#speedValue").textContent = speed.toFixed(2) + "×";
-      $("#speedValueProperty").textContent = speed.toFixed(2) + "×";
+      const mainSlider = $("#speedSlider");
+      const propertySlider = $("#speedSliderProperty");
+      const mainLabel = $("#speedValue");
+      const propertyLabel = $("#speedValueProperty");
+      if (mainSlider) mainSlider.value = String(speed);
+      if (propertySlider) propertySlider.value = String(speed);
+      if (mainLabel) mainLabel.textContent = speed.toFixed(2) + "×";
+      if (propertyLabel) propertyLabel.textContent = speed.toFixed(2) + "×";
       if (activeMixer) activeMixer.timeScale = speed;
     };
     $("#speedSlider").addEventListener("input", event => syncSpeed(event.target.value));
-    $("#speedSliderProperty").addEventListener("input", event => syncSpeed(event.target.value));
-    $("#blendSlider").addEventListener("input", event => {
-      const label = event.target.parentElement.querySelector("b");
-      if (label) label.textContent = Number(event.target.value).toFixed(2) + "s";
-    });
     $("#zoomIn").addEventListener("click", () => {
       timelineZoom = Math.min(3, timelineZoom + 0.25);
       $("#timelineTrack").style.flex = "0 0 " + (100 * timelineZoom) + "%";
@@ -2149,19 +2150,12 @@ let animatoBootStage = "loading Three.js modules";
     });
     $("#wireToggle").addEventListener("click", toggleWireframe);
 
-    // Transform controls
-    ["posX", "posY", "posZ"].forEach((id, index) => {
-      $("#" + id).addEventListener("change", event => {
-        if (!activeRoot) return;
-        const axis = ["x", "y", "z"][index];
-        activeRoot.position[axis] = Number(event.target.value) || 0;
-      });
-    });
+    // Transform gizmo controls are driven directly from the viewport toolbar.
 
     // Inspector tabs
     $$("[data-property-tab]").forEach(button => button.addEventListener("click", () => {
       $$("[data-property-tab]").forEach(tab => tab.classList.toggle("active", tab === button));
-      const sections = $$$("#propertyContent .property-section");
+      const sections = $("#propertyContent .property-section");
       sections.forEach((section, index) => {
         if (button.dataset.propertyTab === "character") section.hidden = index > 1 && index !== 3;
         if (button.dataset.propertyTab === "motion") section.hidden = index < 2 || index === 3;
