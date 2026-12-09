@@ -17,7 +17,7 @@
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261209-pro-workspaces-03"></script>
+  <script type="module" src="animato.js?v=20261209-unreal-bundle-01"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -73,7 +73,20 @@
             <strong>Import rigged model</strong>
             <small>Drop a file here or <u>browse</u></small>
           </label>
-          <input id="modelInput" type="file" accept=".glb,.fbx,model/gltf-binary,application/octet-stream" hidden>
+          <input id="modelInput" type="file" multiple accept=".glb,.gltf,.fbx,.bin,.png,.jpg,.jpeg,.webp,.tga,.jpg,.jpeg,.mtl" hidden>
+          <div class="model-package-tools">
+            <button class="package-folder-button" id="chooseModelFolder" type="button">▱ Import Unreal export folder</button>
+            <input id="modelFolderInput" type="file" webkitdirectory directory multiple hidden>
+            <small>Choose the FBX / GLB / glTF together with its texture and binary files.</small>
+          </div>
+          <section class="model-package-panel" id="modelPackagePanel" hidden>
+            <div class="package-panel-heading"><strong id="modelPackageTitle">Model package detected</strong><span id="modelPackageCount">0 FILES</span></div>
+            <p id="modelPackageSummary">Select the main model file to continue.</p>
+            <div class="package-model-row">
+              <select id="packageModelSelect" aria-label="Choose the main model from this package"></select>
+              <button id="loadPackageModel" type="button">Load Model</button>
+            </div>
+          </section>
           <div class="model-current">
             <span class="model-file-icon">3D</span>
             <span class="model-current-copy"><strong id="modelName">Sample Character</strong><small id="modelState">Built-in preview rig</small></span>
