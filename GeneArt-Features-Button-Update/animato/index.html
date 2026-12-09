@@ -10,7 +10,7 @@
   <title>Animato Studio — GeneArt</title>
   <link rel="icon" type="image/svg+xml" href="./animato-icon.svg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="animato.css?v=20261209-viewport-recovery-02">
+  <link rel="stylesheet" href="animato.css?v=20261210-refresh-control-01">
   <script type="importmap">
     {
       "imports": {
@@ -19,7 +19,7 @@
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261209-viewport-recovery-02"></script>
+  <script type="module" src="animato.js?v=20261210-refresh-control-01"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -40,6 +40,7 @@
       <div class="menu-popover" id="menuPopover" hidden></div>
       <div class="top-actions">
         <span class="save-indicator"><i></i> LOCAL WORKSPACE</span>
+        <button class="top-button icon-only refresh-app-button" id="refreshAppButton" type="button" title="Refresh Animato" aria-label="Refresh Animato"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg></button>
         <button class="top-button install-app-button" id="installAppButton" type="button">Install Animato ↓</button>
         <button class="top-button quiet" id="saveSetup" type="button" title="Download this workspace setup">Save Setup</button>
         <button class="top-button record-button" id="recordButton" type="button"><span class="record-dot"></span> Record</button>
@@ -279,6 +280,6 @@
     <div class="studio-footer"><span>ANIMATO <b>·</b> LIVE CHARACTER WORKSPACE</span><span>GENEART STUDIO <b>·</b> BROWSER PREVIEW</span><span>LOCAL PROCESSING <b>●</b></span></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="pwa.js?v=20261209-viewport-recovery-02"></script>
+  <script src="pwa.js?v=20261210-refresh-control-01"></script>
 </body>
 </html>
