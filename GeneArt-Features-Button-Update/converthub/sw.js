@@ -1,10 +1,12 @@
 'use strict';
-const CACHE_NAME = 'geneart-converthub-shell-v1';
+const CACHE_NAME = 'geneart-converthub-shell-v2';
 const SHELL = [
   './',
   './index.html',
-  './converthub.css',
-  './converthub.js',
+  './converthub.css?v=20261209-pwa',
+  './converthub.css?v=20261209-engines',
+  './converthub.js?v=20261209-engines',
+  './pwa.js?v=20261209-pwa',
   './manifest.json',
   './icon-192.svg',
   './icon-512.svg',
