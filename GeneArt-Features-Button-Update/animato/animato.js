@@ -508,6 +508,7 @@ const downloadBlob = (blob, filename) => {
       }
       sequence.push(name);
       renderSequence();
+      if (activeWorkspace === "motion") renderWorkspacePanels();
       toast(name.charAt(0).toUpperCase() + name.slice(1) + " added to sequence.");
     }
 
@@ -1260,6 +1261,7 @@ const downloadBlob = (blob, filename) => {
       sequenceIndex = -1;
       timelineTime = 0;
       renderSequence();
+      if (activeWorkspace === "motion") renderWorkspacePanels();
       toast("Sequence cleared.");
     });
     $("#playSequence").addEventListener("click", () => {
