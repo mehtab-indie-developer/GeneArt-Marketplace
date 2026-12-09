@@ -2144,59 +2144,72 @@ let animatoBootStage = "loading Three.js modules";
     });
 
     // Viewport tools, sky presets and live scene lighting controls
+
     const sceneSettingsPanel = $("#sceneSettingsPanel");
     const sceneSettingsToggle = $("#sceneSettingsToggle");
     const defaultSceneLighting = { environment: 1.8, key: 3.25, exposure: 1.08 };
     const skyPresets = {
-      studio:   { background: 0x24262a, fog: 0x24262a, sky: 0xd6d9df, ground: 0x44464b, key: 0xfff3e4 },
-      daylight: { background: 0x8eb8d8, fog: 0x8eb8d8, sky: 0xd9edff, ground: 0x596b78, key: 0xffffff },
-      sunset:   { background: 0xb87959, fog: 0xb87959, sky: 0xffd2a1, ground: 0x514047, key: 0xffc17f },
-      night:    { background: 0x101a32, fog: 0x101a32, sky: 0x8799c7, ground: 0x252d48, key: 0xb8c9ff }
+      studio:{background:0x24262a,fog:0x24262a,sky:0xd6d9df,ground:0x44464b,key:0xfff3e4},
+      daylight:{background:0x8eb8d8,fog:0x8eb8d8,sky:0xd9edff,ground:0x596b78,key:0xffffff},
+      sunset:{background:0xb87959,fog:0xb87959,sky:0xffd2a1,ground:0x514047,key:0xffc17f},
+      night:{background:0x101a32,fog:0x101a32,sky:0x8799c7,ground:0x252d48,key:0xb8c9ff}
     };
     const setSceneSky = presetName => {
       const preset = skyPresets[presetName] || skyPresets.studio;
       scene.background.setHex(preset.background);
-      scene.fog.color.setHex(preset.fog);
+      if(scene.fog) scene.fog.color.setHex(preset.fog);
       hemisphereLight.color.setHex(preset.sky);
       hemisphereLight.groundColor.setHex(preset.ground);
       keyLight.color.setHex(preset.key);
       ground.material.color.setHex(preset.ground);
-      $("#skyPreset").value = skyPresets[presetName] ? presetName : "studio";
+      const selector=$("#skyPreset");
+      if(selector) selector.value=skyPresets[presetName]?presetName:"studio";
     };
-    const updateSceneSetting = (input, output, value, digits, apply) => {
-      const numeric = Number(value);
-      output.textContent = numeric.toFixed(digits);
-      apply(numeric);
-    };
-    sceneSettingsToggle.addEventListener("click", () => {
-      const open = sceneSettingsPanel.hidden;
-      sceneSettingsPanel.hidden = !open;
-      sceneSettingsToggle.classList.toggle("active", open);
-      sceneSettingsToggle.setAttribute("aria-expanded", String(open));
-    });
-    $("#sceneSettingsClose").addEventListener("click", () => {
-      sceneSettingsPanel.hidden = true;
-      sceneSettingsToggle.classList.remove("active");
-      sceneSettingsToggle.setAttribute("aria-expanded", "false");
-    });
-    $("#skyPreset").addEventListener("change", event => setSceneSky(event.target.value));
-    $("#environmentLight").addEventListener("input", event => updateSceneSetting(event.target, $("#environmentLightValue"), event.target.value, 1, value => { hemisphereLight.intensity = value; }));
-    $("#keyLightPower").addEventListener("input", event => updateSceneSetting(event.target, $("#keyLightPowerValue"), event.target.value, 1, value => { keyLight.intensity = value; }));
-    $("#sceneExposure").addEventListener("input", event => updateSceneSetting(event.target, $("#sceneExposureValue"), event.target.value, 2, value => { renderer.toneMappingExposure = value; }));
-    $("#resetSceneSettings").addEventListener("click", () => {
-      $("#environmentLight").value = String(defaultSceneLighting.environment);
-      $("#keyLightPower").value = String(defaultSceneLighting.key);
-      $("#sceneExposure").value = String(defaultSceneLighting.exposure);
-      $("#environmentLightValue").textContent = defaultSceneLighting.environment.toFixed(1);
-      $("#keyLightPowerValue").textContent = defaultSceneLighting.key.toFixed(1);
-      $("#sceneExposureValue").textContent = defaultSceneLighting.exposure.toFixed(2);
-      hemisphereLight.intensity = defaultSceneLighting.environment;
-      keyLight.intensity = defaultSceneLighting.key;
-      renderer.toneMappingExposure = defaultSceneLighting.exposure;
-      setSceneSky("studio");
-      toast("Scene lighting reset to studio defaults.");
-    });
-    $("[data-camera]").forEach(button => button.addEventListener("click", () => setCameraView(button.dataset.camera)));
+    if(sceneSettingsPanel && sceneSettingsToggle){
+      sceneSettingsToggle.addEventListener("click",()=>{
+        const open=sceneSettingsPanel.hidden;
+        sceneSettingsPanel.hidden=!open;
+        sceneSettingsToggle.classList.toggle("active",open);
+        sceneSettingsToggle.setAttribute("aria-expanded",String(open));
+      });
+      $("#sceneSettingsClose")?.addEventListener("click",()=>{
+        sceneSettingsPanel.hidden=true;
+        sceneSettingsToggle.classList.remove("active");
+        sceneSettingsToggle.setAttribute("aria-expanded","false");
+      });
+      $("#skyPreset")?.addEventListener("change",event=>setSceneSky(event.target.value));
+      $("#environmentLight")?.addEventListener("input",event=>{
+        const value=Number(event.target.value),out=$("#environmentLightValue");
+        if(out)out.textContent=value.toFixed(1);
+        hemisphereLight.intensity=value;
+      });
+      $("#keyLightPower")?.addEventListener("input",event=>{
+        const value=Number(event.target.value),out=$("#keyLightPowerValue");
+        if(out)out.textContent=value.toFixed(1);
+        keyLight.intensity=value;
+      });
+      $("#sceneExposure")?.addEventListener("input",event=>{
+        const value=Number(event.target.value),out=$("#sceneExposureValue");
+        if(out)out.textContent=value.toFixed(2);
+        renderer.toneMappingExposure=value;
+      });
+      $("#resetSceneSettings")?.addEventListener("click",()=>{
+        const environment=$("#environmentLight"),key=$("#keyLightPower"),exposure=$("#sceneExposure");
+        if(environment)environment.value=String(defaultSceneLighting.environment);
+        if(key)key.value=String(defaultSceneLighting.key);
+        if(exposure)exposure.value=String(defaultSceneLighting.exposure);
+        const e=$("#environmentLightValue"),k=$("#keyLightPowerValue"),x=$("#sceneExposureValue");
+        if(e)e.textContent=defaultSceneLighting.environment.toFixed(1);
+        if(k)k.textContent=defaultSceneLighting.key.toFixed(1);
+        if(x)x.textContent=defaultSceneLighting.exposure.toFixed(2);
+        hemisphereLight.intensity=defaultSceneLighting.environment;
+        keyLight.intensity=defaultSceneLighting.key;
+        renderer.toneMappingExposure=defaultSceneLighting.exposure;
+        setSceneSky("studio");
+        toast("Scene lighting reset to studio defaults.");
+      });
+    }
+    $$("[data-camera]").forEach(button=>button.addEventListener("click",()=>setCameraView(button.dataset.camera)));
     $("#gridToggle").addEventListener("click", () => {
       grid.visible = !grid.visible;
       groundRing.visible = grid.visible;
@@ -2323,7 +2336,11 @@ let animatoBootStage = "loading Three.js modules";
     } catch {}
     const detail = "Stage: " + animatoBootStage + " | " + (error?.name || "Error") + ": " + (error?.message || String(error)) +
       " | WebGL2: " + (webgl2 ? "available" : "unavailable") + " | WebGL1: " + (webgl1 ? "available" : "unavailable");
-    if (loading) {
+    const canvasAlreadyMounted = !!viewport?.querySelector("canvas");
+    if (loading && canvasAlreadyMounted) {
+      loading.classList.add("done");
+      console.error("Animato editor setup warning; keeping the live 3D viewport visible.", detail);
+    } else if (loading) {
       loading.classList.add("done");
       loading.replaceChildren();
       const heading = document.createElement("strong");
@@ -2336,6 +2353,6 @@ let animatoBootStage = "loading Three.js modules";
       loading.append(heading, message);
       loading.classList.remove("done");
     }
-    toast("3D startup failed. " + (error?.message || "Check browser graphics support."));
+    toast((canvasAlreadyMounted ? "Viewport is running; editor setup warning: " : "3D startup failed. ") + (error?.message || "Check browser graphics support."));
   }
 })();
