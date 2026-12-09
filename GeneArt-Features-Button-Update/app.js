@@ -50,7 +50,7 @@ const ASSETS = [
       { label: 'FBX', size: 'FBX folder', url: 'https://drive.google.com/drive/folders/1B9kaOC5ffL6xNzX6CqXCN03RLlhGeM-w?usp=drive_link', folder: true },
       { label: 'GLB', size: 'GLB folder', url: 'https://drive.google.com/drive/folders/1GdeinuFvnjYujsdIQJ6nOunaXdd9Ew3E?usp=drive_link', folder: true },
       { label: 'glTF', size: 'glTF folder', url: 'https://drive.google.com/drive/folders/1nyoN4bsQk9BjDkG3hi9oyJ_Y9peT0T2N?usp=drive_link', folder: true, default: true },
-      { label: 'USDZ', size: 'USDZ folder', url: 'https://drive.google.com/drive/folders/1tLgac0IE1k6QySlPkBCJF5-aJ_MgfVDZ?usp=drive_link', folder: true }
+      { label: 'USDZ', size: '4.1 MB · direct download', url: 'assets/LowPoly_Anime_Character_CyberStyle.usdz', direct: true }
     ],
     subcategories: ['Characters'],
     description: 'Low-poly anime-inspired cyberstyle character. The live GeneArt Object Chamber preview uses the uploaded glTF scene, external geometry and seven texture maps, with Idle and Walk animation clips. Download the standalone USDZ version.',
@@ -1033,7 +1033,7 @@ function show3DModelAsset(asset) {
   const resolutions = Array.isArray(asset.modelResolutions) ? asset.modelResolutions : [];
   const optionsMarkup = resolutions.map(item =>
     '<option value="' + escapeHTML(item.label) + '"' + (item.default ? ' selected' : '') + '>' +
-    escapeHTML(item.label) + ' · Google Drive folder</option>'
+    escapeHTML(item.label) + (item.direct ? ' · DIRECT DOWNLOAD' : ' · Google Drive folder') + '</option>'
   ).join('');
   openModal(
     '<div class="ga-model-detail-page">' +
@@ -1236,7 +1236,7 @@ function init3DModelViewer(asset) {
     const select = page.querySelector('[data-ga-model-format]');
     const button = page.querySelector('[data-ga-model-download]');
     const selected = (asset.modelResolutions || []).find(item => item.label === (select && select.value));
-    if (button) button.textContent = '↓ OPEN ' + ((selected && selected.label) || 'MODEL') + ' FOLDER';
+    if (button) button.textContent = selected && selected.direct ? '↓ DOWNLOAD ' + selected.label : '↗ OPEN ' + ((selected && selected.label) || 'MODEL') + ' FOLDER';
   };
   const formatSelect = page.querySelector('[data-ga-model-format]');
   if (formatSelect) formatSelect.addEventListener('change', updateFormatButton);
@@ -1251,14 +1251,19 @@ function init3DModelViewer(asset) {
         showToast('That model format is not available yet.');
         return;
       }
-      const opened = window.open(selected.url, '_blank', 'noopener,noreferrer');
-      if (!opened) {
-        const link = document.createElement('a');
-        link.href = selected.url;
+      const link = document.createElement('a');
+      link.href = selected.url;
+      if (selected.direct) {
+        link.download = 'LowPoly_Anime_Character_CyberStyle.usdz';
+      } else {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.click();
       }
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      if (selected.direct) showGeneArtDownloadAnimation(asset.name, selected.label);
       return;
     }
     const backgroundButton = event.target.closest('[data-ga-model-background]');
