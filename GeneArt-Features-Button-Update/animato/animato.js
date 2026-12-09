@@ -266,7 +266,7 @@ const downloadBlob = (blob, filename) => {
     let motionFilter = "all";
     let sceneVisibleFX = true;
     let viewportTimer = null;
-    const cameraCapture = {stream:null,landmarker:null,raf:0,lastLandmarks:null,calibration:null,recording:false,startedAt:0,lastSampleAt:0,frames:[],targets:[]};
+    const cameraCapture = {stream:null,landmarker:null,raf:0,lastLandmarks:null,calibration:null,recording:false,startedAt:0,lastSampleAt:0,frames:[],targets:[],lastVideoTime:-1,lastDetectionAt:0};
     const clock = new THREE.Clock();
     const pressedKeys = new Set();
 
@@ -1551,19 +1551,13 @@ const downloadBlob = (blob, filename) => {
         $("#captureCameraPip").hidden=false;
         setCaptureStatus("Loading body tracker","Preparing pose tracking. The first model load needs an internet connection.","CAMERA ON");
         if(!cameraCapture.landmarker){
-          const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
-          const fileset=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+          const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/vision_bundle.mjs");
+          const fileset=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm");
           const options={
             baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"},
             runningMode:"VIDEO",numPoses:1
           };
-          try{
-            cameraCapture.landmarker=await vision.PoseLandmarker.createFromOptions(fileset,{
-              ...options,baseOptions:{...options.baseOptions,delegate:"GPU"}
-            });
-          }catch(gpuError){
-            cameraCapture.landmarker=await vision.PoseLandmarker.createFromOptions(fileset,options);
-          }
+          cameraCapture.landmarker=await vision.PoseLandmarker.createFromOptions(fileset,options);
         }
         if(!cameraCapture.raf){
           const tick=()=>{
@@ -1572,14 +1566,18 @@ const downloadBlob = (blob, filename) => {
             if(video&&video.readyState>=2&&cameraCapture.landmarker){
               try{
                 const now=performance.now();
-                const result=cameraCapture.landmarker.detectForVideo(video,now);
-                const landmarks=result.landmarks?.[0];
-                if(landmarks){
-                  drawCapturePose(landmarks);applyCameraPose(landmarks,now);setCapturePoseStatus(true);
-                }else{
-                  const canvas=$("#captureOverlay");
-                  if(canvas)canvas.getContext("2d").clearRect(0,0,canvas.width,canvas.height);
-                  setCapturePoseStatus(false);
+                if(video.currentTime!==cameraCapture.lastVideoTime&&now-cameraCapture.lastDetectionAt>=42){
+                  cameraCapture.lastVideoTime=video.currentTime;
+                  cameraCapture.lastDetectionAt=now;
+                  const result=cameraCapture.landmarker.detectForVideo(video,now);
+                  const landmarks=result.landmarks?.[0];
+                  if(landmarks){
+                    drawCapturePose(landmarks);applyCameraPose(landmarks,now);setCapturePoseStatus(true);
+                  }else{
+                    const canvas=$("#captureOverlay");
+                    if(canvas)canvas.getContext("2d").clearRect(0,0,canvas.width,canvas.height);
+                    setCapturePoseStatus(false);
+                  }
                 }
               }catch(error){console.warn("Pose tracking frame failed",error);}
             }
@@ -1599,7 +1597,7 @@ const downloadBlob = (blob, filename) => {
     }
     function setCapturePoseStatus(detected){
       if($("#capturePoseState")){
-        $("#capturePoseState").textContent=detected?"POSE TRACKED":"SEARCHING FOR BODY";
+        $("#capturePoseState").textContent=cameraCapture.recording?(detected?"RECORDING · TRACKED":"RECORDING · SEARCHING"):(detected?"POSE TRACKED":"SEARCHING FOR BODY");
         $("#capturePoseState").classList.toggle("pose-detected",detected);
       }
       if($("#captureStatusTitle")&&!cameraCapture.recording&&detected){
@@ -1660,6 +1658,7 @@ const downloadBlob = (blob, filename) => {
       $("#activeMotionLabel").textContent="CAMERA CAPTURE / "+clip.name.toUpperCase();
       $("#trackClipLabel").textContent=clip.name;
       cameraCapture.calibration.forEach(item=>item.bone.quaternion.copy(item.baseQuaternion));
+      cameraCapture.calibration=null;
       setCaptureStatus("Animation clip created",clip.name+" · "+tracks.length+" bone tracks · "+cameraCapture.frames.length+" samples.","POSE TRACKED");
       updateCaptureReadouts();
       toast("Camera motion created as an editable animation clip.");
