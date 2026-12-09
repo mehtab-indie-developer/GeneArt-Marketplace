@@ -1584,7 +1584,7 @@ function showFeatures() {
     <div id="featureAppDetail"></div>
     <div class="features-popup-foot">
       <span>GENEART / FEATURE APPLICATIONS</span>
-      <span>${selected.id === 'animato' ? 'ANIMATO / THREE WORKFLOW UI PREVIEWS' : 'REAL TOOL PREVIEWS WILL BE ADDED AS EACH APP IS BUILT'}</span>
+      <span id="featureAppFooterNote">REAL TOOL PREVIEWS WILL BE ADDED AS EACH APP IS BUILT</span>
     </div>
   </div>`);
 
@@ -1600,6 +1600,10 @@ function showFeatures() {
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     if (detailHost) detailHost.innerHTML = renderFeatureDetail(selected);
+    const footerNote = $('#featureAppFooterNote', $('#modalContent'));
+    if (footerNote) footerNote.textContent = selected.id === 'animato'
+      ? 'ANIMATO / THREE WORKFLOW UI PREVIEWS'
+      : 'REAL TOOL PREVIEWS WILL BE ADDED AS EACH APP IS BUILT';
   };
 
   tabButtons.forEach(button => {
