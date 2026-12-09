@@ -4,6 +4,7 @@
   let deferredInstallPrompt = null;
   const installButton = document.getElementById('installAppButton');
   const installHelp = document.getElementById('installHelp');
+  const installRequested = new URLSearchParams(location.search).get('install') === '1';
 
   function showInstallHelp(message) {
     if (!installHelp) return;
@@ -25,6 +26,10 @@
 
   if (isStandalone() && installButton) {
     installButton.hidden = true;
+  } else if (installRequested && installButton) {
+    showInstallHelp('Add Animato to your device using the Install Animato button. Your browser will offer installation when this site is eligible.');
+    installButton.classList.add('is-install-target');
+    installButton.focus({ preventScroll: true });
   }
 
   window.addEventListener('beforeinstallprompt', event => {
