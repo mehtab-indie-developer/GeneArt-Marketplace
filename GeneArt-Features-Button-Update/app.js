@@ -679,18 +679,11 @@ function closeModal() {
   const panel = $('.modal-panel');
   if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel');
 
-  if (returnToHome) {
-    restoreHomeScroll();
-    const home = $('#top') || document.querySelector('.site-header');
-    if (home) home.focus?.({ preventScroll: true });
-  } else {
-    document.body.classList.remove('modal-open');
-    document.body.style.removeProperty('overflow');
-    document.documentElement.style.removeProperty('overflow');
-    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-      lastFocusedElement.focus({ preventScroll: true });
-    }
-  }
+  // Every modal X/back-to-home control returns to the homepage. Always clear
+  // both document and body scroll locks so one viewer cannot freeze the page.
+  restoreHomeScroll();
+  const home = $('#top') || document.querySelector('.site-header');
+  if (home) home.focus?.({ preventScroll: true });
 }
 function platformMarkup(platform) {
   return `<span class="platform-chip"><i>${escapeHTML(platform.icon || '•')}</i><span>${escapeHTML(platform.name)}</span></span>`;
