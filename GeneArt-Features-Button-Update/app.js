@@ -1227,7 +1227,7 @@ function init3DModelViewer(asset) {
     } catch (error) {
       console.error('GeneArt 3D model load failed:', error);
       if (loading) {
-        loading.textContent = 'MODEL COULD NOT LOAD · CHECK DRIVE SHARING AND MODEL FILE LINKS';
+        loading.textContent = 'MODEL FILE NOT FOUND · ADD assets/models/lowpoly_anime_character_cyberstyle.glb TO THE REPOSITORY';
         loading.classList.add('is-error');
       }
       if (status) status.textContent = 'MODEL LOAD FAILED';
