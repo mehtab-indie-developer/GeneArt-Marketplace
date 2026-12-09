@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Animato — 3D Character Animation",
+  "short_name": "Animato",
+  "description": "A focused 3D character animation editor with camera capture, character animation and motion retargeting.",
+  "start_url": "./index.html?source=installed",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#101113",
+  "theme_color": "#17181b",
+  "icons": [
+    {
+      "src": "./animato-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
