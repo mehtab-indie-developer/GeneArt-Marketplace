@@ -9,7 +9,6 @@
 const CATEGORIES = [
   { name: 'Textures & Materials', image: 'assets/categories/textures-materials.webp', mark: 'TX' },
   { name: '3D Models', image: 'assets/categories/3d-models.webp', mark: '3D' },
-  { name: '3D Anime Models', image: 'assets/categories/3d-anime-models.webp', mark: 'AN' },
   { name: 'VRoid / VRM', image: 'assets/categories/vroid-vrm.webp', mark: 'VR' },
   { name: 'Apps & Games', image: 'assets/categories/apps-games.webp', mark: 'GM' },
   { name: 'Tools', image: 'assets/categories/tools.webp', mark: 'TL' },
@@ -56,14 +55,6 @@ const ASSETS = [
     featured: true,
     date: '2026-12-09',
     downloads: []
-  },
-  {
-    id: 'celestial-avatar', name: 'Celestial Avatar Concept', category: '3D Anime Models', type: '3d', price: 'Free',
-    image: 'assets/previews/celestial-avatar.svg',
-    description: 'An anime-inspired avatar concept for showcasing model previews, avatar specifications and supported character applications. Add actual model files and permissions before publishing.',
-    format: 'VRM · FBX (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
-    platforms: [{ name: 'VRoid Studio', icon: 'V' }, { name: 'Blender', icon: 'B' }, { name: 'Unity', icon: '◈' }],
-    license: 'Demo listing — license not yet assigned', tags: ['anime', 'avatar', 'character', 'VRM'], featured: true, date: '2026-11-20', downloads: []
   },
   {
     id: 'orbit-game-kit', name: 'Orbit Game Interface Kit', category: 'UI', type: 'tool', price: 'Paid',
