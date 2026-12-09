@@ -8,7 +8,7 @@
   <title>Animato Studio — GeneArt</title>
   <link rel="icon" type="image/webp" href="../assets/branding/geneart-logo.webp">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="animato.css?v=20261209-blender-graphite-01">
+  <link rel="stylesheet" href="animato.css?v=20261209-editor-workspaces-01">
   <script type="importmap">
     {
       "imports": {
@@ -17,7 +17,7 @@
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261209-blender-graphite-01"></script>
+  <script type="module" src="animato.js?v=20261209-editor-workspaces-01"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -29,8 +29,13 @@
         <span class="app-name">ANIMATO <small>STUDIO</small></span>
       </a>
       <nav class="main-menu" aria-label="Workspace menu">
-        <span>File</span><span>Edit</span><span>View</span><span>Animation</span><span>Help</span>
+        <button type="button" data-menu-trigger="file">File ▾</button>
+        <button type="button" data-menu-trigger="edit">Edit ▾</button>
+        <button type="button" data-menu-trigger="view">View ▾</button>
+        <button type="button" data-menu-trigger="animation">Animation ▾</button>
+        <button type="button" data-menu-trigger="help">Help ▾</button>
       </nav>
+      <div class="menu-popover" id="menuPopover" hidden></div>
       <div class="top-actions">
         <span class="save-indicator"><i></i> LOCAL WORKSPACE</span>
         <button class="top-button quiet" id="saveSetup" type="button" title="Download this workspace setup">Save Setup</button>
@@ -39,11 +44,23 @@
       </div>
     </header>
 
+    <nav class="workspace-switcher" aria-label="Animato workspaces">
+      <button class="workspace-tab active" type="button" data-workspace="live"><span>01</span> Live Animator</button>
+      <button class="workspace-tab" type="button" data-workspace="motion"><span>02</span> Motion Studio</button>
+      <button class="workspace-tab" type="button" data-workspace="transfer"><span>03</span> Retarget &amp; Transfer</button>
+      <button class="workspace-tab" type="button" data-workspace="rig"><span>04</span> Rig &amp; Skeleton</button>
+      <button class="workspace-tab" type="button" data-workspace="face"><span>05</span> Face Studio</button>
+      <button class="workspace-tab" type="button" data-workspace="objects"><span>06</span> Object Studio</button>
+      <button class="workspace-tab" type="button" data-workspace="vfx"><span>07</span> VFX Studio</button>
+      <button class="workspace-tab" type="button" data-workspace="camera"><span>08</span> Camera Studio</button>
+      <button class="workspace-tab" type="button" data-workspace="multi"><span>09</span> Multi-Character</button>
+      <button class="workspace-tab" type="button" data-workspace="export"><span>10</span> Export Center</button>
+    </nav>
     <div class="workspace">
       <aside class="tool-panel left-panel">
         <div class="panel-heading">
-          <div><span class="panel-kicker">WORKSPACE</span><h1>Animation</h1></div>
-          <span class="panel-menu-icon">⋯</span>
+          <div><span class="panel-kicker">WORKSPACE</span><h1 id="leftPanelTitle">Live Animator</h1></div>
+          <button class="panel-menu-icon" id="leftPanelMenu" type="button" title="Workspace help">⋯</button>
         </div>
 
         <section class="asset-import-card">
@@ -64,7 +81,7 @@
           </div>
         </section>
 
-        <section class="motion-library">
+        <section class="motion-library" id="motion-library">
           <div class="section-heading-row">
             <span class="section-label">MOTION LIBRARY</span>
             <span class="library-count">08 ACTIONS</span>
@@ -88,13 +105,14 @@
           <div class="library-note"><span class="note-spark">✧</span><span>Sample motions animate the built-in rig. Imported models play their embedded animation clips.</span></div>
         </section>
 
-        <section class="sequence-section">
+        <section class="sequence-section" id="sequence-section">
           <div class="section-heading-row"><span class="section-label">ACTION SEQUENCE</span><button class="text-button" id="clearSequence" type="button">Clear</button></div>
           <div class="sequence-list" id="sequenceList"><span class="sequence-empty">Add actions with ＋ to build a sequence.</span></div>
           <button class="sequence-play" id="playSequence" type="button" disabled>▶ <span>Play sequence</span></button>
         </section>
 
-        <div class="left-panel-footer"><span class="footer-mark">GA</span><span>ANIMATO / LIVE MOTION WORKSPACE</span></div>
+        <section class="workspace-sidebar" id="workspaceSidebar" hidden></section>
+        <div class="left-panel-footer"><span class="footer-mark">GA</span><span>ANIMATO / CHARACTER WORKSPACE</span></div>
       </aside>
 
       <main class="stage-column">
@@ -120,10 +138,10 @@
             <span class="hud-coordinate">X <b>0.00</b> &nbsp; Y <b>0.00</b> &nbsp; Z <b>0.00</b></span>
           </div>
           <div class="viewport-left-tools">
-            <button class="viewport-tool selected" type="button" title="Select">⌖</button>
-            <button class="viewport-tool" type="button" title="Move">✥</button>
-            <button class="viewport-tool" type="button" title="Rotate">⟳</button>
-            <button class="viewport-tool" type="button" title="Scale">⤢</button>
+            <button class="viewport-tool selected" type="button" data-transform="select" title="Select">⌖</button>
+            <button class="viewport-tool" type="button" data-transform="translate" title="Move">✥</button>
+            <button class="viewport-tool" type="button" data-transform="rotate" title="Rotate">⟳</button>
+            <button class="viewport-tool" type="button" data-transform="scale" title="Scale">⤢</button>
           </div>
           <div class="viewport-bottom-hud">
             <span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span>
@@ -168,7 +186,7 @@
       </main>
 
       <aside class="tool-panel right-panel">
-        <div class="properties-header"><div><span class="panel-kicker">INSPECTOR</span><h2>Properties</h2></div><button class="panel-menu-icon" type="button" title="More properties">⋯</button></div>
+        <div class="properties-header"><div><span class="panel-kicker">INSPECTOR</span><h2>Properties</h2></div><button class="panel-menu-icon" id="inspectorMenu" type="button" title="Collapse inspector">⋯</button></div>
         <div class="property-tabs" role="tablist" aria-label="Property panels"><button class="property-tab active" type="button" data-property-tab="character">Character</button><button class="property-tab" type="button" data-property-tab="motion">Motion</button><button class="property-tab" type="button" data-property-tab="scene">Scene</button></div>
         <div class="property-content" id="propertyContent">
           <section class="property-section">
