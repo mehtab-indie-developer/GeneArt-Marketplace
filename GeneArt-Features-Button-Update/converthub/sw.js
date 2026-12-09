@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'geneart-converthub-shell-v11';
+const CACHE_NAME = 'geneart-converthub-shell-v10';
 const ENGINE_CACHE = CACHE_NAME + '-engines';
 const SHELL = [
   './',
