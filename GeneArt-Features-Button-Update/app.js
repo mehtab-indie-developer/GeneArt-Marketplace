@@ -44,11 +44,10 @@ const ASSETS = [
     price: 'Free',
     image: 'assets/previews/sentinel-character.svg',
     modelViewer: 'drive-gltf',
-    modelViewerUrl: 'assets/models/lowpoly_anime_character_cyberstyle.glb',
+    modelViewerUrl: '/model-proxy/4k.gltf',
     modelResolutions: [
-      { label: 'GLB · 4K', size: '4K GLB', url: 'assets/models/lowpoly_anime_character_cyberstyle.glb', filename: 'lowpoly_anime_character_cyberstyle.glb', default: true },
-      { label: 'glTF · 1K', size: '1K glTF', url: 'https://drive.usercontent.google.com/download?id=1bCI_O28k647zpNqOzMHAUI6cszADEdWm&export=download&confirm=t', filename: 'lowpoly_anime_character_1k.gltf' },
-      { label: 'glTF · 4K', size: '4K glTF', url: 'https://drive.usercontent.google.com/download?id=1w1xKOd8qud9RBYVaXUosJwYTzIuU77jQ&export=download&confirm=t', filename: 'lowpoly_anime_character_4k.gltf' }
+      { label: 'glTF · 4K', size: '4K glTF', url: '/model-proxy/4k.gltf?download=1', filename: 'lowpoly_anime_character_4k.gltf', default: true },
+      { label: 'glTF · 1K', size: '1K glTF', url: '/model-proxy/1k.gltf?download=1', filename: 'lowpoly_anime_character_1k.gltf' }
     ],
     subcategories: ['Characters'],
     description: 'Low-poly anime-inspired cyberstyle character model. Preview the high-resolution 4K model in the GeneArt Object Chamber, or download the available 1K and 4K model files.',
@@ -1226,7 +1225,7 @@ function init3DModelViewer(asset) {
     } catch (error) {
       console.error('GeneArt 3D model load failed:', error);
       if (loading) {
-        loading.textContent = 'MODEL FILE NOT FOUND · ADD assets/models/lowpoly_anime_character_cyberstyle.glb TO THE REPOSITORY';
+        loading.textContent = 'MODEL LOAD FAILED · CHECK DRIVE SHARING AND ANY COMPANION .BIN / TEXTURE FILES';
         loading.classList.add('is-error');
       }
       if (status) status.textContent = 'MODEL LOAD FAILED';
@@ -1266,7 +1265,7 @@ function init3DModelViewer(asset) {
       return;
     }
     if (event.target.closest('[data-ga-model-download]')) {
-      const selectedLabel = page.querySelector('[data-ga-model-format]')?.value || 'GLB · 4K';
+      const selectedLabel = page.querySelector('[data-ga-model-format]')?.value || 'glTF · 4K';
       const selectedFile = (asset.modelResolutions || []).find(item => item.label === selectedLabel);
       if (!selectedFile || !selectedFile.url) {
         showToast('That model download is not available yet.');
