@@ -84,7 +84,8 @@ let animatoBootStage = "loading Three.js modules";
     transformControls.addEventListener("dragging-changed", event => { controls.enabled = !event.value; });
     let selectedSceneObject = null;
 
-    scene.add(new THREE.HemisphereLight(0xd6d9df, 0x44464b, 1.8));
+    const hemisphereLight = new THREE.HemisphereLight(0xd6d9df, 0x44464b, 1.8);
+    scene.add(hemisphereLight);
     const keyLight = new THREE.DirectionalLight(0xfff3e4, 3.25);
     keyLight.position.set(4, 7, 4);
     keyLight.castShadow = false;
@@ -2142,8 +2143,60 @@ let animatoBootStage = "loading Three.js modules";
       toast("Timeline zoom " + timelineZoom.toFixed(2) + "×");
     });
 
-    // Viewport tools and scene effects
-    $$("[data-camera]").forEach(button => button.addEventListener("click", () => setCameraView(button.dataset.camera)));
+    // Viewport tools, sky presets and live scene lighting controls
+    const sceneSettingsPanel = $("#sceneSettingsPanel");
+    const sceneSettingsToggle = $("#sceneSettingsToggle");
+    const defaultSceneLighting = { environment: 1.8, key: 3.25, exposure: 1.08 };
+    const skyPresets = {
+      studio:   { background: 0x24262a, fog: 0x24262a, sky: 0xd6d9df, ground: 0x44464b, key: 0xfff3e4 },
+      daylight: { background: 0x8eb8d8, fog: 0x8eb8d8, sky: 0xd9edff, ground: 0x596b78, key: 0xffffff },
+      sunset:   { background: 0xb87959, fog: 0xb87959, sky: 0xffd2a1, ground: 0x514047, key: 0xffc17f },
+      night:    { background: 0x101a32, fog: 0x101a32, sky: 0x8799c7, ground: 0x252d48, key: 0xb8c9ff }
+    };
+    const setSceneSky = presetName => {
+      const preset = skyPresets[presetName] || skyPresets.studio;
+      scene.background.setHex(preset.background);
+      scene.fog.color.setHex(preset.fog);
+      hemisphereLight.color.setHex(preset.sky);
+      hemisphereLight.groundColor.setHex(preset.ground);
+      keyLight.color.setHex(preset.key);
+      ground.material.color.setHex(preset.ground);
+      $("#skyPreset").value = skyPresets[presetName] ? presetName : "studio";
+    };
+    const updateSceneSetting = (input, output, value, digits, apply) => {
+      const numeric = Number(value);
+      output.textContent = numeric.toFixed(digits);
+      apply(numeric);
+    };
+    sceneSettingsToggle.addEventListener("click", () => {
+      const open = sceneSettingsPanel.hidden;
+      sceneSettingsPanel.hidden = !open;
+      sceneSettingsToggle.classList.toggle("active", open);
+      sceneSettingsToggle.setAttribute("aria-expanded", String(open));
+    });
+    $("#sceneSettingsClose").addEventListener("click", () => {
+      sceneSettingsPanel.hidden = true;
+      sceneSettingsToggle.classList.remove("active");
+      sceneSettingsToggle.setAttribute("aria-expanded", "false");
+    });
+    $("#skyPreset").addEventListener("change", event => setSceneSky(event.target.value));
+    $("#environmentLight").addEventListener("input", event => updateSceneSetting(event.target, $("#environmentLightValue"), event.target.value, 1, value => { hemisphereLight.intensity = value; }));
+    $("#keyLightPower").addEventListener("input", event => updateSceneSetting(event.target, $("#keyLightPowerValue"), event.target.value, 1, value => { keyLight.intensity = value; }));
+    $("#sceneExposure").addEventListener("input", event => updateSceneSetting(event.target, $("#sceneExposureValue"), event.target.value, 2, value => { renderer.toneMappingExposure = value; }));
+    $("#resetSceneSettings").addEventListener("click", () => {
+      $("#environmentLight").value = String(defaultSceneLighting.environment);
+      $("#keyLightPower").value = String(defaultSceneLighting.key);
+      $("#sceneExposure").value = String(defaultSceneLighting.exposure);
+      $("#environmentLightValue").textContent = defaultSceneLighting.environment.toFixed(1);
+      $("#keyLightPowerValue").textContent = defaultSceneLighting.key.toFixed(1);
+      $("#sceneExposureValue").textContent = defaultSceneLighting.exposure.toFixed(2);
+      hemisphereLight.intensity = defaultSceneLighting.environment;
+      keyLight.intensity = defaultSceneLighting.key;
+      renderer.toneMappingExposure = defaultSceneLighting.exposure;
+      setSceneSky("studio");
+      toast("Scene lighting reset to studio defaults.");
+    });
+    $("[data-camera]").forEach(button => button.addEventListener("click", () => setCameraView(button.dataset.camera)));
     $("#gridToggle").addEventListener("click", () => {
       grid.visible = !grid.visible;
       groundRing.visible = grid.visible;
