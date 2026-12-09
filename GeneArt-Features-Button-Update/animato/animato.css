@@ -1068,3 +1068,13 @@ button,input,select{font:inherit}
   .right-panel{min-height:260px}
   .capture-camera-pip{width:190px;right:8px;top:8px}
 }
+
+/* Final polish: remove decorative controls that no longer belong to the three-mode editor */
+.panel-menu-icon{display:none}
+.workspace-sidebar{order:0}
+.motion-library{order:1}
+.sequence-section{order:2}
+.capture-camera-pip.is-recording .capture-live-dot{background:#f07d71;box-shadow:0 0 0 5px rgba(240,125,113,.14);animation:recordPulse 1s infinite}
+.capture-control-stack .mode-button:disabled,.mode-button:disabled{opacity:.4;cursor:not-allowed}
+.mode-button.wide{width:100%}
+.mode-field select:focus,.mode-field input:focus,.mode-button:focus-visible,.workspace-tab:focus-visible{outline:2px solid #d69a4d;outline-offset:2px}
