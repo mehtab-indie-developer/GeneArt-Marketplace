@@ -222,6 +222,7 @@ const downloadBlob = (blob, filename) => {
     let activeRoot = sampleRig.root;
     let uploadedModel = false;
     let activeMixer = null;
+    let activeAnimationClip = null;
     let importedClips = [];
     let targetModelRoot = null;
     let objectURL = null;
@@ -307,18 +308,20 @@ const downloadBlob = (blob, filename) => {
         kick: /kick/i, stumble: /stumble|hit reaction|fall/i, salute: /salute/i,
         clap: /clap|applause/i, celebrate: /celebrate|victory/i, bow: /bow/i, sit: /sit|rest seated/i
       };
-      return importedClips.find(clip => patterns[name] && patterns[name].test(clip.name)) || (importedClips.length === 1 ? importedClips[0] : null);
+      return importedClips.find(clip => patterns[name] && patterns[name].test(clip.name)) || null;
     }
 
     function playImportedClip(name) {
       if (!activeMixer) return false;
       const clip = getClipForAction(name);
       if (!clip) {
-        viewportToast("No matching " + name + " clip in this model. Choose an imported clip from its file.");
+        activeMixer.stopAllAction();activeAnimationClip=null;
+        viewportToast("No matching " + name + " clip in this model. Choose an imported clip below the motion library.");
         $("#workspaceStatus").textContent = "No matching motion clip";
         return false;
       }
       activeMixer.stopAllAction();
+      activeAnimationClip = clip;
       const animation = activeMixer.clipAction(clip);
       animation.reset();
       animation.enabled = true;
@@ -337,6 +340,7 @@ const downloadBlob = (blob, filename) => {
       isPlaying = true;
       $("#playButton").textContent = "Ⅱ";
       if (uploadedModel) playImportedClip(name);
+      else activeAnimationClip = null;
       const runningLabel = $(".motion-running");
       if (runningLabel) runningLabel.innerHTML = "<i></i> PLAYING";
     }
@@ -599,6 +603,29 @@ const downloadBlob = (blob, filename) => {
       toast(name.charAt(0).toUpperCase() + name.slice(1) + " added to sequence.");
     }
 
+    function renderImportedClipControls(){
+      const panel=$("#importedClipsPanel");
+      const select=$("#importedClipSelect");
+      const count=$("#importedClipCount");
+      if(!panel||!select)return;
+      panel.hidden=!uploadedModel||!importedClips.length;
+      select.innerHTML=importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")||'<option value="">No embedded clips</option>';
+      if(count)count.textContent=importedClips.length+" CLIPS";
+    }
+    function playSelectedImportedClip(){
+      if(!activeMixer||!importedClips.length){toast("This model has no embedded animation clips.");return;}
+      const clip=importedClips[Number($("#importedClipSelect")?.value||0)];
+      if(!clip){toast("Select an embedded animation clip.");return;}
+      activeMixer.stopAllAction();activeAnimationClip=clip;
+      const action=activeMixer.clipAction(clip);action.reset();action.enabled=true;
+      action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
+      action.clampWhenFinished=!loopEnabled;action.timeScale=speed;action.play();
+      activeAction="imported";isPlaying=true;sequencePlaying=false;timelineTime=0;actionTime=0;
+      $("#activeMotionLabel").textContent="CLIP / "+clip.name.toUpperCase();
+      $("#trackClipLabel").textContent=clip.name;
+      $("#playButton").textContent="Ⅱ";$("#workspaceStatus").textContent="Playing imported clip";
+      updateTimeUI();toast("Playing imported clip: "+clip.name+".");
+    }
     function setImportedModelInfo(file, clips, hasSkeleton) {
       $("#modelName").textContent = file.name;
       $("#propertyModelName").textContent = file.name;
@@ -621,6 +648,7 @@ const downloadBlob = (blob, filename) => {
         activeMixer.stopAllAction();
         activeMixer = null;
       }
+      activeAnimationClip = null;
       if (objectURL) {
         URL.revokeObjectURL(objectURL);
         objectURL = null;
@@ -682,6 +710,7 @@ const downloadBlob = (blob, filename) => {
           importedClips = clips || [];
           targetModelRoot = loaded;
           activeMixer = new THREE.AnimationMixer(loaded);
+          renderImportedClipControls();
           selectedSceneObject = wrapper;
           transformControls.detach();
           actionTime = 0;
@@ -735,7 +764,9 @@ const downloadBlob = (blob, filename) => {
       uploadedModel = false;
       importedClips = [];
       activeMixer = null;
+      activeAnimationClip = null;
       targetModelRoot = null;
+      renderImportedClipControls();
       $("#modelName").textContent = "Sample Character";
       $("#modelState").textContent = "Built-in preview rig";
       $("#propertyModelName").textContent = "Sample Character";
@@ -1506,16 +1537,24 @@ const downloadBlob = (blob, filename) => {
       toast("Playing your action sequence.");
     });
 
+    // Embedded clip selector for models whose clip names don't match preset actions.
+    $("#playImportedClipButton").addEventListener("click",playSelectedImportedClip);
+    $("#stopImportedClipButton").addEventListener("click",()=>{
+      if(activeMixer)activeMixer.stopAllAction();
+      isPlaying=false;$("#playButton").textContent="▶";toast("Imported clip stopped.");
+    });
+    $("#importedClipSelect").addEventListener("change",event=>{
+      const clip=importedClips[Number(event.target.value||0)];
+      if(clip)$("#trackClipLabel").textContent=clip.name;
+    });
+
     // Playback and timeline
     $("#playButton").addEventListener("click", () => {
       isPlaying = !isPlaying;
       $("#playButton").textContent = isPlaying ? "Ⅱ" : "▶";
-      if (isPlaying && activeMixer) {
-        const clip = getClipForAction(activeAction);
-        if (clip) {
-          const action = activeMixer.clipAction(clip);
-          if (!action.isRunning()) action.reset().play();
-        }
+      if (isPlaying && activeMixer && activeAnimationClip) {
+        const action = activeMixer.clipAction(activeAnimationClip);
+        if (!action.isRunning()) action.play();
       }
     });
     $("#stopButton").addEventListener("click", () => {
@@ -1532,7 +1571,12 @@ const downloadBlob = (blob, filename) => {
       timelineTime = 0;
       actionTime = 0;
       isPlaying = true;
-      if (activeMixer) playImportedClip(activeAction);
+      if (activeMixer && activeAnimationClip) {
+        activeMixer.stopAllAction();
+        const action=activeMixer.clipAction(activeAnimationClip);
+        action.reset();action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
+        action.clampWhenFinished=!loopEnabled;action.timeScale=speed;action.play();
+      }
       $("#playButton").textContent = "Ⅱ";
     });
     $("#timelineScrubber").addEventListener("input", event => {
@@ -1546,7 +1590,12 @@ const downloadBlob = (blob, filename) => {
     });
     $("#loopToggle").addEventListener("change", event => {
       loopEnabled = event.target.checked;
-      if (activeMixer) playImportedClip(activeAction);
+      if (activeMixer && activeAnimationClip) {
+        activeMixer.stopAllAction();
+        const action=activeMixer.clipAction(activeAnimationClip);
+        action.reset();action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
+        action.clampWhenFinished=!loopEnabled;action.timeScale=speed;action.play();
+      }
     });
     const syncSpeed = value => {
       speed = Number(value);
@@ -1643,6 +1692,7 @@ const downloadBlob = (blob, filename) => {
         loop: loopEnabled,
         sequence: sequence.slice(),
         importedModel: uploadedModel ? $("#modelName").textContent : null,
+        importedAnimationClips: importedClips.map(clip=>clip.name),
         note: "This setup stores animation controls and sequence metadata. Re-select the original model file when reopening."
       };
       downloadBlob(new Blob([JSON.stringify(setup, null, 2)], { type: "application/json" }), "animato-workspace.json");
