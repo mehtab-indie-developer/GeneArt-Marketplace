@@ -56,7 +56,7 @@
 <path d="M420 120V797M560 120V797M700 120V797M840 120V797M980 120V797M1120 120V797" stroke="#86909d" stroke-opacity=".055"/>
 <rect x="305" y="137" width="145" height="27" rx="5" fill="#111418" fill-opacity=".82" stroke="#4a4d53"/>
 <text x="320" y="155" fill="#e6b576" font-size="9" letter-spacing="1.6" font-weight="800" font-family="Inter,Arial,sans-serif">3D VIEWPORT</text>
-<text x="1143" y="155" text-anchor="end" fill="#aeb4bd" font-size="9" font-family="Inter,Arial,sans-serif">PERSPECTIVE  ·  60 FPS</text>
+<text x="1143" y="155" text-anchor="end" fill="#aeb4bd" font-size="9" font-family="Inter,Arial,sans-serif">PERSPECTIVE  ·  VIEWPORT PREVIEW</text>
 <g transform="translate(718 370) scale(0.84)" stroke-linecap="round" stroke-linejoin="round">
     <ellipse cx="0" cy="365" rx="96" ry="13" fill="#000" opacity=".42"/>
     <path d="M-13 173 L-60 248 L-105 326" stroke="#101216" stroke-width="36"/><path d="M-13 173 L-60 248 L-105 326" stroke="url(#metal)" stroke-width="25"/><path d="M13 173 L61 244 L93 308" stroke="#101216" stroke-width="36"/><path d="M13 173 L61 244 L93 308" stroke="url(#metal)" stroke-width="25"/>
