@@ -3875,3 +3875,59 @@ html[data-site-theme="poison"]{background:#26320b!important}
 .modal-backdrop[hidden]{
   display:none !important;
 }
+
+/* Real ConvertHub workspace screenshot shown only in its own feature detail. */
+.feature-app-preview-grid-live{
+  grid-template-columns:minmax(0,1fr);
+}
+.feature-app-preview-shot{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid rgba(105,188,242,.25);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(22,36,62,.94),rgba(8,14,27,.98));
+  box-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);
+}
+.feature-app-preview-shot img{
+  display:block;
+  width:100%;
+  height:clamp(230px,42vw,420px);
+  object-fit:contain;
+  object-position:center;
+  padding:12px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(61,128,183,.12),transparent 60%),#080e1a;
+}
+.feature-app-preview-shot figcaption{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 15px;
+  border-top:1px solid rgba(145,161,203,.15);
+  color:#dbe9fa;
+  font-size:10px;
+}
+.feature-app-preview-shot figcaption strong{
+  font-size:10px;
+  font-weight:850;
+}
+.feature-app-preview-shot figcaption span{
+  color:#93a9c6;
+  font-size:9px;
+}
+@media(max-width:600px){
+  .feature-app-preview-shot img{
+    height:clamp(190px,58vw,300px);
+    padding:7px;
+  }
+  .feature-app-preview-shot figcaption{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:3px;
+  }
+}
