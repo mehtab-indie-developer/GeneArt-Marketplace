@@ -1850,7 +1850,7 @@ const downloadBlob = (blob, filename) => {
       file:[["Import character","import"],["Restore demo character","restore"],["Save project setup","save"],["Export PNG","png"]],
       edit:[["Clear sequence","clear"],["Reset character transform","reset"]],
       view:[["Perspective","perspective"],["Front","front"],["Side","side"],["Toggle grid","grid"],["Toggle effects","effects"],["Toggle wireframe","wire"]],
-      animation:[["Live Animator","live"],["Motion Studio","motion"],["Retarget & Transfer","transfer"],["Play sequence","play"]],
+      animation:[["Camera Capture","live"],["Animate Character","motion"],["Retarget Motion","transfer"],["Play animation sequence","play"]],
       help:[["Keyboard shortcuts","shortcuts"],["Rig / transfer help","righelp"]]
     };
     const menuPopover=$("#menuPopover");
@@ -2189,6 +2189,8 @@ const downloadBlob = (blob, filename) => {
     // Keep the canvas responsive and avoid running stale drag state.
     window.addEventListener("beforeunload", () => {
       if (currentRecording && currentRecording.state !== "inactive") currentRecording.stop();
+      if (cameraCapture.raf) cancelAnimationFrame(cameraCapture.raf);
+      if (cameraCapture.stream) cameraCapture.stream.getTracks().forEach(track => track.stop());
       resizeObserver.disconnect();
     });
     $("#modelInput").addEventListener("click", () => { $("#modelInput").value = ""; });
