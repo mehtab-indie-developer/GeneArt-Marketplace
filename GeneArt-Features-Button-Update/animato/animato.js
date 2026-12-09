@@ -491,13 +491,13 @@ const downloadBlob = (blob, filename) => {
       toast(name.charAt(0).toUpperCase() + name.slice(1) + " added to sequence.");
     }
 
-    function setImportedModelInfo(file, clips) {
+    function setImportedModelInfo(file, clips, hasSkeleton) {
       $("#modelName").textContent = file.name;
       $("#propertyModelName").textContent = file.name;
       $("#modelState").textContent = clips.length ? "Rig + " + clips.length + " animation clip(s)" : "Model loaded · no embedded clips";
       $("#propertyModelType").textContent = "Imported 3D model";
-      $("#skeletonValue").textContent = clips.length ? "ANIMATION FOUND" : "MODEL LOADED";
-      $("#skeletonValue").className = clips.length ? "good-value" : "";
+      $("#skeletonValue").textContent = hasSkeleton ? "RIG DETECTED" : "NO RIG FOUND";
+      $("#skeletonValue").className = hasSkeleton ? "good-value" : "";
       $("#clipCount").textContent = clips.length + " CLIPS";
       $("#fileFormat").textContent = file.name.toLowerCase().endsWith(".fbx") ? "FBX" : "GLB";
       $("#modelReady").style.color = "#6cd5ad";
@@ -562,6 +562,8 @@ const downloadBlob = (blob, filename) => {
       const onSuccess = (loaded, clips) => {
         try {
           clearCurrentModel();
+          let hasSkeleton = false;
+          loaded.traverse(child => { if (child.isSkinnedMesh || child.skeleton) hasSkeleton = true; });
           const wrapper = normalizeImportedRoot(loaded);
           activeRoot = wrapper;
           scene.add(wrapper);
@@ -573,7 +575,7 @@ const downloadBlob = (blob, filename) => {
           sequencePlaying = false;
           sequence = [];
           renderSequence();
-          setImportedModelInfo(file, importedClips);
+          setImportedModelInfo(file, importedClips, hasSkeleton);
           setAction("idle");
           if (!importedClips.length) {
             viewportToast("Model loaded. This file has no embedded animation clips.");
@@ -768,7 +770,10 @@ const downloadBlob = (blob, filename) => {
       $("#playButton").textContent = isPlaying ? "Ⅱ" : "▶";
       if (isPlaying && activeMixer) {
         const clip = getClipForAction(activeAction);
-        if (clip && !activeMixer.existingAction) playImportedClip(activeAction);
+        if (clip) {
+          const action = activeMixer.clipAction(clip);
+          if (!action.isRunning()) action.reset().play();
+        }
       }
     });
     $("#stopButton").addEventListener("click", () => {
