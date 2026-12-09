@@ -44,3 +44,22 @@
 .availability.offline{color:#8ce8c4;border-color:#398c70;background:#103328}
 .availability.hybrid{color:#f4d28c;border-color:#92733b;background:#392d17}
 .availability.online{color:#91caff;border-color:#477db4;background:#142b46}
+
+/* Precise final header lockup size shared by all ten converter workspaces. */
+.tool-top .hub-brand > img.geneart-brand-logo{
+ display:block!important;
+ width:auto!important;
+ height:27px!important;
+ max-width:102px!important;
+ max-height:27px!important;
+ flex:0 0 auto!important;
+ object-fit:contain!important;
+}
+@media(max-width:560px){
+ .tool-top .hub-brand > img.geneart-brand-logo{
+  height:24px!important;
+  max-width:92px!important;
+  max-height:24px!important;
+ }
+ .tool-top .hub-brand{gap:8px}
+}
