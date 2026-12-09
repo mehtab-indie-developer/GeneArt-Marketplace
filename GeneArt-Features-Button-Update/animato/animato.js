@@ -854,7 +854,7 @@ const downloadBlob = (blob, filename) => {
       const sources=collectBones(transferSourceRoot),targets=collectBones(targetModelRoot||activeRoot);
       if(!sources.length||!targets.length){transferMappings=[];host.innerHTML='<div class="mode-empty">Both source and target need bone-based rigs. Source: '+sources.length+' · Target: '+targets.length+'.</div>';return;}
       const previous=new Map(transferMappings.map(mapping=>[mapping.sourceName,mapping.targetName]));
-      transferMappings=sources.map(source=>({sourceName:source.name,targetName:previous.get(source.name)??targets.find(target=>normalizeBoneKey(target.name)===normalizeBoneKey(source.name))?.name||""}));
+      transferMappings=sources.map(source=>({sourceName:source.name,targetName:(previous.get(source.name) ?? targets.find(target=>normalizeBoneKey(target.name)===normalizeBoneKey(source.name))?.name) || ""}));
       host.innerHTML=transferMappings.slice(0,24).map(mapping=>'<label class="mode-map-row"><span>'+safeText(mapping.sourceName)+'</span><select data-map-source="'+safeText(mapping.sourceName)+'"><option value="">— Not mapped —</option>'+targets.map(target=>'<option value="'+safeText(target.name)+'" '+(target.name===mapping.targetName?"selected":"")+'>'+safeText(target.name)+'</option>').join("")+'</select></label>').join("");
       $("#transferMatchCount").textContent=transferMappings.filter(item=>item.targetName).length+" / "+transferMappings.length+" MATCHED";
     }
