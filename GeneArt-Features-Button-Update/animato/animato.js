@@ -36,6 +36,8 @@ const downloadBlob = (blob, filename) => {
     const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
     const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
     const { FBXLoader } = await import("three/addons/loaders/FBXLoader.js");
+    const { TransformControls } = await import("three/addons/controls/TransformControls.js");
+    const { GLTFExporter } = await import("three/addons/exporters/GLTFExporter.js");
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x24262a);
@@ -62,6 +64,10 @@ const downloadBlob = (blob, filename) => {
     controls.maxDistance = 13;
     controls.maxPolarAngle = Math.PI * 0.49;
     controls.update();
+    const transformControls = new TransformControls(camera, renderer.domElement);
+    scene.add(transformControls.getHelper());
+    transformControls.addEventListener("dragging-changed", event => { controls.enabled = !event.value; });
+    let selectedSceneObject = null;
 
     scene.add(new THREE.HemisphereLight(0xd6d9df, 0x44464b, 1.8));
     const keyLight = new THREE.DirectionalLight(0xfff3e4, 3.25);
@@ -217,7 +223,21 @@ const downloadBlob = (blob, filename) => {
     let uploadedModel = false;
     let activeMixer = null;
     let importedClips = [];
+    let targetModelRoot = null;
     let objectURL = null;
+    let transferSourceRoot = null;
+    let transferSourceClips = [];
+    let transferSourceURL = null;
+    let secondaryRoot = null;
+    let secondaryMixer = null;
+    let secondaryURL = null;
+    let attachedPropRoot = null;
+    let attachedPropURL = null;
+    let attachedPropAnchor = null;
+    let selectedRigNode = null;
+    let cameraBookmarks = {};
+    let activeWorkspace = "live";
+    let segmentDuration = 2.2;
     let activeAction = "idle";
     let actionTime = 0;
     let timelineTime = 0;
@@ -404,7 +424,7 @@ const downloadBlob = (blob, filename) => {
     }
 
     function updateTimeUI() {
-      const duration = sequence.length ? sequence.length * 2.2 : 10;
+      const duration = sequence.length ? sequence.length * segmentDuration : 10;
       const displayTime = Math.max(0, timelineTime);
       const minutes = Math.floor(displayTime / 60);
       const seconds = displayTime % 60;
@@ -506,6 +526,9 @@ const downloadBlob = (blob, filename) => {
 
     function clearCurrentModel() {
       if (activeRoot) scene.remove(activeRoot);
+      transformControls.detach();
+      targetModelRoot = null;
+      selectedRigNode = null;
       if (activeMixer) {
         activeMixer.stopAllAction();
         activeMixer = null;
@@ -569,7 +592,10 @@ const downloadBlob = (blob, filename) => {
           scene.add(wrapper);
           uploadedModel = true;
           importedClips = clips || [];
-          activeMixer = importedClips.length ? new THREE.AnimationMixer(loaded) : null;
+          targetModelRoot = loaded;
+          activeMixer = new THREE.AnimationMixer(loaded);
+          selectedSceneObject = wrapper;
+          transformControls.detach();
           actionTime = 0;
           timelineTime = 0;
           sequencePlaying = false;
@@ -618,6 +644,7 @@ const downloadBlob = (blob, filename) => {
       uploadedModel = false;
       importedClips = [];
       activeMixer = null;
+      targetModelRoot = null;
       $("#modelName").textContent = "Sample Character";
       $("#modelState").textContent = "Built-in preview rig";
       $("#propertyModelName").textContent = "Sample Character";
@@ -647,11 +674,11 @@ const downloadBlob = (blob, filename) => {
       const delta = Math.min(clock.getDelta(), 0.05);
       controls.update();
       particles.rotation.y += delta * 0.012;
+      if (secondaryMixer) secondaryMixer.update(delta);
       if (isPlaying) {
         timelineTime += delta * speed;
         actionTime += delta;
         if (sequencePlaying && sequence.length) {
-          const segmentDuration = 2.2;
           const duration = sequence.length * segmentDuration;
           if (timelineTime >= duration) {
             if (loopEnabled) timelineTime = timelineTime % duration;
@@ -695,6 +722,462 @@ const downloadBlob = (blob, filename) => {
     }
     animate();
     loading.classList.add("done");
+
+
+    // Blender-style workspace switcher and functional feature panels.
+    const modeSidebar = $("#workspaceSidebar");
+    const propertyHost = $("#propertyContent");
+    const defaultPropertyMarkup = propertyHost.innerHTML;
+    const modeNames = {
+      live:"Live Animator", motion:"Motion Studio", transfer:"Retarget & Transfer",
+      rig:"Rig & Skeleton", face:"Face Studio", objects:"Object Studio",
+      vfx:"VFX Studio", camera:"Camera Studio", multi:"Multi-Character", export:"Export Center"
+    };
+    const safeText = value => String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const collectBones = root => {
+      const result=[];
+      if(root)root.traverse(node=>{if(node.isBone)result.push(node);});
+      return result;
+    };
+    const collectNamedNodes = root => {
+      const result=[];
+      if(root)root.traverse(node=>{if(node.name&&(node.isBone||node.isGroup||node.isMesh))result.push(node);});
+      return result.slice(0,55);
+    };
+    const normalizeBoneKey = name => String(name||"").toLowerCase().replace(/mixamorig|armature|skeleton|rig/gi,"").replace(/[^a-z0-9]/g,"");
+    const findMorphTargets = () => {
+      const entries=[];
+      if(activeRoot)activeRoot.traverse(node=>{
+        if(node.morphTargetDictionary&&node.morphTargetInfluences)
+          Object.entries(node.morphTargetDictionary).forEach(([name,index])=>entries.push({name,index,node}));
+      });
+      return entries;
+    };
+    const targetBoneOptions = () => collectBones(targetModelRoot||activeRoot).map(bone=>'<option value="'+safeText(bone.name)+'">'+safeText(bone.name||"Bone")+'</option>').join("");
+    function renderRigSidebar(){
+      if(activeWorkspace!=="rig")return;
+      const list=$("#boneList");if(!list)return;
+      const query=($("#boneSearch")?.value||"").toLowerCase();
+      const nodes=collectNamedNodes(activeRoot).filter(node=>(node.name||"").toLowerCase().includes(query));
+      list.innerHTML=nodes.length?nodes.map(node=>'<button class="mode-list-row '+(node===selectedRigNode?"selected":"")+'" type="button" data-rig-node="'+safeText(node.name)+'"><span>'+safeText(node.name)+'</span><small>'+(node.isBone?"BONE":node.isSkinnedMesh?"SKIN":"NODE")+'</small></button>').join(""):'<div class="mode-empty">'+(uploadedModel?"No matching nodes found.":"Demo preview has no deformable bones. Upload a rigged GLB/FBX to inspect its skeleton.")+'</div>';
+      const count=$("#rigNodeCount");if(count)count.textContent=collectBones(targetModelRoot||activeRoot).length+" BONES";
+    }
+    function renderTransferMappings(){
+      const host=$("#transferMapList");if(!host)return;
+      if(!transferSourceRoot){host.innerHTML='<div class="mode-empty">Import an animated GLB or FBX in the left panel. Animato will compare source bones with the target character.</div>';return;}
+      const sources=collectBones(transferSourceRoot),targets=collectBones(targetModelRoot||activeRoot);
+      if(!sources.length||!targets.length){host.innerHTML='<div class="mode-empty">Both source and target need bone-based rigs. Source: '+sources.length+' · Target: '+targets.length+'.</div>';return;}
+      const mappings=sources.map(source=>({sourceName:source.name,targetName:targets.find(target=>normalizeBoneKey(target.name)===normalizeBoneKey(source.name))?.name||""}));
+      host.innerHTML=mappings.slice(0,24).map(mapping=>'<label class="mode-map-row"><span>'+safeText(mapping.sourceName)+'</span><select data-map-source="'+safeText(mapping.sourceName)+'"><option value="">— Not mapped —</option>'+targets.map(target=>'<option value="'+safeText(target.name)+'" '+(target.name===mapping.targetName?"selected":"")+'>'+safeText(target.name)+'</option>').join("")+'</select></label>').join("");
+      $("#transferMatchCount").textContent=mappings.filter(item=>item.targetName).length+" / "+mappings.length+" MATCHED";
+    }
+    function renderFaceControls(){
+      const host=$("#faceMorphList");if(!host)return;
+      const morphs=findMorphTargets();
+      host.innerHTML=morphs.length?morphs.slice(0,24).map(item=>'<label class="mode-morph"><span>'+safeText(item.name)+'</span><input type="range" min="0" max="1" step=".01" value="'+Number(item.node.morphTargetInfluences[item.index]||0)+'" data-morph-index="'+item.index+'" data-morph-name="'+safeText(item.name)+'"><b>'+Number(item.node.morphTargetInfluences[item.index]||0).toFixed(2)+'</b></label>').join(""):'<div class="mode-empty">No facial blendshapes found. Upload a model with facial morph targets / visemes to enable expression sliders.</div>';
+    }
+    function renderWorkspacePanels(){
+      const mode=activeWorkspace;
+      $("#leftPanelTitle").textContent=modeNames[mode]||modeNames.live;
+      $("#motion-library").hidden=!["live","motion"].includes(mode);
+      $("#sequence-section").hidden=!["live","motion"].includes(mode);
+      modeSidebar.hidden=mode==="live";
+      if(mode==="live"){
+        propertyHost.innerHTML=defaultPropertyMarkup;
+        $("#propertyContent .property-section").forEach(section=>section.hidden=false);
+        return;
+      }
+      const sidebar={
+        motion:
+          '<div class="workspace-panel-title">CLIP SEQUENCER <small>'+sequence.length+' CLIPS</small></div>'+
+          '<div class="mode-stat-grid"><div class="mode-stat"><strong>'+sequence.length+'</strong><span>Sequence clips</span></div><div class="mode-stat"><strong>'+(sequence.length*segmentDuration).toFixed(1)+'s</strong><span>Total duration</span></div></div>'+
+          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="add-current">＋ Add current action</button><button class="mode-button" data-mode-action="play-sequence">▶ Play sequence</button><button class="mode-button danger" data-mode-action="clear-sequence">Clear all</button></div>'+
+          '<label class="mode-field"><span>Duration per action · <b id="segmentDurationValue">'+segmentDuration.toFixed(1)+'s</b></span><input type="range" id="segmentDuration" min=".5" max="8" step=".1" value="'+segmentDuration+'"></label>'+
+          '<p class="mode-note">Choose actions from the Motion Library, add them to the sequence, then play the full performance on the timeline.</p>',
+        transfer:
+          '<div class="workspace-panel-title">SOURCE ANIMATION <small>GLB / FBX</small></div>'+
+          '<label class="dropzone" for="transferSourceInput"><span class="upload-symbol">＋</span><strong>Import animation source</strong><small>Animated GLB or FBX file</small></label>'+
+          '<input id="transferSourceInput" type="file" accept=".glb,.fbx" hidden>'+
+          '<div class="model-current"><span class="model-file-icon">SRC</span><span class="model-current-copy"><strong id="transferSourceName">'+safeText(transferSourceRoot?"Animation source":"No source selected")+'</strong><small id="transferSourceInfo">'+transferSourceClips.length+' animation clip(s)</small></span></div>'+
+          '<label class="mode-field"><span>Source animation clip</span><select id="transferClipSelect">'+transferSourceClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(transferSourceClips.length?"hidden":"selected")+'>No clips found</option></select></label>'+
+          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="analyze-transfer">Analyze bone mapping</button></div>'+
+          '<p class="mode-note">Target: '+safeText($("#modelName").textContent)+'. Transfer maps compatible bone animation tracks by name. A rigged target model is required.</p>',
+        rig:
+          '<div class="workspace-panel-title">SKELETON HIERARCHY <small id="rigNodeCount">0 BONES</small></div>'+
+          '<label class="mode-field"><span>Find bone / node</span><input id="boneSearch" type="text" placeholder="Search hierarchy…"></label>'+
+          '<div class="mode-list" id="boneList"></div>'+
+          '<div class="mode-actions"><button class="mode-button" data-mode-action="detach-transform">Detach gizmo</button><button class="mode-button" data-mode-action="reset-transform">Reset selected</button></div>'+
+          '<p class="mode-note">Select a node to inspect it. Move, rotate and scale tools are available on the viewport toolbar.</p>',
+        face:
+          '<div class="workspace-panel-title">FACIAL CONTROLS <small>BLENDSHAPES</small></div>'+
+          '<div class="mode-actions"><button class="mode-button" data-mode-action="face-neutral">Neutral</button><button class="mode-button" data-mode-action="face-happy">Happy</button><button class="mode-button" data-mode-action="face-angry">Angry</button><button class="mode-button" data-mode-action="face-surprised">Surprised</button></div>'+
+          '<div id="faceMorphList" class="mode-list" style="margin-top:10px"></div>'+
+          '<p class="mode-note">Requires facial morph targets / blendshapes. Facial bone rigs need mapped controls.</p>',
+        objects:
+          '<div class="workspace-panel-title">OBJECT ATTACHMENTS <small>PROPS</small></div>'+
+          '<label class="dropzone" for="propInput"><span class="upload-symbol">＋</span><strong>Import prop / weapon</strong><small>GLB or FBX object file</small></label><input id="propInput" type="file" accept=".glb,.fbx" hidden>'+
+          '<label class="mode-field"><span>Attach to bone</span><select id="propAnchorSelect">'+(targetBoneOptions()||'<option value="">Character root</option>')+'</select></label>'+
+          '<label class="mode-field"><span>Prop size · <b id="propScaleValue">1.00×</b></span><input type="range" id="propScale" min=".1" max="3" step=".05" value="1"></label>'+
+          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="attach-prop">Attach prop</button><button class="mode-button danger" data-mode-action="remove-prop">Remove prop</button></div>'+
+          '<p class="mode-note" id="propStatus">Import a prop, choose a character bone, and attach it.</p>',
+        vfx:
+          '<div class="workspace-panel-title">LIVE EFFECTS <small>VIEWPORT PREVIEW</small></div>'+
+          '<label class="mode-field"><span><input type="checkbox" id="vfxParticles" checked> Particle field</span></label>'+
+          '<label class="mode-field"><span><input type="checkbox" id="vfxGlow" checked> Accent lighting</span></label>'+
+          '<label class="mode-field"><span>Particle intensity · <b id="vfxIntensityValue">0.43</b></span><input type="range" id="vfxIntensity" min="0" max="1" step=".01" value=".43"></label>'+
+          '<label class="mode-field"><span>Particle scale · <b id="vfxScaleValue">1.00×</b></span><input type="range" id="vfxScale" min=".25" max="3" step=".05" value="1"></label>'+
+          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="vfx-burst">✧ Preview burst</button><button class="mode-button" data-mode-action="vfx-reset">Reset effects</button></div>'+
+          '<p class="mode-note">Controls change the live viewport particles and accent lights.</p>',
+        camera:
+          '<div class="workspace-panel-title">VIEW & CAMERA <small>SHOT CONTROLS</small></div>'+
+          '<div class="mode-actions"><button class="mode-button" data-camera="perspective">Perspective</button><button class="mode-button" data-camera="front">Front</button><button class="mode-button" data-camera="side">Side</button><button class="mode-button" data-camera="top">Top</button></div>'+
+          '<label class="mode-field"><span>Field of view · <b id="cameraFovValue">'+camera.fov+'°</b></span><input type="range" id="cameraFov" min="20" max="90" step="1" value="'+camera.fov+'"></label>'+
+          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="save-camera-a">Save View A</button><button class="mode-button" data-mode-action="load-camera-a">Recall A</button><button class="mode-button" data-mode-action="save-camera-b">Save View B</button><button class="mode-button" data-mode-action="load-camera-b">Recall B</button></div>'+
+          '<p class="mode-note">Orbit with the mouse, scroll to zoom, and save two framing bookmarks.</p>',
+        multi:
+          '<div class="workspace-panel-title">SECOND CHARACTER <small>DUAL ACTOR VIEW</small></div>'+
+          '<label class="dropzone" for="secondModelInput"><span class="upload-symbol">＋</span><strong>Import second character</strong><small>GLB or FBX model</small></label><input id="secondModelInput" type="file" accept=".glb,.fbx" hidden>'+
+          '<div class="mode-actions"><button class="mode-button danger" data-mode-action="remove-secondary">Remove second character</button><button class="mode-button" data-mode-action="swap-actors">Swap actor positions</button></div>'+
+          '<p class="mode-note">'+(secondaryRoot?"Second character is loaded in the scene.":"Load a second character to stage two actors. Embedded clips can play independently.")+'</p>',
+        export:
+          '<div class="workspace-panel-title">OUTPUT TOOLS <small>LOCAL EXPORT</small></div>'+
+          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="export-glb">Export character GLB</button><button class="mode-button" data-mode-action="export-png">Capture PNG</button><button class="mode-button" data-mode-action="export-video">Record WebM</button><button class="mode-button" data-mode-action="export-json">Save project setup</button></div>'+
+          '<p class="mode-note">GLB packages the selected character and available clips. PNG/WebM capture the viewport. JSON stores project settings; reselect source files when reopening.</p>'
+      };
+      modeSidebar.innerHTML=sidebar[mode]||"";
+      const inspector={
+        motion:
+          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>SEQUENCE OVERVIEW</strong></div><div class="property-row"><span>Current action</span><b>'+safeText(activeAction.toUpperCase())+'</b></div><div class="property-row"><span>Sequence clips</span><b>'+sequence.length+'</b></div><div class="property-row"><span>Total duration</span><b>'+(sequence.length*segmentDuration).toFixed(1)+'s</b></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>PLAYBACK</strong></div><label class="mode-field"><span>Speed · <b id="motionSpeedLabel">'+speed.toFixed(2)+'×</b></span><input id="motionSpeed" type="range" min=".25" max="2" step=".05" value="'+speed+'"></label><label class="mode-field"><span><input id="motionLoop" type="checkbox" '+(loopEnabled?"checked":"")+'> Loop sequence</span></label><div class="mode-actions"><button class="mode-button primary" data-mode-action="play-sequence">▶ Play sequence</button><button class="mode-button" data-mode-action="stop-playback">■ Stop</button></div></section></div>',
+        transfer:
+          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>BONE MAPPING</strong><small id="transferMatchCount">0 MATCHED</small></div><div id="transferMapList"></div><div class="mode-actions"><button class="mode-button" data-mode-action="auto-map">Auto map</button><button class="mode-button primary" data-mode-action="apply-transfer">Apply animation transfer</button></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>TRANSFER STATUS</strong></div><div class="property-row"><span>Source rig bones</span><b>'+(transferSourceRoot?collectBones(transferSourceRoot).length:0)+'</b></div><div class="property-row"><span>Target rig bones</span><b>'+collectBones(targetModelRoot||activeRoot).length+'</b></div><p class="mode-note">Bone tracks are copied to mapped target bones by name. Complex proportions and rig constraints may need cleanup.</p></section></div>',
+        rig:
+          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>SELECTED NODE</strong></div><div class="property-row"><span>Name</span><b id="selectedNodeName">'+safeText(selectedRigNode?.name||"None")+'</b></div><div class="property-row"><span>Type</span><b id="selectedNodeType">'+(selectedRigNode?.isBone?"BONE":"SCENE NODE")+'</b></div><div class="property-row"><span>Children</span><b id="selectedNodeChildren">'+(selectedRigNode?.children?.length||0)+'</b></div><div class="mode-actions"><button class="mode-button" data-mode-action="select-root">Select character root</button><button class="mode-button" data-mode-action="detach-transform">Detach gizmo</button></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>POSE COPY</strong></div><label class="mode-field"><span>Copy selected transform to</span><select id="poseCopyTarget">'+(targetBoneOptions()||'<option value="">No bones found</option>')+'</select></label><div class="mode-actions"><button class="mode-button primary" data-mode-action="copy-pose">Copy pose transform</button></div><p class="mode-note">Copies current local position, rotation and scale. Use Retarget & Transfer to copy full animation tracks.</p></section></div>',
+        face:
+          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>FACE RIG STATUS</strong></div><div class="property-row"><span>Morph targets</span><b>'+findMorphTargets().length+'</b></div><div class="mode-actions"><button class="mode-button" data-mode-action="face-blink">Blink</button><button class="mode-button" data-mode-action="face-smile">Smile</button><button class="mode-button" data-mode-action="face-reset">Reset</button></div><p class="mode-note">'+(findMorphTargets().length?"Morph targets detected. Adjust the sliders in the left panel.":"No morph targets detected. Import a blendshape-enabled character for facial controls.")+'</p></section></div>',
+        objects:
+          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>ATTACHMENT STATUS</strong></div><div class="property-row"><span>Prop</span><b id="attachedPropName">'+(attachedPropRoot?"LOADED":"NONE")+'</b></div><div class="property-row"><span>Anchor</span><b id="attachedPropAnchorName">'+safeText(attachedPropAnchor||"—")+'</b></div><div class="mode-actions"><button class="mode-button primary" data-mode-action="attach-prop">Attach / Reattach</button><button class="mode-button danger" data-mode-action="remove-prop">Detach object</button></div></section></div>',
+        vfx:
+          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>SCENE EFFECTS</strong></div><div class="property-row"><span>Particles</span><b id="vfxParticleState">ON</b></div><div class="property-row"><span>Accent lights</span><b id="vfxGlowState">ON</b></div><div class="mode-actions"><button class="mode-button primary" data-mode-action="vfx-burst">Preview effect burst</button></div><p class="mode-note">Viewport preview effects are included in screen and WebM captures.</p></section></div>',
+        camera:
+          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>CAMERA DATA</strong></div><div class="property-row"><span>Field of view</span><b id="cameraFovReadout">'+camera.fov+'°</b></div><div class="property-row"><span>Bookmark A</span><b>'+(cameraBookmarks.A?"SAVED":"EMPTY")+'</b></div><div class="property-row"><span>Bookmark B</span><b>'+(cameraBookmarks.B?"SAVED":"EMPTY")+'</b></div><div class="mode-actions"><button class="mode-button primary" data-mode-action="focus-character">Focus character</button><button class="mode-button" data-mode-action="reset-camera">Reset camera</button></div></section></div>',
+        multi:
+          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>ACTORS IN SCENE</strong></div><div class="property-row"><span>Primary</span><b>'+(uploadedModel?"IMPORTED":"DEMO")+'</b></div><div class="property-row"><span>Secondary</span><b>'+(secondaryRoot?"LOADED":"EMPTY")+'</b></div><p class="mode-note">The second character is staged beside the primary character and can play its embedded animation clip.</p></section></div>',
+        export:
+          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>EXPORT CONTENT</strong></div><div class="property-row"><span>Character</span><b>'+safeText($("#modelName").textContent)+'</b></div><div class="property-row"><span>Embedded clips</span><b>'+importedClips.length+'</b></div><div class="property-row"><span>Sequence actions</span><b>'+sequence.length+'</b></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>OUTPUT</strong></div><div class="property-row"><span>Model</span><b>GLB</b></div><div class="property-row"><span>Image</span><b>PNG</b></div><div class="property-row"><span>Video</span><b>WEBM</b></div><div class="property-row"><span>Setup</span><b>JSON</b></div></section></div>'
+      };
+      propertyHost.innerHTML=inspector[mode]||defaultPropertyMarkup;
+      if(mode==="rig")renderRigSidebar();
+      if(mode==="transfer")renderTransferMappings();
+      if(mode==="face")renderFaceControls();
+    }
+    function switchWorkspace(mode){
+      if(!modeNames[mode])return;
+      activeWorkspace=mode;
+      $(".workspace-tab").forEach(button=>{
+        const selected=button.dataset.workspace===mode;
+        button.classList.toggle("active",selected);
+        button.setAttribute("aria-current",selected?"page":"false");
+      });
+      renderWorkspacePanels();
+      toast(modeNames[mode]+" workspace");
+    }
+    function playSequenceNow(){
+      if(!sequence.length){toast("Add actions from the Motion Library first.");return;}
+      sequencePlaying=true;sequenceIndex=0;timelineTime=0;actionTime=0;isPlaying=true;
+      setAction(sequence[0]);$("#playButton").textContent="Ⅱ";updateTimeUI();
+    }
+    function loadTransferSource(file){
+      if(!file)return;
+      const ext=file.name.split(".").pop().toLowerCase();
+      if(!["glb","fbx"].includes(ext)){toast("Choose an animated GLB or FBX file.");return;}
+      if(transferSourceURL)URL.revokeObjectURL(transferSourceURL);
+      transferSourceURL=URL.createObjectURL(file);
+      const done=(root,clips)=>{
+        transferSourceRoot=root;transferSourceClips=clips||[];
+        $("#transferSourceName").textContent=file.name;
+        $("#transferSourceInfo").textContent=collectBones(root).length+" bones · "+transferSourceClips.length+" clip(s)";
+        $("#transferClipSelect").innerHTML=transferSourceClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")||'<option value="">No animation clips found</option>';
+        renderTransferMappings();toast("Source animation loaded.");
+      };
+      const fail=error=>{console.error(error);toast("Could not read the source animation file.");};
+      if(ext==="fbx")new FBXLoader().load(transferSourceURL,root=>done(root,root.animations||[]),undefined,fail);
+      else new GLTFLoader().load(transferSourceURL,gltf=>done(gltf.scene,gltf.animations||[]),undefined,fail);
+    }
+    function applyAnimationTransfer(){
+      if(!transferSourceRoot||!transferSourceClips.length){toast("Upload a source model with animation clips first.");return;}
+      if(!uploadedModel||!targetModelRoot||!collectBones(targetModelRoot).length){toast("Import a rigged target character before transferring animation.");return;}
+      const clip=transferSourceClips[Number($("#transferClipSelect")?.value||0)];
+      if(!clip){toast("Choose a source animation clip.");return;}
+      const map=new Map($("#transferMapList select[data-map-source]").map(select=>[select.dataset.mapSource,select.value]));
+      const sourceBones=collectBones(transferSourceRoot).slice().sort((a,b)=>b.name.length-a.name.length);
+      const tracks=[];
+      clip.tracks.forEach(track=>{
+        const bone=sourceBones.find(item=>track.name.startsWith(item.name+".")||track.name.startsWith(item.name+"["));
+        if(!bone)return;
+        const property=track.name.slice(bone.name.length+1).split(/[.[\]]/)[0];
+        const targetName=map.get(bone.name);
+        if(!targetName||!["position","quaternion","scale"].includes(property))return;
+        const copy=track.clone();copy.name=targetName+"."+property;tracks.push(copy);
+      });
+      if(!tracks.length){toast("No compatible bone tracks matched. Check the bone map and both rig structures.");return;}
+      const retargeted=new THREE.AnimationClip(clip.name+" · Retargeted",clip.duration,tracks);
+      activeMixer.stopAllAction();
+      const action=activeMixer.clipAction(retargeted);action.reset();action.enabled=true;
+      action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
+      action.clampWhenFinished=!loopEnabled;action.timeScale=speed;action.play();
+      isPlaying=true;sequencePlaying=false;activeAction="transfer";timelineTime=0;
+      $("#activeMotionLabel").textContent="RETARGETED / "+clip.name.toUpperCase();
+      $("#trackClipLabel").textContent="Retargeted "+clip.name;
+      $("#playButton").textContent="Ⅱ";$("#workspaceStatus").textContent="Playing transferred animation";
+      toast("Transferred "+tracks.length+" compatible bone tracks.");
+    }
+    function loadSecondaryModel(file){
+      if(!file)return;const ext=file.name.split(".").pop().toLowerCase();
+      if(!["glb","fbx"].includes(ext)){toast("Choose a GLB or FBX character.");return;}
+      removeSecondaryModel();secondaryURL=URL.createObjectURL(file);
+      const done=(root,clips)=>{
+        const wrapper=normalizeImportedRoot(root);wrapper.position.x=1.5;
+        secondaryRoot=wrapper;scene.add(secondaryRoot);
+        secondaryMixer=clips.length?new THREE.AnimationMixer(root):null;
+        if(secondaryMixer&&clips[0])secondaryMixer.clipAction(clips[0]).play();
+        $("#workspaceStatus").textContent="Two characters in scene";
+        if(activeWorkspace==="multi")renderWorkspacePanels();toast("Second character added.");
+      };
+      const fail=error=>{console.error(error);toast("Could not load the second character.");};
+      if(ext==="fbx")new FBXLoader().load(secondaryURL,root=>done(root,root.animations||[]),undefined,fail);
+      else new GLTFLoader().load(secondaryURL,gltf=>done(gltf.scene,gltf.animations||[]),undefined,fail);
+    }
+    function removeSecondaryModel(){
+      if(secondaryRoot)scene.remove(secondaryRoot);secondaryRoot=null;
+      if(secondaryMixer)secondaryMixer.stopAllAction();secondaryMixer=null;
+      if(secondaryURL)URL.revokeObjectURL(secondaryURL);secondaryURL=null;
+      if(activeWorkspace==="multi")renderWorkspacePanels();
+    }
+    function loadProp(file){
+      if(!file)return;const ext=file.name.split(".").pop().toLowerCase();
+      if(!["glb","fbx"].includes(ext)){toast("Choose a GLB or FBX prop.");return;}
+      if(attachedPropURL)URL.revokeObjectURL(attachedPropURL);attachedPropURL=URL.createObjectURL(file);
+      const done=root=>{
+        if(attachedPropRoot?.parent)attachedPropRoot.parent.remove(attachedPropRoot);
+        attachedPropRoot=root;attachedPropRoot.scale.setScalar(.35);
+        $("#propStatus").textContent=file.name+" loaded. Choose an anchor and click Attach.";
+        if($("#attachedPropName"))$("#attachedPropName").textContent=file.name;
+        toast("Prop loaded.");
+      };
+      const fail=error=>{console.error(error);toast("Could not load the prop file.");};
+      if(ext==="fbx")new FBXLoader().load(attachedPropURL,root=>done(root),undefined,fail);
+      else new GLTFLoader().load(attachedPropURL,gltf=>done(gltf.scene),undefined,fail);
+    }
+    function attachProp(){
+      if(!attachedPropRoot){toast("Import a prop first.");return;}
+      const anchorName=$("#propAnchorSelect")?.value||"";let anchor=activeRoot;
+      if(anchorName&&targetModelRoot)targetModelRoot.traverse(node=>{if(node.isBone&&node.name===anchorName)anchor=node;});
+      if(attachedPropRoot.parent)attachedPropRoot.parent.remove(attachedPropRoot);
+      anchor.add(attachedPropRoot);attachedPropAnchor=anchor.name||"Character root";
+      attachedPropRoot.position.set(0,0,0);attachedPropRoot.rotation.set(0,0,0);
+      attachedPropRoot.scale.setScalar(Number($("#propScale")?.value||1)*.35);
+      if($("#attachedPropAnchorName"))$("#attachedPropAnchorName").textContent=attachedPropAnchor;
+      toast("Prop attached to "+attachedPropAnchor+".");
+    }
+    function removeProp(){
+      if(attachedPropRoot?.parent)attachedPropRoot.parent.remove(attachedPropRoot);
+      attachedPropRoot=null;attachedPropAnchor=null;
+      if($("#attachedPropName"))$("#attachedPropName").textContent="NONE";
+      if($("#attachedPropAnchorName"))$("#attachedPropAnchorName").textContent="—";
+      toast("Prop detached.");
+    }
+    function setFacePreset(preset){
+      const morphs=findMorphTargets();
+      if(!morphs.length){toast("No facial blendshapes found on this character.");return;}
+      morphs.forEach(item=>{
+        const name=item.name.toLowerCase();let value=0;
+        if(preset==="happy"&&/smile|happy|mouthsmile/.test(name))value=.85;
+        if(preset==="angry"&&/angry|browdown|frown/.test(name))value=.8;
+        if(preset==="surprised"&&/surprise|wideeye|jawopen/.test(name))value=.85;
+        if(preset==="blink"&&/blink|eyeclose/.test(name))value=.9;
+        item.node.morphTargetInfluences[item.index]=value;
+      });
+      renderFaceControls();toast("Face preset: "+preset+".");
+    }
+    function exportGLB(){
+      if(!activeRoot){toast("No character to export.");return;}
+      new GLTFExporter().parse(activeRoot,result=>{
+        const blob=result instanceof ArrayBuffer?new Blob([result],{type:"model/gltf-binary"}):new Blob([JSON.stringify(result)],{type:"model/gltf+json"});
+        downloadBlob(blob,"animato-character.glb");toast("Character GLB export created.");
+      },error=>{console.error(error);toast("GLB export failed for this model.");},{binary:true,animations:importedClips||[]});
+    }
+    function capturePNG(){
+      renderer.domElement.toBlob(blob=>{if(blob){downloadBlob(blob,"animato-viewport.png");toast("Viewport PNG exported.");}else toast("Viewport capture failed.");},"image/png");
+    }
+    function saveProjectJSON(){
+      const project={application:"Animato Studio",version:2,workspace:activeWorkspace,character:$("#modelName").textContent,activeAction,playbackSpeed:speed,loop:loopEnabled,segmentDuration,sequence:sequence.slice(),camera:{position:camera.position.toArray(),fov:camera.fov},savedAt:new Date().toISOString(),note:"Project metadata only. Reselect original model and source files when reopening."};
+      downloadBlob(new Blob([JSON.stringify(project,null,2)],{type:"application/json"}),"animato-project.json");toast("Project setup saved as JSON.");
+    }
+    function runModeAction(action){
+      switch(action){
+        case "add-current":addToSequence(activeAction);renderWorkspacePanels();break;
+        case "play-sequence":playSequenceNow();break;
+        case "clear-sequence":sequence=[];sequencePlaying=false;sequenceIndex=-1;timelineTime=0;renderSequence();renderWorkspacePanels();toast("Sequence cleared.");break;
+        case "stop-playback":$("#stopButton").click();break;
+        case "analyze-transfer":case "auto-map":renderTransferMappings();toast("Bone mapping analyzed.");break;
+        case "apply-transfer":applyAnimationTransfer();break;
+        case "detach-transform":transformControls.detach();toast("Transform gizmo detached.");break;
+        case "select-root":selectedRigNode=activeRoot;transformControls.attach(activeRoot);renderRigSidebar();break;
+        case "reset-transform":
+          if(selectedRigNode){selectedRigNode.position.set(0,0,0);selectedRigNode.rotation.set(0,0,0);selectedRigNode.scale.set(1,1,1);toast("Selected transform reset.");}break;
+        case "copy-pose":{
+          const source=selectedRigNode,targetName=$("#poseCopyTarget")?.value;let target=null;
+          if(targetModelRoot)targetModelRoot.traverse(node=>{if(node.isBone&&node.name===targetName)target=node;});
+          if(!source||!target){toast("Select a source node and target bone first.");break;}
+          target.position.copy(source.position);target.quaternion.copy(source.quaternion);target.scale.copy(source.scale);toast("Pose transform copied to "+target.name+".");break;
+        }
+        case "face-neutral":case "face-reset":setFacePreset("neutral");break;
+        case "face-happy":case "face-smile":setFacePreset("happy");break;
+        case "face-angry":setFacePreset("angry");break;
+        case "face-surprised":setFacePreset("surprised");break;
+        case "face-blink":setFacePreset("blink");break;
+        case "attach-prop":attachProp();break;
+        case "remove-prop":removeProp();break;
+        case "vfx-burst":
+          particles.visible=true;particles.material.opacity=.95;particles.scale.setScalar(2.3);
+          setTimeout(()=>{particles.scale.setScalar(Number($("#vfxScale")?.value||1));particles.material.opacity=Number($("#vfxIntensity")?.value||.43);},850);
+          toast("Particle burst preview.");break;
+        case "vfx-reset":
+          particles.visible=true;particles.material.opacity=.43;particles.scale.setScalar(1);cyanLight.intensity=8;violetLight.intensity=5;
+          if($("#vfxParticles"))$("#vfxParticles").checked=true;if($("#vfxGlow"))$("#vfxGlow").checked=true;toast("Effects reset.");break;
+        case "save-camera-a":case "save-camera-b":{
+          const key=action.endsWith("a")?"A":"B";
+          cameraBookmarks[key]={position:camera.position.clone(),quaternion:camera.quaternion.clone(),target:controls.target.clone(),fov:camera.fov};
+          toast("Camera view "+key+" saved.");renderWorkspacePanels();break;
+        }
+        case "load-camera-a":case "load-camera-b":{
+          const key=action.endsWith("a")?"A":"B",view=cameraBookmarks[key];
+          if(!view){toast("Camera view "+key+" is empty.");break;}
+          camera.position.copy(view.position);camera.quaternion.copy(view.quaternion);controls.target.copy(view.target);camera.fov=view.fov;camera.updateProjectionMatrix();controls.update();toast("Camera view "+key+" recalled.");break;
+        }
+        case "focus-character":controls.target.set(0,1.2,0);controls.update();setCameraView("perspective");break;
+        case "reset-camera":setCameraView("perspective");camera.fov=39;camera.updateProjectionMatrix();if($("#cameraFov"))$("#cameraFov").value="39";break;
+        case "remove-secondary":removeSecondaryModel();toast("Second character removed.");break;
+        case "swap-actors":
+          if(!secondaryRoot){toast("Load a second character first.");break;}
+          const oldX=activeRoot.position.x;activeRoot.position.x=secondaryRoot.position.x;secondaryRoot.position.x=oldX;toast("Actor positions swapped.");break;
+        case "export-glb":exportGLB();break;
+        case "export-png":capturePNG();break;
+        case "export-video":$("#recordButton").click();break;
+        case "export-json":saveProjectJSON();break;
+      }
+    }
+    modeSidebar.addEventListener("click",event=>{
+      const action=event.target.closest("[data-mode-action]");if(action)runModeAction(action.dataset.modeAction);
+      const rigButton=event.target.closest("[data-rig-node]");
+      if(rigButton){
+        let found=null;activeRoot.traverse(node=>{if(!found&&node.name===rigButton.dataset.rigNode)found=node;});
+        if(found){selectedRigNode=found;selectedSceneObject=found;transformControls.attach(found);renderRigSidebar();}
+        if($("#selectedNodeName"))$("#selectedNodeName").textContent=found?.name||"";
+        if($("#selectedNodeType"))$("#selectedNodeType").textContent=found?.isBone?"BONE":"SCENE NODE";
+        if($("#selectedNodeChildren"))$("#selectedNodeChildren").textContent=found?.children?.length||0;
+      }
+    });
+    propertyHost.addEventListener("click",event=>{
+      const action=event.target.closest("[data-mode-action]");if(action)runModeAction(action.dataset.modeAction);
+    });
+    modeSidebar.addEventListener("input",event=>{
+      if(event.target.id==="boneSearch")renderRigSidebar();
+      if(event.target.id==="segmentDuration"){segmentDuration=Number(event.target.value);$("#segmentDurationValue").textContent=segmentDuration.toFixed(1)+"s";updateTimeUI();}
+      if(event.target.id==="propScale")$("#propScaleValue").textContent=Number(event.target.value).toFixed(2)+"×";
+      if(event.target.id==="vfxIntensity"){particles.material.opacity=Number(event.target.value);$("#vfxIntensityValue").textContent=Number(event.target.value).toFixed(2);}
+      if(event.target.id==="vfxScale"){$("#vfxScaleValue").textContent=Number(event.target.value).toFixed(2)+"×";particles.scale.setScalar(Number(event.target.value));}
+      if(event.target.id==="cameraFov"){camera.fov=Number(event.target.value);camera.updateProjectionMatrix();$("#cameraFovValue").textContent=camera.fov+"°";$("#cameraFovReadout").textContent=camera.fov+"°";}
+      if(event.target.matches("[data-morph-index]")){
+        const item=findMorphTargets().find(entry=>entry.index===Number(event.target.dataset.morphIndex)&&entry.name===event.target.dataset.morphName);
+        if(item){item.node.morphTargetInfluences[item.index]=Number(event.target.value);event.target.nextElementSibling.textContent=Number(event.target.value).toFixed(2);}
+      }
+    });
+    modeSidebar.addEventListener("change",event=>{
+      if(event.target.id==="transferSourceInput")loadTransferSource(event.target.files?.[0]);
+      if(event.target.id==="propInput")loadProp(event.target.files?.[0]);
+      if(event.target.id==="secondModelInput")loadSecondaryModel(event.target.files?.[0]);
+      if(event.target.id==="vfxParticles")particles.visible=event.target.checked;
+      if(event.target.id==="vfxGlow"){cyanLight.intensity=event.target.checked?8:0;violetLight.intensity=event.target.checked?5:0;}
+    });
+    propertyHost.addEventListener("change",event=>{
+      if(event.target.id==="motionLoop"){loopEnabled=event.target.checked;$("#loopToggle").checked=loopEnabled;}
+      if(event.target.matches("[data-map-source]")){
+        renderTransferMappings();
+        const select=$("#transferMapList select[data-map-source]").find(item=>item.dataset.mapSource===event.target.dataset.mapSource);
+        if(select)select.value=event.target.value;
+      }
+    });
+    propertyHost.addEventListener("input",event=>{
+      if(event.target.id==="motionSpeed"){
+        speed=Number(event.target.value);$("#motionSpeedLabel").textContent=speed.toFixed(2)+"×";
+        $("#speedSlider").value=String(speed);$("#speedSliderProperty").value=String(speed);
+        $("#speedValue").textContent=speed.toFixed(2)+"×";$("#speedValueProperty").textContent=speed.toFixed(2)+"×";
+        if(activeMixer)activeMixer.timeScale=speed;
+      }
+    });
+    $(".workspace-tab").forEach(button=>button.addEventListener("click",()=>switchWorkspace(button.dataset.workspace)));
+    switchWorkspace("live");
+
+    const menuOptions={
+      file:[["Import character","import"],["Restore demo character","restore"],["Save project setup","save"],["Export PNG","png"]],
+      edit:[["Clear sequence","clear"],["Reset character transform","reset"]],
+      view:[["Perspective","perspective"],["Front","front"],["Side","side"],["Toggle grid","grid"],["Toggle effects","effects"],["Toggle wireframe","wire"]],
+      animation:[["Live Animator","live"],["Motion Studio","motion"],["Retarget & Transfer","transfer"],["Play sequence","play"]],
+      help:[["Keyboard shortcuts","shortcuts"],["Rig / transfer help","righelp"]]
+    };
+    const menuPopover=$("#menuPopover");
+    function openTopMenu(name,anchor){
+      menuPopover.innerHTML=(menuOptions[name]||[]).map(item=>'<button type="button" data-menu-action="'+item[1]+'">'+safeText(item[0])+'<span>↵</span></button>').join("");
+      menuPopover.hidden=false;
+      $(".main-menu [data-menu-trigger]").forEach(button=>button.setAttribute("aria-expanded",String(button===anchor)));
+    }
+    $(".main-menu").addEventListener("click",event=>{
+      const button=event.target.closest("[data-menu-trigger]");if(!button)return;
+      if(!menuPopover.hidden&&button.getAttribute("aria-expanded")==="true"){menuPopover.hidden=true;button.setAttribute("aria-expanded","false");return;}
+      openTopMenu(button.dataset.menuTrigger,button);
+    });
+    menuPopover.addEventListener("click",event=>{
+      const button=event.target.closest("[data-menu-action]");if(!button)return;
+      menuPopover.hidden=true;
+      switch(button.dataset.menuAction){
+        case "import":$("#modelInput").click();break;
+        case "restore":restoreSampleRig();break;
+        case "save":saveProjectJSON();break;
+        case "png":capturePNG();break;
+        case "clear":$("#clearSequence").click();break;
+        case "reset":if(activeRoot){activeRoot.position.set(0,0,0);activeRoot.rotation.set(0,0,0);activeRoot.scale.set(1,1,1);}toast("Character transform reset.");break;
+        case "perspective":case "front":case "side":case "top":setCameraView(button.dataset.menuAction);break;
+        case "grid":$("#gridToggle").click();break;
+        case "effects":$("#fxToggle").click();break;
+        case "wire":$("#wireToggle").click();break;
+        case "live":case "motion":case "transfer":switchWorkspace(button.dataset.menuAction);break;
+        case "play":playSequenceNow();break;
+        case "shortcuts":toast("WASD move · Space jump · R run · F fight · I idle");break;
+        case "righelp":toast("Upload a rigged GLB/FBX, inspect its bones, then use Retarget & Transfer.");break;
+      }
+    });
+    document.addEventListener("click",event=>{
+      if(!event.target.closest(".topbar")){menuPopover.hidden=true;$(".main-menu [data-menu-trigger]").forEach(button=>button.setAttribute("aria-expanded","false"));}
+    });
+    $("#leftPanelMenu").addEventListener("click",()=>toast("Choose a workspace from the tabs above the editor."));
+    $("#inspectorMenu").addEventListener("click",()=>{
+      const panel=$(".right-panel");panel.classList.toggle("inspector-collapsed");
+      $("#inspectorMenu").textContent=panel.classList.contains("inspector-collapsed")?"＋":"⋯";
+      toast(panel.classList.contains("inspector-collapsed")?"Inspector collapsed":"Inspector restored");
+    });
+    $(".main-menu [data-menu-trigger]").forEach(button=>button.setAttribute("aria-expanded","false"));
+    $("#viewportFrame [data-transform]").forEach(button=>button.addEventListener("click",()=>{
+      const mode=button.dataset.transform;
+      $("#viewportFrame [data-transform]").forEach(item=>item.classList.toggle("selected",item===button));
+      if(mode==="select"){transformControls.detach();selectedSceneObject=null;}
+      else{transformControls.attach(selectedSceneObject||activeRoot);transformControls.setMode(mode);}
+      toast(mode==="select"?"Select tool active":mode.charAt(0).toUpperCase()+mode.slice(1)+" gizmo active");
+    }));
+    ["posX","posY","posZ"].forEach((id,index)=>$("#"+id).addEventListener("change",event=>{
+      if(!activeRoot)return;activeRoot.position[["x","y","z"][index]]=Number(event.target.value)||0;
+    }));
+
 
     // UI: model import and drag-and-drop
     $("#modelInput").addEventListener("change", event => loadUserModel(event.target.files && event.target.files[0]));
@@ -820,8 +1303,18 @@ const downloadBlob = (blob, filename) => {
       const label = event.target.parentElement.querySelector("b");
       if (label) label.textContent = Number(event.target.value).toFixed(2) + "s";
     });
-    $("#zoomIn").addEventListener("click", () => { camera.position.multiplyScalar(0.88); controls.update(); });
-    $("#zoomOut").addEventListener("click", () => { camera.position.multiplyScalar(1.12); controls.update(); });
+    $("#zoomIn").addEventListener("click", () => {
+      timelineZoom = Math.min(3, timelineZoom + 0.25);
+      $("#timelineTrack").style.flex = "0 0 " + (100 * timelineZoom) + "%";
+      $("#timelineTrack").parentElement.style.overflowX = "auto";
+      toast("Timeline zoom " + timelineZoom.toFixed(2) + "×");
+    });
+    $("#zoomOut").addEventListener("click", () => {
+      timelineZoom = Math.max(0.5, timelineZoom - 0.25);
+      $("#timelineTrack").style.flex = "0 0 " + (100 * timelineZoom) + "%";
+      $("#timelineTrack").parentElement.style.overflowX = timelineZoom > 1 ? "auto" : "hidden";
+      toast("Timeline zoom " + timelineZoom.toFixed(2) + "×");
+    });
 
     // Viewport tools and scene effects
     $$("[data-camera]").forEach(button => button.addEventListener("click", () => setCameraView(button.dataset.camera)));
@@ -834,8 +1327,8 @@ const downloadBlob = (blob, filename) => {
     $("#fxToggle").addEventListener("click", () => {
       sceneVisibleFX = !sceneVisibleFX;
       particles.visible = sceneVisibleFX;
-      cyanLight.intensity = sceneVisibleFX ? 19 : 0;
-      violetLight.intensity = sceneVisibleFX ? 14 : 0;
+      cyanLight.intensity = sceneVisibleFX ? 8 : 0;
+      violetLight.intensity = sceneVisibleFX ? 5 : 0;
       $("#fxToggle").classList.toggle("active", sceneVisibleFX);
       $("#fxToggle").setAttribute("aria-pressed", String(sceneVisibleFX));
     });
