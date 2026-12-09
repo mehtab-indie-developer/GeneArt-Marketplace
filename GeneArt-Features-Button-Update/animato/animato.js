@@ -1132,7 +1132,7 @@ const downloadBlob = (blob, filename) => {
             '<button class="mode-button wide" type="button" data-mode-action="stop-camera">Stop camera</button>'+
           '</div>'+
           '<div class="mode-stat-grid"><div class="mode-stat"><strong id="captureBoneCount">0</strong><span>Mapped rig bones</span></div><div class="mode-stat"><strong id="captureFrameCount">0</strong><span>Captured frames</span></div></div>'+
-          '<p class="mode-note">Best results: full body visible, steady camera and even lighting. Capture targets common Mixamo-style arm and leg bone names.</p>',
+          '<p class="mode-note">Best results: full body visible, steady camera and even lighting. Camera pose is processed locally in your browser. Current capture maps common Mixamo-style arm and leg bones.</p>',
         motion:
           '<div class="feature-kicker">02 / CHARACTER ANIMATION</div>'+
           '<h2 class="feature-heading">Animate your rig</h2>'+
@@ -1159,8 +1159,8 @@ const downloadBlob = (blob, filename) => {
           '<div class="property-model-card"><div class="property-model-preview">3D</div><div><strong>'+safeText($("#modelName").textContent)+'</strong><small>'+(uploadedModel?"Imported rigged character":"No imported rig · sample preview")+'</small></div></div>'+
           '<div class="property-row"><span>Rig bones</span><b>'+collectBones(targetModelRoot||activeRoot).length+'</b></div><div class="property-row"><span>Pose tracking</span><b id="captureTrackingReadout">OFF</b></div></section>'+
           '<section class="property-section"><div class="property-section-title"><span>02</span><strong>CAPTURE GUIDANCE</strong></div>'+
-          '<div class="property-summary-card"><strong>Full-body tracking</strong><p>Keep head, shoulders, elbows, hips, knees and ankles visible. Calibrate in a neutral standing pose before recording.</p></div>'+
-          '<div class="property-row"><span>Output</span><b>ANIMATION CLIP</b></div><div class="property-row"><span>Frame rate</span><b>30 FPS SAMPLE</b></div></section>',
+          '<div class="property-summary-card"><strong>Body landmark tracking</strong><p>Keep shoulders, elbows, wrists, hips, knees and ankles visible. This capture pass records supported arm and leg rotations; root motion, fingers and facial motion are not included yet.</p></div>'+
+          '<div class="property-row"><span>Output</span><b>ANIMATION CLIP</b></div><div class="property-row"><span>Capture sampling</span><b>UP TO 24 FPS</b></div></section>',
         motion:
           '<section class="property-section"><div class="property-section-title"><span>01</span><strong>ACTIVE CHARACTER</strong></div>'+
           '<div class="property-row"><span>Model</span><b>'+safeText($("#modelName").textContent)+'</b></div><div class="property-row"><span>Rig status</span><b>'+(uploadedModel&&collectBones(targetModelRoot||activeRoot).length?"RIG DETECTED":"WAITING")+'</b></div><div class="property-row"><span>Available clips</span><b>'+importedClips.length+'</b></div></section>'+
