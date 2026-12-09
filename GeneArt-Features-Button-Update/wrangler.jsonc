@@ -1,9 +1,12 @@
 {
   "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
   "name": "geneart",
+  "main": "./src/worker.js",
   "compatibility_date": "2026-12-07",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/model-proxy/*"],
     "html_handling": "auto-trailing-slash"
   }
 }
