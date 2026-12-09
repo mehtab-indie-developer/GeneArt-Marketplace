@@ -43,16 +43,17 @@ const ASSETS = [
     type: '3d',
     price: 'Free',
     image: 'assets/previews/sentinel-character.svg',
-    modelViewer: 'drive-gltf',
-    modelViewerUrl: '/model-proxy/4k.glb',
+    modelViewer: 'usdz',
+    modelViewerUrl: 'assets/LowPoly_Anime_Character_CyberStyle.usdz',
     modelResolutions: [
-      { label: 'GLB · 4K', size: '4K GLB', url: '/model-proxy/4k.glb?download=1', filename: 'lowpoly_anime_character_4k.glb', default: true },
+      { label: 'USDZ · 4K', size: '4K USDZ', url: 'assets/LowPoly_Anime_Character_CyberStyle.usdz', filename: 'LowPoly_Anime_Character_CyberStyle.usdz', default: true },
+      { label: 'GLB · 4K', size: '4K GLB', url: '/model-proxy/4k.glb?download=1', filename: 'lowpoly_anime_character_4k.glb' },
       { label: 'glTF · 1K', size: '1K glTF', url: '/model-proxy/1k.gltf?download=1', filename: 'lowpoly_anime_character_1k.gltf' }
     ],
     subcategories: ['Characters'],
-    description: 'Low-poly anime-inspired cyberstyle character model. Preview the high-resolution 4K model in the GeneArt Object Chamber, or download the available 1K and 4K model files.',
-    format: '3D model · 1K / 4K',
-    fileSize: 'Resolution variants available',
+    description: 'Low-poly anime-inspired cyberstyle character model. Preview the local high-resolution USDZ model directly in the GeneArt Object Chamber, or download the USDZ, GLB and glTF versions.',
+    format: '3D model · USDZ 4K / GLB 4K / glTF 1K',
+    fileSize: 'USDZ preview included · other resolution variants available',
     compatibility: 'Blender · Unreal Engine · Unity',
     platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }],
     license: 'CC BY 4.0',
@@ -392,7 +393,7 @@ function textureBadgeMarkup(asset) {
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const priceClass = asset.price === 'Free' ? 'free' : '';
-  const previewContent = asset.modelViewer === 'drive-gltf'
+  const previewContent = asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
     ? `<div class="ga-model-card-art" aria-label="3D model preview card"><span class="ga-model-card-orbit"></span><span class="ga-model-card-object"><i></i><b></b><em></em></span><small>3D MODEL / OPEN VIEWER</small></div>`
     : `<img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" loading="lazy" onerror="this.style.opacity='.18';this.alt='Preview unavailable'">`;
   return `<article class="asset-card">
@@ -873,8 +874,8 @@ function initMaterialViewer(asset) {
   const start=async()=>{
     try{
       if(!THREE){
-        try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}
-        catch(firstError){THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js');}
+        try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js');}
+        catch(firstError){THREE=await import('https://unpkg.com/three@0.183.0/build/three.module.js');}
       }
       if(!THREE||!THREE.WebGLRenderer||!THREE.TextureLoader)throw new Error('Three.js modules did not expose the required WebGL classes');
       textureLoader=new THREE.TextureLoader();
@@ -950,14 +951,14 @@ function show3DModelAsset(asset) {
       '<header class="ga-model-header">' +
         '<a class="ga-model-exit" href="./index.html#top" aria-label="Return to GeneArt home">× <span>BACK TO HOME</span></a>' +
         '<div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><p>Interactive 3D model · High-resolution 4K preview</p></div>' +
-        '<div class="ga-model-header-badges"><span class="ga-model-badge">GLTF / GLB</span><span class="ga-model-badge">4K VIEW</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
+        '<div class="ga-model-header-badges"><span class="ga-model-badge">USDZ / GLB / glTF</span><span class="ga-model-badge">4K VIEW</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
       '</header>' +
       '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE 3D MODEL</span><span data-ga-model-status>LOADING 4K MODEL</span></div>' +
         '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage data-background="dark"><canvas data-ga-model-canvas aria-label="Interactive 3D character model"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GENEART-3D</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> LOADING HIGH-RESOLUTION MODEL…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>' +
         '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>' +
         '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>' +
       '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">' + modeMarkup + '</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original imported model materials and textures</small></div></section>' +
-      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>glTF 2.0 / GLB</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
+      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>USDZ / GLB / glTF</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
       '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose model resolution</strong><small>Downloads the selected file directly. The Google Drive preview page is not opened.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ DOWNLOAD 4K</button></div></div></section>' +
       '<footer class="ga-model-footer"><span>GENEART / OBJECT CHAMBER</span><span>INSPECT · ROTATE · EXAMINE</span></footer>' +
     '</div>'
@@ -1093,20 +1094,24 @@ function init3DModelViewer(asset) {
     try {
       if (!THREE) {
         try {
-          THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+          THREE = await import('https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js');
         } catch (firstError) {
-          THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+          THREE = await import('https://unpkg.com/three@0.183.0/build/three.module.js');
         }
       }
       if (!THREE || !THREE.WebGLRenderer) throw new Error('Three.js could not be loaded.');
 
+      const isUSDZModel = /\\.usdz(?:$|\\?)/i.test(asset.modelViewerUrl || '');
+      const loaderFile = isUSDZModel ? 'USDLoader.js' : 'GLTFLoader.js';
+      const LoaderClassName = isUSDZModel ? 'USDLoader' : 'GLTFLoader';
       let LoaderModule;
       try {
-        LoaderModule = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+        LoaderModule = await import('https://cdn.jsdelivr.net/npm/three@0.183.0/examples/jsm/loaders/' + loaderFile);
       } catch (firstLoaderError) {
-        LoaderModule = await import('https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+        LoaderModule = await import('https://unpkg.com/three@0.183.0/examples/jsm/loaders/' + loaderFile);
       }
-      if (!LoaderModule || !LoaderModule.GLTFLoader) throw new Error('GLTFLoader is unavailable.');
+      const ActiveLoader = LoaderModule && LoaderModule[LoaderClassName];
+      if (!ActiveLoader) throw new Error(LoaderClassName + ' is unavailable.');
 
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       if (!stage.isConnected || !page.isConnected) return;
@@ -1134,30 +1139,34 @@ function init3DModelViewer(asset) {
       redLight.position.set(3, 1, 5);
       scene.add(redLight);
 
-      const loader = new LoaderModule.GLTFLoader();
-      loader.setCrossOrigin('anonymous');
-      const gltf = await new Promise((resolve, reject) => {
+      const loader = new ActiveLoader();
+      if (!isUSDZModel && typeof loader.setCrossOrigin === 'function') loader.setCrossOrigin('anonymous');
+      const loadedModel = await new Promise((resolve, reject) => {
         loader.load(asset.modelViewerUrl, resolve, event => {
           if (event && event.total && loading) {
             const percent = Math.max(0, Math.min(99, Math.round((event.loaded / event.total) * 100)));
-            loading.textContent = 'LOADING 4K GLB… ' + percent + '%';
+            loading.textContent = 'LOADING ' + (isUSDZModel ? 'USDZ' : '4K GLB') + '… ' + percent + '%';
           }
         }, reject);
       });
       if (!stage.isConnected || !page.isConnected) return;
 
+      const modelScene = isUSDZModel ? loadedModel : loadedModel && loadedModel.scene;
+      const modelAnimations = loadedModel && loadedModel.animations ? loadedModel.animations : [];
+      if (!modelScene || !modelScene.isObject3D) throw new Error('The model file loaded, but its 3D scene is empty or unsupported.');
+
       modelRoot = new THREE.Group();
       modelRoot.name = 'GeneArt_Imported_Model';
       scene.add(modelRoot);
-      modelRoot.add(gltf.scene);
+      modelRoot.add(modelScene);
 
-      const bounds = new THREE.Box3().setFromObject(gltf.scene);
+      const bounds = new THREE.Box3().setFromObject(modelScene);
       const size = new THREE.Vector3();
       const center = new THREE.Vector3();
       bounds.getSize(size);
       bounds.getCenter(center);
       modelSize = Math.max(size.x, size.y, size.z, 0.01);
-      gltf.scene.position.sub(center);
+      modelScene.position.sub(center);
 
       const fov = THREE.MathUtils.degToRad(camera.fov);
       fitDistance = (modelSize * 0.62) / Math.tan(fov / 2);
@@ -1203,12 +1212,12 @@ function init3DModelViewer(asset) {
       const triangleLabel = page.querySelector('[data-ga-model-triangles]');
       if (triangleLabel) triangleLabel.textContent = triangleCount.toLocaleString() + ' triangles · ' + meshCount + ' meshes';
       const animationLabel = page.querySelector('[data-ga-model-animation-count]');
-      if (animationLabel) animationLabel.textContent = gltf.animations && gltf.animations.length ? gltf.animations.length + ' clips · playing' : 'No clips';
+      if (animationLabel) animationLabel.textContent = modelAnimations && modelAnimations.length ? modelAnimations.length + ' clips · playing' : 'No clips';
       const textureLabel = page.querySelector('[data-ga-model-texture-count]');
       if (textureLabel) textureLabel.textContent = textureSet.size + ' embedded textures';
-      if (gltf.animations && gltf.animations.length) {
-        mixer = new THREE.AnimationMixer(gltf.scene);
-        gltf.animations.forEach(clip => mixer.clipAction(clip).play());
+      if (modelAnimations && modelAnimations.length) {
+        mixer = new THREE.AnimationMixer(modelScene);
+        modelAnimations.forEach(clip => mixer.clipAction(clip).play());
         clock = new THREE.Clock();
       }
 
@@ -1220,7 +1229,7 @@ function init3DModelViewer(asset) {
         window.addEventListener('resize', resize, { passive: true });
       }
       if (loading) loading.classList.add('is-hidden');
-      if (status) status.textContent = '4K MODEL READY';
+      if (status) status.textContent = isUSDZModel ? 'USDZ MODEL READY' : '4K MODEL READY';
       animate();
     } catch (error) {
       console.error('GeneArt 3D model load failed:', error);
@@ -1266,7 +1275,7 @@ function init3DModelViewer(asset) {
       return;
     }
     if (event.target.closest('[data-ga-model-download]')) {
-      const selectedLabel = page.querySelector('[data-ga-model-format]')?.value || 'glTF · 4K';
+      const selectedLabel = page.querySelector('[data-ga-model-format]')?.value || 'USDZ · 4K';
       const selectedFile = (asset.modelResolutions || []).find(item => item.label === selectedLabel);
       if (!selectedFile || !selectedFile.url) {
         showToast('That model download is not available yet.');
@@ -1327,7 +1336,7 @@ function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
   if (asset.category === 'Textures & Materials') { showMaterialAsset(asset); return; }
-  if (asset.category === '3D Models' && asset.modelViewer === 'drive-gltf') { show3DModelAsset(asset); return; }
+  if (asset.category === '3D Models' && (asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz')) { show3DModelAsset(asset); return; }
   const saved = state.saved.includes(asset.id);
   const platforms = asset.platforms.map(platformMarkup).join('');
   const tags = asset.tags.map(tag => `<span class="detail-tag">#${escapeHTML(tag)}</span>`).join('');
