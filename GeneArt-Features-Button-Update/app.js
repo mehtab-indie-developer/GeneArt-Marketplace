@@ -1524,10 +1524,18 @@ function initEvents() {
     event.preventDefault();
     window.location.href = 'converthub/index.html';
   }, true);
-  // Capture the modal exit before any other handler can intercept it.
+  // The Features X must leave the launcher page entirely. This guarantees
+  // the homepage is rebuilt without any stale modal/scroll-lock state.
   document.addEventListener('click', event => {
     const exitControl = event.target.closest?.('#modalClose, [data-ga-object-close]');
     if (!exitControl) return;
+    const featureLauncherOpen = !!document.querySelector('#modalContent .feature-app-launcher');
+    if (featureLauncherOpen && exitControl.id === 'modalClose') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      window.location.assign('./index.html?home=1#top');
+      return;
+    }
     event.preventDefault();
     event.stopImmediatePropagation();
     closeModal();
@@ -1692,7 +1700,68 @@ function initSiteTheme() {
   });
 }
 
+function resetHomeAfterReturn() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('home') !== '1') return;
+
+  const backdrop = $('#modalBackdrop');
+  const panel = $('.modal-panel');
+  if (backdrop) {
+    backdrop.hidden = true;
+    backdrop.setAttribute('aria-hidden', 'true');
+  }
+  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel');
+  const contentHost = $('#modalContent');
+  if (contentHost) contentHost.replaceChildren();
+  const aboutOverlay = $('#aboutOverlay');
+  if (aboutOverlay) aboutOverlay.hidden = true;
+
+  document.body.classList.remove('modal-open', 'about-open');
+  document.documentElement.style.removeProperty('overflow');
+  document.documentElement.style.removeProperty('overflow-y');
+  document.body.style.removeProperty('overflow');
+  document.body.style.removeProperty('overflow-y');
+  document.body.style.removeProperty('position');
+  document.body.style.removeProperty('top');
+  document.body.style.removeProperty('width');
+
+  // Clean the one-time return flag, leaving a normal homepage URL.
+  const cleanUrl = new URL(window.location.href);
+  cleanUrl.searchParams.delete('home');
+  cleanUrl.hash = 'top';
+  window.history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+  const goTop = () => {
+    if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    window.scrollTo(0, 0);
+  };
+  goTop();
+  window.requestAnimationFrame(goTop);
+}
+
+// Handle browser Back restoring the old page from its back-forward cache.
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  if (!document.querySelector('#modalContent .feature-app-launcher')) return;
+  const backdrop = $('#modalBackdrop');
+  const panel = $('.modal-panel');
+  if (backdrop) {
+    backdrop.hidden = true;
+    backdrop.setAttribute('aria-hidden', 'true');
+  }
+  if (panel) panel.classList.remove('features-modal-panel');
+  const contentHost = $('#modalContent');
+  if (contentHost) contentHost.replaceChildren();
+  document.body.classList.remove('modal-open');
+  document.body.style.removeProperty('overflow');
+  document.documentElement.style.removeProperty('overflow');
+  window.history.replaceState(null, '', window.location.pathname + window.location.search + '#top');
+  window.requestAnimationFrame(() => window.scrollTo(0, 0));
+});
+
 function initGeneArt() {
+  resetHomeAfterReturn();
   // Release the loader first so a later runtime issue cannot trap the visitor behind it.
   window.setTimeout(hideLoader, 1000);
   window.addEventListener('load', () => window.setTimeout(hideLoader, 200), { once: true });
