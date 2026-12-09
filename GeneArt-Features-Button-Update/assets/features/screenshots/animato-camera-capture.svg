@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+<title id="title">Camera Capture — Animato UI preview</title><desc id="desc">Conceptual user-interface preview of Animato's Camera Capture workflow. This is a product preview illustration, not a live application capture.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#191b20"/><stop offset="1" stop-color="#0e1013"/></linearGradient>
+ <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#22252b"/><stop offset="1" stop-color="#191b20"/></linearGradient>
+ <linearGradient id="orange" x2="1" y2="1"><stop stop-color="#f0bd78"/><stop offset="1" stop-color="#b87534"/></linearGradient>
+ <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#e0e5eb"/><stop offset=".45" stop-color="#737d89"/><stop offset="1" stop-color="#333b46"/></linearGradient>
+ <linearGradient id="armor" x2="0" y2="1"><stop stop-color="#aeb8c4"/><stop offset=".48" stop-color="#59636f"/><stop offset="1" stop-color="#303741"/></linearGradient>
+ <radialGradient id="stage"><stop stop-color="#363941"/><stop offset=".65" stop-color="#202329"/><stop offset="1" stop-color="#14161a"/></radialGradient>
+ <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#747c87" stroke-opacity=".12" stroke-width="1"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1440" height="900" rx="16" fill="url(#bg)"/>
+<!-- Top application chrome -->
+<rect x="0" y="0" width="1440" height="65" fill="#17191d"/>
+<path d="M0 64H1440" stroke="#393d44"/>
+<rect x="24" y="14" width="38" height="38" rx="7" fill="#34291f" stroke="#9c7041"/>
+<path d="M32 43L43 22L54 43Z" fill="none" stroke="#edb56c" stroke-width="2.4"/>
+<path d="M37 38H49" stroke="#edb56c" stroke-width="2"/>
+<text x="76" y="33" fill="#f5f4f1" font-size="19" font-weight="800" font-family="Inter,Arial,sans-serif">ANIMATO</text>
+<text x="77" y="48" fill="#a9aeb7" font-size="8.5" letter-spacing="2.1" font-weight="700" font-family="Inter,Arial,sans-serif">PRO CHARACTER EDITOR</text>
+<g fill="#b5b8bf" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600">
+ <text x="250" y="39">File</text><text x="300" y="39">Edit</text><text x="350" y="39">View</text><text x="405" y="39">Animation</text><text x="493" y="39">Help</text>
+</g>
+<rect x="1165" y="18" width="112" height="30" rx="5" fill="#24282e" stroke="#3d424a"/>
+<circle cx="1180" cy="33" r="4" fill="#8ab99a"/><text x="1191" y="37" fill="#bdc4cc" font-size="9" letter-spacing="1" font-family="Inter,Arial,sans-serif">WORKSPACE</text>
+<rect x="1290" y="18" width="126" height="30" rx="5" fill="#453423" stroke="#9e7345"/>
+<text x="1353" y="37" fill="#f4d5ac" font-size="10" text-anchor="middle" font-weight="700" font-family="Inter,Arial,sans-serif">EXPORT  ↗</text>
+<!-- Workflow tabs -->
+<rect x="0" y="65" width="1440" height="55" fill="#1d1f23"/>
+<path d="M0 119H1440" stroke="#3b3e44"/>
+<g font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">
+ <rect x="20" y="65" width="188" height="54" fill="#2b2a27"/>
+ <rect x="20" y="115" width="188" height="4" fill="#dfa254"/>
+ <text x="37" y="98" fill="#f5c78b">01</text><text x="70" y="98" fill="#f5f2eb">Camera Capture</text>
+ <rect x="212" y="65" width="198" height="54" fill="transparent"/>
+ <rect x="212" y="115" width="198" height="4" fill="transparent"/>
+ <text x="228" y="98" fill="#8e949d">02</text><text x="261" y="98" fill="#b6bbc2">Animate Character</text>
+ <rect x="414" y="65" width="186" height="54" fill="transparent"/>
+ <rect x="414" y="115" width="186" height="4" fill="transparent"/>
+ <text x="430" y="98" fill="#8e949d">03</text><text x="463" y="98" fill="#b6bbc2">Retarget Motion</text>
+</g>
+<!-- Panels -->
+<rect x="0" y="120" width="286" height="780" fill="url(#panel)"/><path d="M286 120V900" stroke="#3b3e44"/>
+<rect x="1170" y="120" width="270" height="780" fill="#1b1d21"/><path d="M1170 120V900" stroke="#3b3e44"/>
+<text x="22" y="151" fill="#b7a084" font-size="9" letter-spacing="2" font-weight="800" font-family="Inter,Arial,sans-serif">ACTIVE WORKFLOW</text>
+<text x="22" y="180" fill="#f4f1ea" font-size="20" font-weight="800" font-family="Inter,Arial,sans-serif">Camera Capture</text>
+<text x="22" y="214" fill="#9da5af" font-size="11" font-family="Inter,Arial,sans-serif">LIVE BODY TRACKING</text>
+ <rect x="20" y="233" width="246" height="145" rx="8" fill="#111418" stroke="#4e535b"/>
+ <rect x="28" y="241" width="230" height="129" rx="5" fill="#20262d"/>
+ <path d="M28 337L75 284L119 315L166 272L258 340V370H28Z" fill="#303943" opacity=".7"/>
+ <circle cx="143" cy="267" r="15" fill="none" stroke="#e5b16f" stroke-width="2"/>
+ <path d="M143 282L143 321" stroke="#e5b16f" stroke-width="3" stroke-linecap="round"/><path d="M143 290L116 307" stroke="#e5b16f" stroke-width="3" stroke-linecap="round"/><path d="M143 290L169 307" stroke="#e5b16f" stroke-width="3" stroke-linecap="round"/><path d="M143 321L122 350" stroke="#e5b16f" stroke-width="3" stroke-linecap="round"/><path d="M143 321L164 350" stroke="#e5b16f" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="143" cy="282" r="4" fill="#fff0d8" stroke="#d89b53"/><circle cx="143" cy="321" r="4" fill="#fff0d8" stroke="#d89b53"/><circle cx="116" cy="307" r="4" fill="#fff0d8" stroke="#d89b53"/><circle cx="169" cy="307" r="4" fill="#fff0d8" stroke="#d89b53"/><circle cx="122" cy="350" r="4" fill="#fff0d8" stroke="#d89b53"/><circle cx="164" cy="350" r="4" fill="#fff0d8" stroke="#d89b53"/>
+ <rect x="31" y="246" width="68" height="18" rx="4" fill="#1f392e"/><circle cx="42" cy="255" r="3" fill="#75c39b"/><text x="50" y="258" fill="#a5d9ba" font-size="8" font-family="Inter,Arial,sans-serif">TRACKING</text>
+ <text x="22" y="410" fill="#c6cbd1" font-size="11" font-weight="700" font-family="Inter,Arial,sans-serif">Capture controls</text>
+ <rect x="20" y="424" width="246" height="38" rx="5" fill="#453423" stroke="#9f7444"/><text x="143" y="448" text-anchor="middle" fill="#f2d5ac" font-size="11" font-weight="700" font-family="Inter,Arial,sans-serif">CALIBRATE NEUTRAL POSE</text>
+ <rect x="20" y="470" width="118" height="38" rx="5" fill="#752f2e" stroke="#bd655d"/><circle cx="38" cy="489" r="5" fill="#f09c91"/><text x="49" y="493" fill="#f5d1cd" font-size="10" font-weight="700" font-family="Inter,Arial,sans-serif">RECORD</text>
+ <rect x="146" y="470" width="120" height="38" rx="5" fill="#2c3036" stroke="#555b63"/><text x="206" y="493" text-anchor="middle" fill="#d4d8dd" font-size="10" font-weight="700" font-family="Inter,Arial,sans-serif">FINISH CAPTURE</text>
+ <text x="22" y="550" fill="#aeb4bd" font-size="10" font-family="Inter,Arial,sans-serif">Mapped rig controls</text>
+ <text x="250" y="550" text-anchor="end" fill="#f1c07c" font-size="15" font-weight="800" font-family="Inter,Arial,sans-serif">08</text>
+ <text x="22" y="581" fill="#aeb4bd" font-size="10" font-family="Inter,Arial,sans-serif">Capture samples</text>
+ <text x="250" y="581" text-anchor="end" fill="#f1c07c" font-size="15" font-weight="800" font-family="Inter,Arial,sans-serif">124</text>
+ <rect x="20" y="617" width="246" height="66" rx="6" fill="#272a2f" stroke="#45494f"/>
+ <text x="34" y="641" fill="#e9c48f" font-size="10" font-weight="700" font-family="Inter,Arial,sans-serif">CAPTURE STATUS</text>
+ <text x="34" y="662" fill="#b9c0c8" font-size="10" font-family="Inter,Arial,sans-serif">Pose detected · ready to record</text>
+<!-- Main 3D viewport -->
+<rect x="287" y="120" width="882" height="677" fill="url(#stage)"/>
+<rect x="287" y="120" width="882" height="677" fill="url(#grid)"/>
+<path d="M287 240H1169M287 360H1169M287 480H1169M287 600H1169M287 720H1169" stroke="#86909d" stroke-opacity=".055"/>
+<path d="M420 120V797M560 120V797M700 120V797M840 120V797M980 120V797M1120 120V797" stroke="#86909d" stroke-opacity=".055"/>
+<rect x="305" y="137" width="145" height="27" rx="5" fill="#111418" fill-opacity=".82" stroke="#4a4d53"/>
+<text x="320" y="155" fill="#e6b576" font-size="9" letter-spacing="1.6" font-weight="800" font-family="Inter,Arial,sans-serif">3D VIEWPORT</text>
+<text x="1143" y="155" text-anchor="end" fill="#aeb4bd" font-size="9" font-family="Inter,Arial,sans-serif">PERSPECTIVE  ·  60 FPS</text>
+<g transform="translate(718 370) scale(0.84)" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="0" cy="365" rx="96" ry="13" fill="#000" opacity=".42"/>
+    <path d="M-13 173 L-24 270 L-20 352" stroke="#101216" stroke-width="36"/><path d="M-13 173 L-24 270 L-20 352" stroke="url(#metal)" stroke-width="25"/><path d="M13 173 L24 270 L20 352" stroke="#101216" stroke-width="36"/><path d="M13 173 L24 270 L20 352" stroke="url(#metal)" stroke-width="25"/>
+    <path d="M-29 68 L-49 122 L-55 176" stroke="#101216" stroke-width="30"/><path d="M-29 68 L-49 122 L-55 176" stroke="url(#metal)" stroke-width="20"/><path d="M29 68 L49 122 L55 176" stroke="#101216" stroke-width="30"/><path d="M29 68 L49 122 L55 176" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M-31 57 Q0 39 31 57 L27 166 Q0 188 -27 166Z" fill="url(#armor)" stroke="#111318" stroke-width="7"/>
+    <path d="M-22 68 L0 82 L22 68" fill="none" stroke="#efb56f" stroke-width="3" opacity=".8"/>
+    <path d="M-23 112 L23 112" stroke="#e5a34e" stroke-width="4" opacity=".65"/>
+    <path d="M-18 169 L18 169 L14 194 L-14 194Z" fill="#343a43" stroke="#111318" stroke-width="5"/>
+    <rect x="-10" y="31" width="20" height="25" rx="6" fill="url(#metal)"/>
+    <circle cx="0" cy="0" r="32" fill="url(#armor)" stroke="#0d1014" stroke-width="7"/>
+    <path d="M-23 -4 Q0 -19 23 -4 L21 10 Q0 22 -21 10Z" fill="#181e26"/>
+    <path d="M-17 1 H17" stroke="#e3a04a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="-48" cy="122" r="11" fill="#b5bdc6" stroke="#1a1e24" stroke-width="5"/>
+    <circle cx="49" cy="122" r="11" fill="#b5bdc6" stroke="#1a1e24" stroke-width="5"/>
+    <circle cx="-24" cy="270" r="12" fill="#d19a56" stroke="#1a1e24" stroke-width="5"/>
+    <circle cx="24" cy="270" r="12" fill="#d19a56" stroke="#1a1e24" stroke-width="5"/>
+    <circle cx="-55" cy="176" r="10" fill="#858e99"/><circle cx="55" cy="176" r="10" fill="#858e99"/>
+    <path d="M-13 194 L-23 270 M13 194 L23 270" stroke="#f2c17c" stroke-width="2" opacity=".45"/>
+  </g>
+<ellipse cx="718" cy="736" rx="180" ry="25" fill="#000" opacity=".45" filter="url(#shadow)"/>
+<g transform="translate(930 193)">
+ <rect width="210" height="126" rx="7" fill="#15191f" stroke="#b88a50" stroke-width="1.5"/>
+ <rect x="8" y="8" width="194" height="110" rx="4" fill="#293039"/>
+ <path d="M8 82L46 45L83 70L126 36L202 86V118H8Z" fill="#3b4652"/>
+ <circle cx="106" cy="42" r="10" fill="none" stroke="#e4b273" stroke-width="2"/>
+ <path d="M106 52L106 83" stroke="#e4b273" stroke-width="2" stroke-linecap="round"/><path d="M106 60L85 72" stroke="#e4b273" stroke-width="2" stroke-linecap="round"/><path d="M106 60L127 72" stroke="#e4b273" stroke-width="2" stroke-linecap="round"/><path d="M106 83L90 103" stroke="#e4b273" stroke-width="2" stroke-linecap="round"/><path d="M106 83L122 103" stroke="#e4b273" stroke-width="2" stroke-linecap="round"/>
+ <rect x="0" y="-22" width="210" height="18" rx="4" fill="#322b22"/><circle cx="12" cy="-13" r="3" fill="#e07165"/><text x="22" y="-10" fill="#ebd2ad" font-size="8" font-family="Inter,Arial,sans-serif">LIVE CAMERA INPUT</text>
+</g>
+<rect x="330" y="744" width="170" height="27" rx="5" fill="#171a1f" stroke="#484e56"/><text x="415" y="762" text-anchor="middle" fill="#c3cbd3" font-size="9" letter-spacing="1" font-family="Inter,Arial,sans-serif">CAPTURE PREVIEW</text>
+<rect x="932" y="710" width="206" height="34" rx="5" fill="#1b2922" stroke="#4e7a60"/><circle cx="949" cy="727" r="4" fill="#8ac59e"/><text x="961" y="731" fill="#b6d8c0" font-size="9" font-weight="700" font-family="Inter,Arial,sans-serif">POSE TRACKING ACTIVE</text>
+<!-- Right inspector -->
+<text x="1192" y="153" fill="#b7a084" font-size="9" letter-spacing="1.8" font-weight="800" font-family="Inter,Arial,sans-serif">WORKFLOW INSPECTOR</text>
+<text x="1192" y="199" fill="#f0eee9" font-size="14" font-weight="800" font-family="Inter,Arial,sans-serif">Capture target</text>
+<rect x="1192" y="216" width="226" height="64" rx="6" fill="#282b30" stroke="#41454c"/>
+<rect x="1204" y="228" width="39" height="39" rx="5" fill="#383026"/><path d="M1217 254L1223 237L1230 254" fill="none" stroke="#e3ad6a" stroke-width="2"/>
+<text x="1253" y="242" fill="#f0eee8" font-size="11" font-weight="700" font-family="Inter,Arial,sans-serif">Sample character</text><text x="1253" y="260" fill="#99a2ad" font-size="9" font-family="Inter,Arial,sans-serif">Rig connected</text>
+<text x="1192" y="318" fill="#c9cdd2" font-size="10" font-weight="700" font-family="Inter,Arial,sans-serif">TRACKED JOINTS</text>
+<text x="1192" y="346" fill="#aeb5be" font-size="10" font-family="Inter,Arial,sans-serif">Left arm</text><circle cx="1400" cy="342" r="4" fill="#78b58e"/><text x="1192" y="375" fill="#aeb5be" font-size="10" font-family="Inter,Arial,sans-serif">Right arm</text><circle cx="1400" cy="371" r="4" fill="#78b58e"/><text x="1192" y="404" fill="#aeb5be" font-size="10" font-family="Inter,Arial,sans-serif">Left forearm</text><circle cx="1400" cy="400" r="4" fill="#78b58e"/><text x="1192" y="433" fill="#aeb5be" font-size="10" font-family="Inter,Arial,sans-serif">Right forearm</text><circle cx="1400" cy="429" r="4" fill="#78b58e"/><text x="1192" y="462" fill="#aeb5be" font-size="10" font-family="Inter,Arial,sans-serif">Left thigh</text><circle cx="1400" cy="458" r="4" fill="#78b58e"/><text x="1192" y="491" fill="#aeb5be" font-size="10" font-family="Inter,Arial,sans-serif">Right thigh</text><circle cx="1400" cy="487" r="4" fill="#78b58e"/><text x="1192" y="520" fill="#aeb5be" font-size="10" font-family="Inter,Arial,sans-serif">Left shin</text><circle cx="1400" cy="516" r="4" fill="#78b58e"/><text x="1192" y="549" fill="#aeb5be" font-size="10" font-family="Inter,Arial,sans-serif">Right shin</text><circle cx="1400" cy="545" r="4" fill="#78b58e"/>
+<path d="M1192 590H1418" stroke="#3e434a"/><text x="1192" y="620" fill="#f0c181" font-size="10" font-weight="800" font-family="Inter,Arial,sans-serif">LOCAL PROCESSING</text><text x="1192" y="642" fill="#9ea7b1" font-size="9" font-family="Inter,Arial,sans-serif">Camera stream stays in</text><text x="1192" y="658" fill="#9ea7b1" font-size="9" font-family="Inter,Arial,sans-serif">your browser session.</text>
+<!-- Timeline and transport -->
+<rect x="286" y="798" width="1154" height="102" fill="#1b1d21"/>
+<path d="M286 798H1440" stroke="#3b3e44"/>
+<g font-family="Inter,Arial,sans-serif"><rect x="307" y="815" width="42" height="42" rx="5" fill="#30343a" stroke="#515760"/><text x="328" y="842" text-anchor="middle" fill="#e6e6e3" font-size="19">Ⅱ</text><text x="366" y="832" fill="#e2e3e5" font-size="12" font-weight="700">00:04.13</text><text x="366" y="849" fill="#8f99a5" font-size="9">CAPTURE DURATION</text><text x="1110" y="832" fill="#e2b77e" font-size="10" text-anchor="end" font-weight="700">8 BONES MAPPED</text><path d="M310 873H1416" stroke="#49505a" stroke-width="5" stroke-linecap="round"/><path d="M310 873H845" stroke="#d79a4e" stroke-width="5" stroke-linecap="round"/><circle cx="845" cy="873" r="8" fill="#f1c17c"/></g>
+<rect x="8" y="8" width="153" height="21" rx="4" fill="#292a2d" stroke="#45484e"/>
+<text x="84" y="22" text-anchor="middle" fill="#d7b17e" font-size="8" letter-spacing="1.5" font-weight="800" font-family="Inter,Arial,sans-serif">UI WORKFLOW PREVIEW</text>
+</svg>
