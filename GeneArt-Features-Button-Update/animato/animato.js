@@ -612,6 +612,7 @@ const downloadBlob = (blob, filename) => {
           setCameraView("perspective");
           $("#modelReady").title = "Imported model ready";
           loading.classList.add("done");
+          if (activeWorkspace !== "live") renderWorkspacePanels();
         } catch (error) {
           clearCurrentModel();
           console.error(error);
@@ -658,6 +659,7 @@ const downloadBlob = (blob, filename) => {
       $("#workspaceStatus").textContent = "Sample rig ready";
       setAction("idle");
       setCameraView("perspective");
+      if (activeWorkspace !== "live") renderWorkspacePanels();
     }
 
     function toggleWireframe() {
