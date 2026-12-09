@@ -46,7 +46,7 @@ const downloadBlob = (blob, filename) => {
     const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 100);
     camera.position.set(4.1, 3.15, 6.1);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -640,6 +640,7 @@ const downloadBlob = (blob, filename) => {
       if (sampleRig.root.parent) sampleRig.root.parent.remove(sampleRig.root);
       sampleRig = createSampleRig();
       activeRoot = sampleRig.root;
+      selectedSceneObject = activeRoot;
       scene.add(activeRoot);
       uploadedModel = false;
       importedClips = [];
@@ -784,7 +785,7 @@ const downloadBlob = (blob, filename) => {
       modeSidebar.hidden=mode==="live";
       if(mode==="live"){
         propertyHost.innerHTML=defaultPropertyMarkup;
-        $("#propertyContent .property-section").forEach(section=>section.hidden=false);
+        $$("#propertyContent .property-section").forEach(section=>section.hidden=false);
         return;
       }
       const sidebar={
@@ -873,7 +874,7 @@ const downloadBlob = (blob, filename) => {
     function switchWorkspace(mode){
       if(!modeNames[mode])return;
       activeWorkspace=mode;
-      $(".workspace-tab").forEach(button=>{
+      $$(".workspace-tab").forEach(button=>{
         const selected=button.dataset.workspace===mode;
         button.classList.toggle("active",selected);
         button.setAttribute("aria-current",selected?"page":"false");
@@ -908,7 +909,7 @@ const downloadBlob = (blob, filename) => {
       if(!uploadedModel||!targetModelRoot||!collectBones(targetModelRoot).length){toast("Import a rigged target character before transferring animation.");return;}
       const clip=transferSourceClips[Number($("#transferClipSelect")?.value||0)];
       if(!clip){toast("Choose a source animation clip.");return;}
-      const map=new Map($("#transferMapList select[data-map-source]").map(select=>[select.dataset.mapSource,select.value]));
+      const map=new Map($$("#transferMapList select[data-map-source]").map(select=>[select.dataset.mapSource,select.value]));
       const sourceBones=collectBones(transferSourceRoot).slice().sort((a,b)=>b.name.length-a.name.length);
       const tracks=[];
       clip.tracks.forEach(track=>{
@@ -1069,6 +1070,8 @@ const downloadBlob = (blob, filename) => {
     }
     modeSidebar.addEventListener("click",event=>{
       const action=event.target.closest("[data-mode-action]");if(action)runModeAction(action.dataset.modeAction);
+      const cameraButton=event.target.closest("[data-camera]");
+      if(cameraButton){setCameraView(cameraButton.dataset.camera);return;}
       const rigButton=event.target.closest("[data-rig-node]");
       if(rigButton){
         let found=null;activeRoot.traverse(node=>{if(!found&&node.name===rigButton.dataset.rigNode)found=node;});
@@ -1080,10 +1083,37 @@ const downloadBlob = (blob, filename) => {
     });
     propertyHost.addEventListener("click",event=>{
       const action=event.target.closest("[data-mode-action]");if(action)runModeAction(action.dataset.modeAction);
+      const tab=event.target.closest("[data-property-tab]");
+      if(tab){
+        $$("[data-property-tab]",propertyHost).forEach(item=>item.classList.toggle("active",item===tab));
+        const sections=$$(".property-section",propertyHost);
+        sections.forEach((section,index)=>{
+          if(tab.dataset.propertyTab==="character")section.hidden=index>1&&index!==3;
+          if(tab.dataset.propertyTab==="motion")section.hidden=index<2||index===3;
+          if(tab.dataset.propertyTab==="scene")section.hidden=index<1||index===2;
+        });
+      }
+    });
+    propertyHost.addEventListener("input",event=>{
+      if(event.target.id==="speedSliderProperty"){
+        const value=Number(event.target.value);speed=value;
+        $("#speedSlider").value=String(value);$("#speedValue").textContent=value.toFixed(2)+"×";
+        $("#speedValueProperty").textContent=value.toFixed(2)+"×";if(activeMixer)activeMixer.timeScale=value;
+      }
+      if(event.target.id==="blendSlider"){
+        const label=event.target.parentElement.querySelector("b");
+        if(label)label.textContent=Number(event.target.value).toFixed(2)+"s";
+      }
+    });
+    propertyHost.addEventListener("change",event=>{
+      if(["posX","posY","posZ"].includes(event.target.id)&&activeRoot){
+        const axis={posX:"x",posY:"y",posZ:"z"}[event.target.id];
+        activeRoot.position[axis]=Number(event.target.value)||0;
+      }
     });
     modeSidebar.addEventListener("input",event=>{
       if(event.target.id==="boneSearch")renderRigSidebar();
-      if(event.target.id==="segmentDuration"){segmentDuration=Number(event.target.value);$("#segmentDurationValue").textContent=segmentDuration.toFixed(1)+"s";updateTimeUI();}
+      if(event.target.id==="segmentDuration"){segmentDuration=Number(event.target.value);$("#segmentDurationValue").textContent=segmentDuration.toFixed(1)+"s";const stats=modeSidebar.querySelectorAll(".mode-stat strong");if(stats[1])stats[1].textContent=(sequence.length*segmentDuration).toFixed(1)+"s";updateTimeUI();}
       if(event.target.id==="propScale")$("#propScaleValue").textContent=Number(event.target.value).toFixed(2)+"×";
       if(event.target.id==="vfxIntensity"){particles.material.opacity=Number(event.target.value);$("#vfxIntensityValue").textContent=Number(event.target.value).toFixed(2);}
       if(event.target.id==="vfxScale"){$("#vfxScaleValue").textContent=Number(event.target.value).toFixed(2)+"×";particles.scale.setScalar(Number(event.target.value));}
@@ -1103,9 +1133,8 @@ const downloadBlob = (blob, filename) => {
     propertyHost.addEventListener("change",event=>{
       if(event.target.id==="motionLoop"){loopEnabled=event.target.checked;$("#loopToggle").checked=loopEnabled;}
       if(event.target.matches("[data-map-source]")){
-        renderTransferMappings();
-        const select=$("#transferMapList select[data-map-source]").find(item=>item.dataset.mapSource===event.target.dataset.mapSource);
-        if(select)select.value=event.target.value;
+        const match=transferMappings.find(item=>item.sourceName===event.target.dataset.mapSource);
+        if(match)match.targetName=event.target.value;
       }
     });
     propertyHost.addEventListener("input",event=>{
@@ -1116,7 +1145,7 @@ const downloadBlob = (blob, filename) => {
         if(activeMixer)activeMixer.timeScale=speed;
       }
     });
-    $(".workspace-tab").forEach(button=>button.addEventListener("click",()=>switchWorkspace(button.dataset.workspace)));
+    $$(".workspace-tab").forEach(button=>button.addEventListener("click",()=>switchWorkspace(button.dataset.workspace)));
     switchWorkspace("live");
 
     const menuOptions={
@@ -1130,7 +1159,7 @@ const downloadBlob = (blob, filename) => {
     function openTopMenu(name,anchor){
       menuPopover.innerHTML=(menuOptions[name]||[]).map(item=>'<button type="button" data-menu-action="'+item[1]+'">'+safeText(item[0])+'<span>↵</span></button>').join("");
       menuPopover.hidden=false;
-      $(".main-menu [data-menu-trigger]").forEach(button=>button.setAttribute("aria-expanded",String(button===anchor)));
+      $$(".main-menu [data-menu-trigger]").forEach(button=>button.setAttribute("aria-expanded",String(button===anchor)));
     }
     $(".main-menu").addEventListener("click",event=>{
       const button=event.target.closest("[data-menu-trigger]");if(!button)return;
@@ -1158,7 +1187,7 @@ const downloadBlob = (blob, filename) => {
       }
     });
     document.addEventListener("click",event=>{
-      if(!event.target.closest(".topbar")){menuPopover.hidden=true;$(".main-menu [data-menu-trigger]").forEach(button=>button.setAttribute("aria-expanded","false"));}
+      if(!event.target.closest(".topbar")){menuPopover.hidden=true;$$(".main-menu [data-menu-trigger]").forEach(button=>button.setAttribute("aria-expanded","false"));}
     });
     $("#leftPanelMenu").addEventListener("click",()=>toast("Choose a workspace from the tabs above the editor."));
     $("#inspectorMenu").addEventListener("click",()=>{
@@ -1166,10 +1195,10 @@ const downloadBlob = (blob, filename) => {
       $("#inspectorMenu").textContent=panel.classList.contains("inspector-collapsed")?"＋":"⋯";
       toast(panel.classList.contains("inspector-collapsed")?"Inspector collapsed":"Inspector restored");
     });
-    $(".main-menu [data-menu-trigger]").forEach(button=>button.setAttribute("aria-expanded","false"));
-    $("#viewportFrame [data-transform]").forEach(button=>button.addEventListener("click",()=>{
+    $$(".main-menu [data-menu-trigger]").forEach(button=>button.setAttribute("aria-expanded","false"));
+    $$("#viewportFrame [data-transform]").forEach(button=>button.addEventListener("click",()=>{
       const mode=button.dataset.transform;
-      $("#viewportFrame [data-transform]").forEach(item=>item.classList.toggle("selected",item===button));
+      $$("#viewportFrame [data-transform]").forEach(item=>item.classList.toggle("selected",item===button));
       if(mode==="select"){transformControls.detach();selectedSceneObject=null;}
       else{transformControls.attach(selectedSceneObject||activeRoot);transformControls.setMode(mode);}
       toast(mode==="select"?"Select tool active":mode.charAt(0).toUpperCase()+mode.slice(1)+" gizmo active");
@@ -1346,7 +1375,7 @@ const downloadBlob = (blob, filename) => {
     // Inspector tabs
     $$("[data-property-tab]").forEach(button => button.addEventListener("click", () => {
       $$("[data-property-tab]").forEach(tab => tab.classList.toggle("active", tab === button));
-      const sections = $$("#propertyContent .property-section");
+      const sections = $$$("#propertyContent .property-section");
       sections.forEach((section, index) => {
         if (button.dataset.propertyTab === "character") section.hidden = index > 1 && index !== 3;
         if (button.dataset.propertyTab === "motion") section.hidden = index < 2 || index === 3;
