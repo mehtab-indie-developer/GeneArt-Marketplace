@@ -835,3 +835,30 @@ button[hidden],section[hidden]{display:none!important}
 #transferMapList::-webkit-scrollbar{width:6px}
 #transferMapList::-webkit-scrollbar-thumb{background:#555960;border-radius:6px}
 #faceMorphList{max-height:390px;overflow:auto}
+
+
+/* MODEL PACKAGE IMPORTER — professional file bundle controls */
+.model-package-tools{display:grid;gap:7px;margin:10px 0 12px}
+.package-folder-button,.package-model-row button,.package-animation-row button{
+  min-height:34px;padding:7px 10px;border:1px solid #89643a;border-radius:4px;
+  background:linear-gradient(180deg,#59462f,#44372a);color:#ffe0b5;
+  font-size:9px;font-weight:800;letter-spacing:.025em;cursor:pointer;
+  transition:background .16s,border-color .16s,transform .16s;
+}
+.package-folder-button:hover,.package-model-row button:hover,.package-animation-row button:hover:not(:disabled){
+  background:linear-gradient(180deg,#765a37,#59432c);border-color:#d09a57;transform:translateY(-1px)
+}
+.model-package-tools>small,.package-animation-row small{color:#aeb2b9;font-size:8px;line-height:1.5}
+.model-package-panel{margin:10px 0;padding:11px;border:1px solid #565960;border-radius:4px;background:linear-gradient(145deg,#35383e,#2d3035);box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.model-package-panel[hidden]{display:none}
+.package-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#f0f1f2;font-size:10px;font-weight:800}
+.package-panel-heading span{padding:4px 6px;border:1px solid #575b63;border-radius:3px;color:#f0c58d;font-size:8px;white-space:nowrap}
+.model-package-panel>p{margin:8px 0;color:#b8bbc1;font-size:8px;line-height:1.55}
+.package-model-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.package-model-row select{width:100%;min-width:0;height:34px;padding:5px 7px;border:1px solid #555960;border-radius:3px;background:#222428;color:#e7e8ea;font-size:8px}
+.package-model-row button{min-width:88px}
+.package-animation-row{display:grid;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #494c52}
+.package-animation-row button{justify-self:start;min-height:29px}
+.package-animation-row button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.package-animation-row small{display:block}
+@media(max-width:420px){.package-model-row{grid-template-columns:1fr}.package-model-row button{width:100%}}
