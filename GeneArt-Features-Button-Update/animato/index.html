@@ -8,7 +8,7 @@
   <title>Animato Studio — GeneArt</title>
   <link rel="icon" type="image/webp" href="../assets/branding/geneart-logo.webp">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="animato.css?v=20261209-editor-workspaces-01">
+  <link rel="stylesheet" href="animato.css?v=20261209-pro-workspaces-01">
   <script type="importmap">
     {
       "imports": {
@@ -17,7 +17,7 @@
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261209-editor-workspaces-04"></script>
+  <script type="module" src="animato.js?v=20261209-pro-workspaces-01"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -84,7 +84,7 @@
         <section class="motion-library" id="motion-library">
           <div class="section-heading-row">
             <span class="section-label">MOTION LIBRARY</span>
-            <span class="library-count">08 ACTIONS</span>
+            <span class="library-count" id="libraryCount">18 ACTIONS</span>
           </div>
           <div class="motion-tabs" role="group" aria-label="Motion categories">
             <button class="motion-tab active" type="button" data-motion-filter="all">All</button>
@@ -101,6 +101,16 @@
             <button class="action-card" type="button" data-action="dodge" data-category="action"><span class="action-art">⌁</span><span class="action-copy"><strong>Dodge</strong><small>Quick evade</small></span><span class="action-add" data-add-action="dodge" title="Add Dodge to sequence">＋</span></button>
             <button class="action-card" type="button" data-action="wave" data-category="expression"><span class="action-art">✋</span><span class="action-copy"><strong>Wave</strong><small>Greeting pose</small></span><span class="action-add" data-add-action="wave" title="Add Wave to sequence">＋</span></button>
             <button class="action-card" type="button" data-action="dance" data-category="expression"><span class="action-art">♫</span><span class="action-copy"><strong>Dance</strong><small>Rhythm loop</small></span><span class="action-add" data-add-action="dance" title="Add Dance to sequence">＋</span></button>
+            <button class="action-card" type="button" data-action="sprint" data-category="move"><span class="action-art">»</span><span class="action-copy"><strong>Sprint</strong><small>Maximum speed</small></span><span class="action-add" data-add-action="sprint" title="Add Sprint">＋</span></button>
+            <button class="action-card" type="button" data-action="crouch" data-category="move"><span class="action-art">⌄</span><span class="action-copy"><strong>Crouch</strong><small>Low stance</small></span><span class="action-add" data-add-action="crouch" title="Add Crouch">＋</span></button>
+            <button class="action-card" type="button" data-action="sneak" data-category="move"><span class="action-art">♟</span><span class="action-copy"><strong>Sneak</strong><small>Stealth walk</small></span><span class="action-add" data-add-action="sneak" title="Add Sneak">＋</span></button>
+            <button class="action-card" type="button" data-action="kick" data-category="action"><span class="action-art">↗</span><span class="action-copy"><strong>Kick</strong><small>Forward strike</small></span><span class="action-add" data-add-action="kick" title="Add Kick">＋</span></button>
+            <button class="action-card" type="button" data-action="stumble" data-category="action"><span class="action-art">⌁</span><span class="action-copy"><strong>Stumble</strong><small>Hit reaction</small></span><span class="action-add" data-add-action="stumble" title="Add Stumble">＋</span></button>
+            <button class="action-card" type="button" data-action="salute" data-category="expression"><span class="action-art">⚑</span><span class="action-copy"><strong>Salute</strong><small>Formal gesture</small></span><span class="action-add" data-add-action="salute" title="Add Salute">＋</span></button>
+            <button class="action-card" type="button" data-action="clap" data-category="expression"><span class="action-art">✋</span><span class="action-copy"><strong>Clap</strong><small>Hand applause</small></span><span class="action-add" data-add-action="clap" title="Add Clap">＋</span></button>
+            <button class="action-card" type="button" data-action="celebrate" data-category="expression"><span class="action-art">✦</span><span class="action-copy"><strong>Celebrate</strong><small>Victory reaction</small></span><span class="action-add" data-add-action="celebrate" title="Add Celebrate">＋</span></button>
+            <button class="action-card" type="button" data-action="bow" data-category="expression"><span class="action-art">⌄</span><span class="action-copy"><strong>Bow</strong><small>Respect gesture</small></span><span class="action-add" data-add-action="bow" title="Add Bow">＋</span></button>
+            <button class="action-card" type="button" data-action="sit" data-category="expression"><span class="action-art">▣</span><span class="action-copy"><strong>Sit</strong><small>Resting pose</small></span><span class="action-add" data-add-action="sit" title="Add Sit">＋</span></button>
           </div>
           <div class="library-note"><span class="note-spark">✧</span><span>Sample motions animate the built-in rig. Imported models play their embedded animation clips.</span></div>
         </section>
@@ -116,6 +126,17 @@
       </aside>
 
       <main class="stage-column">
+        <div class="workspace-contextbar" id="workspaceContext">
+          <div class="workspace-context-copy">
+            <span class="workspace-context-mark">ANIMATO / WORKSPACE</span>
+            <strong id="workspaceContextTitle">LIVE ANIMATOR</strong>
+            <small id="workspaceContextDescription">Control and preview your character in real time.</small>
+          </div>
+          <div class="workspace-context-meta">
+            <span class="context-status" id="workspaceContextStatus">SAMPLE RIG READY</span>
+            <span class="context-format" id="workspaceContextFormat">GLB / FBX</span>
+          </div>
+        </div>
         <div class="viewport-toolbar">
           <div class="viewport-title"><span class="view-cube">◇</span><strong>3D VIEWPORT</strong><span class="divider-dot">/</span><small>Scene Collection</small></div>
           <div class="view-tools">
