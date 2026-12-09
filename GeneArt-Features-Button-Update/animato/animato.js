@@ -308,7 +308,8 @@ const downloadBlob = (blob, filename) => {
       isPlaying = true;
       $("#playButton").textContent = "Ⅱ";
       if (uploadedModel) playImportedClip(name);
-      $("#motionRunning").textContent = "PLAYING";
+      const runningLabel = $(".motion-running");
+      if (runningLabel) runningLabel.innerHTML = "<i></i> PLAYING";
     }
 
     function resetSamplePose() {
