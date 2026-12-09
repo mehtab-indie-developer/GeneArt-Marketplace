@@ -13,8 +13,7 @@ const CATEGORIES = [
   { name: 'Apps & Games', image: 'assets/categories/apps-games.webp', mark: 'GM' },
   { name: 'Tools', image: 'assets/categories/tools.webp', mark: 'TL' },
   { name: 'Art', image: 'assets/categories/art.webp', mark: 'AR' },
-  { name: 'Music', image: 'assets/categories/music.webp', mark: 'MU' },
-  { name: 'Sound', image: 'assets/categories/sound.webp', mark: 'SO' },
+  { name: 'Audio', image: 'assets/categories/sound.webp', mark: 'AU' },
   { name: 'VFX', image: 'assets/categories/vfx.webp', mark: 'FX' },
   { name: 'Animation', image: 'assets/categories/animation.webp', mark: 'AM' },
   { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' },
@@ -23,6 +22,15 @@ const CATEGORIES = [
   image: 'assets/categories/18+ Neon Art Gallery Showcase.webp',
   mark: 'AR'
 },
+];
+
+const FEATURE_ITEMS = [
+  { id: 'animato', name: 'Animato', detail: '3D Character Animation', image: 'assets/features/cards/animato.webp', number: '01' },
+  { id: 'converthub', name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
+  { id: 'vtuber-kit', name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
+  { id: 'vibeedit', name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
+  { id: 'gtv', name: 'GTV', detail: 'Video Entertainment', image: 'assets/features/cards/gtv.webp', number: '05' },
+  { id: '3d-clone-studio', name: '3D Clone Studio', detail: '3D Model Cloning & Texture Studio', image: 'assets/features/cards/3d-clone-studio.svg', number: '06' }
 ];
 
 // Demo entries show how a finished listing will look. Add real URLs before publishing.
@@ -73,7 +81,7 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['space', 'abstract', 'art', 'nebula'], featured: true, date: '2026-11-24', downloads: []
   },
   {
-    id: 'waveform-atmosphere', name: 'Waveform Atmosphere', category: 'Sound', type: 'audio', price: 'Paid',
+    id: 'waveform-atmosphere', name: 'Waveform Atmosphere', category: 'Audio', type: 'audio', price: 'Paid',
     image: 'assets/previews/waveform-sound.svg',
     description: 'A sample ambience and sound-effects listing. Audio entries can show duration, sample rate, channels, file format and an audio preview before visitors choose a download.',
     format: 'WAV · MP3 (example)', fileSize: 'Not supplied', compatibility: 'General audio applications',
@@ -105,7 +113,7 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['VFX', 'particles', 'glow', 'realtime'], featured: false, date: '2026-11-06', downloads: []
   },
   {
-    id: 'music-atmosphere', name: 'Digital Atmosphere — Music', category: 'Music', type: 'audio', price: 'Paid',
+    id: 'music-atmosphere', name: 'Digital Atmosphere — Music', category: 'Audio', type: 'audio', price: 'Paid',
     image: 'assets/previews/waveform-sound.svg',
     description: 'A sample music listing layout. A finished product should include track length, file quality, loops or stems, usage terms and a preview sample.',
     format: 'WAV · MP3 (example)', fileSize: 'Not supplied', compatibility: 'General audio applications',
@@ -1472,14 +1480,7 @@ function showSupport() {
 }
 
 function showFeatures() {
-  const featureItems = [
-    { id: 'animato', name: 'Animato', detail: '3D Character Animation', image: 'assets/features/cards/animato.webp', number: '01' },
-    { id: 'converthub', name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
-    { id: 'vtuber-kit', name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
-    { id: 'vibeedit', name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
-    { id: 'gtv', name: 'GTV', detail: 'Video Entertainment', image: 'assets/features/cards/gtv.webp', number: '05' },
-    { id: '3d-clone-studio', name: '3D Clone Studio', detail: '3D Model Cloning & Texture Studio', image: 'assets/features/cards/3d-clone-studio.svg', number: '06' }
-  ];
+  const featureItems = FEATURE_ITEMS;
 
   const renderFeatureDetail = item => `
     <section class="feature-app-detail" aria-live="polite">
@@ -1670,14 +1671,95 @@ function initSound() {
 function initHeroShowcase() {
   const root = $('[data-hero-showcase]');
   if (!root) return;
-  const slides = $$('[data-hero-slide]', root);
-  const dots = $$('[data-hero-dot]', root);
+
+  const screen = $('.hero-showcase-screen', root);
+  const dotsHost = $('.hero-showcase-dots', root);
   const counter = $('[data-hero-count]', root);
   const progress = $('[data-hero-progress]', root);
   const previous = $('[data-hero-prev]', root);
   const next = $('[data-hero-next]', root);
-  if (slides.length < 2) return;
+  if (!screen || !dotsHost) return;
 
+  const categoryCopy = {
+    'Textures & Materials': { headline: 'Surfaces with', emphasis: 'real character.', detail: 'PBR materials and texture resources for detailed digital worlds.' },
+    '3D Models': { headline: 'Build beyond', emphasis: 'the ordinary.', detail: 'Explore 3D models for scenes, games and creative projects.' },
+    'VRoid / VRM': { headline: 'Create a new', emphasis: 'digital identity.', detail: 'Discover avatar-ready characters and virtual character resources.' },
+    'Apps & Games': { headline: 'Power your', emphasis: 'next world.', detail: 'Explore resources for interactive experiences and games.' },
+    'Tools': { headline: 'Make your', emphasis: 'workflow smarter.', detail: 'Find practical tools for creative production.' },
+    'Art': { headline: 'Ideas become', emphasis: 'visual worlds.', detail: 'Explore digital art and creative visual resources.' },
+    'Audio': { headline: 'Sound shapes', emphasis: 'the experience.', detail: 'Music, sound effects and audio resources in one category.' },
+    'VFX': { headline: 'Add impact', emphasis: 'to every frame.', detail: 'Discover visual effects and atmosphere-building resources.' },
+    'Animation': { headline: 'Bring every', emphasis: 'frame to life.', detail: 'Explore motion and animation resources.' },
+    'UI': { headline: 'Design the', emphasis: 'next experience.', detail: 'Discover interface concepts, HUD elements and UI resources.' }
+  };
+
+  const featureCopy = {
+    'animato': { headline: 'Bring characters', emphasis: 'to life.', detail: '3D Character Animation' },
+    'converthub': { headline: 'Move between', emphasis: 'file formats.', detail: 'File Conversion' },
+    'vtuber-kit': { headline: 'Create. Stream.', emphasis: 'Share.', detail: 'Create · Stream · Share' },
+    'vibeedit': { headline: 'Shape your', emphasis: 'video story.', detail: 'Video Editing' },
+    'gtv': { headline: 'Explore video', emphasis: 'entertainment.', detail: 'Video Entertainment' },
+    '3d-clone-studio': { headline: 'Explore 3D', emphasis: 'model workflows.', detail: '3D Model Cloning & Texture Studio' }
+  };
+
+  const categorySlides = CATEGORIES
+    .filter(category => !category.restricted && category.name !== 'Art Gallery')
+    .map(category => {
+      const copy = categoryCopy[category.name] || {
+        headline: 'Explore the', emphasis: category.name + ' collection.',
+        detail: 'Discover GeneArt resources in ' + category.name + '.'
+      };
+      return {
+        kind: 'category', name: category.name, image: category.image,
+        label: 'CATEGORY SPOTLIGHT',
+        eyebrow: category.name.toUpperCase() + ' / GENEART CATEGORY',
+        headline: copy.headline, emphasis: copy.emphasis, detail: copy.detail,
+        alt: category.name + ' category artwork'
+      };
+    });
+
+  const featureSlides = FEATURE_ITEMS.map(item => {
+    const copy = featureCopy[item.id] || {
+      headline: 'Explore', emphasis: item.name, detail: item.detail
+    };
+    return {
+      kind: 'feature', name: item.name, image: item.image,
+      label: 'GENEART FEATURE',
+      eyebrow: item.name.toUpperCase() + ' / GENEART APPLICATION',
+      headline: copy.headline, emphasis: copy.emphasis, detail: copy.detail,
+      alt: item.name + ' GeneArt feature artwork'
+    };
+  });
+
+  const deck = [...categorySlides, ...featureSlides];
+  if (!deck.length) return;
+
+  // Shuffle once per page load, then visit every item before repeating.
+  for (let i = deck.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+
+  screen.innerHTML = deck.map((item, index) => `
+    <article class="hero-showcase-slide${index === 0 ? ' is-active' : ''}" data-hero-slide aria-hidden="${index === 0 ? 'false' : 'true'}">
+      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+      <div class="hero-slide-shade"></div>
+      <div class="hero-slide-top-label"><span>${String(index + 1).padStart(2, '0')}</span> ${escapeHTML(item.label)}</div>
+      <div class="hero-slide-copy">
+        <span>${escapeHTML(item.eyebrow)}</span>
+        <h2>${escapeHTML(item.headline)}<br><em>${escapeHTML(item.emphasis)}</em></h2>
+        <p>${escapeHTML(item.detail)}</p>
+      </div>
+    </article>`).join('') + `
+    <div class="hero-showcase-glass-sweep" aria-hidden="true"></div>
+    <div class="hero-showcase-corner" aria-hidden="true">GA / 2026</div>`;
+
+  dotsHost.innerHTML = deck.map((item, index) =>
+    `<button class="${index === 0 ? 'is-active' : ''}" type="button" data-hero-dot="${index}" aria-label="Show ${escapeHTML(item.name)}${item.kind === 'feature' ? ' feature' : ' category'}"${index === 0 ? ' aria-current="true"' : ''}></button>`
+  ).join('');
+
+  const slides = $$('[data-hero-slide]', root);
+  const dots = $$('[data-hero-dot]', root);
   const duration = 6200;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0;
