@@ -1046,13 +1046,13 @@ function show3DModelAsset(asset) {
         '<div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><p>Interactive animated 3D model · glTF scene with material textures</p></div>' +
         '<div class="ga-model-header-badges"><span class="ga-model-badge">glTF 2.0 / ANIMATED</span><span class="ga-model-badge">USDZ DOWNLOAD</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
       '</header>' +
-      '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE 3D MODEL</span><span data-ga-model-status>LOADING 4K MODEL</span></div>' +
+      '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE 3D MODEL</span><span data-ga-model-status>LOADING glTF CHARACTER</span></div>' +
         '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage data-background="dark"><canvas data-ga-model-canvas aria-label="Interactive 3D character model"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GENEART-3D</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> LOADING HIGH-RESOLUTION MODEL…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>' +
         '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>' +
         '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>' +
       '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">' + modeMarkup + '</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original imported model materials and textures</small></div></section>' +
-      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>USDZ / GLB / glTF</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
-      '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose model resolution</strong><small>Downloads the selected file directly. The Google Drive preview page is not opened.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ DOWNLOAD 4K</button></div></div></section>' +
+      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>glTF 2.0 · USDZ download</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
+      '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose model resolution</strong><small>Downloads the selected file directly. The Google Drive preview page is not opened.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ DOWNLOAD USDZ</button></div></div></section>' +
       '<footer class="ga-model-footer"><span>GENEART / OBJECT CHAMBER</span><span>INSPECT · ROTATE · EXAMINE</span></footer>' +
     '</div>'
   );
@@ -1108,18 +1108,15 @@ function init3DModelViewer(asset) {
     materialSnapshots.forEach(snapshot => {
       const pbr = snapshot.material.pbrMetallicRoughness;
       if (!pbr) return;
-      const colorTextureInfo = pbr.baseColorTexture;
-      const metallicTextureInfo = pbr.metallicRoughnessTexture;
-
       if (mode === 'original' || mode === 'base-color' || mode === 'metallic' || mode === 'roughness') {
-        if (colorTextureInfo && snapshot.baseColorTexture) colorTextureInfo.setTexture(snapshot.baseColorTexture);
-        if (metallicTextureInfo && snapshot.metallicRoughnessTexture) metallicTextureInfo.setTexture(snapshot.metallicRoughnessTexture);
+        if (snapshot.baseColorTextureInfo && snapshot.baseColorTexture) snapshot.baseColorTextureInfo.setTexture(snapshot.baseColorTexture);
+        if (snapshot.metallicRoughnessTextureInfo && snapshot.metallicRoughnessTexture) snapshot.metallicRoughnessTextureInfo.setTexture(snapshot.metallicRoughnessTexture);
         pbr.setBaseColorFactor(snapshot.baseColorFactor);
         pbr.setMetallicFactor(snapshot.metallicFactor);
         pbr.setRoughnessFactor(snapshot.roughnessFactor);
       } else {
-        if (colorTextureInfo) colorTextureInfo.setTexture(null);
-        if (metallicTextureInfo) metallicTextureInfo.setTexture(null);
+        if (snapshot.baseColorTextureInfo) snapshot.baseColorTextureInfo.setTexture(null);
+        if (snapshot.metallicRoughnessTextureInfo) snapshot.metallicRoughnessTextureInfo.setTexture(null);
         pbr.setBaseColorFactor(mode === 'clay' ? [0.58, 0.64, 0.70, 1] : [0.68, 0.73, 0.78, 1]);
         pbr.setMetallicFactor(0);
         pbr.setRoughnessFactor(0.92);
@@ -1180,7 +1177,9 @@ function init3DModelViewer(asset) {
         baseColorFactor: Array.from(pbr.baseColorFactor || [1, 1, 1, 1]),
         metallicFactor: Number(pbr.metallicFactor || 0),
         roughnessFactor: Number(pbr.roughnessFactor ?? 1),
+        baseColorTextureInfo: pbr.baseColorTexture,
         baseColorTexture: pbr.baseColorTexture ? pbr.baseColorTexture.texture : null,
+        metallicRoughnessTextureInfo: pbr.metallicRoughnessTexture,
         metallicRoughnessTexture: pbr.metallicRoughnessTexture ? pbr.metallicRoughnessTexture.texture : null
       };
     }).filter(Boolean);
