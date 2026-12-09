@@ -30,14 +30,32 @@ const CATEGORIES = [
 const ASSETS = [
   ,
   {
-    id: 'sentinel-guardian', name: 'Sentinel Guardian — Test Model', category: '3D Models', type: '3d', price: 'Free',
+    id: 'sentinel-guardian',
+    name: 'LowPoly Anime Character CyberStyle',
+    category: '3D Models',
+    type: '3d',
+    price: 'Free',
     image: 'assets/previews/sentinel-character.svg',
-    modelViewer: 'procedural-test', subcategories: ['Characters'],
-    description: 'An original procedural 3D test specimen built directly in the GeneArt viewport. This temporary model tests rotation, zoom, inspection modes and download export before real creator assets are added.',
-    format: 'FBX · GLB (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
+    modelViewer: 'drive-gltf',
+    modelViewerUrl: 'https://drive.usercontent.google.com/download?id=1w1xKOd8qud9RBYVaXUosJwYTzIuU77jQ&export=download&confirm=t',
+    modelResolutions: [
+      { label: '1K', size: '1K', url: 'https://drive.usercontent.google.com/download?id=1bCI_O28k647zpNqOzMHAUI6cszADEdWm&export=download&confirm=t' },
+      { label: '4K', size: '4K', url: 'https://drive.usercontent.google.com/download?id=1w1xKOd8qud9RBYVaXUosJwYTzIuU77jQ&export=download&confirm=t' }
+    ],
+    subcategories: ['Characters'],
+    description: 'Low-poly anime-inspired cyberstyle character model. Preview the high-resolution 4K model in the GeneArt Object Chamber, or download the available 1K and 4K model files.',
+    format: '3D model · 1K / 4K',
+    fileSize: 'Resolution variants available',
+    compatibility: 'Blender · Unreal Engine · Unity',
     platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }],
-    license: 'Demo listing — license not yet assigned', tags: ['character', 'sci-fi', 'robot', '3D'], featured: true, date: '2026-11-22', downloads: []
-  },
+    license: 'CC BY 4.0',
+    creatorName: 'DanlyVostok',
+    creatorUrl: 'https://sketchfab.com/1799danly',
+    tags: ['anime', 'cyberstyle', 'character', '3D', 'low-poly'],
+    featured: true,
+    date: '2026-12-09',
+    downloads: []
+  }
   {
     id: 'celestial-avatar', name: 'Celestial Avatar Concept', category: '3D Anime Models', type: '3d', price: 'Free',
     image: 'assets/previews/celestial-avatar.svg',
@@ -375,8 +393,8 @@ function textureBadgeMarkup(asset) {
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const priceClass = asset.price === 'Free' ? 'free' : '';
-  const previewContent = asset.modelViewer === 'procedural-test'
-    ? `<div class="ga-model-card-art" aria-label="Procedural 3D test model"><span class="ga-model-card-orbit"></span><span class="ga-model-card-object"><i></i><b></b><em></em></span><small>LIVE 3D TEST</small></div>`
+  const previewContent = asset.modelViewer === 'drive-gltf'
+    ? `<div class="ga-model-card-art" aria-label="Procedural 3D test model"><span class="ga-model-card-orbit"></span><span class="ga-model-card-object"><i></i><b></b><em></em></span><small>3D MODEL / OPEN VIEWER</small></div>`
     : `<img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" loading="lazy" onerror="this.style.opacity='.18';this.alt='Preview unavailable'">`;
   return `<article class="asset-card">
     <a class="asset-card-link" href="#asset-${escapeHTML(asset.id)}" data-open-asset="${escapeHTML(asset.id)}" aria-label="Open ${escapeHTML(asset.name)} details">
@@ -908,208 +926,407 @@ function initMaterialViewer(asset) {
 }
 
 
-function showTest3DModelAsset(asset) {
-  const saved=state.saved.includes(asset.id);
-  const modes=[
-    {id:'original',label:'Original',icon:'<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.6 8-4.6M12 12v9"/></svg>'},
-    {id:'clay',label:'Clay',icon:'<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/></svg>'},
-    {id:'no-texture',label:'No Texture',icon:'<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.2A11 11 0 0 1 21 12s-3.5 6-9 6a10 10 0 0 1-4.1-.9"/></svg>'},
-    {id:'base-color',label:'Base Color',icon:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7Z"/></svg>'},
-    {id:'normal',label:'Normal',icon:'<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></svg>'},
-    {id:'metallic',label:'Metallic',icon:'<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.6 8-4.6M12 12v9"/></svg>'},
-    {id:'roughness',label:'Roughness',icon:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg>'},
-    {id:'wireframe',label:'Wireframe',icon:'<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.6 8-4.6M12 12v9M8 5.2l8 13.6M16 5.2 8 18.8"/></svg>'}
+function show3DModelAsset(asset) {
+  const saved = state.saved.includes(asset.id);
+  const modes = [
+    { id: 'original', label: 'Original', icon: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.6 8-4.6M12 12v9"/></svg>' },
+    { id: 'clay', label: 'Clay', icon: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/></svg>' },
+    { id: 'no-texture', label: 'No Texture', icon: '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.2A11 11 0 0 1 21 12s-3.5 6-9 6a10 10 0 0 1-4.1-.9"/></svg>' },
+    { id: 'base-color', label: 'Base Color', icon: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7Z"/></svg>' },
+    { id: 'normal', label: 'Normal', icon: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></svg>' },
+    { id: 'metallic', label: 'Metallic', icon: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.6 8-4.6M12 12v9"/></svg>' },
+    { id: 'roughness', label: 'Roughness', icon: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg>' },
+    { id: 'wireframe', label: 'Wireframe', icon: '<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.6 8-4.6M12 12v9M8 5.2l8 13.6M16 5.2 8 18.8"/></svg>' }
   ];
-  const modeMarkup=modes.map((m,i)=>'<button class="ga-model-mode '+(i===0?'is-active':'')+'" type="button" data-ga-model-mode="'+m.id+'" aria-pressed="'+(i===0)+'">'+m.icon+'<span>'+m.label+'</span></button>').join('');
+  const modeMarkup = modes.map((m, i) =>
+    '<button class="ga-model-mode ' + (i === 0 ? 'is-active' : '') + '" type="button" data-ga-model-mode="' + m.id + '" aria-pressed="' + (i === 0) + '">' + m.icon + '<span>' + m.label + '</span></button>'
+  ).join('');
+  const resolutions = Array.isArray(asset.modelResolutions) ? asset.modelResolutions : [];
+  const optionsMarkup = resolutions.map(item =>
+    '<option value="' + escapeHTML(item.label) + '"' + (item.label === '4K' ? ' selected' : '') + '>' +
+    escapeHTML(item.label) + ' · Direct download</option>'
+  ).join('');
   openModal(
-    '<div class="ga-model-detail-page">'+
-      '<header class="ga-model-header"><a class="ga-model-exit" href="./index.html#top" aria-label="Return to GeneArt home">× <span>BACK TO HOME</span></a><div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">'+escapeHTML(asset.name)+'</h2><p>Procedural specimen · Interactive 3D inspection test</p></div><div class="ga-model-header-badges"><span class="ga-model-badge">OBJ TEST</span><span class="ga-model-badge ga-model-badge-test">DEMO / NOT LICENSED</span><button class="ga-model-save" type="button" data-modal-save="'+escapeHTML(asset.id)+'">'+(saved?'♥ SAVED':'♡ SAVE')+'</button></div></header>'+
-      '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE SPECIMEN</span><span data-ga-model-status>INITIALISING VIEWPORT</span></div>'+
-        '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage><canvas data-ga-model-canvas aria-label="Rotatable procedural 3D robot model"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GA-3D-0001</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> BUILDING TEST SPECIMEN…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>'+
-        '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>'+
-        '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>'+
-      '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">'+modeMarkup+'</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original blue alloy, titanium and luminous cyan details</small></div></section>'+
-      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / SPECIMEN PROFILE</span><small>COMPACT TECHNICAL RECORD</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Calculating…</strong></div><div><small>MODEL TYPE</small><strong>Procedural mesh</strong></div><div><small>RIGGING</small><strong>Static test · No rig</strong></div><div><small>TEXTURE SET</small><strong>No image maps</strong></div><div><small>COMPATIBILITY</small><strong>Three.js · OBJ</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>Demonstration only · Not assigned</strong><span>CREATOR</span><strong>GeneArt Test Specimen</strong></div></section>'+
-      '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>TEST EXPORT</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Export test specimen</strong><small>Generate an OBJ mesh file from the live test model.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Select model export format"><option value="OBJ">OBJ · Test mesh</option><option value="GLB" disabled>GLB · Awaiting real model</option><option value="FBX" disabled>FBX · Awaiting real model</option></select><button type="button" data-ga-model-download>↓ DOWNLOAD OBJ</button></div></div></section>'+
-      '<footer class="ga-model-footer"><span>GENEART / OBJECT CHAMBER</span><span>INSPECT · ROTATE · EXAMINE</span></footer></div>'
+    '<div class="ga-model-detail-page">' +
+      '<header class="ga-model-header">' +
+        '<a class="ga-model-exit" href="./index.html#top" aria-label="Return to GeneArt home">× <span>BACK TO HOME</span></a>' +
+        '<div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><p>Interactive 3D model · High-resolution 4K preview</p></div>' +
+        '<div class="ga-model-header-badges"><span class="ga-model-badge">GLTF / GLB</span><span class="ga-model-badge">4K VIEW</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
+      '</header>' +
+      '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE 3D MODEL</span><span data-ga-model-status>LOADING 4K MODEL</span></div>' +
+        '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage data-background="dark"><canvas data-ga-model-canvas aria-label="Interactive 3D character model"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GENEART-3D</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> LOADING HIGH-RESOLUTION MODEL…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>' +
+        '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>' +
+        '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>' +
+      '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">' + modeMarkup + '</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original imported model materials and textures</small></div></section>' +
+      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>glTF 2.0 / GLB</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
+      '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose model resolution</strong><small>Downloads the selected file directly. The Google Drive preview page is not opened.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ DOWNLOAD 4K</button></div></div></section>' +
+      '<footer class="ga-model-footer"><span>GENEART / OBJECT CHAMBER</span><span>INSPECT · ROTATE · EXAMINE</span></footer>' +
+    '</div>'
   );
-  const panel=$('.modal-panel');if(panel)panel.classList.add('ga-model-modal-panel');
-  initProceduralModelViewer(asset);
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.add('ga-model-modal-panel');
+  init3DModelViewer(asset);
 }
 
-function initProceduralModelViewer(asset) {
-  const stage=$('[data-ga-model-stage]'),canvas=$('[data-ga-model-canvas]'),loading=$('[data-ga-model-loading]'),status=$('[data-ga-model-status]'),page=$('.ga-model-detail-page');
-  if(!stage||!canvas||!page)return;
-  let THREE=window.THREE||null,renderer,scene,camera,robot,resizeObserver,animationFrame=0;
-  let dragging=false,lastX=0,lastY=0,autoRotate=true,disposed=false;
-  const modeInfo={
-    original:['ORIGINAL MATERIAL','Original blue alloy, titanium and luminous cyan details'],
-    clay:['CLAY / NEUTRAL','Single matte surface for reading the silhouette'],
-    'no-texture':['NO TEXTURE','Untextured geometry with flat surface response'],
-    'base-color':['BASE COLOR','Diffuse colour view without metallic reflections'],
-    normal:['NORMAL','Surface normal visualisation'],
-    metallic:['METALLIC','Highly reflective metallic response'],
-    roughness:['ROUGHNESS','Matte response with broad highlights'],
-    wireframe:['WIREFRAME','Mesh edges and topology lines']
+function init3DModelViewer(asset) {
+  const stage = $('[data-ga-model-stage]');
+  const canvas = $('[data-ga-model-canvas]');
+  const loading = $('[data-ga-model-loading]');
+  const status = $('[data-ga-model-status]');
+  const page = $('.ga-model-detail-page');
+  if (!stage || !canvas || !page) return;
+
+  let THREE = window.THREE || null;
+  let renderer = null, scene = null, camera = null, modelRoot = null;
+  let mixer = null, clock = null, resizeObserver = null, animationFrame = 0;
+  let dragging = false, lastX = 0, lastY = 0, autoRotate = true, disposed = false;
+  let fitDistance = 6, modelSize = 2;
+
+  const modeInfo = {
+    original: ['ORIGINAL MATERIAL', 'Imported model materials and textures'],
+    clay: ['CLAY / NEUTRAL', 'Neutral matte surface for reading the model silhouette'],
+    'no-texture': ['NO TEXTURE', 'Untextured geometry with a neutral surface'],
+    'base-color': ['BASE COLOR', 'Base color and diffuse texture view'],
+    normal: ['NORMAL', 'Surface normal visualisation'],
+    metallic: ['METALLIC', 'Metallic material response'],
+    roughness: ['ROUGHNESS', 'Matte surface response'],
+    wireframe: ['WIREFRAME', 'Mesh edges and topology']
   };
-  const exportOBJ=()=>{
-    if(!robot)return '';
-    const lines=['# GeneArt procedural test model','# Generated from the Object Chamber viewer','o GeneArt_Sentinel_Guardian'];
-    let offset=1;
-    robot.children.forEach(object=>{
-      if(!object.isMesh)return;
-      object.updateMatrix();
-      const geometry=object.geometry.clone().applyMatrix4(object.matrix),positions=geometry.getAttribute('position');
-      if(!positions)return;
-      for(let i=0;i<positions.count;i++)lines.push('v '+positions.getX(i).toFixed(6)+' '+positions.getY(i).toFixed(6)+' '+positions.getZ(i).toFixed(6));
-      const index=geometry.index,count=index?index.count:positions.count;
-      for(let i=0;i+2<count;i+=3){
-        const a=(index?index.getX(i):i)+offset,b=(index?index.getX(i+1):i+1)+offset,c=(index?index.getX(i+2):i+2)+offset;
-        lines.push('f '+a+' '+b+' '+c);
+
+  const traverseMeshes = callback => {
+    if (!modelRoot) return;
+    modelRoot.traverse(object => {
+      if (object && object.isMesh) callback(object);
+    });
+  };
+
+  const materialForMode = (source, mode) => {
+    const base = source || new THREE.MeshStandardMaterial({ color: 0x9db8c8 });
+    const map = base.map || null;
+    const color = base.color ? base.color.clone() : new THREE.Color(0x9db8c8);
+    if (mode === 'normal') return new THREE.MeshNormalMaterial();
+    if (mode === 'wireframe') return new THREE.MeshBasicMaterial({ color: 0x70dcff, wireframe: true });
+    if (mode === 'clay') return new THREE.MeshStandardMaterial({ color: 0x9caebd, metalness: 0.02, roughness: 0.88 });
+    if (mode === 'no-texture') return new THREE.MeshStandardMaterial({ color: 0x8797a8, metalness: 0, roughness: 0.95 });
+    if (mode === 'base-color') return new THREE.MeshBasicMaterial({ color: color, map: map });
+    if (mode === 'metallic') return new THREE.MeshStandardMaterial({ color: color, map: map, metalness: 1, roughness: 0.18 });
+    if (mode === 'roughness') return new THREE.MeshStandardMaterial({ color: color, map: map, metalness: 0, roughness: 1 });
+    return base;
+  };
+
+  const setMode = mode => {
+    traverseMeshes(mesh => {
+      const original = mesh.userData.gaOriginalMaterial;
+      if (!original) return;
+      if (mode === 'original') {
+        mesh.material = original;
+      } else {
+        if (!mesh.userData.gaModeMaterials) mesh.userData.gaModeMaterials = {};
+        if (!mesh.userData.gaModeMaterials[mode]) {
+          const sources = Array.isArray(original) ? original : [original];
+          const variants = sources.map(source => materialForMode(source, mode));
+          mesh.userData.gaModeMaterials[mode] = Array.isArray(original) ? variants : variants[0];
+        }
+        mesh.material = mesh.userData.gaModeMaterials[mode];
       }
-      offset+=positions.count;geometry.dispose();
     });
-    return lines.join('\n')+'\n';
+    page.querySelectorAll('[data-ga-model-mode]').forEach(button => {
+      const active = button.dataset.gaModelMode === mode;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    const info = modeInfo[mode] || modeInfo.original;
+    const label = page.querySelector('[data-ga-model-mode-label]');
+    const description = page.querySelector('[data-ga-model-mode-description]');
+    if (label) label.textContent = info[0];
+    if (description) description.textContent = info[1];
   };
-  const setBackground=mode=>{
-    const allowed=['dark','light','sky','space'];
-    if(!allowed.includes(mode))return;
-    stage.dataset.background=mode;
-    page.querySelectorAll('[data-ga-model-background]').forEach(button=>{
-      const active=button.dataset.gaModelBackground===mode;
-      button.classList.toggle('is-active',active);
-      button.setAttribute('aria-pressed',String(active));
+
+  const setBackground = mode => {
+    if (!['dark', 'light', 'sky', 'space'].includes(mode)) return;
+    stage.dataset.background = mode;
+    page.querySelectorAll('[data-ga-model-background]').forEach(button => {
+      const active = button.dataset.gaModelBackground === mode;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
     });
   };
-  const setMode=mode=>{
-    if(!robot)return;
-    robot.children.forEach(object=>{
-      if(!object.isMesh)return;
-      const original=object.userData.originalMaterial;
-      if(mode==='original'){object.material=original;return;}
-      if(!object.userData.modeMaterials)object.userData.modeMaterials={};
-      if(!object.userData.modeMaterials[mode]){
-        const color=original.color?original.color.clone():new THREE.Color('#7cb9db');
-        let material;
-        if(mode==='normal')material=new THREE.MeshNormalMaterial();
-        else if(mode==='wireframe')material=new THREE.MeshBasicMaterial({color:0x70dcff,wireframe:true});
-        else if(mode==='clay')material=new THREE.MeshStandardMaterial({color:0x9caebd,metalness:.02,roughness:.88});
-        else if(mode==='base-color')material=new THREE.MeshBasicMaterial({color:color});
-        else if(mode==='metallic')material=new THREE.MeshStandardMaterial({color:color,metalness:1,roughness:.13});
-        else if(mode==='roughness')material=new THREE.MeshStandardMaterial({color:color,metalness:.02,roughness:1});
-        else material=new THREE.MeshStandardMaterial({color:color,metalness:0,roughness:.95});
-        object.userData.modeMaterials[mode]=material;
-      }
-      object.material=object.userData.modeMaterials[mode];
-    });
-    page.querySelectorAll('[data-ga-model-mode]').forEach(button=>{
-      const active=button.dataset.gaModelMode===mode;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));
-    });
-    const info=modeInfo[mode],label=page.querySelector('[data-ga-model-mode-label]'),description=page.querySelector('[data-ga-model-mode-description]');
-    if(label)label.textContent=info[0];if(description)description.textContent=info[1];
+
+  const resize = () => {
+    if (!renderer || !camera) return;
+    const width = Math.max(1, stage.clientWidth);
+    const height = Math.max(1, stage.clientHeight);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
   };
-  const createScene=()=>{
-    scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(5.4,3.15,7.2);camera.lookAt(0,1.85,0);
-    renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.setClearColor(0x071421,0);
-    scene.add(new THREE.HemisphereLight(0xb8eaff,0x101b2b,2.05));
-    const key=new THREE.DirectionalLight(0xd9f5ff,3.1);key.position.set(4,7,5);scene.add(key);
-    const rim=new THREE.PointLight(0x28aaff,28,12);rim.position.set(-4,3,1);scene.add(rim);
-    const back=new THREE.PointLight(0x5778ff,18,10);back.position.set(2,4,-4);scene.add(back);
-    const accent=new THREE.PointLight(0x4b8fff,9,8);accent.position.set(0,1,4);scene.add(accent);
-    const redAccent=new THREE.PointLight(0xff315d,22,11);redAccent.position.set(4,2.4,2.5);scene.add(redAccent);
-    const purpleAccent=new THREE.PointLight(0xa34cff,25,12);purpleAccent.position.set(-3.5,4,-2.5);scene.add(purpleAccent);
-    const grid=new THREE.GridHelper(16,32,0x277aa7,0x173a56);grid.position.y=-.025;grid.material.transparent=true;grid.material.opacity=.3;scene.add(grid);
-    const halo=new THREE.Mesh(new THREE.RingGeometry(1.75,1.78,120),new THREE.MeshBasicMaterial({color:0x36b7ed,transparent:true,opacity:.48,side:THREE.DoubleSide}));halo.rotation.x=-Math.PI/2;halo.position.y=.002;scene.add(halo);
-    robot=new THREE.Group();robot.name='GeneArt_Sentinel_Guardian_Test';scene.add(robot);
-    const mat=(color,metalness,roughness,emissive=0x000000,intensity=0)=>new THREE.MeshStandardMaterial({color:color,metalness:metalness,roughness:roughness,emissive:emissive,emissiveIntensity:intensity});
-    const shell=mat(0x6c91a8,.82,.24),silver=mat(0xb6d8e8,.86,.19),dark=mat(0x172c42,.72,.34),cyan=mat(0x43ccff,.66,.22,0x0c9bd9,1.35),violet=mat(0x647dff,.72,.2,0x243dff,.6),trim=mat(0x91e4ff,.8,.18,0x1c90c4,.45);
-    const add=(name,geometry,x,y,z,material,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{
-      const mesh=new THREE.Mesh(geometry,material);mesh.name=name;mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);mesh.rotation.set(rx,ry,rz);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.originalMaterial=material;mesh.userData.modeMaterials={};robot.add(mesh);
-    };
-    const box=(n,x,y,z,w,h,d,m,rz=0)=>add(n,new THREE.BoxGeometry(w,h,d),x,y,z,m,1,1,1,0,0,rz);
-    const sphere=(n,x,y,z,sx,sy,sz,m)=>add(n,new THREE.SphereGeometry(1,24,16),x,y,z,m,sx,sy,sz);
-    const cylinder=(n,x,y,z,r1,r2,h,m,rx=0)=>add(n,new THREE.CylinderGeometry(r1,r2,h,14),x,y,z,m,1,1,1,rx);
-    sphere('Cranium',0,3.55,0,.39,.48,.34,silver);box('Forehead visor',0,3.58,.285,.52,.2,.12,dark);
-    box('Left optic',-.13,3.59,.354,.09,.045,.018,cyan);box('Right optic',.13,3.59,.354,.09,.045,.018,cyan);
-    cylinder('Crown antenna',-.22,4.04,0,.025,.035,.3,trim);sphere('Antenna tip',-.22,4.2,0,.055,.055,.055,cyan);box('Jaw guard',0,3.28,.12,.42,.15,.34,shell);
-    cylinder('Neck',0,3.12,0,.13,.16,.22,dark);box('Upper torso',0,2.66,0,.98,.92,.47,shell);box('Chest armour',0,2.78,.255,.78,.52,.13,silver);
-    box('Reactor housing',0,2.75,.34,.31,.35,.1,dark);sphere('Cyan reactor',0,2.76,.405,.105,.105,.035,cyan);box('Abdominal plate',0,2.14,.06,.62,.25,.4,dark);
-    box('Left chest panel',-.33,2.54,.33,.16,.28,.045,violet,-.14);box('Right chest panel',.33,2.54,.33,.16,.28,.045,violet,.14);
-    [-1,1].forEach(side=>{
-      sphere('Shoulder joint',side*.62,2.92,0,.23,.23,.23,dark);box('Shoulder shell',side*.78,2.87,.02,.43,.48,.48,silver,-side*.12);
-      box('Upper arm',side*.96,2.42,0,.27,.57,.3,shell,side*.07);cylinder('Elbow joint',side*1.01,2.09,0,.14,.14,.19,dark,Math.PI/2);
-      box('Forearm',side*1.04,1.78,.03,.31,.5,.35,silver,side*.035);box('Forearm light',side*1.04,1.78,.218,.18,.055,.025,cyan);
-      sphere('Wrist',side*1.04,1.49,0,.13,.13,.13,dark);box('Hand',side*1.04,1.31,.02,.25,.25,.28,shell);box('Finger guard',side*1.04,1.18,.08,.19,.09,.17,dark);
-    });
-    cylinder('Waist core',0,1.96,0,.25,.29,.22,dark);box('Pelvis',0,1.68,0,.68,.34,.42,shell);
-    [-1,1].forEach(side=>{
-      sphere('Hip joint',side*.25,1.49,0,.18,.18,.18,dark);box('Thigh armour',side*.26,1.17,.02,.39,.62,.43,silver,side*.035);
-      cylinder('Knee pivot',side*.26,.81,.03,.16,.16,.19,dark,Math.PI/2);box('Shin armour',side*.26,.48,.025,.34,.55,.39,shell,-side*.025);
-      box('Shin light',side*.26,.51,.23,.18,.045,.025,cyan);box('Foot',side*.26,.17,.17,.43,.23,.68,dark);box('Toe plate',side*.26,.12,.42,.38,.09,.16,silver);
-    });
-    box('Back spine',0,2.65,-.32,.29,.9,.16,dark);box('Left dorsal fin',-.55,2.86,-.26,.13,.5,.38,violet,-.22);box('Right dorsal fin',.55,2.86,-.26,.13,.5,.38,violet,.22);
+
+  const stop = () => {
+    if (disposed) return;
+    disposed = true;
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    if (resizeObserver) resizeObserver.disconnect();
+    if (renderer) renderer.dispose();
   };
-  const resize=()=>{if(!renderer||!camera)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
-  const stop=()=>{if(disposed)return;disposed=true;if(animationFrame)cancelAnimationFrame(animationFrame);if(resizeObserver)resizeObserver.disconnect();if(renderer)renderer.dispose();};
-  const animate=()=>{
-    const backdrop=$('#modalBackdrop');if(!canvas.isConnected||!backdrop||backdrop.hidden){stop();return;}
-    if(autoRotate&&!dragging)robot.rotation.y+=.0045;renderer.render(scene,camera);animationFrame=requestAnimationFrame(animate);
-  };
-  const zoomBy=factor=>{
-    if(!camera)return;const look=new THREE.Vector3(0,1.85,0),direction=camera.position.clone().sub(look).normalize();
-    const distance=THREE.MathUtils.clamp(camera.position.distanceTo(look)*factor,4.2,12.5);camera.position.copy(look.add(direction.multiplyScalar(distance)));camera.lookAt(0,1.85,0);
-  };
-  page.addEventListener('click',event=>{
-    const backgroundButton=event.target.closest('[data-ga-model-background]');
-    if(backgroundButton){setBackground(backgroundButton.dataset.gaModelBackground);return;}
-    const modeButton=event.target.closest('[data-ga-model-mode]');
-    if(modeButton){setMode(modeButton.dataset.gaModelMode);return;}
-    const control=event.target.closest('[data-ga-model-action]');
-    if(control){
-      const action=control.dataset.gaModelAction;
-      if(action==='rotate'){autoRotate=!autoRotate;control.classList.toggle('is-active',autoRotate);control.setAttribute('aria-pressed',String(autoRotate));}
-      else if(action==='zoom-in')zoomBy(.84);
-      else if(action==='zoom-out')zoomBy(1.19);
-      else if(action==='reset'){robot.rotation.set(0,0,0);camera.position.set(5.4,3.15,7.2);camera.lookAt(0,1.85,0);}
-      else if(action==='fullscreen'){if(document.fullscreenElement)document.exitFullscreen?.();else if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>showToast('Fullscreen is not available in this browser.'));}
+
+  const animate = () => {
+    const backdrop = $('#modalBackdrop');
+    if (!canvas.isConnected || !backdrop || backdrop.hidden) {
+      stop();
       return;
     }
-    if(event.target.closest('[data-ga-model-download]')){
-      const format=page.querySelector('[data-ga-model-format]')?.value||'OBJ';
-      if(format!=='OBJ'){showToast('That package will be added with the real model upload.');return;}
-      const data=exportOBJ();if(!data){showToast('The test model is not ready to export yet.');return;}
-      const slug=(asset.name||'geneart-test-model').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-      const blob=new Blob([data],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
-      link.href=url;link.download=slug+'-test.obj';link.style.display='none';document.body.appendChild(link);link.click();link.remove();
-      window.setTimeout(()=>URL.revokeObjectURL(url),15000);showGeneArtDownloadAnimation(asset.name,'OBJ TEST MESH');
+    if (autoRotate && !dragging && modelRoot) modelRoot.rotation.y += 0.004;
+    if (mixer && clock) mixer.update(clock.getDelta());
+    renderer.render(scene, camera);
+    animationFrame = requestAnimationFrame(animate);
+  };
+
+  const zoomBy = factor => {
+    if (!camera || !THREE) return;
+    const target = new THREE.Vector3(0, 0, 0);
+    const direction = camera.position.clone().sub(target).normalize();
+    const distance = THREE.MathUtils.clamp(camera.position.distanceTo(target) * factor, fitDistance * 0.58, fitDistance * 2.6);
+    camera.position.copy(target.add(direction.multiplyScalar(distance)));
+    camera.lookAt(0, 0, 0);
+  };
+
+  const loadModel = async () => {
+    try {
+      if (!THREE) {
+        try {
+          THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+        } catch (firstError) {
+          THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+        }
+      }
+      if (!THREE || !THREE.WebGLRenderer) throw new Error('Three.js could not be loaded.');
+
+      let LoaderModule;
+      try {
+        LoaderModule = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+      } catch (firstLoaderError) {
+        LoaderModule = await import('https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+      }
+      if (!LoaderModule || !LoaderModule.GLTFLoader) throw new Error('GLTFLoader is unavailable.');
+
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (!stage.isConnected || !page.isConnected) return;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(38, 1, 0.01, 10000);
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      renderer.setClearColor(0x071421, 0);
+
+      scene.add(new THREE.HemisphereLight(0xb8eaff, 0x101b2b, 2.0));
+      const keyLight = new THREE.DirectionalLight(0xe6f6ff, 2.8);
+      keyLight.position.set(4, 7, 6);
+      scene.add(keyLight);
+      const rimLight = new THREE.PointLight(0x28aaff, 26, 100);
+      rimLight.position.set(-4, 3, 2);
+      scene.add(rimLight);
+      const purpleLight = new THREE.PointLight(0xa34cff, 18, 100);
+      purpleLight.position.set(4, 2, -4);
+      scene.add(purpleLight);
+      const redLight = new THREE.PointLight(0xff315d, 14, 100);
+      redLight.position.set(3, 1, 5);
+      scene.add(redLight);
+
+      const loader = new LoaderModule.GLTFLoader();
+      loader.setCrossOrigin('anonymous');
+      const gltf = await new Promise((resolve, reject) => {
+        loader.load(asset.modelViewerUrl, resolve, event => {
+          if (event && event.total && loading) {
+            const percent = Math.max(0, Math.min(99, Math.round((event.loaded / event.total) * 100)));
+            loading.textContent = 'LOADING 4K MODEL… ' + percent + '%';
+          }
+        }, reject);
+      });
+      if (!stage.isConnected || !page.isConnected) return;
+
+      modelRoot = new THREE.Group();
+      modelRoot.name = 'GeneArt_Imported_Model';
+      scene.add(modelRoot);
+      modelRoot.add(gltf.scene);
+
+      const bounds = new THREE.Box3().setFromObject(gltf.scene);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      bounds.getSize(size);
+      bounds.getCenter(center);
+      modelSize = Math.max(size.x, size.y, size.z, 0.01);
+      gltf.scene.position.sub(center);
+
+      const fov = THREE.MathUtils.degToRad(camera.fov);
+      fitDistance = (modelSize * 0.62) / Math.tan(fov / 2);
+      fitDistance = Math.max(fitDistance * 1.45, 1);
+      camera.near = Math.max(modelSize / 10000, 0.001);
+      camera.far = Math.max(modelSize * 100, 100);
+      camera.position.set(fitDistance * 0.82, fitDistance * 0.46, fitDistance * 1.15);
+      camera.lookAt(0, 0, 0);
+
+      const floorY = -(size.y * 0.52);
+      const gridSize = Math.max(modelSize * 5, 8);
+      const grid = new THREE.GridHelper(gridSize, 40, 0x277aa7, 0x173a56);
+      grid.position.y = floorY;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.24;
+      scene.add(grid);
+
+      let triangleCount = 0;
+      let meshCount = 0;
+      const materialSet = new Set();
+      const textureSet = new Set();
+      traverseMeshes(mesh => {
+        mesh.userData.gaOriginalMaterial = mesh.material;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        meshCount += 1;
+        const geometry = mesh.geometry;
+        if (geometry) {
+          const position = geometry.getAttribute('position');
+          const count = geometry.index ? geometry.index.count : (position ? position.count : 0);
+          triangleCount += Math.floor(count / 3);
+        }
+        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        materials.forEach(material => {
+          if (!material) return;
+          materialSet.add(material);
+          ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'].forEach(key => {
+            if (material[key]) textureSet.add(material[key]);
+          });
+        });
+      });
+
+      const triangleLabel = page.querySelector('[data-ga-model-triangles]');
+      if (triangleLabel) triangleLabel.textContent = triangleCount.toLocaleString() + ' triangles · ' + meshCount + ' meshes';
+      const animationLabel = page.querySelector('[data-ga-model-animation-count]');
+      if (animationLabel) animationLabel.textContent = gltf.animations && gltf.animations.length ? gltf.animations.length + ' clips · playing' : 'No clips';
+      const textureLabel = page.querySelector('[data-ga-model-texture-count]');
+      if (textureLabel) textureLabel.textContent = textureSet.size + ' embedded textures';
+      if (gltf.animations && gltf.animations.length) {
+        mixer = new THREE.AnimationMixer(gltf.scene);
+        gltf.animations.forEach(clip => mixer.clipAction(clip).play());
+        clock = new THREE.Clock();
+      }
+
+      resize();
+      if (typeof ResizeObserver !== 'undefined') {
+        resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(stage);
+      } else {
+        window.addEventListener('resize', resize, { passive: true });
+      }
+      if (loading) loading.classList.add('is-hidden');
+      if (status) status.textContent = '4K MODEL READY';
+      animate();
+    } catch (error) {
+      console.error('GeneArt 3D model load failed:', error);
+      if (loading) {
+        loading.textContent = 'MODEL COULD NOT LOAD · CHECK DRIVE SHARING AND MODEL FILE LINKS';
+        loading.classList.add('is-error');
+      }
+      if (status) status.textContent = 'MODEL LOAD FAILED';
+    }
+  };
+
+  page.addEventListener('click', event => {
+    const backgroundButton = event.target.closest('[data-ga-model-background]');
+    if (backgroundButton) {
+      setBackground(backgroundButton.dataset.gaModelBackground);
+      return;
+    }
+    const modeButton = event.target.closest('[data-ga-model-mode]');
+    if (modeButton) {
+      setMode(modeButton.dataset.gaModelMode);
+      return;
+    }
+    const control = event.target.closest('[data-ga-model-action]');
+    if (control) {
+      const action = control.dataset.gaModelAction;
+      if (action === 'rotate') {
+        autoRotate = !autoRotate;
+        control.classList.toggle('is-active', autoRotate);
+        control.setAttribute('aria-pressed', String(autoRotate));
+      } else if (action === 'zoom-in') {
+        zoomBy(0.84);
+      } else if (action === 'zoom-out') {
+        zoomBy(1.19);
+      } else if (action === 'reset' && camera && modelRoot) {
+        modelRoot.rotation.set(0, 0, 0);
+        camera.position.set(fitDistance * 0.82, fitDistance * 0.46, fitDistance * 1.15);
+        camera.lookAt(0, 0, 0);
+      } else if (action === 'fullscreen') {
+        if (document.fullscreenElement) document.exitFullscreen?.();
+        else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => showToast('Fullscreen is not available in this browser.'));
+      }
+      return;
+    }
+    if (event.target.closest('[data-ga-model-download]')) {
+      const selectedLabel = page.querySelector('[data-ga-model-format]')?.value || '4K';
+      const selectedFile = (asset.modelResolutions || []).find(item => item.label === selectedLabel);
+      if (!selectedFile || !selectedFile.url) {
+        showToast('That model download is not available yet.');
+        return;
+      }
+      const directLink = document.createElement('a');
+      directLink.href = selectedFile.url;
+      directLink.target = '_self';
+      directLink.rel = 'noopener';
+      directLink.style.display = 'none';
+      document.body.appendChild(directLink);
+      directLink.click();
+      directLink.remove();
     }
   });
-  stage.addEventListener('wheel',event=>{if(!camera)return;event.preventDefault();zoomBy(event.deltaY>0?1.08:.92);},{passive:false});
-  stage.addEventListener('pointerdown',event=>{if(event.button!==0)return;dragging=true;lastX=event.clientX;lastY=event.clientY;stage.classList.add('is-dragging');stage.setPointerCapture(event.pointerId);});
-  stage.addEventListener('pointermove',event=>{if(!dragging||!robot)return;robot.rotation.y+=(event.clientX-lastX)*.009;robot.rotation.x=THREE.MathUtils.clamp(robot.rotation.x+(event.clientY-lastY)*.007,-.85,.85);lastX=event.clientX;lastY=event.clientY;});
-  const stopDrag=()=>{dragging=false;stage.classList.remove('is-dragging');};
-  stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercancel',stopDrag);stage.addEventListener('lostpointercapture',stopDrag);stage.addEventListener('contextmenu',event=>event.preventDefault());
-  const start=async()=>{
-    try{
-      if(!THREE){try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}catch(firstError){try{THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js');}catch(secondError){THREE=await import('https://esm.sh/three@0.160.0');}}}
-      if(!THREE||!THREE.WebGLRenderer||!THREE.MeshStandardMaterial)throw new Error('Three.js did not expose viewer classes');
-      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-      if(!stage.isConnected||!page.isConnected)return;
-      createScene();resize();if(typeof ResizeObserver!=='undefined'){resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);}else window.addEventListener('resize',resize,{passive:true});
-      const triangles=robot.children.reduce((sum,part)=>{if(!part.isMesh)return sum;const geo=part.geometry,count=geo.index?geo.index.count:geo.getAttribute('position').count;return sum+Math.floor(count/3);},0);
-      const triangleLabel=page.querySelector('[data-ga-model-triangles]');if(triangleLabel)triangleLabel.textContent=triangles.toLocaleString()+' triangles';
-      if(loading)loading.classList.add('is-hidden');if(status)status.textContent='SPECIMEN READY';animate();
-    }catch(error){console.error('GeneArt procedural 3D test viewer failed:',error);if(loading){loading.textContent='3D VIEWPORT COULD NOT START · CHECK CONNECTION OR WEBGL';loading.classList.add('is-error');}if(status)status.textContent='VIEWPORT UNAVAILABLE';}
-  };
-  start();
-}
 
+  const updateDownloadLabel = () => {
+    const select = page.querySelector('[data-ga-model-format]');
+    const button = page.querySelector('[data-ga-model-download]');
+    if (select && button) button.textContent = '↓ DOWNLOAD ' + (select.value || '4K');
+  };
+  const formatSelect = page.querySelector('[data-ga-model-format]');
+  if (formatSelect) formatSelect.addEventListener('change', updateDownloadLabel);
+
+  stage.addEventListener('wheel', event => {
+    if (!camera) return;
+    event.preventDefault();
+    zoomBy(event.deltaY > 0 ? 1.08 : 0.92);
+  }, { passive: false });
+  stage.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !modelRoot) return;
+    dragging = true;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    stage.classList.add('is-dragging');
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove', event => {
+    if (!dragging || !modelRoot) return;
+    modelRoot.rotation.y += (event.clientX - lastX) * 0.009;
+    modelRoot.rotation.x = THREE.MathUtils.clamp(modelRoot.rotation.x + (event.clientY - lastY) * 0.007, -0.85, 0.85);
+    lastX = event.clientX;
+    lastY = event.clientY;
+  });
+  const stopDrag = () => {
+    dragging = false;
+    stage.classList.remove('is-dragging');
+  };
+  stage.addEventListener('pointerup', stopDrag);
+  stage.addEventListener('pointercancel', stopDrag);
+  stage.addEventListener('lostpointercapture', stopDrag);
+  stage.addEventListener('contextmenu', event => event.preventDefault());
+
+  loadModel();
+}
 function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
   if (asset.category === 'Textures & Materials') { showMaterialAsset(asset); return; }
-  if (asset.category === '3D Models' && asset.modelViewer === 'procedural-test') { showTest3DModelAsset(asset); return; }
+  if (asset.category === '3D Models' && asset.modelViewer === 'drive-gltf') { showTest3DModelAsset(asset); return; }
   const saved = state.saved.includes(asset.id);
   const platforms = asset.platforms.map(platformMarkup).join('');
   const tags = asset.tags.map(tag => `<span class="detail-tag">#${escapeHTML(tag)}</span>`).join('');
