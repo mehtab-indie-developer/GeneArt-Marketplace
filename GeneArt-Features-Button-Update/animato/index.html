@@ -8,7 +8,7 @@
   <title>Animato Studio — GeneArt</title>
   <link rel="icon" type="image/webp" href="../assets/branding/geneart-logo.webp">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="animato.css?v=20261209-final-build-01">
+  <link rel="stylesheet" href="animato.css?v=20261209-pro-editor-01">
   <script type="importmap">
     {
       "imports": {
@@ -17,7 +17,7 @@
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261209-final-build-02"></script>
+  <script type="module" src="animato.js?v=20261209-pro-editor-01"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -26,7 +26,7 @@
         <img src="../assets/branding/geneart-logo.webp" alt="" class="brand-logo">
         <span class="brand-name">GeneArt</span>
         <span class="brand-divider"></span>
-        <span class="app-name">ANIMATO <small>STUDIO</small></span>
+        <span class="app-name">ANIMATO <small>CHARACTER STUDIO</small></span>
       </a>
       <nav class="main-menu" aria-label="Workspace menu">
         <button type="button" data-menu-trigger="file">File ▾</button>
@@ -45,16 +45,10 @@
     </header>
 
     <nav class="workspace-switcher" aria-label="Animato workspaces">
-      <button class="workspace-tab active" type="button" data-workspace="live"><span>01</span> Live Animator</button>
-      <button class="workspace-tab" type="button" data-workspace="motion"><span>02</span> Motion Studio</button>
-      <button class="workspace-tab" type="button" data-workspace="transfer"><span>03</span> Retarget &amp; Transfer</button>
-      <button class="workspace-tab" type="button" data-workspace="rig"><span>04</span> Rig &amp; Skeleton</button>
-      <button class="workspace-tab" type="button" data-workspace="face"><span>05</span> Face Studio</button>
-      <button class="workspace-tab" type="button" data-workspace="objects"><span>06</span> Object Studio</button>
-      <button class="workspace-tab" type="button" data-workspace="vfx"><span>07</span> VFX Studio</button>
-      <button class="workspace-tab" type="button" data-workspace="camera"><span>08</span> Camera Studio</button>
-      <button class="workspace-tab" type="button" data-workspace="multi"><span>09</span> Multi-Character</button>
-      <button class="workspace-tab" type="button" data-workspace="export"><span>10</span> Export Center</button>
+      <button class="workspace-tab active" type="button" data-workspace="live"><span>01</span> Camera Capture</button>
+      <button class="workspace-tab" type="button" data-workspace="motion"><span>02</span> Animate Character</button>
+      <button class="workspace-tab" type="button" data-workspace="transfer"><span>03</span> Retarget Motion</button>
+      
     </nav>
     <div class="workspace">
       <aside class="tool-panel left-panel">
@@ -194,6 +188,10 @@
           <div class="viewport-loading" id="viewportLoading"><span class="loading-orbit"></span><strong>Preparing 3D viewport</strong><small>Loading the animation workspace…</small></div>
           <div class="viewport-drop-hint" id="viewportDropHint" hidden><span>＋</span><strong>Drop your character model</strong><small>GLB or FBX file</small></div>
           <div class="viewport-toast" id="viewportToast" role="status" aria-live="polite"></div>
+          <div class="capture-camera-pip" id="captureCameraPip" hidden>
+            <div class="capture-pip-heading"><span class="capture-live-dot"></span><strong>LIVE MOTION SOURCE</strong><span id="capturePoseState">CAMERA OFF</span></div>
+            <div class="capture-pip-media"><video id="captureVideo" autoplay muted playsinline></video><canvas id="captureOverlay"></canvas></div>
+          </div>
         </section>
 
         <section class="transport-panel">
