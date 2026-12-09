@@ -1,11 +1,13 @@
 const MODEL_FILES = Object.freeze({
-  "4k.gltf": {
+  "4k.glb": {
     id: "1w1xKOd8qud9RBYVaXUosJwYTzIuU77jQ",
-    filename: "lowpoly_anime_character_4k.gltf"
+    filename: "lowpoly_anime_character_4k.glb",
+    contentType: "model/gltf-binary"
   },
   "1k.gltf": {
     id: "1bCI_O28k647zpNqOzMHAUI6cszADEdWm",
-    filename: "lowpoly_anime_character_1k.gltf"
+    filename: "lowpoly_anime_character_1k.gltf",
+    contentType: "model/gltf+json; charset=utf-8"
   }
 });
 
@@ -74,7 +76,7 @@ export default {
         }
 
         const headers = new Headers(corsHeaders);
-        headers.set("Content-Type", "model/gltf+json; charset=utf-8");
+        headers.set("Content-Type", model.contentType);
         headers.set(
           "Content-Disposition",
           (url.searchParams.get("download") === "1" ? "attachment" : "inline") +
