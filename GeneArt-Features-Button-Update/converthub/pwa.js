@@ -3,6 +3,7 @@
   let deferredInstallPrompt = null;
   const scriptUrl = document.currentScript?.src || new URL('pwa.js', location.href).href;
 
+  // Capture this event immediately: browsers dispatch it only once per page load.
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     deferredInstallPrompt = event;
@@ -64,7 +65,9 @@
     }
   }
 
-  if (document.readyState === 'loading') {
+  // Converter workspaces create their header on DOMContentLoaded. A deferred
+  // script runs while readyState is "interactive", before that event fires.
+  if (!document.getElementById('installAppButton')) {
     document.addEventListener('DOMContentLoaded', initialiseInstallExperience, { once: true });
   } else {
     initialiseInstallExperience();
