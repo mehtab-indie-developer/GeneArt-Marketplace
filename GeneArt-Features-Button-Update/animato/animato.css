@@ -809,3 +809,16 @@ button[hidden],section[hidden]{display:none!important}
   .workspace-sidebar{padding:12px}
   .mode-map-row{grid-template-columns:minmax(0,1fr) 116px}
 }
+
+
+/* SOURCE / TARGET COMPARE + PRO CONTROL GRIDS */
+.viewport-role-labels{position:absolute;left:18%;right:18%;top:0;display:flex;justify-content:space-between;gap:16px;pointer-events:none}
+.viewport-role-labels[hidden]{display:none}
+.viewport-role-labels span{padding:6px 9px;border:1px solid rgba(223,181,123,.35);border-radius:3px;background:rgba(30,31,34,.78);color:#f2d3a7;font-size:8px;font-weight:850;letter-spacing:.14em;backdrop-filter:blur(8px)}
+.viewport-frame.is-transfer-comparison .viewport-top-hud .hud-pill{border-color:rgba(223,181,123,.35)}
+.mode-transform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0;padding:10px;border:1px solid #44474d;border-radius:4px;background:#303238}
+.mode-transform-grid>span{grid-column:1/-1;margin-top:2px;color:#d9b17c;font-size:8px;font-weight:850;letter-spacing:.12em}
+.mode-transform-grid label{display:flex;flex-direction:column;gap:4px;color:#aeb2b9;font-size:8px;font-weight:750}
+.mode-transform-grid input{width:100%;min-width:0;height:29px;padding:4px 5px;border:1px solid #555960;border-radius:3px;background:#222428;color:#f1f1f2;font-size:9px}
+.mode-transform-grid input:focus{outline:1px solid #d29a56;border-color:#d29a56}
+@media(max-width:420px){.viewport-role-labels{left:10%;right:10%}.viewport-role-labels span{font-size:6px;padding:5px}}
