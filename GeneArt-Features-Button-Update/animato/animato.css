@@ -1118,3 +1118,46 @@ html,body{width:100%;height:100%;min-height:0;overflow:hidden}
   .studio-shell.viewport-maximized .workspace{height:calc(100dvh - 108px);min-height:500px}
   .studio-shell.viewport-maximized .stage-column{height:100%;min-height:0}
 }
+
+/* Animato standalone app install controls — use the existing Animato artwork as its app identity */
+.install-app-button{
+  min-height:34px;
+  padding:0 13px;
+  border:1px solid #a97942!important;
+  border-radius:5px;
+  background:linear-gradient(135deg,#513a23,#30271f)!important;
+  color:#ffe1b8!important;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.025em;
+  white-space:nowrap;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.16);
+  cursor:pointer;
+}
+.install-app-button:hover{
+  background:linear-gradient(135deg,#674a2b,#3a2c1f)!important;
+  border-color:#e0ad69!important;
+}
+.install-app-button:disabled{opacity:.55;cursor:wait}
+.install-app-button[hidden]{display:none!important}
+.install-help{
+  position:fixed;
+  z-index:10050;
+  top:66px;
+  right:18px;
+  max-width:min(460px,calc(100vw - 36px));
+  margin:0;
+  padding:13px 16px;
+  border:1px solid #765b39;
+  border-radius:6px;
+  background:rgba(27,28,31,.98);
+  color:#f2d4ab;
+  box-shadow:0 16px 44px rgba(0,0,0,.4);
+  font-size:12px;
+  line-height:1.55;
+}
+.install-help[hidden]{display:none!important}
+@media(max-width:700px){
+  .install-app-button{min-height:31px;padding:0 9px;font-size:9px}
+  .install-help{top:58px;right:9px;max-width:calc(100vw - 18px);font-size:11px}
+}
