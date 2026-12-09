@@ -63,3 +63,45 @@
  }
  .tool-top .hub-brand{gap:8px}
 }
+
+/* Persistent home navigation in every converter workspace. */
+.tool-top{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(8,13,25,.94);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.hub-home-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:38px;
+  border-color:#6bbde7;
+  background:linear-gradient(120deg,#183854,#13223a);
+  color:#d8f2ff;
+  box-shadow:0 5px 17px #2b91c522;
+}
+.hub-home-button span{
+  font-size:17px;
+  line-height:1;
+}
+.hub-home-button:hover{
+  border-color:#a5e4ff;
+  background:linear-gradient(120deg,#214f70,#1b3151);
+}
+.install-app-button.is-install-target{
+  outline:2px solid #9feaff;
+  outline-offset:3px;
+  box-shadow:0 0 0 6px #75d9ff1c,0 8px 24px #3484b545;
+  animation:install-target-pulse 1.8s ease-in-out infinite;
+}
+@keyframes install-target-pulse{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.18)}
+}
+@media(prefers-reduced-motion:reduce){
+  .install-app-button.is-install-target{animation:none}
+}
