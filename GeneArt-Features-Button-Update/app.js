@@ -1282,18 +1282,25 @@ function showFeatures() {
           <h3>${escapeHTML(item.name)}</h3>
           <p>${escapeHTML(item.detail)}</p>
         </div>
-        <span class="feature-app-status"><i></i> NOT CONNECTED YET</span>
+        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : 'NOT CONNECTED YET'}</span>
       </header>
 
-      <section class="feature-app-preview-section" aria-label="Tool preview image spaces">
+      <section class="feature-app-preview-section" aria-label="Application screenshots">
         <div class="feature-app-section-heading">
           <div>
             <span>01 / TOOL PREVIEWS</span>
             <h4>Application screenshots</h4>
-            <p>These spaces are reserved for real screenshots from the tools we build.</p>
+            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>NO PREVIEW IMAGES ADDED</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
+        ${item.id === 'converthub' ? `
+        <div class="feature-app-preview-grid feature-app-preview-grid-live">
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/converthub-home.webp" alt="ConvertHub workspace screenshot showing all ten conversion studios" loading="lazy" decoding="async">
+            <figcaption><strong>ConvertHub workspace</strong><span>10 conversion studios</span></figcaption>
+          </figure>
+        </div>` : `
         <div class="feature-app-preview-grid">
           <div class="feature-app-preview-slot">
             <span class="feature-app-preview-index">PREVIEW 01</span>
@@ -1313,7 +1320,7 @@ function showFeatures() {
             <strong>Tool image space</strong>
             <small>Real screenshot to be added</small>
           </div>
-        </div>
+        </div>`}
       </section>
 
       <section class="feature-app-bottom">
@@ -1326,7 +1333,7 @@ function showFeatures() {
         <div class="feature-app-actions">
           ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
           <button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>
-          <small>${item.id === 'converthub' ? 'Open the ConvertHub interface preview. Conversion engines are not connected yet.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
+          <small>${item.id === 'converthub' ? 'Open the ConvertHub workspace. Some formats depend on browser codec support and cached libraries.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
         </div>
       </section>
     </section>`;
