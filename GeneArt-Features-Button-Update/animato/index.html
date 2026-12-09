@@ -17,7 +17,7 @@
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261209-unreal-bundle-01"></script>
+  <script type="module" src="animato.js?v=20261209-unreal-bundle-02"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -85,6 +85,10 @@
             <div class="package-model-row">
               <select id="packageModelSelect" aria-label="Choose the main model from this package"></select>
               <button id="loadPackageModel" type="button">Load Model</button>
+            </div>
+            <div class="package-animation-row">
+              <button id="importPackageAnimations" type="button" disabled>＋ Import animation FBX files</button>
+              <small id="packageAnimationStatus">Load the main character first to find companion animation files.</small>
             </div>
           </section>
           <div class="model-current">
