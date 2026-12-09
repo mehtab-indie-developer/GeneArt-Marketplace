@@ -1290,9 +1290,9 @@ function showFeatures() {
           <div>
             <span>01 / TOOL PREVIEWS</span>
             <h4>Application screenshots</h4>
-            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
+            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'animato' ? 'Open the interactive workspace to test a live sample character, motion controls and timeline.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : 'PREVIEW IMAGES COMING SOON'}</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'animato' ? 'INTERACTIVE EXAMPLE WORKSPACE' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
         ${item.id === 'converthub' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
@@ -1328,7 +1328,7 @@ function showFeatures() {
           <span>02 / INFORMATION</span>
           <h4>About ${escapeHTML(item.name)}</h4>
           <p>${escapeHTML(item.detail)}</p>
-          <small>Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.</small>
+          <small>${item.id === 'animato' ? 'This interactive example uses a built-in sample rig. Imported models currently play compatible animation clips already embedded in their GLB or FBX file; universal motion retargeting is not included yet.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
         </div>
         <div class="feature-app-actions">
           ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'animato' ? '<button class="feature-app-use" type="button" data-launch-animato>Open Studio <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
