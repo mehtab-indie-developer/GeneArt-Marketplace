@@ -1500,16 +1500,30 @@ function showFeatures() {
         <div class="feature-app-section-heading">
           <div>
             <span>01 / TOOL PREVIEWS</span>
-            <h4>Application screenshots</h4>
-            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'animato' ? 'Open the interactive workspace to test a live sample character, motion controls and timeline.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
+            <h4>${item.id === 'animato' ? 'Animato workflow previews' : 'Application screenshots'}</h4>
+            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'animato' ? 'Explore three interface previews for Animato’s main character-animation workflows.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'animato' ? 'INTERACTIVE EXAMPLE WORKSPACE' : 'PREVIEW IMAGES COMING SOON'}</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'animato' ? '3 WORKFLOW PREVIEWS' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
         ${item.id === 'converthub' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
           <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/converthub-home.webp" alt="ConvertHub workspace screenshot showing all ten conversion studios" loading="lazy" decoding="async">
+            <img src="assets/features/screenshots/converthub-home.webp" alt="ConvertHub workspace preview showing its conversion studios" loading="lazy" decoding="async">
             <figcaption><strong>ConvertHub workspace</strong><span>10 conversion studios</span></figcaption>
+          </figure>
+        </div>` : item.id === 'animato' ? `
+        <div class="feature-app-preview-grid feature-app-preview-grid-animato">
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/animato-camera-capture.svg" alt="Animato Camera Capture workflow preview showing live pose tracking and capture controls" loading="lazy" decoding="async">
+            <figcaption><strong>01 · Camera Capture</strong><span>Live pose tracking and motion recording</span></figcaption>
+          </figure>
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/animato-animate-character.svg" alt="Animato Animate Character workflow preview showing a rigged character, animation clips and timeline" loading="lazy" decoding="async">
+            <figcaption><strong>02 · Animate Character</strong><span>Apply clips and preview character motion</span></figcaption>
+          </figure>
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/animato-retarget-motion.svg" alt="Animato Retarget Motion workflow preview showing source and target rigs with bone mapping" loading="lazy" decoding="async">
+            <figcaption><strong>03 · Retarget Motion</strong><span>Map source animation onto a target rig</span></figcaption>
           </figure>
         </div>` : `
         <div class="feature-app-preview-grid">
@@ -1539,7 +1553,7 @@ function showFeatures() {
           <span>02 / INFORMATION</span>
           <h4>About ${escapeHTML(item.name)}</h4>
           <p>${escapeHTML(item.detail)}</p>
-          <small>${item.id === 'animato' ? 'This interactive example uses a built-in sample rig. Imported models currently play compatible animation clips already embedded in their GLB or FBX file; universal motion retargeting is not included yet.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
+          <small>${item.id === 'animato' ? 'Animato is organized around camera-based pose capture for supported arm and leg bones, playing animation clips on an imported rig, and transferring compatible motion through source-to-target bone mapping. Different skeleton structures may need manual mapping and pose correction.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
         </div>
         <div class="feature-app-actions">
           ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'animato' ? '<button class="feature-app-use" type="button" data-launch-animato>Open Studio <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
@@ -1570,7 +1584,7 @@ function showFeatures() {
     <div id="featureAppDetail"></div>
     <div class="features-popup-foot">
       <span>GENEART / FEATURE APPLICATIONS</span>
-      <span>REAL TOOL PREVIEWS WILL BE ADDED AS EACH APP IS BUILT</span>
+      <span>${selected.id === 'animato' ? 'ANIMATO / THREE WORKFLOW UI PREVIEWS' : 'REAL TOOL PREVIEWS WILL BE ADDED AS EACH APP IS BUILT'}</span>
     </div>
   </div>`);
 
