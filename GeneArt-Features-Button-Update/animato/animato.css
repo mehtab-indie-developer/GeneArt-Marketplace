@@ -822,3 +822,16 @@ button[hidden],section[hidden]{display:none!important}
 .mode-transform-grid input{width:100%;min-width:0;height:29px;padding:4px 5px;border:1px solid #555960;border-radius:3px;background:#222428;color:#f1f1f2;font-size:9px}
 .mode-transform-grid input:focus{outline:1px solid #d29a56;border-color:#d29a56}
 @media(max-width:420px){.viewport-role-labels{left:10%;right:10%}.viewport-role-labels span{font-size:6px;padding:5px}}
+
+
+/* EMBEDDED CLIP PICKER + COMPLETE RIG LISTS */
+.imported-clips-panel{margin-top:12px;padding:11px;border:1px solid #4b4e54;border-radius:4px;background:linear-gradient(145deg,#35383e,#2e3035)}
+.imported-clips-panel[hidden]{display:none}
+.imported-clips-panel select{width:100%;height:33px;padding:5px 8px;border:1px solid #555960;border-radius:3px;background:#222428;color:#ececef;font-size:9px}
+.imported-clips-panel .section-heading-row{margin-bottom:7px}
+.imported-clips-panel .mode-actions{display:grid;grid-template-columns:1fr 1fr}
+.imported-clips-panel .mode-button{min-width:0;padding-inline:7px}
+#transferMapList{max-height:440px;overflow:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#5b5f67 #282a2f}
+#transferMapList::-webkit-scrollbar{width:6px}
+#transferMapList::-webkit-scrollbar-thumb{background:#555960;border-radius:6px}
+#faceMorphList{max-height:390px;overflow:auto}
