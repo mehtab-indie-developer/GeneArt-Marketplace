@@ -9,11 +9,11 @@
 const CATEGORIES = [
   { name: 'Textures & Materials', image: 'assets/categories/textures-materials.webp', mark: 'TX' },
   { name: '3D Models', image: 'assets/categories/3d-models.webp', mark: '3D' },
+  { name: 'Audio', image: 'assets/categories/sound.webp', mark: 'AU' },
   { name: 'VRoid / VRM', image: 'assets/categories/vroid-vrm.webp', mark: 'VR' },
   { name: 'Apps & Games', image: 'assets/categories/apps-games.webp', mark: 'GM' },
   { name: 'Tools', image: 'assets/categories/tools.webp', mark: 'TL' },
   { name: 'Art', image: 'assets/categories/art.webp', mark: 'AR' },
-  { name: 'Audio', image: 'assets/categories/sound.webp', mark: 'AU' },
   { name: 'VFX', image: 'assets/categories/vfx.webp', mark: 'FX' },
   { name: 'Animation', image: 'assets/categories/animation.webp', mark: 'AM' },
   { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' },
