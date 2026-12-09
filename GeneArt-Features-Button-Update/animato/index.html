@@ -8,7 +8,7 @@
   <title>Animato Studio — GeneArt</title>
   <link rel="icon" type="image/webp" href="../assets/branding/geneart-logo.webp">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="animato.css?v=20261209-pro-editor-01">
+  <link rel="stylesheet" href="animato.css?v=20261209-viewport-fix-01">
   <script type="importmap">
     {
       "imports": {
@@ -17,7 +17,7 @@
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261209-pro-editor-01"></script>
+  <script type="module" src="animato.js?v=20261209-viewport-fix-01"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -166,6 +166,8 @@
             <button class="icon-tool active" id="gridToggle" type="button" aria-pressed="true" title="Toggle floor grid">▦</button>
             <button class="icon-tool active" id="fxToggle" type="button" aria-pressed="true" title="Toggle scene effects">✧</button>
             <button class="icon-tool" id="wireToggle" type="button" aria-pressed="false" title="Toggle wireframe">◈</button>
+            <span class="toolbar-separator"></span>
+            <button class="view-tool maximize-viewport-button" id="maximizeViewport" type="button" aria-pressed="false" title="Expand the 3D viewport">⛶ Expand Viewport</button>
           </div>
         </div>
 
