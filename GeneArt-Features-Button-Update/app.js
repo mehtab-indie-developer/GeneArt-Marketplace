@@ -1332,8 +1332,8 @@ function showFeatures() {
         </div>
         <div class="feature-app-actions">
           ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
-          <button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>
-          <small>${item.id === 'converthub' ? 'Open the ConvertHub workspace. Some formats depend on browser codec support and cached libraries.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
+          ${item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Download App <span aria-hidden="true">↓</span></button>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>'}
+          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
         </div>
       </section>
     </section>`;
@@ -1526,6 +1526,12 @@ function initHeroShowcase() {
 
 function initEvents() {
   document.addEventListener('click', event => {
+    const installConvertHub = event.target.closest?.('[data-launch-converthub-install]');
+    if (installConvertHub) {
+      event.preventDefault();
+      window.location.href = 'converthub/index.html?install=1#install';
+      return;
+    }
     const launchConvertHub = event.target.closest?.('[data-launch-converthub]');
     if (!launchConvertHub) return;
     event.preventDefault();
