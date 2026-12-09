@@ -43,17 +43,15 @@ const ASSETS = [
     type: '3d',
     price: 'Free',
     image: 'assets/previews/sentinel-character.svg',
-    modelViewer: 'usdz',
-    modelViewerUrl: 'assets/LowPoly_Anime_Character_CyberStyle.usdz',
+    modelViewer: 'drive-gltf',
+    modelViewerUrl: 'assets/3dmodel/scene.gltf',
     modelResolutions: [
-      { label: 'USDZ · 4K', size: '4K USDZ', url: 'assets/LowPoly_Anime_Character_CyberStyle.usdz', filename: 'LowPoly_Anime_Character_CyberStyle.usdz', default: true },
-      { label: 'GLB · 4K', size: '4K GLB', url: '/model-proxy/4k.glb?download=1', filename: 'lowpoly_anime_character_4k.glb' },
-      { label: 'glTF · 1K', size: '1K glTF', url: '/model-proxy/1k.gltf?download=1', filename: 'lowpoly_anime_character_1k.gltf' }
+      { label: 'USDZ · 4K', size: '4K USDZ', url: 'assets/LowPoly_Anime_Character_CyberStyle.usdz', filename: 'LowPoly_Anime_Character_CyberStyle.usdz', default: true }
     ],
     subcategories: ['Characters'],
-    description: 'Low-poly anime-inspired cyberstyle character model. Preview the local high-resolution USDZ model directly in the GeneArt Object Chamber, or download the USDZ, GLB and glTF versions.',
-    format: '3D model · USDZ 4K / GLB 4K / glTF 1K',
-    fileSize: 'USDZ preview included · other resolution variants available',
+    description: 'Low-poly anime-inspired cyberstyle character. The live GeneArt Object Chamber preview uses the uploaded glTF scene, external geometry and seven texture maps, with Idle and Walk animation clips. Download the standalone USDZ version.',
+    format: 'glTF 2.0 preview · USDZ 4K download',
+    fileSize: 'glTF scene + scene.bin + 7 texture maps; standalone USDZ download available',
     compatibility: 'Blender · Unreal Engine · Unity',
     platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }],
     license: 'CC BY 4.0',
@@ -950,8 +948,8 @@ function show3DModelAsset(asset) {
     '<div class="ga-model-detail-page">' +
       '<header class="ga-model-header">' +
         '<a class="ga-model-exit" href="./index.html#top" aria-label="Return to GeneArt home">× <span>BACK TO HOME</span></a>' +
-        '<div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><p>Interactive 3D model · High-resolution 4K preview</p></div>' +
-        '<div class="ga-model-header-badges"><span class="ga-model-badge">USDZ / GLB / glTF</span><span class="ga-model-badge">4K VIEW</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
+        '<div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><p>Interactive animated 3D model · glTF scene with material textures</p></div>' +
+        '<div class="ga-model-header-badges"><span class="ga-model-badge">glTF 2.0 / ANIMATED</span><span class="ga-model-badge">USDZ DOWNLOAD</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
       '</header>' +
       '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE 3D MODEL</span><span data-ga-model-status>LOADING 4K MODEL</span></div>' +
         '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage data-background="dark"><canvas data-ga-model-canvas aria-label="Interactive 3D character model"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GENEART-3D</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> LOADING HIGH-RESOLUTION MODEL…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>' +
@@ -1145,7 +1143,7 @@ function init3DModelViewer(asset) {
         loader.load(asset.modelViewerUrl, resolve, event => {
           if (event && event.total && loading) {
             const percent = Math.max(0, Math.min(99, Math.round((event.loaded / event.total) * 100)));
-            loading.textContent = 'LOADING ' + (isUSDZModel ? 'USDZ' : '4K GLB') + '… ' + percent + '%';
+            loading.textContent = 'LOADING ' + (isUSDZModel ? 'USDZ' : 'glTF') + '… ' + percent + '%';
           }
         }, reject);
       });
@@ -1212,12 +1210,13 @@ function init3DModelViewer(asset) {
       const triangleLabel = page.querySelector('[data-ga-model-triangles]');
       if (triangleLabel) triangleLabel.textContent = triangleCount.toLocaleString() + ' triangles · ' + meshCount + ' meshes';
       const animationLabel = page.querySelector('[data-ga-model-animation-count]');
-      if (animationLabel) animationLabel.textContent = modelAnimations && modelAnimations.length ? modelAnimations.length + ' clips · playing' : 'No clips';
+      if (animationLabel) animationLabel.textContent = modelAnimations && modelAnimations.length ? modelAnimations.length + ' clips · ' + ((modelAnimations.find(clip => /idle/i.test(clip.name)) || modelAnimations[0]).name.replace(/^.*[|]/, '') + ' playing') : 'No clips';
       const textureLabel = page.querySelector('[data-ga-model-texture-count]');
-      if (textureLabel) textureLabel.textContent = textureSet.size + ' embedded textures';
+      if (textureLabel) textureLabel.textContent = textureSet.size + ' textures loaded';
       if (modelAnimations && modelAnimations.length) {
         mixer = new THREE.AnimationMixer(modelScene);
-        modelAnimations.forEach(clip => mixer.clipAction(clip).play());
+        const preferredAnimation = modelAnimations.find(clip => /idle/i.test(clip.name)) || modelAnimations[0];
+        if (preferredAnimation) mixer.clipAction(preferredAnimation).play();
         clock = new THREE.Clock();
       }
 
@@ -1229,7 +1228,7 @@ function init3DModelViewer(asset) {
         window.addEventListener('resize', resize, { passive: true });
       }
       if (loading) loading.classList.add('is-hidden');
-      if (status) status.textContent = isUSDZModel ? 'USDZ MODEL READY' : '4K MODEL READY';
+      if (status) status.textContent = isUSDZModel ? 'USDZ MODEL READY' : 'glTF MODEL READY';
       animate();
     } catch (error) {
       console.error('GeneArt 3D model load failed:', error);
