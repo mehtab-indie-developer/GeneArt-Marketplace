@@ -1225,7 +1225,8 @@ function init3DModelViewer(asset) {
     } catch (error) {
       console.error('GeneArt 3D model load failed:', error);
       if (loading) {
-        loading.textContent = 'MODEL LOAD FAILED · CHECK DRIVE SHARING AND ANY COMPANION .BIN / TEXTURE FILES';
+        const reason = error && error.message ? error.message : String(error || 'Unknown error');
+        loading.textContent = 'MODEL LOAD FAILED · ' + reason.slice(0, 190);
         loading.classList.add('is-error');
       }
       if (status) status.textContent = 'MODEL LOAD FAILED';
