@@ -47,7 +47,10 @@ const ASSETS = [
     modelViewerUrl: 'assets/3dmodel/scene.gltf',
     fallbackModelViewerUrl: 'assets/LowPoly_Anime_Character_CyberStyle.usdz',
     modelResolutions: [
-      { label: 'USDZ · 4K', size: '4K USDZ', url: 'assets/LowPoly_Anime_Character_CyberStyle.usdz', filename: 'LowPoly_Anime_Character_CyberStyle.usdz', default: true }
+      { label: 'FBX', size: 'FBX folder', url: 'https://drive.google.com/drive/folders/1B9kaOC5ffL6xNzX6CqXCN03RLlhGeM-w?usp=drive_link', folder: true },
+      { label: 'GLB', size: 'GLB folder', url: 'https://drive.google.com/drive/folders/1GdeinuFvnjYujsdIQJ6nOunaXdd9Ew3E?usp=drive_link', folder: true },
+      { label: 'glTF', size: 'glTF folder', url: 'https://drive.google.com/drive/folders/1nyoN4bsQk9BjDkG3hi9oyJ_Y9peT0T2N?usp=drive_link', folder: true, default: true },
+      { label: 'USDZ', size: 'USDZ folder', url: 'https://drive.google.com/drive/folders/1tLgac0IE1k6QySlPkBCJF5-aJ_MgfVDZ?usp=drive_link', folder: true }
     ],
     subcategories: ['Characters'],
     description: 'Low-poly anime-inspired cyberstyle character. The live GeneArt Object Chamber preview uses the uploaded glTF scene, external geometry and seven texture maps, with Idle and Walk animation clips. Download the standalone USDZ version.',
@@ -423,7 +426,7 @@ function modelCardPreviewMarkup(asset) {
   return '<div class="ga-model-card-art ga-model-card-live" aria-label="Live 3D model preview">' +
     '<model-viewer class="ga-model-card-viewer" data-ga-model-card-viewer data-model-id="' + escapeHTML(asset.id) + '"' +
       ' src="' + escapeHTML(asset.modelViewerUrl) + '" alt="' + escapeHTML(asset.name) + '"' +
-      ' loading="lazy" reveal="auto" auto-rotate rotation-per-second="18deg" shadow-intensity="1"' +
+      ' loading="eager" reveal="auto" auto-rotate rotation-per-second="22deg" shadow-intensity="1"' +
       ' exposure="1.08" camera-orbit="0deg 75deg auto" interaction-prompt="none"></model-viewer>' +
     '<div class="ga-model-card-loading" data-ga-model-card-loading>LOADING CHARACTER PREVIEW</div>' +
     '<small>3D MODEL / OPEN VIEWER</small></div>';
@@ -1036,23 +1039,23 @@ function show3DModelAsset(asset) {
   ).join('');
   const resolutions = Array.isArray(asset.modelResolutions) ? asset.modelResolutions : [];
   const optionsMarkup = resolutions.map(item =>
-    '<option value="' + escapeHTML(item.label) + '"' + ((item.default || item.label === '4K') ? ' selected' : '') + '>' +
-    escapeHTML(item.label) + ' · Direct download</option>'
+    '<option value="' + escapeHTML(item.label) + '"' + (item.default ? ' selected' : '') + '>' +
+    escapeHTML(item.label) + ' · Google Drive folder</option>'
   ).join('');
   openModal(
     '<div class="ga-model-detail-page">' +
       '<header class="ga-model-header">' +
         '<a class="ga-model-exit" href="./index.html#top" aria-label="Return to GeneArt home">× <span>BACK TO HOME</span></a>' +
         '<div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><p>Interactive animated 3D model · glTF scene with material textures</p></div>' +
-        '<div class="ga-model-header-badges"><span class="ga-model-badge">glTF 2.0 / ANIMATED</span><span class="ga-model-badge">USDZ DOWNLOAD</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
+        '<div class="ga-model-header-badges"><span class="ga-model-badge">glTF 2.0 / ANIMATED</span><span class="ga-model-badge">FBX · GLB · glTF · USDZ</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
       '</header>' +
       '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE 3D MODEL</span><span data-ga-model-status>LOADING glTF CHARACTER</span></div>' +
         '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage data-background="dark"><canvas data-ga-model-canvas aria-label="Interactive 3D character model"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GENEART-3D</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> LOADING HIGH-RESOLUTION MODEL…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>' +
         '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>' +
         '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>' +
       '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">' + modeMarkup + '</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original imported model materials and textures</small></div></section>' +
-      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>glTF 2.0 · USDZ download</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
-      '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose model resolution</strong><small>Downloads the selected file directly. The Google Drive preview page is not opened.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ DOWNLOAD USDZ</button></div></div></section>' +
+      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>FBX · GLB · glTF · USDZ</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
+      '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose download format</strong><small>Opens the selected format folder in Google Drive. Choose the model file there and press Download.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ OPEN glTF FOLDER</button></div></div></section>' +
       '<footer class="ga-model-footer"><span>GENEART / OBJECT CHAMBER</span><span>INSPECT · ROTATE · EXAMINE</span></footer>' +
     '</div>'
   );
@@ -1236,7 +1239,35 @@ function init3DModelViewer(asset) {
   canvas.replaceWith(modelViewer);
   viewer = modelViewer;
 
+  const updateFormatButton = () => {
+    const select = page.querySelector('[data-ga-model-format]');
+    const button = page.querySelector('[data-ga-model-download]');
+    const selected = (asset.modelResolutions || []).find(item => item.label === (select && select.value));
+    if (button) button.textContent = '↓ OPEN ' + ((selected && selected.label) || 'MODEL') + ' FOLDER';
+  };
+  const formatSelect = page.querySelector('[data-ga-model-format]');
+  if (formatSelect) formatSelect.addEventListener('change', updateFormatButton);
+  updateFormatButton();
+
   page.addEventListener('click', event => {
+    const downloadButton = event.target.closest('[data-ga-model-download]');
+    if (downloadButton) {
+      const select = page.querySelector('[data-ga-model-format]');
+      const selected = (asset.modelResolutions || []).find(item => item.label === (select && select.value));
+      if (!selected || !selected.url) {
+        showToast('That model format is not available yet.');
+        return;
+      }
+      const opened = window.open(selected.url, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        const link = document.createElement('a');
+        link.href = selected.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.click();
+      }
+      return;
+    }
     const backgroundButton = event.target.closest('[data-ga-model-background]');
     if (backgroundButton) {
       setBackground(backgroundButton.dataset.gaModelBackground);
