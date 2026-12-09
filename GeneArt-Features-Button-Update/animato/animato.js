@@ -266,6 +266,7 @@ const downloadBlob = (blob, filename) => {
     let motionFilter = "all";
     let sceneVisibleFX = true;
     let viewportTimer = null;
+    const cameraCapture = {stream:null,landmarker:null,raf:0,lastLandmarks:null,calibration:null,recording:false,startedAt:0,lastSampleAt:0,frames:[],targets:[]};
     const clock = new THREE.Clock();
     const pressedKeys = new Set();
 
@@ -1054,9 +1055,7 @@ const downloadBlob = (blob, filename) => {
     const propertyHost = $("#propertyContent");
     const defaultPropertyMarkup = propertyHost.innerHTML;
     const modeNames = {
-      live:"Live Animator", motion:"Motion Studio", transfer:"Retarget & Transfer",
-      rig:"Rig & Skeleton", face:"Face Studio", objects:"Object Studio",
-      vfx:"VFX Studio", camera:"Camera Studio", multi:"Multi-Character", export:"Export Center"
+      live:"Camera Capture", motion:"Animate Character", transfer:"Retarget Motion"
     };
     const safeText = value => String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     const collectBones = root => {
@@ -1106,118 +1105,79 @@ const downloadBlob = (blob, filename) => {
       const mode=activeWorkspace;
       $("#leftPanelTitle").textContent=modeNames[mode]||modeNames.live;
       const descriptions={
-        live:"Play ready-made actions and control your character in real time.",
-        motion:"Compose a performance from clips and tune timing on the timeline.",
-        transfer:"Bring in a source animation, map its skeleton and apply motion to a target.",
-        rig:"Inspect the hierarchy, select bones and edit transforms or copy animation tracks.",
-        face:"Adjust facial morph targets and apply expression presets.",
-        objects:"Load props and attach them to character bones.",
-        vfx:"Tune viewport particles, accent lighting and preview effects.",
-        camera:"Frame the character, tune the lens and save reusable views.",
-        multi:"Stage a second character and preview a two-actor scene.",
-        export:"Export the character, capture the viewport or save project settings."
+        live:"Capture body movement from your camera and turn it into a character animation clip.",
+        motion:"Apply existing animation clips to your imported rigged character and preview them on the timeline.",
+        transfer:"Import another animated character, map its skeleton and retarget its motion to your character."
       };
       const contextTitle=$("#workspaceContextTitle");
       const contextDescription=$("#workspaceContextDescription");
       const contextStatus=$("#workspaceContextStatus");
       if(contextTitle)contextTitle.textContent=(modeNames[mode]||modeNames.live).toUpperCase();
       if(contextDescription)contextDescription.textContent=descriptions[mode]||descriptions.live;
-      if(contextStatus)contextStatus.textContent=uploadedModel?"CHARACTER LOADED":"SAMPLE PREVIEW";
-      $("#motion-library").hidden=!["live","motion"].includes(mode);
-      $("#sequence-section").hidden=!["live","motion"].includes(mode);
-      modeSidebar.hidden=mode==="live";
-      if(mode==="live"){
-        propertyHost.innerHTML=defaultPropertyMarkup;
-        $$("#propertyContent .property-section").forEach(section=>section.hidden=false);
-        return;
-      }
-      const sidebar={
+      if(contextStatus)contextStatus.textContent=uploadedModel?"RIGGED CHARACTER LOADED":"IMPORT A RIGGED CHARACTER";
+      $("#motion-library").hidden=mode!=="motion";
+      $("#sequence-section").hidden=mode!=="motion";
+      modeSidebar.hidden=false;
+      const left={
+        live:
+          '<div class="feature-kicker">01 / REAL-TIME CAPTURE</div>'+
+          '<h2 class="feature-heading">Camera motion capture</h2>'+
+          '<p class="feature-subheading">Track your body movement live, calibrate your starting pose and record it as an animation for the active rig.</p>'+
+          '<div class="capture-status-card"><strong id="captureStatusTitle">Camera is off</strong><span id="captureStatusText">Import a rigged character, enable your camera and stand fully in frame.</span></div>'+
+          '<div class="capture-control-stack">'+
+            '<button class="mode-button primary wide" type="button" data-mode-action="start-camera">Enable camera</button>'+
+            '<button class="mode-button" type="button" data-mode-action="calibrate-camera">Calibrate pose</button>'+
+            '<button class="mode-button" type="button" data-mode-action="record-camera">● Record motion</button>'+
+            '<button class="mode-button" type="button" data-mode-action="finish-camera">Finish capture</button>'+
+            '<button class="mode-button wide" type="button" data-mode-action="stop-camera">Stop camera</button>'+
+          '</div>'+
+          '<div class="mode-stat-grid"><div class="mode-stat"><strong id="captureBoneCount">0</strong><span>Mapped rig bones</span></div><div class="mode-stat"><strong id="captureFrameCount">0</strong><span>Captured frames</span></div></div>'+
+          '<p class="mode-note">Best results: full body visible, steady camera and even lighting. Capture targets common Mixamo-style arm and leg bone names.</p>',
         motion:
-          '<div class="workspace-panel-title">CLIP SEQUENCER <small>'+sequence.length+' CLIPS</small></div>'+
-          '<div class="mode-stat-grid"><div class="mode-stat"><strong>'+sequence.length+'</strong><span>Sequence clips</span></div><div class="mode-stat"><strong>'+(sequence.length*segmentDuration).toFixed(1)+'s</strong><span>Total duration</span></div></div>'+
-          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="add-current">＋ Add current action</button><button class="mode-button" data-mode-action="play-sequence">▶ Play sequence</button><button class="mode-button danger" data-mode-action="clear-sequence">Clear all</button></div>'+
-          '<label class="mode-field"><span>Duration per action · <b id="segmentDurationValue">'+segmentDuration.toFixed(1)+'s</b></span><input type="range" id="segmentDuration" min=".5" max="8" step=".1" value="'+segmentDuration+'"></label>'+
-          '<p class="mode-note">Choose actions from the Motion Library, add them to the sequence, then play the full performance on the timeline.</p>',
+          '<div class="feature-kicker">02 / CHARACTER ANIMATION</div>'+
+          '<h2 class="feature-heading">Animate your rig</h2>'+
+          '<p class="feature-subheading">Load a rigged character on the left, then choose one of its embedded clips or a matching motion preset below.</p>'+
+          '<div class="capture-status-card"><strong>'+(uploadedModel?"Character rig loaded":"No character loaded")+'</strong><span>'+(uploadedModel?importedClips.length+" animation clip(s) available. Preview a clip or add actions to the timeline.":"Import a rigged GLB or FBX character to begin. The demo character is only a workspace preview.")+'</span></div>'+
+          '<div class="mode-actions"><button class="mode-button primary" type="button" id="playImportedFromEditor" '+(importedClips.length?"":"disabled")+'>▶ Play selected clip</button><button class="mode-button" type="button" id="stopImportedFromEditor" '+(importedClips.length?"":"disabled")+'>■ Stop</button></div>'+
+          '<p class="mode-note">Imported clips play on the active character. Preset actions are mapped by animation name when a compatible clip exists.</p>',
         transfer:
-          '<div class="workspace-panel-title">SOURCE ANIMATION <small>GLB / FBX</small></div>'+
-          '<label class="dropzone" for="transferSourceInput"><span class="upload-symbol">＋</span><strong>Import animation source</strong><small>Animated GLB or FBX file</small></label>'+
+          '<div class="feature-kicker">03 / MOTION RETARGETING</div>'+
+          '<h2 class="feature-heading">Clone motion from another rig</h2>'+
+          '<p class="feature-subheading">Load an animated source character, choose its motion clip, inspect automatic bone matches and apply the result to your character.</p>'+
+          '<label class="dropzone" for="transferSourceInput"><span class="upload-symbol">＋</span><strong>Import source character + animation</strong><small>Animated GLB or FBX</small></label>'+
           '<input id="transferSourceInput" type="file" accept=".glb,.fbx" hidden>'+
-          '<div class="model-current"><span class="model-file-icon">SRC</span><span class="model-current-copy"><strong id="transferSourceName">'+safeText(transferSourceRoot?"Animation source":"No source selected")+'</strong><small id="transferSourceInfo">'+transferSourceClips.length+' animation clip(s)</small></span></div>'+
-          '<label class="mode-field"><span>Source animation clip</span><select id="transferClipSelect">'+transferSourceClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(transferSourceClips.length?"hidden":"selected")+'>No clips found</option></select></label>'+
-          '<div class="mode-actions"><button class="mode-button" data-mode-action="play-source">▶ Preview source</button><button class="mode-button" data-mode-action="stop-source">■ Stop source</button><button class="mode-button primary" data-mode-action="analyze-transfer">Analyze bone mapping</button></div>'+
-          '<p class="mode-note">Target: '+safeText($("#modelName").textContent)+'. Transfer maps compatible bone animation tracks by name. A rigged target model is required.</p>',
-        rig:
-          '<div class="workspace-panel-title">SKELETON HIERARCHY <small id="rigNodeCount">0 BONES</small></div>'+
-          '<label class="mode-field"><span>Find bone / node</span><input id="boneSearch" type="text" placeholder="Search hierarchy…"></label>'+
-          '<div class="mode-list" id="boneList"></div>'+
-          '<div class="mode-actions"><button class="mode-button" data-mode-action="detach-transform">Detach gizmo</button><button class="mode-button" data-mode-action="reset-transform">Reset selected</button></div>'+
-          '<p class="mode-note">Select a node to inspect it. Move, rotate and scale tools are available on the viewport toolbar.</p>',
-        face:
-          '<div class="workspace-panel-title">FACIAL CONTROLS <small>BLENDSHAPES</small></div>'+
-          '<div class="mode-actions"><button class="mode-button" data-mode-action="face-neutral">Neutral</button><button class="mode-button" data-mode-action="face-happy">Happy</button><button class="mode-button" data-mode-action="face-angry">Angry</button><button class="mode-button" data-mode-action="face-surprised">Surprised</button></div>'+
-          '<div id="faceMorphList" class="mode-list" style="margin-top:10px"></div>'+
-          '<p class="mode-note">Requires facial morph targets / blendshapes. Facial bone rigs need mapped controls.</p>',
-        objects:
-          '<div class="workspace-panel-title">OBJECT ATTACHMENTS <small>PROPS</small></div>'+
-          '<label class="dropzone" for="propInput"><span class="upload-symbol">＋</span><strong>Import prop / weapon</strong><small>GLB or FBX object file</small></label><input id="propInput" type="file" accept=".glb,.fbx" hidden>'+
-          '<label class="mode-field"><span>Attach to bone</span><select id="propAnchorSelect">'+(targetBoneOptions()||'<option value="">Character root</option>')+'</select></label>'+
-          '<label class="mode-field"><span>Prop size · <b id="propScaleValue">1.00×</b></span><input type="range" id="propScale" min=".1" max="3" step=".05" value="1"></label>'+
-          '<div class="mode-transform-grid"><span>LOCAL POSITION</span><label>X<input id="propOffsetX" type="number" step=".01" value="0"></label><label>Y<input id="propOffsetY" type="number" step=".01" value="0"></label><label>Z<input id="propOffsetZ" type="number" step=".01" value="0"></label><span>LOCAL ROTATION · DEG</span><label>X<input id="propRotateX" type="number" step="5" value="0"></label><label>Y<input id="propRotateY" type="number" step="5" value="0"></label><label>Z<input id="propRotateZ" type="number" step="5" value="0"></label></div>'+
-          '<div class="mode-actions"><button class="mode-button" data-mode-action="reset-prop-transform">Reset prop offset</button></div>'+
-          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="attach-prop">Attach prop</button><button class="mode-button danger" data-mode-action="remove-prop">Remove prop</button></div>'+
-          '<p class="mode-note" id="propStatus">Import a prop, choose a character bone, and attach it.</p>',
-        vfx:
-          '<div class="workspace-panel-title">LIVE EFFECTS <small>VIEWPORT PREVIEW</small></div>'+
-          '<label class="mode-field"><span><input type="checkbox" id="vfxParticles" checked> Particle field</span></label>'+
-          '<label class="mode-field"><span><input type="checkbox" id="vfxGlow" checked> Accent lighting</span></label>'+
-          '<label class="mode-field"><span>Particle intensity · <b id="vfxIntensityValue">0.43</b></span><input type="range" id="vfxIntensity" min="0" max="1" step=".01" value=".43"></label>'+
-          '<label class="mode-field"><span>Particle scale · <b id="vfxScaleValue">1.00×</b></span><input type="range" id="vfxScale" min=".25" max="3" step=".05" value="1"></label>'+
-          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="vfx-burst">✧ Preview burst</button><button class="mode-button" data-mode-action="vfx-reset">Reset effects</button></div>'+
-          '<p class="mode-note">Controls change the live viewport particles and accent lights.</p>',
-        camera:
-          '<div class="workspace-panel-title">VIEW & CAMERA <small>SHOT CONTROLS</small></div>'+
-          '<div class="mode-actions"><button class="mode-button" data-camera="perspective">Perspective</button><button class="mode-button" data-camera="front">Front</button><button class="mode-button" data-camera="side">Side</button><button class="mode-button" data-camera="top">Top</button></div>'+
-          '<label class="mode-field"><span>Field of view · <b id="cameraFovValue">'+camera.fov+'°</b></span><input type="range" id="cameraFov" min="20" max="90" step="1" value="'+camera.fov+'"></label>'+
-          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="save-camera-a">Save View A</button><button class="mode-button" data-mode-action="load-camera-a">Recall A</button><button class="mode-button" data-mode-action="save-camera-b">Save View B</button><button class="mode-button" data-mode-action="load-camera-b">Recall B</button></div>'+
-          '<p class="mode-note">Orbit with the mouse, scroll to zoom, and save two framing bookmarks.</p>',
-        multi:
-          '<div class="workspace-panel-title">SECOND CHARACTER <small>DUAL ACTOR VIEW</small></div>'+
-          '<label class="dropzone" for="secondModelInput"><span class="upload-symbol">＋</span><strong>Import second character</strong><small>GLB or FBX model</small></label><input id="secondModelInput" type="file" accept=".glb,.fbx" hidden>'+
-          '<label class="mode-field"><span>Actor B animation</span><select id="secondaryClipSelect">'+secondaryClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(secondaryClips.length?"hidden":"selected")+'>No embedded clips</option></select></label>'+
-          '<label class="mode-field"><span>Playback speed · <b id="secondarySpeedValue">1.00×</b></span><input type="range" id="secondarySpeed" min=".25" max="2" step=".05" value="1" '+(secondaryClips.length?"":"disabled")+'></label>'+
-          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="play-secondary" '+(secondaryClips.length?"":"disabled")+'>▶ Play Actor B</button><button class="mode-button" data-mode-action="stop-secondary" '+(secondaryClips.length?"":"disabled")+'>■ Stop</button></div>'+
-          '<div class="mode-actions"><button class="mode-button danger" data-mode-action="remove-secondary">Remove Actor B</button><button class="mode-button" data-mode-action="swap-actors">Swap positions</button></div>'+
-          '<p class="mode-note">'+(secondaryRoot?"Actor B is loaded · "+secondaryClips.length+" animation clip(s).":"Load a second character to stage two actors. The selected embedded clip can be played independently.")+'</p>',
-        export:
-          '<div class="workspace-panel-title">OUTPUT TOOLS <small>LOCAL EXPORT</small></div>'+
-          '<div class="mode-actions"><button class="mode-button primary" data-mode-action="export-glb">Export character GLB</button><button class="mode-button" data-mode-action="export-png">Capture PNG</button><button class="mode-button" data-mode-action="export-video">Record WebM</button><button class="mode-button" data-mode-action="export-json">Save project setup</button></div>'+
-          '<p class="mode-note">GLB packages the selected character and available clips. PNG/WebM capture the viewport. JSON stores project settings; reselect source files when reopening.</p>'
+          '<div class="capture-status-card"><strong id="transferSourceName">'+safeText(transferSourceRoot?transferSourceFileName:"No source character loaded")+'</strong><span id="transferSourceInfo">'+(transferSourceRoot?collectBones(transferSourceRoot).length+" bones · "+transferSourceClips.length+" animation clip(s)":"Source rig and animation clips will appear here.")+'</span></div>'+
+          '<label class="mode-field"><span>Source animation clip</span><select id="transferClipSelect">'+transferSourceClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(transferSourceClips.length?"hidden":"selected")+'>No animation clips found</option></select></label>'+
+          '<div class="mode-actions"><button class="mode-button" type="button" data-mode-action="play-source">▶ Preview source</button><button class="mode-button" type="button" data-mode-action="stop-source">■ Stop</button></div>'+
+          '<button class="mode-button primary wide" type="button" data-mode-action="analyze-transfer">Analyze bone mapping</button>'+
+          '<p class="mode-note">Your target character is the model imported in the Character panel above. Source and target must both contain skeleton bones.</p>'
       };
-      modeSidebar.innerHTML=sidebar[mode]||"";
+      modeSidebar.innerHTML=left[mode]||"";
       const inspector={
+        live:
+          '<section class="property-section"><div class="property-section-title"><span>01</span><strong>CAPTURE TARGET</strong></div>'+
+          '<div class="property-model-card"><div class="property-model-preview">3D</div><div><strong>'+safeText($("#modelName").textContent)+'</strong><small>'+(uploadedModel?"Imported rigged character":"No imported rig · sample preview")+'</small></div></div>'+
+          '<div class="property-row"><span>Rig bones</span><b>'+collectBones(targetModelRoot||activeRoot).length+'</b></div><div class="property-row"><span>Pose tracking</span><b id="captureTrackingReadout">OFF</b></div></section>'+
+          '<section class="property-section"><div class="property-section-title"><span>02</span><strong>CAPTURE GUIDANCE</strong></div>'+
+          '<div class="property-summary-card"><strong>Full-body tracking</strong><p>Keep head, shoulders, elbows, hips, knees and ankles visible. Calibrate in a neutral standing pose before recording.</p></div>'+
+          '<div class="property-row"><span>Output</span><b>ANIMATION CLIP</b></div><div class="property-row"><span>Frame rate</span><b>30 FPS SAMPLE</b></div></section>',
         motion:
-          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>SEQUENCE OVERVIEW</strong></div><div class="property-row"><span>Current action</span><b>'+safeText(activeAction.toUpperCase())+'</b></div><div class="property-row"><span>Sequence clips</span><b>'+sequence.length+'</b></div><div class="property-row"><span>Total duration</span><b>'+(sequence.length*segmentDuration).toFixed(1)+'s</b></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>PLAYBACK</strong></div><label class="mode-field"><span>Speed · <b id="motionSpeedLabel">'+speed.toFixed(2)+'×</b></span><input id="motionSpeed" type="range" min=".25" max="2" step=".05" value="'+speed+'"></label><label class="mode-field"><span><input id="motionLoop" type="checkbox" '+(loopEnabled?"checked":"")+'> Loop sequence</span></label><div class="mode-actions"><button class="mode-button primary" data-mode-action="play-sequence">▶ Play sequence</button><button class="mode-button" data-mode-action="stop-playback">■ Stop</button></div></section></div>',
+          '<section class="property-section"><div class="property-section-title"><span>01</span><strong>ACTIVE CHARACTER</strong></div>'+
+          '<div class="property-row"><span>Model</span><b>'+safeText($("#modelName").textContent)+'</b></div><div class="property-row"><span>Rig status</span><b>'+(uploadedModel&&collectBones(targetModelRoot||activeRoot).length?"RIG DETECTED":"WAITING")+'</b></div><div class="property-row"><span>Available clips</span><b>'+importedClips.length+'</b></div></section>'+
+          '<section class="property-section"><div class="property-section-title"><span>02</span><strong>PLAYBACK CONTROL</strong></div>'+
+          '<label class="mode-field"><span>Playback speed · <b id="motionSpeedLabel">'+speed.toFixed(2)+'×</b></span><input id="motionSpeed" type="range" min=".25" max="2" step=".05" value="'+speed+'"></label>'+
+          '<label class="mode-field"><span><input id="motionLoop" type="checkbox" '+(loopEnabled?"checked":"")+'> Loop playback</span></label>'+
+          '<div class="mode-actions"><button class="mode-button primary" type="button" data-mode-action="play-sequence">▶ Play timeline</button><button class="mode-button" type="button" data-mode-action="stop-playback">■ Stop</button></div></section>',
         transfer:
-          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>BONE MAPPING</strong><small id="transferMatchCount">0 MATCHED</small></div><div id="transferMapList"></div><div class="mode-actions"><button class="mode-button" data-mode-action="auto-map">Auto map</button><button class="mode-button primary" data-mode-action="apply-transfer">Apply animation transfer</button></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>TRANSFER STATUS</strong></div><div class="property-row"><span>Source rig bones</span><b>'+(transferSourceRoot?collectBones(transferSourceRoot).length:0)+'</b></div><div class="property-row"><span>Target rig bones</span><b>'+collectBones(targetModelRoot||activeRoot).length+'</b></div><p class="mode-note">Bone tracks are copied to mapped target bones by name. Complex proportions and rig constraints may need cleanup.</p></section></div>',
-        rig:
-          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>SELECTED NODE</strong></div><div class="property-row"><span>Name</span><b id="selectedNodeName">'+safeText(selectedRigNode?.name||"None")+'</b></div><div class="property-row"><span>Type</span><b id="selectedNodeType">'+(selectedRigNode?.isBone?"BONE":"SCENE NODE")+'</b></div><div class="property-row"><span>Children</span><b id="selectedNodeChildren">'+(selectedRigNode?.children?.length||0)+'</b></div><div class="mode-actions"><button class="mode-button" data-mode-action="select-root">Select character root</button><button class="mode-button" data-mode-action="detach-transform">Detach gizmo</button></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>POSE COPY</strong></div><label class="mode-field"><span>Copy selected transform to</span><select id="poseCopyTarget">'+(targetBoneOptions()||'<option value="">No bones found</option>')+'</select></label><div class="mode-actions"><button class="mode-button primary" data-mode-action="copy-pose">Copy pose transform</button></div><p class="mode-note">Copies current local position, rotation and scale.</p></section><section class="property-section"><div class="property-section-title"><span>03</span><strong>BONE ANIMATION COPY</strong></div><label class="mode-field"><span>Animation clip</span><select id="boneAnimClip">'+importedClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'</select></label><label class="mode-field"><span>Copy from bone</span><select id="boneAnimSource">'+(targetBoneOptions()||'<option value="">No bones found</option>')+'</select></label><label class="mode-field"><span>Paste onto bone</span><select id="boneAnimTarget">'+(targetBoneOptions()||'<option value="">No bones found</option>')+'</select></label><div class="mode-actions"><button class="mode-button primary" data-mode-action="copy-bone-animation">Copy animation track</button></div><p class="mode-note">Copies position, rotation and scale keyframes from one bone track to another within the selected animation clip. Requires embedded animation clips.</p></section></div>',
-        face:
-          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>FACE RIG STATUS</strong></div><div class="property-row"><span>Morph targets</span><b>'+findMorphTargets().length+'</b></div><div class="mode-actions"><button class="mode-button" data-mode-action="face-blink">Blink</button><button class="mode-button" data-mode-action="face-smile">Smile</button><button class="mode-button" data-mode-action="face-reset">Reset</button></div><p class="mode-note">'+(findMorphTargets().length?"Morph targets detected. Adjust the sliders in the left panel.":"No morph targets detected. Import a blendshape-enabled character for facial controls.")+'</p></section></div>',
-        objects:
-          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>ATTACHMENT STATUS</strong></div><div class="property-row"><span>Prop</span><b id="attachedPropName">'+(attachedPropRoot?"LOADED":"NONE")+'</b></div><div class="property-row"><span>Anchor</span><b id="attachedPropAnchorName">'+safeText(attachedPropAnchor||"—")+'</b></div><div class="mode-actions"><button class="mode-button primary" data-mode-action="attach-prop">Attach / Reattach</button><button class="mode-button danger" data-mode-action="remove-prop">Detach object</button></div></section></div>',
-        vfx:
-          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>SCENE EFFECTS</strong></div><div class="property-row"><span>Particles</span><b id="vfxParticleState">ON</b></div><div class="property-row"><span>Accent lights</span><b id="vfxGlowState">ON</b></div><div class="mode-actions"><button class="mode-button primary" data-mode-action="vfx-burst">Preview effect burst</button></div><p class="mode-note">Viewport preview effects are included in screen and WebM captures.</p></section></div>',
-        camera:
-          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>CAMERA DATA</strong></div><div class="property-row"><span>Field of view</span><b id="cameraFovReadout">'+camera.fov+'°</b></div><div class="property-row"><span>Bookmark A</span><b>'+(cameraBookmarks.A?"SAVED":"EMPTY")+'</b></div><div class="property-row"><span>Bookmark B</span><b>'+(cameraBookmarks.B?"SAVED":"EMPTY")+'</b></div><div class="mode-actions"><button class="mode-button primary" data-mode-action="focus-character">Focus character</button><button class="mode-button" data-mode-action="reset-camera">Reset camera</button></div></section></div>',
-        multi:
-          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>ACTORS IN SCENE</strong></div><div class="property-row"><span>Primary</span><b>'+(uploadedModel?"IMPORTED":"DEMO")+'</b></div><div class="property-row"><span>Secondary</span><b>'+(secondaryRoot?"LOADED":"EMPTY")+'</b></div><p class="mode-note">The second character is staged beside the primary character and can play its embedded animation clip.</p></section></div>',
-        export:
-          '<div class="mode-inspector-content"><section class="property-section"><div class="property-section-title"><span>01</span><strong>EXPORT CONTENT</strong></div><div class="property-row"><span>Character</span><b>'+safeText($("#modelName").textContent)+'</b></div><div class="property-row"><span>Embedded clips</span><b>'+importedClips.length+'</b></div><div class="property-row"><span>Sequence actions</span><b>'+sequence.length+'</b></div></section><section class="property-section"><div class="property-section-title"><span>02</span><strong>OUTPUT</strong></div><div class="property-row"><span>Model</span><b>GLB</b></div><div class="property-row"><span>Image</span><b>PNG</b></div><div class="property-row"><span>Video</span><b>WEBM</b></div><div class="property-row"><span>Setup</span><b>JSON</b></div></section></div>'
+          '<section class="property-section"><div class="property-section-title"><span>01</span><strong>BONE MAPPING</strong><small id="transferMatchCount">0 MATCHED</small></div>'+
+          '<div id="transferMapList"></div><div class="mode-actions"><button class="mode-button" type="button" data-mode-action="auto-map">Auto map</button><button class="mode-button primary" type="button" data-mode-action="apply-transfer">Apply retargeted animation</button></div></section>'+
+          '<section class="property-section"><div class="property-section-title"><span>02</span><strong>RIG COMPARISON</strong></div>'+
+          '<div class="property-row"><span>Source bones</span><b>'+(transferSourceRoot?collectBones(transferSourceRoot).length:0)+'</b></div><div class="property-row"><span>Target bones</span><b>'+collectBones(targetModelRoot||activeRoot).length+'</b></div>'+
+          '<div class="property-summary-card"><strong>Retargeting note</strong><p>Matching tracks are copied by mapped bone names. Different rest poses, proportions and skeleton conventions can need manual correction after preview.</p></div></section>'
       };
-      propertyHost.innerHTML=inspector[mode]||defaultPropertyMarkup;
-      if(mode==="rig")renderRigSidebar();
+      propertyHost.innerHTML=inspector[mode]||"";
       if(mode==="transfer")renderTransferMappings();
-      if(mode==="face")renderFaceControls();
+      if(mode==="live")updateCaptureReadouts();
     }
     function switchWorkspace(mode){
       if(!modeNames[mode])return;
