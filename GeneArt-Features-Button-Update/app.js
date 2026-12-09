@@ -47,10 +47,10 @@ const ASSETS = [
     modelViewerUrl: 'assets/3dmodel/scene.gltf',
     fallbackModelViewerUrl: 'assets/LowPoly_Anime_Character_CyberStyle.usdz',
     modelResolutions: [
-      { label: 'FBX', size: 'FBX folder', url: 'https://drive.google.com/drive/folders/1B9kaOC5ffL6xNzX6CqXCN03RLlhGeM-w?usp=drive_link', folder: true },
-      { label: 'GLB', size: 'GLB folder', url: 'https://drive.google.com/drive/folders/1GdeinuFvnjYujsdIQJ6nOunaXdd9Ew3E?usp=drive_link', folder: true },
+      { label: 'FBX', size: 'ZIP archive · direct download', url: 'https://drive.google.com/uc?export=download&id=1GU28eVsSmgx0t89r5Un6q2Hs2SYXINDx', direct: true, downloadName: 'LowPoly_Anime_Character_CyberStyle_FBX.zip', downloadLabel: 'FBX ZIP' },
+      { label: 'GLB', size: 'ZIP archive · direct download', url: 'https://drive.google.com/uc?export=download&id=1w1xKOd8qud9RBYVaXUosJwYTzIuU77jQ', direct: true, downloadName: 'LowPoly_Anime_Character_CyberStyle_GLB.zip', downloadLabel: 'GLB ZIP' },
       { label: 'glTF', size: 'glTF folder', url: 'https://drive.google.com/drive/folders/1nyoN4bsQk9BjDkG3hi9oyJ_Y9peT0T2N?usp=drive_link', folder: true, default: true },
-      { label: 'USDZ', size: '4.1 MB · direct download', url: 'assets/LowPoly_Anime_Character_CyberStyle.usdz', direct: true }
+      { label: 'USDZ', size: '4.1 MB · direct download', url: 'assets/LowPoly_Anime_Character_CyberStyle.usdz', direct: true, downloadName: 'LowPoly_Anime_Character_CyberStyle.usdz' }
     ],
     subcategories: ['Characters'],
     description: 'Low-poly anime-inspired cyberstyle character. The live GeneArt Object Chamber preview uses the uploaded glTF scene, external geometry and seven texture maps, with Idle and Walk animation clips. Download the standalone USDZ version.',
@@ -1033,7 +1033,7 @@ function show3DModelAsset(asset) {
   const resolutions = Array.isArray(asset.modelResolutions) ? asset.modelResolutions : [];
   const optionsMarkup = resolutions.map(item =>
     '<option value="' + escapeHTML(item.label) + '"' + (item.default ? ' selected' : '') + '>' +
-    escapeHTML(item.label) + (item.direct ? ' · DIRECT DOWNLOAD' : ' · Google Drive folder') + '</option>'
+    escapeHTML(item.label) + (item.direct ? (item.downloadName && item.downloadName.endsWith('.zip') ? ' · ZIP · DIRECT DOWNLOAD' : ' · DIRECT DOWNLOAD') : ' · Google Drive folder') + '</option>'
   ).join('');
   openModal(
     '<div class="ga-model-detail-page">' +
@@ -1048,7 +1048,7 @@ function show3DModelAsset(asset) {
         '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>' +
       '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">' + modeMarkup + '</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original imported model materials and textures</small></div></section>' +
       '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>FBX · GLB · glTF · USDZ</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
-      '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose download format</strong><small>Opens the selected format folder in Google Drive. Choose the model file there and press Download.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ OPEN glTF FOLDER</button></div></div></section>' +
+      '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose download format</strong><small>FBX and GLB are ZIP archives and download directly. No Google Drive folder or preview page is opened.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ OPEN glTF FOLDER</button></div></div></section>' +
       '<footer class="ga-model-footer"><span>GENEART / OBJECT CHAMBER</span><span>INSPECT · ROTATE · EXAMINE</span></footer>' +
     '</div>'
   );
@@ -1236,7 +1236,7 @@ function init3DModelViewer(asset) {
     const select = page.querySelector('[data-ga-model-format]');
     const button = page.querySelector('[data-ga-model-download]');
     const selected = (asset.modelResolutions || []).find(item => item.label === (select && select.value));
-    if (button) button.textContent = selected && selected.direct ? '↓ DOWNLOAD ' + selected.label : '↗ OPEN ' + ((selected && selected.label) || 'MODEL') + ' FOLDER';
+    if (button) button.textContent = selected && selected.direct ? '↓ DOWNLOAD ' + (selected.downloadLabel || selected.label) : '↗ OPEN ' + ((selected && selected.label) || 'MODEL') + ' FOLDER';
   };
   const formatSelect = page.querySelector('[data-ga-model-format]');
   if (formatSelect) formatSelect.addEventListener('change', updateFormatButton);
@@ -1254,7 +1254,7 @@ function init3DModelViewer(asset) {
       const link = document.createElement('a');
       link.href = selected.url;
       if (selected.direct) {
-        link.download = 'LowPoly_Anime_Character_CyberStyle.usdz';
+        link.download = selected.downloadName || 'LowPoly_Anime_Character_CyberStyle_' + selected.label + '.zip';
       } else {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
