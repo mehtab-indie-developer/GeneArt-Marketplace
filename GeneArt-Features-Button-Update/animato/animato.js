@@ -615,6 +615,11 @@ const downloadBlob = (blob, filename) => {
       const select=$("#importedClipSelect");
       const count=$("#importedClipCount");
       if(!panel||!select)return;
+      const previousEditorValue=$("#editorClipSelect")?.value;
+      if($("#editorClipSelect")){
+        $("#editorClipSelect").innerHTML=importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")||'<option value="">No embedded clips yet</option>';
+        if(previousEditorValue!==undefined&&importedClips[Number(previousEditorValue)])$("#editorClipSelect").value=previousEditorValue;
+      }
       panel.hidden=!uploadedModel||!importedClips.length;
       select.innerHTML=importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")||'<option value="">No embedded clips</option>';
       if(count)count.textContent=importedClips.length+" CLIPS";
@@ -623,7 +628,8 @@ const downloadBlob = (blob, filename) => {
     }
     function playSelectedImportedClip(){
       if(!activeMixer||!importedClips.length){toast("This model has no embedded animation clips.");return;}
-      const clip=importedClips[Number($("#importedClipSelect")?.value||0)];
+      const selectedClipValue=$("#editorClipSelect")?.value??$("#importedClipSelect")?.value??"0";
+      const clip=importedClips[Number(selectedClipValue||0)];
       if(!clip){toast("Select an embedded animation clip.");return;}
       activeMixer.stopAllAction();activeAnimationClip=clip;
       const action=activeMixer.clipAction(clip);action.reset();action.enabled=true;
@@ -1138,6 +1144,7 @@ const downloadBlob = (blob, filename) => {
           '<h2 class="feature-heading">Animate your rig</h2>'+
           '<p class="feature-subheading">Load a rigged character on the left, then choose one of its embedded clips or a matching motion preset below.</p>'+
           '<div class="capture-status-card"><strong>'+(uploadedModel?"Character rig loaded":"No character loaded")+'</strong><span>'+(uploadedModel?importedClips.length+" animation clip(s) available. Preview a clip or add actions to the timeline.":"Import a rigged GLB or FBX character to begin. The demo character is only a workspace preview.")+'</span></div>'+
+          '<label class="mode-field"><span>Animation clip</span><select id="editorClipSelect">'+importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(importedClips.length?"hidden":"selected")+'>No embedded clips yet</option></select></label>'+
           '<div class="mode-actions"><button class="mode-button primary" type="button" id="playImportedFromEditor" '+(importedClips.length?"":"disabled")+'>▶ Play selected clip</button><button class="mode-button" type="button" id="stopImportedFromEditor" '+(importedClips.length?"":"disabled")+'>■ Stop</button></div>'+
           '<p class="mode-note">Imported clips play on the active character. Preset actions are mapped by animation name when a compatible clip exists.</p>',
         transfer:
@@ -1831,6 +1838,10 @@ const downloadBlob = (blob, filename) => {
       }
     });
     modeSidebar.addEventListener("change",event=>{
+      if(event.target.id==="editorClipSelect"){
+        const clip=importedClips[Number(event.target.value||0)];
+        if(clip)$("#trackClipLabel").textContent=clip.name;
+      }
       if(event.target.id==="transferSourceInput")loadTransferSource(event.target.files?.[0]);
       if(event.target.id==="propInput")loadProp(event.target.files?.[0]);
       if(event.target.id==="secondModelInput")loadSecondaryModel(event.target.files?.[0]);
