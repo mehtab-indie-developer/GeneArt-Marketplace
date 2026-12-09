@@ -3931,3 +3931,12 @@ html[data-site-theme="poison"]{background:#26320b!important}
     gap:3px;
   }
 }
+
+
+/* Compact all category and feature indicators on narrow screens. */
+@media(max-width:560px){
+  .hero-showcase-controls{gap:6px}
+  .hero-showcase-dots{flex:1 1 auto;min-width:0;gap:3px}
+  .hero-showcase-dots button{flex:1 1 0;width:auto;min-width:2px;max-width:9px;height:4px}
+  .hero-showcase-dots button.is-active{flex:1.5 1 0;width:auto}
+}
