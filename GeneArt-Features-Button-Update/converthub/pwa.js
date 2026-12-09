@@ -59,7 +59,7 @@
 
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       const workerUrl = new URL('sw.js', scriptUrl);
-      navigator.serviceWorker.register(workerUrl.href, { scope: workerUrl.pathname.replace(/sw\\.js$/, '') })
+      navigator.serviceWorker.register(workerUrl.href, { scope: workerUrl.pathname.slice(0, -5) })
         .catch(error => console.warn('ConvertHub app-shell caching could not be enabled:', error));
     }
   }
