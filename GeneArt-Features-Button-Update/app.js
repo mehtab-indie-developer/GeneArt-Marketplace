@@ -44,9 +44,9 @@ const ASSETS = [
     price: 'Free',
     image: 'assets/previews/sentinel-character.svg',
     modelViewer: 'drive-gltf',
-    modelViewerUrl: '/model-proxy/4k.gltf',
+    modelViewerUrl: '/model-proxy/4k.glb',
     modelResolutions: [
-      { label: 'glTF · 4K', size: '4K glTF', url: '/model-proxy/4k.gltf?download=1', filename: 'lowpoly_anime_character_4k.gltf', default: true },
+      { label: 'GLB · 4K', size: '4K GLB', url: '/model-proxy/4k.glb?download=1', filename: 'lowpoly_anime_character_4k.glb', default: true },
       { label: 'glTF · 1K', size: '1K glTF', url: '/model-proxy/1k.gltf?download=1', filename: 'lowpoly_anime_character_1k.gltf' }
     ],
     subcategories: ['Characters'],
@@ -1140,7 +1140,7 @@ function init3DModelViewer(asset) {
         loader.load(asset.modelViewerUrl, resolve, event => {
           if (event && event.total && loading) {
             const percent = Math.max(0, Math.min(99, Math.round((event.loaded / event.total) * 100)));
-            loading.textContent = 'LOADING 4K MODEL… ' + percent + '%';
+            loading.textContent = 'LOADING 4K GLB… ' + percent + '%';
           }
         }, reject);
       });
