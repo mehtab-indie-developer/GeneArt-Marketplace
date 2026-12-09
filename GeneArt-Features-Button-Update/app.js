@@ -394,7 +394,7 @@ function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const priceClass = asset.price === 'Free' ? 'free' : '';
   const previewContent = asset.modelViewer === 'drive-gltf'
-    ? `<div class="ga-model-card-art" aria-label="Procedural 3D test model"><span class="ga-model-card-orbit"></span><span class="ga-model-card-object"><i></i><b></b><em></em></span><small>3D MODEL / OPEN VIEWER</small></div>`
+    ? `<div class="ga-model-card-art" aria-label="3D model preview card"><span class="ga-model-card-orbit"></span><span class="ga-model-card-object"><i></i><b></b><em></em></span><small>3D MODEL / OPEN VIEWER</small></div>`
     : `<img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" loading="lazy" onerror="this.style.opacity='.18';this.alt='Preview unavailable'">`;
   return `<article class="asset-card">
     <a class="asset-card-link" href="#asset-${escapeHTML(asset.id)}" data-open-asset="${escapeHTML(asset.id)}" aria-label="Open ${escapeHTML(asset.name)} details">
