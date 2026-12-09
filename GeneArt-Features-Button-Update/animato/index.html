@@ -10,7 +10,7 @@
   <title>Animato Studio — GeneArt</title>
   <link rel="icon" type="image/svg+xml" href="./animato-icon.svg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="animato.css?v=20261209-install-app-01">
+  <link rel="stylesheet" href="animato.css?v=20261209-scene-light-01">
   <script type="importmap">
     {
       "imports": {
@@ -19,7 +19,7 @@
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261209-install-app-01"></script>
+  <script type="module" src="animato.js?v=20261209-scene-light-01"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -170,6 +170,7 @@
             <button class="icon-tool active" id="gridToggle" type="button" aria-pressed="true" title="Toggle floor grid">▦</button>
             <button class="icon-tool active" id="fxToggle" type="button" aria-pressed="true" title="Toggle scene effects">✧</button>
             <button class="icon-tool" id="wireToggle" type="button" aria-pressed="false" title="Toggle wireframe">◈</button>
+            <button class="view-tool scene-settings-trigger" id="sceneSettingsToggle" type="button" aria-expanded="false" aria-controls="sceneSettingsPanel" title="Adjust sky and scene lighting">☼ Scene</button>
             <span class="toolbar-separator"></span>
             <button class="view-tool maximize-viewport-button" id="maximizeViewport" type="button" aria-pressed="false" title="Expand the 3D viewport">⛶ Expand Viewport</button>
           </div>
@@ -183,7 +184,15 @@
             <div class="viewport-role-labels" id="viewportRoleLabels" hidden><span>ANIMATION SOURCE</span><span>TARGET CHARACTER</span></div>
             <span class="hud-coordinate">X <b>0.00</b> &nbsp; Y <b>0.00</b> &nbsp; Z <b>0.00</b></span>
           </div>
-          <div class="viewport-left-tools">
+<div class="scene-settings-panel" id="sceneSettingsPanel" hidden aria-label="Sky and lighting settings">
+            <div class="scene-settings-heading"><div><strong>SCENE ENVIRONMENT</strong><small>Sky · Lighting · Exposure</small></div><button type="button" id="sceneSettingsClose" aria-label="Close scene settings">×</button></div>
+            <label class="scene-setting-field" for="skyPreset"><span>Sky preset</span><select id="skyPreset"><option value="studio">Studio Grey</option><option value="daylight">Clear Daylight</option><option value="sunset">Warm Sunset</option><option value="night">Midnight Blue</option></select></label>
+            <label class="scene-setting-field" for="environmentLight"><span>Environment light <b id="environmentLightValue">1.8</b></span><input id="environmentLight" type="range" min="0" max="3" step="0.1" value="1.8"></label>
+            <label class="scene-setting-field" for="keyLightPower"><span>Key light power <b id="keyLightPowerValue">3.3</b></span><input id="keyLightPower" type="range" min="0" max="6" step="0.1" value="3.3"></label>
+            <label class="scene-setting-field" for="sceneExposure"><span>Exposure <b id="sceneExposureValue">1.08</b></span><input id="sceneExposure" type="range" min="0.5" max="2" step="0.01" value="1.08"></label>
+            <div class="scene-settings-footer"><span>LIVE VIEWPORT PREVIEW</span><button type="button" id="resetSceneSettings">Reset</button></div>
+          </div>
+                    <div class="viewport-left-tools">
             <button class="viewport-tool selected" type="button" data-transform="select" title="Select">⌖</button>
             <button class="viewport-tool" type="button" data-transform="translate" title="Move">✥</button>
             <button class="viewport-tool" type="button" data-transform="rotate" title="Rotate">⟳</button>
@@ -270,6 +279,6 @@
     <div class="studio-footer"><span>ANIMATO <b>·</b> LIVE CHARACTER WORKSPACE</span><span>GENEART STUDIO <b>·</b> BROWSER PREVIEW</span><span>LOCAL PROCESSING <b>●</b></span></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="pwa.js?v=20261209-install-app-01"></script>
+  <script src="pwa.js?v=20261209-scene-light-01"></script>
 </body>
 </html>
