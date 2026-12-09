@@ -763,6 +763,7 @@ const downloadBlob = (blob, filename) => {
       }).join("");
       const modelWord = pendingModelCandidates.length === 1 ? "model" : "models";
       title.textContent = pendingModelCandidates.length + " " + modelWord + " detected";
+      $("#modelPackageCount").textContent = files.length + " FILES";
       summary.textContent = files.length + " files · " + textures + " texture files · " + binaries + " binary files · " + unrealNative + " Unreal native files. Choose the character model to load; matching companion resources will be linked automatically.";
       panel.hidden = false;
       loadButton.textContent = pendingModelCandidates.length === 1 ? "Load Model" : "Choose & Load Model";
@@ -792,12 +793,13 @@ const downloadBlob = (blob, filename) => {
       $("#workspaceStatus").textContent = "Loading " + file.name + " with " + companionFiles.length + " package file(s)…";
       $("#modelState").textContent = "Loading model and companion assets…";
       loading.classList.remove("done");
-      objectURL = bundle.modelUrl;
-      companionObjectURLs = bundle.urls.filter(url => url !== bundle.modelUrl);
-
       const onSuccess = (loaded, clips) => {
         try {
+          // Keep the currently displayed model alive until the new package has finished loading.
+          // Only swap tracked object URLs after the old model has been disposed.
           clearCurrentModel();
+          objectURL = bundle.modelUrl;
+          companionObjectURLs = bundle.urls.filter(url => url !== bundle.modelUrl);
           let hasSkeleton = false;
           loaded.traverse(child => { if (child.isSkinnedMesh || child.skeleton) hasSkeleton = true; });
           const wrapper = normalizeImportedRoot(loaded);
@@ -841,10 +843,8 @@ const downloadBlob = (blob, filename) => {
       };
       const onError = (error) => {
         console.error(error);
-        if (objectURL) URL.revokeObjectURL(objectURL);
-        objectURL = null;
-        companionObjectURLs.forEach(url => URL.revokeObjectURL(url));
-        companionObjectURLs = [];
+        // Failed pending imports must not revoke assets belonging to the currently active model.
+        bundle.urls.forEach(url => URL.revokeObjectURL(url));
         $("#modelState").textContent = "Import failed";
         $("#workspaceStatus").textContent = "Import failed";
         loading.classList.add("done");
