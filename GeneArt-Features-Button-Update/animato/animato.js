@@ -1589,6 +1589,12 @@ const downloadBlob = (blob, filename) => {
         toast("Camera motion capture is ready.");
       }catch(error){
         console.error("Camera capture could not start",error);
+        if(cameraCapture.raf)cancelAnimationFrame(cameraCapture.raf);
+        cameraCapture.raf=0;
+        if(cameraCapture.stream)cameraCapture.stream.getTracks().forEach(track=>track.stop());
+        cameraCapture.stream=null;
+        const video=$("#captureVideo");if(video)video.srcObject=null;
+        if($("#captureCameraPip"))$("#captureCameraPip").hidden=true;
         setCaptureStatus("Camera setup failed",
           error.name==="NotAllowedError"?"Allow camera permission in your browser, then try again.":"Check camera access and internet connection, then retry.",
           "CAMERA ERROR");
