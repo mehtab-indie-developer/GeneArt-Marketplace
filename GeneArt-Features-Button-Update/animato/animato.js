@@ -455,7 +455,7 @@ let animatoBootStage = "loading Three.js modules";
       const matches=importedClips.filter(clip=>clip&&pattern.test(String(clip.name||"")));
       // Prefer a clip with real tracks bound to this skeleton. If an imported
       // clip cannot move bones, play the separate Animato-added bone motion.
-      return matches.find(clip=>Number(clip.userData?.animatoBoundBoneTracks||0)>0&&!clip.userData?.animatoProcedural)
+      return matches.find(clip=>Number(clip.userData?.animatoBoundBoneTracks||0)>=3&&!clip.userData?.animatoProcedural)
         ||matches.find(clip=>clip.userData?.animatoProcedural===true)
         ||matches.find(clip=>Number(clip.userData?.animatoBoundBoneTracks||0)>0)
         ||matches[0]
@@ -2409,7 +2409,7 @@ let animatoBootStage = "loading Three.js modules";
       };
       actions.forEach(action=>{
         const matching=importedClips.filter(clip=>patterns[action]?.test(String(clip?.name||"")));
-        const hasBoundImportedClip=matching.some(clip=>!clip.userData?.animatoProcedural&&Number(clip.userData?.animatoBoundBoneTracks||0)>0);
+        const hasBoundImportedClip=matching.some(clip=>!clip.userData?.animatoProcedural&&Number(clip.userData?.animatoBoundBoneTracks||0)>=3);
         const hasGeneratedClip=matching.some(clip=>clip.userData?.animatoProcedural===true);
         if(hasBoundImportedClip||hasGeneratedClip)return;
 
