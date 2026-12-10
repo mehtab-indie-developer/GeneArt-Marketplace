@@ -253,6 +253,9 @@ let animatoBootStage = "loading Three.js modules";
     let activeMixer = null;
     let activeAnimationClip = null;
     let importedClips = [];
+    let builtinMotionLibrary = null;
+    let builtinMotionLibraryPromise = null;
+    let isRestoringSavedModel = false;
     let targetModelRoot = null;
     let targetRestPose = new Map();
     let transferSourceRestPose = new Map();
@@ -478,7 +481,7 @@ let animatoBootStage = "loading Three.js modules";
     }
 
     function playDefaultImportedClip() {
-      for(const preferred of ["walk","idle"]){
+      for(const preferred of ["idle","walk"]){
         if(getClipForAction(preferred))return setAction(preferred);
       }
       if(importedClips.length)return startImportedClip(importedClips[0],"imported");
@@ -898,7 +901,8 @@ let animatoBootStage = "loading Three.js modules";
       renderWorkspacePanels();
       setCameraView("perspective");
       updateTimeUI();
-      toast("Character removed. Import a new rigged model to continue.");
+      deleteSavedModelPackage().catch(error=>console.warn("Animato could not delete the saved character:",error));
+      toast("Character removed. Its saved browser copy was deleted.");
     }
 
     function clearCurrentModel() {
@@ -998,7 +1002,7 @@ let animatoBootStage = "loading Three.js modules";
         const url = URL.createObjectURL(file);
         urls.push(url);
         urlByFile.set(file, url);
-        const relative = assetPathKey(file.webkitRelativePath || file.name);
+        const relative = assetPathKey(file._animatoRelativePath || file.webkitRelativePath || file.name);
         exact.set(relative, url);
         const base = relative.split("/").pop();
         if (!basename.has(base)) basename.set(base, []);
@@ -1015,6 +1019,91 @@ let animatoBootStage = "loading Three.js modules";
         return candidates.length ? candidates[0] : requested;
       });
       return { manager, modelUrl: urlByFile.get(mainFile), urls, urlByFile, files: files.slice() };
+    }
+
+    const ANIMATO_STORAGE_DB = "animato-studio-local-projects";
+    const ANIMATO_STORAGE_VERSION = 1;
+    function openAnimatoStorage(){
+      return new Promise((resolve,reject)=>{
+        if(!("indexedDB" in window)){reject(new Error("IndexedDB is unavailable in this browser."));return;}
+        const request=indexedDB.open(ANIMATO_STORAGE_DB,ANIMATO_STORAGE_VERSION);
+        request.onupgradeneeded=()=>{
+          const db=request.result;
+          if(!db.objectStoreNames.contains("projectFiles"))db.createObjectStore("projectFiles");
+        };
+        request.onsuccess=()=>resolve(request.result);
+        request.onerror=()=>reject(request.error||new Error("Could not open local model storage."));
+        request.onblocked=()=>reject(new Error("Local model storage is blocked by another tab."));
+      });
+    }
+    async function saveModelPackageLocally(files,mainFile){
+      const db=await openAnimatoStorage();
+      try{
+        const mainIndex=Math.max(0,files.indexOf(mainFile));
+        const storedFiles=await Promise.all(files.map(async file=>({
+          name:file.name,
+          type:file.type||"",
+          lastModified:file.lastModified||Date.now(),
+          relativePath:file._animatoRelativePath||file.webkitRelativePath||file.name,
+          blob:file.slice(0,file.size,file.type||"application/octet-stream")
+        })));
+        const record={version:1,mainIndex,files:storedFiles,savedAt:Date.now()};
+        await new Promise((resolve,reject)=>{
+          const tx=db.transaction("projectFiles","readwrite");
+          tx.objectStore("projectFiles").put(record,"activeCharacter");
+          tx.oncomplete=()=>resolve();
+          tx.onerror=()=>reject(tx.error||new Error("Could not save the character locally."));
+          tx.onabort=()=>reject(tx.error||new Error("Local character save was cancelled."));
+        });
+      }finally{db.close();}
+    }
+    async function readSavedModelPackage(){
+      const db=await openAnimatoStorage();
+      try{
+        return await new Promise((resolve,reject)=>{
+          const tx=db.transaction("projectFiles","readonly");
+          const request=tx.objectStore("projectFiles").get("activeCharacter");
+          request.onsuccess=()=>resolve(request.result||null);
+          request.onerror=()=>reject(request.error||new Error("Could not read the saved character."));
+          tx.onabort=()=>reject(tx.error||new Error("Could not read local character storage."));
+        });
+      }finally{db.close();}
+    }
+    async function deleteSavedModelPackage(){
+      const db=await openAnimatoStorage();
+      try{
+        await new Promise((resolve,reject)=>{
+          const tx=db.transaction("projectFiles","readwrite");
+          tx.objectStore("projectFiles").delete("activeCharacter");
+          tx.oncomplete=()=>resolve();
+          tx.onerror=()=>reject(tx.error||new Error("Could not remove the saved character."));
+          tx.onabort=()=>reject(tx.error||new Error("Local character removal was cancelled."));
+        });
+      }finally{db.close();}
+    }
+    async function restoreSavedModelPackage(){
+      try{
+        const record=await readSavedModelPackage();
+        if(!record||!Array.isArray(record.files)||!record.files.length)return false;
+        const files=record.files.map(entry=>{
+          const file=new File([entry.blob],entry.name,{type:entry.type||"",lastModified:entry.lastModified||Date.now()});
+          Object.defineProperty(file,"_animatoRelativePath",{value:entry.relativePath||entry.name,configurable:true});
+          return file;
+        });
+        const mainFile=files[Math.min(files.length-1,Math.max(0,Number(record.mainIndex)||0))];
+        isRestoringSavedModel=true;
+        $("#workspaceStatus").textContent="Restoring your last character from this browser…";
+        $("#modelState").textContent="Restoring saved character and companion files…";
+        loadUserModel(mainFile,files,{persist:false,restored:true});
+        return true;
+      }catch(error){
+        console.warn("Animato could not restore the last local character:",error);
+        $("#workspaceStatus").textContent="Saved character could not be restored · re-import the model";
+        toast("Your saved character could not be restored from this browser. Re-import the model file.");
+        return false;
+      }finally{
+        isRestoringSavedModel=false;
+      }
     }
 
     const supportedModelExtensions = new Set([
@@ -1148,6 +1237,43 @@ let animatoBootStage = "loading Three.js modules";
       }
     }
 
+    function loadBuiltInMotionLibrary(){
+      if(builtinMotionLibraryPromise)return builtinMotionLibraryPromise;
+      builtinMotionLibraryPromise=new Promise(resolve=>{
+        const modelUrl=new URL("../assets/3dmodel/scene.gltf",document.baseURI).href;
+        createGltfLoader().load(modelUrl,gltf=>{
+          try{
+            const sourceRoot=gltf.scene||gltf.scenes?.[0];
+            if(!sourceRoot)throw new Error("The built-in motion source contains no scene.");
+            const clips=(gltf.animations||[]).map(clip=>{
+              const copy=clip.clone();
+              copy.name=String(copy.name||"Animation").split("|").pop();
+              return copy;
+            });
+            const wrapper=normalizeImportedRoot(sourceRoot);
+            wrapper.name="Animato Built-in Motion Source";
+            wrapper.visible=false;
+            scene.add(wrapper);
+            builtinMotionLibrary={
+              root:wrapper,
+              animatedRoot:sourceRoot,
+              clips,
+              restPose:captureRestPose(sourceRoot)
+            };
+            console.info("Animato built-in motion library ready:",clips.map(clip=>clip.name));
+            resolve(builtinMotionLibrary);
+          }catch(error){
+            console.warn("Animato built-in motion library setup failed:",error);
+            resolve(null);
+          }
+        },undefined,error=>{
+          console.warn("Animato built-in motion library could not be loaded:",error);
+          resolve(null);
+        });
+      });
+      return builtinMotionLibraryPromise;
+    }
+
     function formatBytes(bytes) {
       if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
       const units = ["B", "KB", "MB", "GB"];
@@ -1199,7 +1325,7 @@ let animatoBootStage = "loading Three.js modules";
       }
     }
 
-    function loadUserModel(file, packageFiles = [file]) {
+    function loadUserModel(file, packageFiles = [file], options = {}) {
       if (!file) return;
       const extension = file.name.split(".").pop().toLowerCase();
       if (!supportedModelExtensions.has(extension)) {
@@ -1277,6 +1403,23 @@ let animatoBootStage = "loading Three.js modules";
           if (activeWorkspace === "transfer" && transferSourceRoot) setTransferComparison(true);
           renderWorkspacePanels();
           toast("Loaded " + file.name + " with " + companionFiles.length + " package file(s).");
+          if(options.persist!==false){
+            saveModelPackageLocally(companionFiles,file).then(()=>{
+              if(loadedModelFile===file&&activeRoot){
+                $("#workspaceStatus").textContent="Model ready · saved in this browser";
+                toast("Character saved locally. It will return after refresh.");
+              }
+            }).catch(storageError=>{
+              console.warn("Animato could not save this model locally:",storageError);
+              viewportToast("Character loaded, but this browser could not save it for refresh.");
+            });
+          }
+          if(hasSkeleton){
+            applyBuiltInMotionsToCharacter().catch(motionError=>{
+              console.error("Animato built-in motion retarget failed:",motionError);
+              viewportToast("Character loaded, but automatic motion setup failed. Use Retarget Motion.");
+            });
+          }
         } catch (error) {
           clearCurrentModel();
           console.error(error);
@@ -1754,6 +1897,38 @@ let animatoBootStage = "loading Three.js modules";
       .replace(/mixamorig|armature|skeleton|rig/gi,"")
       .replace(/[_\-.]\d{2,4}$/,"")
       .replace(/[^a-z0-9]/g,"");
+    const canonicalBoneKey = name => {
+      const key=normalizeBoneKey(name);
+      const aliases={
+        pelvis:"hips",bip001pelvis:"hips",
+        leftthigh:"leftupleg",thighl:"leftupleg",leftupperleg:"leftupleg",
+        rightthigh:"rightupleg",thighr:"rightupleg",rightupperleg:"rightupleg",
+        leftcalf:"leftleg",calfl:"leftleg",leftlowerleg:"leftleg",leftshin:"leftleg",
+        rightcalf:"rightleg",calfr:"rightleg",rightlowerleg:"rightleg",rightshin:"rightleg",
+        leftupperarm:"leftarm",upperarml:"leftarm",leftarmupper:"leftarm",
+        rightupperarm:"rightarm",upperarmr:"rightarm",rightarmupper:"rightarm",
+        leftlowerarm:"leftforearm",lowerarml:"leftforearm",leftforearmtwist:"leftforearm",
+        rightlowerarm:"rightforearm",lowerarmr:"rightforearm",rightforearmtwist:"rightforearm",
+        leftclavicle:"leftshoulder",claviclel:"leftshoulder",
+        rightclavicle:"rightshoulder",clavicler:"rightshoulder",
+        upperchest:"spine2",chest:"spine2"
+      };
+      return aliases[key]||key;
+    };
+    function buildAutomaticBoneMappings(sourceBones,targetBones,previousMappings=[]){
+      const previous=new Map(previousMappings.map(item=>[item.sourceName,item.targetName]));
+      const used=new Set();
+      return sourceBones.map(source=>{
+        const savedName=previous.get(source.name);
+        let target=savedName?targetBones.find(item=>item.name===savedName&&!used.has(item.name)):null;
+        if(!target){
+          const key=canonicalBoneKey(source.name);
+          target=targetBones.find(item=>!used.has(item.name)&&canonicalBoneKey(item.name)===key);
+        }
+        if(target)used.add(target.name);
+        return {sourceName:source.name,targetName:target?.name||""};
+      });
+    }
     const captureRestPose = root => {
       const pose = new Map();
       collectBones(root).forEach(bone => pose.set(bone, {
@@ -1797,12 +1972,7 @@ let animatoBootStage = "loading Three.js modules";
       if(!transferSourceRoot){host.innerHTML='<div class="mode-empty">Import an animated GLB, glTF, FBX, VRM or DAE in the left panel. Animato will compare source bones with the target character.</div>';return;}
       const sources=collectBones(transferSourceRoot),targets=collectBones(targetModelRoot||activeRoot);
       if(!sources.length||!targets.length){transferMappings=[];host.innerHTML='<div class="mode-empty">Both source and target need bone-based rigs. Source: '+sources.length+' · Target: '+targets.length+'.</div>';return;}
-      const previous=new Map(transferMappings.map(mapping=>[mapping.sourceName,mapping.targetName]));
-      transferMappings=sources.map(source=>{
-        const key=normalizeBoneKey(source.name);
-        const exact=targets.find(target=>normalizeBoneKey(target.name)===key);
-        return {sourceName:source.name,targetName:(previous.get(source.name) ?? exact?.name) || ""};
-      });
+      transferMappings=buildAutomaticBoneMappings(sources,targets,transferMappings);
       host.innerHTML=transferMappings.map(mapping=>'<label class="mode-map-row"><span>'+safeText(mapping.sourceName)+'</span><select data-map-source="'+safeText(mapping.sourceName)+'"><option value="">— Not mapped —</option>'+targets.map(target=>'<option value="'+safeText(target.name)+'" '+(target.name===mapping.targetName?"selected":"")+'>'+safeText(target.name)+'</option>').join("")+'</select></label>').join("");
       $("#transferMatchCount").textContent=transferMappings.filter(item=>item.targetName).length+" / "+transferMappings.length+" MATCHED";
     }
@@ -2024,25 +2194,21 @@ let animatoBootStage = "loading Three.js modules";
       if(activeWorkspace==="rig")renderWorkspacePanels();
       toast("Copied "+tracks.length+" animation track(s) from "+sourceName+" to "+targetName+".");
     }
-    function applyAnimationTransfer(){
-      if(!transferSourceRoot||!transferSourceClips.length){toast("Upload a source model with animation clips first.");return;}
-      if(!uploadedModel||!targetModelRoot||!collectBones(targetModelRoot).length){toast("Import a rigged target character before transferring animation.");return;}
-      const clip=transferSourceClips[Number($("#transferClipSelect")?.value||0)];
-      if(!clip){toast("Choose a source animation clip.");return;}
-      const sourceBones=collectBones(transferSourceRoot);
-      const targetBones=collectBones(targetModelRoot);
-      const map=new Map(transferMappings.map(item=>[item.sourceName,item.targetName]));
+    function retargetAnimationClip(sourceRoot,sourceRestPose,clip,mappings,targetRoot=targetModelRoot,outputName=null){
+      if(!sourceRoot||!clip||!targetRoot)return null;
+      const sourceBones=collectBones(sourceRoot);
+      const targetBones=collectBones(targetRoot);
+      const mapping=new Map(mappings.map(item=>[item.sourceName,item.targetName]));
       const targetByName=new Map(targetBones.map(bone=>[bone.name,bone]));
-      const motionScale=(activeRoot?.scale?.x||1)/(transferSourceRoot.scale?.x||1);
+      const motionScale=(activeRoot?.scale?.x||1)/(sourceRoot.scale?.x||1);
       const tracks=[];
       clip.tracks.forEach(track=>{
         const descriptor=getBoneTrackDescriptor(track.name,sourceBones);
         if(!descriptor)return;
-        const targetName=map.get(descriptor.bone.name);
-        const targetBone=targetByName.get(targetName);
+        const targetBone=targetByName.get(mapping.get(descriptor.bone.name));
         if(!targetBone)return;
         const property=descriptor.property;
-        const sourceRest=transferSourceRestPose.get(descriptor.bone)||{
+        const sourceRest=sourceRestPose.get(descriptor.bone)||{
           position:descriptor.bone.position.clone(),
           quaternion:descriptor.bone.quaternion.clone(),
           scale:descriptor.bone.scale.clone()
@@ -2088,41 +2254,76 @@ let animatoBootStage = "loading Three.js modules";
             values[offset+1]=targetRest.scale.y*sy;
             values[offset+2]=targetRest.scale.z*sz;
           }
-        }else{
-          return;
-        }
+        }else return;
         copy.values=values;
         tracks.push(copy);
       });
-      if(!tracks.length){
+      return tracks.length?new THREE.AnimationClip(outputName||clip.name,clip.duration,tracks):null;
+    }
+
+    async function applyBuiltInMotionsToCharacter(){
+      if(!uploadedModel||!activeMixer||!targetModelRoot||!collectBones(targetModelRoot).length)return false;
+      const library=builtinMotionLibrary||await loadBuiltInMotionLibrary();
+      if(!library)return false;
+      const sourceBones=collectBones(library.root);
+      const targetBones=collectBones(targetModelRoot);
+      const mappings=buildAutomaticBoneMappings(sourceBones,targetBones);
+      const matched=mappings.filter(item=>item.targetName).length;
+      if(matched<5){
+        console.warn("Animato could not automatically map enough humanoid bones for its built-in motion library.",{matched,sourceBones:sourceBones.length,targetBones:targetBones.length});
+        $("#workspaceStatus").textContent="Rig loaded · no compatible humanoid bone mapping found";
+        viewportToast("This rig uses a different bone layout. Use Retarget Motion and adjust the bone map.");
+        return false;
+      }
+      const added=[];
+      for(const sourceClip of library.clips){
+        const actionName=/idle|stand|rest/i.test(sourceClip.name)?"idle":/walk|stroll/i.test(sourceClip.name)?"walk":"";
+        if(!actionName||getClipForAction(actionName))continue;
+        const label=actionName==="idle"?"Idle":"Walk";
+        const converted=retargetAnimationClip(
+          library.root,library.restPose,sourceClip,mappings,targetModelRoot,
+          label+" · Animato Motion Library"
+        );
+        if(converted&&converted.tracks.length){
+          importedClips.push(converted);
+          added.push({actionName,clip:converted});
+        }
+      }
+      if(!added.length)return false;
+      renderImportedClipControls();
+      syncMotionLibraryAvailability();
+      updateBoneFeatureReadout();
+      if(activeWorkspace==="motion")renderWorkspacePanels();
+      const preview=added.find(item=>item.actionName==="idle")||added[0];
+      startImportedClip(preview.clip,preview.actionName);
+      $("#modelState").textContent="Character uploaded · "+collectBones(targetModelRoot).length+" bones · "+importedClips.length+" clips";
+      $("#workspaceStatus").textContent="Animato motions retargeted · "+matched+" bones matched · "+added.map(item=>item.actionName).join(" + ");
+      viewportToast("Animato motion library applied · Idle and Walk are ready.");
+      return true;
+    }
+
+    function applyAnimationTransfer(){
+      if(!transferSourceRoot||!transferSourceClips.length){toast("Upload a source model with animation clips first.");return;}
+      if(!uploadedModel||!targetModelRoot||!collectBones(targetModelRoot).length){toast("Import a rigged target character before transferring animation.");return;}
+      const clip=transferSourceClips[Number($("#transferClipSelect")?.value||0)];
+      if(!clip){toast("Choose a source animation clip.");return;}
+      if(!transferMappings.length)renderTransferMappings();
+      const retargeted=retargetAnimationClip(
+        transferSourceRoot,transferSourceRestPose,clip,transferMappings,targetModelRoot,
+        clip.name+" · Retargeted"
+      );
+      if(!retargeted){
         toast("No compatible bone tracks matched. Check the source clip and bone map.");
         return;
       }
-      const retargeted=new THREE.AnimationClip(clip.name+" · Retargeted",clip.duration,tracks);
       importedClips.push(retargeted);
       renderImportedClipControls();
       syncMotionLibraryAvailability();
-      activeMixer.stopAllAction();
-      activeAnimationClip=retargeted;
-      const action=activeMixer.clipAction(retargeted);
-      action.reset();
-      action.enabled=true;
-      action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
-      action.clampWhenFinished=!loopEnabled;
-      action.timeScale=speed;
-      action.play();
-      isPlaying=true;
-      sequencePlaying=false;
-      sequenceIndex=-1;
-      activeAction="transfer";
-      timelineTime=0;
-      actionTime=0;
+      startImportedClip(retargeted,"transfer");
       $("#activeMotionLabel").textContent="RETARGETED / "+clip.name.toUpperCase();
       $("#trackClipLabel").textContent="Retargeted "+clip.name;
-      $("#playButton").textContent="Ⅱ";
-      $("#workspaceStatus").textContent="Retarget complete · "+tracks.length+" bone tracks applied";
-      updateTimeUI();
-      toast("Retargeted "+tracks.length+" bone tracks using source and target rest poses.");
+      $("#workspaceStatus").textContent="Retarget complete · "+retargeted.tracks.length+" bone tracks applied";
+      toast("Retargeted "+retargeted.tracks.length+" bone tracks using source and target rest poses.");
     }
     function loadSecondaryModel(file){
       if(!file)return;
@@ -3123,6 +3324,8 @@ let animatoBootStage = "loading Three.js modules";
     setCameraView("perspective");
     renderSequence();
     updateTimeUI();
+    builtinMotionLibraryPromise=loadBuiltInMotionLibrary();
+    restoreSavedModelPackage();
     animatoBootStage = "ready";
   } catch (error) {
     console.error("Animato startup failed at: " + animatoBootStage, error);
