@@ -15,11 +15,12 @@
     {
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/",
+        "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.5.4/lib/three-vrm.module.min.js"
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261210-blender-bones-retarget-07"></script>
+  <script type="module" src="animato.js?v=20261210-multi-format-import-02"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -65,18 +66,18 @@
         <section class="asset-import-card">
           <div class="import-card-top">
             <span class="section-label">TARGET CHARACTER</span>
-            <span class="supported-tag">12 MODEL FORMATS</span>
+            <span class="supported-tag">13 MODEL FORMATS</span>
           </div>
           <label class="dropzone" id="dropzone" for="modelInput">
             <span class="upload-symbol">＋</span>
             <strong>Import rigged model</strong>
             <small>Drop a file here or <u>browse</u></small>
           </label>
-          <input id="modelInput" type="file" multiple accept=".glb,.gltf,.fbx,.dae,.obj,.mtl,.stl,.ply,.3mf,.3ds,.usdz,.wrl,.vrml,.bin,.png,.jpg,.jpeg,.webp,.tga" hidden>
+          <input id="modelInput" type="file" multiple accept=".glb,.gltf,.fbx,.vrm,.dae,.obj,.mtl,.stl,.ply,.3mf,.3ds,.usdz,.wrl,.vrml,.bin,.png,.jpg,.jpeg,.webp,.tga" hidden>
           <div class="model-package-tools">
             <button class="package-folder-button" id="chooseModelFolder" type="button">▱ Import Unreal export folder</button>
             <input id="modelFolderInput" type="file" webkitdirectory directory multiple hidden>
-            <small>Choose a rigged GLB / glTF / FBX / DAE, or a static OBJ / STL / PLY / 3MF / 3DS / USDZ / VRML model. Include companion texture and material files when needed.</small>
+            <small>Choose a rigged GLB / glTF / FBX / VRM / DAE, or a static OBJ / STL / PLY / 3MF / 3DS / USDZ / VRML model. Include companion texture and material files when needed.</small>
           </div>
           <section class="model-package-panel" id="modelPackagePanel" hidden>
             <div class="package-panel-heading"><strong id="modelPackageTitle">Model package detected</strong><span id="modelPackageCount">0 FILES</span></div>
