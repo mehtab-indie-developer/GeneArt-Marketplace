@@ -237,12 +237,14 @@ let animatoBootStage = "loading Three.js modules";
     }
 
     let sampleRig = createSampleRig();
-    let activeRoot = sampleRig.root;
+    let activeRoot = null;
     let uploadedModel = false;
     let activeMixer = null;
     let activeAnimationClip = null;
     let importedClips = [];
     let targetModelRoot = null;
+    let targetRestPose = new Map();
+    let transferSourceRestPose = new Map();
     let objectURL = null;
     let companionObjectURLs = [];
     let pendingModelFiles = [];
@@ -266,7 +268,14 @@ let animatoBootStage = "loading Three.js modules";
     let attachedPropURL = null;
     let attachedPropAnchor = null;
     let selectedRigNode = null;
-    let skeletonHelper = null;
+    let skeletonOverlayGroup = null;
+    let skeletonBoneVisuals = [];
+    let skeletonJointVisuals = [];
+    let skeletonBoneGeometry = null;
+    let skeletonJointGeometry = null;
+    let skeletonBoneMaterial = null;
+    let skeletonBoneSelectedMaterial = null;
+    let skeletonJointMaterial = null;
     let xrayEnabled = false;
     const xrayMaterialStates = new Map();
     let cameraBookmarks = {};
@@ -290,8 +299,6 @@ let animatoBootStage = "loading Three.js modules";
     const cameraCapture = {stream:null,landmarker:null,raf:0,lastLandmarks:null,calibration:null,recording:false,startedAt:0,lastSampleAt:0,frames:[],targets:[],lastVideoTime:-1,lastDetectionAt:0};
     const clock = new THREE.Clock();
     const pressedKeys = new Set();
-
-    scene.add(activeRoot);
 
     function resize() {
       const frame = $("#viewportFrame");
@@ -387,7 +394,8 @@ let animatoBootStage = "loading Three.js modules";
       let ready=0;
       buttons.forEach(button=>{
         const actionName=button.dataset.action;
-        const available=!uploadedModel || !!getClipForAction(actionName);
+        const hasCharacter = !!activeRoot;
+        const available = hasCharacter && (!uploadedModel ? activeRoot === sampleRig.root : !!getClipForAction(actionName));
         button.disabled=uploadedModel&&!available;
         button.classList.toggle("unavailable",uploadedModel&&!available);
         button.title=available
@@ -401,7 +409,9 @@ let animatoBootStage = "loading Three.js modules";
         if(available)ready++;
       });
       const count=$("#libraryCount");
-      if(count)count.textContent=uploadedModel ? ready+" / "+buttons.length+" READY" : buttons.length+" ACTIONS";
+      if(count)count.textContent = uploadedModel
+        ? ready + " / " + buttons.length + " READY"
+        : (activeRoot ? buttons.length + " DEMO ACTIONS" : "0 / " + buttons.length + " READY");
     }
 
     function startImportedClip(clip, actionName="imported") {
@@ -463,6 +473,11 @@ let animatoBootStage = "loading Three.js modules";
     }
 
     function setAction(name, preserveTime) {
+      if(!activeRoot){
+        viewportToast("Import a rigged character before playing animation.");
+        $("#workspaceStatus").textContent = "Waiting for a character upload";
+        return false;
+      }
       if(uploadedModel&&!getClipForAction(name)){
         const available=importedClips.map(clip=>clip.name).filter(Boolean).join(", ");
         const message="No "+name+" animation is embedded. Available clips: "+(available||"none")+".";
@@ -731,6 +746,11 @@ let animatoBootStage = "loading Three.js modules";
     }
 
     function addToSequence(name) {
+      if(!activeRoot){toast("Import a character before adding animation to the timeline.");return;}
+      if(uploadedModel&&!getClipForAction(name)){
+        toast("This character has no "+name+" clip. Import or retarget a matching animation first.");
+        return;
+      }
       if (sequence.length >= 8) {
         toast("A sequence can contain up to 8 actions in this preview.");
         return;
@@ -773,10 +793,14 @@ let animatoBootStage = "loading Three.js modules";
       const clipCount=$("#clipCount");
       const fileFormat=$("#fileFormat");
       const modelReady=$("#modelReady");
+      const modelSummary=$("#modelSummary");
+      const boneTotal=collectBones(targetModelRoot||activeRoot).length;
       if(modelName)modelName.textContent=file.name;
-      if(modelState)modelState.textContent=clips.length?"Rig + "+clips.length+" animation clip(s)":"Model loaded · no embedded clips";
+      if(modelState)modelState.textContent=hasSkeleton
+        ? (clips.length ? "Rigged character · " + clips.length + " animation clip(s)" : "Rigged character · no embedded clips")
+        : "Model loaded · no skeleton rig";
       if(propertyModelName)propertyModelName.textContent=file.name;
-      if(propertyModelType)propertyModelType.textContent="Imported 3D model";
+      if(propertyModelType)propertyModelType.textContent=hasSkeleton?"Imported rigged character":"Imported model · no rig";
       if(skeletonValue){
         skeletonValue.textContent=hasSkeleton?"RIG DETECTED":"NO RIG FOUND";
         skeletonValue.className=hasSkeleton?"good-value":"";
@@ -784,13 +808,22 @@ let animatoBootStage = "loading Three.js modules";
       if(clipCount)clipCount.textContent=clips.length+" CLIPS";
       updateBoneFeatureReadout();
       if(fileFormat)fileFormat.textContent=file.name.toLowerCase().endsWith(".fbx")?"FBX":file.name.toLowerCase().endsWith(".gltf")?"GLTF":"GLB";
-      if(modelReady)modelReady.style.color="#6cd5ad";
+      if(modelSummary)modelSummary.textContent=boneTotal+" bones · "+clips.length+" embedded animation clips";
+      if(modelReady){
+        modelReady.style.color=hasSkeleton?"#6cd5ad":"#e3ad70";
+        modelReady.title=hasSkeleton?"Rigged character uploaded":"Character uploaded · no skeleton detected";
+      }
+      syncCharacterImportUI(file);
       $("#workspaceStatus").textContent=clips.length?"Model ready · "+clips.length+" clips":"Model ready · no motion clips";
     }
 
     function clearCurrentModel() {
       clearSkeletonOverlay();
       if (activeRoot) scene.remove(activeRoot);
+      activeRoot = null;
+      uploadedModel = false;
+      importedClips = [];
+      targetRestPose = new Map();
       transformControls.detach();
       targetModelRoot = null;
       selectedRigNode = null;
@@ -799,6 +832,9 @@ let animatoBootStage = "loading Three.js modules";
         activeMixer = null;
       }
       activeAnimationClip = null;
+      isPlaying = false;
+      sequencePlaying = false;
+      activeAction = "";
       if (objectURL) {
         URL.revokeObjectURL(objectURL);
         objectURL = null;
@@ -987,6 +1023,7 @@ let animatoBootStage = "loading Three.js modules";
           importedClips = clips || [];
           syncMotionLibraryAvailability();
           targetModelRoot = loaded;
+          targetRestPose = captureRestPose(loaded);
           activeMixer = new THREE.AnimationMixer(loaded);
           try { refreshSkeletonOverlay(); } catch (overlayError) { console.warn("Animato skeleton overlay unavailable:", overlayError); }
           renderImportedClipControls();
@@ -1223,6 +1260,7 @@ let animatoBootStage = "loading Three.js modules";
     }
 
     function toggleWireframe() {
+      if(!activeRoot){toast("Import a character before changing its wireframe.");return;}
       wireframeEnabled = !wireframeEnabled;
       activeRoot.traverse(child => {
         if (!child.isMesh || !child.material) return;
@@ -1273,6 +1311,7 @@ let animatoBootStage = "loading Three.js modules";
         if (!uploadedModel) updateSamplePose(delta);
       }
       if(activeMixer && isPlaying)activeMixer.update(delta);
+      if(skeletonOverlayGroup && skeletonOverlayGroup.visible)updateSkeletonOverlay();
       updateTimeUI();
       if (activeRoot && !uploadedModel) {
         const moveSpeed = 1.7 * delta;
@@ -1327,7 +1366,7 @@ let animatoBootStage = "loading Three.js modules";
     }
     function setCharacterXRay(enabled){
       xrayEnabled=!!enabled;
-      if(!activeRoot||!uploadedModel){
+      if(!activeRoot||!uploadedModel||!collectBones(targetModelRoot||activeRoot).length){
         xrayEnabled=false;
         toast("Load a rigged character before enabling X-Ray.");
       }else if(xrayEnabled){
@@ -1345,7 +1384,7 @@ let animatoBootStage = "loading Three.js modules";
           });
         });
       }else restoreXRayMaterials();
-      if(skeletonHelper)skeletonHelper.visible=xrayEnabled;
+      if(skeletonOverlayGroup)skeletonOverlayGroup.visible=xrayEnabled;
       const toggle=$("#xrayToggle");
       if(toggle){toggle.classList.toggle("active",xrayEnabled);toggle.setAttribute("aria-pressed",String(xrayEnabled));}
       if(enabled&&xrayEnabled)toast("X-Ray view enabled · skeleton overlay visible.");
@@ -1409,7 +1448,32 @@ let animatoBootStage = "loading Three.js modules";
       if(root)root.traverse(node=>{if(node.name&&(node.isBone||node.isGroup||node.isMesh))result.push(node);});
       return result.slice(0,240);
     };
-    const normalizeBoneKey = name => String(name||"").toLowerCase().replace(/mixamorig|armature|skeleton|rig/gi,"").replace(/[^a-z0-9]/g,"");
+    const normalizeBoneKey = name => String(name||"")
+      .toLowerCase()
+      .replace(/mixamorig|armature|skeleton|rig/gi,"")
+      .replace(/[_\\-.]\\d{2,4}$/,"")
+      .replace(/[^a-z0-9]/g,"");
+    const captureRestPose = root => {
+      const pose = new Map();
+      collectBones(root).forEach(bone => pose.set(bone, {
+        position: bone.position.clone(),
+        quaternion: bone.quaternion.clone(),
+        scale: bone.scale.clone()
+      }));
+      return pose;
+    };
+    function getBoneTrackDescriptor(trackName, bones) {
+      const ordered = bones.slice().sort((a,b)=>(b.name||"").length-(a.name||"").length);
+      for (const bone of ordered) {
+        const name = String(bone.name||"");
+        const marker = trackName.indexOf(name);
+        if (!name || marker < 0) continue;
+        const suffix = trackName.slice(marker + name.length);
+        const property = suffix.match(/[.\\]](position|quaternion|scale)(?:$|\\[)/);
+        if (property) return {bone, property:property[1]};
+      }
+      return null;
+    }
     const findMorphTargets = () => {
       const entries=[];
       if(activeRoot)activeRoot.traverse(node=>{
@@ -1433,7 +1497,11 @@ let animatoBootStage = "loading Three.js modules";
       const sources=collectBones(transferSourceRoot),targets=collectBones(targetModelRoot||activeRoot);
       if(!sources.length||!targets.length){transferMappings=[];host.innerHTML='<div class="mode-empty">Both source and target need bone-based rigs. Source: '+sources.length+' · Target: '+targets.length+'.</div>';return;}
       const previous=new Map(transferMappings.map(mapping=>[mapping.sourceName,mapping.targetName]));
-      transferMappings=sources.map(source=>({sourceName:source.name,targetName:(previous.get(source.name) ?? targets.find(target=>normalizeBoneKey(target.name)===normalizeBoneKey(source.name))?.name) || ""}));
+      transferMappings=sources.map(source=>{
+        const key=normalizeBoneKey(source.name);
+        const exact=targets.find(target=>normalizeBoneKey(target.name)===key);
+        return {sourceName:source.name,targetName:(previous.get(source.name) ?? exact?.name) || ""};
+      });
       host.innerHTML=transferMappings.map(mapping=>'<label class="mode-map-row"><span>'+safeText(mapping.sourceName)+'</span><select data-map-source="'+safeText(mapping.sourceName)+'"><option value="">— Not mapped —</option>'+targets.map(target=>'<option value="'+safeText(target.name)+'" '+(target.name===mapping.targetName?"selected":"")+'>'+safeText(target.name)+'</option>').join("")+'</select></label>').join("");
       $("#transferMatchCount").textContent=transferMappings.filter(item=>item.targetName).length+" / "+transferMappings.length+" MATCHED";
     }
@@ -1605,6 +1673,7 @@ let animatoBootStage = "loading Three.js modules";
       const done=(root,clips)=>{
         transferSourceClips=clips||[];
         transferSourceRoot=normalizeImportedRoot(root);
+        transferSourceRestPose = captureRestPose(root);
         transferSourceRoot.name="Animation Source";
         transferSourceRoot.position.x=-1.45;
         scene.add(transferSourceRoot);
@@ -2263,6 +2332,7 @@ let animatoBootStage = "loading Three.js modules";
     });
     $$(".main-menu [data-menu-trigger]").forEach(button=>button.setAttribute("aria-expanded","false"));
     $$("#viewportFrame [data-transform]").forEach(button=>button.addEventListener("click",()=>{
+      if(!activeRoot){toast("Import a character before using transform tools.");return;}
       const mode=button.dataset.transform;
       $$("#viewportFrame [data-transform]").forEach(item=>item.classList.toggle("selected",item===button));
       if(mode==="select"){transformControls.detach();selectedSceneObject=null;}
@@ -2380,6 +2450,7 @@ let animatoBootStage = "loading Three.js modules";
       $("#boneScanSelected").textContent=bone.name||"Bone";
       $("#boneScanParent").textContent=bone.parent?.name||"Scene root";
       $("#boneScanChildren").textContent=String(bone.children.filter(child=>child.isBone).length);
+      updateSkeletonOverlay();
     });
     $("#xrayToggle").addEventListener("click",()=>setCharacterXRay(!xrayEnabled));
     updateBoneFeatureReadout();
@@ -2653,11 +2724,20 @@ let animatoBootStage = "loading Three.js modules";
       window.removeEventListener("resize", resize);
     });
     $("#modelInput").addEventListener("click", () => { $("#modelInput").value = ""; });
-    setAction("idle");
+    $("#removeModelButton").addEventListener("click", () => {
+      removeActiveCharacter();
+      $("#modelInput").click();
+    });
+    $("#viewportImportButton").addEventListener("click", () => $("#modelInput").click());
+    syncCharacterImportUI();
+    syncMotionLibraryAvailability();
+    updateBoneFeatureReadout();
+    activeAction = "";
+    isPlaying = false;
+    setCameraView("perspective");
     renderSequence();
     updateTimeUI();
     animatoBootStage = "ready";
-    loadStarterCharacter();
   } catch (error) {
     console.error("Animato startup failed at: " + animatoBootStage, error);
     let webgl2 = false;
