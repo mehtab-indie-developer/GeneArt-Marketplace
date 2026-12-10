@@ -266,6 +266,9 @@ let animatoBootStage = "loading Three.js modules";
     let attachedPropURL = null;
     let attachedPropAnchor = null;
     let selectedRigNode = null;
+    let skeletonHelper = null;
+    let xrayEnabled = false;
+    const xrayMaterialStates = new Map();
     let cameraBookmarks = {};
     let activeWorkspace = "live";
     let segmentDuration = 2.2;
@@ -697,12 +700,14 @@ let animatoBootStage = "loading Three.js modules";
         skeletonValue.className=hasSkeleton?"good-value":"";
       }
       if(clipCount)clipCount.textContent=clips.length+" CLIPS";
+      updateBoneFeatureReadout();
       if(fileFormat)fileFormat.textContent=file.name.toLowerCase().endsWith(".fbx")?"FBX":file.name.toLowerCase().endsWith(".gltf")?"GLTF":"GLB";
       if(modelReady)modelReady.style.color="#6cd5ad";
       $("#workspaceStatus").textContent=clips.length?"Model ready · "+clips.length+" clips":"Model ready · no motion clips";
     }
 
     function clearCurrentModel() {
+      clearSkeletonOverlay();
       if (activeRoot) scene.remove(activeRoot);
       transformControls.detach();
       targetModelRoot = null;
@@ -875,6 +880,7 @@ let animatoBootStage = "loading Three.js modules";
           scene.add(wrapper);
           uploadedModel = true;
           importedClips = clips || [];
+          refreshSkeletonOverlay();
           targetModelRoot = loaded;
           activeMixer = new THREE.AnimationMixer(loaded);
           renderImportedClipControls();
@@ -886,6 +892,7 @@ let animatoBootStage = "loading Three.js modules";
           sequence = [];
           renderSequence();
           setImportedModelInfo(file, importedClips, hasSkeleton);
+          if($("#starterModelCredit"))$("#starterModelCredit").hidden=true;
           setAction("idle");
           if (!importedClips.length) {
             viewportToast("Model loaded. This file has no embedded animation clips. Use Retarget & Transfer or import an animated FBX.");
@@ -931,6 +938,61 @@ let animatoBootStage = "loading Three.js modules";
       }
     }
 
+
+
+    function loadStarterCharacter(){
+      const modelUrl=new URL("../assets/3dmodel/scene.gltf",document.baseURI).href;
+      const starterFile={name:"CyberStyle Anime Character.gltf"};
+      $("#workspaceStatus").textContent="Loading built-in CyberStyle character…";
+      $("#modelState").textContent="Loading rig and embedded animations…";
+      loading.classList.remove("done");
+      new GLTFLoader().load(modelUrl,gltf=>{
+        try{
+          clearCurrentModel();
+          const loaded=gltf.scene;
+          const wrapper=normalizeImportedRoot(loaded);
+          activeRoot=wrapper;
+          scene.add(wrapper);
+          uploadedModel=true;
+          importedClips=(gltf.animations||[]).map(clip=>{
+            const clean=clip.clone();
+            clean.name=String(clean.name||"Animation").split("|").pop();
+            return clean;
+          });
+          targetModelRoot=loaded;
+          activeMixer=new THREE.AnimationMixer(loaded);
+          selectedSceneObject=wrapper;
+          transformControls.detach();
+          actionTime=0;timelineTime=0;sequencePlaying=false;sequence=[];renderSequence();
+          renderImportedClipControls();
+          setImportedModelInfo(starterFile,importedClips,collectBones(loaded).length>0);
+          $("#modelName").textContent="CyberStyle Anime Character";
+          if($("#propertyModelName"))$("#propertyModelName").textContent="CyberStyle Anime Character";
+          $("#modelState").textContent="Built-in rig · "+collectBones(loaded).length+" bones · "+importedClips.length+" clips";
+          $("#workspaceStatus").textContent="CyberStyle ready · "+collectBones(loaded).length+" bones · "+importedClips.length+" clips";
+          if($("#starterModelCredit"))$("#starterModelCredit").hidden=false;
+          refreshSkeletonOverlay();
+          setAction("idle");
+          setCameraView("perspective");
+          $("#modelReady").title="Built-in rigged character ready";
+          refreshPackageAnimationButton();
+          renderWorkspacePanels();
+          loading.classList.add("done");
+          toast("CyberStyle character loaded · "+collectBones(loaded).length+" bones · Walk + Idle clips.");
+        }catch(error){
+          console.error("Built-in character setup failed:",error);
+          $("#workspaceStatus").textContent="Built-in character could not be prepared";
+          loading.classList.add("done");
+          toast(error.message||"Could not prepare the built-in character.");
+        }
+      },undefined,error=>{
+        console.error("Built-in CyberStyle model failed to load:",error);
+        $("#workspaceStatus").textContent="Built-in character unavailable · sample rig active";
+        $("#modelState").textContent="Built-in model could not be loaded";
+        loading.classList.add("done");
+        toast("Could not load the repository character. Use Import rigged model to select it manually.");
+      });
+    }
 
     function getPendingPackageAnimationFiles() {
       return activePackageFiles.filter(file => file !== loadedModelFile &&
@@ -1117,6 +1179,107 @@ let animatoBootStage = "loading Three.js modules";
       if(root)root.traverse(node=>{if(node.isBone)result.push(node);});
       return result;
     };
+    function restoreXRayMaterials(){
+      xrayMaterialStates.forEach((state,material)=>{
+        material.transparent=state.transparent;
+        material.opacity=state.opacity;
+        material.depthWrite=state.depthWrite;
+        material.needsUpdate=true;
+      });
+      xrayMaterialStates.clear();
+    }
+    function clearSkeletonOverlay(){
+      restoreXRayMaterials();
+      if(skeletonHelper){
+        scene.remove(skeletonHelper);
+        skeletonHelper.geometry?.dispose();
+        const materials=Array.isArray(skeletonHelper.material)?skeletonHelper.material:[skeletonHelper.material];
+        materials.filter(Boolean).forEach(material=>material.dispose());
+        skeletonHelper=null;
+      }
+      xrayEnabled=false;
+      const toggle=$("#xrayToggle");
+      if(toggle){toggle.classList.remove("active");toggle.setAttribute("aria-pressed","false");}
+    }
+    function setCharacterXRay(enabled){
+      xrayEnabled=!!enabled;
+      if(!activeRoot||!uploadedModel){
+        xrayEnabled=false;
+        toast("Load a rigged character before enabling X-Ray.");
+      }else if(xrayEnabled){
+        activeRoot.traverse(node=>{
+          if(!node.isMesh||!node.material)return;
+          const materials=Array.isArray(node.material)?node.material:[node.material];
+          materials.forEach(material=>{
+            if(!xrayMaterialStates.has(material)){
+              xrayMaterialStates.set(material,{transparent:material.transparent,opacity:material.opacity,depthWrite:material.depthWrite});
+            }
+            material.transparent=true;
+            material.opacity=Math.min(Number(material.opacity??1),0.24);
+            material.depthWrite=false;
+            material.needsUpdate=true;
+          });
+        });
+      }else restoreXRayMaterials();
+      if(skeletonHelper)skeletonHelper.visible=xrayEnabled;
+      const toggle=$("#xrayToggle");
+      if(toggle){toggle.classList.toggle("active",xrayEnabled);toggle.setAttribute("aria-pressed",String(xrayEnabled));}
+      if(enabled&&xrayEnabled)toast("X-Ray view enabled · skeleton overlay visible.");
+      else if(!enabled)toast("X-Ray view disabled.");
+    }
+    function refreshSkeletonOverlay(){
+      if(skeletonHelper){
+        scene.remove(skeletonHelper);
+        skeletonHelper.geometry?.dispose();
+        const materials=Array.isArray(skeletonHelper.material)?skeletonHelper.material:[skeletonHelper.material];
+        materials.filter(Boolean).forEach(material=>material.dispose());
+        skeletonHelper=null;
+      }
+      if(uploadedModel&&activeRoot&&collectBones(activeRoot).length){
+        skeletonHelper=new THREE.SkeletonHelper(activeRoot);
+        skeletonHelper.name="Animato Skeleton X-Ray";
+        skeletonHelper.material=new THREE.LineBasicMaterial({color:0xffc778,transparent:true,opacity:.98,depthTest:false});
+        skeletonHelper.renderOrder=50;
+        skeletonHelper.visible=xrayEnabled;
+        scene.add(skeletonHelper);
+      }
+      if(xrayEnabled)setCharacterXRay(true);
+      updateBoneFeatureReadout();
+    }
+    function updateBoneFeatureReadout(){
+      const count=collectBones(targetModelRoot||activeRoot).length;
+      const badge=$("#boneCountBadge");
+      if(badge){badge.textContent=count+" BONES";badge.title=count+" skeletal bones detected";}
+      const scanCount=$("#boneScanCount");
+      if(scanCount)scanCount.textContent=count+" BONES DETECTED";
+    }
+    function renderBoneScan(){
+      const root=targetModelRoot||activeRoot;
+      const bones=collectBones(root);
+      const query=($("#boneScanSearch")?.value||"").trim().toLowerCase();
+      const list=$("#boneScanList");
+      if(!list)return;
+      const filtered=bones.map((bone,index)=>{
+        let parent=bone.parent,depth=0,parentName="—";
+        while(parent){
+          if(parent.isBone){if(parentName==="—")parentName=parent.name||"Bone";depth++;}
+          parent=parent.parent;
+        }
+        return {bone,index,depth,parentName};
+      }).filter(item=>!query||String(item.bone.name||"").toLowerCase().includes(query)||item.parentName.toLowerCase().includes(query));
+      const count=$("#boneScanCount");
+      if(count)count.textContent=bones.length+" BONES DETECTED";
+      list.innerHTML=filtered.length?filtered.map(item=>
+        '<button class="bone-scan-row '+(item.bone===selectedRigNode?"selected":"")+'" type="button" data-bone-index="'+item.index+'" style="--bone-depth:'+Math.min(item.depth,8)+'">'+
+          '<span class="bone-scan-joint"></span><span class="bone-scan-name">'+safeText(item.bone.name||("Bone "+(item.index+1)))+'</span>'+
+          '<small>'+safeText(item.parentName)+'</small></button>'
+      ).join(""):'<div class="bone-scan-empty">'+(bones.length?"No bones match this search.":"No skeleton bones were detected on this character.")+'</div>';
+      const selected=$("#boneScanSelected");
+      if(selected)selected.textContent=selectedRigNode?.name||"Select a bone to inspect";
+      const total=$("#boneScanTotal");
+      if(total)total.textContent=String(bones.length);
+    }
+
     const collectNamedNodes = root => {
       const result=[];
       if(root)root.traverse(node=>{if(node.name&&(node.isBone||node.isGroup||node.isMesh))result.push(node);});
@@ -1480,14 +1643,15 @@ let animatoBootStage = "loading Three.js modules";
       const livePosition=activeRoot.position.clone();
       const wasComparisonOffset=activeWorkspace==="transfer"&&transferTargetPositionSnapshot;
       if(wasComparisonOffset)activeRoot.position.copy(transferTargetPositionSnapshot);
+      const clipsToExport=importedClips.filter(clip=>clip&&clip.tracks&&clip.tracks.length);
       new GLTFExporter().parse(activeRoot,result=>{
         if(wasComparisonOffset)activeRoot.position.copy(livePosition);
         const blob=result instanceof ArrayBuffer?new Blob([result],{type:"model/gltf-binary"}):new Blob([JSON.stringify(result)],{type:"model/gltf+json"});
-        downloadBlob(blob,"animato-character.glb");toast("Character GLB export created.");
+        downloadBlob(blob,"animato-character-with-animations.glb");toast("Exported character with "+clipsToExport.length+" animation clip(s).");
       },error=>{
         if(wasComparisonOffset)activeRoot.position.copy(livePosition);
         console.error(error);toast("GLB export failed for this model.");
-      },{binary:true,animations:importedClips||[]});
+      },{binary:true,animations:clipsToExport});
     }
     function capturePNG(){
       renderer.domElement.toBlob(blob=>{if(blob){downloadBlob(blob,"animato-viewport.png");toast("Viewport PNG exported.");}else toast("Viewport capture failed.");},"image/png");
@@ -2059,8 +2223,38 @@ let animatoBootStage = "loading Three.js modules";
       toast("Playing your action sequence.");
     });
 
+    // Skeleton inspection and X-Ray controls.
+    $("#boneScanToggle").addEventListener("click",()=>{
+      const panel=$("#boneScanPanel");
+      panel.hidden=!panel.hidden;
+      if(!panel.hidden){renderBoneScan();$("#boneScanSearch").focus();}
+      $("#boneScanToggle").classList.toggle("active",!panel.hidden);
+      $("#boneScanToggle").setAttribute("aria-expanded",String(!panel.hidden));
+    });
+    $("#boneScanClose").addEventListener("click",()=>{
+      $("#boneScanPanel").hidden=true;
+      $("#boneScanToggle").classList.remove("active");
+      $("#boneScanToggle").setAttribute("aria-expanded","false");
+    });
+    $("#boneScanSearch").addEventListener("input",renderBoneScan);
+    $("#boneScanList").addEventListener("click",event=>{
+      const row=event.target.closest("[data-bone-index]");
+      if(!row)return;
+      const bone=collectBones(targetModelRoot||activeRoot)[Number(row.dataset.boneIndex)];
+      if(!bone)return;
+      selectedRigNode=bone;
+      selectedSceneObject=bone;
+      renderBoneScan();
+      $("#boneScanSelected").textContent=bone.name||"Bone";
+      $("#boneScanParent").textContent=bone.parent?.name||"Scene root";
+      $("#boneScanChildren").textContent=String(bone.children.filter(child=>child.isBone).length);
+    });
+    $("#xrayToggle").addEventListener("click",()=>setCharacterXRay(!xrayEnabled));
+    updateBoneFeatureReadout();
+
     // Embedded clip selector for models whose clip names don't match preset actions.
     $("#playImportedClipButton").addEventListener("click",playSelectedImportedClip);
+    $("#exportAnimatedCharacterButton").addEventListener("click",exportGLB);
     $("#stopImportedClipButton").addEventListener("click",()=>{
       if(activeMixer)activeMixer.stopAllAction();
       isPlaying=false;$("#playButton").textContent="▶";toast("Imported clip stopped.");
@@ -2325,8 +2519,8 @@ let animatoBootStage = "loading Three.js modules";
     setAction("idle");
     renderSequence();
     updateTimeUI();
-    $("#viewportLoading").classList.add("done");
     animatoBootStage = "ready";
+    loadStarterCharacter();
   } catch (error) {
     console.error("Animato startup failed at: " + animatoBootStage, error);
     let webgl2 = false;
