@@ -219,11 +219,11 @@ function relatedItemsMarkup(asset, kind) {
     return '<button class="mat-related-card ga-related-card" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.name) + '">' +
       '<span class="mat-related-preview"><img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2"></span>' +
       '<span class="mat-related-copy"><strong>' + escapeHTML(item.name) + '</strong><small>' + escapeHTML(subcategory) + (origin ? ' · ' + origin : '') + '</small>' +
-      '<em>' + (isAudio ? 'OPEN AUDIO TRACK ↗' : 'OPEN 3D ASSET ↗') + '</em></span></button>';
+      '<em>' + (isAudio ? 'OPEN AUDIO TRACK ↗' : 'OPEN 3D MODEL ↗') + '</em></span></button>';
   }).join('');
-  const heading = isAudio ? 'More music & sound' : 'More 3D resources';
-  const label = isAudio ? 'RELATED AUDIO' : 'RELATED 3D ASSETS';
-  const empty = '<div class="ga-related-empty">More ' + (isAudio ? 'audio tracks' : '3D models and resources') + ' will appear here as creators upload them.</div>';
+  const heading = isAudio ? 'More music & sound' : 'More 3D Models';
+  const label = isAudio ? 'RELATED AUDIO' : 'RELATED 3D MODELS';
+  const empty = '<div class="ga-related-empty">More ' + (isAudio ? 'audio tracks' : '3D models') + ' will appear here as creators upload them.</div>';
   return '<section class="mat-related-section ga-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>' + heading + '</h3></div><span>' + label + '</span></div><div class="mat-related-grid ga-related-grid">' + (cards || empty) + '</div></section>';
 }
 
