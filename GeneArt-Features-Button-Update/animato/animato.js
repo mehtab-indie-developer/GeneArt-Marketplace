@@ -324,20 +324,43 @@ let animatoBootStage = "loading Three.js modules";
       });
     });
 
+    function getCharacterFrame(){
+      const box=new THREE.Box3();
+      if(activeRoot){
+        activeRoot.updateWorldMatrix(true,true);
+        box.setFromObject(activeRoot);
+      }
+      if(box.isEmpty())return {center:new THREE.Vector3(0,1.25,0),size:new THREE.Vector3(1.5,2.5,1)};
+      const center=box.getCenter(new THREE.Vector3());
+      const size=box.getSize(new THREE.Vector3());
+      return {center,size};
+    }
     function setCameraView(view) {
-      const target = new THREE.Vector3(0, 1.22, 0);
-      const distance = Math.max(5.6, camera.position.distanceTo(controls.target));
-      const positions = {
-        perspective: [4.1, 3.15, 6.1],
-        front: [0, 1.8, distance],
-        side: [distance, 1.8, 0],
-        top: [0, distance, 0.001]
+      const {center,size}=getCharacterFrame();
+      const aspect=Math.max(0.65,viewport.clientWidth/Math.max(1,viewport.clientHeight));
+      const vFov=THREE.MathUtils.degToRad(camera.fov);
+      const hFov=2*Math.atan(Math.tan(vFov/2)*aspect);
+      const verticalFit=(Math.max(size.y,0.5)*0.5)/Math.tan(vFov/2);
+      const horizontalFit=(Math.max(size.x,size.z,0.5)*0.5)/Math.tan(hFov/2);
+      const distance=Math.max(verticalFit,horizontalFit)*1.32+Math.max(size.z,0.25)*0.12;
+      const directions={
+        perspective:new THREE.Vector3(0.32,0.12,1).normalize(),
+        front:new THREE.Vector3(0,0,1),
+        side:new THREE.Vector3(1,0,0),
+        top:new THREE.Vector3(0,1,0)
       };
-      const position = positions[view] || positions.perspective;
-      camera.position.set(position[0], position[1], position[2]);
-      controls.target.copy(target);
+      const direction=directions[view]||directions.perspective;
+      camera.up.set(0,1,0);
+      if(view==="top")camera.up.set(0,0,-1);
+      camera.position.copy(center).addScaledVector(direction,distance);
+      camera.near=Math.max(0.01,distance/1000);
+      camera.far=Math.max(100,distance*20);
+      camera.updateProjectionMatrix();
+      controls.target.copy(center);
+      controls.minDistance=Math.max(0.25,Math.min(1.2,size.y*0.12));
+      controls.maxDistance=Math.max(24,distance*7);
       controls.update();
-      $$("[data-camera]").forEach(button => button.classList.toggle("active", button.dataset.camera === view));
+      $("[data-camera]").forEach(button => button.classList.toggle("active", button.dataset.camera === view));
     }
 
     function setActionButtons(name) {
@@ -363,8 +386,11 @@ let animatoBootStage = "loading Three.js modules";
       if (!activeMixer) return false;
       const clip = getClipForAction(name);
       if (!clip) {
-        activeMixer.stopAllAction();activeAnimationClip=null;
-        viewportToast("No matching " + name + " clip in this model. Choose an imported clip below the motion library.");
+        activeMixer.stopAllAction();
+        activeAnimationClip=null;
+        isPlaying=false;
+        $("#playButton").textContent="▶";
+        viewportToast("No matching " + name + " clip in this model. Choose an embedded clip below the library.");
         $("#workspaceStatus").textContent = "No matching motion clip";
         return false;
       }
@@ -378,11 +404,19 @@ let animatoBootStage = "loading Three.js modules";
       const animation = activeMixer.clipAction(clip);
       animation.reset();
       animation.enabled = true;
+      animation.setEffectiveWeight(1);
+      animation.setEffectiveTimeScale(speed);
       animation.setLoop(loopEnabled ? THREE.LoopRepeat : THREE.LoopOnce, loopEnabled ? Infinity : 1);
       animation.clampWhenFinished = !loopEnabled;
-      animation.timeScale = speed;
       animation.play();
-      $("#workspaceStatus").textContent = "Playing " + clip.name;
+      activeMixer.update(0.001);
+      isPlaying=true;
+      sequencePlaying=false;
+      sequenceIndex=-1;
+      timelineTime=0;
+      actionTime=0;
+      $("#playButton").textContent="Ⅱ";
+      $("#workspaceStatus").textContent = "Playing " + clip.name + " · " + clip.duration.toFixed(2) + "s";
       return true;
     }
 
@@ -679,8 +713,9 @@ let animatoBootStage = "loading Three.js modules";
       if(!clip){toast("Select an embedded animation clip.");return;}
       activeMixer.stopAllAction();activeAnimationClip=clip;
       const action=activeMixer.clipAction(clip);action.reset();action.enabled=true;
+      action.setEffectiveWeight(1);action.setEffectiveTimeScale(speed);
       action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
-      action.clampWhenFinished=!loopEnabled;action.timeScale=speed;action.play();
+      action.clampWhenFinished=!loopEnabled;action.play();activeMixer.update(0.001);
       activeAction="imported";isPlaying=true;sequencePlaying=false;timelineTime=0;actionTime=0;
       $("#activeMotionLabel").textContent="CLIP / "+clip.name.toUpperCase();
       $("#trackClipLabel").textContent=clip.name;
@@ -733,7 +768,7 @@ let animatoBootStage = "loading Three.js modules";
       importedPackageAnimationFiles = new Set();
     }
 
-    function normalizeImportedRoot(root) {
+    function normalizeImportedRoot(root,axisCorrection=false) {
       root.traverse((child) => {
         if (child.isMesh) {
           child.castShadow = true;
@@ -744,23 +779,23 @@ let animatoBootStage = "loading Three.js modules";
           }
         }
       });
-      const box = new THREE.Box3().setFromObject(root);
-      const size = new THREE.Vector3();
-      const center = new THREE.Vector3();
-      box.getSize(size);
-      box.getCenter(center);
-      if (!size.y || !Number.isFinite(size.y)) throw new Error("The selected model has no readable 3D geometry.");
       const wrapper = new THREE.Group();
       wrapper.name = "Imported Character";
       wrapper.add(root);
+      // This Sketchfab export stores the armature on the Z-up axis. Rotate the
+      // wrapper, not the animated bones, so all existing animation tracks remain valid.
+      if(axisCorrection)wrapper.rotation.x=Math.PI/2;
+      wrapper.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(wrapper);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      if (!size.y || !Number.isFinite(size.y)) throw new Error("The selected model has no readable upright 3D geometry.");
       wrapper.scale.setScalar(Math.min(3.2, Math.max(0.2, 2.75 / size.y)));
       wrapper.updateMatrixWorld(true);
       const scaledBox = new THREE.Box3().setFromObject(wrapper);
-      const scaledCenter = new THREE.Vector3();
-      scaledBox.getCenter(scaledCenter);
-      wrapper.position.x -= scaledCenter.x;
-      wrapper.position.z -= scaledCenter.z;
-      wrapper.position.y -= scaledBox.min.y;
+      const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+      wrapper.position.set(-scaledCenter.x,-scaledBox.min.y,-scaledCenter.z);
+      wrapper.updateMatrixWorld(true);
       return wrapper;
     }
 
@@ -955,7 +990,7 @@ let animatoBootStage = "loading Three.js modules";
         try{
           clearCurrentModel();
           const loaded=gltf.scene;
-          const wrapper=normalizeImportedRoot(loaded);
+          const wrapper=normalizeImportedRoot(loaded,true);
           activeRoot=wrapper;
           scene.add(wrapper);
           uploadedModel=true;
@@ -979,6 +1014,7 @@ let animatoBootStage = "loading Three.js modules";
           refreshSkeletonOverlay();
           setAction("idle");
           setCameraView("perspective");
+          if($("#workspaceStatus"))$("#workspaceStatus").textContent="CyberStyle ready · upright full-body view · "+collectBones(loaded).length+" bones · Walk + Idle";
           $("#modelReady").title="Built-in rigged character ready";
           refreshPackageAnimationButton();
           renderWorkspacePanels();
@@ -1152,9 +1188,9 @@ let animatoBootStage = "loading Three.js modules";
             }
           }
         }
-        if (activeMixer) activeMixer.update(delta);
-        else if (!uploadedModel) updateSamplePose(delta);
+        if (!uploadedModel) updateSamplePose(delta);
       }
+      if(activeMixer && isPlaying)activeMixer.update(delta);
       updateTimeUI();
       if (activeRoot && !uploadedModel) {
         const moveSpeed = 1.7 * delta;
@@ -2285,7 +2321,11 @@ let animatoBootStage = "loading Three.js modules";
       $("#playButton").textContent = isPlaying ? "Ⅱ" : "▶";
       if (isPlaying && activeMixer && activeAnimationClip) {
         const action = activeMixer.clipAction(activeAnimationClip);
-        if (!action.isRunning()) action.play();
+        action.enabled=true;
+        action.setEffectiveWeight(1);
+        action.setEffectiveTimeScale(speed);
+        if (!action.isRunning()) action.reset().play();
+        activeMixer.update(0.001);
       }
     });
     $("#stopButton").addEventListener("click", () => {
