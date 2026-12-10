@@ -2109,20 +2109,17 @@ function initEvents() {
     event.preventDefault();
     window.location.href = 'converthub/index.html';
   }, true);
-  // The Features X must leave the launcher page entirely. This guarantees
-  // the homepage is rebuilt without any stale modal/scroll-lock state.
+  // Rebuild the homepage on the shared X control. This hard-resets
+  // any stale scroll lock left by an embedded viewer or audio player.
   document.addEventListener('click', event => {
     const exitControl = event.target.closest?.('#modalClose, [data-ga-object-close]');
     if (!exitControl) return;
-    const featureLauncherOpen = !!document.querySelector('#modalContent .feature-app-launcher');
-    if (featureLauncherOpen && exitControl.id === 'modalClose') {
-      event.preventDefault();
-      event.stopImmediatePropagation();
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (exitControl.id === 'modalClose') {
       window.location.assign('./index.html?home=1#top');
       return;
     }
-    event.preventDefault();
-    event.stopImmediatePropagation();
     closeModal();
   }, true);
   document.addEventListener('click', event => {
