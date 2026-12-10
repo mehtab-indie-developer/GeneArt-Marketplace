@@ -65,18 +65,18 @@
         <section class="asset-import-card">
           <div class="import-card-top">
             <span class="section-label">TARGET CHARACTER</span>
-            <span class="supported-tag">GLB / FBX</span>
+            <span class="supported-tag">12 MODEL FORMATS</span>
           </div>
           <label class="dropzone" id="dropzone" for="modelInput">
             <span class="upload-symbol">＋</span>
             <strong>Import rigged model</strong>
             <small>Drop a file here or <u>browse</u></small>
           </label>
-          <input id="modelInput" type="file" multiple accept=".glb,.gltf,.fbx,.bin,.png,.jpg,.jpeg,.webp,.tga,.jpg,.jpeg,.mtl" hidden>
+          <input id="modelInput" type="file" multiple accept=".glb,.gltf,.fbx,.dae,.obj,.mtl,.stl,.ply,.3mf,.3ds,.usdz,.wrl,.vrml,.bin,.png,.jpg,.jpeg,.webp,.tga" hidden>
           <div class="model-package-tools">
             <button class="package-folder-button" id="chooseModelFolder" type="button">▱ Import Unreal export folder</button>
             <input id="modelFolderInput" type="file" webkitdirectory directory multiple hidden>
-            <small>Choose the FBX / GLB / glTF together with its texture and binary files.</small>
+            <small>Choose a rigged GLB / glTF / FBX / DAE, or a static OBJ / STL / PLY / 3MF / 3DS / USDZ / VRML model. Include companion texture and material files when needed.</small>
           </div>
           <section class="model-package-panel" id="modelPackagePanel" hidden>
             <div class="package-panel-heading"><strong id="modelPackageTitle">Model package detected</strong><span id="modelPackageCount">0 FILES</span></div>
@@ -94,7 +94,7 @@
             <span class="model-file-icon">3D</span>
             <span class="model-current-copy">
               <strong id="modelName">NO CHARACTER LOADED</strong>
-              <small id="modelState">Import a rigged GLB / FBX to begin</small>
+              <small id="modelState">Import a 3D model to begin</small>
               <small id="modelSummary">The viewport is ready for your character.</small>
             </span>
             <span class="model-current-actions">
@@ -166,7 +166,7 @@
           </div>
           <div class="workspace-context-meta">
             <span class="context-status" id="workspaceContextStatus">SAMPLE RIG READY</span>
-            <span class="context-format" id="workspaceContextFormat">GLB / FBX</span>
+            <span class="context-format" id="workspaceContextFormat">MULTI-FORMAT 3D</span>
           </div>
         </div>
         <div class="viewport-toolbar">
