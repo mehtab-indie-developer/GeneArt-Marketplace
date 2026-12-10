@@ -370,6 +370,11 @@ let animatoBootStage = "loading Three.js modules";
       }
       activeMixer.stopAllAction();
       activeAnimationClip = clip;
+      const clipIndex=importedClips.indexOf(clip);
+      if(clipIndex>=0){
+        if($("#importedClipSelect"))$("#importedClipSelect").value=String(clipIndex);
+        if($("#editorClipSelect"))$("#editorClipSelect").value=String(clipIndex);
+      }
       const animation = activeMixer.clipAction(clip);
       animation.reset();
       animation.enabled = true;
@@ -977,6 +982,7 @@ let animatoBootStage = "loading Three.js modules";
           $("#modelReady").title="Built-in rigged character ready";
           refreshPackageAnimationButton();
           renderWorkspacePanels();
+          switchWorkspace("motion");
           loading.classList.add("done");
           toast("CyberStyle character loaded · "+collectBones(loaded).length+" bones · Walk + Idle clips.");
         }catch(error){
@@ -2052,7 +2058,10 @@ let animatoBootStage = "loading Three.js modules";
     modeSidebar.addEventListener("change",event=>{
       if(event.target.id==="editorClipSelect"){
         const clip=importedClips[Number(event.target.value||0)];
-        if(clip)$("#trackClipLabel").textContent=clip.name;
+        if(clip){
+          $("#trackClipLabel").textContent=clip.name;
+          if($("#importedClipSelect"))$("#importedClipSelect").value=event.target.value;
+        }
       }
       if(event.target.id==="transferSourceInput")loadTransferSource(event.target.files?.[0]);
       if(event.target.id==="propInput")loadProp(event.target.files?.[0]);
@@ -2261,6 +2270,7 @@ let animatoBootStage = "loading Three.js modules";
     });
     $("#importedClipSelect").addEventListener("change",event=>{
       const clip=importedClips[Number(event.target.value||0)];
+      if($("#editorClipSelect"))$("#editorClipSelect").value=event.target.value;
       if(clip)$("#trackClipLabel").textContent=clip.name;
     });
 
