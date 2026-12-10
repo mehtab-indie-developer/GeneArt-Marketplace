@@ -462,9 +462,14 @@ let animatoBootStage = "loading Three.js modules";
         const available = hasCharacter && (!uploadedModel ? activeRoot === sampleRig.root : !!getClipForAction(actionName));
         button.disabled=!available;
         button.classList.toggle("unavailable",!available);
+        const actionClip=getClipForAction(actionName);
         button.title=available
-          ? (uploadedModel ? "Play the embedded "+actionName+" animation." : "Play "+actionName+".")
-          : "Unavailable: this character has no "+actionName+" animation clip. Import or retarget a matching clip.";
+          ? (uploadedModel
+              ? (actionClip?.userData?.animatoProcedural
+                  ? "Play the Animato-generated "+actionName+" motion on this rig."
+                  : "Play the imported "+actionName+" animation.")
+              : "Play "+actionName+".")
+          : "Unavailable: this rig does not expose enough recognizable bones for "+actionName+".";
         const add=button.querySelector("[data-add-action]");
         if(add){
           add.setAttribute("aria-disabled",String(!available));
@@ -872,7 +877,7 @@ let animatoBootStage = "loading Three.js modules";
       const boneTotal=collectBones(targetModelRoot||activeRoot).length;
       if(modelName)modelName.textContent=file.name;
       if(modelState)modelState.textContent=hasSkeleton
-        ? (clips.length ? "Rigged character · " + clips.length + " animation clip(s)" : "Rigged character · no embedded clips")
+        ? (clips.length ? "Rigged character · " + clips.length + " available animation(s)" : "Rigged character · no compatible animations")
         : "Model loaded · no skeleton rig";
       if(propertyModelName)propertyModelName.textContent=file.name;
       if(propertyModelType)propertyModelType.textContent=hasSkeleton?"Imported rigged character":"Imported model · no rig";
@@ -886,7 +891,7 @@ let animatoBootStage = "loading Three.js modules";
         const formats={glb:"GLB",gltf:"GLTF",fbx:"FBX",vrm:"VRM",dae:"COLLADA",obj:"OBJ",stl:"STL",ply:"PLY","3mf":"3MF","3ds":"3DS",usdz:"USDZ",wrl:"VRML",vrml:"VRML"};
         fileFormat.textContent=formats[getModelExtension(file)]||getModelExtension(file).toUpperCase();
       }
-      if(modelSummary)modelSummary.textContent=boneTotal+" bones · "+clips.length+" embedded animation clips";
+      if(modelSummary)modelSummary.textContent=boneTotal+" bones · "+clips.length+" available animations";
       if(modelReady){
         modelReady.style.color=hasSkeleton?"#6cd5ad":"#e3ad70";
         modelReady.title=hasSkeleton?"Rigged character uploaded":"Character uploaded · no skeleton detected";
@@ -2386,9 +2391,23 @@ let animatoBootStage = "loading Three.js modules";
       const actions=["idle","walk","run","sprint","jump","fight","dodge","wave","dance","crouch","sneak","kick","stumble","salute","clap","celebrate","bow","sit"];
       const added=[];
       actions.forEach(action=>{
-        if (getClipForAction(action)) return;
+        const existing=getClipForAction(action);
+        const hasBoundBoneTracks=!!existing && (
+          Number(existing.userData?.animatoBoundBoneTracks||0)>0 ||
+          existing.userData?.animatoProcedural===true
+        );
+        if (hasBoundBoneTracks) return;
         const clip=createProceduralMotionClip(root,action);
-        if (clip) { importedClips.push(clip); added.push(action); }
+        if (clip) {
+          if(existing){
+            const index=importedClips.indexOf(existing);
+            if(index>=0) importedClips.splice(index,1,clip);
+            else importedClips.push(clip);
+          }else{
+            importedClips.push(clip);
+          }
+          added.push(action);
+        }
       });
       if (added.length) {
         console.info("[Animato] Procedural humanoid motions created:",added);
