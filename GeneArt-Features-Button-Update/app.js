@@ -554,12 +554,13 @@ function bootGeneArtModelCardPreviews(root) {
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const priceClass = asset.price === 'Free' ? 'free' : '';
+  const isAudioAsset = asset.category === 'Audio';
   const previewContent = asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
     ? modelCardPreviewMarkup(asset)
-    : `<img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" loading="lazy" onerror="this.style.opacity='.18';this.alt='Preview unavailable'">`;
-  return `<article class="asset-card">
+    : `<img class="${isAudioAsset ? 'asset-audio-cover' : ''}" src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} artwork preview" loading="lazy" onerror="this.style.opacity='.18';this.alt='Preview unavailable'">`;
+  return `<article class="asset-card ${isAudioAsset ? 'asset-card-audio' : ''}">
     <a class="asset-card-link" href="#asset-${escapeHTML(asset.id)}" data-open-asset="${escapeHTML(asset.id)}" aria-label="Open ${escapeHTML(asset.name)} details">
-      <div class="asset-preview">
+      <div class="asset-preview ${isAudioAsset ? 'asset-preview-audio' : ''}">
         ${previewContent}
         ${textureBadgeMarkup(asset)}
         <span class="asset-kind">${escapeHTML(asset.category)}</span>
