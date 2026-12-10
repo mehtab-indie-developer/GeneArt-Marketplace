@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'geneart-animato-shell-v8';
+const CACHE_NAME = 'geneart-animato-shell-v9';
 const ENGINE_CACHE = CACHE_NAME + '-engines';
 const SHELL = [
   './',
@@ -8,7 +8,7 @@ const SHELL = [
   './manifest.webmanifest',
   './animato-icon.svg',
   './animato.css?v=20261210-upright-walk-clip-fix-02',
-  './animato.js?v=20261210-upright-auto-axis-fix-03',
+  './animato.js?v=20261210-upright-auto-axis-fix-04',
   './pwa.js?v=20261210-upright-walk-clip-fix-02',
   '../assets/features/cards/animato.webp',
   '../assets/3dmodel/scene.gltf',
