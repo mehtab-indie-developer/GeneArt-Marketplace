@@ -1829,7 +1829,6 @@ function showFeatures() {
             <strong>Save your cutout</strong>
             <small>Download the processed image</small>
           </div>
-        </div>
         </div>` : `
         <div class="feature-app-preview-grid">
           <div class="feature-app-preview-slot">
