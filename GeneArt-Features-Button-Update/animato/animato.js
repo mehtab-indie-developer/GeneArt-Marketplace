@@ -449,7 +449,7 @@ let animatoBootStage = "loading Three.js modules";
       if(!bound||!total)return false;
       // A clip with only a handful of mapped joints is not a full-body action.
       // The original clip is still preserved in the imported-clip selector.
-      const required=Math.min(total,Math.max(3,Math.ceil(total*0.95)));
+      const required=total; // Action buttons use an imported clip only when every rig bone is keyed.
       return bound>=required;
     }
 
