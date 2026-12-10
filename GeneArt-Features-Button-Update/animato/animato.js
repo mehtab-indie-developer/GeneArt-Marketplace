@@ -1357,7 +1357,7 @@ let animatoBootStage = "loading Three.js modules";
           loadedModelFile = file;
           importedPackageAnimationFiles = new Set();
           let hasSkeleton = false;
-          loaded.traverse(child => { if (child.isSkinnedMesh || child.skeleton) hasSkeleton = true; });
+          loaded.traverse(child => { if (child.isSkinnedMesh || child.skeleton || child.isBone) hasSkeleton = true; });
           const wrapper = normalizeImportedRoot(loaded);
           activeRoot = wrapper;
           scene.add(wrapper);
