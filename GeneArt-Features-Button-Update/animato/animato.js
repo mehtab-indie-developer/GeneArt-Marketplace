@@ -1424,6 +1424,10 @@ let animatoBootStage = "loading Three.js modules";
           loaded.updateMatrixWorld(true);
           const animationBinding = bindAnimationClipsToBones(clips, loaded);
           importedClips = animationBinding.clips;
+          if (!getClipForAction("run")) {
+            const generatedRun = createProceduralRunClip(loaded);
+            if (generatedRun) importedClips.push(generatedRun);
+          }
           syncMotionLibraryAvailability();
           targetRestPose = captureRestPose(loaded);
           activeMixer = new THREE.AnimationMixer(loaded);
@@ -1531,6 +1535,10 @@ let animatoBootStage = "loading Three.js modules";
           targetModelRoot=loaded;
           loaded.updateMatrixWorld(true);
           importedClips=bindAnimationClipsToBones(starterClips,loaded).clips;
+          if (!getClipForAction("run")) {
+            const generatedRun=createProceduralRunClip(loaded);
+            if (generatedRun) importedClips.push(generatedRun);
+          }
           syncMotionLibraryAvailability();
           activeMixer=new THREE.AnimationMixer(loaded);
           selectedSceneObject=wrapper;
@@ -2045,7 +2053,7 @@ let animatoBootStage = "loading Three.js modules";
           summary.totalTracks++;
           const descriptor = getBoneTrackDescriptor(track.name, bones);
           if (!descriptor) return track;
-          const bindingName = descriptor.bone.name + "." + descriptor.property;
+          const bindingName = descriptor.bone.uuid + "." + descriptor.property;
           if (track.name === bindingName) {
             summary.boundTracks++;
             clipBound++;
@@ -2073,6 +2081,108 @@ let animatoBootStage = "loading Three.js modules";
       });
       return summary;
     }
+
+    function createProceduralRunClip(root) {
+      const bones = collectBones(root);
+      if (!root || bones.length < 4) return null;
+
+      const byKey = new Map();
+      bones.forEach(bone => {
+        const key = canonicalBoneKey(bone.name);
+        if (key && !byKey.has(key)) byKey.set(key, bone);
+      });
+      const find = (...keys) => {
+        for (const key of keys) {
+          const bone = byKey.get(key);
+          if (bone) return bone;
+        }
+        return null;
+      };
+
+      const hips = find("hips", "pelvis");
+      const spine = find("spine", "spine1");
+      const chest = find("spine2", "chest", "upperchest");
+      const neck = find("neck");
+      const head = find("head");
+      const leftUpperLeg = find("leftupleg", "leftthigh", "lthigh", "leftupperleg");
+      const rightUpperLeg = find("rightupleg", "rightthigh", "rthigh", "rightupperleg");
+      const leftLowerLeg = find("leftleg", "leftshin", "leftlowerleg", "lcalf");
+      const rightLowerLeg = find("rightleg", "rightshin", "rightlowerleg", "rcalf");
+      const leftFoot = find("leftfoot", "footl", "lfoot");
+      const rightFoot = find("rightfoot", "footr", "rfoot");
+      const leftUpperArm = find("leftarm", "leftupperarm", "upperarml", "lupperarm");
+      const rightUpperArm = find("rightarm", "rightupperarm", "upperarmr", "rupperarm");
+      const leftForearm = find("leftforearm", "leftlowerarm", "forearml", "lowerarml");
+      const rightForearm = find("rightforearm", "rightlowerarm", "forearmr", "lowerarmr");
+
+      // A meaningful run cycle requires at least one leg bone on each side.
+      if (!leftUpperLeg || !rightUpperLeg) {
+        console.warn("[Animato] Procedural Run unavailable: recognizable left/right upper-leg bones were not found.", {
+          boneCount:bones.length,
+          names:bones.slice(0,30).map(bone=>bone.name)
+        });
+        return null;
+      }
+
+      const duration = 1.05;
+      const times = [0, duration*.25, duration*.5, duration*.75, duration];
+      const tau = Math.PI * 2;
+      const tracks = [];
+      const axisX = new THREE.Vector3(1,0,0);
+      const addRotation = (bone, angleAtPhase) => {
+        if (!bone) return;
+        const rest = bone.quaternion.clone();
+        const values = [];
+        times.forEach((time,index) => {
+          const phase = (index/4)*tau;
+          const delta = new THREE.Quaternion().setFromAxisAngle(axisX, angleAtPhase(phase));
+          const q = rest.clone().multiply(delta).normalize();
+          values.push(q.x,q.y,q.z,q.w);
+        });
+        tracks.push(new THREE.QuaternionKeyframeTrack(bone.uuid+".quaternion",times,values));
+      };
+      const addVerticalBounce = bone => {
+        if (!bone) return;
+        const rest = bone.position.clone();
+        const values = [];
+        times.forEach((time,index) => {
+          const phase = (index/4)*tau;
+          values.push(rest.x,rest.y + (0.045*(1-Math.cos(phase*2))),rest.z);
+        });
+        tracks.push(new THREE.VectorKeyframeTrack(bone.uuid+".position",times,values));
+      };
+
+      // Alternating upper/lower limbs. Angles are applied relative to each
+      // imported bone's own rest quaternion, so T-pose and A-pose rigs survive.
+      addRotation(leftUpperLeg, phase => Math.sin(phase)*0.95);
+      addRotation(rightUpperLeg, phase => Math.sin(phase+Math.PI)*0.95);
+      addRotation(leftLowerLeg, phase => Math.max(0,Math.sin(phase+Math.PI/2))*1.15);
+      addRotation(rightLowerLeg, phase => Math.max(0,Math.sin(phase+Math.PI*1.5))*1.15);
+      addRotation(leftFoot, phase => -Math.max(0,Math.sin(phase+Math.PI/2))*0.32);
+      addRotation(rightFoot, phase => -Math.max(0,Math.sin(phase+Math.PI*1.5))*0.32);
+      addRotation(leftUpperArm, phase => -Math.sin(phase)*0.78);
+      addRotation(rightUpperArm, phase => -Math.sin(phase+Math.PI)*0.78);
+      addRotation(leftForearm, phase => -0.72 - Math.max(0,Math.sin(phase))*0.18);
+      addRotation(rightForearm, phase => -0.72 - Math.max(0,Math.sin(phase+Math.PI))*0.18);
+      addRotation(hips, phase => Math.sin(phase)*0.045);
+      addVerticalBounce(hips);
+      addRotation(spine, phase => 0.08 + Math.sin(phase*2)*0.025);
+      addRotation(chest, phase => Math.sin(phase)*0.035);
+      addRotation(neck, phase => -Math.sin(phase)*0.018);
+      addRotation(head, phase => Math.sin(phase)*0.012);
+
+      if (!tracks.length) return null;
+      const clip = new THREE.AnimationClip("Run · Animato Procedural",duration,tracks);
+      clip.userData = {...(clip.userData||{}),animatoProcedural:true,animatoMotion:"run"};
+      console.info("[Animato] Generated a Run cycle for the uploaded rig:", {
+        bones:bones.length,
+        animatedTracks:tracks.length,
+        leftLeg:leftUpperLeg.name,
+        rightLeg:rightUpperLeg.name
+      });
+      return clip;
+    }
+
     const findMorphTargets = () => {
       const entries=[];
       if(activeRoot)activeRoot.traverse(node=>{
@@ -2342,7 +2452,7 @@ let animatoBootStage = "loading Three.js modules";
           scale:targetBone.scale.clone()
         };
         const copy=track.clone();
-        copy.name=targetBone.name+"."+property;
+        copy.name=targetBone.uuid+"."+property;
         const values=new Float32Array(track.values.length);
         if(property==="quaternion"&&track.values.length>=track.times.length*4){
           const inverseSourceRest=sourceRest.quaternion.clone().invert();
