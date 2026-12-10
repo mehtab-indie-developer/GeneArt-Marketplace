@@ -41,6 +41,15 @@ let animatoBootStage = "loading Three.js modules";
     const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
     const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
     const { FBXLoader } = await import("three/addons/loaders/FBXLoader.js");
+    const { ColladaLoader } = await import("three/addons/loaders/ColladaLoader.js");
+    const { OBJLoader } = await import("three/addons/loaders/OBJLoader.js");
+    const { MTLLoader } = await import("three/addons/loaders/MTLLoader.js");
+    const { STLLoader } = await import("three/addons/loaders/STLLoader.js");
+    const { PLYLoader } = await import("three/addons/loaders/PLYLoader.js");
+    const { ThreeMFLoader } = await import("three/addons/loaders/3MFLoader.js");
+    const { TDSLoader } = await import("three/addons/loaders/TDSLoader.js");
+    const { USDZLoader } = await import("three/addons/loaders/USDZLoader.js");
+    const { VRMLLoader } = await import("three/addons/loaders/VRMLLoader.js");
     const { TransformControls } = await import("three/addons/controls/TransformControls.js");
     const { GLTFExporter } = await import("three/addons/exporters/GLTFExporter.js");
 
@@ -809,7 +818,10 @@ let animatoBootStage = "loading Three.js modules";
       }
       if(clipCount)clipCount.textContent=clips.length+" CLIPS";
       updateBoneFeatureReadout();
-      if(fileFormat)fileFormat.textContent=file.name.toLowerCase().endsWith(".fbx")?"FBX":file.name.toLowerCase().endsWith(".gltf")?"GLTF":"GLB";
+      if(fileFormat){
+        const formats={glb:"GLB",gltf:"GLTF",fbx:"FBX",dae:"COLLADA",obj:"OBJ",stl:"STL",ply:"PLY","3mf":"3MF","3ds":"3DS",usdz:"USDZ",wrl:"VRML",vrml:"VRML"};
+        fileFormat.textContent=formats[getModelExtension(file)]||getModelExtension(file).toUpperCase();
+      }
       if(modelSummary)modelSummary.textContent=boneTotal+" bones · "+clips.length+" embedded animation clips";
       if(modelReady){
         modelReady.style.color=hasSkeleton?"#6cd5ad":"#e3ad70";
@@ -1000,7 +1012,125 @@ let animatoBootStage = "loading Three.js modules";
         const candidates = basename.get(key.split("/").pop()) || [];
         return candidates.length ? candidates[0] : requested;
       });
-      return { manager, modelUrl: urlByFile.get(mainFile), urls };
+      return { manager, modelUrl: urlByFile.get(mainFile), urls, urlByFile, files: files.slice() };
+    }
+
+    const supportedModelExtensions = new Set([
+      "glb","gltf","fbx","dae","obj","stl","ply","3mf","3ds","usdz","wrl","vrml"
+    ]);
+    const animationModelExtensions = new Set(["glb","gltf","fbx","dae"]);
+    const getModelExtension = file => String(file?.name||"").split(".").pop().toLowerCase();
+    const isSupportedModelFile = file => supportedModelExtensions.has(getModelExtension(file));
+
+    function loadModelAsset(file, bundle, onLoad, onError) {
+      const ext = getModelExtension(file);
+      const url = bundle?.urlByFile?.get(file) || bundle?.modelUrl;
+      const manager = bundle?.manager;
+      const fail = error => {
+        console.error("Animato model loader failed:", file?.name, error);
+        if (onError) onError(error || new Error("Could not load " + (file?.name||"the selected model") + "."));
+      };
+      const done = (root, clips = []) => {
+        if (!root || typeof root.traverse !== "function") {
+          fail(new Error("The selected file did not contain a readable 3D scene."));
+          return;
+        }
+        onLoad(root, Array.isArray(clips) ? clips : []);
+      };
+      if (!url) { fail(new Error("The selected model file is missing from its upload package.")); return; }
+
+      try {
+        if (ext === "glb" || ext === "gltf") {
+          new GLTFLoader(manager).load(url, gltf => done(gltf.scene || gltf.scenes?.[0], gltf.animations || []), undefined, fail);
+          return;
+        }
+        if (ext === "fbx") {
+          new FBXLoader(manager).load(url, root => done(root, root.animations || []), undefined, fail);
+          return;
+        }
+        if (ext === "dae") {
+          new ColladaLoader(manager).load(url, collada => done(collada.scene || collada, collada.animations || []), undefined, fail);
+          return;
+        }
+        if (ext === "obj") {
+          const selectedPath = assetPathKey(file.webkitRelativePath || file.name);
+          const selectedFolder = selectedPath.includes("/") ? selectedPath.slice(0, selectedPath.lastIndexOf("/") + 1) : "";
+          const objectBase = selectedPath.split("/").pop().replace(/\.obj$/i, "");
+          const mtlPath = selectedFolder + objectBase + ".mtl";
+          const mtlFile = (bundle.files || []).find(candidate =>
+            assetPathKey(candidate.webkitRelativePath || candidate.name) === mtlPath
+          );
+          const loadObject = materials => {
+            const loader = new OBJLoader(manager);
+            if (materials) loader.setMaterials(materials);
+            loader.load(url, root => done(root, []), undefined, fail);
+          };
+          if (mtlFile && bundle.urlByFile?.get(mtlFile)) {
+            const materialsLoader = new MTLLoader(manager);
+            materialsLoader.setResourcePath("");
+            materialsLoader.load(bundle.urlByFile.get(mtlFile), materials => {
+              materials.preload();
+              loadObject(materials);
+            }, undefined, fail);
+          } else {
+            loadObject(null);
+          }
+          return;
+        }
+        if (ext === "stl") {
+          new STLLoader(manager).load(url, geometry => {
+            geometry.computeVertexNormals();
+            const root = new THREE.Group();
+            const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
+              color: 0xb9c0c9, metalness: 0.18, roughness: 0.58
+            }));
+            mesh.name = file.name.replace(/\.stl$/i, "");
+            root.add(mesh);
+            done(root, []);
+          }, undefined, fail);
+          return;
+        }
+        if (ext === "ply") {
+          new PLYLoader(manager).load(url, geometry => {
+            if (!geometry.getAttribute("normal")) geometry.computeVertexNormals();
+            const hasVertexColors = !!geometry.getAttribute("color");
+            const root = new THREE.Group();
+            const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
+              color: hasVertexColors ? 0xffffff : 0xb9c0c9,
+              vertexColors: hasVertexColors, metalness: 0.12, roughness: 0.62
+            }));
+            mesh.name = file.name.replace(/\.ply$/i, "");
+            root.add(mesh);
+            done(root, []);
+          }, undefined, fail);
+          return;
+        }
+        if (ext === "3mf") {
+          new ThreeMFLoader(manager).load(url, root => done(root, []), undefined, fail);
+          return;
+        }
+        if (ext === "3ds") {
+          new TDSLoader(manager).load(url, root => done(root, []), undefined, fail);
+          return;
+        }
+        if (ext === "usdz") {
+          fetch(url).then(response => {
+            if (!response.ok) throw new Error("Could not read the USDZ model data.");
+            return response.arrayBuffer();
+          }).then(buffer => done(new USDZLoader().parse(buffer), [])).catch(fail);
+          return;
+        }
+        if (ext === "wrl" || ext === "vrml") {
+          fetch(url).then(response => {
+            if (!response.ok) throw new Error("Could not read the VRML model data.");
+            return response.text();
+          }).then(source => done(new VRMLLoader(manager).parse(source), [])).catch(fail);
+          return;
+        }
+        fail(new Error("Unsupported model format: ." + ext));
+      } catch (error) {
+        fail(error);
+      }
     }
 
     function formatBytes(bytes) {
@@ -1014,7 +1144,7 @@ let animatoBootStage = "loading Three.js modules";
       const files = Array.from(fileList || []).filter(file => file && file.name && file.size >= 0);
       if (!files.length) return;
       pendingModelFiles = files;
-      pendingModelCandidates = files.filter(file => /\.(glb|gltf|fbx)$/i.test(file.name));
+      pendingModelCandidates = files.filter(isSupportedModelFile);
       $("#importPackageAnimations").disabled = true;
       $("#packageAnimationStatus").textContent = "Load the selected main character model before importing companion animation files.";
       const panel = $("#modelPackagePanel");
@@ -1029,7 +1159,7 @@ let animatoBootStage = "loading Three.js modules";
         panel.hidden = true;
         const message = unrealNative
           ? "This folder contains Unreal Editor assets (.uasset/.umap). Export the character as FBX or glTF/GLB from Unreal first, then select that export folder with its textures."
-          : "No supported character model found. Choose a .fbx, .glb or .gltf file, optionally with its texture and .bin files.";
+          : "No supported character model found. Choose GLB, glTF, FBX, DAE, OBJ, STL, PLY, 3MF, 3DS, USDZ or VRML.";
         $("#modelState").textContent = "No browser-ready model found";
         $("#workspaceStatus").textContent = "Model package needs an FBX / glTF export";
         toast(message);
@@ -1057,8 +1187,8 @@ let animatoBootStage = "loading Three.js modules";
     function loadUserModel(file, packageFiles = [file]) {
       if (!file) return;
       const extension = file.name.split(".").pop().toLowerCase();
-      if (!["glb", "gltf", "fbx"].includes(extension)) {
-        toast("Choose an FBX, GLB or glTF character model.");
+      if (!supportedModelExtensions.has(extension)) {
+        toast("Supported formats: GLB, glTF, FBX, DAE, OBJ, STL, PLY, 3MF, 3DS, USDZ and VRML.");
         return;
       }
       const companionFiles = Array.from(packageFiles || [file]);
@@ -1152,13 +1282,9 @@ let animatoBootStage = "loading Three.js modules";
         refreshPackageAnimationButton();
         toast(hadPreviousCharacter
           ? "Could not load the new package. Your previous character is still loaded."
-          : "Could not load this package. Check the model file and matching resources, or re-export from Unreal as FBX / glTF.");
+          : "Could not load this package. Check that the file is valid and that matching companion textures/material files are included.");
       };
-      if (extension === "fbx") {
-        new FBXLoader(bundle.manager).load(bundle.modelUrl, root => onSuccess(root, root.animations || []), undefined, onError);
-      } else {
-        new GLTFLoader(bundle.manager).load(bundle.modelUrl, gltf => onSuccess(gltf.scene, gltf.animations || []), undefined, onError);
-      }
+      loadModelAsset(file, bundle, onSuccess, onError);
     }
 
 
@@ -1230,7 +1356,7 @@ let animatoBootStage = "loading Three.js modules";
 
     function getPendingPackageAnimationFiles() {
       return activePackageFiles.filter(file => file !== loadedModelFile &&
-        /\.(fbx|glb|gltf)$/i.test(file.name) &&
+        animationModelExtensions.has(getModelExtension(file)) &&
         !importedPackageAnimationFiles.has(file));
     }
 
@@ -1267,14 +1393,7 @@ let animatoBootStage = "loading Three.js modules";
         const bundle = createModelAssetBundle(activePackageFiles, file);
         try {
           const clips = await new Promise((resolve, reject) => {
-            const done = (root, animations) => resolve(animations || []);
-            const fail = error => reject(error || new Error("Could not load " + file.name));
-            const ext = file.name.split(".").pop().toLowerCase();
-            if (ext === "fbx") {
-              new FBXLoader(bundle.manager).load(bundle.modelUrl, root => done(root, root.animations || []), undefined, fail);
-            } else {
-              new GLTFLoader(bundle.manager).load(bundle.modelUrl, gltf => done(gltf.scene, gltf.animations || []), undefined, fail);
-            }
+            loadModelAsset(file, bundle, (root, animations) => resolve(animations || []), reject);
           });
           importedPackageAnimationFiles.add(file);
           if (clips.length) {
