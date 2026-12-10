@@ -1481,17 +1481,14 @@ function showAudioAsset(asset) {
       '<div class="audio-detail-layout">' +
         '<section class="audio-player-panel" aria-label="Audio player preview">' +
           '<div class="audio-player-topline"><span><i></i> GENEART PLAYER / 001</span><span>' + escapeHTML(asset.duration || '00:00') + '</span></div>' +
-          '<div class="audio-cassette-scene">' +
-            '<div class="audio-cassette-glow"></div>' +
-            '<div class="audio-cassette">' +
-              '<div class="audio-cassette-brand"><span>GENEART</span><small>STUDIO SERIES · 01</small></div>' +
-              '<div class="audio-cassette-window">' +
-                '<div class="audio-cassette-reel audio-reel-left"><span></span><i></i><b></b><em></em></div>' +
-                '<div class="audio-cassette-tape"></div>' +
-                '<div class="audio-cassette-reel audio-reel-right"><span></span><i></i><b></b><em></em></div>' +
-              '</div>' +
-              '<div class="audio-cassette-footer"><span>HIGH FIDELITY</span><span>' + escapeHTML(subcategory.toUpperCase()) + '</span></div>' +
+          '<div class="audio-vinyl-scene" aria-label="Gold vinyl record player">' +
+            '<div class="audio-vinyl-halo"></div>' +
+            '<div class="audio-vinyl-record">' +
+              '<div class="audio-vinyl-grooves"></div>' +
+              '<div class="audio-vinyl-label"><span>GENEART</span><small>' + escapeHTML(subcategory.toUpperCase()) + '</small><i></i></div>' +
+              '<div class="audio-vinyl-spindle"></div>' +
             '</div>' +
+            '<div class="audio-vinyl-caption"><span>GENEART PRESSING</span><span>33⅓ RPM</span></div>' +
           '</div>' +
           '<div class="audio-player-track-line"><div><span>NOW SELECTED</span><strong>' + escapeHTML(asset.name) + '</strong></div><span class="audio-player-duration">' + escapeHTML(asset.duration || '—') + '</span></div>' +
           '<div class="audio-waveform" aria-hidden="true">' + waveBars + '</div>' +
