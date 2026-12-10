@@ -441,6 +441,18 @@ let animatoBootStage = "loading Three.js modules";
       $("#trackClipLabel").textContent = readable;
     }
 
+    function isUsableFullBodyActionClip(clip) {
+      if(!clip)return false;
+      if(clip.userData?.animatoProcedural===true)return true;
+      const bound=Number(clip.userData?.animatoBoundBoneCount||0);
+      const total=Number(clip.userData?.animatoRigBoneCount||collectBones(targetModelRoot||activeRoot).length||0);
+      if(!bound||!total)return false;
+      // A clip with only a handful of mapped joints is not a full-body action.
+      // The original clip is still preserved in the imported-clip selector.
+      const required=Math.min(total,Math.max(3,Math.ceil(total*0.25)));
+      return bound>=required;
+    }
+
     function getClipForAction(name) {
       const patterns = {
         idle: /idle|stand|rest|breath/i, walk: /walk|stroll/i, run: /(?:^|[^a-z])run(?:ning)?(?:[^a-z]|$)|jog(?:ging)?/i,
@@ -453,12 +465,8 @@ let animatoBootStage = "loading Three.js modules";
       const pattern=patterns[name];
       if(!pattern)return null;
       const matches=importedClips.filter(clip=>clip&&pattern.test(String(clip.name||"")));
-      // Prefer a clip with real tracks bound to this skeleton. If an imported
-      // clip cannot move bones, play the separate Animato-added bone motion.
-      return matches.find(clip=>Number(clip.userData?.animatoBoundBoneTracks||0)>=3&&!clip.userData?.animatoProcedural)
+      return matches.find(clip=>!clip.userData?.animatoProcedural&&isUsableFullBodyActionClip(clip))
         ||matches.find(clip=>clip.userData?.animatoProcedural===true)
-        ||matches.find(clip=>Number(clip.userData?.animatoBoundBoneTracks||0)>0)
-        ||matches[0]
         ||null;
     }
 
@@ -1982,13 +1990,23 @@ let animatoBootStage = "loading Three.js modules";
       if(root)root.traverse(node=>{if(node.name&&(node.isBone||node.isGroup||node.isMesh))result.push(node);});
       return result.slice(0,240);
     };
-    const normalizeBoneKey = name => String(name||"")
-      .toLowerCase()
-      .replace(/^(?:def|org|mch)[_.\-\s]*/,"")
-      .replace(/^bip0*1[_.:\-\s]*/,"")
-      .replace(/(?:^|[^a-z0-9])(?:mixamorig|armature|skeleton|rig)(?=[^a-z0-9]|$)/gi,"")
-      .replace(/[_\-.]\d{2,4}$/,"")
-      .replace(/[^a-z0-9]/g,"");
+    const normalizeBoneKey = name => {
+      let value=String(name||"").trim().toLowerCase();
+      if(!value)return "";
+      value=value.replace(/\.(?:position|quaternion|rotation|scale)(?:\[.*\])?$/i,"");
+      value=value.split(/[|/\\]/).pop();
+      value=value.replace(/^(?:armature|skeleton|rig)[\s:._-]*/,"");
+      value=value.replace(/^(?:mixamorig|mixamo)[\s:._-]*/,"");
+      // Mixamo FBX often concatenates the namespace: mixamorigHips.
+      value=value.replace(/^mixamorig(?=[a-z])/,"");
+      value=value.replace(/^valvebiped[.\s]*bip0*1[_\s]*/,"");
+      value=value.replace(/^bip0*1(?:[\s:._-]+)?/,"");
+      value=value.replace(/^(?:def|org|mch)[_.\-\s]*/,"");
+      value=value.replace(/^cc[_-]?base[_-]?/,"");
+      value=value.replace(/(?:[_\-.]\d{2,4})+$/,"");
+      value=value.replace(/(?:_end)+$/,"");
+      return value.replace(/[^a-z0-9]/g,"");
+    };
     const canonicalBoneKey = name => {
       let raw=String(name||"").trim().toLowerCase();
       raw=raw.replace(/^j_bip_([lr])_/,(match,side)=>side==="l"?"left_":"right_");
@@ -2010,7 +2028,14 @@ let animatoBootStage = "loading Three.js modules";
         handl:"lefthand",lhand:"lefthand",handr:"righthand",rhand:"righthand",
         footl:"leftfoot",lfoot:"leftfoot",footr:"rightfoot",rfoot:"rightfoot",
         toeleft:"lefttoe",toel:"lefttoe",toeright:"righttoe",toer:"righttoe",
-        spine1:"spine",spine3:"spine2",upperchest:"spine2",chest:"spine2"
+        spine1:"spine",spine01:"spine",spine02:"spine",spine3:"spine2",spine03:"spine2",
+        upperchest:"spine2",chest:"spine2",neck01:"neck",headtop:"head",
+        upperarml:"leftarm",upperarmr:"rightarm",lowerarml:"leftforearm",lowerarmr:"rightforearm",
+        thighl:"leftupleg",thighr:"rightupleg",calfl:"leftleg",calfr:"rightleg",
+        claviclel:"leftshoulder",clavicler:"rightshoulder",
+        leftclavicle:"leftshoulder",rightclavicle:"rightshoulder",
+        lefthandindex1:"lefthand",lefthandmiddle1:"lefthand",lefthandring1:"lefthand",lefthandpinky1:"lefthand",lefthandthumb1:"lefthand",
+        righthandindex1:"righthand",righthandmiddle1:"righthand",righthandring1:"righthand",righthandpinky1:"righthand",righthandthumb1:"righthand"
       };
       return aliases[key]||key;
     };
@@ -2041,7 +2066,7 @@ let animatoBootStage = "loading Three.js modules";
     };
     function getBoneTrackDescriptor(trackName, bones) {
       const rawName = String(trackName || "");
-      const property = rawName.match(/[.\]](position|quaternion|scale)(?:$|\[)/i)?.[1]?.toLowerCase();
+      const property = rawName.match(/[.\]](position|quaternion|rotation|scale)(?:$|\[)/i)?.[1]?.toLowerCase();
       if (!property) return null;
       const ordered = asArray(bones).slice().sort((a,b)=>(String(b.name||"").length)-(String(a.name||"").length));
       // Clips created by Animato use UUID bindings so duplicate bone names are safe.
@@ -2068,11 +2093,13 @@ let animatoBootStage = "loading Three.js modules";
       for (const clip of asArray(clips)) {
         if (!clip || !Array.isArray(clip.tracks)) continue;
         let clipBound = 0;
+        const boundBoneUuids = new Set();
         const tracks = clip.tracks.map(track => {
           summary.totalTracks++;
           const descriptor = getBoneTrackDescriptor(track.name, bones);
           if (!descriptor) return track;
           const bindingName = descriptor.bone.uuid + "." + descriptor.property;
+          boundBoneUuids.add(descriptor.bone.uuid);
           if (track.name === bindingName) {
             summary.boundTracks++;
             clipBound++;
@@ -2086,7 +2113,12 @@ let animatoBootStage = "loading Three.js modules";
         });
         if (clipBound) {
           const reboundClip = new THREE.AnimationClip(clip.name, clip.duration, tracks, clip.blendMode);
-          reboundClip.userData = {...(clip.userData || {}), animatoBoundBoneTracks:clipBound};
+          reboundClip.userData = {
+            ...(clip.userData || {}),
+            animatoBoundBoneTracks:clipBound,
+            animatoBoundBoneCount:boundBoneUuids.size,
+            animatoRigBoneCount:bones.length
+          };
           summary.clips.push(reboundClip);
         } else {
           summary.clips.push(clip);
@@ -2129,6 +2161,8 @@ let animatoBootStage = "loading Three.js modules";
       let rightLowerLeg = find("rightleg","rightshin","rightlowerleg","rcalf","rightcalf","calfr","shinr");
       const leftFoot = find("leftfoot","footl","lfoot");
       const rightFoot = find("rightfoot","footr","rfoot");
+      const leftShoulder = find("leftshoulder","leftclavicle","claviclel","shoulderl");
+      const rightShoulder = find("rightshoulder","rightclavicle","clavicler","shoulderr");
       const leftUpperArm = find("leftarm","leftupperarm","upperarml","lupperarm");
       const rightUpperArm = find("rightarm","rightupperarm","upperarmr","rupperarm");
       const leftForearm = find("leftforearm","leftlowerarm","forearml","lowerarml");
@@ -2195,8 +2229,7 @@ let animatoBootStage = "loading Three.js modules";
       const preset = presets[action];
       if (!preset) return null;
       if (!leftUpperLeg && !rightUpperLeg && !leftUpperArm && !rightUpperArm && !hips && !spine) {
-        console.warn("[Animato] No recognizable humanoid bones found for procedural "+action+".",bones.map(bone=>bone.name));
-        return null;
+        console.warn("[Animato] No standard humanoid names found for "+action+"; using the rig hierarchy to animate its bone branches.",bones.map(bone=>bone.name));
       }
 
       const duration=preset.duration;
@@ -2204,9 +2237,13 @@ let animatoBootStage = "loading Three.js modules";
       const times=Array.from({length:sampleCount+1},(_,index)=>duration*index/sampleCount);
       const tau=Math.PI*2;
       const tracks=[];
+      const poseFunctions=new Map();
+      const trackedBones=new Set();
       const axisForRotation=new THREE.Euler();
       const addRotation=(bone, poseAt)=>{
-        if(!bone)return;
+        if(!bone||trackedBones.has(bone))return;
+        trackedBones.add(bone);
+        poseFunctions.set(bone,poseAt);
         const rest=bone.quaternion.clone();
         const values=[];
         times.forEach((time,index)=>{
@@ -2379,19 +2416,85 @@ let animatoBootStage = "loading Three.js modules";
           break;
       }
 
-      // On rigs that do not expose every limb, keep the action usable by
-      // adding a subtle torso/head motion instead of returning an empty clip.
+      // Propagate each action through the complete bone hierarchy. Fingers,
+      // toes, twist joints and extra deform bones inherit a reduced version
+      // of the nearest animated parent joint, so added motions do not stop at
+      // the hips/arms and leave the rest of the skeleton frozen.
+      let inheritedBoneTracks=0;
+      bones.forEach((bone,boneIndex)=>{
+        if(trackedBones.has(bone))return;
+        let ancestor=bone.parent;
+        let ancestorPose=null;
+        let boneDepth=0;
+        while(ancestor){
+          if(ancestor.isBone){
+            boneDepth++;
+            if(poseFunctions.has(ancestor)){ancestorPose=poseFunctions.get(ancestor);break;}
+          }
+          ancestor=ancestor.parent;
+        }
+        const key=canonicalBoneKey(bone.name);
+        const fingerOrToe=/(thumb|index|middle|ring|pinky|finger|toe)/.test(key);
+        const helperBone=/(twist|roll|ik|end|helper|nub)/.test(key);
+        let poseAt;
+        if(ancestorPose){
+          const factor=(fingerOrToe?0.38:helperBone?0.12:0.2)/Math.sqrt(Math.max(1,boneDepth));
+          poseAt=u=>{
+            const parentPose=ancestorPose(u)||[0,0,0];
+            const curl=fingerOrToe?Math.sin(u*tau*2)*0.045:0;
+            return [
+              (parentPose[0]||0)*factor+curl,
+              (parentPose[1]||0)*factor,
+              (parentPose[2]||0)*factor
+            ];
+          };
+        }else{
+          // Last-resort path for unfamiliar bone names: animate each isolated
+          // branch with a small action-specific motion instead of a dead clip.
+          if(/^(root|armature|skeleton|master)$/.test(key))return;
+          const phase=(boneIndex%7)*0.19;
+          const amplitude=fingerOrToe?0.018:0.04;
+          poseAt=u=>{
+            const loopWave=Math.sin(u*tau*2+phase)-Math.sin(phase);
+            const oneShot=Math.sin(Math.PI*u);
+            if(action==="jump"||action==="kick"||action==="bow"||action==="salute"){
+              return [amplitude*oneShot,0,amplitude*0.25*oneShot];
+            }
+            if(action==="crouch"||action==="sit"){
+              return [amplitude*0.8,0,0];
+            }
+            if(action==="walk"||action==="run"||action==="sprint"||action==="sneak"){
+              return [amplitude*loopWave,0,0];
+            }
+            return [amplitude*loopWave,amplitude*0.22*Math.sin(u*tau+phase),amplitude*0.16*Math.cos(u*tau+phase)];
+          };
+        }
+        addRotation(bone,poseAt);
+        inheritedBoneTracks++;
+      });
+
+      // On rigs that expose only a small number of named joints, retain a
+      // fallback root/torso key so the clip is never empty.
       if (!tracks.length) {
         const fallback = spine || chest || hips || bones.find(bone=>bone.parent?.isBone) || bones[0];
         if (fallback) addRotation(fallback,u=>[.12*Math.sin(u*tau),0,.08*Math.cos(u*tau)]);
       }
       if (!tracks.length) return null;
+      const animatedBoneUuids=new Set(tracks.map(track=>String(track.name||"").split(".")[0]));
       const clip = new THREE.AnimationClip(
         action.charAt(0).toUpperCase()+action.slice(1)+" · Animato Procedural",
         duration,
         tracks
       );
-      clip.userData = {...(clip.userData||{}),animatoProcedural:true,animatoMotion:action};
+      clip.userData = {
+        ...(clip.userData||{}),
+        animatoProcedural:true,
+        animatoMotion:action,
+        animatoBoundBoneTracks:tracks.length,
+        animatoBoundBoneCount:animatedBoneUuids.size,
+        animatoRigBoneCount:bones.length,
+        animatoInheritedBoneTracks:inheritedBoneTracks
+      };
       return clip;
     }
 
@@ -2409,7 +2512,7 @@ let animatoBootStage = "loading Three.js modules";
       };
       actions.forEach(action=>{
         const matching=importedClips.filter(clip=>patterns[action]?.test(String(clip?.name||"")));
-        const hasBoundImportedClip=matching.some(clip=>!clip.userData?.animatoProcedural&&Number(clip.userData?.animatoBoundBoneTracks||0)>=3);
+        const hasBoundImportedClip=matching.some(clip=>!clip.userData?.animatoProcedural&&isUsableFullBodyActionClip(clip));
         const hasGeneratedClip=matching.some(clip=>clip.userData?.animatoProcedural===true);
         if(hasBoundImportedClip||hasGeneratedClip)return;
 
@@ -2731,6 +2834,19 @@ let animatoBootStage = "loading Three.js modules";
             values[offset]=targetRest.position.x+(track.values[offset]-sourceRest.position.x)*motionScale;
             values[offset+1]=targetRest.position.y+(track.values[offset+1]-sourceRest.position.y)*motionScale;
             values[offset+2]=targetRest.position.z+(track.values[offset+2]-sourceRest.position.z)*motionScale;
+          }
+        }else if(property==="rotation"&&track.values.length>=track.times.length*3){
+          const sourceOrder=descriptor.bone.rotation?.order||"XYZ";
+          const targetOrder=targetBone.rotation?.order||"XYZ";
+          const inverseSourceRest=sourceRest.quaternion.clone().invert();
+          for(let index=0;index<track.times.length;index++){
+            const offset=index*3;
+            const sourceEuler=new THREE.Euler(track.values[offset],track.values[offset+1],track.values[offset+2],sourceOrder);
+            const sourceRotation=new THREE.Quaternion().setFromEuler(sourceEuler);
+            const delta=inverseSourceRest.clone().multiply(sourceRotation).normalize();
+            const targetRotation=targetRest.quaternion.clone().multiply(delta).normalize();
+            const targetEuler=new THREE.Euler().setFromQuaternion(targetRotation,targetOrder);
+            values.set([targetEuler.x,targetEuler.y,targetEuler.z],offset);
           }
         }else if(property==="scale"&&track.values.length>=track.times.length*3){
           for(let index=0;index<track.times.length;index++){
