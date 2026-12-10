@@ -41,6 +41,8 @@ let animatoBootStage = "loading Three.js modules";
     const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
     const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
     const { FBXLoader } = await import("three/addons/loaders/FBXLoader.js");
+    const { DRACOLoader } = await import("three/addons/loaders/DRACOLoader.js");
+    const { VRMLoaderPlugin, VRMUtils } = await import("@pixiv/three-vrm");
     const { ColladaLoader } = await import("three/addons/loaders/ColladaLoader.js");
     const { OBJLoader } = await import("three/addons/loaders/OBJLoader.js");
     const { MTLLoader } = await import("three/addons/loaders/MTLLoader.js");
@@ -819,7 +821,7 @@ let animatoBootStage = "loading Three.js modules";
       if(clipCount)clipCount.textContent=clips.length+" CLIPS";
       updateBoneFeatureReadout();
       if(fileFormat){
-        const formats={glb:"GLB",gltf:"GLTF",fbx:"FBX",dae:"COLLADA",obj:"OBJ",stl:"STL",ply:"PLY","3mf":"3MF","3ds":"3DS",usdz:"USDZ",wrl:"VRML",vrml:"VRML"};
+        const formats={glb:"GLB",gltf:"GLTF",fbx:"FBX",vrm:"VRM",dae:"COLLADA",obj:"OBJ",stl:"STL",ply:"PLY","3mf":"3MF","3ds":"3DS",usdz:"USDZ",wrl:"VRML",vrml:"VRML"};
         fileFormat.textContent=formats[getModelExtension(file)]||getModelExtension(file).toUpperCase();
       }
       if(modelSummary)modelSummary.textContent=boneTotal+" bones · "+clips.length+" embedded animation clips";
@@ -850,7 +852,7 @@ let animatoBootStage = "loading Three.js modules";
         const workspaceStatus=$("#workspaceStatus");
         if(workspaceStatus)workspaceStatus.textContent="Waiting for character upload";
         if(name)name.textContent="NO CHARACTER LOADED";
-        if(state)state.textContent="Import a rigged GLB / FBX to begin";
+        if(state)state.textContent="Import a 3D model to begin";
         if(summary)summary.textContent="The viewport is ready for your character.";
         if(ready){ready.textContent="○";ready.style.color="#8f98a5";ready.title="No character loaded";}
       }else if(!hasUploadedCharacter){
@@ -1016,11 +1018,20 @@ let animatoBootStage = "loading Three.js modules";
     }
 
     const supportedModelExtensions = new Set([
-      "glb","gltf","fbx","dae","obj","stl","ply","3mf","3ds","usdz","wrl","vrml"
+      "glb","gltf","fbx","vrm","dae","obj","stl","ply","3mf","3ds","usdz","wrl","vrml"
     ]);
-    const animationModelExtensions = new Set(["glb","gltf","fbx","dae"]);
+    const animationModelExtensions = new Set(["glb","gltf","fbx","vrm","dae"]);
     const getModelExtension = file => String(file?.name||"").split(".").pop().toLowerCase();
     const isSupportedModelFile = file => supportedModelExtensions.has(getModelExtension(file));
+
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/libs/draco/");
+    function createGltfLoader(manager) {
+      const loader = new GLTFLoader(manager);
+      loader.setDRACOLoader(dracoLoader);
+      loader.register(parser => new VRMLoaderPlugin(parser));
+      return loader;
+    }
 
     function loadModelAsset(file, bundle, onLoad, onError) {
       const ext = getModelExtension(file);
@@ -1040,8 +1051,12 @@ let animatoBootStage = "loading Three.js modules";
       if (!url) { fail(new Error("The selected model file is missing from its upload package.")); return; }
 
       try {
-        if (ext === "glb" || ext === "gltf") {
-          new GLTFLoader(manager).load(url, gltf => done(gltf.scene || gltf.scenes?.[0], gltf.animations || []), undefined, fail);
+        if (ext === "glb" || ext === "gltf" || ext === "vrm") {
+          createGltfLoader(manager).load(url, gltf => {
+            const vrm = gltf.userData?.vrm;
+            if (vrm && VRMUtils?.rotateVRM0) VRMUtils.rotateVRM0(vrm);
+            done(vrm?.scene || gltf.scene || gltf.scenes?.[0], gltf.animations || []);
+          }, undefined, fail);
           return;
         }
         if (ext === "fbx") {
@@ -1188,7 +1203,7 @@ let animatoBootStage = "loading Three.js modules";
       if (!file) return;
       const extension = file.name.split(".").pop().toLowerCase();
       if (!supportedModelExtensions.has(extension)) {
-        toast("Supported formats: GLB, glTF, FBX, DAE, OBJ, STL, PLY, 3MF, 3DS, USDZ and VRML.");
+        toast("Supported formats: GLB, glTF, FBX, VRM, DAE, OBJ, STL, PLY, 3MF, 3DS, USDZ and VRML.");
         return;
       }
       const companionFiles = Array.from(packageFiles || [file]);
@@ -1779,7 +1794,7 @@ let animatoBootStage = "loading Three.js modules";
     }
     function renderTransferMappings(){
       const host=$("#transferMapList");if(!host)return;
-      if(!transferSourceRoot){host.innerHTML='<div class="mode-empty">Import an animated GLB or FBX in the left panel. Animato will compare source bones with the target character.</div>';return;}
+      if(!transferSourceRoot){host.innerHTML='<div class="mode-empty">Import an animated GLB, glTF, FBX, VRM or DAE in the left panel. Animato will compare source bones with the target character.</div>';return;}
       const sources=collectBones(transferSourceRoot),targets=collectBones(targetModelRoot||activeRoot);
       if(!sources.length||!targets.length){transferMappings=[];host.innerHTML='<div class="mode-empty">Both source and target need bone-based rigs. Source: '+sources.length+' · Target: '+targets.length+'.</div>';return;}
       const previous=new Map(transferMappings.map(mapping=>[mapping.sourceName,mapping.targetName]));
@@ -1832,7 +1847,7 @@ let animatoBootStage = "loading Three.js modules";
           '<div class="feature-kicker">02 / CHARACTER ANIMATION</div>'+
           '<h2 class="feature-heading">Animate your rig</h2>'+
           '<p class="feature-subheading">Load a rigged character on the left, then choose one of its embedded clips or a matching motion preset below.</p>'+
-          '<div class="capture-status-card"><strong>'+(uploadedModel?"Character rig loaded":"No character loaded")+'</strong><span>'+(uploadedModel?importedClips.length+" animation clip(s) available. Preview a clip or add actions to the timeline.":"Import a rigged GLB or FBX character to begin. The viewport stays empty until your rig is uploaded.")+'</span></div>'+
+          '<div class="capture-status-card"><strong>'+(uploadedModel?"Character rig loaded":"No character loaded")+'</strong><span>'+(uploadedModel?importedClips.length+" animation clip(s) available. Preview a clip or add actions to the timeline.":"Import a rigged GLB, glTF, FBX, VRM or DAE character to begin. The viewport stays empty until your rig is uploaded.")+'</span></div>'+
           '<label class="mode-field"><span>Animation clip</span><select id="editorClipSelect">'+importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(importedClips.length?"hidden":"selected")+'>No embedded clips yet</option></select></label>'+
           '<div class="mode-actions"><button class="mode-button primary" type="button" id="playImportedFromEditor" '+(importedClips.length?"":"disabled")+'>▶ Play selected clip</button><button class="mode-button" type="button" id="stopImportedFromEditor" '+(importedClips.length?"":"disabled")+'>■ Stop</button></div>'+
           '<p class="mode-note">Imported clips play on the active character. Preset actions are mapped by animation name when a compatible clip exists.</p>',
@@ -1840,7 +1855,7 @@ let animatoBootStage = "loading Three.js modules";
           '<div class="feature-kicker">03 / MOTION RETARGETING</div>'+
           '<h2 class="feature-heading">Clone motion from another rig</h2>'+
           '<p class="feature-subheading">Load an animated source character, choose its motion clip, inspect automatic bone matches and apply the result to your character.</p>'+
-          '<label class="dropzone" for="transferSourceInput"><span class="upload-symbol">＋</span><strong>Import source character + animation</strong><small>Animated GLB or FBX</small></label>'+
+          '<label class="dropzone" for="transferSourceInput"><span class="upload-symbol">＋</span><strong>Import source character + animation</strong><small>Animated GLB / glTF / FBX / VRM / DAE</small></label>'+
           '<input id="transferSourceInput" type="file" accept=".glb,.fbx" hidden>'+
           '<div class="capture-status-card"><strong id="transferSourceName">'+safeText(transferSourceRoot?transferSourceFileName:"No source character loaded")+'</strong><span id="transferSourceInfo">'+(transferSourceRoot?collectBones(transferSourceRoot).length+" bones · "+transferSourceClips.length+" animation clip(s)":"Source rig and animation clips will appear here.")+'</span></div>'+
           '<label class="mode-field"><span>Source animation clip</span><select id="transferClipSelect">'+transferSourceClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(transferSourceClips.length?"hidden":"selected")+'>No animation clips found</option></select></label>'+
