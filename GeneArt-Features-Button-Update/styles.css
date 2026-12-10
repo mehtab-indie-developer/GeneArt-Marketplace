@@ -4320,3 +4320,23 @@ html[data-site-theme="poison"]{background:#26320b!important}
   .audio-cassette-reel,.audio-waveform i{animation:none!important}
   .audio-detail-page.is-playing .audio-cassette-reel{transform:none}
 }
+
+
+/* Audio player — gold vinyl record design matching the supplied reference image. */
+.audio-vinyl-scene{position:relative;display:grid;place-items:center;min-height:285px;margin:12px 0 14px;overflow:hidden;border:1px solid rgba(206,166,63,.2);border-radius:12px;background:radial-gradient(ellipse at 50% 48%,rgba(185,137,24,.2),transparent 58%),linear-gradient(145deg,#08090d,#11121a 65%,#08090d)}
+.audio-vinyl-halo{position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(218,165,32,.13);filter:blur(48px)}
+.audio-vinyl-record{position:relative;width:min(76%,260px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 50%,#17130b 0 13%,#b88b1d 13.3% 14%,#4b390f 14.3% 17%,#d6a82d 17.3% 18%,#211a0b 18.3% 100%);box-shadow:0 18px 42px rgba(0,0,0,.62),inset 0 2px 5px rgba(255,225,125,.22),inset 0 -8px 18px rgba(0,0,0,.55);transition:filter .3s,transform .3s}
+.audio-vinyl-record:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 3px,rgba(237,194,77,.19) 3.5px 4px,rgba(0,0,0,.24) 4.5px 5.5px,transparent 6px 8px);mix-blend-mode:screen;opacity:.86}
+.audio-vinyl-record:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,226,121,.04),rgba(255,211,72,.38) 12deg,transparent 34deg,rgba(0,0,0,.23) 90deg,rgba(255,225,112,.17) 160deg,transparent 220deg,rgba(255,219,105,.2) 290deg,transparent);pointer-events:none}
+.audio-vinyl-grooves{position:absolute;inset:5%;border:1px solid rgba(242,202,96,.2);border-radius:50%;box-shadow:inset 0 0 0 5px rgba(0,0,0,.18),inset 0 0 0 10px rgba(242,202,96,.08),inset 0 0 0 15px rgba(0,0,0,.16),inset 0 0 0 21px rgba(242,202,96,.1),inset 0 0 0 28px rgba(0,0,0,.16),inset 0 0 0 35px rgba(242,202,96,.08)}
+.audio-vinyl-label{position:absolute;z-index:2;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:28%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px double rgba(49,35,7,.75);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d45b,#c49719 52%,#73500c);color:#352608;text-align:center;box-shadow:0 0 0 2px rgba(241,199,66,.35),inset 0 2px 5px rgba(255,244,173,.55)}
+.audio-vinyl-label span{font-size:clamp(8px,1.1vw,11px);font-weight:1000;letter-spacing:.14em}
+.audio-vinyl-label small{font-size:6px;font-weight:950;letter-spacing:.12em}
+.audio-vinyl-label i{width:5px;height:5px;border-radius:50%;background:#19140a;box-shadow:0 0 0 2px rgba(255,239,166,.45)}
+.audio-vinyl-spindle{position:absolute;z-index:3;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#17130b;box-shadow:0 0 0 1px rgba(255,241,178,.7)}
+.audio-vinyl-caption{position:absolute;bottom:13px;left:16px;right:16px;display:flex;justify-content:space-between;color:#bca05a;font-size:7px;font-weight:950;letter-spacing:.16em}
+.audio-detail-page.is-playing .audio-vinyl-record{animation:audioVinylSpin 3.2s linear infinite;filter:brightness(1.08);box-shadow:0 20px 48px rgba(0,0,0,.6),0 0 25px rgba(207,160,37,.2)}
+@keyframes audioVinylSpin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.audio-vinyl-scene{min-height:245px}.audio-vinyl-record{width:min(68%,250px)}}
+@media(max-width:480px){.audio-vinyl-scene{min-height:220px}.audio-vinyl-record{width:min(72%,220px)}}
+@media(prefers-reduced-motion:reduce){.audio-detail-page.is-playing .audio-vinyl-record{animation:none}}
