@@ -206,25 +206,35 @@ function creatorOriginBadgeMarkup(asset) {
   const origin = getCreatorOriginInfo(asset);
   return '<span class="asset-origin-badge is-' + origin.key + '">' + escapeHTML(origin.label) + '</span>';
 }
-function relatedItemsMarkup(asset, kind) {
-  const isAudio = kind === 'audio';
-  // Related recommendations must stay inside the exact same category.
-  // In particular, 3D Model pages must never mix in VRM or Texture assets.
+function relatedItemsMarkup(asset) {
+  const category = String(asset && asset.category || 'Assets').trim();
+  const isAudio = category === 'Audio';
+  const is3DModel = category === '3D Models';
+  const isTexture = category === 'Textures & Materials';
+  // Recommendations are category-specific: never mix different asset categories.
   const related = ASSETS.filter(item =>
-    item && item.id !== asset.id && item.category === asset.category
+    item && item.id !== asset.id && item.category === category
   ).slice(0, 6);
+  const heading = isAudio ? 'More music & sound'
+    : is3DModel ? 'More 3D Models'
+    : isTexture ? 'More textures & materials'
+    : 'More ' + category;
+  const openLabel = isAudio ? 'OPEN AUDIO TRACK ↗'
+    : is3DModel ? 'OPEN 3D MODEL ↗'
+    : isTexture ? 'OPEN MATERIAL LAB ↗'
+    : 'OPEN ' + category.toUpperCase() + ' ASSET ↗';
+  const empty = 'More ' + category + ' assets will appear here as creators add them.';
   const cards = related.map(item => {
-    const origin = isAudio || item.category === '3D Models' ? creatorOriginBadgeMarkup(item) : '';
-    const subcategory = Array.isArray(item.subcategories) && item.subcategories.length ? item.subcategories[0] : item.category;
+    const origin = isAudio || is3DModel ? creatorOriginBadgeMarkup(item) : '';
+    const subcategory = Array.isArray(item.subcategories) && item.subcategories.length
+      ? item.subcategories[0]
+      : (item.audioType || item.type || item.category);
     return '<button class="mat-related-card ga-related-card" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.name) + '">' +
       '<span class="mat-related-preview"><img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2"></span>' +
       '<span class="mat-related-copy"><strong>' + escapeHTML(item.name) + '</strong><small>' + escapeHTML(subcategory) + (origin ? ' · ' + origin : '') + '</small>' +
-      '<em>' + (isAudio ? 'OPEN AUDIO TRACK ↗' : 'OPEN 3D MODEL ↗') + '</em></span></button>';
+      '<em>' + openLabel + '</em></span></button>';
   }).join('');
-  const heading = isAudio ? 'More music & sound' : 'More 3D Models';
-  const label = isAudio ? 'RELATED AUDIO' : 'RELATED 3D MODELS';
-  const empty = '<div class="ga-related-empty">More ' + (isAudio ? 'audio tracks' : '3D models') + ' will appear here as creators upload them.</div>';
-  return '<section class="mat-related-section ga-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>' + heading + '</h3></div><span>' + label + '</span></div><div class="mat-related-grid ga-related-grid">' + (cards || empty) + '</div></section>';
+  return '<section class="mat-related-section ga-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>' + escapeHTML(heading) + '</h3></div><span>RELATED ' + escapeHTML(category.toUpperCase()) + '</span></div><div class="mat-related-grid ga-related-grid">' + (cards || '<div class="ga-related-empty">' + escapeHTML(empty) + '</div>') + '</div></section>';
 }
 
 function getAssetAttribution(asset) {
@@ -1173,7 +1183,7 @@ function show3DModelAsset(asset) {
       '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">' + modeMarkup + '</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original imported model materials and textures</small></div></section>' +
       '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>FBX · GLB · glTF · USDZ</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>CREATION ORIGIN</span>' + creatorOriginBadgeMarkup(asset) + '<span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy license" title="Copy license">COPY</button><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
       '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose download format</strong><small>FBX, GLB and glTF download directly. No Google Drive folder or preview page is opened.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ OPEN glTF FOLDER</button></div></div></section>' +
-      relatedItemsMarkup(asset, '3d') +
+      relatedItemsMarkup(asset) +
       '<footer class="ga-model-footer"><span>GENEART / OBJECT CHAMBER</span><span>INSPECT · ROTATE · EXAMINE</span></footer>' +
     '</div>'
   );
@@ -1577,7 +1587,7 @@ function showAudioAsset(asset) {
           '<div class="audio-save-row"><button type="button" class="audio-save-button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED TO LIBRARY' : '♡ SAVE TO LIBRARY') + '</button><span>GENEART / DIGITAL AUDIO ASSET</span></div>' +
         '</section>' +
       '</div>' +
-      relatedItemsMarkup(asset, 'audio') +
+      relatedItemsMarkup(asset) +
       '<footer class="audio-detail-footer"><span>GENEART AUDIO EXPERIENCE</span><span>LISTEN · INSPECT · DOWNLOAD</span></footer>' +
     '</div>'
   );
@@ -1645,6 +1655,7 @@ function showAsset(id) {
     <div class="detail-tags">${tags}</div>
     <div class="detail-section-heading"><span>04 / DOWNLOAD OPTIONS</span><i></i></div>
     <div class="detail-download-panel">${downloadMarkup(asset)}</div>
+    ${relatedItemsMarkup(asset)}
     <div class="detail-bottom-actions"><button class="button button-outline" type="button" data-modal-close>Close asset view</button><span>GENEART / DIGITAL ASSET MARKETPLACE</span></div>
   </div>`);
 }
