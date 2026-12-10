@@ -10,7 +10,7 @@
   <title>Animato Studio — GeneArt</title>
   <link rel="icon" type="image/svg+xml" href="./animato-icon.svg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="animato.css?v=20261210-upright-walk-clip-fix-02">
+  <link rel="stylesheet" href="animato.css?v=20261210-blender-bones-empty-stage-01">
   <script type="importmap">
     {
       "imports": {
@@ -19,7 +19,7 @@
       }
     }
   </script>
-  <script type="module" src="animato.js?v=20261210-upright-auto-axis-fix-05"></script>
+  <script type="module" src="animato.js?v=20261210-blender-bones-retarget-06"></script>
 </head>
 <body>
   <div class="studio-shell">
@@ -90,10 +90,17 @@
               <small id="packageAnimationStatus">Load the main character first to find companion animation files.</small>
             </div>
           </section>
-          <div class="model-current">
+          <div class="model-current" id="modelCurrent" hidden>
             <span class="model-file-icon">3D</span>
-            <span class="model-current-copy"><strong id="modelName">Sample Character</strong><small id="modelState">Built-in preview rig</small></span>
-            <span class="model-ready" id="modelReady" title="Preview rig ready">●</span>
+            <span class="model-current-copy">
+              <strong id="modelName">NO CHARACTER LOADED</strong>
+              <small id="modelState">Import a rigged GLB / FBX to begin</small>
+              <small id="modelSummary">The viewport is ready for your character.</small>
+            </span>
+            <span class="model-current-actions">
+              <span class="model-ready" id="modelReady" title="No character loaded">○</span>
+              <button class="remove-character-button" id="removeModelButton" type="button">Remove &amp; Add New</button>
+            </span>
           </div>
           <small class="model-credit" id="starterModelCredit" hidden>“LowPoly Anime Character CyberStyle” by <a href="https://sketchfab.com/1799danly" target="_blank" rel="noopener">DanlyVostok</a> · <a href="https://sketchfab.com/3d-models/lowpoly-anime-character-cyberstyle-9c284506f1e247348acd0de4151974d6" target="_blank" rel="noopener">Source model</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
         </section>
@@ -185,6 +192,12 @@
         <section class="viewport-frame" id="viewportFrame">
           <div class="viewport-canvas" id="viewport" aria-label="Interactive 3D character viewport"></div>
           <div class="viewport-vignette" aria-hidden="true"></div>
+          <div class="viewport-empty-state" id="viewportEmptyState">
+            <span class="viewport-empty-icon">3D</span>
+            <strong>NO CHARACTER LOADED</strong>
+            <small>Import your rigged GLB, glTF or FBX character to start working.</small>
+            <button id="viewportImportButton" type="button">＋ IMPORT CHARACTER</button>
+          </div>
           <div class="viewport-top-hud">
             <span class="hud-pill"><i></i> LIVE PREVIEW</span>
             <div class="viewport-role-labels" id="viewportRoleLabels" hidden><span>ANIMATION SOURCE</span><span>TARGET CHARACTER</span></div>
