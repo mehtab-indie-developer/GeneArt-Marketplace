@@ -68,7 +68,7 @@ const ASSETS = [
     downloads: []
   },
   {
-    id: 'orbit-game-kit', name: 'Orbit Game Interface Kit', category: 'UI', type: 'tool', price: 'Paid',
+    id: 'orbit-game-kit', name: 'Orbit Game Interface Kit', category: 'UI', type: 'tool', price: 'Free',
     image: 'assets/previews/pulse-ui.svg',
     description: 'A futuristic interface concept featuring modular HUD panels, status indicators and interface components. A complete listing can include source files, previews and supported design or game-engine versions.',
     format: 'PNG · SVG · Figma (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
@@ -84,7 +84,7 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['space', 'abstract', 'art', 'nebula'], featured: true, date: '2026-11-24', downloads: []
   },
   {
-    id: 'waveform-atmosphere', name: 'Waveform Atmosphere', category: 'Audio', type: 'audio', price: 'Paid',
+    id: 'waveform-atmosphere', name: 'Waveform Atmosphere', category: 'Audio', type: 'audio', price: 'Free',
     image: 'assets/audio-previews/ambient-soundscape.svg',
     description: 'Sample sound-effects and ambience listing. This preview demonstrates how GeneArt will present an audio asset before its real preview and download files are added.',
     format: 'WAV · MP3 · FLAC (example)', fileSize: 'Demo preview · real files to be added', compatibility: 'General audio applications',
@@ -103,7 +103,7 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['animation', 'motion', 'workflow'], featured: false, date: '2026-11-10', downloads: []
   },
   {
-    id: 'vroid-studio', name: 'VRoid Character Study', category: 'VRoid / VRM', type: '3d', price: 'Paid',
+    id: 'vroid-studio', name: 'VRoid Character Study', category: 'VRoid / VRM', type: '3d', price: 'Free',
     image: 'assets/previews/vrm-character.svg',
     description: 'A stylized avatar concept for the VRoid / VRM category. Final listings should explain model structure, expression sets, rigging, permissions and supported applications.',
     format: 'VRM · VRoid project (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
@@ -119,7 +119,7 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['VFX', 'particles', 'glow', 'realtime'], featured: false, date: '2026-11-06', downloads: []
   },
   {
-    id: 'music-atmosphere', name: 'Digital Atmosphere — Music', category: 'Audio', type: 'audio', price: 'Paid',
+    id: 'music-atmosphere', name: 'Digital Atmosphere — Music', category: 'Audio', type: 'audio', price: 'Free',
     image: 'assets/audio-previews/cinematic-ambient-music.svg',
     description: 'Sample music listing. This preview demonstrates the GeneArt music player, metadata, attribution and format selector before the real track and downloads are uploaded.',
     format: 'WAV · MP3 · FLAC (example)', fileSize: 'Demo preview · real files to be added', compatibility: 'General audio applications',
@@ -138,7 +138,7 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['tool', 'utility', 'workflow'], featured: false, date: '2026-11-02', downloads: []
   },
   {
-    id: 'indie-game-pack', name: 'Indie Game Starter Pack', category: 'Apps & Games', type: 'tool', price: 'Paid',
+    id: 'indie-game-pack', name: 'Indie Game Starter Pack', category: 'Apps & Games', type: 'tool', price: 'Free',
     image: 'assets/previews/orbit-game.svg',
     description: 'A sample game-resource listing for testing discovery and detailed product information. A live entry should specify platform, system requirements, release version and verified download source.',
     format: 'Game resource package (example)', fileSize: 'Not supplied', compatibility: 'Windows · macOS (example)',
@@ -170,7 +170,7 @@ const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selec
 const STORAGE_KEY = 'geneart_saved_assets_v3';
 const SOUND_KEY = 'geneart_interface_sound_v1';
 const state = {
-  category: 'all', subcategory: 'all', quickFilter: 'all', search: '', type: 'all', price: 'all', sort: 'featured',
+  category: 'all', subcategory: 'all', quickFilter: 'all', search: '', type: 'all', sort: 'featured',
   saved: readSaved(), soundEnabled: readSoundPreference()
 };
 let toastTimer = 0;
@@ -196,6 +196,35 @@ function readSoundPreference() {
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 }
+function getCreatorOriginInfo(asset) {
+  const origin = String(asset && asset.creatorOrigin || '').trim().toLowerCase();
+  if (origin === 'ai') return { key: 'ai', label: 'MADE BY AI' };
+  if (origin === 'human') return { key: 'human', label: 'MADE BY HUMAN' };
+  return { key: 'unset', label: 'ORIGIN NOT SET' };
+}
+function creatorOriginBadgeMarkup(asset) {
+  const origin = getCreatorOriginInfo(asset);
+  return '<span class="asset-origin-badge is-' + origin.key + '">' + escapeHTML(origin.label) + '</span>';
+}
+function relatedItemsMarkup(asset, kind) {
+  const isAudio = kind === 'audio';
+  const related = ASSETS.filter(item => item && item.id !== asset.id && (
+    isAudio ? item.category === 'Audio' : item.type === '3d' && ['3D Models', 'VRoid / VRM', 'Textures & Materials'].includes(item.category)
+  )).slice(0, 6);
+  const cards = related.map(item => {
+    const origin = isAudio || item.category === '3D Models' ? creatorOriginBadgeMarkup(item) : '';
+    const subcategory = Array.isArray(item.subcategories) && item.subcategories.length ? item.subcategories[0] : item.category;
+    return '<button class="mat-related-card ga-related-card" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.name) + '">' +
+      '<span class="mat-related-preview"><img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2"></span>' +
+      '<span class="mat-related-copy"><strong>' + escapeHTML(item.name) + '</strong><small>' + escapeHTML(subcategory) + (origin ? ' · ' + origin : '') + '</small>' +
+      '<em>' + (isAudio ? 'OPEN AUDIO TRACK ↗' : 'OPEN 3D ASSET ↗') + '</em></span></button>';
+  }).join('');
+  const heading = isAudio ? 'More music & sound' : 'More 3D resources';
+  const label = isAudio ? 'RELATED AUDIO' : 'RELATED 3D ASSETS';
+  const empty = '<div class="ga-related-empty">More ' + (isAudio ? 'audio tracks' : '3D models and resources') + ' will appear here as creators upload them.</div>';
+  return '<section class="mat-related-section ga-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>' + heading + '</h3></div><span>' + label + '</span></div><div class="mat-related-grid ga-related-grid">' + (cards || empty) + '</div></section>';
+}
+
 function getAssetAttribution(asset) {
   const assetName = String(asset && asset.name || 'Unknown asset').trim();
   const creatorName = String(asset && (asset.creatorName || asset.creator || asset.author) || 'Creator not specified').trim();
@@ -553,8 +582,9 @@ function bootGeneArtModelCardPreviews(root) {
 
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
-  const priceClass = asset.price === 'Free' ? 'free' : '';
   const isAudioAsset = asset.category === 'Audio';
+  const showsCreatorOrigin = asset.category === '3D Models' || isAudioAsset;
+  const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
   const previewContent = asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
     ? modelCardPreviewMarkup(asset)
     : `<img class="${isAudioAsset ? 'asset-audio-cover' : ''}" src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} artwork preview" loading="lazy" onerror="this.style.opacity='.18';this.alt='Preview unavailable'">`;
@@ -568,8 +598,9 @@ function assetCard(asset) {
       </div>
       <div class="asset-body">
         <span class="asset-category">${escapeHTML(asset.category)}</span>
+        ${originMarkup ? '<div class="asset-origin-line">' + originMarkup + '</div>' : ''}
         <h3 title="${escapeHTML(asset.name)}">${escapeHTML(asset.name)}</h3>
-        <div class="asset-foot"><span class="asset-price ${priceClass}">${escapeHTML(asset.price)}</span><span class="asset-card-arrow" aria-hidden="true">↗</span></div>
+        <div class="asset-foot"><span class="asset-price free">FREE RESOURCE</span><span class="asset-card-arrow" aria-hidden="true">↗</span></div>
       </div>
     </a>
     <button class="asset-save ${saved ? 'is-saved' : ''}" type="button" data-save="${escapeHTML(asset.id)}" aria-label="${saved ? 'Remove from' : 'Save to'} saved assets" aria-pressed="${saved}">${saved ? '♥' : '♡'}</button>
@@ -583,12 +614,11 @@ function filteredAssets() {
     const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio';
     const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
     const matchesType = state.type === 'all' || asset.type === state.type;
-    const matchesPrice = state.price === 'all' || asset.price.toLowerCase() === state.price;
     const matchesQuick = state.quickFilter === 'all' ||
-      (state.quickFilter === 'free' && asset.price === 'Free') ||
+      state.quickFilter === 'free' ||
       (state.quickFilter === 'featured' && asset.featured) ||
       (state.quickFilter === 'saved' && state.saved.includes(asset.id));
-    return matchesSearch && matchesCategory && matchesSubcategory && matchesType && matchesPrice && matchesQuick;
+    return matchesSearch && matchesCategory && matchesSubcategory && matchesType && matchesQuick;
   });
   if (state.sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
   else if (state.sort === 'newest') list.sort((a, b) => b.date.localeCompare(a.date));
@@ -695,11 +725,11 @@ function renderAssets() {
   $$('.filter-chip').forEach(button => button.classList.toggle('active', button.dataset.filter === state.quickFilter));
 }
 function syncControls() {
-  const pairs = [['#assetSearch', state.search], ['#typeFilter', state.type], ['#priceFilter', state.price], ['#sortSelect', state.sort]];
+  const pairs = [['#assetSearch', state.search], ['#typeFilter', state.type], ['#sortSelect', state.sort]];
   pairs.forEach(([selector, value]) => { const control = $(selector); if (control) control.value = value; });
 }
 function clearFilters() {
-  Object.assign(state, { category: 'all', subcategory: 'all', quickFilter: 'all', search: '', type: 'all', price: 'all', sort: 'featured' });
+  Object.assign(state, { category: 'all', subcategory: 'all', quickFilter: 'all', search: '', type: 'all', sort: 'featured' });
   syncControls();
   renderAssets();
 }
@@ -840,7 +870,7 @@ function showMaterialAsset(asset) {
   const relatedMarkup = related.length ? related.map((item,index)=>`
     <button class="mat-related-card" type="button" data-open-asset="${escapeHTML(item.id)}" aria-label="Open ${escapeHTML(item.name)} in Material Lab">
       <span class="mat-related-preview"><img src="${escapeHTML(item.image)}" alt="" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.classList.add('image-failed')}">${textureBadgeMarkup(item)}</span>
-      <span class="mat-related-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.format)} · ${escapeHTML(item.price)}</small><p>${escapeHTML(item.description)}</p><em>OPEN MATERIAL LAB ↗</em></span>
+      <span class="mat-related-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.format)} · FREE RESOURCE</small><p>${escapeHTML(item.description)}</p><em>OPEN MATERIAL LAB ↗</em></span>
     </button>`).join('') : `
       <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art"></div><span><strong>More material studies</strong><small>Additional texture packs will appear here</small></span></div>
       <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art alt"></div><span><strong>Surface collection</strong><small>Coming with the next asset upload</small></span></div>
@@ -1139,13 +1169,15 @@ function show3DModelAsset(asset) {
         '<div class="ga-model-animation-tools" role="group" aria-label="Character animation controls"><span class="ga-model-animation-heading"><i></i> ANIMATION</span><div class="ga-model-animation-switch"><button type="button" class="is-active" data-ga-model-animation="idle" aria-pressed="true" disabled><i></i><span>IDLE</span></button><button type="button" data-ga-model-animation="walk" aria-pressed="false" disabled><i></i><span>WALK</span></button></div><button type="button" class="ga-model-playback-button" data-ga-model-playback aria-pressed="false" disabled><span aria-hidden="true">Ⅱ</span> PAUSE</button><small data-ga-model-animation-status>LOADING ANIMATIONS…</small></div>' +
         '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>' +
       '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">' + modeMarkup + '</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original imported model materials and textures</small></div></section>' +
-      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>FBX · GLB · glTF · USDZ</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy license" title="Copy license">COPY</button><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
+      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>FBX · GLB · glTF · USDZ</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>CREATION ORIGIN</span>' + creatorOriginBadgeMarkup(asset) + '<span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy license" title="Copy license">COPY</button><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
       '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose download format</strong><small>FBX, GLB and glTF download directly. No Google Drive folder or preview page is opened.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ OPEN glTF FOLDER</button></div></div></section>' +
+      relatedItemsMarkup(asset, '3d') +
       '<footer class="ga-model-footer"><span>GENEART / OBJECT CHAMBER</span><span>INSPECT · ROTATE · EXAMINE</span></footer>' +
     '</div>'
   );
   const panel = $('.modal-panel');
   if (panel) panel.classList.add('ga-model-modal-panel');
+  bindAssetOpeners($('#modalContent'));
   init3DModelViewer(asset);
 }
 
@@ -1524,7 +1556,7 @@ function showAudioAsset(asset) {
             '<div><small>DURATION</small><strong>' + escapeHTML(asset.duration || 'Not supplied') + '</strong></div>' +
             '<div><small>QUALITY</small><strong>' + escapeHTML(asset.sampleRate || 'Not supplied') + '</strong></div>' +
             '<div><small>FILE FORMATS</small><strong>' + escapeHTML(asset.format || formats.join(' · ')) + '</strong></div>' +
-            '<div><small>PRICE</small><strong class="audio-price-value">' + escapeHTML(asset.price || '—') + '</strong></div>' +
+            '<div><small>CREATION ORIGIN</small>' + creatorOriginBadgeMarkup(asset) + '</div>' +
           '</div>' +
           '<div class="audio-attribution-panel">' +
             '<div class="audio-attribution-row"><div><small>CREATOR</small><strong>' + escapeHTML(asset.creatorName || 'Creator not supplied') + '</strong></div>' +
@@ -1543,12 +1575,14 @@ function showAudioAsset(asset) {
           '<div class="audio-save-row"><button type="button" class="audio-save-button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED TO LIBRARY' : '♡ SAVE TO LIBRARY') + '</button><span>GENEART / DIGITAL AUDIO ASSET</span></div>' +
         '</section>' +
       '</div>' +
+      relatedItemsMarkup(asset, 'audio') +
       '<footer class="audio-detail-footer"><span>GENEART AUDIO EXPERIENCE</span><span>LISTEN · INSPECT · DOWNLOAD</span></footer>' +
     '</div>'
   );
 
   const panel = $('.modal-panel');
   if (panel) panel.classList.add('audio-viewer-panel');
+  bindAssetOpeners($('#modalContent'));
   const page = $('.audio-detail-page');
   if (!page) return;
 
@@ -1589,7 +1623,7 @@ function showAsset(id) {
       <div class="detail-heading">
         <div class="detail-category-line">${escapeHTML(asset.category)} <span>·</span> ${escapeHTML(asset.type.toUpperCase())}</div>
         <h2 id="modalTitle">${escapeHTML(asset.name)}</h2>
-        <div class="detail-price-line"><strong class="${asset.price === 'Free' ? 'free' : ''}">${escapeHTML(asset.price)}</strong><span>DEMO LISTING</span></div>
+        <div class="detail-price-line"><strong class="free">FREE RESOURCE</strong><span>AVAILABLE TO EVERYONE</span></div>
         <p class="detail-description">${escapeHTML(asset.description)}</p>
         <div class="detail-heading-actions"><button class="button button-dark" type="button" data-modal-save="${escapeHTML(asset.id)}">${saved ? '♥ Saved to library' : '♡ Save to library'}</button><span class="detail-live-note"><i></i> PREVIEW AVAILABLE</span></div>
       </div>
@@ -1597,7 +1631,6 @@ function showAsset(id) {
     <div class="detail-section-heading"><span>01 / SPECIFICATIONS</span><i></i></div>
     <div class="detail-spec-grid">
       <div><small>CATEGORY</small><strong>${escapeHTML(asset.category)}</strong></div>
-      <div><small>PRICE</small><strong>${escapeHTML(asset.price)}</strong></div>
       <div><small>FILE FORMAT</small><strong>${escapeHTML(asset.format)}</strong></div>
       <div><small>FILE SIZE</small><strong>${escapeHTML(asset.fileSize)}</strong></div>
       <div><small>LICENSE</small><div class="ga-license-value"><strong>${escapeHTML(asset.license)}</strong><button class="ga-license-copy" type="button" data-copy-license="${escapeHTML(getAssetAttribution(asset))}" aria-label="Copy license" title="Copy license">COPY</button></div></div>
@@ -2211,8 +2244,6 @@ function initEvents() {
   if (search) search.addEventListener('input', event => { state.search = event.target.value.trim(); renderAssets(); });
   const type = $('#typeFilter');
   if (type) type.addEventListener('change', event => { state.type = event.target.value; renderAssets(); });
-  const price = $('#priceFilter');
-  if (price) price.addEventListener('change', event => { state.price = event.target.value; renderAssets(); });
   const sort = $('#sortSelect');
   if (sort) sort.addEventListener('change', event => { state.sort = event.target.value; renderAssets(); });
   const filters = $('#filterRow');
