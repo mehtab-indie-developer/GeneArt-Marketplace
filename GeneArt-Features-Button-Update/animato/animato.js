@@ -1,5 +1,5 @@
 const $ = (selector, root = document) => root.querySelector(selector);
-const $ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const asArray = value => {
   if (Array.isArray(value)) return value;
   if (!value || typeof value === "string") return [];
@@ -44,25 +44,65 @@ let animatoBootStage = "loading Three.js modules";
   try {
     const refreshButton = $("#refreshAppButton");
     refreshButton?.addEventListener("click", () => window.location.reload());
-    animatoBootStage = "loading Three.js core";
-    const THREE = await import("three");
-    animatoBootStage = "loading Three.js editor modules";
-    const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
-    const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
-    const { FBXLoader } = await import("three/addons/loaders/FBXLoader.js");
-    const { DRACOLoader } = await import("three/addons/loaders/DRACOLoader.js");
-    const { VRMLoaderPlugin, VRMUtils } = await import("@pixiv/three-vrm");
-    const { ColladaLoader } = await import("three/addons/loaders/ColladaLoader.js");
-    const { OBJLoader } = await import("three/addons/loaders/OBJLoader.js");
-    const { MTLLoader } = await import("three/addons/loaders/MTLLoader.js");
-    const { STLLoader } = await import("three/addons/loaders/STLLoader.js");
-    const { PLYLoader } = await import("three/addons/loaders/PLYLoader.js");
-    const { ThreeMFLoader } = await import("three/addons/loaders/3MFLoader.js");
-    const { TDSLoader } = await import("three/addons/loaders/TDSLoader.js");
-    const { USDZLoader } = await import("three/addons/loaders/USDZLoader.js");
-    const { VRMLLoader } = await import("three/addons/loaders/VRMLLoader.js");
-    const { TransformControls } = await import("three/addons/controls/TransformControls.js");
-    const { GLTFExporter } = await import("three/addons/exporters/GLTFExporter.js");
+    animatoBootStage = "loading core 3D engine";
+    const [THREE, orbitModule, gltfModule, dracoModule, transformModule] = await Promise.all([
+      import("three"),
+      import("three/addons/controls/OrbitControls.js"),
+      import("three/addons/loaders/GLTFLoader.js"),
+      import("three/addons/loaders/DRACOLoader.js"),
+      import("three/addons/controls/TransformControls.js")
+    ]);
+    const { OrbitControls } = orbitModule;
+    const { GLTFLoader } = gltfModule;
+    const { DRACOLoader } = dracoModule;
+    const { TransformControls } = transformModule;
+
+    const addonModuleCache = new Map();
+    const importAddon = specifier => {
+      if (!addonModuleCache.has(specifier)) {
+        addonModuleCache.set(specifier, import(specifier).catch(error => {
+          addonModuleCache.delete(specifier);
+          throw error;
+        }));
+      }
+      return addonModuleCache.get(specifier);
+    };
+    let FBXLoader = null, VRMLoaderPlugin = null, VRMUtils = null;
+    let ColladaLoader = null, OBJLoader = null, MTLLoader = null;
+    let STLLoader = null, PLYLoader = null, ThreeMFLoader = null;
+    let TDSLoader = null, USDZLoader = null, VRMLLoader = null;
+
+    async function prepareFormatLoader(extension) {
+      const specs = {
+        fbx: [["FBXLoader","three/addons/loaders/FBXLoader.js"]],
+        vrm: [["VRM","@pixiv/three-vrm"]],
+        dae: [["ColladaLoader","three/addons/loaders/ColladaLoader.js"]],
+        obj: [["OBJLoader","three/addons/loaders/OBJLoader.js"],["MTLLoader","three/addons/loaders/MTLLoader.js"]],
+        stl: [["STLLoader","three/addons/loaders/STLLoader.js"]],
+        ply: [["PLYLoader","three/addons/loaders/PLYLoader.js"]],
+        "3mf": [["ThreeMFLoader","three/addons/loaders/3MFLoader.js"]],
+        "3ds": [["TDSLoader","three/addons/loaders/TDSLoader.js"]],
+        usdz: [["USDZLoader","three/addons/loaders/USDZLoader.js"]],
+        wrl: [["VRMLLoader","three/addons/loaders/VRMLLoader.js"]],
+        vrml: [["VRMLLoader","three/addons/loaders/VRMLLoader.js"]]
+      }[extension] || [];
+      await Promise.all(specs.map(async ([name,specifier]) => {
+        const module = await importAddon(specifier);
+        if (name === "VRM") {
+          VRMLoaderPlugin = module.VRMLoaderPlugin;
+          VRMUtils = module.VRMUtils;
+        } else if (name === "FBXLoader") FBXLoader = module.FBXLoader;
+        else if (name === "ColladaLoader") ColladaLoader = module.ColladaLoader;
+        else if (name === "OBJLoader") OBJLoader = module.OBJLoader;
+        else if (name === "MTLLoader") MTLLoader = module.MTLLoader;
+        else if (name === "STLLoader") STLLoader = module.STLLoader;
+        else if (name === "PLYLoader") PLYLoader = module.PLYLoader;
+        else if (name === "ThreeMFLoader") ThreeMFLoader = module.ThreeMFLoader;
+        else if (name === "TDSLoader") TDSLoader = module.TDSLoader;
+        else if (name === "USDZLoader") USDZLoader = module.USDZLoader;
+        else if (name === "VRMLLoader") VRMLLoader = module.VRMLLoader;
+      }));
+    }
 
     animatoBootStage = "creating the 3D scene";
     const scene = new THREE.Scene();
@@ -76,7 +116,7 @@ let animatoBootStage = "loading Three.js modules";
     let renderer;
     let rendererInitError = null;
     const rendererOptions = [
-      { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: false },
+      { antialias: false, alpha: false, preserveDrawingBuffer: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: false },
       { antialias: false, alpha: false, preserveDrawingBuffer: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: false },
       { antialias: false, alpha: false, preserveDrawingBuffer: false }
     ];
@@ -85,7 +125,7 @@ let animatoBootStage = "loading Three.js modules";
       catch (error) { rendererInitError = error; }
     }
     if (!renderer) throw new Error("WebGL context creation failed. " + (rendererInitError?.message || "No compatible graphics context was provided."));
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.15));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1));
     renderer.shadowMap.enabled = false;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -961,26 +1001,18 @@ let animatoBootStage = "loading Three.js modules";
       wrapper.name = "Imported Character";
       wrapper.add(root);
 
-      // Detect the model's up-axis from transformed geometry bounds, rather than
-      // blindly applying a second rotation to every GLB/FBX.
-      const candidates = [
-        { x: 0, z: 0, label: "Y-up" },
-        { x: Math.PI / 2, z: 0, label: "Z-up (+90° X)" },
-        { x: -Math.PI / 2, z: 0, label: "Z-up (-90° X)" },
-        { x: 0, z: Math.PI / 2, label: "X-up (+90° Z)" },
-        { x: 0, z: -Math.PI / 2, label: "X-up (-90° Z)" }
-      ];
-      let best = null;
-      for (const candidate of candidates) {
-        wrapper.rotation.set(candidate.x, 0, candidate.z);
-        wrapper.updateMatrixWorld(true);
-        const bounds = new THREE.Box3().setFromObject(wrapper);
-        const size = bounds.getSize(new THREE.Vector3());
-        if (![size.x, size.y, size.z].every(Number.isFinite) || size.length() < 0.001) continue;
-        const score = size.y / Math.max(size.x, size.z, 0.001);
-        if (!best || score > best.score) best = { ...candidate, score };
+      wrapper.updateMatrixWorld(true);
+      const originalBounds = new THREE.Box3().setFromObject(wrapper);
+      const originalSize = originalBounds.getSize(new THREE.Vector3());
+      if (![originalSize.x, originalSize.y, originalSize.z].every(Number.isFinite) || originalSize.length() < 0.001) {
+        throw new Error("The selected model has no readable 3D geometry.");
       }
-      if (!best) throw new Error("The selected model has no readable 3D geometry.");
+      const candidates = [
+        { x: 0, z: 0, label: "Y-up", score: originalSize.y / Math.max(originalSize.x, originalSize.z, 0.001) },
+        { x: Math.PI / 2, z: 0, label: "Z-up (+90° X)", score: originalSize.z / Math.max(originalSize.x, originalSize.y, 0.001) },
+        { x: 0, z: Math.PI / 2, label: "X-up (+90° Z)", score: originalSize.x / Math.max(originalSize.y, originalSize.z, 0.001) }
+      ];
+      const best = candidates.reduce((winner,candidate)=>candidate.score>winner.score?candidate:winner,candidates[0]);
 
       wrapper.rotation.set(best.x, 0, best.z);
       wrapper.updateMatrixWorld(true);
@@ -1137,11 +1169,11 @@ let animatoBootStage = "loading Three.js modules";
     function createGltfLoader(manager) {
       const loader = new GLTFLoader(manager);
       loader.setDRACOLoader(dracoLoader);
-      loader.register(parser => new VRMLoaderPlugin(parser));
+      if (VRMLoaderPlugin) loader.register(parser => new VRMLoaderPlugin(parser));
       return loader;
     }
 
-    function loadModelAsset(file, bundle, onLoad, onError) {
+    async function loadModelAsset(file, bundle, onLoad, onError) {
       const ext = getModelExtension(file);
       const url = bundle?.urlByFile?.get(file) || bundle?.modelUrl;
       const manager = bundle?.manager;
@@ -1159,6 +1191,7 @@ let animatoBootStage = "loading Three.js modules";
       if (!url) { fail(new Error("The selected model file is missing from its upload package.")); return; }
 
       try {
+        await prepareFormatLoader(ext);
         if (ext === "glb" || ext === "gltf" || ext === "vrm") {
           createGltfLoader(manager).load(url, gltf => {
             const vrm = gltf.userData?.vrm;
@@ -1351,7 +1384,12 @@ let animatoBootStage = "loading Three.js modules";
         toast("Supported formats: GLB, glTF, FBX, VRM, DAE, OBJ, STL, PLY, 3MF, 3DS, USDZ and VRML.");
         return;
       }
-      const companionFiles = asArray(packageFiles || [file]);
+      const allowedCompanionExtensions = new Set(["bin","mtl","png","jpg","jpeg","webp","tga","bmp","ktx2","avif"]);
+      const companionFiles = asArray(packageFiles || [file]).filter(candidate => {
+        if (candidate === file) return true;
+        const ext = getModelExtension(candidate);
+        return allowedCompanionExtensions.has(ext) || animationModelExtensions.has(ext);
+      });
       const bundle = createModelAssetBundle(companionFiles, file);
       if (!bundle.modelUrl) {
         bundle.urls.forEach(url => URL.revokeObjectURL(url));
@@ -1362,7 +1400,7 @@ let animatoBootStage = "loading Three.js modules";
       const hadPreviousCharacter = !!activeRoot;
       $("#workspaceStatus").textContent = "Loading " + file.name + " with " + companionFiles.length + " package file(s)…";
       $("#modelState").textContent = "Loading model and companion assets…";
-      loading.classList.remove("done");
+      if(!options.restored) loading.classList.remove("done");
       const onSuccess = (loaded, clips) => {
         try {
           // Keep the currently displayed model alive until the new package has finished loading.
@@ -2293,6 +2331,9 @@ let animatoBootStage = "loading Three.js modules";
 
     async function applyBuiltInMotionsToCharacter(){
       if(!uploadedModel||!activeMixer||!targetModelRoot||!collectBones(targetModelRoot).length)return false;
+      const needsIdle=!getClipForAction("idle");
+      const needsWalk=!getClipForAction("walk");
+      if(!needsIdle&&!needsWalk)return false;
       const library=builtinMotionLibrary||await loadBuiltInMotionLibrary();
       if(!library)return false;
       const sourceBones=collectBones(library.root);
@@ -2458,8 +2499,16 @@ let animatoBootStage = "loading Three.js modules";
       });
       renderFaceControls();toast("Face preset: "+preset+".");
     }
-    function exportGLB(){
+    async function exportGLB(){
       if(!activeRoot){toast("No character to export.");return;}
+      let GLTFExporter;
+      try {
+        ({GLTFExporter}=await importAddon("three/addons/exporters/GLTFExporter.js"));
+      } catch(error) {
+        console.error("Animato GLB exporter module failed to load:",error);
+        toast("The GLB exporter could not be loaded. Check your connection and try again.");
+        return;
+      }
       const livePosition=activeRoot.position.clone();
       const wasComparisonOffset=activeWorkspace==="transfer"&&transferTargetPositionSnapshot;
       if(wasComparisonOffset)activeRoot.position.copy(transferTargetPositionSnapshot);
@@ -3357,11 +3406,15 @@ let animatoBootStage = "loading Three.js modules";
     updateBoneFeatureReadout();
     activeAction = "";
     isPlaying = false;
-    setCameraView("perspective");
+    restoreSampleRig();
     renderSequence();
     updateTimeUI();
-    builtinMotionLibraryPromise=loadBuiltInMotionLibrary();
-    restoreSavedModelPackage();
+    const restoreSavedProject = () => restoreSavedModelPackage();
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(restoreSavedProject,{timeout:1600});
+    } else {
+      setTimeout(restoreSavedProject,700);
+    }
     animatoBootStage = "ready";
   } catch (error) {
     console.error("Animato startup failed at: " + animatoBootStage, error);
