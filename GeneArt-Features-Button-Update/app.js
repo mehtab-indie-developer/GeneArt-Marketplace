@@ -1122,6 +1122,9 @@ function init3DModelViewer(asset) {
   const page = $('.ga-model-detail-page');
   if (!stage || !canvas || !page) return;
 
+  // Keep the allowed inspection modes in the same scope as setMode().
+  const supportedModes = Array.isArray(asset.modelModes) ? asset.modelModes : ['original'];
+
   let viewer = null;
   let autoRotate = true;
   let materialSnapshots = [];
