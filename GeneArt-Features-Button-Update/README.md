@@ -100,12 +100,13 @@ Then open `http://localhost:8000`.
 5. In Cloudflare Workers Builds, set the repository root directory to `GeneArt-Features-Button-Update` (this is where `wrangler.jsonc` lives), leave the build command blank, and use `npx wrangler deploy` as the deploy command.
 6. After deployment completes, hard-refresh the site with `Ctrl + Shift + R`.
 
-The repository keeps the deployable website inside `GeneArt-Features-Button-Update/`. The Wrangler configuration in that folder points `assets.directory` to `./`, which contains `index.html`, `styles.css`, `app.js`, the `animato/` page and the `assets/` folder.
+The repository keeps the deployable website inside `GeneArt-Features-Button-Update/`. The Wrangler configuration in that folder points `assets.directory` to `./`, which contains `index.html`, `styles.css`, `app.js`, the `background-remover/` tool page and the `assets/` folder.
 
 
 ## Features popup
 - A **Features** button is available in desktop and mobile navigation.
-- It opens five separate animated feature buttons: Animato, ConvertHub, VTuber Kit, VibeEdit and GTV.
-- Individual cropped previews are stored in `assets/features/cards/`.
-- Each button currently shows a “coming soon” notice; connect its destination in `showFeatures()` when the feature is ready.
+- It opens six GeneArt application entries: Background Remover, ConvertHub, VTuber Kit, VibeEdit, GTV and 3D Clone Studio.
+- Individual feature artworks are stored in `assets/features/cards/`.
+- Background Remover opens the working `background-remover/` browser workspace. The first run downloads the lightweight AI model; subsequent runs use the browser cache.
+- Background removal runs locally in the visitor's browser and exports a transparent PNG. The library is loaded from `@bg0/browser` (Apache-2.0); ONNX model weights retain their upstream licences.
 - The popup can be closed with the close control, backdrop click, or Escape.
