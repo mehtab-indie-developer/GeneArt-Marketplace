@@ -450,7 +450,16 @@ let animatoBootStage = "loading Three.js modules";
         kick: /kick/i, stumble: /stumble|hit reaction|fall/i, salute: /salute/i,
         clap: /clap|applause/i, celebrate: /celebrate|victory/i, bow: /bow/i, sit: /sit|rest seated/i
       };
-      return importedClips.find(clip => patterns[name] && patterns[name].test(clip.name)) || null;
+      const pattern=patterns[name];
+      if(!pattern)return null;
+      const matches=importedClips.filter(clip=>clip&&pattern.test(String(clip.name||"")));
+      // Prefer a clip with real tracks bound to this skeleton. If an imported
+      // clip cannot move bones, play the separate Animato-added bone motion.
+      return matches.find(clip=>Number(clip.userData?.animatoBoundBoneTracks||0)>0&&!clip.userData?.animatoProcedural)
+        ||matches.find(clip=>clip.userData?.animatoProcedural===true)
+        ||matches.find(clip=>Number(clip.userData?.animatoBoundBoneTracks||0)>0)
+        ||matches[0]
+        ||null;
     }
 
     function syncMotionLibraryAvailability() {
@@ -848,11 +857,11 @@ let animatoBootStage = "loading Three.js modules";
       if(!panel||!select)return;
       const previousEditorValue=$("#editorClipSelect")?.value;
       if($("#editorClipSelect")){
-        $("#editorClipSelect").innerHTML=importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")||'<option value="">No embedded clips yet</option>';
+        $("#editorClipSelect").innerHTML=importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+(clip.userData?.animatoProcedural?' · ADDED TO BONES':' · IMPORTED')+'</option>').join("")||'<option value="">No embedded clips yet</option>';
         if(previousEditorValue!==undefined&&importedClips[Number(previousEditorValue)])$("#editorClipSelect").value=previousEditorValue;
       }
       panel.hidden=!uploadedModel||!importedClips.length;
-      select.innerHTML=importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")||'<option value="">No embedded clips</option>';
+      select.innerHTML=importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+(clip.userData?.animatoProcedural?' · ADDED TO BONES':' · IMPORTED')+'</option>').join("")||'<option value="">No embedded clips</option>';
       if(count)count.textContent=importedClips.length+" CLIPS";
       const activeIndex=importedClips.indexOf(activeAnimationClip);
       if(activeIndex>=0)select.value=String(activeIndex);
@@ -2390,27 +2399,31 @@ let animatoBootStage = "loading Three.js modules";
       if (!root) return [];
       const actions=["idle","walk","run","sprint","jump","fight","dodge","wave","dance","crouch","sneak","kick","stumble","salute","clap","celebrate","bow","sit"];
       const added=[];
+      const patterns={
+        idle:/idle|stand|rest|breath/i,walk:/walk|stroll/i,run:/run|sprint|jog/i,
+        jump:/jump|leap/i,fight:/punch|attack|fight|combat|hit/i,dodge:/dodge|roll|evade/i,
+        wave:/wave|hello|greet/i,dance:/dance|groove/i,sprint:/sprint|fast run/i,
+        crouch:/crouch|duck/i,sneak:/sneak|stealth/i,kick:/kick/i,
+        stumble:/stumble|hit reaction|fall/i,salute:/salute/i,clap:/clap|applause/i,
+        celebrate:/celebrate|victory/i,bow:/bow/i,sit:/sit|rest seated/i
+      };
       actions.forEach(action=>{
-        const existing=getClipForAction(action);
-        const hasBoundBoneTracks=!!existing && (
-          Number(existing.userData?.animatoBoundBoneTracks||0)>0 ||
-          existing.userData?.animatoProcedural===true
-        );
-        if (hasBoundBoneTracks) return;
-        const clip=createProceduralMotionClip(root,action);
-        if (clip) {
-          if(existing){
-            const index=importedClips.indexOf(existing);
-            if(index>=0) importedClips.splice(index,1,clip);
-            else importedClips.push(clip);
-          }else{
-            importedClips.push(clip);
-          }
+        const matching=importedClips.filter(clip=>patterns[action]?.test(String(clip?.name||"")));
+        const hasBoundImportedClip=matching.some(clip=>!clip.userData?.animatoProcedural&&Number(clip.userData?.animatoBoundBoneTracks||0)>0);
+        const hasGeneratedClip=matching.some(clip=>clip.userData?.animatoProcedural===true);
+        if(hasBoundImportedClip||hasGeneratedClip)return;
+
+        const generated=createProceduralMotionClip(root,action);
+        if(generated){
+          // Keep the user's original animation untouched and available in the
+          // clip selector. Animato's added movement is a separate new clip.
+          generated.name=action.charAt(0).toUpperCase()+action.slice(1)+" · Animato Added to Bones";
+          importedClips.push(generated);
           added.push(action);
         }
       });
-      if (added.length) {
-        console.info("[Animato] Procedural humanoid motions created:",added);
+      if(added.length){
+        console.info("[Animato] Added separate bone animation clips without replacing source clips:",added);
         renderImportedClipControls();
         syncMotionLibraryAvailability();
         const count=$("#clipCount");
@@ -2487,7 +2500,7 @@ let animatoBootStage = "loading Three.js modules";
           '<h2 class="feature-heading">Animate your rig</h2>'+
           '<p class="feature-subheading">Load a rigged character on the left, then choose one of its embedded clips or a matching motion preset below.</p>'+
           '<div class="capture-status-card"><strong>'+(uploadedModel?"Character rig loaded":"No character loaded")+'</strong><span>'+(uploadedModel?importedClips.length+" animation clip(s) available. Preview a clip or add actions to the timeline.":"Import a rigged GLB, glTF, FBX, VRM or DAE character to begin. The viewport stays empty until your rig is uploaded.")+'</span></div>'+
-          '<label class="mode-field"><span>Animation clip</span><select id="editorClipSelect">'+importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(importedClips.length?"hidden":"selected")+'>No embedded clips yet</option></select></label>'+
+          '<label class="mode-field"><span>Animation clip</span><select id="editorClipSelect">'+importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+(clip.userData?.animatoProcedural?' · ADDED TO BONES':' · IMPORTED')+'</option>').join("")+'<option value="" '+(importedClips.length?"hidden":"selected")+'>No embedded clips yet</option></select></label>'+
           '<div class="mode-actions"><button class="mode-button primary" type="button" id="playImportedFromEditor" '+(importedClips.length?"":"disabled")+'>▶ Play selected clip</button><button class="mode-button" type="button" id="stopImportedFromEditor" '+(importedClips.length?"":"disabled")+'>■ Stop</button></div>'+
           '<p class="mode-note">Imported clips play on the active character. Preset actions are mapped by animation name when a compatible clip exists.</p>',
         transfer:
