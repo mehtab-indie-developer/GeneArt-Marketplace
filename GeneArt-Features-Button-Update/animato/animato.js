@@ -835,11 +835,15 @@ let animatoBootStage = "loading Three.js modules";
       if(emptyState)emptyState.hidden=hasCharacter;
       if(remove)remove.textContent=hasUploadedCharacter?"Remove & Add New":"Remove Demo";
       if(!hasCharacter){
+        const workspaceStatus=$("#workspaceStatus");
+        if(workspaceStatus)workspaceStatus.textContent="Waiting for character upload";
         if(name)name.textContent="NO CHARACTER LOADED";
         if(state)state.textContent="Import a rigged GLB / FBX to begin";
         if(summary)summary.textContent="The viewport is ready for your character.";
         if(ready){ready.textContent="○";ready.style.color="#8f98a5";ready.title="No character loaded";}
       }else if(!hasUploadedCharacter){
+        const workspaceStatus=$("#workspaceStatus");
+        if(workspaceStatus)workspaceStatus.textContent="Demo character ready";
         if(name)name.textContent="Demo Character";
         if(state)state.textContent="Procedural demo · not an uploaded rig";
         if(summary)summary.textContent="Demo preview only · import your rigged character to animate it.";
@@ -1116,7 +1120,9 @@ let animatoBootStage = "loading Three.js modules";
             viewportToast("Character loaded. Choose a matching motion clip or select an embedded clip below the library.");
           }
           const packageLabel = companionFiles.length + " files linked";
-          $("#modelState").textContent = (hasSkeleton ? "Rig detected" : "No rig detected") + " · " + packageLabel + " · " + importedClips.length + " clips";
+          $("#modelState").textContent = hasSkeleton
+            ? "Character uploaded · " + collectBones(loaded).length + " bones · " + importedClips.length + " clips"
+            : "Character uploaded · no skeleton detected · " + packageLabel;
           $("#workspaceStatus").textContent = playbackIssue
             ? "Model loaded · playback issue: " + playbackIssue
             : "Model ready · " + packageLabel + " · " + importedClips.length + " clips";
