@@ -53,7 +53,7 @@ const ASSETS = [
       { label: 'glTF', size: 'Direct download', url: 'https://drive.google.com/uc?export=download&id=1H8D6VDPi407PUZB84aJz6DPNziGVfvfA', direct: true, downloadName: 'LowPoly_Anime_Character_CyberStyle_glTF.zip', downloadLabel: 'glTF' },
       { label: 'USDZ', size: '4.1 MB · direct download', url: 'assets/LowPoly_Anime_Character_CyberStyle.usdz', direct: true, downloadName: 'LowPoly_Anime_Character_CyberStyle.usdz' }
     ],
-    subcategories: ['Characters'],
+    subcategories: ['Characters', '3D Anime Character'],
     description: 'Low-poly anime-inspired cyberstyle character. The live GeneArt Object Chamber preview uses the uploaded glTF scene, external geometry and seven texture maps, with Idle and Walk animation clips. Download the standalone USDZ version.',
     format: 'glTF 2.0 preview · USDZ 4K download',
     fileSize: 'glTF scene + scene.bin + 7 texture maps; standalone USDZ download available',
@@ -573,7 +573,8 @@ function filteredAssets() {
     const searchable = `${asset.name} ${asset.category} ${asset.description} ${asset.tags.join(' ')} ${asset.platforms.map(platform => platform.name).join(' ')}`.toLowerCase();
     const matchesSearch = !state.search || searchable.includes(state.search.toLowerCase());
     const matchesCategory = state.category === 'all' || asset.category === state.category;
-    const matchesSubcategory = state.category !== 'Textures & Materials' || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
+    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models';
+    const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
     const matchesType = state.type === 'all' || asset.type === state.type;
     const matchesPrice = state.price === 'all' || asset.price.toLowerCase() === state.price;
     const matchesQuick = state.quickFilter === 'all' ||
@@ -612,27 +613,42 @@ function renderMaterialSubcategoryFilters() {
     host = document.createElement('section');
     host.id = 'materialSubcategoryFilters';
     host.className = 'material-subcategory-filter-panel';
-    host.setAttribute('aria-label', 'Texture material subcategories');
+    host.setAttribute('aria-label', 'Asset subcategories');
     toolbar.insertAdjacentElement('afterend', host);
   }
 
-  if (state.category !== 'Textures & Materials') {
+  const categoryConfig = {
+    'Textures & Materials': {
+      eyebrow: 'TEXTURE COLLECTION',
+      title: 'Browse by surface type',
+      allLabel: 'All Materials',
+      groupLabel: 'Filter textures by subcategory'
+    },
+    '3D Models': {
+      eyebrow: '3D MODEL COLLECTION',
+      title: 'Browse by model type',
+      allLabel: 'All 3D Models',
+      groupLabel: 'Filter 3D models by subcategory'
+    }
+  };
+  const config = categoryConfig[state.category];
+  if (!config) {
     host.hidden = true;
     host.innerHTML = '';
     return;
   }
 
-  const materials = ASSETS.filter(asset => asset && asset.category === 'Textures & Materials');
-  const subcategories = Array.from(new Set(materials.flatMap(asset =>
+  const categoryAssets = ASSETS.filter(asset => asset && asset.category === state.category);
+  const subcategories = Array.from(new Set(categoryAssets.flatMap(asset =>
     Array.isArray(asset.subcategories) ? asset.subcategories : []
   ))).sort((a, b) => a.localeCompare(b));
   const countFor = name => name === 'all'
-    ? materials.length
-    : materials.filter(asset => Array.isArray(asset.subcategories) && asset.subcategories.includes(name)).length;
+    ? categoryAssets.length
+    : categoryAssets.filter(asset => Array.isArray(asset.subcategories) && asset.subcategories.includes(name)).length;
   const renderChip = (value, label) => {
     const active = state.subcategory === value;
     return `<button class="mat-subcat-chip ${active ? 'is-active' : ''}" type="button"
-      data-material-subcategory="${escapeHTML(value)}" aria-pressed="${active}">
+      data-asset-subcategory="${escapeHTML(value)}" aria-pressed="${active}">
       <span>${escapeHTML(label)}</span><b>${countFor(value)}</b>
     </button>`;
   };
@@ -640,11 +656,11 @@ function renderMaterialSubcategoryFilters() {
   host.hidden = false;
   host.innerHTML = `
     <div class="mat-subcat-filter-intro">
-      <span>TEXTURE COLLECTION</span>
-      <strong>Browse by surface type</strong>
+      <span>${config.eyebrow}</span>
+      <strong>${config.title}</strong>
     </div>
-    <div class="mat-subcat-filter-options" role="group" aria-label="Filter textures by subcategory">
-      ${renderChip('all', 'All Materials')}
+    <div class="mat-subcat-filter-options" role="group" aria-label="${config.groupLabel}">
+      ${renderChip('all', config.allLabel)}
       ${subcategories.map(name => renderChip(name, name)).join('')}
     </div>`;
 }
@@ -660,7 +676,7 @@ function renderAssets() {
   if (empty) empty.hidden = list.length !== 0;
   grid.hidden = list.length === 0;
   const results = $('#resultsLabel');
-  if (results) results.textContent = `${list.length} ${list.length === 1 ? 'asset' : 'assets'} · ${state.category === 'all' ? 'all categories' : state.category}${state.category === 'Textures & Materials' && state.subcategory !== 'all' ? ' · ' + state.subcategory : ''}`;
+  if (results) results.textContent = `${list.length} ${list.length === 1 ? 'asset' : 'assets'} · ${state.category === 'all' ? 'all categories' : state.category}${(state.category === 'Textures & Materials' || state.category === '3D Models') && state.subcategory !== 'all' ? ' · ' + state.subcategory : ''}`;
   const count = $('#savedCount');
   if (count) { count.textContent = state.saved.length; count.hidden = state.saved.length === 0; }
   $$('.filter-chip').forEach(button => button.classList.toggle('active', button.dataset.filter === state.quickFilter));
@@ -2037,9 +2053,9 @@ function initEvents() {
     const saveButton = event.target.closest('[data-save]');
     if (saveButton) { event.stopPropagation(); toggleSaved(saveButton.dataset.save); return; }
 
-    const materialSubcategoryButton = event.target.closest('[data-material-subcategory]');
-    if (materialSubcategoryButton && state.category === 'Textures & Materials') {
-      state.subcategory = materialSubcategoryButton.dataset.materialSubcategory || 'all';
+    const assetSubcategoryButton = event.target.closest('[data-asset-subcategory]');
+    if (assetSubcategoryButton && (state.category === 'Textures & Materials' || state.category === '3D Models')) {
+      state.subcategory = assetSubcategoryButton.dataset.assetSubcategory || 'all';
       renderAssets();
       return;
     }
