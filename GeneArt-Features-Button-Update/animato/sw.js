@@ -1,15 +1,15 @@
 'use strict';
 
-const CACHE_NAME = 'geneart-animato-shell-v10';
+const CACHE_NAME = 'geneart-animato-shell-v11';
 const ENGINE_CACHE = CACHE_NAME + '-engines';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './animato-icon.svg',
-  './animato.css?v=20261210-upright-walk-clip-fix-02',
-  './animato.js?v=20261210-upright-auto-axis-fix-05',
-  './pwa.js?v=20261210-upright-walk-clip-fix-02',
+  './animato.css?v=20261210-animato-stability-01',
+  './animato.js?v=20261210-animato-stability-01',
+  './pwa.js?v=20261210-animato-stability-01',
   '../assets/features/cards/animato.webp',
   '../assets/3dmodel/scene.gltf',
   '../assets/3dmodel/scene.bin',
