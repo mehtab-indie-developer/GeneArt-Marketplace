@@ -382,45 +382,95 @@ let animatoBootStage = "loading Three.js modules";
       return importedClips.find(clip => patterns[name] && patterns[name].test(clip.name)) || null;
     }
 
-    function playImportedClip(name) {
-      if (!activeMixer) return false;
-      const clip = getClipForAction(name);
-      if (!clip) {
-        activeMixer.stopAllAction();
-        activeAnimationClip=null;
-        isPlaying=false;
-        $("#playButton").textContent="▶";
-        viewportToast("No matching " + name + " clip in this model. Choose an embedded clip below the library.");
-        $("#workspaceStatus").textContent = "No matching motion clip";
-        return false;
-      }
+    function syncMotionLibraryAvailability() {
+      const buttons=$$("[data-action]");
+      let ready=0;
+      buttons.forEach(button=>{
+        const actionName=button.dataset.action;
+        const available=!uploadedModel || !!getClipForAction(actionName);
+        button.disabled=uploadedModel&&!available;
+        button.classList.toggle("unavailable",uploadedModel&&!available);
+        button.title=available
+          ? (uploadedModel ? "Play the embedded "+actionName+" animation." : "Play "+actionName+".")
+          : "Unavailable: this character has no "+actionName+" animation clip. Import or retarget a matching clip.";
+        const add=button.querySelector("[data-add-action]");
+        if(add){
+          add.setAttribute("aria-disabled",String(!available));
+          add.title=available ? "Add "+actionName+" to sequence" : "Unavailable: no matching animation clip";
+        }
+        if(available)ready++;
+      });
+      const count=$("#libraryCount");
+      if(count)count.textContent=uploadedModel ? ready+" / "+buttons.length+" READY" : buttons.length+" ACTIONS";
+    }
+
+    function startImportedClip(clip, actionName="imported") {
+      if(!activeMixer||!clip)return false;
       activeMixer.stopAllAction();
-      activeAnimationClip = clip;
+      activeMixer.timeScale=1;
+      activeAnimationClip=clip;
       const clipIndex=importedClips.indexOf(clip);
       if(clipIndex>=0){
         if($("#importedClipSelect"))$("#importedClipSelect").value=String(clipIndex);
         if($("#editorClipSelect"))$("#editorClipSelect").value=String(clipIndex);
       }
-      const animation = activeMixer.clipAction(clip);
+      const animation=activeMixer.clipAction(clip);
       animation.reset();
-      animation.enabled = true;
+      animation.enabled=true;
       animation.setEffectiveWeight(1);
       animation.setEffectiveTimeScale(speed);
-      animation.setLoop(loopEnabled ? THREE.LoopRepeat : THREE.LoopOnce, loopEnabled ? Infinity : 1);
-      animation.clampWhenFinished = !loopEnabled;
+      animation.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
+      animation.clampWhenFinished=!loopEnabled;
       animation.play();
       activeMixer.update(0.001);
+      activeAction=actionName;
+      if(actionName==="imported"){
+        $$("[data-action]").forEach(button=>button.classList.remove("active"));
+        $("#activeMotionLabel").textContent="CLIP / "+String(clip.name||"ANIMATION").toUpperCase();
+      }else{
+        setActionButtons(actionName);
+      }
+      $("#trackClipLabel").textContent=clip.name||"Animation";
       isPlaying=true;
       sequencePlaying=false;
       sequenceIndex=-1;
       timelineTime=0;
       actionTime=0;
       $("#playButton").textContent="Ⅱ";
-      $("#workspaceStatus").textContent = "Playing " + clip.name + " · " + clip.duration.toFixed(2) + "s";
+      $("#workspaceStatus").textContent="Playing "+(clip.name||"animation")+" · "+clip.duration.toFixed(2)+"s";
+      updateTimeUI();
       return true;
     }
 
+    function playImportedClip(name) {
+      const clip=getClipForAction(name);
+      if(!clip){
+        const available=importedClips.map(item=>item.name).filter(Boolean).join(", ");
+        const message="No "+name+" clip is embedded in this character. Available: "+(available||"none")+".";
+        viewportToast(message);
+        $("#workspaceStatus").textContent=message;
+        return false;
+      }
+      return startImportedClip(clip,name);
+    }
+
+    function playDefaultImportedClip() {
+      for(const preferred of ["walk","idle"]){
+        if(getClipForAction(preferred))return setAction(preferred);
+      }
+      if(importedClips.length)return startImportedClip(importedClips[0],"imported");
+      return false;
+    }
+
     function setAction(name, preserveTime) {
+      if(uploadedModel&&!getClipForAction(name)){
+        const available=importedClips.map(clip=>clip.name).filter(Boolean).join(", ");
+        const message="No "+name+" animation is embedded. Available clips: "+(available||"none")+".";
+        viewportToast(message);
+        $("#workspaceStatus").textContent=message;
+        $("#playButton").textContent=isPlaying&&activeAnimationClip?"Ⅱ":"▶";
+        return false;
+      }
       activeAction = name;
       if (!preserveTime) actionTime = 0;
       setActionButtons(name);
@@ -430,6 +480,7 @@ let animatoBootStage = "loading Three.js modules";
       else activeAnimationClip = null;
       const runningLabel = $(".motion-running");
       if (runningLabel) runningLabel.innerHTML = "<i></i> PLAYING";
+      return true;
     }
 
     function resetSamplePose() {
@@ -602,7 +653,7 @@ let animatoBootStage = "loading Three.js modules";
     }
 
     function updateTimeUI() {
-      const duration = sequence.length ? sequence.length * segmentDuration : 10;
+      const duration = sequence.length ? sequence.length * segmentDuration : (uploadedModel&&activeAnimationClip ? Math.max(0.05,activeAnimationClip.duration) : 10);
       const displayTime = Math.max(0, timelineTime);
       const minutes = Math.floor(displayTime / 60);
       const seconds = displayTime % 60;
@@ -711,16 +762,7 @@ let animatoBootStage = "loading Three.js modules";
       const selectedClipValue=$("#editorClipSelect")?.value??$("#importedClipSelect")?.value??"0";
       const clip=importedClips[Number(selectedClipValue||0)];
       if(!clip){toast("Select an embedded animation clip.");return;}
-      activeMixer.stopAllAction();activeAnimationClip=clip;
-      const action=activeMixer.clipAction(clip);action.reset();action.enabled=true;
-      action.setEffectiveWeight(1);action.setEffectiveTimeScale(speed);
-      action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
-      action.clampWhenFinished=!loopEnabled;action.play();activeMixer.update(0.001);
-      activeAction="imported";isPlaying=true;sequencePlaying=false;timelineTime=0;actionTime=0;
-      $("#activeMotionLabel").textContent="CLIP / "+clip.name.toUpperCase();
-      $("#trackClipLabel").textContent=clip.name;
-      $("#playButton").textContent="Ⅱ";$("#workspaceStatus").textContent="Playing imported clip";
-      updateTimeUI();toast("Playing imported clip: "+clip.name+".");
+      if(startImportedClip(clip,"imported"))toast("Playing imported clip: "+clip.name+".");
     }
     function setImportedModelInfo(file, clips, hasSkeleton) {
       const modelName=$("#modelName");
@@ -768,7 +810,7 @@ let animatoBootStage = "loading Three.js modules";
       importedPackageAnimationFiles = new Set();
     }
 
-    function normalizeImportedRoot(root,axisCorrection=false) {
+    function normalizeImportedRoot(root) {
       root.traverse((child) => {
         if (child.isMesh) {
           child.castShadow = true;
@@ -782,9 +824,8 @@ let animatoBootStage = "loading Three.js modules";
       const wrapper = new THREE.Group();
       wrapper.name = "Imported Character";
       wrapper.add(root);
-      // This Sketchfab export stores the armature on the Z-up axis. Rotate the
-      // wrapper, not the animated bones, so all existing animation tracks remain valid.
-      if(axisCorrection)wrapper.rotation.x=Math.PI/2;
+      // The bundled glTF scene graph already converts its character to Y-up.
+      // Do not rotate the wrapper a second time: that lays the character sideways.
       wrapper.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(wrapper);
       const size = new THREE.Vector3();
@@ -920,6 +961,7 @@ let animatoBootStage = "loading Three.js modules";
           scene.add(wrapper);
           uploadedModel = true;
           importedClips = clips || [];
+          syncMotionLibraryAvailability();
           refreshSkeletonOverlay();
           targetModelRoot = loaded;
           activeMixer = new THREE.AnimationMixer(loaded);
@@ -933,7 +975,7 @@ let animatoBootStage = "loading Three.js modules";
           renderSequence();
           setImportedModelInfo(file, importedClips, hasSkeleton);
           if($("#starterModelCredit"))$("#starterModelCredit").hidden=true;
-          setAction("idle");
+          playDefaultImportedClip();
           if (!importedClips.length) {
             viewportToast("Model loaded. This file has no embedded animation clips. Use Retarget & Transfer or import an animated FBX.");
           } else {
@@ -990,7 +1032,7 @@ let animatoBootStage = "loading Three.js modules";
         try{
           clearCurrentModel();
           const loaded=gltf.scene;
-          const wrapper=normalizeImportedRoot(loaded,true);
+          const wrapper=normalizeImportedRoot(loaded);
           activeRoot=wrapper;
           scene.add(wrapper);
           uploadedModel=true;
@@ -999,6 +1041,7 @@ let animatoBootStage = "loading Three.js modules";
             clean.name=String(clean.name||"Animation").split("|").pop();
             return clean;
           });
+          syncMotionLibraryAvailability();
           targetModelRoot=loaded;
           activeMixer=new THREE.AnimationMixer(loaded);
           selectedSceneObject=wrapper;
@@ -1012,7 +1055,7 @@ let animatoBootStage = "loading Three.js modules";
           $("#workspaceStatus").textContent="CyberStyle ready · "+collectBones(loaded).length+" bones · "+importedClips.length+" clips";
           if($("#starterModelCredit"))$("#starterModelCredit").hidden=false;
           refreshSkeletonOverlay();
-          setAction("idle");
+          playDefaultImportedClip();
           setCameraView("perspective");
           if($("#workspaceStatus"))$("#workspaceStatus").textContent="CyberStyle ready · upright full-body view · "+collectBones(loaded).length+" bones · Walk + Idle";
           $("#modelReady").title="Built-in rigged character ready";
@@ -1023,9 +1066,9 @@ let animatoBootStage = "loading Three.js modules";
           toast("CyberStyle character loaded · "+collectBones(loaded).length+" bones · Walk + Idle clips.");
         }catch(error){
           console.error("Built-in character setup failed:",error);
-          $("#workspaceStatus").textContent="Built-in character could not be prepared";
+          $("#workspaceStatus").textContent="Built-in setup issue: "+(error?.message||"unknown error");
           loading.classList.add("done");
-          toast(error.message||"Could not prepare the built-in character.");
+          toast("Built-in character setup failed: "+(error?.message||"unknown error"));
         }
       },undefined,error=>{
         console.error("Built-in CyberStyle model failed to load:",error);
@@ -1178,7 +1221,7 @@ let animatoBootStage = "loading Three.js modules";
             setAction(sequence[index]);
           }
         } else {
-          const duration = 10;
+          const duration = uploadedModel&&activeAnimationClip ? Math.max(0.05,activeAnimationClip.duration) : 10;
           if (timelineTime >= duration) {
             if (loopEnabled) timelineTime = timelineTime % duration;
             else {
@@ -2081,7 +2124,7 @@ let animatoBootStage = "loading Three.js modules";
         speed=Number(event.target.value);
         $("#speedSlider").value=String(speed);
         $("#speedValue").textContent=speed.toFixed(2)+"×";
-        if(activeMixer)activeMixer.timeScale=speed;
+        if(activeMixer&&activeAnimationClip)activeMixer.clipAction(activeAnimationClip).setEffectiveTimeScale(speed);
         if($("#motionSpeedLabel"))$("#motionSpeedLabel").textContent=speed.toFixed(2)+"×";
       }
       if(event.target.id==="segmentDuration"){segmentDuration=Number(event.target.value);$("#segmentDurationValue").textContent=segmentDuration.toFixed(1)+"s";const stats=modeSidebar.querySelectorAll(".mode-stat strong");if(stats[1])stats[1].textContent=(sequence.length*segmentDuration).toFixed(1)+"s";updateTimeUI();}
@@ -2378,7 +2421,7 @@ let animatoBootStage = "loading Three.js modules";
       if (propertySlider) propertySlider.value = String(speed);
       if (mainLabel) mainLabel.textContent = speed.toFixed(2) + "×";
       if (propertyLabel) propertyLabel.textContent = speed.toFixed(2) + "×";
-      if (activeMixer) activeMixer.timeScale = speed;
+      if (activeMixer&&activeAnimationClip) activeMixer.clipAction(activeAnimationClip).setEffectiveTimeScale(speed);
     };
     $("#speedSlider").addEventListener("input", event => syncSpeed(event.target.value));
     $("#zoomIn").addEventListener("click", () => {
