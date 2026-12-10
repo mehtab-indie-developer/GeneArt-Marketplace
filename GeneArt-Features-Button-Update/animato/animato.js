@@ -2451,9 +2451,9 @@ let animatoBootStage = "loading Three.js modules";
         }else{
           // Last-resort path for unfamiliar bone names: animate each isolated
           // branch with a small action-specific motion instead of a dead clip.
-          if(/^(root|armature|skeleton|master)$/.test(key))return;
+          const rootControlBone=/^(root|armature|skeleton|master)$/.test(key);
           const phase=(boneIndex%7)*0.19;
-          const amplitude=fingerOrToe?0.018:0.04;
+          const amplitude=rootControlBone?0.008:(fingerOrToe?0.018:0.04);
           poseAt=u=>{
             const loopWave=Math.sin(u*tau*2+phase)-Math.sin(phase);
             const oneShot=Math.sin(Math.PI*u);
