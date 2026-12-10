@@ -4358,3 +4358,45 @@ html[data-site-theme="poison"]{background:#26320b!important}
 @keyframes audioVinylAura{0%,100%{transform:scale(.96);opacity:.3}50%{transform:scale(1.04);opacity:.85}}
 @keyframes audioVinylGlow{0%,100%{filter:blur(48px);opacity:.65}50%{filter:blur(62px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.audio-vinyl-particle,.audio-vinyl-scene:before,.audio-vinyl-scene:after,.audio-detail-page.is-playing .audio-vinyl-halo{animation:none}}
+
+
+/* Audio library readability and refined motion system */
+.audio-detail-page,.audio-detail-page button,.audio-detail-page select{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif}
+.audio-detail-page{font-size:14px;line-height:1.55;letter-spacing:.01em}
+.audio-detail-header{min-height:58px}
+.audio-back-link{font-size:11px;letter-spacing:.08em}
+.audio-header-title>span{font-size:10px;letter-spacing:.15em}
+.audio-header-title>strong{font-size:13px;letter-spacing:.08em}
+.audio-demo-badge{font-size:10px;padding:7px 10px}
+.audio-player-topline,.audio-player-track-line>div>span,.audio-player-status,.audio-player-note{font-size:10px;letter-spacing:.1em}
+.audio-player-track-line>div>strong{font-size:17px;line-height:1.35;font-weight:750;letter-spacing:0}
+.audio-player-duration{font-size:12px}
+.audio-play-button{min-height:46px;font-size:11px;letter-spacing:.09em}
+.audio-info-kicker,.audio-info-tags,.audio-metadata-grid small,.audio-download-heading,.audio-save-row>span{font-size:10px}
+.audio-information-panel h2{font-size:clamp(23px,2.4vw,31px);line-height:1.2;letter-spacing:-.025em}
+.audio-description{font-size:14px;line-height:1.7}
+.audio-metadata-grid strong{font-size:13px;line-height:1.4}
+.audio-download-controls select,.audio-download-controls button{font-size:11px;min-height:42px}
+.audio-download-note{font-size:10px;line-height:1.6}
+.audio-save-button{font-size:10px;min-height:40px}
+.audio-detail-footer{font-size:9px;letter-spacing:.13em}
+/* Distinct particle shapes and trajectories for a richer sound-stage effect */
+.audio-vinyl-particle{width:4px;height:4px;animation-name:audioVinylSparkRise}
+.audio-vinyl-particle:nth-child(3n){width:2px;height:7px;border-radius:2px;animation-name:audioVinylDrift}
+.audio-vinyl-particle:nth-child(4n){width:5px;height:5px;border:1px solid hsl(var(--vinyl-hue),100%,78%);background:transparent;box-shadow:0 0 10px hsla(var(--vinyl-hue),100%,65%,.6);animation-name:audioVinylOrbit}
+.audio-vinyl-particle:nth-child(5n){width:2px;height:2px;filter:blur(.3px);animation-name:audioVinylTwinkle}
+.audio-detail-page.is-playing .audio-vinyl-scene{box-shadow:inset 0 0 50px hsla(var(--vinyl-hue),90%,55%,.07)}
+.audio-detail-page.is-playing .audio-vinyl-record{filter:brightness(1.12) saturate(1.18)}
+@keyframes audioVinylSparkRise{0%{opacity:0;translate:0 25px;scale:.4}25%{opacity:1}78%{opacity:.75}100%{opacity:0;translate:12px -52px;scale:1.4}}
+@keyframes audioVinylDrift{0%{opacity:0;translate:-8px 20px;rotate:0deg}35%{opacity:.9}100%{opacity:0;translate:20px -48px;rotate:180deg}}
+@keyframes audioVinylOrbit{0%{opacity:0;translate:0 0;scale:.5}30%{opacity:.9}100%{opacity:0;translate:15px -35px;scale:1.5}}
+@keyframes audioVinylTwinkle{0%,100%{opacity:0;scale:.4}45%{opacity:1;scale:1.7}75%{opacity:.25;scale:.8}}
+@media(max-width:760px){
+ .audio-player-track-line>div>strong{font-size:16px}
+ .audio-information-panel h2{font-size:25px}
+ .audio-description{font-size:14px}
+ .audio-metadata-grid strong{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .audio-vinyl-particle,.audio-vinyl-record,.audio-vinyl-scene:before,.audio-vinyl-scene:after{animation:none!important}
+}
