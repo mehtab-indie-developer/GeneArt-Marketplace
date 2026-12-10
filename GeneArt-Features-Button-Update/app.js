@@ -1544,6 +1544,13 @@ function showAudioAsset(asset) {
   if (!page) return;
 
   page.addEventListener('click', event => {
+    const backLink = event.target.closest('.audio-back-link');
+    if (backLink) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeModal();
+      return;
+    }
     const playButton = event.target.closest('[data-audio-demo-play]');
     if (playButton) {
       const playing = page.classList.toggle('is-playing');
