@@ -2105,7 +2105,7 @@ let animatoBootStage = "loading Three.js modules";
       if(event.target.id==="speedSliderProperty"){
         const value=Number(event.target.value);speed=value;
         $("#speedSlider").value=String(value);$("#speedValue").textContent=value.toFixed(2)+"×";
-        const propertySpeedLabel=$("#speedValueProperty");if(propertySpeedLabel)propertySpeedLabel.textContent=value.toFixed(2)+"×";if(activeMixer)activeMixer.timeScale=value;
+        const propertySpeedLabel=$("#speedValueProperty");if(propertySpeedLabel)propertySpeedLabel.textContent=value.toFixed(2)+"×";if(activeMixer&&activeAnimationClip)activeMixer.clipAction(activeAnimationClip).setEffectiveTimeScale(value);
       }
       if(event.target.id==="blendSlider"){
         const label=event.target.parentElement.querySelector("b");
@@ -2169,7 +2169,7 @@ let animatoBootStage = "loading Three.js modules";
         if(propertySpeedSlider)propertySpeedSlider.value=String(speed);
         if(mainSpeedLabel)mainSpeedLabel.textContent=speed.toFixed(2)+"×";
         if(propertySpeedLabel)propertySpeedLabel.textContent=speed.toFixed(2)+"×";
-        if(activeMixer)activeMixer.timeScale=speed;
+        if(activeMixer&&activeAnimationClip)activeMixer.clipAction(activeAnimationClip).setEffectiveTimeScale(speed);
       }
     });
     $$(".workspace-tab").forEach(button=>button.addEventListener("click",()=>switchWorkspace(button.dataset.workspace)));
