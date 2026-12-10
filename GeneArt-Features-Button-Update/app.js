@@ -25,7 +25,7 @@ const CATEGORIES = [
 ];
 
 const FEATURE_ITEMS = [
-  { id: 'animato', name: 'Animato', detail: '3D Character Animation', image: 'assets/features/cards/animato.webp', number: '01' },
+  { id: 'background-remover', name: 'Background Remover', detail: 'AI Background Removal', image: 'assets/features/cards/background-remover.svg', number: '01' },
   { id: 'converthub', name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
   { id: 'vtuber-kit', name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
   { id: 'vibeedit', name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
@@ -1794,17 +1794,17 @@ function showFeatures() {
           <h3>${escapeHTML(item.name)}</h3>
           <p>${escapeHTML(item.detail)}</p>
         </div>
-        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'animato' ? 'EXAMPLE WORKSPACE' : 'NOT CONNECTED YET'}</span>
+        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'background-remover' ? 'READY TO USE' : 'NOT CONNECTED YET'}</span>
       </header>
 
       <section class="feature-app-preview-section" aria-label="Application workflow previews">
         <div class="feature-app-section-heading">
           <div>
             <span>01 / TOOL PREVIEWS</span>
-            <h4>${item.id === 'animato' ? 'Animato workflow previews' : 'Application screenshots'}</h4>
-            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'animato' ? 'Explore three interface previews for Animato’s main character-animation workflows.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
+            <h4>${item.id === 'background-remover' ? 'Background Remover workflow' : 'Application screenshots'}</h4>
+            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'background-remover' ? 'Choose an image, remove its background with local AI, and export a transparent PNG.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'animato' ? '3 WORKFLOW PREVIEWS' : 'PREVIEW IMAGES COMING SOON'}</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'background-remover' ? 'LOCAL AI / PNG EXPORT' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
         ${item.id === 'converthub' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
@@ -1812,20 +1812,24 @@ function showFeatures() {
             <img src="assets/features/screenshots/converthub-home.webp" alt="ConvertHub workspace preview showing its conversion studios" loading="lazy" decoding="async">
             <figcaption><strong>ConvertHub workspace</strong><span>10 conversion studios</span></figcaption>
           </figure>
-        </div>` : item.id === 'animato' ? `
-        <div class="feature-app-preview-grid feature-app-preview-grid-animato">
+        </div>` : item.id === 'background-remover' ? `        <div class="feature-app-preview-grid feature-app-preview-grid-live">
           <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/animato-camera-capture.svg" alt="Animato Camera Capture workflow preview showing live pose tracking and capture controls" loading="lazy" decoding="async">
-            <figcaption><strong>01 · Camera Capture</strong><span>Live pose tracking and motion recording</span></figcaption>
+            <img src="assets/features/cards/background-remover.svg" alt="Background Remover application icon" loading="lazy" decoding="async">
+            <figcaption><strong>01 · AI cutout</strong><span>Remove the image background in your browser</span></figcaption>
           </figure>
-          <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/animato-animate-character.svg" alt="Animato Animate Character workflow preview showing a rigged character, animation clips and timeline" loading="lazy" decoding="async">
-            <figcaption><strong>02 · Animate Character</strong><span>Apply clips and preview character motion</span></figcaption>
-          </figure>
-          <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/animato-retarget-motion.svg" alt="Animato Retarget Motion workflow preview showing source and target rigs with bone mapping" loading="lazy" decoding="async">
-            <figcaption><strong>03 · Retarget Motion</strong><span>Map source animation onto a target rig</span></figcaption>
-          </figure>
+          <div class="feature-app-preview-slot">
+            <span class="feature-app-preview-index">02 / TRANSPARENCY</span>
+            <span class="feature-app-preview-plus" aria-hidden="true">◈</span>
+            <strong>Transparent PNG</strong>
+            <small>Keep the subject with its alpha channel</small>
+          </div>
+          <div class="feature-app-preview-slot">
+            <span class="feature-app-preview-index">03 / EXPORT</span>
+            <span class="feature-app-preview-plus" aria-hidden="true">↓</span>
+            <strong>Save your cutout</strong>
+            <small>Download the processed image</small>
+          </div>
+        </div>
         </div>` : `
         <div class="feature-app-preview-grid">
           <div class="feature-app-preview-slot">
@@ -1854,12 +1858,12 @@ function showFeatures() {
           <span>02 / INFORMATION</span>
           <h4>About ${escapeHTML(item.name)}</h4>
           <p>${escapeHTML(item.detail)}</p>
-          <small>${item.id === 'animato' ? 'Animato is organized around camera-based pose capture for supported arm and leg bones, playing animation clips on an imported rig, and transferring compatible motion through source-to-target bone mapping. Different skeleton structures may need manual mapping and pose correction.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
+          <small>${item.id === 'background-remover' ? 'Background Remover uses an in-browser AI model to identify the foreground subject and create a transparent cutout. The image is processed on the visitor’s device and can be downloaded as a PNG. The first run downloads the lightweight model for browser caching.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
         </div>
         <div class="feature-app-actions">
-          ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'animato' ? '<button class="feature-app-use" type="button" data-launch-animato>Open Studio <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
-          ${item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Download App <span aria-hidden="true">↓</span></button>' : item.id === 'animato' ? '<button class="feature-app-download" type="button" data-launch-animato-install aria-label="Open Animato app installation">Download App <span aria-hidden="true">↓</span></button>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>'}
-          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'animato' ? 'Open Animato’s install screen. Use Install Animato to add the standalone app when your browser supports installation.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
+          ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'background-remover' ? '<button class="feature-app-use" type="button" data-launch-background-remover>Open Tool <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
+          ${item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Download App <span aria-hidden="true">↓</span></button>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>'}
+          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'background-remover' ? 'Background Remover opens in a dedicated workspace. App installation is not enabled yet.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
         </div>
       </section>
     </section>`;
@@ -1902,8 +1906,8 @@ function showFeatures() {
     });
     if (detailHost) detailHost.innerHTML = renderFeatureDetail(selected);
     const footerNote = $('#featureAppFooterNote', $('#modalContent'));
-    if (footerNote) footerNote.textContent = selected.id === 'animato'
-      ? 'ANIMATO / THREE WORKFLOW UI PREVIEWS'
+    if (footerNote) footerNote.textContent = selected.id === 'background-remover'
+      ? 'BACKGROUND REMOVER / LOCAL AI WORKSPACE'
       : 'REAL TOOL PREVIEWS WILL BE ADDED AS EACH APP IS BUILT';
   };
 
@@ -1911,7 +1915,7 @@ function showFeatures() {
     button.addEventListener('click', () => activateFeature(button.dataset.featureId));
   });
 
-  activateFeature('animato');
+  activateFeature('background-remover');
 }
 function toggleSaved(id) {
   if (state.saved.includes(id)) {
@@ -2013,7 +2017,7 @@ function initHeroShowcase() {
   };
 
   const featureCopy = {
-    'animato': { headline: 'Bring characters', emphasis: 'to life.', detail: '3D Character Animation' },
+    'background-remover': { headline: 'Remove the', emphasis: 'background.', detail: 'AI Background Removal' },
     'converthub': { headline: 'Move between', emphasis: 'file formats.', detail: 'File Conversion' },
     'vtuber-kit': { headline: 'Create. Stream.', emphasis: 'Share.', detail: 'Create · Stream · Share' },
     'vibeedit': { headline: 'Shape your', emphasis: 'video story.', detail: 'Video Editing' },
@@ -2142,16 +2146,10 @@ function initEvents() {
   }
 
   document.addEventListener('click', event => {
-    const launchAnimato = event.target.closest?.('[data-launch-animato]');
-    if (launchAnimato) {
+    const launchBackgroundRemover = event.target.closest?.('[data-launch-background-remover]');
+    if (launchBackgroundRemover) {
       event.preventDefault();
-      window.location.href = 'animato/index.html';
-      return;
-    }
-    const installAnimato = event.target.closest?.('[data-launch-animato-install]');
-    if (installAnimato) {
-      event.preventDefault();
-      window.location.href = 'animato/index.html?install=1#installAppButton';
+      window.location.href = 'background-remover/index.html';
       return;
     }
     const installConvertHub = event.target.closest?.('[data-launch-converthub-install]');
