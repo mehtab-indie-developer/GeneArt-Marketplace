@@ -496,8 +496,10 @@ let animatoBootStage = "loading Three.js modules";
       animation.setEffectiveTimeScale(speed);
       animation.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
       animation.clampWhenFinished=!loopEnabled;
+      animation.paused=false;
       animation.play();
-      activeMixer.update(0.001);
+      // Apply the first pose immediately, then let the render loop advance it.
+      activeMixer.update(1/60);
       activeAction=actionName;
       if(actionName==="imported"){
         $$("[data-action]").forEach(button=>button.classList.remove("active"));
@@ -1418,9 +1420,11 @@ let animatoBootStage = "loading Three.js modules";
           scene.add(wrapper);
           uploadedModel = true;
           setCameraView("perspective");
-          importedClips = asArray(clips);
-          syncMotionLibraryAvailability();
           targetModelRoot = loaded;
+          loaded.updateMatrixWorld(true);
+          const animationBinding = bindAnimationClipsToBones(clips, loaded);
+          importedClips = animationBinding.clips;
+          syncMotionLibraryAvailability();
           targetRestPose = captureRestPose(loaded);
           activeMixer = new THREE.AnimationMixer(loaded);
           try { refreshSkeletonOverlay(); } catch (overlayError) { console.warn("Animato skeleton overlay unavailable:", overlayError); }
@@ -1519,13 +1523,15 @@ let animatoBootStage = "loading Three.js modules";
           scene.add(wrapper);
           uploadedModel=true;
           setCameraView("perspective");
-          importedClips=asArray(gltf.animations).map(clip=>{
+          const starterClips=asArray(gltf.animations).map(clip=>{
             const clean=clip.clone();
             clean.name=String(clean.name||"Animation").split("|").pop();
             return clean;
           });
-          syncMotionLibraryAvailability();
           targetModelRoot=loaded;
+          loaded.updateMatrixWorld(true);
+          importedClips=bindAnimationClipsToBones(starterClips,loaded).clips;
+          syncMotionLibraryAvailability();
           activeMixer=new THREE.AnimationMixer(loaded);
           selectedSceneObject=wrapper;
           transformControls.detach();
@@ -1720,7 +1726,10 @@ let animatoBootStage = "loading Three.js modules";
         }
         if (!uploadedModel) updateSamplePose(delta);
       }
-      if(activeMixer && isPlaying)activeMixer.update(delta);
+      if(activeMixer) {
+        activeMixer.timeScale = isPlaying ? 1 : 0;
+        activeMixer.update(delta);
+      }
       if(skeletonOverlayGroup && skeletonOverlayGroup.visible)updateSkeletonOverlay();
       updateTimeUI();
       if (activeRoot && !uploadedModel) {
@@ -2007,16 +2016,63 @@ let animatoBootStage = "loading Three.js modules";
       return pose;
     };
     function getBoneTrackDescriptor(trackName, bones) {
-      const ordered = bones.slice().sort((a,b)=>(b.name||"").length-(a.name||"").length);
+      const rawName = String(trackName || "");
+      const property = rawName.match(/[.\]](position|quaternion|scale)(?:$|\[)/i)?.[1]?.toLowerCase();
+      if (!property) return null;
+      const ordered = asArray(bones).slice().sort((a,b)=>(String(b.name||"").length)-(String(a.name||"").length));
+      const normalizedTrack = normalizeBoneKey(rawName);
       for (const bone of ordered) {
         const name = String(bone.name||"");
-        const marker = trackName.indexOf(name);
-        if (!name || marker < 0) continue;
-        const suffix = trackName.slice(marker + name.length);
-        const property = suffix.match(/[.\]](position|quaternion|scale)(?:$|\[)/);
-        if (property) return {bone, property:property[1]};
+        if (!name) continue;
+        const directMatch = rawName.includes(name);
+        const normalizedName = normalizeBoneKey(name);
+        const normalizedMatch = normalizedName.length >= 3 && normalizedTrack.includes(normalizedName);
+        if (directMatch || normalizedMatch) return {bone, property};
       }
       return null;
+    }
+
+    // Imported FBX/glTF files often encode a bone path differently (armature
+    // prefixes, separators, or sanitized node names). Resolve each transform
+    // track to the actual Bone object before it reaches AnimationMixer.
+    function bindAnimationClipsToBones(clips, root) {
+      const bones = collectBones(root);
+      const summary = {clips:[], totalTracks:0, boundTracks:0, bones:bones.length};
+      const boneNameByTrack = new Set();
+      for (const clip of asArray(clips)) {
+        if (!clip || !Array.isArray(clip.tracks)) continue;
+        let clipBound = 0;
+        const tracks = clip.tracks.map(track => {
+          summary.totalTracks++;
+          const descriptor = getBoneTrackDescriptor(track.name, bones);
+          if (!descriptor) return track;
+          const bindingName = descriptor.bone.name + "." + descriptor.property;
+          if (track.name === bindingName) {
+            summary.boundTracks++;
+            clipBound++;
+            return track;
+          }
+          const rebound = track.clone();
+          rebound.name = bindingName;
+          summary.boundTracks++;
+          clipBound++;
+          return rebound;
+        });
+        if (clipBound) {
+          const reboundClip = new THREE.AnimationClip(clip.name, clip.duration, tracks, clip.blendMode);
+          reboundClip.userData = {...(clip.userData || {}), animatoBoundBoneTracks:clipBound};
+          summary.clips.push(reboundClip);
+        } else {
+          summary.clips.push(clip);
+        }
+      }
+      console.info("[Animato] Bone animation bindings:", {
+        bones:summary.bones,
+        clips:summary.clips.length,
+        boundTracks:summary.boundTracks,
+        totalTracks:summary.totalTracks
+      });
+      return summary;
     }
     const findMorphTargets = () => {
       const entries=[];
@@ -2211,8 +2267,8 @@ let animatoBootStage = "loading Three.js modules";
       transferSourceURL=bundle.modelUrl;transferSourceFileName=file.name;
       $("#workspaceStatus").textContent="Loading source animation…";
       const done=(root,clips)=>{
-        transferSourceClips=clips||[];
         transferSourceRoot=normalizeImportedRoot(root);
+        transferSourceClips=bindAnimationClipsToBones(clips||[],root).clips;
         transferSourceRestPose=captureRestPose(root);
         transferSourceRoot.name="Animation Source";
         transferSourceRoot.position.x=-1.45;
@@ -2408,7 +2464,8 @@ let animatoBootStage = "loading Three.js modules";
       const bundle=createModelAssetBundle([file],file);secondaryURL=bundle.modelUrl;
       const done=(root,clips)=>{
         const wrapper=normalizeImportedRoot(root);wrapper.position.x=1.5;
-        secondaryRoot=wrapper;scene.add(secondaryRoot);secondaryClips=clips||[];
+        secondaryRoot=wrapper;scene.add(secondaryRoot);
+        secondaryClips=bindAnimationClipsToBones(clips||[],root).clips;
         secondaryMixer=secondaryClips.length?new THREE.AnimationMixer(root):null;
         if(secondaryMixer&&secondaryClips[0])secondaryMixer.clipAction(secondaryClips[0]).play();
         $("#workspaceStatus").textContent="Two characters in scene";
