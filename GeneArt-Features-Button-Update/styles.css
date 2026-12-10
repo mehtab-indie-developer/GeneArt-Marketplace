@@ -4749,16 +4749,16 @@ html[data-site-theme="poison"]{background:#26320b!important}
   transition:opacity .45s ease,transform .8s ease,filter .45s ease;
   pointer-events:none;
 }
-.audio-vinyl-scene:has(.audio-cover-backdrop):after{
-  content:"";
+.audio-cover-shade{
   position:absolute;
   z-index:1;
   inset:0;
-  border:0;
   border-radius:inherit;
-  background:linear-gradient(180deg,rgba(13,7,23,.18),rgba(13,7,23,.58));
+  background:linear-gradient(180deg,rgba(13,7,23,.12),rgba(13,7,23,.64));
   pointer-events:none;
 }
+.audio-vinyl-scene:before,.audio-vinyl-scene:after{z-index:5}
+.audio-vinyl-caption{z-index:6}
 .audio-vinyl-halo{z-index:2}
 .audio-vinyl-particle{z-index:3}
 .audio-vinyl-record{z-index:4}
