@@ -368,7 +368,7 @@ let animatoBootStage = "loading Three.js modules";
       controls.minDistance=Math.max(0.25,Math.min(1.2,size.y*0.12));
       controls.maxDistance=Math.max(24,distance*7);
       controls.update();
-      $("[data-camera]").forEach(button => button.classList.toggle("active", button.dataset.camera === view));
+      $$("[data-camera]").forEach(button => button.classList.toggle("active", button.dataset.camera === view));
     }
 
     function setActionButtons(name) {
@@ -2871,7 +2871,7 @@ let animatoBootStage = "loading Three.js modules";
     // Inspector tabs
     $$("[data-property-tab]").forEach(button => button.addEventListener("click", () => {
       $$("[data-property-tab]").forEach(tab => tab.classList.toggle("active", tab === button));
-      const sections = $("#propertyContent .property-section");
+      const sections = $$("#propertyContent .property-section");
       sections.forEach((section, index) => {
         if (button.dataset.propertyTab === "character") section.hidden = index > 1 && index !== 3;
         if (button.dataset.propertyTab === "motion") section.hidden = index < 2 || index === 3;
