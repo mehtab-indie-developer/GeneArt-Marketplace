@@ -4885,3 +4885,237 @@ html[data-site-theme="poison"]{background:#26320b!important}
   }
 }
 
+
+
+/* OBJECT CHAMBER — Sketchfab-style split workspace
+   Keep the character viewport on the left and all model details on the right. */
+.modal-backdrop:has(.ga-model-detail-page){
+  display:block;
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100dvh;
+  max-height:100dvh;
+  padding:0;
+  overflow:hidden;
+  place-items:stretch;
+}
+.modal-panel:has(.ga-model-detail-page).ga-model-modal-panel{
+  display:block;
+  box-sizing:border-box;
+  width:100vw;
+  min-width:100vw;
+  max-width:100vw;
+  height:100dvh;
+  min-height:100dvh;
+  max-height:100dvh;
+  margin:0;
+  padding:18px clamp(16px,2.2vw,32px) 24px;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  border:0;
+  border-radius:0;
+  scrollbar-width:none;
+}
+.modal-panel:has(.ga-model-detail-page).ga-model-modal-panel::-webkit-scrollbar,
+.modal-panel:has(.ga-model-detail-page).ga-model-modal-panel *::-webkit-scrollbar{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
+.modal-panel.ga-model-modal-panel .ga-model-detail-page{
+  width:100%;
+  max-width:1700px;
+  margin:0 auto;
+  padding:0 0 12px;
+  box-sizing:border-box;
+}
+.modal-panel.ga-model-modal-panel .ga-model-workspace{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(350px,.9fr);
+  align-items:start;
+  gap:clamp(14px,1.5vw,22px);
+  width:100%;
+  margin-top:14px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-left-column,
+.modal-panel.ga-model-modal-panel .ga-model-right-column{
+  min-width:0;
+}
+.modal-panel.ga-model-modal-panel .ga-model-left-column{
+  position:sticky;
+  top:10px;
+  align-self:start;
+}
+.modal-panel.ga-model-modal-panel .ga-model-viewport-section{
+  padding-top:0;
+}
+.modal-panel.ga-model-modal-panel .ga-model-viewport-shell{
+  height:clamp(380px,54vh,610px);
+  min-height:380px;
+  max-height:610px;
+  border-radius:10px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-viewport{
+  border-radius:9px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-camera-tools{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:7px;
+  margin-top:9px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-camera-tools button{
+  min-width:0;
+  justify-content:center;
+  padding:8px 5px;
+  font-size:9px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-animation-tools,
+.modal-panel.ga-model-modal-panel .ga-model-background-tools{
+  margin-top:9px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-description-card{
+  margin:0 0 10px;
+  padding:14px 15px;
+  border:1px solid #394b5b;
+  border-radius:8px;
+  background:linear-gradient(145deg,#292e36,#20252c);
+}
+.modal-panel.ga-model-modal-panel .ga-model-description-card>span{
+  display:block;
+  margin-bottom:7px;
+  color:#86c9ee;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.13em;
+}
+.modal-panel.ga-model-modal-panel .ga-model-description-card p{
+  margin:0;
+  color:#d4dbe3;
+  font-size:12px;
+  line-height:1.65;
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-inspection-section,
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-spec-section,
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-download-section{
+  margin:0 0 10px;
+  padding:14px;
+  border:1px solid #39414b;
+  border-radius:8px;
+  background:#24282e;
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-section-heading{
+  margin-bottom:10px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-modes{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-mode{
+  min-height:52px;
+  flex-direction:row;
+  justify-content:flex-start;
+  gap:8px;
+  padding:9px;
+  font-size:10px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-mode-readout{
+  align-items:flex-start;
+  flex-direction:column;
+  gap:5px;
+  margin-top:10px;
+  padding:10px;
+  border:1px solid #39414b;
+  border-radius:6px;
+  background:#1d2229;
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-spec-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-spec-grid>div{
+  min-width:0;
+  padding:10px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-meta-line{
+  margin-top:9px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-download-row{
+  align-items:stretch;
+  flex-direction:column;
+  gap:10px;
+  padding:11px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-download-controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+}
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-download-controls select,
+.modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-download-controls button{
+  width:100%;
+  min-width:0;
+  min-height:40px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-related-section,
+.modal-panel.ga-model-modal-panel .ga-related-section{
+  width:100%;
+  margin-top:20px;
+}
+@media(max-width:980px){
+  .modal-panel:has(.ga-model-detail-page).ga-model-modal-panel{
+    padding:16px 18px 22px;
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-workspace{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-left-column{
+    position:relative;
+    top:auto;
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-viewport-shell{
+    height:clamp(380px,58vh,560px);
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-right-column{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:10px;
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-description-card,
+  .modal-panel.ga-model-modal-panel .ga-model-download-section{
+    grid-column:1/-1;
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-inspection-section,
+  .modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-spec-section,
+  .modal-panel.ga-model-modal-panel .ga-model-right-column .ga-model-download-section{
+    margin:0;
+  }
+}
+@media(max-width:640px){
+  .modal-panel:has(.ga-model-detail-page).ga-model-modal-panel{
+    padding:12px 11px 18px;
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-header{
+    padding:58px 12px 13px;
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-workspace{
+    gap:12px;
+    margin-top:10px;
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-viewport-shell{
+    height:clamp(300px,48vh,440px);
+    min-height:300px;
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-camera-tools{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-right-column{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .modal-panel.ga-model-modal-panel .ga-model-description-card,
+  .modal-panel.ga-model-modal-panel .ga-model-download-section{
+    grid-column:auto;
+  }
+}
