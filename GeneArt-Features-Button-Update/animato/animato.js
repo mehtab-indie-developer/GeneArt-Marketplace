@@ -1970,7 +1970,7 @@ let animatoBootStage = "loading Three.js modules";
       .toLowerCase()
       .replace(/^(?:def|org|mch)[_.\-\s]*/,"")
       .replace(/^bip0*1[_.:\-\s]*/,"")
-      .replace(/mixamorig|armature|skeleton|rig/gi,"")
+      .replace(/(?:^|[^a-z0-9])(?:mixamorig|armature|skeleton|rig)(?=[^a-z0-9]|$)/gi,"")
       .replace(/[_\-.]\d{2,4}$/,"")
       .replace(/[^a-z0-9]/g,"");
     const canonicalBoneKey = name => {
