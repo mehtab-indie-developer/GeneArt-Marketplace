@@ -4340,3 +4340,21 @@ html[data-site-theme="poison"]{background:#26320b!important}
 @media(max-width:760px){.audio-vinyl-scene{min-height:245px}.audio-vinyl-record{width:min(68%,250px)}}
 @media(max-width:480px){.audio-vinyl-scene{min-height:220px}.audio-vinyl-record{width:min(72%,220px)}}
 @media(prefers-reduced-motion:reduce){.audio-detail-page.is-playing .audio-vinyl-record{animation:none}}
+
+
+/* Per-track vinyl color identity and ambient particle animation */
+.audio-vinyl-scene{--vinyl-hue:42;isolation:isolate}
+.audio-vinyl-halo{background:hsla(var(--vinyl-hue),92%,55%,.2);box-shadow:0 0 70px hsla(var(--vinyl-hue),95%,55%,.16)}
+.audio-vinyl-record{filter:hue-rotate(calc(var(--vinyl-hue)*1deg - 42deg));}
+.audio-vinyl-label{filter:hue-rotate(calc(var(--vinyl-hue)*1deg - 42deg))}
+.audio-vinyl-scene:before,.audio-vinyl-scene:after{content:"";position:absolute;inset:12%;border-radius:50%;pointer-events:none;border:1px solid hsla(var(--vinyl-hue),90%,68%,.13);box-shadow:0 0 22px hsla(var(--vinyl-hue),90%,60%,.08);animation:audioVinylAura 5s ease-in-out infinite}
+.audio-vinyl-scene:after{inset:7%;animation-delay:-2.5s;opacity:.55}
+.audio-vinyl-particle{position:absolute;z-index:1;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:hsl(var(--vinyl-hue),100%,76%);box-shadow:0 0 8px 2px hsla(var(--vinyl-hue),100%,65%,.55);opacity:0;transform:rotate(calc(var(--particle-index)*16.36deg)) translateX(110px);animation:audioVinylParticle 4.8s ease-in-out var(--particle-delay) infinite}
+.audio-vinyl-particle:nth-child(3n){width:2px;height:2px;transform:rotate(calc(var(--particle-index)*16.36deg)) translateX(145px)}
+.audio-vinyl-particle:nth-child(4n){transform:rotate(calc(var(--particle-index)*16.36deg)) translateX(88px);animation-duration:3.9s}
+.audio-detail-page.is-playing .audio-vinyl-halo{animation:audioVinylGlow 2.8s ease-in-out infinite}
+.audio-detail-page.is-playing .audio-vinyl-particle{animation-duration:2.7s;opacity:.9}
+@keyframes audioVinylParticle{0%{opacity:0;translate:0 22px}18%{opacity:.9}75%{opacity:.55}100%{opacity:0;translate:0 -42px}}
+@keyframes audioVinylAura{0%,100%{transform:scale(.96);opacity:.3}50%{transform:scale(1.04);opacity:.85}}
+@keyframes audioVinylGlow{0%,100%{filter:blur(48px);opacity:.65}50%{filter:blur(62px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.audio-vinyl-particle,.audio-vinyl-scene:before,.audio-vinyl-scene:after,.audio-detail-page.is-playing .audio-vinyl-halo{animation:none}}
