@@ -986,9 +986,9 @@ let animatoBootStage = "loading Three.js modules";
           setCameraView("perspective");
           importedClips = clips || [];
           syncMotionLibraryAvailability();
-          refreshSkeletonOverlay();
           targetModelRoot = loaded;
           activeMixer = new THREE.AnimationMixer(loaded);
+          try { refreshSkeletonOverlay(); } catch (overlayError) { console.warn("Animato skeleton overlay unavailable:", overlayError); }
           renderImportedClipControls();
           selectedSceneObject = wrapper;
           transformControls.detach();
@@ -999,7 +999,13 @@ let animatoBootStage = "loading Three.js modules";
           renderSequence();
           setImportedModelInfo(file, importedClips, hasSkeleton);
           if($("#starterModelCredit"))$("#starterModelCredit").hidden=true;
-          playDefaultImportedClip();
+          let playbackIssue = "";
+          try {
+            if (importedClips.length && !playDefaultImportedClip()) playbackIssue = "No playable embedded animation clip was found.";
+          } catch (playError) {
+            playbackIssue = playError?.message || String(playError);
+            console.error("Animato imported animation preview failed:", playError);
+          }
           if (!importedClips.length) {
             viewportToast("Model loaded. This file has no embedded animation clips. Use Retarget & Transfer or import an animated FBX.");
           } else {
@@ -1007,9 +1013,10 @@ let animatoBootStage = "loading Three.js modules";
           }
           const packageLabel = companionFiles.length + " files linked";
           $("#modelState").textContent = (hasSkeleton ? "Rig detected" : "No rig detected") + " · " + packageLabel + " · " + importedClips.length + " clips";
-          $("#workspaceStatus").textContent = "Model ready · " + packageLabel + " · " + importedClips.length + " clips";
+          $("#workspaceStatus").textContent = playbackIssue
+            ? "Model loaded · playback issue: " + playbackIssue
+            : "Model ready · " + packageLabel + " · " + importedClips.length + " clips";
           refreshPackageAnimationButton();
-          setCameraView("perspective");
           $("#modelReady").title = "Imported model ready";
           loading.classList.add("done");
           if (activeWorkspace === "transfer" && transferSourceRoot) setTransferComparison(true);
@@ -1060,7 +1067,6 @@ let animatoBootStage = "loading Three.js modules";
           activeRoot=wrapper;
           scene.add(wrapper);
           uploadedModel=true;
-          setCameraView("perspective");
           importedClips=(gltf.animations||[]).map(clip=>{
             const clean=clip.clone();
             clean.name=String(clean.name||"Animation").split("|").pop();
@@ -1080,9 +1086,17 @@ let animatoBootStage = "loading Three.js modules";
           $("#workspaceStatus").textContent="CyberStyle ready · "+collectBones(loaded).length+" bones · "+importedClips.length+" clips";
           if($("#starterModelCredit"))$("#starterModelCredit").hidden=false;
           try { refreshSkeletonOverlay(); } catch (overlayError) { console.warn("Animato skeleton overlay unavailable:", overlayError); }
-          playDefaultImportedClip();
+          let playbackIssue = "";
+          try {
+            if (importedClips.length && !playDefaultImportedClip()) playbackIssue = "No playable embedded animation clip was found.";
+          } catch (playError) {
+            playbackIssue = playError?.message || String(playError);
+            console.error("Animato starter animation preview failed:", playError);
+          }
           setCameraView("perspective");
-          if($("#workspaceStatus"))$("#workspaceStatus").textContent="CyberStyle ready · upright full-body view · "+collectBones(loaded).length+" bones · Walk + Idle";
+          if($("#workspaceStatus"))$("#workspaceStatus").textContent=playbackIssue
+            ? "Character upright · playback issue: "+playbackIssue
+            : "CyberStyle ready · "+wrapper.userData.animatoUpAxis+" · "+collectBones(loaded).length+" bones · Walk + Idle";
           $("#modelReady").title="Built-in rigged character ready";
           refreshPackageAnimationButton();
           renderWorkspacePanels();
