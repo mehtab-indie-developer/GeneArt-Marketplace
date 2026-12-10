@@ -208,9 +208,11 @@ function creatorOriginBadgeMarkup(asset) {
 }
 function relatedItemsMarkup(asset, kind) {
   const isAudio = kind === 'audio';
-  const related = ASSETS.filter(item => item && item.id !== asset.id && (
-    isAudio ? item.category === 'Audio' : item.type === '3d' && ['3D Models', 'VRoid / VRM', 'Textures & Materials'].includes(item.category)
-  )).slice(0, 6);
+  // Related recommendations must stay inside the exact same category.
+  // In particular, 3D Model pages must never mix in VRM or Texture assets.
+  const related = ASSETS.filter(item =>
+    item && item.id !== asset.id && item.category === asset.category
+  ).slice(0, 6);
   const cards = related.map(item => {
     const origin = isAudio || item.category === '3D Models' ? creatorOriginBadgeMarkup(item) : '';
     const subcategory = Array.isArray(item.subcategories) && item.subcategories.length ? item.subcategories[0] : item.category;
