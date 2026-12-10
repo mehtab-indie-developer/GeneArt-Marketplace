@@ -1,15 +1,15 @@
 'use strict';
 
-const CACHE_NAME = 'geneart-animato-shell-v19';
+const CACHE_NAME = 'geneart-animato-shell-v20';
 const ENGINE_CACHE = CACHE_NAME + '-engines';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './animato-icon.svg',
-  './animato.css?v=20261211-animato-preserve-source-clips-01',
-  './animato.js?v=20261211-animato-preserve-source-clips-01',
-  './pwa.js?v=20261211-animato-preserve-source-clips-01'
+  './animato.css?v=20261211-animato-preserve-source-clips-02',
+  './animato.js?v=20261211-animato-preserve-source-clips-02',
+  './pwa.js?v=20261211-animato-preserve-source-clips-02'
 ];
 
 self.addEventListener('install', event => {
