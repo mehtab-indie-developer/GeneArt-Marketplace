@@ -769,7 +769,10 @@ function closeModal() {
     item.removeAttribute('aria-busy');
   });
   const panel = $('.modal-panel');
-  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel');
+  if (panel) {
+    panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel');
+    panel.removeAttribute('style');
+  }
   const contentHost = $('#modalContent');
   if (contentHost) contentHost.replaceChildren();
   restoreHomeScroll();
@@ -2109,18 +2112,14 @@ function initEvents() {
     event.preventDefault();
     window.location.href = 'converthub/index.html';
   }, true);
-  // Rebuild the homepage on the shared X control. This hard-resets
-  // any stale scroll lock left by an embedded viewer or audio player.
+  // Always reload the homepage from the shared X button.
+  // A full document navigation clears browser scroll locks from every viewer.
   document.addEventListener('click', event => {
     const exitControl = event.target.closest?.('#modalClose, [data-ga-object-close]');
     if (!exitControl) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (exitControl.id === 'modalClose') {
-      window.location.assign('./index.html?home=1#top');
-      return;
-    }
-    closeModal();
+    window.location.replace('./index.html?home=1#top');
   }, true);
   document.addEventListener('click', event => {
     const licenseCopyButton = event.target.closest?.('[data-copy-license]');
@@ -2305,13 +2304,9 @@ function resetHomeAfterReturn() {
   if (aboutOverlay) aboutOverlay.hidden = true;
 
   document.body.classList.remove('modal-open', 'about-open');
-  document.documentElement.style.removeProperty('overflow');
-  document.documentElement.style.removeProperty('overflow-y');
-  document.body.style.removeProperty('overflow');
-  document.body.style.removeProperty('overflow-y');
-  document.body.style.removeProperty('position');
-  document.body.style.removeProperty('top');
-  document.body.style.removeProperty('width');
+  document.documentElement.classList.remove('modal-open', 'audio-viewer-open');
+  document.documentElement.removeAttribute('style');
+  document.body.removeAttribute('style');
 
   // Clean the one-time return flag, leaving a normal homepage URL.
   const cleanUrl = new URL(window.location.href);
