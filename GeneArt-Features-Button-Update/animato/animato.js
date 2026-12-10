@@ -443,7 +443,7 @@ let animatoBootStage = "loading Three.js modules";
 
     function getClipForAction(name) {
       const patterns = {
-        idle: /idle|stand|rest|breath/i, walk: /walk|stroll/i, run: /run|sprint|jog/i,
+        idle: /idle|stand|rest|breath/i, walk: /walk|stroll/i, run: /(?:^|[^a-z])run(?:ning)?(?:[^a-z]|$)|jog(?:ging)?/i,
         jump: /jump|leap/i, fight: /punch|attack|fight|combat|hit/i, dodge: /dodge|roll|evade/i,
         wave: /wave|hello|greet/i, dance: /dance|groove/i,
         sprint: /sprint|fast run/i, crouch: /crouch|duck/i, sneak: /sneak|stealth/i,
@@ -2400,7 +2400,7 @@ let animatoBootStage = "loading Three.js modules";
       const actions=["idle","walk","run","sprint","jump","fight","dodge","wave","dance","crouch","sneak","kick","stumble","salute","clap","celebrate","bow","sit"];
       const added=[];
       const patterns={
-        idle:/idle|stand|rest|breath/i,walk:/walk|stroll/i,run:/run|sprint|jog/i,
+        idle:/idle|stand|rest|breath/i,walk:/walk|stroll/i,run:/(?:^|[^a-z])run(?:ning)?(?:[^a-z]|$)|jog(?:ging)?/i,
         jump:/jump|leap/i,fight:/punch|attack|fight|combat|hit/i,dodge:/dodge|roll|evade/i,
         wave:/wave|hello|greet/i,dance:/dance|groove/i,sprint:/sprint|fast run/i,
         crouch:/crouch|duck/i,sneak:/sneak|stealth/i,kick:/kick/i,
