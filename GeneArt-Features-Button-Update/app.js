@@ -1496,6 +1496,7 @@ function showAudioAsset(asset) {
           '<div class="audio-player-topline"><span><i></i> GENEART PLAYER / 001</span><span>' + escapeHTML(asset.duration || '00:00') + '</span></div>' +
           '<div class="audio-vinyl-scene" style="--vinyl-hue:' + vinylHue + '" aria-label="Animated vinyl record player">' +
             '<img class="audio-cover-backdrop" src="' + escapeHTML(asset.image) + '" alt="' + escapeHTML(asset.name) + ' artwork" loading="lazy">' +
+            '<div class="audio-cover-shade" aria-hidden="true"></div>' +
             '<div class="audio-vinyl-halo"></div>' + vinylParticles +
             '<div class="audio-vinyl-record">' +
               '<div class="audio-vinyl-grooves"></div>' +
