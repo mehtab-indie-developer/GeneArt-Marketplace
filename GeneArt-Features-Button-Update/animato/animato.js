@@ -396,14 +396,15 @@ let animatoBootStage = "loading Three.js modules";
         const actionName=button.dataset.action;
         const hasCharacter = !!activeRoot;
         const available = hasCharacter && (!uploadedModel ? activeRoot === sampleRig.root : !!getClipForAction(actionName));
-        button.disabled=uploadedModel&&!available;
-        button.classList.toggle("unavailable",uploadedModel&&!available);
+        button.disabled=!available;
+        button.classList.toggle("unavailable",!available);
         button.title=available
           ? (uploadedModel ? "Play the embedded "+actionName+" animation." : "Play "+actionName+".")
           : "Unavailable: this character has no "+actionName+" animation clip. Import or retarget a matching clip.";
         const add=button.querySelector("[data-add-action]");
         if(add){
           add.setAttribute("aria-disabled",String(!available));
+          add.disabled=!available;
           add.title=available ? "Add "+actionName+" to sequence" : "Unavailable: no matching animation clip";
         }
         if(available)ready++;
@@ -817,6 +818,70 @@ let animatoBootStage = "loading Three.js modules";
       $("#workspaceStatus").textContent=clips.length?"Model ready · "+clips.length+" clips":"Model ready · no motion clips";
     }
 
+    function syncCharacterImportUI(file=null) {
+      const hasCharacter=!!activeRoot;
+      const hasUploadedCharacter=hasCharacter&&uploadedModel;
+      const dropzone=$("#dropzone");
+      const modelCurrent=$("#modelCurrent");
+      const emptyState=$("#viewportEmptyState");
+      const name=$("#modelName");
+      const state=$("#modelState");
+      const summary=$("#modelSummary");
+      const ready=$("#modelReady");
+      const remove=$("#removeModelButton");
+      if(dropzone)dropzone.hidden=hasCharacter;
+      if(modelCurrent)modelCurrent.hidden=!hasCharacter;
+      if(emptyState)emptyState.hidden=hasCharacter;
+      if(remove)remove.textContent=hasUploadedCharacter?"Remove & Add New":"Remove Demo";
+      if(!hasCharacter){
+        if(name)name.textContent="NO CHARACTER LOADED";
+        if(state)state.textContent="Import a rigged GLB / FBX to begin";
+        if(summary)summary.textContent="The viewport is ready for your character.";
+        if(ready){ready.textContent="○";ready.style.color="#8f98a5";ready.title="No character loaded";}
+      }else if(!hasUploadedCharacter){
+        if(name)name.textContent="Demo Character";
+        if(state)state.textContent="Procedural demo · not an uploaded rig";
+        if(summary)summary.textContent="Demo preview only · import your rigged character to animate it.";
+        if(ready){ready.textContent="●";ready.style.color="#e3ad70";ready.title="Demo character";}
+      }else{
+        if(name)name.textContent=file?.name||loadedModelFile?.name||name.textContent;
+        if(summary)summary.textContent=collectBones(targetModelRoot||activeRoot).length+" bones · "+importedClips.length+" animation clips";
+        if(ready){ready.textContent="●";ready.style.color=collectBones(targetModelRoot||activeRoot).length?"#6cd5ad":"#e3ad70";ready.title="Character uploaded";}
+      }
+    }
+
+    function removeActiveCharacter() {
+      if(!activeRoot&&!uploadedModel){toast("There is no character to remove.");return;}
+      if(activeWorkspace==="transfer")setTransferComparison(false);
+      if(cameraCapture.stream)stopCameraCapture();
+      clearCurrentModel();
+      activeRoot=null;
+      targetModelRoot=null;
+      targetRestPose=new Map();
+      selectedRigNode=null;
+      selectedSceneObject=null;
+      importedClips=[];
+      sequence=[];
+      sequenceIndex=-1;
+      sequencePlaying=false;
+      timelineTime=0;
+      actionTime=0;
+      isPlaying=false;
+      $("#playButton").textContent="▶";
+      $("#modelPackagePanel").hidden=true;
+      $("#starterModelCredit").hidden=true;
+      renderImportedClipControls();
+      refreshPackageAnimationButton();
+      syncCharacterImportUI();
+      syncMotionLibraryAvailability();
+      updateBoneFeatureReadout();
+      renderSequence();
+      renderWorkspacePanels();
+      setCameraView("perspective");
+      updateTimeUI();
+      toast("Character removed. Import a new rigged model to continue.");
+    }
+
     function clearCurrentModel() {
       clearSkeletonOverlay();
       if (activeRoot) scene.remove(activeRoot);
@@ -1035,6 +1100,7 @@ let animatoBootStage = "loading Three.js modules";
           sequence = [];
           renderSequence();
           setImportedModelInfo(file, importedClips, hasSkeleton);
+          syncMotionLibraryAvailability();
           if($("#starterModelCredit"))$("#starterModelCredit").hidden=true;
           let playbackIssue = "";
           try {
@@ -1252,7 +1318,10 @@ let animatoBootStage = "loading Three.js modules";
       if($("#skeletonValue")){$("#skeletonValue").textContent="DEMO RIG";$("#skeletonValue").className="good-value";}
       if($("#clipCount"))$("#clipCount").textContent="08 DEMO";
       if($("#fileFormat"))$("#fileFormat").textContent="INTERNAL";
-      if($("#workspaceStatus"))$("#workspaceStatus").textContent="Sample rig ready";
+      if($("#workspaceStatus"))$("#workspaceStatus").textContent="Demo character ready";
+      syncCharacterImportUI();
+      syncMotionLibraryAvailability();
+      updateBoneFeatureReadout();
       setAction("idle");
       setCameraView("perspective");
       if (activeWorkspace === "transfer" && transferSourceRoot) setTransferComparison(true);
@@ -1347,22 +1416,84 @@ let animatoBootStage = "loading Three.js modules";
         material.transparent=state.transparent;
         material.opacity=state.opacity;
         material.depthWrite=state.depthWrite;
+        material.side=state.side;
         material.needsUpdate=true;
       });
       xrayMaterialStates.clear();
     }
+    function disposeSkeletonOverlay(){
+      if(skeletonOverlayGroup){
+        scene.remove(skeletonOverlayGroup);
+        skeletonOverlayGroup.clear();
+        skeletonOverlayGroup=null;
+      }
+      skeletonBoneVisuals=[];
+      skeletonJointVisuals=[];
+      skeletonBoneGeometry?.dispose();
+      skeletonJointGeometry?.dispose();
+      skeletonBoneMaterial?.dispose();
+      skeletonBoneSelectedMaterial?.dispose();
+      skeletonJointMaterial?.dispose();
+      skeletonBoneGeometry=null;
+      skeletonJointGeometry=null;
+      skeletonBoneMaterial=null;
+      skeletonBoneSelectedMaterial=null;
+      skeletonJointMaterial=null;
+    }
     function clearSkeletonOverlay(){
       restoreXRayMaterials();
-      if(skeletonHelper){
-        scene.remove(skeletonHelper);
-        skeletonHelper.geometry?.dispose();
-        const materials=Array.isArray(skeletonHelper.material)?skeletonHelper.material:[skeletonHelper.material];
-        materials.filter(Boolean).forEach(material=>material.dispose());
-        skeletonHelper=null;
-      }
+      disposeSkeletonOverlay();
       xrayEnabled=false;
       const toggle=$("#xrayToggle");
       if(toggle){toggle.classList.remove("active");toggle.setAttribute("aria-pressed","false");}
+    }
+    function createOctahedralBoneGeometry(){
+      const geometry=new THREE.BufferGeometry();
+      geometry.setAttribute("position",new THREE.Float32BufferAttribute([
+        0,0,0,
+        0,1,0,
+        -0.13,0.5,0,
+        0,0.5,0.13,
+        0.13,0.5,0,
+        0,0.5,-0.13
+      ],3));
+      geometry.setIndex([
+        0,2,3, 0,3,4, 0,4,5, 0,5,2,
+        1,3,2, 1,4,3, 1,5,4, 1,2,5
+      ]);
+      geometry.computeVertexNormals();
+      return geometry;
+    }
+    function updateSkeletonOverlay(){
+      if(!skeletonOverlayGroup||!activeRoot||!uploadedModel)return;
+      activeRoot.updateWorldMatrix(true,true);
+      const head=new THREE.Vector3();
+      const tail=new THREE.Vector3();
+      const direction=new THREE.Vector3();
+      const axis=new THREE.Vector3(0,1,0);
+      skeletonBoneVisuals.forEach(item=>{
+        item.parentBone.getWorldPosition(head);
+        item.bone.getWorldPosition(tail);
+        direction.subVectors(tail,head);
+        const length=direction.length();
+        item.mesh.visible=length>0.0001;
+        if(length<=0.0001)return;
+        item.mesh.position.copy(head);
+        item.mesh.quaternion.setFromUnitVectors(axis,direction.multiplyScalar(1/length));
+        const width=THREE.MathUtils.clamp(length*0.14,0.012,0.052);
+        item.mesh.scale.set(width,length,width);
+        const selected=item.bone===selectedRigNode||item.parentBone===selectedRigNode;
+        item.mesh.material=selected?skeletonBoneSelectedMaterial:skeletonBoneMaterial;
+      });
+      const bounds=new THREE.Box3().setFromObject(activeRoot);
+      const height=Math.max(0.5,bounds.getSize(new THREE.Vector3()).y);
+      const jointRadius=THREE.MathUtils.clamp(height*0.009,0.018,0.034);
+      skeletonJointVisuals.forEach(item=>{
+        item.bone.getWorldPosition(head);
+        item.mesh.position.copy(head);
+        item.mesh.scale.setScalar(jointRadius*(item.bone===selectedRigNode?1.35:1));
+        item.mesh.material=item.bone===selectedRigNode?skeletonBoneSelectedMaterial:skeletonJointMaterial;
+      });
     }
     function setCharacterXRay(enabled){
       xrayEnabled=!!enabled;
@@ -1375,36 +1506,66 @@ let animatoBootStage = "loading Three.js modules";
           const materials=Array.isArray(node.material)?node.material:[node.material];
           materials.forEach(material=>{
             if(!xrayMaterialStates.has(material)){
-              xrayMaterialStates.set(material,{transparent:material.transparent,opacity:material.opacity,depthWrite:material.depthWrite});
+              xrayMaterialStates.set(material,{
+                transparent:material.transparent,
+                opacity:material.opacity,
+                depthWrite:material.depthWrite,
+                side:material.side
+              });
             }
             material.transparent=true;
-            material.opacity=Math.min(Number(material.opacity??1),0.24);
+            material.opacity=Math.min(Number(material.opacity??1),0.16);
             material.depthWrite=false;
+            material.side=THREE.DoubleSide;
             material.needsUpdate=true;
           });
         });
       }else restoreXRayMaterials();
       if(skeletonOverlayGroup)skeletonOverlayGroup.visible=xrayEnabled;
+      if(xrayEnabled)updateSkeletonOverlay();
       const toggle=$("#xrayToggle");
       if(toggle){toggle.classList.toggle("active",xrayEnabled);toggle.setAttribute("aria-pressed",String(xrayEnabled));}
-      if(enabled&&xrayEnabled)toast("X-Ray view enabled · skeleton overlay visible.");
-      else if(!enabled)toast("X-Ray view disabled.");
+      if(enabled&&xrayEnabled)toast("Blender-style bone X-Ray enabled.");
+      else if(!enabled)toast("Bone X-Ray disabled.");
     }
     function refreshSkeletonOverlay(){
-      if(skeletonHelper){
-        scene.remove(skeletonHelper);
-        skeletonHelper.geometry?.dispose();
-        const materials=Array.isArray(skeletonHelper.material)?skeletonHelper.material:[skeletonHelper.material];
-        materials.filter(Boolean).forEach(material=>material.dispose());
-        skeletonHelper=null;
-      }
-      if(uploadedModel&&activeRoot&&collectBones(activeRoot).length){
-        skeletonHelper=new THREE.SkeletonHelper(activeRoot);
-        skeletonHelper.name="Animato Skeleton X-Ray";
-        skeletonHelper.material=new THREE.LineBasicMaterial({color:0xffc778,transparent:true,opacity:.98,depthTest:false});
-        skeletonHelper.renderOrder=50;
-        skeletonHelper.visible=xrayEnabled;
-        scene.add(skeletonHelper);
+      disposeSkeletonOverlay();
+      const bones=collectBones(targetModelRoot||activeRoot);
+      if(uploadedModel&&activeRoot&&bones.length){
+        skeletonOverlayGroup=new THREE.Group();
+        skeletonOverlayGroup.name="Animato Blender-style Skeleton Overlay";
+        skeletonBoneGeometry=createOctahedralBoneGeometry();
+        skeletonJointGeometry=new THREE.SphereGeometry(1,12,10);
+        skeletonBoneMaterial=new THREE.MeshBasicMaterial({
+          color:0xf0bb78,transparent:true,opacity:0.98,depthTest:false,depthWrite:false,
+          side:THREE.DoubleSide,toneMapped:false
+        });
+        skeletonBoneSelectedMaterial=new THREE.MeshBasicMaterial({
+          color:0x69e8ff,transparent:true,opacity:1,depthTest:false,depthWrite:false,
+          side:THREE.DoubleSide,toneMapped:false
+        });
+        skeletonJointMaterial=new THREE.MeshBasicMaterial({
+          color:0xffe2b0,transparent:true,opacity:1,depthTest:false,depthWrite:false,
+          side:THREE.DoubleSide,toneMapped:false
+        });
+        bones.forEach(bone=>{
+          const children=bone.children.filter(child=>child.isBone);
+          children.forEach(child=>{
+            const mesh=new THREE.Mesh(skeletonBoneGeometry,skeletonBoneMaterial);
+            mesh.name="Bone · "+(child.name||"Joint");
+            mesh.renderOrder=100;
+            skeletonOverlayGroup.add(mesh);
+            skeletonBoneVisuals.push({parentBone:bone,bone:child,mesh});
+          });
+          const joint=new THREE.Mesh(skeletonJointGeometry,skeletonJointMaterial);
+          joint.name="Joint · "+(bone.name||"Bone");
+          joint.renderOrder=101;
+          skeletonOverlayGroup.add(joint);
+          skeletonJointVisuals.push({bone,mesh:joint});
+        });
+        scene.add(skeletonOverlayGroup);
+        skeletonOverlayGroup.visible=xrayEnabled;
+        updateSkeletonOverlay();
       }
       if(xrayEnabled)setCharacterXRay(true);
       updateBoneFeatureReadout();
@@ -1451,7 +1612,7 @@ let animatoBootStage = "loading Three.js modules";
     const normalizeBoneKey = name => String(name||"")
       .toLowerCase()
       .replace(/mixamorig|armature|skeleton|rig/gi,"")
-      .replace(/[_\\-.]\\d{2,4}$/,"")
+      .replace(/[_\-.]\d{2,4}$/,"")
       .replace(/[^a-z0-9]/g,"");
     const captureRestPose = root => {
       const pose = new Map();
@@ -1469,7 +1630,7 @@ let animatoBootStage = "loading Three.js modules";
         const marker = trackName.indexOf(name);
         if (!name || marker < 0) continue;
         const suffix = trackName.slice(marker + name.length);
-        const property = suffix.match(/[.\\]](position|quaternion|scale)(?:$|\\[)/);
+        const property = suffix.match(/[.\]](position|quaternion|scale)(?:$|\[)/);
         if (property) return {bone, property:property[1]};
       }
       return null;
@@ -1666,7 +1827,7 @@ let animatoBootStage = "loading Three.js modules";
       if(!["glb","fbx"].includes(ext)){toast("Choose an animated GLB or FBX file.");return;}
       if(transferSourceRoot)scene.remove(transferSourceRoot);
       if(transferSourceMixer)transferSourceMixer.stopAllAction();
-      transferSourceMixer=null;transferSourceRoot=null;transferSourceClips=[];transferMappings=[];
+      transferSourceMixer=null;transferSourceRoot=null;transferSourceClips=[];transferSourceRestPose=new Map();transferMappings=[];
       if(transferSourceURL)URL.revokeObjectURL(transferSourceURL);
       transferSourceURL=URL.createObjectURL(file);transferSourceFileName=file.name;
       $("#workspaceStatus").textContent="Loading source animation…";
@@ -1722,31 +1883,100 @@ let animatoBootStage = "loading Three.js modules";
       if(!uploadedModel||!targetModelRoot||!collectBones(targetModelRoot).length){toast("Import a rigged target character before transferring animation.");return;}
       const clip=transferSourceClips[Number($("#transferClipSelect")?.value||0)];
       if(!clip){toast("Choose a source animation clip.");return;}
+      const sourceBones=collectBones(transferSourceRoot);
+      const targetBones=collectBones(targetModelRoot);
       const map=new Map(transferMappings.map(item=>[item.sourceName,item.targetName]));
-      const sourceBones=collectBones(transferSourceRoot).slice().sort((a,b)=>b.name.length-a.name.length);
+      const targetByName=new Map(targetBones.map(bone=>[bone.name,bone]));
+      const motionScale=(activeRoot?.scale?.x||1)/(transferSourceRoot.scale?.x||1);
       const tracks=[];
       clip.tracks.forEach(track=>{
-        const bone=sourceBones.find(item=>track.name.startsWith(item.name+".")||track.name.startsWith(item.name+"["));
-        if(!bone)return;
-        const property=track.name.slice(bone.name.length+1).split(/[.[\]]/)[0];
-        const targetName=map.get(bone.name);
-        if(!targetName||!["position","quaternion","scale"].includes(property))return;
-        const copy=track.clone();copy.name=targetName+"."+property;tracks.push(copy);
+        const descriptor=getBoneTrackDescriptor(track.name,sourceBones);
+        if(!descriptor)return;
+        const targetName=map.get(descriptor.bone.name);
+        const targetBone=targetByName.get(targetName);
+        if(!targetBone)return;
+        const property=descriptor.property;
+        const sourceRest=transferSourceRestPose.get(descriptor.bone)||{
+          position:descriptor.bone.position.clone(),
+          quaternion:descriptor.bone.quaternion.clone(),
+          scale:descriptor.bone.scale.clone()
+        };
+        const targetRest=targetRestPose.get(targetBone)||{
+          position:targetBone.position.clone(),
+          quaternion:targetBone.quaternion.clone(),
+          scale:targetBone.scale.clone()
+        };
+        const copy=track.clone();
+        copy.name=targetBone.name+"."+property;
+        const values=new Float32Array(track.values.length);
+        if(property==="quaternion"&&track.values.length>=track.times.length*4){
+          const inverseSourceRest=sourceRest.quaternion.clone().invert();
+          let previous=null;
+          for(let index=0;index<track.times.length;index++){
+            const offset=index*4;
+            const sourceRotation=new THREE.Quaternion(
+              track.values[offset],track.values[offset+1],track.values[offset+2],track.values[offset+3]
+            );
+            const delta=inverseSourceRest.clone().multiply(sourceRotation).normalize();
+            const targetRotation=targetRest.quaternion.clone().multiply(delta).normalize();
+            if(previous&&previous.dot(targetRotation)<0){
+              targetRotation.set(-targetRotation.x,-targetRotation.y,-targetRotation.z,-targetRotation.w);
+            }
+            values.set([targetRotation.x,targetRotation.y,targetRotation.z,targetRotation.w],offset);
+            previous=targetRotation;
+          }
+        }else if(property==="position"&&track.values.length>=track.times.length*3){
+          for(let index=0;index<track.times.length;index++){
+            const offset=index*3;
+            values[offset]=targetRest.position.x+(track.values[offset]-sourceRest.position.x)*motionScale;
+            values[offset+1]=targetRest.position.y+(track.values[offset+1]-sourceRest.position.y)*motionScale;
+            values[offset+2]=targetRest.position.z+(track.values[offset+2]-sourceRest.position.z)*motionScale;
+          }
+        }else if(property==="scale"&&track.values.length>=track.times.length*3){
+          for(let index=0;index<track.times.length;index++){
+            const offset=index*3;
+            const sx=Math.abs(sourceRest.scale.x)>1e-6?track.values[offset]/sourceRest.scale.x:1;
+            const sy=Math.abs(sourceRest.scale.y)>1e-6?track.values[offset+1]/sourceRest.scale.y:1;
+            const sz=Math.abs(sourceRest.scale.z)>1e-6?track.values[offset+2]/sourceRest.scale.z:1;
+            values[offset]=targetRest.scale.x*sx;
+            values[offset+1]=targetRest.scale.y*sy;
+            values[offset+2]=targetRest.scale.z*sz;
+          }
+        }else{
+          return;
+        }
+        copy.values=values;
+        tracks.push(copy);
       });
-      if(!tracks.length){toast("No compatible bone tracks matched. Check the bone map and both rig structures.");return;}
+      if(!tracks.length){
+        toast("No compatible bone tracks matched. Check the source clip and bone map.");
+        return;
+      }
       const retargeted=new THREE.AnimationClip(clip.name+" · Retargeted",clip.duration,tracks);
       importedClips.push(retargeted);
       renderImportedClipControls();
+      syncMotionLibraryAvailability();
       activeMixer.stopAllAction();
       activeAnimationClip=retargeted;
-      const action=activeMixer.clipAction(retargeted);action.reset();action.enabled=true;
+      const action=activeMixer.clipAction(retargeted);
+      action.reset();
+      action.enabled=true;
       action.setLoop(loopEnabled?THREE.LoopRepeat:THREE.LoopOnce,loopEnabled?Infinity:1);
-      action.clampWhenFinished=!loopEnabled;action.timeScale=speed;action.play();
-      isPlaying=true;sequencePlaying=false;activeAction="transfer";timelineTime=0;
+      action.clampWhenFinished=!loopEnabled;
+      action.timeScale=speed;
+      action.play();
+      isPlaying=true;
+      sequencePlaying=false;
+      sequenceIndex=-1;
+      activeAction="transfer";
+      timelineTime=0;
+      actionTime=0;
       $("#activeMotionLabel").textContent="RETARGETED / "+clip.name.toUpperCase();
       $("#trackClipLabel").textContent="Retargeted "+clip.name;
-      $("#playButton").textContent="Ⅱ";$("#workspaceStatus").textContent="Playing transferred animation";
-      toast("Transferred "+tracks.length+" compatible bone tracks.");
+      $("#playButton").textContent="Ⅱ";
+      $("#workspaceStatus").textContent="Retarget complete · "+tracks.length+" bone tracks applied";
+      updateTimeUI();
+      toast("Retargeted "+tracks.length+" bone tracks using source and target rest poses.");
     }
     function loadSecondaryModel(file){
       if(!file)return;const ext=file.name.split(".").pop().toLowerCase();
