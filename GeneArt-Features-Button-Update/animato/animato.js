@@ -1856,7 +1856,7 @@ let animatoBootStage = "loading Three.js modules";
           '<h2 class="feature-heading">Clone motion from another rig</h2>'+
           '<p class="feature-subheading">Load an animated source character, choose its motion clip, inspect automatic bone matches and apply the result to your character.</p>'+
           '<label class="dropzone" for="transferSourceInput"><span class="upload-symbol">＋</span><strong>Import source character + animation</strong><small>Animated GLB / glTF / FBX / VRM / DAE</small></label>'+
-          '<input id="transferSourceInput" type="file" accept=".glb,.fbx" hidden>'+
+          '<input id="transferSourceInput" type="file" accept=".glb,.gltf,.fbx,.vrm,.dae" hidden>'+
           '<div class="capture-status-card"><strong id="transferSourceName">'+safeText(transferSourceRoot?transferSourceFileName:"No source character loaded")+'</strong><span id="transferSourceInfo">'+(transferSourceRoot?collectBones(transferSourceRoot).length+" bones · "+transferSourceClips.length+" animation clip(s)":"Source rig and animation clips will appear here.")+'</span></div>'+
           '<label class="mode-field"><span>Source animation clip</span><select id="transferClipSelect">'+transferSourceClips.map((clip,index)=>'<option value="'+index+'">'+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(transferSourceClips.length?"hidden":"selected")+'>No animation clips found</option></select></label>'+
           '<div class="mode-actions"><button class="mode-button" type="button" data-mode-action="play-source">▶ Preview source</button><button class="mode-button" type="button" data-mode-action="stop-source">■ Stop</button></div>'+
@@ -1963,18 +1963,19 @@ let animatoBootStage = "loading Three.js modules";
     }
     function loadTransferSource(file){
       if(!file)return;
-      const ext=file.name.split(".").pop().toLowerCase();
-      if(!["glb","fbx"].includes(ext)){toast("Choose an animated GLB or FBX file.");return;}
+      const ext=getModelExtension(file);
+      if(!animationModelExtensions.has(ext)){toast("For retargeting, choose an animated GLB, glTF, FBX, VRM or DAE file.");return;}
       if(transferSourceRoot)scene.remove(transferSourceRoot);
       if(transferSourceMixer)transferSourceMixer.stopAllAction();
       transferSourceMixer=null;transferSourceRoot=null;transferSourceClips=[];transferSourceRestPose=new Map();transferMappings=[];
       if(transferSourceURL)URL.revokeObjectURL(transferSourceURL);
-      transferSourceURL=URL.createObjectURL(file);transferSourceFileName=file.name;
+      const bundle=createModelAssetBundle([file],file);
+      transferSourceURL=bundle.modelUrl;transferSourceFileName=file.name;
       $("#workspaceStatus").textContent="Loading source animation…";
       const done=(root,clips)=>{
         transferSourceClips=clips||[];
         transferSourceRoot=normalizeImportedRoot(root);
-        transferSourceRestPose = captureRestPose(root);
+        transferSourceRestPose=captureRestPose(root);
         transferSourceRoot.name="Animation Source";
         transferSourceRoot.position.x=-1.45;
         scene.add(transferSourceRoot);
@@ -1987,9 +1988,14 @@ let animatoBootStage = "loading Three.js modules";
         $("#workspaceStatus").textContent=transferSourceClips.length?"Source character ready · "+transferSourceClips.length+" clips":"Source character loaded · no clips";
         toast("Source character loaded into comparison view.");
       };
-      const fail=error=>{console.error(error);if(transferSourceURL)URL.revokeObjectURL(transferSourceURL);transferSourceURL=null;$("#workspaceStatus").textContent="Source import failed";toast("Could not read the source file. Check that it is a valid GLB or FBX.");};
-      if(ext==="fbx")new FBXLoader().load(transferSourceURL,root=>done(root,root.animations||[]),undefined,fail);
-      else new GLTFLoader().load(transferSourceURL,gltf=>done(gltf.scene,gltf.animations||[]),undefined,fail);
+      const fail=error=>{
+        console.error(error);
+        bundle.urls.forEach(url=>URL.revokeObjectURL(url));
+        transferSourceURL=null;
+        $("#workspaceStatus").textContent="Source import failed";
+        toast("Could not read the source file. Check that it is a supported animated model with valid clips.");
+      };
+      loadModelAsset(file,bundle,done,fail);
     }
     function copyBoneAnimationTrack(){
       if(!activeMixer||!importedClips.length){toast("This character has no embedded clips. Use Retarget & Transfer to import animation.");return;}
@@ -2119,20 +2125,25 @@ let animatoBootStage = "loading Three.js modules";
       toast("Retargeted "+tracks.length+" bone tracks using source and target rest poses.");
     }
     function loadSecondaryModel(file){
-      if(!file)return;const ext=file.name.split(".").pop().toLowerCase();
-      if(!["glb","fbx"].includes(ext)){toast("Choose a GLB or FBX character.");return;}
-      removeSecondaryModel();secondaryURL=URL.createObjectURL(file);
+      if(!file)return;
+      if(!isSupportedModelFile(file)){toast("Choose a supported 3D model format.");return;}
+      removeSecondaryModel();
+      const bundle=createModelAssetBundle([file],file);secondaryURL=bundle.modelUrl;
       const done=(root,clips)=>{
         const wrapper=normalizeImportedRoot(root);wrapper.position.x=1.5;
         secondaryRoot=wrapper;scene.add(secondaryRoot);secondaryClips=clips||[];
         secondaryMixer=secondaryClips.length?new THREE.AnimationMixer(root):null;
         if(secondaryMixer&&secondaryClips[0])secondaryMixer.clipAction(secondaryClips[0]).play();
         $("#workspaceStatus").textContent="Two characters in scene";
-        if(activeWorkspace==="multi")renderWorkspacePanels();toast("Second character added.");
+        if(activeWorkspace==="multi")renderWorkspacePanels();toast("Second model added.");
       };
-      const fail=error=>{console.error(error);toast("Could not load the second character.");};
-      if(ext==="fbx")new FBXLoader().load(secondaryURL,root=>done(root,root.animations||[]),undefined,fail);
-      else new GLTFLoader().load(secondaryURL,gltf=>done(gltf.scene,gltf.animations||[]),undefined,fail);
+      const fail=error=>{
+        console.error(error);
+        bundle.urls.forEach(url=>URL.revokeObjectURL(url));
+        secondaryURL=null;
+        toast("Could not load the second model.");
+      };
+      loadModelAsset(file,bundle,done,fail);
     }
     function playSecondaryAnimation(){
       if(!secondaryMixer||!secondaryClips.length){toast("Actor B has no embedded animation clips.");return;}
@@ -2154,9 +2165,10 @@ let animatoBootStage = "loading Three.js modules";
       if(activeWorkspace==="multi")renderWorkspacePanels();
     }
     function loadProp(file){
-      if(!file)return;const ext=file.name.split(".").pop().toLowerCase();
-      if(!["glb","fbx"].includes(ext)){toast("Choose a GLB or FBX prop.");return;}
-      if(attachedPropURL)URL.revokeObjectURL(attachedPropURL);attachedPropURL=URL.createObjectURL(file);
+      if(!file)return;
+      if(!isSupportedModelFile(file)){toast("Choose a supported 3D model format for the prop.");return;}
+      if(attachedPropURL)URL.revokeObjectURL(attachedPropURL);
+      const bundle=createModelAssetBundle([file],file);attachedPropURL=bundle.modelUrl;
       const done=root=>{
         if(attachedPropRoot?.parent)attachedPropRoot.parent.remove(attachedPropRoot);
         attachedPropRoot=root;attachedPropRoot.scale.setScalar(.35);
@@ -2164,9 +2176,13 @@ let animatoBootStage = "loading Three.js modules";
         if($("#attachedPropName"))$("#attachedPropName").textContent=file.name;
         toast("Prop loaded.");
       };
-      const fail=error=>{console.error(error);toast("Could not load the prop file.");};
-      if(ext==="fbx")new FBXLoader().load(attachedPropURL,root=>done(root),undefined,fail);
-      else new GLTFLoader().load(attachedPropURL,gltf=>done(gltf.scene),undefined,fail);
+      const fail=error=>{
+        console.error(error);
+        bundle.urls.forEach(url=>URL.revokeObjectURL(url));
+        attachedPropURL=null;
+        toast("Could not load the prop file.");
+      };
+      loadModelAsset(file,bundle,root=>done(root),fail);
     }
     function updateAttachedPropTransform(){
       if(!attachedPropRoot)return;
