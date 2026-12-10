@@ -86,10 +86,13 @@ const ASSETS = [
   {
     id: 'waveform-atmosphere', name: 'Waveform Atmosphere', category: 'Audio', type: 'audio', price: 'Paid',
     image: 'assets/previews/waveform-sound.svg',
-    description: 'A sample ambience and sound-effects listing. Audio entries can show duration, sample rate, channels, file format and an audio preview before visitors choose a download.',
-    format: 'WAV · MP3 (example)', fileSize: 'Not supplied', compatibility: 'General audio applications',
+    description: 'Sample sound-effects and ambience listing. This preview demonstrates how GeneArt will present an audio asset before its real preview and download files are added.',
+    format: 'WAV · MP3 · FLAC (example)', fileSize: 'Demo preview · real files to be added', compatibility: 'General audio applications',
+    audioType: 'Ambient Soundscape', duration: '00:32', sampleRate: '48 kHz · Stereo',
+    subcategories: ['Sound'], downloadFormats: ['WAV', 'MP3', 'FLAC'],
+    creatorName: 'Demo Audio Creator', license: 'Example license — replace on upload',
     platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Web', icon: '◎' }],
-    license: 'Demo listing — license not yet assigned', tags: ['sound', 'ambience', 'audio', 'waveform'], featured: false, date: '2026-11-12', downloads: []
+    tags: ['sound', 'ambience', 'audio', 'soundscape'], featured: false, date: '2026-11-12', downloads: []
   },
   {
     id: 'motion-curves', name: 'Motion Design Toolkit', category: 'Animation', type: 'motion', price: 'Free',
@@ -118,10 +121,13 @@ const ASSETS = [
   {
     id: 'music-atmosphere', name: 'Digital Atmosphere — Music', category: 'Audio', type: 'audio', price: 'Paid',
     image: 'assets/previews/waveform-sound.svg',
-    description: 'A sample music listing layout. A finished product should include track length, file quality, loops or stems, usage terms and a preview sample.',
-    format: 'WAV · MP3 (example)', fileSize: 'Not supplied', compatibility: 'General audio applications',
+    description: 'Sample music listing. This preview demonstrates the GeneArt music player, metadata, attribution and format selector before the real track and downloads are uploaded.',
+    format: 'WAV · MP3 · FLAC (example)', fileSize: 'Demo preview · real files to be added', compatibility: 'General audio applications',
+    audioType: 'Cinematic Ambient Music', duration: '02:18', sampleRate: '48 kHz · Stereo',
+    subcategories: ['Music'], downloadFormats: ['WAV', 'MP3', 'FLAC'],
+    creatorName: 'Demo Audio Creator', license: 'Example license — replace on upload',
     platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Web', icon: '◎' }],
-    license: 'Demo listing — license not yet assigned', tags: ['music', 'ambient', 'soundtrack'], featured: false, date: '2026-11-04', downloads: []
+    tags: ['music', 'cinematic', 'ambient', 'soundtrack'], featured: false, date: '2026-11-04', downloads: []
   },
   {
     id: 'toolkit-utility', name: 'Production Workflow Utility', category: 'Tools', type: 'tool', price: 'Free',
@@ -573,7 +579,7 @@ function filteredAssets() {
     const searchable = `${asset.name} ${asset.category} ${asset.description} ${asset.tags.join(' ')} ${asset.platforms.map(platform => platform.name).join(' ')}`.toLowerCase();
     const matchesSearch = !state.search || searchable.includes(state.search.toLowerCase());
     const matchesCategory = state.category === 'all' || asset.category === state.category;
-    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models';
+    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio';
     const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
     const matchesType = state.type === 'all' || asset.type === state.type;
     const matchesPrice = state.price === 'all' || asset.price.toLowerCase() === state.price;
@@ -629,6 +635,12 @@ function renderMaterialSubcategoryFilters() {
       title: 'Browse by model type',
       allLabel: 'All 3D Models',
       groupLabel: 'Filter 3D models by subcategory'
+    },
+    'Audio': {
+      eyebrow: 'GENEART AUDIO LIBRARY',
+      title: 'Choose your audio collection',
+      allLabel: 'All Audio',
+      groupLabel: 'Filter audio by subcategory'
     }
   };
   const config = categoryConfig[state.category];
@@ -676,7 +688,7 @@ function renderAssets() {
   if (empty) empty.hidden = list.length !== 0;
   grid.hidden = list.length === 0;
   const results = $('#resultsLabel');
-  if (results) results.textContent = `${list.length} ${list.length === 1 ? 'asset' : 'assets'} · ${state.category === 'all' ? 'all categories' : state.category}${(state.category === 'Textures & Materials' || state.category === '3D Models') && state.subcategory !== 'all' ? ' · ' + state.subcategory : ''}`;
+  if (results) results.textContent = `${list.length} ${list.length === 1 ? 'asset' : 'assets'} · ${state.category === 'all' ? 'all categories' : state.category}${(state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio') && state.subcategory !== 'all' ? ' · ' + state.subcategory : ''}`;
   const count = $('#savedCount');
   if (count) { count.textContent = state.saved.length; count.hidden = state.saved.length === 0; }
   $$('.filter-chip').forEach(button => button.classList.toggle('active', button.dataset.filter === state.quickFilter));
@@ -696,7 +708,7 @@ function openModal(content) {
   const panel = $('.modal-panel');
   if (!backdrop || !contentHost || !panel) return;
   lastFocusedElement = document.activeElement;
-  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel');
+  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel');
   contentHost.innerHTML = content;
   panel.scrollTop = 0;
   contentHost.scrollTop = 0;
@@ -1442,11 +1454,112 @@ function init3DModelViewer(asset) {
   });
 }
 
+function showAudioAsset(asset) {
+  const saved = state.saved.includes(asset.id);
+  const subcategory = Array.isArray(asset.subcategories) && asset.subcategories.length
+    ? asset.subcategories[0]
+    : 'Audio';
+  const formats = Array.isArray(asset.downloadFormats) && asset.downloadFormats.length
+    ? asset.downloadFormats
+    : ['WAV', 'MP3'];
+  const formatOptions = formats.map((format, index) =>
+    '<option value="' + escapeHTML(format) + '"' + (index === 0 ? ' selected' : '') + '>' + escapeHTML(format) + '</option>'
+  ).join('');
+  const waveBars = Array.from({ length: 46 }, (_, index) => {
+    const height = 18 + Math.round((Math.abs(Math.sin(index * 1.71) * Math.cos(index * 0.39)) * 68));
+    return '<i style="--audio-bar-height:' + height + '%"></i>';
+  }).join('');
+  const tags = (asset.tags || []).map(tag => '<span>#' + escapeHTML(tag) + '</span>').join('');
+
+  openModal(
+    '<div class="audio-detail-page">' +
+      '<header class="audio-detail-header">' +
+        '<a class="audio-back-link" href="./index.html#top" aria-label="Back to GeneArt home">× <span>BACK TO LIBRARY</span></a>' +
+        '<div class="audio-header-title"><span>GENEART / AUDIO LIBRARY</span><strong>' + escapeHTML(subcategory.toUpperCase()) + ' COLLECTION</strong></div>' +
+        '<span class="audio-demo-badge">UI PREVIEW</span>' +
+      '</header>' +
+      '<div class="audio-detail-layout">' +
+        '<section class="audio-player-panel" aria-label="Audio player preview">' +
+          '<div class="audio-player-topline"><span><i></i> GENEART PLAYER / 001</span><span>' + escapeHTML(asset.duration || '00:00') + '</span></div>' +
+          '<div class="audio-cassette-scene">' +
+            '<div class="audio-cassette-glow"></div>' +
+            '<div class="audio-cassette">' +
+              '<div class="audio-cassette-brand"><span>GENEART</span><small>STUDIO SERIES · 01</small></div>' +
+              '<div class="audio-cassette-window">' +
+                '<div class="audio-cassette-reel audio-reel-left"><span></span><i></i><b></b><em></em></div>' +
+                '<div class="audio-cassette-tape"></div>' +
+                '<div class="audio-cassette-reel audio-reel-right"><span></span><i></i><b></b><em></em></div>' +
+              '</div>' +
+              '<div class="audio-cassette-footer"><span>HIGH FIDELITY</span><span>' + escapeHTML(subcategory.toUpperCase()) + '</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="audio-player-track-line"><div><span>NOW SELECTED</span><strong>' + escapeHTML(asset.name) + '</strong></div><span class="audio-player-duration">' + escapeHTML(asset.duration || '—') + '</span></div>' +
+          '<div class="audio-waveform" aria-hidden="true">' + waveBars + '</div>' +
+          '<div class="audio-player-controls">' +
+            '<button type="button" class="audio-play-button" data-audio-demo-play aria-pressed="false"><span class="audio-play-icon" aria-hidden="true">▶</span><span>PLAY PREVIEW</span></button>' +
+            '<span class="audio-player-status" data-audio-player-status>READY TO PREVIEW</span>' +
+          '</div>' +
+          '<p class="audio-player-note">VISUAL PLAYER PREVIEW · AUDIO FILE WILL BE CONNECTED WHEN UPLOADED</p>' +
+        '</section>' +
+        '<section class="audio-information-panel">' +
+          '<div class="audio-info-kicker"><span>' + escapeHTML(subcategory.toUpperCase()) + '</span><i></i><span>' + escapeHTML(asset.audioType || 'Audio Asset') + '</span></div>' +
+          '<h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2>' +
+          '<p class="audio-description">' + escapeHTML(asset.description || 'Audio asset preview.') + '</p>' +
+          '<div class="audio-info-tags">' + tags + '</div>' +
+          '<div class="audio-metadata-grid">' +
+            '<div><small>SUBCATEGORY</small><strong>' + escapeHTML(subcategory) + '</strong></div>' +
+            '<div><small>TYPE</small><strong>' + escapeHTML(asset.audioType || 'Not specified') + '</strong></div>' +
+            '<div><small>DURATION</small><strong>' + escapeHTML(asset.duration || 'Not supplied') + '</strong></div>' +
+            '<div><small>QUALITY</small><strong>' + escapeHTML(asset.sampleRate || 'Not supplied') + '</strong></div>' +
+            '<div><small>FILE FORMATS</small><strong>' + escapeHTML(asset.format || formats.join(' · ')) + '</strong></div>' +
+            '<div><small>PRICE</small><strong class="audio-price-value">' + escapeHTML(asset.price || '—') + '</strong></div>' +
+          '</div>' +
+          '<div class="audio-attribution-panel">' +
+            '<div class="audio-attribution-row"><div><small>CREATOR</small><strong>' + escapeHTML(asset.creatorName || 'Creator not supplied') + '</strong></div>' +
+              (asset.creatorUrl ? '<a href="' + escapeHTML(asset.creatorUrl) + '" target="_blank" rel="noopener noreferrer">CREATOR PAGE ↗</a>' : '') +
+            '</div>' +
+            '<div class="audio-attribution-row audio-license-row"><div><small>LICENSE</small><strong>' + escapeHTML(asset.license || 'License not supplied') + '</strong></div>' +
+              '<button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy full asset attribution" title="Copy asset name, creator and license">COPY ATTRIBUTION</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="audio-download-panel">' +
+            '<div class="audio-download-heading"><span>DOWNLOAD OPTIONS</span><small>CHOOSE YOUR FORMAT</small></div>' +
+            '<div class="audio-download-controls"><select data-audio-demo-format aria-label="Choose audio download format">' + formatOptions + '</select>' +
+              '<button type="button" data-audio-demo-download disabled>↓ DOWNLOAD</button></div>' +
+            '<small class="audio-download-note">Sample interface only — download links will activate when the audio files are uploaded.</small>' +
+          '</div>' +
+          '<div class="audio-save-row"><button type="button" class="audio-save-button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED TO LIBRARY' : '♡ SAVE TO LIBRARY') + '</button><span>GENEART / DIGITAL AUDIO ASSET</span></div>' +
+        '</section>' +
+      '</div>' +
+      '<footer class="audio-detail-footer"><span>GENEART AUDIO EXPERIENCE</span><span>LISTEN · INSPECT · DOWNLOAD</span></footer>' +
+    '</div>'
+  );
+
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.add('audio-viewer-panel');
+  const page = $('.audio-detail-page');
+  if (!page) return;
+
+  page.addEventListener('click', event => {
+    const playButton = event.target.closest('[data-audio-demo-play]');
+    if (playButton) {
+      const playing = page.classList.toggle('is-playing');
+      playButton.setAttribute('aria-pressed', String(playing));
+      playButton.querySelector('.audio-play-icon').textContent = playing ? 'Ⅱ' : '▶';
+      playButton.querySelector('span:last-child').textContent = playing ? 'PAUSE PREVIEW' : 'PLAY PREVIEW';
+      const status = page.querySelector('[data-audio-player-status]');
+      if (status) status.textContent = playing ? 'VISUAL DEMO · PLAYING STATE' : 'READY TO PREVIEW';
+      return;
+    }
+  });
+}
+
 function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
   if (asset.category === 'Textures & Materials') { showMaterialAsset(asset); return; }
   if (asset.category === '3D Models' && (asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz')) { show3DModelAsset(asset); return; }
+  if (asset.category === 'Audio') { showAudioAsset(asset); return; }
   const saved = state.saved.includes(asset.id);
   const platforms = asset.platforms.map(platformMarkup).join('');
   const tags = asset.tags.map(tag => `<span class="detail-tag">#${escapeHTML(tag)}</span>`).join('');
@@ -2054,7 +2167,7 @@ function initEvents() {
     if (saveButton) { event.stopPropagation(); toggleSaved(saveButton.dataset.save); return; }
 
     const assetSubcategoryButton = event.target.closest('[data-asset-subcategory]');
-    if (assetSubcategoryButton && (state.category === 'Textures & Materials' || state.category === '3D Models')) {
+    if (assetSubcategoryButton && (state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio')) {
       state.subcategory = assetSubcategoryButton.dataset.assetSubcategory || 'all';
       renderAssets();
       return;
