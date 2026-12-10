@@ -273,6 +273,7 @@ let animatoBootStage = "loading Three.js modules";
     let skeletonJointVisuals = [];
     let skeletonBoneGeometry = null;
     let skeletonJointGeometry = null;
+    let skeletonJointRadius = 0.024;
     let skeletonBoneMaterial = null;
     let skeletonBoneSelectedMaterial = null;
     let skeletonJointMaterial = null;
@@ -1485,13 +1486,10 @@ let animatoBootStage = "loading Three.js modules";
         const selected=item.bone===selectedRigNode||item.parentBone===selectedRigNode;
         item.mesh.material=selected?skeletonBoneSelectedMaterial:skeletonBoneMaterial;
       });
-      const bounds=new THREE.Box3().setFromObject(activeRoot);
-      const height=Math.max(0.5,bounds.getSize(new THREE.Vector3()).y);
-      const jointRadius=THREE.MathUtils.clamp(height*0.009,0.018,0.034);
       skeletonJointVisuals.forEach(item=>{
         item.bone.getWorldPosition(head);
         item.mesh.position.copy(head);
-        item.mesh.scale.setScalar(jointRadius*(item.bone===selectedRigNode?1.35:1));
+        item.mesh.scale.setScalar(skeletonJointRadius*(item.bone===selectedRigNode?1.35:1));
         item.mesh.material=item.bone===selectedRigNode?skeletonBoneSelectedMaterial:skeletonJointMaterial;
       });
     }
@@ -1536,6 +1534,8 @@ let animatoBootStage = "loading Three.js modules";
         skeletonOverlayGroup.name="Animato Blender-style Skeleton Overlay";
         skeletonBoneGeometry=createOctahedralBoneGeometry();
         skeletonJointGeometry=new THREE.SphereGeometry(1,12,10);
+        const modelHeight=new THREE.Box3().setFromObject(activeRoot).getSize(new THREE.Vector3()).y;
+        skeletonJointRadius=THREE.MathUtils.clamp(modelHeight*0.009,0.018,0.034);
         skeletonBoneMaterial=new THREE.MeshBasicMaterial({
           color:0xf0bb78,transparent:true,opacity:0.98,depthTest:false,depthWrite:false,
           side:THREE.DoubleSide,toneMapped:false
@@ -1649,7 +1649,7 @@ let animatoBootStage = "loading Three.js modules";
       const list=$("#boneList");if(!list)return;
       const query=($("#boneSearch")?.value||"").toLowerCase();
       const nodes=collectNamedNodes(activeRoot).filter(node=>(node.name||"").toLowerCase().includes(query));
-      list.innerHTML=nodes.length?nodes.map(node=>'<button class="mode-list-row '+(node===selectedRigNode?"selected":"")+'" type="button" data-rig-node="'+safeText(node.name)+'"><span>'+safeText(node.name)+'</span><small>'+(node.isBone?"BONE":node.isSkinnedMesh?"SKIN":"NODE")+'</small></button>').join(""):'<div class="mode-empty">'+(uploadedModel?"No matching nodes found.":"Demo preview has no deformable bones. Upload a rigged GLB/FBX to inspect its skeleton.")+'</div>';
+      list.innerHTML=nodes.length?nodes.map(node=>'<button class="mode-list-row '+(node===selectedRigNode?"selected":"")+'" type="button" data-rig-node="'+safeText(node.name)+'"><span>'+safeText(node.name)+'</span><small>'+(node.isBone?"BONE":node.isSkinnedMesh?"SKIN":"NODE")+'</small></button>').join(""):'<div class="mode-empty">'+(uploadedModel?"No matching nodes found.":"No character loaded. Import a rigged GLB/FBX to inspect its skeleton.")+'</div>';
       const count=$("#rigNodeCount");if(count)count.textContent=collectBones(targetModelRoot||activeRoot).length+" BONES";
     }
     function renderTransferMappings(){
@@ -1707,7 +1707,7 @@ let animatoBootStage = "loading Three.js modules";
           '<div class="feature-kicker">02 / CHARACTER ANIMATION</div>'+
           '<h2 class="feature-heading">Animate your rig</h2>'+
           '<p class="feature-subheading">Load a rigged character on the left, then choose one of its embedded clips or a matching motion preset below.</p>'+
-          '<div class="capture-status-card"><strong>'+(uploadedModel?"Character rig loaded":"No character loaded")+'</strong><span>'+(uploadedModel?importedClips.length+" animation clip(s) available. Preview a clip or add actions to the timeline.":"Import a rigged GLB or FBX character to begin. The demo character is only a workspace preview.")+'</span></div>'+
+          '<div class="capture-status-card"><strong>'+(uploadedModel?"Character rig loaded":"No character loaded")+'</strong><span>'+(uploadedModel?importedClips.length+" animation clip(s) available. Preview a clip or add actions to the timeline.":"Import a rigged GLB or FBX character to begin. The viewport stays empty until your rig is uploaded.")+'</span></div>'+
           '<label class="mode-field"><span>Animation clip</span><select id="editorClipSelect">'+importedClips.map((clip,index)=>'<option value="'+index+'">'+String(index+1).padStart(2,"0")+' · '+safeText(clip.name||("Animation "+(index+1)))+'</option>').join("")+'<option value="" '+(importedClips.length?"hidden":"selected")+'>No embedded clips yet</option></select></label>'+
           '<div class="mode-actions"><button class="mode-button primary" type="button" id="playImportedFromEditor" '+(importedClips.length?"":"disabled")+'>▶ Play selected clip</button><button class="mode-button" type="button" id="stopImportedFromEditor" '+(importedClips.length?"":"disabled")+'>■ Stop</button></div>'+
           '<p class="mode-note">Imported clips play on the active character. Preset actions are mapped by animation name when a compatible clip exists.</p>',
@@ -1727,7 +1727,7 @@ let animatoBootStage = "loading Three.js modules";
       const inspector={
         live:
           '<section class="property-section"><div class="property-section-title"><span>01</span><strong>CAPTURE TARGET</strong></div>'+
-          '<div class="property-model-card"><div class="property-model-preview">3D</div><div><strong>'+safeText($("#modelName").textContent)+'</strong><small>'+(uploadedModel?"Imported rigged character":"No imported rig · sample preview")+'</small></div></div>'+
+          '<div class="property-model-card"><div class="property-model-preview">3D</div><div><strong>'+safeText($("#modelName").textContent)+'</strong><small>'+(uploadedModel?"Imported rigged character":"No character loaded")+'</small></div></div>'+
           '<div class="property-row"><span>Rig bones</span><b>'+collectBones(targetModelRoot||activeRoot).length+'</b></div><div class="property-row"><span>Pose tracking</span><b id="captureTrackingReadout">OFF</b></div></section>'+
           '<section class="property-section"><div class="property-section-title"><span>02</span><strong>CAPTURE GUIDANCE</strong></div>'+
           '<div class="property-summary-card"><strong>Body landmark tracking</strong><p>Keep shoulders, elbows, wrists, hips, knees and ankles visible. This capture pass records supported arm and leg rotations; root motion, fingers and facial motion are not included yet.</p></div>'+
@@ -1744,7 +1744,7 @@ let animatoBootStage = "loading Three.js modules";
           '<div id="transferMapList"></div><div class="mode-actions"><button class="mode-button" type="button" data-mode-action="auto-map">Auto map</button><button class="mode-button primary" type="button" data-mode-action="apply-transfer">Apply retargeted animation</button></div></section>'+
           '<section class="property-section"><div class="property-section-title"><span>02</span><strong>RIG COMPARISON</strong></div>'+
           '<div class="property-row"><span>Source bones</span><b>'+(transferSourceRoot?collectBones(transferSourceRoot).length:0)+'</b></div><div class="property-row"><span>Target bones</span><b>'+collectBones(targetModelRoot||activeRoot).length+'</b></div>'+
-          '<div class="property-summary-card"><strong>Retargeting note</strong><p>Matching tracks are copied by mapped bone names. Different rest poses, proportions and skeleton conventions can need manual correction after preview.</p></div></section>'
+          '<div class="property-summary-card"><strong>Retargeting note</strong><p>Mapped bone tracks are converted from the source rest pose to the target rest pose. Preview the result and adjust mappings when the rigs use different joint conventions.</p></div></section>'
       };
       propertyHost.innerHTML=inspector[mode]||"";
       const activeClipIndex=importedClips.indexOf(activeAnimationClip);
