@@ -1,5 +1,14 @@
 const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const $ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const asArray = value => {
+  if (Array.isArray(value)) return value;
+  if (!value || typeof value === "string") return [];
+  try {
+    if (typeof value[Symbol.iterator] === "function") return Array.from(value);
+    if (Number.isSafeInteger(value.length) && value.length >= 0) return Array.from(value);
+  } catch {}
+  return [];
+};
 
 const toast = (message) => {
   const el = $("#toast");
@@ -996,6 +1005,7 @@ let animatoBootStage = "loading Three.js modules";
     }
 
     function createModelAssetBundle(files, mainFile) {
+      files = asArray(files);
       const exact = new Map();
       const basename = new Map();
       const urls = [];
@@ -1039,10 +1049,17 @@ let animatoBootStage = "loading Three.js modules";
       });
     }
     async function saveModelPackageLocally(files,mainFile){
+      const packageFiles=asArray(files).filter(file=>file&&typeof file.slice==="function");
+      if(!mainFile||!packageFiles.includes(mainFile))throw new Error("The selected main model is missing from its save package.");
+      try{
+        if(navigator.storage?.persist)await navigator.storage.persist();
+      }catch(storageError){
+        console.info("Animato could not request persistent browser storage:",storageError);
+      }
       const db=await openAnimatoStorage();
       try{
-        const mainIndex=Math.max(0,files.indexOf(mainFile));
-        const storedFiles=await Promise.all(files.map(async file=>({
+        const mainIndex=packageFiles.indexOf(mainFile);
+        const storedFiles=await Promise.all(packageFiles.map(async file=>({
           name:file.name,
           type:file.type||"",
           lastModified:file.lastModified||Date.now(),
@@ -1137,7 +1154,7 @@ let animatoBootStage = "loading Three.js modules";
           fail(new Error("The selected file did not contain a readable 3D scene."));
           return;
         }
-        onLoad(root, Array.isArray(clips) ? clips : []);
+        onLoad(root, asArray(clips));
       };
       if (!url) { fail(new Error("The selected model file is missing from its upload package.")); return; }
 
@@ -1247,7 +1264,7 @@ let animatoBootStage = "loading Three.js modules";
           try{
             const sourceRoot=gltf.scene||gltf.scenes?.[0];
             if(!sourceRoot)throw new Error("The built-in motion source contains no scene.");
-            const clips=(gltf.animations||[]).map(clip=>{
+            const clips=asArray(gltf.animations).map(clip=>{
               const copy=clip.clone();
               copy.name=String(copy.name||"Animation").split("|").pop();
               return copy;
@@ -1284,7 +1301,7 @@ let animatoBootStage = "loading Three.js modules";
     }
 
     function handleModelPackage(fileList) {
-      const files = Array.from(fileList || []).filter(file => file && file.name && file.size >= 0);
+      const files = asArray(fileList).filter(file => file && file.name && file.size >= 0);
       if (!files.length) return;
       pendingModelFiles = files;
       pendingModelCandidates = files.filter(isSupportedModelFile);
@@ -1334,7 +1351,7 @@ let animatoBootStage = "loading Three.js modules";
         toast("Supported formats: GLB, glTF, FBX, VRM, DAE, OBJ, STL, PLY, 3MF, 3DS, USDZ and VRML.");
         return;
       }
-      const companionFiles = Array.from(packageFiles || [file]);
+      const companionFiles = asArray(packageFiles || [file]);
       const bundle = createModelAssetBundle(companionFiles, file);
       if (!bundle.modelUrl) {
         bundle.urls.forEach(url => URL.revokeObjectURL(url));
@@ -1363,7 +1380,7 @@ let animatoBootStage = "loading Three.js modules";
           scene.add(wrapper);
           uploadedModel = true;
           setCameraView("perspective");
-          importedClips = clips || [];
+          importedClips = asArray(clips);
           syncMotionLibraryAvailability();
           targetModelRoot = loaded;
           targetRestPose = captureRestPose(loaded);
@@ -1464,7 +1481,7 @@ let animatoBootStage = "loading Three.js modules";
           scene.add(wrapper);
           uploadedModel=true;
           setCameraView("perspective");
-          importedClips=(gltf.animations||[]).map(clip=>{
+          importedClips=asArray(gltf.animations).map(clip=>{
             const clean=clip.clone();
             clean.name=String(clean.name||"Animation").split("|").pop();
             return clean;
@@ -1552,9 +1569,9 @@ let animatoBootStage = "loading Three.js modules";
           "Scanning " + (index + 1) + " / " + files.length + " · " + file.name;
         const bundle = createModelAssetBundle(activePackageFiles, file);
         try {
-          const clips = await new Promise((resolve, reject) => {
+          const clips = asArray(await new Promise((resolve, reject) => {
             loadModelAsset(file, bundle, (root, animations) => resolve(animations || []), reject);
-          });
+          }));
           importedPackageAnimationFiles.add(file);
           if (clips.length) {
             const label = file.name.replace(/\.[^.]+$/, "");
@@ -1896,36 +1913,47 @@ let animatoBootStage = "loading Three.js modules";
     };
     const normalizeBoneKey = name => String(name||"")
       .toLowerCase()
+      .replace(/^(?:def|org|mch)[_.\-\s]*/,"")
+      .replace(/^bip0*1[_.:\-\s]*/,"")
       .replace(/mixamorig|armature|skeleton|rig/gi,"")
       .replace(/[_\-.]\d{2,4}$/,"")
       .replace(/[^a-z0-9]/g,"");
     const canonicalBoneKey = name => {
-      const key=normalizeBoneKey(name);
+      let raw=String(name||"").trim().toLowerCase();
+      raw=raw.replace(/^j_bip_([lr])_/,(match,side)=>side==="l"?"left_":"right_");
+      raw=raw.replace(/^j_bip_c_/,"");
+      raw=raw.replace(/^(?:def|org|mch)[_.\-\s]*/,"");
+      const key=normalizeBoneKey(raw);
       const aliases={
         pelvis:"hips",bip001pelvis:"hips",
-        leftthigh:"leftupleg",thighl:"leftupleg",leftupperleg:"leftupleg",
-        rightthigh:"rightupleg",thighr:"rightupleg",rightupperleg:"rightupleg",
-        leftcalf:"leftleg",calfl:"leftleg",leftlowerleg:"leftleg",leftshin:"leftleg",
-        rightcalf:"rightleg",calfr:"rightleg",rightlowerleg:"rightleg",rightshin:"rightleg",
-        leftupperarm:"leftarm",upperarml:"leftarm",leftarmupper:"leftarm",
-        rightupperarm:"rightarm",upperarmr:"rightarm",rightarmupper:"rightarm",
-        leftlowerarm:"leftforearm",lowerarml:"leftforearm",leftforearmtwist:"leftforearm",
-        rightlowerarm:"rightforearm",lowerarmr:"rightforearm",rightforearmtwist:"rightforearm",
-        leftclavicle:"leftshoulder",claviclel:"leftshoulder",
-        rightclavicle:"rightshoulder",clavicler:"rightshoulder",
-        upperchest:"spine2",chest:"spine2"
+        leftthigh:"leftupleg",thighl:"leftupleg",leftupperleg:"leftupleg",lupperleg:"leftupleg",
+        rightthigh:"rightupleg",thighr:"rightupleg",rightupperleg:"rightupleg",rupperleg:"rightupleg",
+        leftcalf:"leftleg",calfl:"leftleg",shinl:"leftleg",leftlowerleg:"leftleg",leftshin:"leftleg",lcalf:"leftleg",
+        rightcalf:"rightleg",calfr:"rightleg",shinr:"rightleg",rightlowerleg:"rightleg",rightshin:"rightleg",rcalf:"rightleg",
+        leftupperarm:"leftarm",upperarml:"leftarm",leftarmupper:"leftarm",lupperarm:"leftarm",
+        rightupperarm:"rightarm",upperarmr:"rightarm",rightarmupper:"rightarm",rupperarm:"rightarm",
+        leftlowerarm:"leftforearm",lowerarml:"leftforearm",forearml:"leftforearm",leftforearmtwist:"leftforearm",llowerarm:"leftforearm",
+        rightlowerarm:"rightforearm",lowerarmr:"rightforearm",forearmr:"rightforearm",rightforearmtwist:"rightforearm",rlowerarm:"rightforearm",
+        leftclavicle:"leftshoulder",claviclel:"leftshoulder",shoulderl:"leftshoulder",lshoulder:"leftshoulder",
+        rightclavicle:"rightshoulder",clavicler:"rightshoulder",shoulderr:"rightshoulder",rshoulder:"rightshoulder",
+        handl:"lefthand",lhand:"lefthand",handr:"righthand",rhand:"righthand",
+        footl:"leftfoot",lfoot:"leftfoot",footr:"rightfoot",rfoot:"rightfoot",
+        toeleft:"lefttoe",toel:"lefttoe",toeright:"righttoe",toer:"righttoe",
+        spine1:"spine",spine3:"spine2",upperchest:"spine2",chest:"spine2"
       };
       return aliases[key]||key;
     };
     function buildAutomaticBoneMappings(sourceBones,targetBones,previousMappings=[]){
-      const previous=new Map(previousMappings.map(item=>[item.sourceName,item.targetName]));
+      const sources=asArray(sourceBones);
+      const targets=asArray(targetBones);
+      const previous=new Map(asArray(previousMappings).map(item=>[item.sourceName,item.targetName]));
       const used=new Set();
-      return sourceBones.map(source=>{
+      return sources.map(source=>{
         const savedName=previous.get(source.name);
-        let target=savedName?targetBones.find(item=>item.name===savedName&&!used.has(item.name)):null;
+        let target=savedName?targets.find(item=>item.name===savedName&&!used.has(item.name)):null;
         if(!target){
           const key=canonicalBoneKey(source.name);
-          target=targetBones.find(item=>!used.has(item.name)&&canonicalBoneKey(item.name)===key);
+          target=targets.find(item=>!used.has(item.name)&&canonicalBoneKey(item.name)===key);
         }
         if(target)used.add(target.name);
         return {sourceName:source.name,targetName:target?.name||""};
@@ -2176,7 +2204,7 @@ let animatoBootStage = "loading Three.js modules";
       if(sourceName===targetName){toast("Choose two different bones.");return;}
       const clip=importedClips[Number($("#boneAnimClip")?.value||0)];
       if(!clip){toast("Choose an animation clip.");return;}
-      const tracks=clip.tracks.filter(track=>track.name.startsWith(sourceName+".")||track.name.startsWith(sourceName+"[")).map(track=>{
+      const tracks=asArray(clip.tracks).filter(track=>track.name.startsWith(sourceName+".")||track.name.startsWith(sourceName+"[")).map(track=>{
         const copy=track.clone();copy.name=targetName+track.name.slice(sourceName.length);return copy;
       });
       if(!tracks.length){toast("No transform animation tracks were found for "+sourceName+".");return;}
@@ -2200,11 +2228,11 @@ let animatoBootStage = "loading Three.js modules";
       if(!sourceRoot||!clip||!targetRoot)return null;
       const sourceBones=collectBones(sourceRoot);
       const targetBones=collectBones(targetRoot);
-      const mapping=new Map(mappings.map(item=>[item.sourceName,item.targetName]));
-      const targetByName=new Map(targetBones.map(bone=>[bone.name,bone]));
+      const mapping=new Map(asArray(mappings).map(item=>[item.sourceName,item.targetName]));
+      const targetByName=new Map(asArray(targetBones).map(bone=>[bone.name,bone]));
       const motionScale=(activeRoot?.scale?.x||1)/(sourceRoot.scale?.x||1);
       const tracks=[];
-      clip.tracks.forEach(track=>{
+      asArray(clip.tracks).forEach(track=>{
         const descriptor=getBoneTrackDescriptor(track.name,sourceBones);
         if(!descriptor)return;
         const targetBone=targetByName.get(mapping.get(descriptor.bone.name));
@@ -2278,7 +2306,7 @@ let animatoBootStage = "loading Three.js modules";
         return false;
       }
       const added=[];
-      for(const sourceClip of library.clips){
+      for(const sourceClip of asArray(library.clips)){
         const actionName=/idle|stand|rest/i.test(sourceClip.name)?"idle":/walk|stroll/i.test(sourceClip.name)?"walk":"";
         if(!actionName||getClipForAction(actionName))continue;
         const label=actionName==="idle"?"Idle":"Walk";
