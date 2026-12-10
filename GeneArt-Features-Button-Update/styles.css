@@ -5119,3 +5119,117 @@ html[data-site-theme="poison"]{background:#26320b!important}
     grid-column:auto;
   }
 }
+
+
+/* AUDIO DETAIL — balanced compact studio layout
+   Keep the player/artwork at a purposeful size instead of stretching to the
+   height of the longer information column. The full-screen viewer is retained. */
+.modal-backdrop:has(.audio-detail-page){
+  width:100vw;height:100dvh;max-height:100dvh;padding:0;overflow:hidden;
+}
+.modal-panel:has(.audio-detail-page).audio-viewer-panel{
+  width:100vw;max-width:100vw;height:100dvh;min-height:100dvh;max-height:100dvh;
+  padding:0;overflow-x:hidden;overflow-y:auto;border-radius:0;
+}
+.modal-panel.audio-viewer-panel .audio-detail-page{
+  min-height:100dvh;padding:18px clamp(16px,2.7vw,40px) 18px;box-sizing:border-box;
+}
+.modal-panel.audio-viewer-panel .audio-detail-header{
+  min-height:50px;padding:0 62px 11px 0;gap:12px;
+}
+.modal-panel.audio-viewer-panel .audio-back-link{font-size:9px}
+.modal-panel.audio-viewer-panel .audio-header-title>span{font-size:8px}
+.modal-panel.audio-viewer-panel .audio-header-title>strong{font-size:11px}
+.modal-panel.audio-viewer-panel .audio-demo-badge{font-size:8px;padding:5px 8px}
+.modal-panel.audio-viewer-panel .audio-detail-layout{
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  align-items:start;gap:clamp(14px,1.8vw,25px);
+  width:100%;max-width:1500px;margin:0 auto;padding:16px 0 18px;
+}
+.modal-panel.audio-viewer-panel .audio-player-panel{
+  align-self:start;justify-content:flex-start;min-height:0;padding:16px;border-radius:14px;
+}
+.modal-panel.audio-viewer-panel .audio-player-topline{font-size:8px}
+.modal-panel.audio-viewer-panel .audio-vinyl-scene{
+  flex:0 0 auto;width:100%;height:clamp(270px,35vh,370px);
+  min-height:270px;max-height:370px;margin:12px 0;border-radius:12px;
+}
+.modal-panel.audio-viewer-panel .audio-cover-backdrop{opacity:.43}
+.modal-panel.audio-viewer-panel .audio-vinyl-record{width:min(70%,290px);max-width:290px}
+.modal-panel.audio-viewer-panel .audio-vinyl-halo{
+  width:min(58%,220px);height:auto;aspect-ratio:1;
+}
+.modal-panel.audio-viewer-panel .audio-vinyl-caption{
+  bottom:10px;left:12px;right:12px;font-size:7px;
+}
+.modal-panel.audio-viewer-panel .audio-player-track-line>div>strong{font-size:15px}
+.modal-panel.audio-viewer-panel .audio-waveform{height:30px;margin:9px 0 7px}
+.modal-panel.audio-viewer-panel .audio-play-button{min-height:40px;padding:0 14px;font-size:9px}
+.modal-panel.audio-viewer-panel .audio-player-status,
+.modal-panel.audio-viewer-panel .audio-player-note{font-size:8px}
+.modal-panel.audio-viewer-panel .audio-information-panel{
+  align-self:start;justify-content:flex-start;min-height:0;padding:16px 18px;border-radius:14px;
+}
+.modal-panel.audio-viewer-panel .audio-information-panel h2{
+  margin:8px 0 6px;font-size:clamp(22px,2.1vw,30px);
+}
+.modal-panel.audio-viewer-panel .audio-description{font-size:12px;line-height:1.6}
+.modal-panel.audio-viewer-panel .audio-info-tags{gap:5px;margin:9px 0}
+.modal-panel.audio-viewer-panel .audio-info-tags span{padding:4px 6px;font-size:8px}
+.modal-panel.audio-viewer-panel .audio-metadata-grid{gap:6px;margin-top:9px}
+.modal-panel.audio-viewer-panel .audio-metadata-grid>div{gap:4px;padding:8px 9px}
+.modal-panel.audio-viewer-panel .audio-metadata-grid small,
+.modal-panel.audio-viewer-panel .audio-attribution-row small{font-size:8px}
+.modal-panel.audio-viewer-panel .audio-metadata-grid strong,
+.modal-panel.audio-viewer-panel .audio-attribution-row strong{font-size:11px}
+.modal-panel.audio-viewer-panel .audio-attribution-panel{margin-top:9px;padding:0 9px}
+.modal-panel.audio-viewer-panel .audio-attribution-row{padding:8px 0}
+.modal-panel.audio-viewer-panel .audio-download-panel{margin-top:9px;padding:10px}
+.modal-panel.audio-viewer-panel .audio-download-heading{margin-bottom:7px}
+.modal-panel.audio-viewer-panel .audio-download-controls select,
+.modal-panel.audio-viewer-panel .audio-download-controls button{
+  min-height:38px;height:38px;font-size:9px;
+}
+.modal-panel.audio-viewer-panel .audio-download-note{font-size:8px;margin-top:6px}
+.modal-panel.audio-viewer-panel .audio-save-row{margin-top:9px}
+.modal-panel.audio-viewer-panel .audio-save-button{min-height:34px;padding:7px 9px;font-size:8px}
+.modal-panel.audio-viewer-panel .audio-detail-footer{
+  max-width:1500px;margin:0 auto;padding-top:9px;font-size:8px;
+}
+@media(max-width:900px){
+  .modal-panel.audio-viewer-panel .audio-detail-layout{
+    grid-template-columns:minmax(0,1fr);max-width:760px;gap:13px;
+  }
+  .modal-panel.audio-viewer-panel .audio-player-panel,
+  .modal-panel.audio-viewer-panel .audio-information-panel{width:100%;box-sizing:border-box}
+  .modal-panel.audio-viewer-panel .audio-vinyl-scene{
+    height:clamp(250px,38vh,330px);min-height:250px;max-height:330px;
+  }
+}
+@media(max-width:560px){
+  .modal-panel:has(.audio-detail-page).audio-viewer-panel{
+    width:100vw;height:100dvh;max-height:100dvh;
+  }
+  .modal-panel.audio-viewer-panel .audio-detail-page{padding:12px 11px 14px}
+  .modal-panel.audio-viewer-panel .audio-detail-header{
+    min-height:46px;padding:0 44px 10px 0;gap:7px;
+  }
+  .modal-panel.audio-viewer-panel .audio-back-link{font-size:8px}
+  .modal-panel.audio-viewer-panel .audio-header-title>span{font-size:7px}
+  .modal-panel.audio-viewer-panel .audio-header-title>strong{font-size:9px}
+  .modal-panel.audio-viewer-panel .audio-demo-badge{font-size:7px;padding:4px 6px}
+  .modal-panel.audio-viewer-panel .audio-detail-layout{padding:11px 0 13px;gap:11px}
+  .modal-panel.audio-viewer-panel .audio-player-panel,
+  .modal-panel.audio-viewer-panel .audio-information-panel{
+    padding:12px;border-radius:12px;
+  }
+  .modal-panel.audio-viewer-panel .audio-vinyl-scene{
+    height:clamp(220px,34vh,280px);min-height:220px;max-height:280px;margin:9px 0;
+  }
+  .modal-panel.audio-viewer-panel .audio-vinyl-record{width:min(72%,220px)}
+  .modal-panel.audio-viewer-panel .audio-information-panel h2{font-size:23px}
+  .modal-panel.audio-viewer-panel .audio-description{font-size:11px}
+  .modal-panel.audio-viewer-panel .audio-metadata-grid strong,
+  .modal-panel.audio-viewer-panel .audio-attribution-row strong{font-size:10px}
+  .modal-panel.audio-viewer-panel .audio-detail-footer{font-size:7px;flex-wrap:wrap}
+}
