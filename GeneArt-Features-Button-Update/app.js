@@ -85,7 +85,7 @@ const ASSETS = [
   },
   {
     id: 'waveform-atmosphere', name: 'Waveform Atmosphere', category: 'Audio', type: 'audio', price: 'Paid',
-    image: 'assets/previews/waveform-sound.svg',
+    image: 'assets/audio-previews/ambient-soundscape.svg',
     description: 'Sample sound-effects and ambience listing. This preview demonstrates how GeneArt will present an audio asset before its real preview and download files are added.',
     format: 'WAV · MP3 · FLAC (example)', fileSize: 'Demo preview · real files to be added', compatibility: 'General audio applications',
     audioType: 'Ambient Soundscape', duration: '00:32', sampleRate: '48 kHz · Stereo',
@@ -120,7 +120,7 @@ const ASSETS = [
   },
   {
     id: 'music-atmosphere', name: 'Digital Atmosphere — Music', category: 'Audio', type: 'audio', price: 'Paid',
-    image: 'assets/previews/waveform-sound.svg',
+    image: 'assets/audio-previews/cinematic-ambient-music.svg',
     description: 'Sample music listing. This preview demonstrates the GeneArt music player, metadata, attribution and format selector before the real track and downloads are uploaded.',
     format: 'WAV · MP3 · FLAC (example)', fileSize: 'Demo preview · real files to be added', compatibility: 'General audio applications',
     audioType: 'Cinematic Ambient Music', duration: '02:18', sampleRate: '48 kHz · Stereo',
