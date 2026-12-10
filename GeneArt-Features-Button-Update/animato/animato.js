@@ -1400,6 +1400,11 @@ let animatoBootStage = "loading Three.js modules";
           '<div class="property-summary-card"><strong>Retargeting note</strong><p>Matching tracks are copied by mapped bone names. Different rest poses, proportions and skeleton conventions can need manual correction after preview.</p></div></section>'
       };
       propertyHost.innerHTML=inspector[mode]||"";
+      const activeClipIndex=importedClips.indexOf(activeAnimationClip);
+      if(activeClipIndex>=0){
+        if($("#importedClipSelect"))$("#importedClipSelect").value=String(activeClipIndex);
+        if($("#editorClipSelect"))$("#editorClipSelect").value=String(activeClipIndex);
+      }
       if(mode==="transfer")renderTransferMappings();
       if(mode==="live"){
         if(cameraCapture.recording)setCaptureStatus("Recording body motion","Move through the action smoothly. Select Finish capture to create an animation clip.","RECORDING");
