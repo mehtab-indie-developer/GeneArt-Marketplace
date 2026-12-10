@@ -1,25 +1,15 @@
 'use strict';
 
-const CACHE_NAME = 'geneart-animato-shell-v11';
+const CACHE_NAME = 'geneart-animato-shell-v12';
 const ENGINE_CACHE = CACHE_NAME + '-engines';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './animato-icon.svg',
-  './animato.css?v=20261210-animato-stability-01',
-  './animato.js?v=20261210-animato-stability-01',
-  './pwa.js?v=20261210-animato-stability-01',
-  '../assets/features/cards/animato.webp',
-  '../assets/3dmodel/scene.gltf',
-  '../assets/3dmodel/scene.bin',
-  '../assets/3dmodel/Boots_baseColor.jpeg',
-  '../assets/3dmodel/Hair_baseColor.jpeg',
-  '../assets/3dmodel/Implants_baseColor.jpeg',
-  '../assets/3dmodel/Pants_baseColor.jpeg',
-  '../assets/3dmodel/Pouch_baseColor.jpeg',
-  '../assets/3dmodel/Switer_baseColor.jpeg',
-  '../assets/3dmodel/VioletBody_baseColor.jpeg'
+  './animato.css?v=20261210-animato-fast-start-02',
+  './animato.js?v=20261210-animato-fast-start-02',
+  './pwa.js?v=20261210-animato-fast-start-02'
 ];
 
 self.addEventListener('install', event => {
