@@ -721,54 +721,57 @@ function openModal(content) {
 function restoreHomeScroll() {
   const html = document.documentElement;
   const body = document.body;
+  const backdrop = $('#modalBackdrop');
+  const panel = $('.modal-panel');
 
-  body.classList.remove('modal-open');
-  body.style.removeProperty('overflow');
-  body.style.removeProperty('overflow-y');
-  body.style.removeProperty('position');
-  body.style.removeProperty('top');
-  body.style.removeProperty('width');
-  html.style.removeProperty('overflow');
-  html.style.removeProperty('overflow-y');
-  html.style.removeProperty('position');
-  html.style.removeProperty('top');
+  // Fully release every page-level lock left by any asset viewer.
+  body.classList.remove('modal-open', 'about-open');
+  html.classList.remove('modal-open', 'audio-viewer-open');
+  body.style.overflow = 'auto';
+  body.style.overflowY = 'auto';
+  body.style.position = '';
+  body.style.top = '';
+  body.style.height = '';
+  body.style.touchAction = '';
+  html.style.overflow = 'auto';
+  html.style.overflowY = 'auto';
+  html.style.position = '';
+  html.style.top = '';
+  html.style.height = '';
+  html.style.touchAction = '';
+  if (panel) {
+    panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel');
+    panel.style.removeProperty('position');
+    panel.style.removeProperty('overflow');
+    panel.style.removeProperty('max-height');
+  }
+  if (backdrop) {
+    backdrop.hidden = true;
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.style.removeProperty('display');
+    backdrop.style.removeProperty('overflow');
+    backdrop.style.removeProperty('position');
+  }
 
-  // Remove any stale modal scroll lock and return to the top immediately.
-  const previousScrollBehavior = html.style.scrollBehavior;
-  html.style.scrollBehavior = 'auto';
-  const goHome = () => {
-    if (window.location.hash !== '#top') {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search + '#top');
-    }
-    if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
-    body.scrollTop = 0;
-    html.scrollTop = 0;
-    window.scrollTo(0, 0);
-  };
-  goHome();
-  window.requestAnimationFrame(() => {
-    goHome();
-    html.style.scrollBehavior = previousScrollBehavior;
-  });
+  // Do not force the homepage to the top; unlock scrolling at its current position.
+  const scrolling = document.scrollingElement || html;
+  scrolling.style.overflowY = 'auto';
+  scrolling.style.overflow = 'auto';
+  window.dispatchEvent(new Event('resize'));
 }
 function closeModal() {
   const backdrop = $('#modalBackdrop');
   if (!backdrop) return;
-  const returnToHome = !!($('.modal-panel.ga-model-modal-panel, .modal-panel.material-viewer-panel, .modal-panel.features-modal-panel') || $('[data-ga-object-close]'));
-
-  // Hide the overlay before releasing the page scroll lock.
   backdrop.hidden = true;
   backdrop.setAttribute('aria-hidden', 'true');
   $('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item => {
     item.classList.remove('is-loading');
     item.removeAttribute('aria-busy');
   });
-
   const panel = $('.modal-panel');
   if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel');
-
-  // Every modal X/back-to-home control returns to the homepage. Always clear
-  // both document and body scroll locks so one viewer cannot freeze the page.
+  const contentHost = $('#modalContent');
+  if (contentHost) contentHost.replaceChildren();
   restoreHomeScroll();
   const home = $('#top') || document.querySelector('.site-header');
   if (home) home.focus?.({ preventScroll: true });
