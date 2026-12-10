@@ -850,7 +850,9 @@ let animatoBootStage = "loading Three.js modules";
       if(dropzone)dropzone.hidden=hasCharacter;
       if(modelCurrent)modelCurrent.hidden=!hasCharacter;
       if(emptyState)emptyState.hidden=hasCharacter;
-      if(remove)remove.textContent=hasUploadedCharacter?"Remove & Add New":"Remove Demo";
+      if(remove)remove.textContent=hasUploadedCharacter?"Replace Character":"Remove Demo";
+      const clearButton=$("#clearModelButton");
+      if(clearButton)clearButton.hidden=!hasUploadedCharacter;
       if(!hasCharacter){
         const workspaceStatus=$("#workspaceStatus");
         if(workspaceStatus)workspaceStatus.textContent="Waiting for character upload";
@@ -2298,6 +2300,11 @@ let animatoBootStage = "loading Three.js modules";
       startImportedClip(preview.clip,preview.actionName);
       $("#modelState").textContent="Character uploaded · "+collectBones(targetModelRoot).length+" bones · "+importedClips.length+" clips";
       $("#workspaceStatus").textContent="Animato motions retargeted · "+matched+" bones matched · "+added.map(item=>item.actionName).join(" + ");
+      const summary=$("#modelSummary");
+      if(summary)summary.textContent=collectBones(targetModelRoot).length+" bones · "+importedClips.length+" available animation clips";
+      const clipCount=$("#clipCount");
+      if(clipCount)clipCount.textContent=importedClips.length+" CLIPS";
+      syncCharacterImportUI();
       viewportToast("Animato motion library applied · Idle and Walk are ready.");
       return true;
     }
@@ -3312,9 +3319,10 @@ let animatoBootStage = "loading Three.js modules";
     });
     $("#modelInput").addEventListener("click", () => { $("#modelInput").value = ""; });
     $("#removeModelButton").addEventListener("click", () => {
-      removeActiveCharacter();
-      $("#modelInput").click();
+      if(uploadedModel)$("#modelInput").click();
+      else removeActiveCharacter();
     });
+    $("#clearModelButton")?.addEventListener("click", removeActiveCharacter);
     $("#viewportImportButton").addEventListener("click", () => $("#modelInput").click());
     syncCharacterImportUI();
     syncMotionLibraryAvailability();
