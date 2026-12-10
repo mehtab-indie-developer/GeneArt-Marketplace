@@ -1470,6 +1470,12 @@ function showAudioAsset(asset) {
     return '<i style="--audio-bar-height:' + height + '%"></i>';
   }).join('');
   const tags = (asset.tags || []).map(tag => '<span>#' + escapeHTML(tag) + '</span>').join('');
+  const vinylPalette = [42, 188, 265, 156, 210, 330, 18];
+  const vinylSeed = String(asset.id || asset.name || 'audio').split('').reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const vinylHue = vinylPalette[vinylSeed % vinylPalette.length];
+  const vinylParticles = Array.from({ length: 22 }, (_, index) =>
+    '<i class="audio-vinyl-particle" style="--particle-index:' + index + ';--particle-delay:' + ((index % 7) * -0.43) + 's"></i>'
+  ).join('');
 
   openModal(
     '<div class="audio-detail-page">' +
@@ -1481,8 +1487,8 @@ function showAudioAsset(asset) {
       '<div class="audio-detail-layout">' +
         '<section class="audio-player-panel" aria-label="Audio player preview">' +
           '<div class="audio-player-topline"><span><i></i> GENEART PLAYER / 001</span><span>' + escapeHTML(asset.duration || '00:00') + '</span></div>' +
-          '<div class="audio-vinyl-scene" aria-label="Gold vinyl record player">' +
-            '<div class="audio-vinyl-halo"></div>' +
+          '<div class="audio-vinyl-scene" style="--vinyl-hue:' + vinylHue + '" aria-label="Animated vinyl record player">' +
+            '<div class="audio-vinyl-halo"></div>' + vinylParticles +
             '<div class="audio-vinyl-record">' +
               '<div class="audio-vinyl-grooves"></div>' +
               '<div class="audio-vinyl-label"><span>GENEART</span><small>' + escapeHTML(subcategory.toUpperCase()) + '</small><i></i></div>' +
