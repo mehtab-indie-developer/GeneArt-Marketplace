@@ -2038,7 +2038,6 @@ let animatoBootStage = "loading Three.js modules";
     function bindAnimationClipsToBones(clips, root) {
       const bones = collectBones(root);
       const summary = {clips:[], totalTracks:0, boundTracks:0, bones:bones.length};
-      const boneNameByTrack = new Set();
       for (const clip of asArray(clips)) {
         if (!clip || !Array.isArray(clip.tracks)) continue;
         let clipBound = 0;
