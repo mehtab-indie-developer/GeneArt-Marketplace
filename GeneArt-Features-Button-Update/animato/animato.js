@@ -1388,7 +1388,7 @@ let animatoBootStage = "loading Three.js modules";
             console.error("Animato imported animation preview failed:", playError);
           }
           if (!importedClips.length) {
-            viewportToast("Model loaded. This file has no embedded animation clips. Use Retarget & Transfer or import an animated FBX.");
+            viewportToast("No clips are embedded. Animato is applying its built-in Idle and Walk motions to this rig.");
           } else {
             viewportToast("Character loaded. Choose a matching motion clip or select an embedded clip below the library.");
           }
