@@ -765,7 +765,7 @@ function closeModal() {
   });
 
   const panel = $('.modal-panel');
-  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel');
+  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel');
 
   // Every modal X/back-to-home control returns to the homepage. Always clear
   // both document and body scroll locks so one viewer cannot freeze the page.
@@ -2291,7 +2291,7 @@ function resetHomeAfterReturn() {
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
   }
-  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel');
+  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel');
   const contentHost = $('#modalContent');
   if (contentHost) contentHost.replaceChildren();
   const aboutOverlay = $('#aboutOverlay');
@@ -2331,7 +2331,7 @@ window.addEventListener('pageshow', event => {
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
   }
-  if (panel) panel.classList.remove('features-modal-panel');
+  if (panel) panel.classList.remove('features-modal-panel', 'audio-viewer-panel');
   const contentHost = $('#modalContent');
   if (contentHost) contentHost.replaceChildren();
   document.body.classList.remove('modal-open');
