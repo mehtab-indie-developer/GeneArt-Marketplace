@@ -1067,6 +1067,7 @@ let animatoBootStage = "loading Three.js modules";
           activeRoot=wrapper;
           scene.add(wrapper);
           uploadedModel=true;
+          setCameraView("perspective");
           importedClips=(gltf.animations||[]).map(clip=>{
             const clean=clip.clone();
             clean.name=String(clean.name||"Animation").split("|").pop();
@@ -1093,7 +1094,6 @@ let animatoBootStage = "loading Three.js modules";
             playbackIssue = playError?.message || String(playError);
             console.error("Animato starter animation preview failed:", playError);
           }
-          setCameraView("perspective");
           if($("#workspaceStatus"))$("#workspaceStatus").textContent=playbackIssue
             ? "Character upright · playback issue: "+playbackIssue
             : "CyberStyle ready · "+wrapper.userData.animatoUpAxis+" · "+collectBones(loaded).length+" bones · Walk + Idle";
