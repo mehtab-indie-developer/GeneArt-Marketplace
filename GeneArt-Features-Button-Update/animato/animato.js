@@ -811,7 +811,7 @@ let animatoBootStage = "loading Three.js modules";
     }
 
     function normalizeImportedRoot(root) {
-      root.traverse((child) => {
+      root.traverse(child => {
         if (child.isMesh) {
           child.castShadow = true;
           child.receiveShadow = true;
@@ -821,22 +821,45 @@ let animatoBootStage = "loading Three.js modules";
           }
         }
       });
+
       const wrapper = new THREE.Group();
       wrapper.name = "Imported Character";
       wrapper.add(root);
-      // The bundled glTF scene graph already converts its character to Y-up.
-      // Do not rotate the wrapper a second time: that lays the character sideways.
+
+      // Detect the model's up-axis from transformed geometry bounds, rather than
+      // blindly applying a second rotation to every GLB/FBX.
+      const candidates = [
+        { x: 0, z: 0, label: "Y-up" },
+        { x: Math.PI / 2, z: 0, label: "Z-up (+90° X)" },
+        { x: -Math.PI / 2, z: 0, label: "Z-up (-90° X)" },
+        { x: 0, z: Math.PI / 2, label: "X-up (+90° Z)" },
+        { x: 0, z: -Math.PI / 2, label: "X-up (-90° Z)" }
+      ];
+      let best = null;
+      for (const candidate of candidates) {
+        wrapper.rotation.set(candidate.x, 0, candidate.z);
+        wrapper.updateMatrixWorld(true);
+        const bounds = new THREE.Box3().setFromObject(wrapper);
+        const size = bounds.getSize(new THREE.Vector3());
+        if (![size.x, size.y, size.z].every(Number.isFinite) || size.length() < 0.001) continue;
+        const score = size.y / Math.max(size.x, size.z, 0.001);
+        if (!best || score > best.score) best = { ...candidate, score };
+      }
+      if (!best) throw new Error("The selected model has no readable 3D geometry.");
+
+      wrapper.rotation.set(best.x, 0, best.z);
       wrapper.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(wrapper);
-      const size = new THREE.Vector3();
-      box.getSize(size);
-      if (!size.y || !Number.isFinite(size.y)) throw new Error("The selected model has no readable upright 3D geometry.");
+      const bounds = new THREE.Box3().setFromObject(wrapper);
+      const size = bounds.getSize(new THREE.Vector3());
+      if (!Number.isFinite(size.y) || size.y < 0.001) throw new Error("Could not determine the character's upright axis.");
+
       wrapper.scale.setScalar(Math.min(3.2, Math.max(0.2, 2.75 / size.y)));
       wrapper.updateMatrixWorld(true);
-      const scaledBox = new THREE.Box3().setFromObject(wrapper);
-      const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
-      wrapper.position.set(-scaledCenter.x,-scaledBox.min.y,-scaledCenter.z);
+      const scaledBounds = new THREE.Box3().setFromObject(wrapper);
+      const center = scaledBounds.getCenter(new THREE.Vector3());
+      wrapper.position.set(-center.x, -scaledBounds.min.y, -center.z);
       wrapper.updateMatrixWorld(true);
+      wrapper.userData.animatoUpAxis = best.label;
       return wrapper;
     }
 
@@ -960,6 +983,7 @@ let animatoBootStage = "loading Three.js modules";
           activeRoot = wrapper;
           scene.add(wrapper);
           uploadedModel = true;
+          setCameraView("perspective");
           importedClips = clips || [];
           syncMotionLibraryAvailability();
           refreshSkeletonOverlay();
@@ -1036,6 +1060,7 @@ let animatoBootStage = "loading Three.js modules";
           activeRoot=wrapper;
           scene.add(wrapper);
           uploadedModel=true;
+          setCameraView("perspective");
           importedClips=(gltf.animations||[]).map(clip=>{
             const clean=clip.clone();
             clean.name=String(clean.name||"Animation").split("|").pop();
@@ -1054,7 +1079,7 @@ let animatoBootStage = "loading Three.js modules";
           $("#modelState").textContent="Built-in rig · "+collectBones(loaded).length+" bones · "+importedClips.length+" clips";
           $("#workspaceStatus").textContent="CyberStyle ready · "+collectBones(loaded).length+" bones · "+importedClips.length+" clips";
           if($("#starterModelCredit"))$("#starterModelCredit").hidden=false;
-          refreshSkeletonOverlay();
+          try { refreshSkeletonOverlay(); } catch (overlayError) { console.warn("Animato skeleton overlay unavailable:", overlayError); }
           playDefaultImportedClip();
           setCameraView("perspective");
           if($("#workspaceStatus"))$("#workspaceStatus").textContent="CyberStyle ready · upright full-body view · "+collectBones(loaded).length+" bones · Walk + Idle";
