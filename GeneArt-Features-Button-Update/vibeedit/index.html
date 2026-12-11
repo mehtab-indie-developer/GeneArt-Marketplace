@@ -3,29 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090d17">
-<meta name="description" content="VibeEdit by GeneArt — free multi-track video editing, local projects and offline-ready creator templates.">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="VibeEdit by GeneArt — a free, local-first video editing studio.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VibeEdit">
-<title>VibeEdit Studio — GeneArt</title>
+<title>VibeEdit Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="vibeedit.css?v=4">
-<script src="vibeedit.js?v=4" defer></script>
+<link rel="stylesheet" href="vibeedit.css?v=5">
+<script src="vibeedit.js?v=5" defer></script>
 </head>
 <body>
 <div class="app-shell" id="editorApp" hidden>
 <header class="topbar">
- <a class="brand" href="../index.html" aria-label="Back to GeneArt"><span class="brand-mark">V</span><span><strong>VIBEEDIT</strong><small>BY GENEART</small></span></a>
+ <a class="brand" href="../index.html" aria-label="Back to GeneArt"><span class="brand-wordmark">VibeEdit</span><span class="brand-byline">BY GENEART</span></a>
  <div class="project-title-wrap"><span class="live-dot"></span><input id="projectName" class="project-name" value="Untitled project" maxlength="60" aria-label="Project name"><span class="offline-indicator" id="offlineStatus">OFFLINE READY</span></div>
  <div class="top-actions">
-  <button class="button button-quiet" id="installButton" type="button" hidden>Install app ↓</button>
-  <button class="button button-quiet" id="newProjectButton" type="button">New</button>
-  <button class="button button-quiet" id="saveProjectButton" type="button">Save</button>
-  <button class="button button-quiet" id="openProjectButton" type="button">Projects</button>
-  <button class="button button-primary" id="exportButton" type="button" disabled>Export ↗</button>
+  <button class="button button-subtle" id="openTemplateBrowserButton" type="button"><span class="button-icon">▦</span> Templates</button>
+  <button class="button button-subtle" id="newProjectButton" type="button">New</button>
+  <button class="button button-subtle" id="saveProjectButton" type="button">Save</button>
+  <button class="button button-subtle" id="openProjectButton" type="button">Projects</button>
+  <button class="button button-subtle theme-button" id="themeToggleButton" type="button" aria-label="Switch colour theme">☼ Light</button>
+  <button class="button button-primary" id="exportButton" type="button" disabled>Export video ↗</button>
  </div>
+ <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open editor panels">☰</button>
 </header>
 
 <nav class="mobile-toolbar" aria-label="Editor panels">
@@ -36,103 +37,137 @@
 
 <main class="editor-layout">
  <aside class="panel media-panel" id="mediaPanel">
-  <div class="panel-heading"><div><span class="eyebrow">01 / PROJECT</span><h2>Media library</h2></div><span class="panel-count" id="mediaCount">00</span></div>
-  <label class="upload-card" id="uploadCard" for="mediaInput"><span class="upload-icon">＋</span><strong>Import media</strong><small>Video · photo · audio</small><input id="mediaInput" type="file" accept="video/*,audio/*,image/*" multiple></label>
-  <div class="media-actions"><button id="addTitleButton" class="small-action" type="button">＋ Title</button><button id="addColorButton" class="small-action" type="button">＋ Color card</button></div>
-  <div class="section-label">IMPORTED FILES</div>
-  <div class="media-list" id="mediaList"><div class="empty-media"><span>▧</span><strong>Your library is empty</strong><small>Import files from your device.</small></div></div>
-  <div class="section-label templates-label">FREE CREATOR TEMPLATES</div>
-  <div class="template-list">
-   <button class="template-card" type="button" data-template="cinematic"><span class="template-art cinematic-art">FILM</span><span><strong>Cinematic trailer</strong><small>16:9 · dramatic titles</small></span></button>
-   <button class="template-card" type="button" data-template="social"><span class="template-art social-art">REEL</span><span><strong>Social reel</strong><small>9:16 · vertical creator</small></span></button>
-   <button class="template-card" type="button" data-template="product"><span class="template-art product-art">SHOP</span><span><strong>Product showcase</strong><small>1:1 · promo style</small></span></button>
-   <button class="template-card" type="button" data-template="tutorial"><span class="template-art tutorial-art">HOW TO</span><span><strong>Tutorial</strong><small>16:9 · clear captions</small></span></button>
-   <button class="template-card" type="button" data-template="podcast"><span class="template-art podcast-art">CAST</span><span><strong>Podcast clip</strong><small>9:16 · speaker captions</small></span></button>
-   <button class="template-card" type="button" data-template="travel"><span class="template-art travel-art">TRAVEL</span><span><strong>Travel diary</strong><small>16:9 · memories</small></span></button>
-  </div>
-  <div class="panel-note"><span>i</span><p>Projects and imported files are saved on this device. Keep a copy of your original media files.</p></div>
+  <div class="panel-heading"><div><span class="eyebrow">01 · ASSETS</span><h2>Media library</h2></div><span class="panel-count" id="mediaCount">00</span></div>
+  <label class="upload-card" id="uploadCard" for="mediaInput"><span class="upload-icon">＋</span><strong>Import media</strong><small>Drop files here or browse your device</small><span class="upload-formats">VIDEO · IMAGE · AUDIO</span><input id="mediaInput" type="file" accept="video/*,audio/*,image/*" multiple></label>
+  <div class="media-actions"><button id="addTitleButton" class="small-action" type="button">＋ Add text</button><button id="addImageOverlayButton" class="small-action" type="button">＋ Add image</button></div>
+  <input id="imageInput" type="file" accept="image/*" hidden>
+  <div class="library-heading"><strong>Project files</strong><span>DRAG TO TIMELINE</span></div>
+  <div class="media-list" id="mediaList"><div class="empty-media"><span>▧</span><strong>Your library is empty</strong><small>Import a video, image or audio file to begin.</small></div></div>
+  <div class="panel-note"><span>i</span><p>Your original media stays on this device. Drag any file from here onto a timeline track to place it exactly.</p></div>
  </aside>
 
  <section class="center-workspace">
   <div class="preview-toolbar">
-   <div><span class="eyebrow">02 / MONITOR</span><strong>Program preview</strong></div>
+   <div class="preview-title"><span class="eyebrow">02 · CANVAS</span><strong>Preview monitor</strong><small id="platformHint">Choose a platform to set the recommended canvas format.</small></div>
    <div class="preview-settings">
     <label>FORMAT<select id="aspectRatio"><option value="landscape">16:9</option><option value="portrait">9:16</option><option value="square">1:1</option><option value="classic">4:3</option></select></label>
-    <label>PREVIEW<select id="previewQuality"><option value="720">720p</option><option value="540" selected>540p</option><option value="360">360p · Mobile</option></select></label>
-    <label>EXPORT<select id="exportQuality"><option value="720" selected>720p</option><option value="1080">1080p</option><option value="2160">4K · desktop</option></select></label>
+    <label>PREVIEW<select id="previewQuality"><option value="720">720p</option><option value="540" selected>540p</option><option value="360">360p</option></select></label>
+    <label>EXPORT<select id="exportQuality"><option value="720" selected>720p</option><option value="1080">1080p</option><option value="2160">4K</option></select></label>
    </div>
   </div>
+
+  <div class="platform-strip" aria-label="Recommended platform formats">
+   <span class="platform-strip-label">QUICK FORMAT</span>
+   <button type="button" class="platform-preset active" data-platform="youtube">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 8.5 16 12l-6 3.5z" fill="var(--icon-cutout)"/></svg><span><b>YouTube</b><small>16:9 video</small></span>
+   </button>
+   <button type="button" class="platform-preset" data-platform="shorts">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5 16 12l-6 3.5z" fill="currentColor"/></svg><span><b>Shorts</b><small>9:16 vertical</small></span>
+   </button>
+   <button type="button" class="platform-preset" data-platform="instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/></svg><span><b>Instagram</b><small>Reel · 9:16</small></span>
+   </button>
+   <button type="button" class="platform-preset" data-platform="tiktok">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2h3c.2 2.7 1.6 4.4 4 5v3.2a9 9 0 0 1-4-1.5v7.1a6.3 6.3 0 1 1-6.2-6.3c.5 0 1 .1 1.4.2V13a3.2 3.2 0 1 0 1.8 2.9z" fill="currentColor"/></svg><span><b>TikTok</b><small>9:16 vertical</small></span>
+   </button>
+   <button type="button" class="platform-preset" data-platform="feed">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8v8H8z" fill="currentColor"/></svg><span><b>Square</b><small>1:1 post</small></span>
+   </button>
+  </div>
+
   <div class="preview-stage-wrap" id="previewStageWrap">
    <div class="preview-stage ratio-landscape" id="previewStage">
     <canvas id="previewCanvas" width="960" height="540"></canvas>
-    <div class="preview-empty" id="previewEmpty"><span>▶</span><strong>Make something worth watching.</strong><small>Import media or choose a free template.</small></div>
+    <div class="preview-selection" id="previewSelection" hidden><i></i><i></i><i></i><i></i><span>DRAG TO POSITION</span></div>
+    <div class="preview-empty" id="previewEmpty"><span>＋</span><strong>Your edit starts here</strong><small>Import media or open a template to begin.</small></div>
    </div>
   </div>
+
   <div class="transport-bar">
    <div class="transport-left"><button class="transport-button primary" id="playButton" type="button" disabled aria-label="Play">▶</button><button class="transport-button" id="stopButton" type="button" disabled aria-label="Stop">■</button><span class="timecode" id="timeReadout">00:00:00.0 / 00:00:00.0</span></div>
-   <div class="transport-center" id="previewMessage">READY · IMPORT MEDIA OR CHOOSE A TEMPLATE</div>
+   <div class="transport-center" id="previewMessage">READY · IMPORT MEDIA OR OPEN A TEMPLATE</div>
    <div class="transport-right"><label>MASTER <input id="masterVolume" type="range" min="0" max="100" value="100"></label><button class="transport-button" id="fullscreenButton" type="button" title="Fullscreen">⛶</button></div>
   </div>
 
   <section class="timeline-panel" id="timelinePanel">
-   <div class="timeline-heading"><div><span class="eyebrow">03 / EDIT SUITE</span><strong>Multi-track timeline</strong></div><div class="timeline-actions"><button class="small-action" id="splitButton" type="button" disabled>Split</button><button class="small-action" id="duplicateButton" type="button" disabled>Duplicate</button><button class="small-action danger" id="deleteButton" type="button" disabled>Delete</button><label class="zoom-control">ZOOM<input id="timelineZoom" type="range" min="2" max="18" value="8"></label></div></div>
+   <div class="timeline-heading"><div><span class="eyebrow">03 · EDIT</span><strong>Timeline</strong><small>Drag clips to arrange · select a clip to edit</small></div><div class="timeline-actions"><button class="small-action" id="splitButton" type="button" disabled>Split</button><button class="small-action" id="duplicateButton" type="button" disabled>Duplicate</button><button class="small-action danger" id="deleteButton" type="button" disabled>Delete</button><label class="zoom-control">ZOOM<input id="timelineZoom" type="range" min="2" max="18" value="8"></label></div></div>
    <div class="timeline-scroll" id="timelineScroll">
     <div class="ruler-row"><div class="track-label ruler-label">TIME</div><div class="ruler" id="ruler"><span>00:00</span></div></div>
     <div class="track-row"><div class="track-label"><b>V1</b><span>VIDEO</span><button type="button" data-add-track="video" aria-label="Add video">＋</button></div><div class="track-lane" data-track-lane="video"></div></div>
-    <div class="track-row"><div class="track-label"><b>V2</b><span>OVERLAY</span><button type="button" data-add-track="overlay" aria-label="Add overlay">＋</button></div><div class="track-lane" data-track-lane="overlay"></div></div>
+    <div class="track-row"><div class="track-label"><b>V2</b><span>IMAGE / OVERLAY</span><button type="button" data-add-track="overlay" aria-label="Add overlay">＋</button></div><div class="track-lane" data-track-lane="overlay"></div></div>
     <div class="track-row"><div class="track-label"><b>T</b><span>TEXT</span><button type="button" data-add-track="text" aria-label="Add text">＋</button></div><div class="track-lane" data-track-lane="text"></div></div>
     <div class="track-row"><div class="track-label"><b>A1</b><span>AUDIO</span><button type="button" data-add-track="audio" aria-label="Add audio">＋</button></div><div class="track-lane" data-track-lane="audio"></div></div>
     <div class="timeline-playhead" id="timelinePlayhead"></div>
    </div>
-   <div class="timeline-foot"><span id="timelineStatus">4 TRACKS · SELECT OR DRAG CLIPS</span><span id="timelineDuration">00:00 TOTAL</span></div>
+   <div class="timeline-foot"><span id="timelineStatus">4 TRACKS · DRAG MEDIA TO A TRACK</span><span id="timelineDuration">00:00 TOTAL</span></div>
   </section>
  </section>
 
  <aside class="panel inspector-panel" id="inspectorPanel">
-  <div class="panel-heading"><div><span class="eyebrow">04 / CONTROLS</span><h2>Inspector</h2></div><span class="inspector-mark">✦</span></div>
-  <div id="inspectorContent"><div class="inspector-empty"><span>◇</span><strong>No clip selected</strong><small>Select a timeline clip to edit its properties.</small></div></div>
+  <div class="panel-heading"><div><span class="eyebrow">04 · PROPERTIES</span><h2>Inspector</h2></div><span class="inspector-mark">EDIT</span></div>
+  <div id="inspectorContent"><div class="inspector-empty"><span>◇</span><strong>Select a clip</strong><small>Choose an image, video or text clip to adjust its style and position.</small></div></div>
   <section class="inspector-section project-settings">
-   <div class="section-title"><strong>Canvas & background</strong><span>SEQUENCE</span></div>
-   <label class="field-label">Background type<select id="backgroundMode"><option value="color">Solid colour</option><option value="media">Use imported photo/video</option></select></label>
-   <label class="field-label">Background colour<input id="backgroundColor" type="color" value="#080c16"></label>
-   <label class="field-label">Background media<select id="backgroundAsset"><option value="">None</option></select></label>
-   <label class="field-label">Frame rate<select id="frameRate"><option value="24">24 fps · Film</option><option value="25">25 fps · PAL</option><option value="30" selected>30 fps · Standard</option><option value="60">60 fps · Smooth</option></select></label>
+   <div class="section-title"><strong>Canvas & background</strong><span>PROJECT</span></div>
+   <label class="field-label">Background source<select id="backgroundMode"><option value="color">Solid colour</option><option value="media">Imported image / video</option></select></label>
+   <label class="field-label">Background colour<input id="backgroundColor" type="color" value="#080808"></label>
+   <div class="background-presets" aria-label="Suggested background colours">
+    <button type="button" data-bg-color="#080808"><i class="swatch swatch-black"></i>Black</button>
+    <button type="button" data-bg-color="#f5f5f5"><i class="swatch swatch-white"></i>White</button>
+    <button type="button" data-bg-color="#18212d"><i class="swatch swatch-cinema"></i>Cinema</button>
+    <button type="button" data-bg-color="#d9c4a6"><i class="swatch swatch-warm"></i>Warm</button>
+   </div>
+   <label class="field-label">Background media<select id="backgroundAsset"><option value="">Choose imported photo/video</option></select></label>
+   <label class="field-label">Frame rate<select id="frameRate"><option value="24">24 fps · Film</option><option value="25">25 fps</option><option value="30" selected>30 fps · Standard</option><option value="60">60 fps · Smooth</option></select></label>
    <button class="wide-action" id="saveProjectFileButton" type="button">Download project recipe ↓</button>
   </section>
-  <div class="inspector-tip"><span>✧</span><p>Free editor foundation. Local media, tracks, crop, keying, titles, audio controls and WebM/MP4 recording depend on browser capabilities.</p></div>
+  <div class="inspector-tip"><span>i</span><p>Tip: Select an image or title, then drag it directly in the preview to place it like a slide editor.</p></div>
  </aside>
 </main>
-<footer class="statusbar"><span>GENEART / VIBEEDIT</span><span id="statusMessage">READY · LOCAL EDITING WORKSPACE</span><span id="storageStatus">OFFLINE READY AFTER FIRST LOAD</span></footer>
+<footer class="statusbar"><span>VIBEEDIT · GENEART</span><span id="statusMessage">READY · LOCAL EDITING WORKSPACE</span><span id="storageStatus">OFFLINE READY AFTER FIRST LOAD</span></footer>
 </div>
 
+<section class="template-modal" id="templateModal" hidden>
+ <div class="template-dialog">
+  <div class="dialog-heading"><div><span class="eyebrow">VIBEEDIT · TEMPLATE LIBRARY</span><h2>Start with a style</h2><p>Free layouts for the platforms and videos you create.</p></div><button class="close-button" id="closeTemplateBrowserButton" type="button" aria-label="Close templates">×</button></div>
+  <div class="template-cards">
+   <button type="button" class="big-template cinematic-art" data-template="cinematic"><b>01</b><strong>CINEMATIC TRAILER</strong><small>YouTube · 16:9 · dramatic titles</small></button>
+   <button type="button" class="big-template social-art" data-template="social"><b>02</b><strong>SOCIAL REEL</strong><small>Reels / Shorts · 9:16</small></button>
+   <button type="button" class="big-template product-art" data-template="product"><b>03</b><strong>PRODUCT SHOWCASE</strong><small>Instagram · 1:1 · product focus</small></button>
+   <button type="button" class="big-template tutorial-art" data-template="tutorial"><b>04</b><strong>TUTORIAL</strong><small>YouTube · 16:9 · clear captions</small></button>
+   <button type="button" class="big-template podcast-art" data-template="podcast"><b>05</b><strong>PODCAST CLIP</strong><small>Shorts / TikTok · 9:16</small></button>
+   <button type="button" class="big-template travel-art" data-template="travel"><b>06</b><strong>TRAVEL DIARY</strong><small>YouTube · 16:9 · memories</small></button>
+  </div>
+ </div>
+</section>
+
 <section class="start-screen" id="startScreen">
- <div class="start-top"><a class="brand" href="../index.html"><span class="brand-mark">V</span><span><strong>VIBEEDIT</strong><small>BY GENEART</small></span></a><span class="free-badge">✦ FREE CREATOR STUDIO</span></div>
+ <div class="start-top"><a class="brand" href="../index.html"><span class="brand-wordmark">VibeEdit</span><span class="brand-byline">BY GENEART</span></a><span class="free-badge">FREE CREATOR STUDIO</span></div>
  <div class="start-content">
-  <div class="start-copy" id="startCopy"><span class="eyebrow">YOUR STORY / YOUR STYLE / YOUR STUDIO</span><h1>Make every frame <em>count.</em></h1><p>A free, local-first editing workspace for videos up to 30 minutes and beyond, photos, sound and creator templates. Start with your own media or choose a ready-made design.</p></div>
+  <div class="start-copy" id="startCopy"><span class="eyebrow">YOUR STORY · YOUR STYLE · YOUR STUDIO</span><h1>Edit with <em>intention.</em></h1><p>A clean, local-first video studio for your videos, photos, text and sound. Start with your own media or choose a free creator template.</p></div>
   <div class="start-choice-grid" id="startChoiceGrid">
-   <button class="start-choice import-choice" id="startImportButton" type="button"><span class="choice-icon">↑</span><strong>Import from device</strong><small>Select videos, photos and audio files from your phone, tablet or computer.</small><span class="choice-link">CHOOSE MEDIA <b>↗</b></span></button>
-   <button class="start-choice template-choice" id="startTemplatesButton" type="button"><span class="choice-icon">▦</span><strong>Start with a free template</strong><small>Use a creator-ready project for reels, trailers, tutorials, products and podcasts.</small><span class="choice-link">EXPLORE FREE TEMPLATES <b>↗</b></span></button>
+   <button class="start-choice import-choice" id="startImportButton" type="button"><span class="choice-icon">↑</span><strong>Import from device</strong><small>Choose videos, photos and audio from your phone, tablet or computer.</small><span class="choice-link">CHOOSE MEDIA <b>↗</b></span></button>
+   <button class="start-choice template-choice" id="startTemplatesButton" type="button"><span class="choice-icon">▦</span><strong>Browse free templates</strong><small>Start with a layout for YouTube, Reels, Shorts, TikTok, tutorials and more.</small><span class="choice-link">OPEN TEMPLATE LIBRARY <b>↗</b></span></button>
   </div>
   <div class="start-template-grid" id="startTemplateGrid" hidden>
-   <div class="template-grid-heading"><div><span class="eyebrow">NO SUBSCRIPTION / NO TEMPLATE FEES</span><h2>Choose your starting style</h2></div><button class="text-button" id="backToChoices" type="button">← Back</button></div>
+   <div class="template-grid-heading"><div><span class="eyebrow">NO SUBSCRIPTION · NO TEMPLATE FEES</span><h2>Choose your starting style</h2></div><button class="text-button" id="backToChoices" type="button">← Back</button></div>
    <div class="template-cards">
-    <button type="button" class="big-template cinematic-art" data-start-template="cinematic"><b>01</b><strong>CINEMATIC TRAILER</strong><small>16:9 / dramatic storytelling</small></button>
-    <button type="button" class="big-template social-art" data-start-template="social"><b>02</b><strong>SOCIAL REEL</strong><small>9:16 / vertical content</small></button>
-    <button type="button" class="big-template product-art" data-start-template="product"><b>03</b><strong>PRODUCT SHOWCASE</strong><small>1:1 / promotion</small></button>
-    <button type="button" class="big-template tutorial-art" data-start-template="tutorial"><b>04</b><strong>TUTORIAL</strong><small>16:9 / how-to video</small></button>
-    <button type="button" class="big-template podcast-art" data-start-template="podcast"><b>05</b><strong>PODCAST CLIP</strong><small>9:16 / creator conversation</small></button>
-    <button type="button" class="big-template travel-art" data-start-template="travel"><b>06</b><strong>TRAVEL DIARY</strong><small>16:9 / journey highlights</small></button>
+    <button type="button" class="big-template cinematic-art" data-start-template="cinematic"><b>01</b><strong>CINEMATIC TRAILER</strong><small>16:9 · dramatic storytelling</small></button>
+    <button type="button" class="big-template social-art" data-start-template="social"><b>02</b><strong>SOCIAL REEL</strong><small>9:16 · vertical content</small></button>
+    <button type="button" class="big-template product-art" data-start-template="product"><b>03</b><strong>PRODUCT SHOWCASE</strong><small>1:1 · promotion</small></button>
+    <button type="button" class="big-template tutorial-art" data-start-template="tutorial"><b>04</b><strong>TUTORIAL</strong><small>16:9 · how-to video</small></button>
+    <button type="button" class="big-template podcast-art" data-start-template="podcast"><b>05</b><strong>PODCAST CLIP</strong><small>9:16 · creator conversation</small></button>
+    <button type="button" class="big-template travel-art" data-start-template="travel"><b>06</b><strong>TRAVEL DIARY</strong><small>16:9 · journey highlights</small></button>
    </div>
   </div>
-  <div class="start-footer"><span>OFFLINE-READY AFTER FIRST LOAD</span><span>MEDIA STAYS ON YOUR DEVICE</span><span>DESKTOP / TABLET / MOBILE</span></div>
+  <div class="start-footer"><span>OFFLINE-READY AFTER FIRST LOAD</span><span>MEDIA STAYS ON YOUR DEVICE</span><span>DESKTOP · TABLET · MOBILE</span></div>
  </div>
  <input id="startMediaInput" type="file" accept="video/*,audio/*,image/*" multiple hidden>
 </section>
 
 <div class="export-overlay" id="exportOverlay" hidden>
- <div class="export-dialog"><span class="eyebrow">VIBEEDIT / RENDER ENGINE</span><h2>Rendering your project</h2><p id="exportMessage">Preparing project render…</p><div class="progress-track"><i id="exportProgress"></i></div><strong id="exportPercent">0%</strong><button class="button button-quiet" id="cancelExport" type="button">Cancel export</button></div>
+ <div class="export-dialog"><span class="eyebrow">VIBEEDIT · RENDER ENGINE</span><h2>Rendering your project</h2><p id="exportMessage">Preparing project render…</p><div class="progress-track"><i id="exportProgress"></i></div><strong id="exportPercent">0%</strong><button class="button button-subtle" id="cancelExport" type="button">Cancel export</button></div>
 </div>
-<div class="project-modal" id="projectModal" hidden><div class="project-dialog"><div class="project-dialog-head"><div><span class="eyebrow">LOCAL PROJECTS</span><h2>Continue editing</h2></div><button id="closeProjects" type="button" class="transport-button">×</button></div><div id="projectList"></div></div></div>
+<div class="project-modal" id="projectModal" hidden><div class="project-dialog"><div class="dialog-heading"><div><span class="eyebrow">LOCAL PROJECTS</span><h2>Continue editing</h2></div><button id="closeProjects" type="button" class="close-button">×</button></div><div id="projectList"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="hiddenMedia" hidden></div>
 </body>
