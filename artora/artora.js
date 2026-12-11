@@ -270,7 +270,7 @@ function addLayer(layer){
 }
 function selectLayer(id){doc.selected=id;renderCanvas(true);renderProperties();renderLayers();}
 function setInspector(name){
- $$('.inspector-tab').forEach(b=>b.classList.toggle('active',b.dataset.inspector===name));
+ $$$('.inspector-tab').forEach(b=>b.classList.toggle('active',b.dataset.inspector===name));
  props.hidden=name!=='properties';layersPanel.hidden=name!=='layers';assetsPanel.hidden=name!=='assets';
 }
 function setTool(name){
@@ -281,7 +281,7 @@ function setTool(name){
  if(name==='image')$('#imageFile').click();
 }
 $$('.tool-button').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
-$$('.inspector-tab').forEach(b=>b.addEventListener('click',()=>{
+$$$('.inspector-tab').forEach(b=>b.addEventListener('click',()=>{
  setInspector(b.dataset.inspector);
  if(window.innerWidth<900)document.body.classList.add('mobile-inspector-open');
 }));
@@ -3013,7 +3013,7 @@ updateClassicSecondaryChip();
 setInspector=function(name){
   const allowed=['properties','layers','assets','history','colors'];
   const active=allowed.includes(name)?name:'properties';
-  $('.inspector-tab').forEach(button=>{
+  $$('.inspector-tab').forEach(button=>{
     const selected=button.dataset.inspector===active;
     button.classList.toggle('active',selected);
     button.setAttribute('aria-selected',selected?'true':'false');
@@ -3053,7 +3053,7 @@ $('#textFontFamilyLabel').hidden=true;
 /* Workspace correctness patch: every inspector tab opens its own real panel. */
 setInspector=function(name){
  const panels={properties:props,layers:layersPanel,assets:assetsPanel,history:historyPanel,colors:colorsPanel};
- $('.inspector-tab').forEach(button=>button.classList.toggle('active',button.dataset.inspector===name));
+ $$('.inspector-tab').forEach(button=>button.classList.toggle('active',button.dataset.inspector===name));
  Object.keys(panels).forEach(key=>{if(panels[key])panels[key].hidden=key!==name;});
  if(name==='layers')renderLayers();
  if(name==='history')renderHistoryPanel();
@@ -3095,7 +3095,7 @@ function syncToolOptions(name){
     shape:['shape','ellipse','line'],
     font:['text']
   };
-  $('[data-option-group]').forEach(group=>{
+  $$('[data-option-group]').forEach(group=>{
     const key=group.dataset.optionGroup;
     group.hidden=!(groups[key]||[]).includes(name);
   });
@@ -3145,6 +3145,11 @@ $('#toggleCanvasFocus').addEventListener('click',()=>{
   const focused=appShell.classList.contains('canvas-focus');
   $('#toggleCanvasFocus').textContent=focused?'Exit canvas focus':'Canvas focus';
   $('#toggleCanvasFocus').title=focused?'Restore the editor panels':'Hide panels for a larger canvas';
+});
+$('#exitCanvasFocus').addEventListener('click',()=>{
+  appShell.classList.remove('canvas-focus');
+  $('#toggleCanvasFocus').textContent='Canvas focus';
+  $('#toggleCanvasFocus').title='Hide panels for a larger canvas';
 });
 document.addEventListener('keydown',event=>{
   const tag=document.activeElement&&document.activeElement.tagName;
