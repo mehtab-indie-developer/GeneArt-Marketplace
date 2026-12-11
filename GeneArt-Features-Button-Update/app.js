@@ -4020,15 +4020,42 @@ function showFeatures() {
         </div>` : item.id === 'artora' ? `
         <section class="artora-access-panel artora-visual-panel" aria-label="Artora visual feature previews">
   <div class="artora-visual-gallery">
-    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-background-remover.svg" alt="Background removal workspace preview" loading="lazy" decoding="async"></figure>
-    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-image-tools.svg" alt="Image painting and selection tools preview" loading="lazy" decoding="async"></figure>
-    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-workspace.svg" alt="Typography and text editing workspace preview" loading="lazy" decoding="async"></figure>
-    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-canvas.svg" alt="Layers and editing history workspace preview" loading="lazy" decoding="async"></figure>
-    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-ui-design.svg" alt="Interface design workspace preview" loading="lazy" decoding="async"></figure>
-    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-youtube-workspace.svg" alt="YouTube thumbnail design workspace preview" loading="lazy" decoding="async"></figure>
-    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-template-library.svg" alt="Template library preview" loading="lazy" decoding="async"></figure>
-    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-creator-studio.svg" alt="Signature and creator badge workspace preview" loading="lazy" decoding="async"></figure>
-    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-export.svg" alt="Image export workspace preview" loading="lazy" decoding="async"></figure>
+    <figure class="artora-visual-card">
+      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-background-remover.svg" alt="Background remover workspace preview" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">01</span><span class="artora-visual-copy"><strong>Background remover</strong><small>Automatic cutouts and edge refinement</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+    </figure>
+    <figure class="artora-visual-card">
+      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-image-tools.svg" alt="Image editing tools workspace preview" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">02</span><span class="artora-visual-copy"><strong>Image editing tools</strong><small>Paint, select, transform and retouch</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+    </figure>
+    <figure class="artora-visual-card">
+      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-workspace.svg" alt="Text & typography workspace preview" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">03</span><span class="artora-visual-copy"><strong>Text & typography</strong><small>Editable type and precise placement</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+    </figure>
+    <figure class="artora-visual-card">
+      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-canvas.svg" alt="Layers & history workspace preview" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">04</span><span class="artora-visual-copy"><strong>Layers & history</strong><small>Multi-layer artwork and undo history</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+    </figure>
+    <figure class="artora-visual-card">
+      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-ui-design.svg" alt="UI design workspace preview" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">05</span><span class="artora-visual-copy"><strong>UI design</strong><small>Build interface layouts and components</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+    </figure>
+    <figure class="artora-visual-card">
+      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-youtube-workspace.svg" alt="YouTube studio workspace preview" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">06</span><span class="artora-visual-copy"><strong>YouTube studio</strong><small>Create thumbnails and channel artwork</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+    </figure>
+    <figure class="artora-visual-card">
+      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-template-library.svg" alt="Template library workspace preview" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">07</span><span class="artora-visual-copy"><strong>Template library</strong><small>Ready-to-customise visual layouts</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+    </figure>
+    <figure class="artora-visual-card">
+      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-creator-studio.svg" alt="Creator studio workspace preview" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">08</span><span class="artora-visual-copy"><strong>Creator studio</strong><small>Signatures and creator badges</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+    </figure>
+    <figure class="artora-visual-card">
+      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-export.svg" alt="Export studio workspace preview" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">09</span><span class="artora-visual-copy"><strong>Export studio</strong><small>PNG, JPEG and WebP output</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+    </figure>
   </div>
 </section>
 ` : item.id === 'vibeedit' ? `
