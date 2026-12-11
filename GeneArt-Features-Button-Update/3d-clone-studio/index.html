@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><meta name="description" content="GeneArt 3D Clone Studio — import, duplicate, customize and export a GLB model."><title>3D Clone Studio — GeneArt</title><link rel="stylesheet" href="../feature-studios/studio.css?v=1"></head>
+<body><main class="studio-shell">
+<header class="studio-header"><a class="studio-brand" href="../index.html?home=1#top"><span class="studio-mark">3D</span><span class="studio-brand-copy"><strong>3D Clone Studio</strong><small>GENEART MODEL WORKSPACE</small></span></a><a class="studio-home" href="../index.html?home=1#top">← GeneArt</a></header>
+<section class="studio-hero"><div class="studio-eyebrow">FEATURE 06 / MODEL VARIANT WORKSPACE</div><h1>Import. Duplicate. Customize.</h1><p>Load a GLB model, create an independent mesh variant, adjust its scale and rotation, change its material colour and export the scene as GLB. This browser starter performs geometry duplication and material editing; it is not a trained AI model-reconstruction service.</p></section>
+<div class="studio-layout">
+<section class="studio-card studio-stage-card"><div class="studio-stage-head"><strong>3D VIEWPORT</strong><span>ORBIT / PAN / ZOOM</span></div><div class="studio-stage clone-view"><canvas id="cloneCanvas" aria-label="3D model viewport"></canvas></div><div class="studio-note">Drag to orbit · Scroll to zoom · Right-drag to pan. Import GLB files with their textures embedded for best results.</div></section>
+<aside class="studio-card studio-controls">
+<div class="studio-control-group"><label for="cloneFile">Reference model <span>GLB</span></label><input id="cloneFile" type="file" accept=".glb,model/gltf-binary"><small>GLB is supported in this browser starter. GLTF files with external textures are not packaged automatically.</small></div>
+<div class="studio-actions"><button class="studio-button secondary" id="cloneReset" type="button">Reset sample</button><button class="studio-button" id="cloneDuplicate" type="button">Create clone</button></div>
+<div class="studio-control-group"><label for="cloneScale">Clone scale <span id="cloneScaleValue">100%</span></label><input id="cloneScale" type="range" min="50" max="150" value="100"></div>
+<div class="studio-control-group"><label for="cloneRotation">Clone rotation <span id="cloneRotationValue">0°</span></label><input id="cloneRotation" type="range" min="-180" max="180" value="0"></div>
+<div class="studio-control-group"><label for="cloneColor">Clone material colour</label><input id="cloneColor" type="color" value="#7de2db"></div>
+<button class="studio-button" id="cloneExport" type="button">Export scene as GLB ↓</button>
+<div class="studio-status" id="cloneStatus" role="status" aria-live="polite">Sample geometry loaded. Create a clone or import your own GLB model.</div>
+</aside>
+</div></main><script type="module" src="studio.js?v=1"></script></body></html>
