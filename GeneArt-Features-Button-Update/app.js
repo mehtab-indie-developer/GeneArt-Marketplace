@@ -7,7 +7,7 @@
 'use strict';
 
 // Paste the GeneArt MEGA File Request URL here to activate incoming app/game uploads.
-const GENEART_APP_SUBMISSION_UPLOAD_URL = '';
+const GENEART_APP_SUBMISSION_UPLOAD_URL = 'https://mega.nz/filerequest/wAN1u_n4q8k';
 
 const CATEGORIES = [
   { name: 'Textures & Materials', image: 'assets/categories/textures-materials.webp', mark: 'TX' },
