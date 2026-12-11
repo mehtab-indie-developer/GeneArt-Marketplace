@@ -4401,11 +4401,11 @@ function initEvents() {
   });
 
   const search = $('#assetSearch');
-  if (search) search.addEventListener('input', event => { state.search = event.target.value.trim(); renderAssets(); });
+  if (search) search.addEventListener('input', event => { state.search = event.target.value.trim(); state.audioVisibleLimit = 30; renderAssets(); });
   const type = $('#typeFilter');
-  if (type) type.addEventListener('change', event => { state.type = event.target.value; renderAssets(); });
+  if (type) type.addEventListener('change', event => { state.type = event.target.value; state.audioVisibleLimit = 30; renderAssets(); });
   const sort = $('#sortSelect');
-  if (sort) sort.addEventListener('change', event => { state.sort = event.target.value; renderAssets(); });
+  if (sort) sort.addEventListener('change', event => { state.sort = event.target.value; state.audioVisibleLimit = 30; renderAssets(); });
   const filters = $('#filterRow');
   if (filters) filters.addEventListener('click', event => {
     const button = event.target.closest('[data-filter]');
