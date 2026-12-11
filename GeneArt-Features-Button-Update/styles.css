@@ -8039,3 +8039,34 @@ body.ga-preview-open{overflow:hidden}
   display:none!important;width:0!important;height:0!important
 }
 .ga-tools-detail-page,.ga-app-store-page{width:100%;min-height:100dvh;overflow-x:hidden}
+
+
+/* GeneArt Audio: one combined short-sound pack with slider-based preview. */
+.ga-audio-pack-card{max-width:390px;min-width:0;overflow:hidden;border:1px solid rgba(157,117,222,.28);background:linear-gradient(150deg,#1c1530,#0b1020);box-shadow:0 14px 35px rgba(0,0,0,.2)}
+.ga-audio-pack-open{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.ga-audio-pack-art{position:relative;display:block;width:100%;height:190px;overflow:hidden;background:#151326}
+.ga-audio-pack-art>.ga-audio-art{position:absolute;inset:0;width:100%;height:100%}
+.ga-audio-pack-art>.ga-audio-art .ga-audio-art-svg{width:100%;height:100%}
+.ga-audio-pack-art>b{position:absolute;right:11px;top:11px;padding:7px 10px;border:1px solid rgba(255,255,255,.3);border-radius:7px;background:rgba(9,8,22,.72);color:#fff;font-size:9px;letter-spacing:.12em}
+.ga-audio-pack-copy{display:flex;flex-direction:column;gap:7px;padding:15px 17px 17px}
+.ga-audio-pack-copy>small{color:#b79bdf;font-size:8px;font-weight:900;letter-spacing:.15em}
+.ga-audio-pack-copy>strong{color:#fff;font-size:17px;font-weight:900}
+.ga-audio-pack-copy>span{color:#bcb1d0;font-size:10px}
+.ga-audio-pack-copy>em{display:flex;justify-content:space-between;margin-top:5px;padding-top:10px;border-top:1px solid rgba(190,150,255,.18);color:#e4caff;font-size:8px;font-style:normal;font-weight:950;letter-spacing:.1em}
+.ga-audio-pack-copy>em b{font-size:13px}
+.ga-audio-pack-open:hover .ga-audio-pack-art .ga-audio-art-svg{transform:scale(1.045);filter:brightness(1.12)}
+.ga-audio-pack-page .audio-detail-layout{grid-template-columns:minmax(0,1.08fr) minmax(310px,.92fr)}
+.ga-audio-pack-slider-wrap{margin:14px 0 8px;padding:12px 13px;border:1px solid rgba(169,127,226,.2);border-radius:10px;background:rgba(8,8,18,.42)}
+.ga-audio-pack-slider-label,.ga-audio-pack-slider-ends{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ga-audio-pack-slider-label{color:#c4a8e6;font-size:8px;font-weight:950;letter-spacing:.14em}
+.ga-audio-pack-slider-label strong{color:#fff;font-variant-numeric:tabular-nums}
+.ga-audio-pack-slider{display:block;width:100%;margin:13px 0 8px;accent-color:#bb7cf2;cursor:pointer}
+.ga-audio-pack-slider-ends{color:#817b93;font-size:7px;font-weight:850;letter-spacing:.1em}
+.ga-audio-pack-nav{display:flex;justify-content:space-between;gap:10px;margin:10px 0}
+.ga-audio-pack-nav button{min-height:34px;padding:0 12px;border:1px solid rgba(172,130,222,.3);border-radius:7px;background:rgba(49,33,74,.52);color:#e5d2ff;font-size:8px;font-weight:950;letter-spacing:.08em;cursor:pointer}
+.ga-audio-pack-nav button:hover{border-color:rgba(224,180,255,.7);background:rgba(75,45,107,.7)}
+.ga-audio-pack-page .audio-player-panel .ga-audio-detail-player{display:block;width:100%;max-width:100%;margin-top:8px}
+.ga-audio-pack-page .audio-player-track-line{margin-top:12px}
+.ga-audio-pack-page .audio-player-track-line>div>strong{max-width:100%}
+@media(max-width:760px){.ga-audio-pack-page .audio-detail-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ga-audio-pack-card{max-width:none}.ga-audio-pack-art{height:145px}.ga-audio-pack-copy{padding:12px}.ga-audio-pack-page .audio-detail-layout{gap:12px}}
