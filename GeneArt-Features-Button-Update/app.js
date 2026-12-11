@@ -2151,6 +2151,17 @@ function renderMaterialSubcategoryFilters() {
       ${renderChip('all', config.allLabel)}
       ${subcategories.map(name => renderChip(name, name)).join('')}
     </div>`;
+  if (state.category === 'Art') {
+    const heading = host.querySelector('.mat-subcat-filter-heading');
+    if (heading && !heading.querySelector('[data-open-art-demo]')) {
+      const link = document.createElement('a');
+      link.href = 'art-demo.html';
+      link.dataset.openArtDemo = 'true';
+      link.textContent = 'OPEN ART DEMO ↗';
+      link.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;margin-left:auto;padding:9px 13px;border:1px solid rgba(72,245,155,.42);border-radius:8px;background:rgba(30,135,76,.16);color:#baffd0;font-size:9px;font-weight:900;letter-spacing:.08em;text-decoration:none;white-space:nowrap';
+      heading.appendChild(link);
+    }
+  }
 }
 
 let geneArtAudioZipLibraryPromise = null;
@@ -2336,7 +2347,7 @@ function renderAssets() {
     } else {
       results.textContent = displayedCount + ' ' + (displayedCount === 1 ? 'asset' : 'assets') + ' · ' +
         (state.category === 'all' ? 'all categories' : state.category) +
-        ((state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio') && state.subcategory !== 'all' ? ' · ' + state.subcategory : '');
+        ((state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio' || state.category === 'Art') && state.subcategory !== 'all' ? ' · ' + state.subcategory : '');
     }
   }
   const count = $('#savedCount');
@@ -5107,7 +5118,7 @@ function initEvents() {
     }
 
     const assetSubcategoryButton = event.target.closest('[data-asset-subcategory]');
-    if (assetSubcategoryButton && (state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio')) {
+    if (assetSubcategoryButton && (state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio' || state.category === 'Art')) {
       state.subcategory = assetSubcategoryButton.dataset.assetSubcategory || 'all';
       state.audioVisibleLimit = 30;
       renderAssets();
