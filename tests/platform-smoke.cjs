@@ -23,7 +23,7 @@ const BASE = 'http://127.0.0.1:8787';
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible' });
     await launch.click();
-    await page.waitForURL(/\/artora\/index\.html(?:$|\?)/, { timeout: 15000 });
+    await page.waitForURL(url => /\/artora\/(?:index\.html)?\/?$/.test(url.pathname), { timeout: 15000 });
 
     await page.locator('#startScreen').waitFor({ state: 'visible' });
     await page.locator('#startNewPage').click();
