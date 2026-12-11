@@ -3022,5 +3022,28 @@ setTool=function(name){
 $('#textFontFamily').hidden=true;
 $('#textFontFamilyLabel').hidden=true;
 
+
+/* Workspace correctness patch: every inspector tab opens its own real panel. */
+setInspector=function(name){
+ const panels={properties:props,layers:layersPanel,assets:assetsPanel,history:historyPanel,colors:colorsPanel};
+ $('.inspector-tab').forEach(button=>button.classList.toggle('active',button.dataset.inspector===name));
+ Object.keys(panels).forEach(key=>{if(panels[key])panels[key].hidden=key!==name;});
+ if(name==='layers')renderLayers();
+ if(name==='history')renderHistoryPanel();
+ if(name==='colors'&&typeof renderColorsPanel==='function')renderColorsPanel();
+ document.body.classList.remove('mobile-inspector-open');
+};
+fitCanvas=function(){
+ if(!doc||!stage||!canvas)return;
+ const rect=stage.getBoundingClientRect();
+ const availableWidth=Math.max(120,rect.width-52);
+ const availableHeight=Math.max(120,rect.height-52);
+ const fit=Math.min(availableWidth/doc.width,availableHeight/doc.height);
+ const scale=Math.max(.04,Math.min(8,fit*zoom));
+ canvas.style.width=Math.max(1,Math.round(doc.width*scale))+'px';
+ canvas.style.height=Math.max(1,Math.round(doc.height*scale))+'px';
+ $('#zoomLabel').textContent=zoom===1?'Fit':Math.round(scale*100)+'%';
+};
+
 initialize();
 })();
