@@ -1120,6 +1120,8 @@ const UI_AUDIO_ASSETS = UI_AUDIO_MANIFEST.map(file => ({
   compatibility: 'Web browsers and game engines supporting OGG Vorbis',
   audioType: file.audioType,
   duration: 'Read from the audio file',
+  // Add durationSeconds (numeric seconds) to new manifest entries when known.
+  durationSeconds: typeof file.durationSeconds === 'number' ? file.durationSeconds : null,
   sampleRate: 'Original OGG Vorbis encoding',
   subcategories: [file.subcategory],
   downloadFormats: ['OGG'],
@@ -1648,6 +1650,250 @@ function audioTrackCardMarkup(asset, featureLabel) {
   '</article>';
 }
 
+
+/* Short UI sounds are grouped into one pack. Tracks over 60 seconds use the full detail page. */
+function getGeneArtAudioDurationSeconds(asset) {
+  if (!asset) return null;
+  if (typeof asset.durationSeconds === 'number' && Number.isFinite(asset.durationSeconds)) {
+    return asset.durationSeconds;
+  }
+  const durationText = String(asset.duration || '').trim();
+  const clock = durationText.match(/^(?:(\d+)\s*:\s*)?(\d{1,2})(?:\.(\d+))?$/);
+  if (clock) {
+    const minutes = Number(clock[1] || 0);
+    const seconds = Number(clock[2] || 0);
+    const fraction = clock[3] ? Number('0.' + clock[3]) : 0;
+    return minutes * 60 + seconds + fraction;
+  }
+  const secondsText = durationText.match(/^(\d+(?:\.\d+)?)\s*(?:sec|seconds?)$/i);
+  return secondsText ? Number(secondsText[1]) : null;
+}
+function isGeneArtLongAudio(asset) {
+  const seconds = getGeneArtAudioDurationSeconds(asset);
+  return Number.isFinite(seconds) && seconds > 60;
+}
+function getGeneArtShortAudioAssets() {
+  return ASSETS.filter(asset =>
+    asset && asset.category === 'Audio' && asset.audioFile && !isGeneArtLongAudio(asset)
+  );
+}
+function audioPackCardMarkup(items) {
+  const pack = Array.isArray(items) ? items.filter(item => item && item.audioFile) : [];
+  if (!pack.length) return '';
+  const ids = pack.map(item => item.id).join(',');
+  const categories = Array.from(new Set(pack.flatMap(item => item.subcategories || [])));
+  const title = pack.length === UI_AUDIO_ASSETS.length ? 'UI Sound Effects Pack' : 'Sound Preview Pack';
+  return '<article class="asset-card asset-card-audio ga-audio-pack-card">' +
+    '<button class="ga-audio-pack-open" type="button" data-open-audio-pack="' + escapeHTML(ids) + '" aria-label="Open sound pack with ' + pack.length + ' sounds">' +
+      '<span class="ga-audio-pack-art">' + audioArtworkMarkup(pack[0]) + '<b>' + pack.length + ' SOUNDS</b></span>' +
+      '<span class="ga-audio-pack-copy"><small>GENEART / AUDIO COLLECTION</small><strong>' + escapeHTML(title) + '</strong>' +
+        '<span>' + escapeHTML(categories.join(' · ') || 'Audio') + '</span>' +
+        '<em>OPEN PACK &amp; LISTEN <b>↗</b></em></span>' +
+    '</button>' +
+  '</article>';
+}
+function bindAudioPackOpeners(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-open-audio-pack]').forEach(opener => {
+    if (opener.dataset.audioPackBound === 'true') return;
+    opener.dataset.audioPackBound = 'true';
+    opener.addEventListener('click', event => {
+      event.preventDefault();
+      const ids = String(opener.dataset.openAudioPack || '').split(',').filter(Boolean);
+      const items = ids.map(id => ASSETS.find(asset => asset && asset.id === id)).filter(asset =>
+        asset && asset.category === 'Audio' && asset.audioFile && !isGeneArtLongAudio(asset)
+      );
+      showAudioPack(items.length ? items : getGeneArtShortAudioAssets());
+    });
+  });
+}
+function showAudioPack(assets, selectedId) {
+  const packAssets = (Array.isArray(assets) ? assets : getGeneArtShortAudioAssets())
+    .filter(asset => asset && asset.category === 'Audio' && asset.audioFile && !isGeneArtLongAudio(asset));
+  if (!packAssets.length) {
+    showToast('No short sounds are available in this pack.');
+    return;
+  }
+  let currentIndex = Math.max(0, packAssets.findIndex(asset => asset.id === selectedId));
+  const firstAsset = packAssets[currentIndex];
+  const waveBars = Array.from({ length: 46 }, (_, index) => {
+    const height = 18 + Math.round(Math.abs(Math.sin(index * 1.71) * Math.cos(index * 0.39)) * 68);
+    return '<i style="--audio-bar-height:' + height + '%"></i>';
+  }).join('');
+  const initialHue = String(firstAsset.id).split('').reduce((sum, char) => sum + char.charCodeAt(0), 0) % 360;
+  openModal(
+    '<div class="audio-detail-page ga-audio-pack-page">' +
+      '<header class="audio-detail-header">' +
+        '<a class="audio-back-link" href="./index.html#explore" aria-label="Back to Audio library">← <span>BACK TO AUDIO LIBRARY</span></a>' +
+        '<div class="audio-header-title"><span>GENEART / AUDIO LIBRARY</span><strong>SHORT SOUND EFFECTS PACK</strong></div>' +
+        '<span class="audio-demo-badge">' + packAssets.length + ' SOUNDS · OGG</span>' +
+      '</header>' +
+      '<div class="audio-detail-layout">' +
+        '<section class="audio-player-panel" aria-label="Sound pack player">' +
+          '<div class="audio-player-topline"><span><i></i> GENEART PACK PLAYER</span><span data-audio-pack-position>01 / ' + String(packAssets.length).padStart(2, '0') + '</span></div>' +
+          '<div class="audio-vinyl-scene ga-audio-pack-scene" style="--vinyl-hue:' + initialHue + '" aria-label="Animated sound pack player">' +
+            '<div class="audio-cover-backdrop audio-cover-backdrop-generated" data-audio-pack-art>' + audioArtworkMarkup(firstAsset) + '</div>' +
+            '<div class="audio-cover-shade" aria-hidden="true"></div><div class="audio-vinyl-halo"></div>' +
+            Array.from({length:22},(_,index)=>'<i class="audio-vinyl-particle" style="--particle-index:'+index+';--particle-delay:'+((index%7)*-.43)+'s"></i>').join('') +
+            '<div class="audio-vinyl-record"><div class="audio-vinyl-grooves"></div><div class="audio-vinyl-label"><span>GENEART</span><small>SOUND PACK</small><i></i></div><div class="audio-vinyl-spindle"></div></div>' +
+            '<div class="audio-vinyl-caption"><span>SHORT SOUND EFFECTS</span><span>PACK PLAYER</span></div>' +
+          '</div>' +
+          '<div class="audio-player-track-line"><div><span data-audio-pack-subcategory>' + escapeHTML((firstAsset.subcategories || ['Audio'])[0].toUpperCase()) + '</span><strong data-audio-pack-title>' + escapeHTML(firstAsset.name) + '</strong></div><span class="audio-player-duration" data-audio-pack-duration>—</span></div>' +
+          '<div class="ga-audio-pack-slider-wrap">' +
+            '<div class="ga-audio-pack-slider-label"><span>SELECT A SOUND</span><strong data-audio-pack-counter>01 / ' + String(packAssets.length).padStart(2, '0') + '</strong></div>' +
+            '<input class="ga-audio-pack-slider" type="range" min="0" max="' + (packAssets.length - 1) + '" value="' + currentIndex + '" step="1" data-audio-pack-slider aria-label="Browse sounds in this pack">' +
+            '<div class="ga-audio-pack-slider-ends"><span>FIRST SOUND</span><span>LAST SOUND</span></div>' +
+          '</div>' +
+          '<div class="ga-audio-pack-nav"><button type="button" data-audio-pack-step="-1">← PREVIOUS</button><button type="button" data-audio-pack-step="1">NEXT SOUND →</button></div>' +
+          '<div class="audio-waveform" aria-hidden="true">' + waveBars + '</div>' +
+          '<audio class="ga-audio-detail-player" data-audio-pack-player controls preload="none" playsinline aria-label="Listen to selected sound"></audio>' +
+          '<div class="ga-audio-playback-actions">' +
+            '<button class="audio-play-button" type="button" data-audio-pack-play><span class="audio-play-icon" aria-hidden="true">▶</span> PLAY SELECTED SOUND</button>' +
+            '<a class="ga-audio-open-file" data-audio-pack-download href="' + escapeHTML(new URL(firstAsset.audioFile, window.location.href).href) + '" download>DOWNLOAD THIS SOUND ↓</a>' +
+          '</div>' +
+          '<p class="audio-player-note" data-audio-pack-status>SELECT A SOUND OR PRESS PLAY</p>' +
+        '</section>' +
+        '<section class="audio-information-panel">' +
+          '<div class="audio-info-kicker"><span>ONE COMBINED PACK</span><i></i><span>INDIVIDUAL PREVIEWS</span></div>' +
+          '<h2 id="modalTitle">UI Sound Effects Pack</h2>' +
+          '<p class="audio-description">All short interface sounds are collected in one place. Use the slider or Previous / Next to browse each sound, then play or download the selected file. Sounds longer than one minute open on their own detail page.</p>' +
+          '<div class="audio-metadata-grid">' +
+            '<div><small>PACK CONTENTS</small><strong>' + packAssets.length + ' individual sounds</strong></div>' +
+            '<div><small>SELECTED SOUND</small><strong data-audio-pack-selected>' + escapeHTML(firstAsset.name) + '</strong></div>' +
+            '<div><small>SUBCATEGORY</small><strong data-audio-pack-category>' + escapeHTML((firstAsset.subcategories || ['Audio'])[0]) + '</strong></div>' +
+            '<div><small>FILE FORMAT</small><strong>OGG Vorbis</strong></div>' +
+            '<div><small>CREATOR</small><strong>Kenney Vleugels</strong></div>' +
+            '<div><small>LICENSE</small><strong>CC0 1.0 Universal</strong></div>' +
+          '</div>' +
+          '<div class="audio-download-panel">' +
+            '<div class="audio-download-heading"><span>DOWNLOAD THE COMPLETE PACK</span><small>ALL UI AUDIO FILES</small></div>' +
+            '<button class="ga-audio-zip-button ga-audio-zip-button-modal" type="button" data-download-ui-audio data-default-label="↓ DOWNLOAD ALL ' + UI_AUDIO_ASSETS.length + ' SOUNDS (.ZIP)"><span>↓ DOWNLOAD ALL ' + UI_AUDIO_ASSETS.length + ' SOUNDS</span><small>Creates one ZIP with every individual OGG file and its details</small></button>' +
+          '</div>' +
+          '<div class="audio-save-row"><button type="button" class="audio-save-button" data-audio-pack-save>♡ SAVE SELECTED SOUND</button><span>GENEART / DIGITAL AUDIO PACK</span></div>' +
+        '</section>' +
+      '</div>' +
+      '<footer class="audio-detail-footer"><span>GENEART AUDIO PACK</span><span>SLIDE · LISTEN · DOWNLOAD</span></footer>' +
+    '</div>'
+  );
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.add('audio-viewer-panel','ga-app-store-modal-panel');
+  const page = $('.ga-audio-pack-page');
+  if (!page) return;
+  const player = page.querySelector('[data-audio-pack-player]');
+  const slider = page.querySelector('[data-audio-pack-slider]');
+  const title = page.querySelector('[data-audio-pack-title]');
+  const selectedName = page.querySelector('[data-audio-pack-selected]');
+  const category = page.querySelector('[data-audio-pack-category]');
+  const subcategory = page.querySelector('[data-audio-pack-subcategory]');
+  const duration = page.querySelector('[data-audio-pack-duration]');
+  const counter = page.querySelector('[data-audio-pack-counter]');
+  const position = page.querySelector('[data-audio-pack-position]');
+  const art = page.querySelector('[data-audio-pack-art]');
+  const status = page.querySelector('[data-audio-pack-status]');
+  const playButton = page.querySelector('[data-audio-pack-play]');
+  const singleDownload = page.querySelector('[data-audio-pack-download]');
+  const saveButton = page.querySelector('[data-audio-pack-save]');
+  let activeAsset = null;
+  function selectTrack(index) {
+    currentIndex = Math.max(0, Math.min(packAssets.length - 1, Number(index) || 0));
+    activeAsset = packAssets[currentIndex];
+    const itemPosition = String(currentIndex + 1).padStart(2, '0') + ' / ' + String(packAssets.length).padStart(2, '0');
+    const itemCategory = (activeAsset.subcategories || ['Audio'])[0];
+    const hue = String(activeAsset.id).split('').reduce((sum, char) => sum + char.charCodeAt(0), 0) % 360;
+    if (player) {
+      player.pause();
+      player.src = new URL(activeAsset.audioFile, window.location.href).href;
+      player.load();
+    }
+    if (art) art.innerHTML = audioArtworkMarkup(activeAsset);
+    const scene = page.querySelector('.ga-audio-pack-scene');
+    if (scene) scene.style.setProperty('--vinyl-hue', hue);
+    if (title) title.textContent = activeAsset.name;
+    if (selectedName) selectedName.textContent = activeAsset.name;
+    if (subcategory) subcategory.textContent = itemCategory.toUpperCase();
+    if (category) category.textContent = itemCategory;
+    if (duration) duration.textContent = '—';
+    if (slider) slider.value = String(currentIndex);
+    if (counter) counter.textContent = itemPosition;
+    if (position) position.textContent = itemPosition;
+    if (singleDownload) {
+      singleDownload.href = new URL(activeAsset.audioFile, window.location.href).href;
+      singleDownload.download = activeAsset.audioFilename || '';
+    }
+    if (saveButton) {
+      const saved = state.saved.includes(activeAsset.id);
+      saveButton.textContent = saved ? '♥ SAVED TO LIBRARY' : '♡ SAVE SELECTED SOUND';
+      saveButton.dataset.modalSave = activeAsset.id;
+    }
+    if (playButton) playButton.innerHTML = '<span class="audio-play-icon" aria-hidden="true">▶</span> PLAY SELECTED SOUND';
+    page.classList.remove('is-playing');
+    if (status) status.textContent = 'LOADING SELECTED SOUND…';
+    if (player && isGeneArtLongAudio(activeAsset)) {
+      showAudioAsset(activeAsset);
+      return;
+    }
+  }
+  if (player) {
+    player.addEventListener('loadedmetadata', () => {
+      if (!activeAsset || !Number.isFinite(player.duration)) return;
+      activeAsset.durationSeconds = player.duration;
+      if (player.duration > 60) {
+        showToast('This sound is longer than one minute. Opening its dedicated detail page.');
+        showAudioAsset(activeAsset);
+        return;
+      }
+      if (duration) duration.textContent = formatGeneArtAudioDuration(player.duration);
+      if (status) status.textContent = 'READY · PRESS PLAY TO PREVIEW';
+    });
+    player.addEventListener('play', () => {
+      document.querySelectorAll('audio').forEach(other => {
+        if (other !== player && !other.paused) other.pause();
+      });
+      page.classList.add('is-playing');
+      if (status) status.textContent = 'NOW PLAYING';
+      if (playButton) playButton.innerHTML = '<span class="audio-play-icon" aria-hidden="true">Ⅱ</span> PAUSE SOUND';
+    });
+    player.addEventListener('pause', () => {
+      page.classList.remove('is-playing');
+      if (status && !player.ended) status.textContent = 'PAUSED';
+      if (playButton) playButton.innerHTML = '<span class="audio-play-icon" aria-hidden="true">▶</span> PLAY SELECTED SOUND';
+    });
+    player.addEventListener('ended', () => {
+      page.classList.remove('is-playing');
+      if (status) status.textContent = 'SOUND COMPLETE · USE THE SLIDER FOR THE NEXT ONE';
+      if (playButton) playButton.innerHTML = '<span class="audio-play-icon" aria-hidden="true">↻</span> PLAY AGAIN';
+    });
+    player.addEventListener('error', () => {
+      if (status) status.textContent = 'AUDIO COULD NOT LOAD · CHECK THE FILE URL';
+    });
+  }
+  if (slider) slider.addEventListener('input', () => selectTrack(slider.value));
+  page.addEventListener('click', event => {
+    const backLink = event.target.closest('.audio-back-link');
+    if (backLink) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeModal();
+      return;
+    }
+    const step = event.target.closest('[data-audio-pack-step]');
+    if (step) {
+      selectTrack(currentIndex + Number(step.dataset.audioPackStep || 0));
+      return;
+    }
+    const play = event.target.closest('[data-audio-pack-play]');
+    if (play && player) {
+      if (player.paused) {
+        const attempt = player.play();
+        if (attempt && typeof attempt.catch === 'function') attempt.catch(error => {
+          if (status) status.textContent = 'PLAYBACK FAILED · ' + String(error && error.name || 'BROWSER ERROR').toUpperCase();
+        });
+      } else player.pause();
+    }
+  });
+  selectTrack(currentIndex);
+}
+
 function bindGeneArtAudioTrackPlayers(root) {
   if (!root) return;
   root.querySelectorAll('audio[data-ga-audio-track-player]').forEach(player => {
@@ -1988,46 +2234,27 @@ function renderAssets() {
   grid.classList.toggle('ga-audio-home-groups', isAudioLanding);
   grid.classList.toggle('ga-audio-selected-view', isAudioPage && !isAudioLanding);
 
-  if (isAudioLanding) {
-    const subcategories = Array.from(new Set(list.flatMap(asset =>
-      Array.isArray(asset.subcategories) ? asset.subcategories : []
-    ))).sort((a, b) => a.localeCompare(b));
-    let remaining = 30;
-    const sections = [];
-    subcategories.forEach((subcategory, index) => {
-      if (remaining <= 0) return;
-      const group = list.filter(asset =>
-        Array.isArray(asset.subcategories) && asset.subcategories.includes(subcategory)
-      );
-      const picks = audioHomeFeaturePicks(group).slice(0, Math.min(2, remaining));
-      if (!picks.length) return;
-      remaining -= picks.length;
-      displayedCount += picks.length;
-      const allCount = group.length;
-      sections.push(
-        '<section class="ga-audio-category-section">' +
-          '<header class="ga-audio-category-heading">' +
-            '<div><span>COLLECTION ' + String(index + 1).padStart(2, '0') + '</span><h2>' + escapeHTML(subcategory) + '</h2><p>' + allCount + ' individual sound' + (allCount === 1 ? '' : 's') + ' in this collection</p></div>' +
-            '<button type="button" class="ga-audio-category-open" data-asset-subcategory="' + escapeHTML(subcategory) + '">VIEW ALL ' + allCount + ' SOUNDS <b>↗</b></button>' +
-          '</header>' +
-          '<div class="ga-audio-card-grid">' + picks.map(item => audioTrackCardMarkup(item.asset, item.label)).join('') + '</div>' +
-        '</section>'
-      );
-    });
-    grid.innerHTML = sections.join('') || '';
-  } else if (isAudioPage || (state.category === 'all' && String(state.search || '').trim())) {
-    const limit = Math.max(30, Number(state.audioVisibleLimit) || 30);
-    const visible = list.slice(0, limit);
-    displayedCount = visible.length;
-    grid.innerHTML = visible.map(assetCard).join('') +
-      (list.length > visible.length
-        ? '<div class="ga-audio-load-more-wrap"><button type="button" class="ga-audio-load-more" data-audio-load-more>LOAD 30 MORE SOUNDS <b>↓</b><small>' + (list.length - visible.length) + ' remaining</small></button></div>'
-        : '');
+  if (isAudioPage) {
+    const shortSounds = list.filter(asset => asset.category === 'Audio' && !isGeneArtLongAudio(asset));
+    const longSounds = list.filter(asset => asset.category === 'Audio' && isGeneArtLongAudio(asset));
+    grid.innerHTML = (shortSounds.length ? audioPackCardMarkup(shortSounds) : '') +
+      longSounds.map(assetCard).join('');
+    displayedCount = (shortSounds.length ? 1 : 0) + longSounds.length;
+  } else if (state.category === 'all' && String(state.search || '').trim()) {
+    const audioSounds = list.filter(asset => asset.category === 'Audio');
+    const shortSounds = audioSounds.filter(asset => !isGeneArtLongAudio(asset));
+    const longSounds = audioSounds.filter(asset => isGeneArtLongAudio(asset));
+    const otherAssets = list.filter(asset => asset.category !== 'Audio');
+    grid.innerHTML = otherAssets.map(assetCard).join('') +
+      (shortSounds.length ? audioPackCardMarkup(shortSounds) : '') +
+      longSounds.map(assetCard).join('');
+    displayedCount = otherAssets.length + (shortSounds.length ? 1 : 0) + longSounds.length;
   } else {
     displayedCount = list.length;
     grid.innerHTML = list.map(assetCard).join('');
   }
 
+  bindAudioPackOpeners(grid);
   bindAssetOpeners(grid);
   bindGeneArtAudioTrackPlayers(grid);
   bootGeneArtModelCardPreviews(grid);
@@ -2036,11 +2263,11 @@ function renderAssets() {
   grid.hidden = displayedCount === 0;
   const results = $('#resultsLabel');
   if (results) {
-    if (isAudioLanding) {
-      results.textContent = displayedCount + ' featured sounds shown · ' + list.length + ' sounds across ' +
-        new Set(list.flatMap(asset => asset.subcategories || [])).size + ' collections';
-    } else if (isAudioPage) {
-      results.textContent = displayedCount + ' sounds shown · ' + list.length + ' in ' + (state.subcategory === 'all' ? 'Audio' : state.subcategory);
+    if (isAudioPage) {
+      const shortCount = list.filter(asset => asset.category === 'Audio' && !isGeneArtLongAudio(asset)).length;
+      const longCount = list.filter(asset => asset.category === 'Audio' && isGeneArtLongAudio(asset)).length;
+      results.textContent = (shortCount ? shortCount + ' short sounds grouped in one pack' : 'No short sounds') +
+        (longCount ? ' · ' + longCount + ' long-form sound' + (longCount === 1 ? '' : 's') + ' shown separately' : '');
     } else {
       results.textContent = displayedCount + ' ' + (displayedCount === 1 ? 'asset' : 'assets') + ' · ' +
         (state.category === 'all' ? 'all categories' : state.category) +
@@ -3670,7 +3897,11 @@ function showAsset(id) {
   if (asset.category === "VRoid / VRM") { showVRMAsset(asset); return; }
   if (asset.category === "3D Models" && (asset.modelViewer === "drive-gltf" || asset.modelViewer === "usdz")) { show3DModelAsset(asset); return; }
   if (asset.category === "Apps & Games") { showAppGameAsset(asset); return; }
-  if (asset.category === "Audio") { showAudioAsset(asset); return; }
+  if (asset.category === "Audio") {
+    if (isGeneArtLongAudio(asset)) showAudioAsset(asset);
+    else showAudioPack(getGeneArtShortAudioAssets(), asset.id);
+    return;
+  }
   if (asset.category === "Tools") { showToolAsset(asset); return; }
 
   const saved = state.saved.includes(asset.id);
