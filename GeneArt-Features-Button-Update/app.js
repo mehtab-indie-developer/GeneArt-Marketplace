@@ -120,7 +120,7 @@ const ASSETS = [
     compatibility: 'VRoid Studio · Blender (VRM add-on) · Unity (UniVRM) — verify exact versions',
     platforms: [{ name: 'VRoid Studio', icon: 'V' }, { name: 'Blender', icon: 'B' }, { name: 'Unity', icon: '◈' }],
     license: 'See model-specific Conditions of Use',
-    creatorName: 'Not supplied',
+    creatorName: '',
     creatorOrigin: '',
     
     vrmVersion: 'VRM 0.0',
@@ -141,7 +141,7 @@ const ASSETS = [
       alterations: 'Allow',
       attribution: 'Not required'
     },
-    vrmDownloadUrl: 'https://drive.usercontent.google.com/download?id=1i1Zb2HFF1EsbXpdF2BXkj-UFbcFOz45g&export=download&confirm=t',
+    vrmDownloadUrl: 'https://drive.google.com/uc?export=download&id=1i1Zb2HFF1EsbXpdF2BXkj-UFbcFOz45g',
     vrmDownloadName: 'VRM_Character_Demo.zip',
     subcategories: ['Avatars', 'VTuber'],
     tags: ['VRM', 'VRoid', 'avatar', 'VTuber', 'humanoid'],
@@ -243,6 +243,7 @@ function getCreatorOriginInfo(asset) {
 }
 function creatorOriginBadgeMarkup(asset) {
   const origin = getCreatorOriginInfo(asset);
+  if (origin.key === 'unset') return '';
   return '<span class="asset-origin-badge is-' + origin.key + '">' + escapeHTML(origin.label) + '</span>';
 }
 function relatedItemsMarkup(asset) {
@@ -277,10 +278,14 @@ function relatedItemsMarkup(asset) {
 }
 
 function getAssetAttribution(asset) {
-  const assetName = String(asset && asset.name || 'Unknown asset').trim();
-  const creatorName = String(asset && (asset.creatorName || asset.creator || asset.author) || 'Creator not specified').trim();
-  const licenseType = String(asset && (asset.license || asset.licence) || 'License not specified').trim();
-  return 'Asset: ' + assetName + ' | Creator: ' + creatorName + ' | License: ' + licenseType;
+  const details = [];
+  const assetName = String(asset && asset.name || '').trim();
+  const creatorName = String(asset && (asset.creatorName || asset.creator || asset.author) || '').trim();
+  const licenseType = String(asset && (asset.license || asset.licence) || '').trim();
+  if (assetName) details.push('Asset: ' + assetName);
+  if (creatorName) details.push('Creator: ' + creatorName);
+  if (licenseType) details.push('License: ' + licenseType);
+  return details.join(' | ');
 }
 function safeDownloadURL(rawUrl) {
   const candidate = String(rawUrl || '').trim();
@@ -1312,7 +1317,12 @@ function showVRMAsset(asset) {
         '</section>' +
         '<aside class="ga-vrm-right-column">' +
           '<section class="ga-vrm-panel ga-vrm-overview"><span class="ga-vrm-eyebrow">AVATAR OVERVIEW</span><h3>' + escapeHTML(asset.name) + '</h3><p>' + escapeHTML(asset.description || 'VRoid / VRM character listing.') + '</p></section>' +
-          '<section class="ga-vrm-panel"><div class="ga-vrm-section-head"><span>01 / MODEL INFORMATION</span><small>TECHNICAL PROFILE</small></div><div class="ga-vrm-profile-grid">' + profileMarkup + '</div><div class="ga-vrm-attribution"><div><small>CREATOR</small><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div><div><small>LICENSE</small><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong></div><div><small>CREATION ORIGIN</small>' + creatorOriginBadgeMarkup(asset) + '</div><button type="button" class="ga-vrm-copy" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '">COPY ATTRIBUTION</button></div></section>' +
+          '<section class="ga-vrm-panel"><div class="ga-vrm-section-head"><span>01 / MODEL INFORMATION</span><small>TECHNICAL PROFILE</small></div><div class="ga-vrm-profile-grid">' + profileMarkup + '</div><div class="ga-vrm-attribution">' +
+            (String(asset.creatorName || asset.creator || asset.author || '').trim() ? '<div><small>CREATOR</small><strong>' + escapeHTML(asset.creatorName || asset.creator || asset.author) + '</strong></div>' : '') +
+            (String(asset.license || asset.licence || '').trim() ? '<div><small>LICENSE</small><strong>' + escapeHTML(asset.license || asset.licence) + '</strong></div>' : '') +
+            (creatorOriginBadgeMarkup(asset) ? '<div><small>CREATION ORIGIN</small>' + creatorOriginBadgeMarkup(asset) + '</div>' : '') +
+            (getAssetAttribution(asset) ? '<button type="button" class="ga-vrm-copy" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '">COPY ATTRIBUTION</button>' : '') +
+          '</div></section>' +
           '<section class="ga-vrm-panel"><div class="ga-vrm-section-head"><span>02 / CONDITIONS OF USE</span><small>THIS MODEL ONLY</small></div><div class="ga-vrm-conditions-grid">' + conditionsMarkup + '</div><p class="ga-vrm-conditions-note">These values are shown as provided for this model.</p></section>' +
           '<section class="ga-vrm-panel ga-vrm-download-panel"><div class="ga-vrm-section-head"><span>03 / GET THIS AVATAR</span><small>ZIP ARCHIVE</small></div><p>Download the original VRM ZIP archive.</p><button class="ga-vrm-download" type="button" data-vrm-download ' + (downloadUrl ? '' : 'disabled') + '>↓ DOWNLOAD VRM ZIP</button><small class="ga-vrm-download-note">' + (downloadUrl ? 'Direct Google Drive download · ZIP archive' : 'Download file not supplied.') + '</small></section>' +
         '</aside>' +
@@ -1364,10 +1374,10 @@ function showVRMAsset(asset) {
     if (downloadButton) {
       const url = safeDownloadURL(downloadUrl);
       if (!url) return;
+      // Use the Drive direct-download endpoint; the server's attachment response handles the file save.
       const link = document.createElement('a');
       link.href = url;
-      link.download = asset.vrmDownloadName || (asset.name.replace(/[^a-z0-9_-]+/gi, '_') + '.zip');
-      link.rel = 'noopener';
+      link.rel = 'noopener noreferrer';
       link.style.display = 'none';
       document.body.appendChild(link);
       link.click();
