@@ -2435,6 +2435,7 @@ function requestOpenImageAsPage() {
 $('#openImage').addEventListener('click',event=>{
   event.preventDefault();event.stopImmediatePropagation();requestOpenImageAsPage();
 },true);
+$('#imageFile').addEventListener('cancel',()=>{openAsNewPage=false;},true);
 $('#imageFile').addEventListener('change',event=>{
   if(!openAsNewPage)return;
   event.stopImmediatePropagation();
