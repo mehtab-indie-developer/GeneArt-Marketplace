@@ -110,4 +110,5 @@ The repository keeps the deployable website inside `GeneArt-Features-Button-Upda
 - Artora opens the Photoshop-inspired image, UI and creator design workspace at `artora/`. Its workspace includes Image, UI Design and dedicated YouTube Thumbnail modes; original free templates for social/video/print/marketing, UI/UX and YouTube; and a draggable UI component palette.
 - Artora includes a Signature Studio for mouse/touch-drawn or typed signatures, plus a Tick Library of decorative Blue, CCO, Golden, Creator, Official, Partner, Premium, Staff and other creator badge designs. These are editable artwork elements and do not provide platform verification.
 - The background-removal engine is retained as a planned Artora capability; it will be integrated into the image-editing workspace rather than listed as a separate GeneArt feature.
+- VibeEdit opens a browser-based single-clip video editor starter with three creator presets, trim points, title/subtitle overlays, aspect ratios, colour looks and WebM export where supported.
 - The popup can be closed with the close control, backdrop click, or Escape.
