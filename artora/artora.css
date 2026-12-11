@@ -2629,3 +2629,475 @@ button:focus-visible,input:focus-visible,select:focus-visible{
  .start-action-grid{gap:8px!important}
  .start-action-card{min-height:120px!important}
 }
+
+
+/* ARTORA DESKTOP PAINT WORKSPACE — Krita-style canvas + Paint.NET discoverability */
+.app-shell{
+  height:100dvh;min-height:560px;
+  grid-template-rows:66px minmax(0,1fr);
+  background:#11151b;
+  color:#e9eef5;
+}
+.topbar{
+  height:66px;min-width:0;gap:18px;padding:0 18px;
+  background:#171c23;border-bottom:1px solid #2b333d;
+  box-shadow:0 5px 22px rgba(0,0,0,.2);
+}
+.brand{min-width:150px;gap:10px}
+.brand img{width:36px;height:36px}
+.brand span{font-size:13px;letter-spacing:.17em}
+.brand small{color:#8492a2;font-size:8px;letter-spacing:.21em}
+.mode-switch{
+  flex:0 0 auto;gap:16px;height:100%;padding:0 5px;
+  border:0;border-radius:0;background:transparent;
+}
+.mode-button{
+  position:relative;height:100%;padding:0 10px;border:0;border-radius:0;
+  background:transparent;color:#9caaba;font-size:10px;font-weight:750;
+}
+.mode-button:hover{background:transparent;color:#fff}
+.mode-button.active{background:transparent;color:#f4f7fb;box-shadow:none}
+.mode-button.active:after{
+  content:"";position:absolute;bottom:0;left:7px;right:7px;height:2px;
+  background:#5da9e8;border-radius:2px 2px 0 0;
+}
+.mode-dot{width:6px;height:6px;background:#63788f}
+.mode-button.active .mode-dot{background:#75baff;box-shadow:0 0 8px #75baff66}
+.top-actions{gap:5px;min-width:0}
+.top-button,.icon-action{
+  height:31px;border:1px solid #39424e;border-radius:5px;
+  background:#202833;color:#d1dae4;padding:0 10px;
+  font-size:9px;font-weight:700;
+}
+.top-button:hover,.icon-action:hover{background:#2b3745;border-color:#5a6b7e;color:#fff}
+.top-button.save-button{background:#1e3c32;border-color:#356d56;color:#b7e8ce}
+.top-button.export-button{background:#246da7;border-color:#438ac0;color:#fff}
+.icon-action{width:32px;padding:0}
+.top-divider{height:22px;background:#3a4550}
+.export-format{height:31px;border:1px solid #3c4754;border-radius:5px;background:#1a222d;color:#d6e0eb}
+
+/* Balanced desktop workspace with a broad tool panel and wide canvas */
+.workspace{
+  min-width:0;min-height:0;
+  grid-template-columns:184px minmax(0,1fr) 318px;
+  background:#11151b;
+}
+.toolbox{
+  min-width:0;min-height:0;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:min-content;align-content:start;align-items:stretch;
+  gap:3px;padding:13px 10px 15px;
+  background:#171c23;border-right:1px solid #2c343e;
+}
+.toolbox-heading{
+  grid-column:1/-1;text-align:left;padding:1px 7px 8px;
+  color:#788798;font-size:8px;letter-spacing:.19em;
+}
+.tool-button{
+  position:relative;width:100%;min-width:0;min-height:35px;height:35px;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+  gap:8px;padding:0 7px;
+  border:0;border-radius:5px;background:transparent;color:#a6b1be;
+  box-shadow:none;transition:color .15s ease,background .15s ease;
+}
+.tool-button svg{
+  width:17px;height:17px;flex:0 0 17px;
+  fill:none;stroke:currentColor;stroke-width:1.75;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.tool-button span{
+  display:block;min-width:0;max-width:none;overflow:hidden;
+  color:inherit;font-size:9px;font-weight:650;
+  text-align:left;text-overflow:ellipsis;white-space:nowrap;
+}
+.tool-button:hover{background:#222a34;border:0;color:#f4f7fa}
+.tool-button.active{
+  background:rgba(65,139,201,.15);border:0;
+  box-shadow:none;color:#9ed1ff;
+}
+.tool-button.active:before{
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;
+  border-radius:3px;background:#63b5fb;
+  box-shadow:0 0 9px rgba(99,181,251,.3);
+}
+.toolbox-divider{grid-column:1/-1;width:100%;height:1px;margin:8px 0;background:#303944}
+.toolbox-tip{
+  grid-column:1/-1;margin:5px 4px 0;padding:8px 2px 0;
+  border-top:1px solid #2c3540;color:#7e8e9e;
+  font-size:8px;line-height:1.5;text-align:left;
+}
+.color-wheel-dock{
+  grid-column:1/-1;min-width:0;display:flex;flex-direction:column;
+  align-items:stretch;gap:7px;padding:10px 8px 8px;margin-top:8px;
+  border:0;border-top:1px solid #303944;border-radius:0;
+  background:transparent;box-shadow:none;
+}
+.color-wheel-heading strong{color:#e0e7ef;font-size:9px}
+.color-wheel-heading span{color:#8291a1;font-size:7px}
+.color-wheel-stage{width:100px;height:100px;align-self:center}
+#colorWheelCanvas{width:100px;height:100px}
+.color-wheel-marker{width:10px;height:10px;border:2px solid #fff;box-shadow:0 0 0 1px #111,0 0 8px #fff8}
+.color-wheel-current{gap:8px}
+.color-wheel-current span{color:#a3b0bd;font-size:7px}
+.color-wheel-current i{width:14px;height:14px;border:1px solid #7b8998;border-radius:50%}
+.color-wheel-swatches{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.color-wheel-swatches button{
+  width:15px;height:15px;border:1px solid #8e9baa;border-radius:50%;
+  background:var(--swatch);box-shadow:none;
+}
+.color-wheel-swatches button:hover{outline:2px solid #87c8fb;outline-offset:2px}
+
+/* Main command/menu row and the contextual tool-control strip */
+.editor{
+  min-width:0;min-height:0;
+  grid-template-rows:34px 52px 43px 34px minmax(0,1fr) 26px;
+  background:#11161d;
+}
+.studio-menu-bar{
+  min-width:0;position:relative;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 12px;background:#1a2028;border-bottom:1px solid #303944;
+}
+.studio-menu-buttons{height:100%;display:flex;align-items:stretch;gap:1px}
+.studio-menu-buttons button{
+  min-width:52px;height:100%;padding:0 9px;border:0;border-radius:0;
+  background:transparent;color:#aab5c2;font-size:9px;font-weight:650;
+}
+.studio-menu-buttons button:hover,.studio-menu-buttons button.active{
+  background:rgba(111,149,186,.13);color:#f1f6fb;
+}
+.menu-shortcuts{color:#78899a;font:8px ui-monospace,Consolas,monospace}
+.menu-command-panel{
+  top:32px;left:8px;z-index:40;width:min(680px,calc(100vw - 180px));
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:10px;
+  border:1px solid #3a4857;border-radius:7px;
+  background:#1c2530;box-shadow:0 20px 55px #000c;
+}
+.menu-command-panel button{
+  min-height:31px;padding:5px 9px;border:1px solid #364454;
+  border-radius:4px;background:#242f3b;color:#d7e1eb;
+  font-size:9px;text-align:left;
+}
+.menu-command-panel button:hover{border-color:#5286b4;background:#2c4054;color:#fff}
+.tool-options-toolbar{
+  min-width:0;min-height:52px;display:flex;align-items:center;gap:13px;
+  overflow-x:auto;overflow-y:hidden;padding:5px 12px;
+  background:#202731;border-bottom:1px solid #343e49;
+  scrollbar-width:thin;
+}
+.tool-options-identity{
+  min-width:98px;display:flex;flex-direction:column;justify-content:center;gap:3px;
+  padding-right:11px;border-right:1px solid #3a4652;
+}
+.tool-options-kicker{color:#7e8e9f;font:750 7px ui-monospace,Consolas,monospace;letter-spacing:.14em}
+.tool-options-identity strong{color:#f0f4f8;font-size:10px;font-weight:800;white-space:nowrap}
+.tool-options-separator{display:none}
+.tool-settings{
+  width:auto;min-width:0;display:flex;flex:0 0 auto;flex-direction:row;
+  align-items:center;gap:14px;padding:0;
+}
+.tool-setting-group{
+  min-width:0;display:flex;flex:0 0 auto;align-items:center;gap:7px;
+}
+.tool-setting-group[hidden]{display:none!important}
+.tool-setting-group label{
+  display:flex;align-items:center;gap:5px;
+  color:#a3afbd;font-size:8px;font-weight:700;white-space:nowrap;
+}
+.tool-setting-group label b{
+  color:#e5edf5;font:8px ui-monospace,Consolas,monospace;
+}
+.tool-setting-group input[type=color]{
+  width:29px;height:28px;padding:2px;border:1px solid #495767;
+  border-radius:4px;background:#171e27;
+}
+.tool-setting-group input[type=range]{
+  width:82px;max-width:10vw;margin:0;accent-color:#69b4f0;
+}
+.tool-setting-group select{
+  height:29px;min-width:86px;padding:0 8px;
+  border:1px solid #455262;border-radius:4px;
+  background:#171f29;color:#e1eaf3;font-size:9px;
+}
+.tool-options-spacer{flex:1 0 10px}
+.toolbar-utility-button{
+  flex:0 0 auto;display:flex;align-items:center;gap:7px;
+  height:30px;padding:0 10px;border:1px solid #465565;
+  border-radius:5px;background:#1b242e;color:#cbd7e3;
+  font-size:8px;font-weight:750;white-space:nowrap;
+}
+.toolbar-utility-button svg{
+  width:14px;height:14px;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+.toolbar-utility-button:hover{border-color:#6b9ac3;background:#293745;color:#fff}
+
+.document-bar{
+  height:43px;min-width:0;padding:0 13px;
+  background:#171e27;border-bottom:1px solid #303944;
+}
+.document-name strong{color:#edf3f8;font-size:10px}
+.saved-label{color:#8f9ead;font-size:8px}
+.canvas-actions{gap:5px}
+.canvas-actions button{
+  height:27px;min-width:28px;padding:0 8px;
+  border:1px solid #3a4653;border-radius:4px;
+  background:#202a35;color:#d1dce7;font-size:9px;
+}
+.canvas-actions button:hover{background:#2c3b4b;color:#fff}
+.canvas-actions span{color:#dce6f0;font-size:9px}
+.page-tabs{
+  height:34px;min-width:0;gap:5px;padding:3px 9px 0;
+  background:#171e27;border-bottom:1px solid #2f3945;
+}
+.page-tab-list{gap:3px}
+.page-tab{
+  min-width:120px;max-width:210px;height:30px;
+  padding:0 10px;border:0;border-bottom:2px solid transparent;
+  border-radius:5px 5px 0 0;background:transparent;color:#8f9eae;
+  font-size:9px;
+}
+.page-tab:hover{background:#222d39;color:#e8f1fa}
+.page-tab.active{
+  border-bottom-color:#68b7f4;border-color:transparent;
+  background:#232e3a;color:#eef5fb;
+}
+.page-tab-close{border-radius:50%}
+.page-tab-close:hover{background:#3c4a58}
+.page-add-button{
+  width:25px;height:25px;border:0;border-radius:50%;
+  background:transparent;color:#9fb1c4;font-size:17px;
+}
+.page-add-button:hover{background:#273747;color:#fff}
+
+/* Large neutral artboard stage, with correct scrolling when zoomed beyond the viewport */
+.canvas-stage{
+  min-width:0;min-height:0;overflow:auto;
+  display:flex;align-items:flex-start;justify-content:flex-start;
+  padding:22px;background-color:#10161e;
+  background-image:radial-gradient(rgba(129,153,178,.2) .7px,transparent .7px);
+  background-size:20px 20px;
+}
+.canvas-wrap{
+  flex:0 0 auto;margin:auto;
+  box-shadow:0 22px 65px rgba(0,0,0,.52),0 0 0 1px rgba(200,216,232,.2);
+}
+#artboard{display:block;max-width:none;background:transparent;touch-action:none}
+#brushCursor{
+  border:1px solid #eaf4ff!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.75),0 0 0 5px rgba(255,255,255,.04);
+}
+.stage-hint{
+  left:50%;bottom:11px;padding:6px 10px;
+  border:1px solid #394757;border-radius:5px;
+  background:rgba(21,30,41,.94);color:#91a3b6;
+  font-size:8px;backdrop-filter:blur(9px);
+}
+.statusbar{
+  height:26px;padding:0 12px;background:#151b23;border-top:1px solid #303944;
+  color:#8292a3;font:8px ui-monospace,Consolas,monospace;
+}
+
+/* Paint.NET-like discoverable right dock: Properties, Layers, Assets, History and Colours */
+.inspector{
+  min-width:0;min-height:0;grid-template-rows:42px minmax(0,1fr);
+  background:#171d25;border-left:1px solid #303944;
+}
+.inspector-tabs{
+  min-width:0;height:42px;gap:0;padding:0 5px;
+  border-bottom:1px solid #303944;
+}
+.inspector-tab{
+  min-width:0;flex:1;padding:0 5px;
+  background:transparent;color:#8d9dac;font-size:8px;font-weight:750;
+}
+.inspector-tab:hover{background:transparent;color:#f2f6fa}
+.inspector-tab.active{background:transparent;color:#f1f6fb}
+.inspector-tab.active:after{
+  left:5px;right:5px;bottom:0;height:2px;background:#69b4ef;
+}
+.inspector-tab span{
+  margin-left:3px;padding:1px 4px;border-radius:10px;
+  background:#2c3846;color:#d5e3ef;font-size:7px;
+}
+.inspector-panel{
+  min-width:0;min-height:0;overflow:auto;padding:15px 14px 24px;
+  background:transparent;
+}
+.inspector-panel[hidden]{display:none!important}
+.panel-title{color:#e8eff6;font-size:11px}
+.panel-kicker{color:#8aa1b6}
+.field-label{color:#a1b0bf;font-size:9px}
+.field-label input,.field-label select,.property-input{
+  height:32px;border:1px solid #3b4754;border-radius:5px;
+  background:#111820;color:#e9f0f6;
+}
+.property-help{color:#8393a3}
+.panel-actions button,.secondary-button{
+  height:30px;border:1px solid #455260;border-radius:5px;
+  background:#202a35;color:#dce6ef;
+}
+.primary-button{height:33px;border:1px solid #428dc3;border-radius:5px;background:#276fa8;color:#fff}
+.layer-list{gap:4px}
+.layer-item{
+  min-height:42px;border:1px solid transparent;border-radius:5px;
+  background:#1c2631;color:#dbe5ef;
+}
+.layer-item.selected{border-color:#477ba4;background:#223a50}
+.history-entry{
+  width:100%;min-height:34px;display:flex;align-items:center;gap:8px;
+  padding:5px 7px;border:0;border-bottom:1px solid #2d3742;
+  background:transparent;color:#cbd7e2;text-align:left;font-size:9px;
+}
+.history-entry:hover{background:#222e3b;color:#fff}
+.history-index{color:#7d9ab5;font:8px ui-monospace,Consolas,monospace}
+.history-entry small{margin-left:auto;color:#7c93a8;font-size:7px}
+.color-panel-row{gap:8px}
+.color-panel-row input[type=color]{border:1px solid #485665;border-radius:4px;background:#101822}
+.color-swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.color-swatch{width:24px;height:24px;border:1px solid #677789;border-radius:50%}
+.color-swatch:hover{outline:2px solid #94caff;outline-offset:2px}
+
+/* The start screen should feel like an editor launchpad, not a web landing page */
+.start-screen{
+  gap:23px;padding:34px;
+  background:
+    radial-gradient(ellipse at 50% 0,rgba(67,115,157,.19),transparent 50%),
+    linear-gradient(145deg,#18212c,#0f151d 68%,#151c25);
+}
+.start-screen-header h1{color:#f2f6fb;font-size:clamp(24px,3vw,34px);font-weight:800}
+.start-screen-header p{color:#9aaabb}
+.start-eyebrow{color:#7cb8e9}
+.start-action-card{
+  min-height:96px;grid-template-columns:36px 1fr;column-gap:11px;
+  padding:14px;border:1px solid #3a4755;border-radius:8px;
+  background:linear-gradient(145deg,#202b37,#171f29);
+}
+.start-action-card:hover{border-color:#6598c2;background:#263544}
+.start-action-card.primary-start-card{border-color:#4c8dbb;background:linear-gradient(145deg,#274d6c,#1b2d3d)}
+.start-action-icon{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  color:#9bc9ee;font-size:23px;
+}
+.start-action-card strong{font-size:10px;color:#f0f5f9}
+.start-action-card small{font-size:8px;color:#9babb9}
+.start-dropzone{
+  border:1px dashed #4b6175;border-radius:8px;background:rgba(22,33,45,.5);
+  color:#c8d5e2;
+}
+.start-footer{color:#8193a4}
+.start-ready-dot{background:#5bc99e}
+
+/* Clear status for History and active layer */
+#historyPanel .empty-state,.empty-state{color:#8596a7}
+#historyPanel .panel-actions button{min-width:70px}
+#propertiesPanel .field-label{margin-bottom:13px}
+
+/* Native fullscreen and canvas-focus modes */
+.app-shell:fullscreen{width:100vw;height:100dvh;min-height:0;background:#11151b}
+.app-shell.canvas-focus{grid-template-rows:0 minmax(0,1fr)}
+.app-shell.canvas-focus>.topbar,
+.app-shell.canvas-focus .toolbox,
+.app-shell.canvas-focus .inspector,
+.app-shell.canvas-focus .studio-menu-bar,
+.app-shell.canvas-focus .tool-options-toolbar{display:none!important}
+.app-shell.canvas-focus .workspace{grid-template-columns:0 minmax(0,1fr) 0}
+.app-shell.canvas-focus .editor{grid-template-rows:43px 34px minmax(0,1fr) 26px}
+.app-shell.canvas-focus .document-bar{grid-row:1}
+.app-shell.canvas-focus .page-tabs{grid-row:2}
+.app-shell.canvas-focus .canvas-stage{grid-row:3}
+.app-shell.canvas-focus .statusbar{grid-row:4}
+.app-shell.canvas-focus #toggleCanvasFocus{border-color:#6a8299;background:#263440;color:#fff}
+
+/* Tablet & mobile adaptations */
+@media(max-width:1300px){
+  .topbar{gap:10px;padding:0 12px}
+  .brand{min-width:112px}
+  .mode-switch{gap:7px}
+  .mode-button{padding:0 7px;font-size:9px}
+  .top-actions{gap:3px}
+  .top-button{padding:0 7px;font-size:8px}
+  .workspace{grid-template-columns:170px minmax(0,1fr) 292px}
+  .tool-options-toolbar{gap:9px;padding:5px 8px}
+  .tool-settings{gap:9px}
+  .tool-setting-group input[type=range]{width:68px}
+}
+@media(max-width:980px){
+  .app-shell{grid-template-rows:auto minmax(0,1fr)}
+  .topbar{height:auto;min-height:61px;flex-wrap:wrap;gap:7px;padding:7px 10px}
+  .brand{height:36px;min-width:112px}
+  .mode-switch{height:36px;margin-left:auto}
+  .mode-button{height:36px}
+  .top-actions{width:100%;overflow-x:auto;padding:2px 0 3px}
+  .workspace{grid-template-columns:154px minmax(0,1fr)}
+  .toolbox{padding:10px 7px}
+  .inspector{
+    position:fixed;z-index:70;top:120px;right:0;bottom:26px;
+    width:min(330px,86vw);box-shadow:-18px 0 50px rgba(0,0,0,.4);
+    transform:translateX(105%);transition:transform .2s ease;
+  }
+  body.mobile-inspector-open .inspector{transform:translateX(0)}
+  .tool-options-toolbar{gap:8px}
+  .tool-options-identity{min-width:86px}
+  .tool-setting-group input[type=range]{width:60px}
+  .menu-shortcuts{display:none}
+}
+@media(max-width:640px){
+  .app-shell{min-height:0}
+  .topbar{padding:6px 8px;gap:5px}
+  .brand{min-width:90px}
+  .brand img{width:30px;height:30px}
+  .brand span{font-size:11px}
+  .mode-switch{gap:3px;height:34px}
+  .mode-button{height:34px;padding:0 5px;font-size:8px}
+  .mode-dot{width:5px;height:5px;margin-right:4px}
+  .top-actions .top-button{height:29px;font-size:8px;padding:0 7px}
+  .workspace{grid-template-columns:128px minmax(0,1fr)}
+  .toolbox{padding:8px 5px;gap:2px}
+  .tool-button{height:31px;min-height:31px;gap:5px;padding:0 5px}
+  .tool-button svg{width:15px;height:15px;flex-basis:15px}
+  .tool-button span{font-size:7px}
+  .color-wheel-stage{width:80px;height:80px}
+  #colorWheelCanvas{width:80px;height:80px}
+  .toolbox-tip{font-size:7px}
+  .editor{grid-template-rows:31px 46px 39px 31px minmax(0,1fr) 23px}
+  .studio-menu-buttons{overflow-x:auto}
+  .studio-menu-buttons button{min-width:44px;padding:0 5px;font-size:7px}
+  .tool-options-toolbar{min-height:46px;gap:7px;padding:4px 6px}
+  .tool-options-identity{min-width:69px;padding-right:6px}
+  .tool-options-kicker{font-size:6px}
+  .tool-options-identity strong{font-size:8px}
+  .tool-settings{gap:8px}
+  .tool-setting-group{gap:5px}
+  .tool-setting-group label{font-size:7px}
+  .tool-setting-group label b{font-size:7px}
+  .tool-setting-group input[type=range]{width:48px}
+  .tool-setting-group select{height:25px;min-width:72px;font-size:8px}
+  .tool-setting-group input[type=color]{width:25px;height:24px}
+  .toolbar-utility-button{width:30px;height:27px;padding:0;justify-content:center}
+  .toolbar-utility-button span{display:none}
+  .document-bar{height:39px;padding:0 6px}
+  .document-name{gap:5px}
+  .document-name strong{max-width:105px;font-size:8px}
+  .saved-label{font-size:7px}
+  .canvas-actions{gap:3px}
+  .canvas-actions button{height:24px;min-width:23px;padding:0 5px;font-size:7px}
+  .canvas-actions #toggleCanvasFocus{display:none}
+  .page-tabs{height:31px;padding:2px 5px 0}
+  .page-tab{min-width:90px;height:28px;font-size:8px}
+  .canvas-stage{padding:8px}
+  .statusbar{height:23px;font-size:6px;padding:0 6px}
+  .inspector{top:105px;bottom:23px;width:min(325px,90vw)}
+  .inspector-tabs{height:40px}
+  .inspector-tab{font-size:7px}
+  .start-screen{padding:17px;gap:15px}
+  .start-action-grid{gap:7px}
+  .start-action-card{min-height:83px;padding:9px;grid-template-columns:24px 1fr;column-gap:7px}
+  .start-action-card strong{font-size:8px}
+  .start-action-card small{font-size:7px}
+  .start-action-icon{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .inspector{transition:none}
+  .mode-button,.tool-button,.top-button,.toolbar-utility-button{transition:none}
+}
