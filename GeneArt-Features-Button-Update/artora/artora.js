@@ -209,7 +209,7 @@ function drawLayer(l){
    ctx.stroke();
   }
  }else if(l.type==='text'){
-  ctx.fillStyle=l.color||'#17283b';ctx.font=(l.weight||'600')+' '+(l.fontSize||32)+'px '+(l.fontFamily||'Arial');
+  ctx.fillStyle=l.color||'#17283b';ctx.font=(l.fontStyle==='italic'?'italic ':'normal ')+(l.weight||'600')+' '+(l.fontSize||32)+'px '+(l.fontFamily||'Arial');
   ctx.textBaseline='top';
   if(l.shadow){ctx.shadowColor='#0009';ctx.shadowBlur=8;ctx.shadowOffsetY=3;}
   ctx.beginPath();ctx.rect(l.x,l.y,Math.max(10,l.w||700),Math.max(10,l.h||120));ctx.clip();
@@ -286,7 +286,7 @@ function addText(x,y,initial){
  const value=window.prompt('Enter your text',initial||'Your text');
  if(value===null||!value.trim())return;
  const size=doc.mode==='youtube'?58:doc.mode==='ui'?36:44;
- addLayer(makeLayer('text',{name:value.slice(0,28),x:x,y:y,w:Math.max(100,Math.min(850,doc.width-x-20)),h:size*1.5,text:value,fontSize:size,color:activeColor,weight:'700',fontFamily:'Arial'}));
+ addLayer(makeLayer('text',{name:value.slice(0,28),x:x,y:y,w:Math.max(100,Math.min(850,doc.width-x-20)),h:size*1.5,text:value,fontSize:size,color:activeColor,weight:'700',fontFamily:$('#textFontFamily')?$('#textFontFamily').value:'Arial',fontStyle:'normal'}));
 }
 function pointFromEvent(ev){
  const r=canvas.getBoundingClientRect();
@@ -372,8 +372,12 @@ function renderProperties(){
  '<div class="panel-kicker">Appearance</div><label class="field-label">Opacity <span id="opacityText">'+Math.round((l.opacity==null?1:l.opacity)*100)+'%</span><input data-prop="opacity" type="range" min="0" max="100" value="'+Math.round((l.opacity==null?1:l.opacity)*100)+'"></label>';
  if(['rect','text','path','component'].includes(l.type))html+='<label class="field-label">Colour<input data-prop="'+(l.type==='rect'||l.type==='component'?'fill':'color')+'" type="color" value="'+esc(l.fill||l.color||'#236fce')+'"></label>';
  if(l.type==='text'||l.type==='component')html+='<label class="field-label">Text<input data-prop="text" value="'+esc(l.text||'')+'"></label>';
- if(l.type==='text')html+='<div class="property-grid"><label class="field-label">Font size<input data-prop="fontSize" type="number" min="6" max="240" value="'+(l.fontSize||32)+'"></label>'+
- '<label class="field-label">Weight<select data-prop="weight"><option value="400" '+(l.weight==='400'?'selected':'')+'>Regular</option><option value="600" '+(l.weight==='600'?'selected':'')+'>Semi-bold</option><option value="700" '+(l.weight==='700'?'selected':'')+'>Bold</option><option value="900" '+(l.weight==='900'?'selected':'')+'>Black</option></select></label></div>';
+ if(l.type==='text')html+='<label class="field-label">Font family<select data-prop="fontFamily">'+
+ ['Arial','Inter','Segoe UI','Helvetica','Verdana','Tahoma','Georgia','Times New Roman','Courier New','Trebuchet MS','Impact'].map(function(family){return '<option value="'+esc(family)+'" '+((l.fontFamily||'Arial')===family?'selected':'')+'>'+esc(family)+'</option>';}).join('')+
+ '</select></label>'+
+ '<div class="property-grid"><label class="field-label">Font size<input data-prop="fontSize" type="number" min="6" max="240" value="'+(l.fontSize||32)+'"></label>'+
+ '<label class="field-label">Weight<select data-prop="weight"><option value="400" '+(l.weight==='400'?'selected':'')+'>Regular</option><option value="600" '+(l.weight==='600'?'selected':'')+'>Semi-bold</option><option value="700" '+(l.weight==='700'?'selected':'')+'>Bold</option><option value="900" '+(l.weight==='900'?'selected':'')+'>Black</option></select></label>'+
+ '<label class="field-label">Style<select data-prop="fontStyle"><option value="normal" '+((l.fontStyle||'normal')==='normal'?'selected':'')+'>Normal</option><option value="italic" '+(l.fontStyle==='italic'?'selected':'')+'>Italic</option></select></label></div>';
  html+='<div class="panel-actions"><button id="duplicate" type="button">Duplicate</button><button id="deleteSelected" type="button">Delete</button></div>'+
  '<p class="property-help">Drag the selected layer to move it. Use the values above for precise placement.</p>';
  props.innerHTML=html;
@@ -2590,6 +2594,25 @@ setInspector=function(name){
     renderLayers();
   }
 };
+
+/* Contextual typography control in the left tool-options dock. */
+$('#textFontFamily').addEventListener('change',function(){
+  const layer=selectedLayer();
+  if(layer&&layer.type==='text'){
+    checkpoint('Change text font');
+    layer.fontFamily=this.value;
+    renderCanvas();renderProperties();scheduleSave();
+  }
+});
+const previousSetToolTypography=setTool;
+setTool=function(name){
+  previousSetToolTypography(name);
+  const show=name==='text';
+  $('#textFontFamily').hidden=!show;
+  $('#textFontFamilyLabel').hidden=!show;
+};
+$('#textFontFamily').hidden=true;
+$('#textFontFamilyLabel').hidden=true;
 
 initialize();
 })();
