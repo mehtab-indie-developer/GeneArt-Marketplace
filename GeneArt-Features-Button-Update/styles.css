@@ -6242,3 +6242,31 @@ html[data-site-theme="poison"]{background:#26320b!important}
  .ga-app-submit-button{width:100%;min-width:0}
 }
 @media(prefers-reduced-motion:reduce){.ga-app-submit-cta,.ga-app-submit-button{transition:none}}
+
+
+/* The general asset detail page is an immersive full-screen view. */
+.modal-backdrop:has(.asset-detail-page){
+  display:block;
+  padding:0;
+  overflow:hidden;
+}
+.modal-panel:has(.asset-detail-page){
+  display:block;
+  box-sizing:border-box;
+  width:100vw;
+  min-width:100vw;
+  max-width:100vw;
+  height:100dvh;
+  min-height:100dvh;
+  max-height:100dvh;
+  margin:0;
+  padding:clamp(18px,2.5vw,40px);
+  border-radius:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+@media(max-width:600px){
+  .modal-panel:has(.asset-detail-page){
+    padding:16px 12px 22px;
+  }
+}
