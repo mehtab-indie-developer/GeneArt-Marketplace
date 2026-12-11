@@ -1432,12 +1432,13 @@ function setBackgroundProgress(title, detail) {
 }
 async function waitForArtoraAI() {
   if (window.ArtoraAI) return window.ArtoraAI;
+  if (window.ArtoraAIError) throw new Error(window.ArtoraAIError);
   await Promise.race([
     new Promise(resolve => window.addEventListener('artora-ai-ready',resolve,{once:true})),
-    new Promise((_,reject) => window.addEventListener('artora-ai-error',event=>reject(new Error(event.detail&&event.detail.message?event.detail.message:'AI library failed to load.')), {once:true})),
-    new Promise((_,reject) => setTimeout(()=>reject(new Error('AI engine did not load. Check your internet connection and refresh Artora.')),12000))
+    new Promise((_,reject) => window.addEventListener('artora-ai-error',event=>reject(new Error(event.detail&&event.detail.message?event.detail.message:(window.ArtoraAIError||'AI library failed to load.'))), {once:true})),
+    new Promise((_,reject) => setTimeout(()=>reject(new Error('AI engine did not load. Check your internet connection and refresh Artora.')),15000))
   ]);
-  if (!window.ArtoraAI) throw new Error('AI background removal is unavailable.');
+  if (!window.ArtoraAI) throw new Error(window.ArtoraAIError||'AI background removal is unavailable.');
   return window.ArtoraAI;
 }
 function revokeBackgroundPreviewUrls() {
@@ -1459,17 +1460,17 @@ async function showProcessedBackground() {
 }
 async function runBackgroundAI(file) {
   if (!file) return;
+  if (backgroundRunning) { say('Background removal is already running. Please wait for the current image.'); return; }
   if (!file.type.startsWith('image/')) { say('Choose an image file.'); return; }
   if (file.size > 20 * 1024 * 1024) { say('Please choose an image smaller than 20 MB.'); return; }
   backgroundSourceFile = file; backgroundBaseBlob = null; backgroundFinalBlob = null;
-  if (backgroundRunning) return;
   revokeBackgroundPreviewUrls();
   backgroundOriginalUrl = URL.createObjectURL(file);
   $('#backgroundOriginalPreview').src = backgroundOriginalUrl;
   $('#backgroundOriginalSize').textContent = (file.size/1024/1024).toFixed(1) + ' MB';
   $('#backgroundPreviewGrid').hidden = true; $('#backgroundResultActions').hidden = true;
   backgroundRunning = true;
-  setBackgroundProgress('Starting AI background removal…','The first run downloads the small AI model; later runs use its browser cache.');
+  setBackgroundProgress('Starting AI background removal…','The first run downloads the general model; a portrait model is available as a fallback. Both are cached by your browser.');
   try {
     const ai = await waitForArtoraAI();
     const blob = await ai.removeBackground(file, status => {
@@ -1478,7 +1479,7 @@ async function runBackgroundAI(file) {
     });
     backgroundBaseBlob = blob;
     await showProcessedBackground();
-    say('AI background removal complete. Download the PNG or add it to your design.');
+    say('Background removed with '+(ai.lastModel||'AI')+'. Download the PNG or edit it in Artora.');
   } catch (error) {
     $('#backgroundProgress').hidden = false;
     $('#backgroundProgressTitle').textContent = 'Background removal could not finish';
