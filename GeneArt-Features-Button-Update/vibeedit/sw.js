@@ -1,5 +1,5 @@
-const CACHE_NAME='geneart-vibeedit-v3';
-const APP_FILES=['./','./index.html','./vibeedit.css?v=3','./vibeedit.js?v=3','./manifest.webmanifest','./icon.svg'];
+const CACHE_NAME='geneart-vibeedit-v4';
+const APP_FILES=['./','./index.html','./vibeedit.css?v=4','./vibeedit.js?v=4','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(async cache=>{
   await Promise.all(APP_FILES.map(async path=>{try{await cache.add(path)}catch(error){console.warn('[VibeEdit SW] Cache skipped:',path,error)}}));
