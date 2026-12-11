@@ -1149,7 +1149,9 @@ function relatedItemsMarkup(asset) {
       ? item.subcategories[0]
       : (item.audioType || item.type || item.category);
     return '<button class="mat-related-card ga-related-card" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.name) + '">' +
-      '<span class="mat-related-preview"><img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2"></span>' +
+      '<span class="mat-related-preview">' + (isAudio
+        ? audioArtworkMarkup(item)
+        : '<img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2">') + '</span>' +
       '<span class="mat-related-copy"><strong>' + escapeHTML(item.name) + '</strong><small>' + escapeHTML(subcategory) + (origin ? ' · ' + origin : '') + '</small>' +
       '<em>' + openLabel + '</em></span></button>';
   }).join('');
@@ -1525,7 +1527,9 @@ function audioArtworkMarkup(asset) {
     const height = 22 + ((seed * (index + 5) + index * index * 13) % 118);
     const x = 40 + index * 21;
     const opacity = (0.34 + ((seed + index * 7) % 55) / 100).toFixed(2);
-    return '<rect x="' + x + '" y="' + (170 - height / 2) + '" width="9" height="' + height + '" rx="4.5" fill="#fff" opacity="' + opacity + '"/>';
+    const speed = (0.72 + ((seed + index * 13) % 70) / 100).toFixed(2);
+    const delay = (-((seed + index * 17) % 130) / 100).toFixed(2);
+    return '<rect class="ga-audio-equalizer-bar" style="--ga-audio-bar-speed:' + speed + 's;--ga-audio-bar-delay:' + delay + 's" x="' + x + '" y="' + (170 - height / 2) + '" width="9" height="' + height + '" rx="4.5" fill="#fff" opacity="' + opacity + '"/>';
   }).join('');
   const subcategory = Array.isArray(asset.subcategories) && asset.subcategories.length
     ? asset.subcategories[0] : 'AUDIO';
