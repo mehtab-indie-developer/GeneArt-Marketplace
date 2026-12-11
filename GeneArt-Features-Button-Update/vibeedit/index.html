@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="VibeEdit">
 <title>VibeEdit Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="vibeedit.css?v=7">
-<script src="vibeedit.js?v=7" defer></script>
+<link rel="stylesheet" href="vibeedit.css?v=8">
+<script src="vibeedit.js?v=8" defer></script>
 </head>
 <body>
 <div class="app-shell" id="editorApp" hidden>
@@ -30,6 +30,17 @@
   <button class="button button-primary" id="exportButton" type="button" disabled>Export video ↗</button>
  </div>
 </header>
+
+<nav class="workspace-bar" id="workspaceBar" aria-label="Editing workspaces">
+ <div class="workspace-tabs">
+  <button type="button" class="workspace-tab active" data-workspace-tab="edit" aria-pressed="true"><span>⌘</span> Edit</button>
+  <button type="button" class="workspace-tab" data-workspace-tab="color" aria-pressed="false"><span>◉</span> Color</button>
+  <button type="button" class="workspace-tab" data-workspace-tab="audio" aria-pressed="false"><span>♫</span> Audio</button>
+  <button type="button" class="workspace-tab" data-workspace-tab="titles" aria-pressed="false"><span>T</span> Titles</button>
+  <button type="button" class="workspace-tab" data-workspace-tab="transitions" aria-pressed="false"><span>◫</span> Transitions</button>
+ </div>
+ <div class="workspace-bar-meta"><span><i></i> LOCAL EDITING WORKSPACE</span><button type="button" id="workspaceExportButton">Deliver / Export ↗</button></div>
+</nav>
 
 <nav class="mobile-toolbar" aria-label="Editor panels">
  <button type="button" class="mobile-tab active" data-mobile-panel="mediaPanel">Media</button>
@@ -52,6 +63,10 @@
   <input id="imageInput" type="file" accept="image/*" hidden>
   <div class="tool-shelf" id="toolShelf" aria-live="polite"></div>
   <div class="library-heading" id="libraryHeading"><strong>Project files</strong><span>DRAG TO TIMELINE</span></div>
+  <div class="media-library-tools" id="mediaLibraryTools">
+   <label class="media-search"><span>⌕</span><input type="search" id="mediaSearch" placeholder="Search project media…" aria-label="Search project media"></label>
+   <select id="mediaSort" aria-label="Sort project media"><option value="recent">Recently added</option><option value="name">Name A–Z</option><option value="type">Media type</option></select>
+  </div>
   <div class="media-list" id="mediaList"><div class="empty-media"><span>▧</span><strong>Your library is empty</strong><small>Import a video, image or audio file to begin.</small></div></div>
   <div class="panel-note" id="mediaPanelNote"><span>i</span><p>Your original media stays on this device. Drag any file from here onto a timeline track to place it exactly.</p></div>
  </aside>
@@ -68,7 +83,7 @@
   </div>
 
   <div class="platform-strip" aria-label="Recommended platform formats">
-   <span class="platform-strip-label">QUICK FORMAT</span>
+   <span class="platform-strip-label">PLATFORM</span>
    <button type="button" class="platform-preset active" data-platform="youtube">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 8.5 16 12l-6 3.5z" fill="var(--icon-cutout)"/></svg><span><b>YouTube</b><small>16:9 video</small></span>
    </button>
@@ -194,7 +209,7 @@
   </div>
  </main>
  <footer class="intro-footer"><span class="intro-footer-note"><i></i> OFFLINE-READY AFTER FIRST LOAD</span><div class="intro-platforms"><span>YOUTUBE</span><span>REELS</span><span>SHORTS</span><span>TIKTOK</span></div><span class="intro-footer-brand">A GENEART CREATOR TOOL <b>✦</b></span></footer>
- <input id="startMediaInput" type="file" accept="video/*,audio/*,image/*" multiple hidden>
+ <input id="startMediaInput" class="sr-only-file-input" type="file" accept="video/*,audio/*,image/*" multiple aria-label="Choose video, image or audio files">
 </section>
 
 <div class="export-overlay" id="exportOverlay" hidden>
