@@ -114,9 +114,9 @@ const ASSETS = [
       'assets/VRM%20MODEL%201/vrm.1.p.2.png',
       'assets/VRM%20MODEL%201/vrm.1.p.3.png'
     ],
-    description: 'VRM 0.0 avatar preview with three image views. Review the model information and creator-provided Conditions of Use before downloading the ZIP archive.',
-    format: 'VRM 0.0 (.vrm) · ZIP archive',
-    fileSize: 'ZIP archive · Google Drive',
+    description: 'VRM 0.0 avatar preview with three image views. Review the model information and creator-provided Conditions of Use before downloading the original VRM file.',
+    format: 'VRM 0.0 (.vrm)',
+    fileSize: 'VRM file · Google Drive',
     compatibility: 'VRoid Studio · Blender (VRM add-on) · Unity (UniVRM) — verify exact versions',
     platforms: [{ name: 'VRoid Studio', icon: 'V' }, { name: 'Blender', icon: 'B' }, { name: 'Unity', icon: '◈' }],
     license: 'See model-specific Conditions of Use',
@@ -141,8 +141,8 @@ const ASSETS = [
       alterations: 'Allow',
       attribution: 'Not required'
     },
-    vrmDownloadUrl: 'https://drive.usercontent.google.com/download?id=1i1Zb2HFF1EsbXpdF2BXkj-UFbcFOz45g&export=download&confirm=t',
-    vrmDownloadName: 'VRM_Character_Demo.zip',
+    vrmDownloadUrl: 'https://drive.usercontent.google.com/download?id=1jDaZpt_dR-WJpfm9dzszeJU7iPw0ar-W&export=download&confirm=t',
+    vrmDownloadName: 'VRM_Character_Demo.vrm',
     subcategories: ['Avatars', 'VTuber'],
     tags: ['VRM', 'VRoid', 'avatar', 'VTuber', 'humanoid'],
     featured: false,
@@ -1254,7 +1254,7 @@ function showVRMAsset(asset) {
     ['HUMANOID RIG', asset.rigType || 'Not supplied'],
     ['EXPRESSIONS', asset.expressions || 'Not supplied'],
     ['PHYSICS', asset.physics || 'Not supplied'],
-    ['FILE SIZE', asset.fileSize || 'ZIP archive'],
+    ['FILE SIZE', asset.fileSize || 'Not supplied'],
     ['COMPATIBILITY', asset.compatibility || 'Not supplied']
   ];
   const profileMarkup = profile.map(([label, value]) =>
@@ -1324,7 +1324,7 @@ function showVRMAsset(asset) {
             (getAssetAttribution(asset) ? '<button type="button" class="ga-vrm-copy" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '">COPY ATTRIBUTION</button>' : '') +
           '</div></section>' +
           '<section class="ga-vrm-panel"><div class="ga-vrm-section-head"><span>02 / CONDITIONS OF USE</span><small>THIS MODEL ONLY</small></div><div class="ga-vrm-conditions-grid">' + conditionsMarkup + '</div><p class="ga-vrm-conditions-note">These values are shown as provided for this model.</p></section>' +
-          '<section class="ga-vrm-panel ga-vrm-download-panel"><div class="ga-vrm-section-head"><span>03 / GET THIS AVATAR</span><small>ZIP ARCHIVE</small></div><p>Download the original VRM ZIP archive.</p><button class="ga-vrm-download" type="button" data-vrm-download ' + (downloadUrl ? '' : 'disabled') + '>↓ DOWNLOAD VRM ZIP</button><small class="ga-vrm-download-note">' + (downloadUrl ? 'Direct Google Drive download · ZIP archive' : 'Download file not supplied.') + '</small></section>' +
+          '<section class="ga-vrm-panel ga-vrm-download-panel"><div class="ga-vrm-section-head"><span>03 / GET THIS AVATAR</span><small>VRM FILE</small></div><p>Download the original VRM 0.0 file.</p><button class="ga-vrm-download" type="button" data-vrm-download ' + (downloadUrl ? '' : 'disabled') + ' >↓ DOWNLOAD VRM</button><small class="ga-vrm-download-note">' + (downloadUrl ? 'Direct VRM file download' : 'Download file not supplied.') + '</small></section>' +
         '</aside>' +
       '</div>' +
       relatedItemsMarkup(asset) +
