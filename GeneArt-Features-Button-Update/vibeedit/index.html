@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="VibeEdit">
 <title>VibeEdit Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="vibeedit.css?v=5">
-<script src="vibeedit.js?v=5" defer></script>
+<link rel="stylesheet" href="vibeedit.css?v=6">
+<script src="vibeedit.js?v=6" defer></script>
 </head>
 <body>
 <div class="app-shell" id="editorApp" hidden>
@@ -21,6 +21,8 @@
  <div class="top-actions">
   <button class="button button-subtle" id="openTemplateBrowserButton" type="button"><span class="button-icon">▦</span> Templates</button>
   <button class="button button-subtle" id="installButton" type="button" hidden>Install app</button>
+  <button class="button button-subtle history-button" id="undoButton" type="button" title="Undo · Ctrl+Z" disabled>↶ Undo</button>
+  <button class="button button-subtle history-button" id="redoButton" type="button" title="Redo · Ctrl+Shift+Z" disabled>↷ Redo</button>
   <button class="button button-subtle" id="newProjectButton" type="button">New</button>
   <button class="button button-subtle" id="saveProjectButton" type="button">Save</button>
   <button class="button button-subtle" id="openProjectButton" type="button">Projects</button>
@@ -37,13 +39,21 @@
 
 <main class="editor-layout">
  <aside class="panel media-panel" id="mediaPanel">
-  <div class="panel-heading"><div><span class="eyebrow">01 · ASSETS</span><h2>Media library</h2></div><span class="panel-count" id="mediaCount">00</span></div>
+  <div class="panel-heading"><div><span class="eyebrow">01 · WORKSPACE</span><h2>Editor tools</h2></div><span class="panel-count" id="mediaCount">00</span></div>
+  <nav class="tool-tabs" id="toolTabs" aria-label="Editing tools">
+   <button type="button" class="tool-tab active" data-tool-tab="media" aria-pressed="true"><span>▧</span>Media</button>
+   <button type="button" class="tool-tab" data-tool-tab="audio" aria-pressed="false"><span>♫</span>Audio</button>
+   <button type="button" class="tool-tab" data-tool-tab="text" aria-pressed="false"><span>T</span>Text</button>
+   <button type="button" class="tool-tab" data-tool-tab="effects" aria-pressed="false"><span>✧</span>Looks</button>
+   <button type="button" class="tool-tab" data-tool-tab="transitions" aria-pressed="false"><span>◫</span>Fade</button>
+  </nav>
   <label class="upload-card" id="uploadCard" for="mediaInput"><span class="upload-icon">＋</span><strong>Import media</strong><small>Drop files here or browse your device</small><span class="upload-formats">VIDEO · IMAGE · AUDIO</span><input id="mediaInput" type="file" accept="video/*,audio/*,image/*" multiple></label>
-  <div class="media-actions"><button id="addTitleButton" class="small-action" type="button">＋ Add text</button><button id="addImageOverlayButton" class="small-action" type="button">＋ Add image</button><button id="addColorButton" class="small-action" type="button">＋ Colour card</button></div>
+  <div class="media-actions" hidden><button id="addTitleButton" class="small-action" type="button">＋ Add text</button><button id="addImageOverlayButton" class="small-action" type="button">＋ Add image</button><button id="addColorButton" class="small-action" type="button">＋ Colour card</button></div>
   <input id="imageInput" type="file" accept="image/*" hidden>
-  <div class="library-heading"><strong>Project files</strong><span>DRAG TO TIMELINE</span></div>
+  <div class="tool-shelf" id="toolShelf" aria-live="polite"></div>
+  <div class="library-heading" id="libraryHeading"><strong>Project files</strong><span>DRAG TO TIMELINE</span></div>
   <div class="media-list" id="mediaList"><div class="empty-media"><span>▧</span><strong>Your library is empty</strong><small>Import a video, image or audio file to begin.</small></div></div>
-  <div class="panel-note"><span>i</span><p>Your original media stays on this device. Drag any file from here onto a timeline track to place it exactly.</p></div>
+  <div class="panel-note" id="mediaPanelNote"><span>i</span><p>Your original media stays on this device. Drag any file from here onto a timeline track to place it exactly.</p></div>
  </aside>
 
  <section class="center-workspace">
@@ -52,7 +62,8 @@
    <div class="preview-settings">
     <label>FORMAT<select id="aspectRatio"><option value="landscape">16:9</option><option value="portrait">9:16</option><option value="square">1:1</option><option value="classic">4:3</option></select></label>
     <label>PREVIEW<select id="previewQuality"><option value="720">720p</option><option value="540" selected>540p</option><option value="360">360p</option></select></label>
-    <label>EXPORT<select id="exportQuality"><option value="720" selected>720p</option><option value="1080">1080p</option><option value="2160">4K</option></select></label>
+    <label>EXPORT<select id="exportQuality"><option value="720" selected>720p HD</option><option value="1080">1080p Full HD</option><option value="2160">4K UHD</option></select></label>
+    <label>FILE TYPE<select id="exportFormat"><option value="auto" selected>Auto</option><option value="webm">WebM</option><option value="mp4">MP4</option></select></label>
    </div>
   </div>
 
@@ -90,7 +101,7 @@
   </div>
 
   <section class="timeline-panel" id="timelinePanel">
-   <div class="timeline-heading"><div><span class="eyebrow">03 · EDIT</span><strong>Timeline</strong><small>Drag clips to arrange · select a clip to edit</small></div><div class="timeline-actions"><button class="small-action" id="splitButton" type="button" disabled>Split</button><button class="small-action" id="duplicateButton" type="button" disabled>Duplicate</button><button class="small-action danger" id="deleteButton" type="button" disabled>Delete</button><label class="zoom-control">ZOOM<input id="timelineZoom" type="range" min="2" max="18" value="8"></label></div></div>
+   <div class="timeline-heading"><div><span class="eyebrow">03 · EDIT</span><strong>Timeline</strong><small>Drag clips to arrange · select a clip to edit</small></div><div class="timeline-actions"><button class="small-action" id="splitButton" type="button" disabled>Split</button><button class="small-action" id="duplicateButton" type="button" disabled>Duplicate</button><button class="small-action danger" id="deleteButton" type="button" disabled>Delete</button><button class="small-action" id="fitTimelineButton" type="button" title="Fit all clips in the timeline">Fit</button><button class="small-action snap-active" id="snapTimelineButton" type="button" aria-pressed="true" title="Toggle timeline snapping">⌁ Snap</button><label class="zoom-control">ZOOM<input id="timelineZoom" type="range" min="2" max="36" value="8"></label></div></div>
    <div class="timeline-scroll" id="timelineScroll">
     <div class="ruler-row"><div class="track-label ruler-label">TIME</div><div class="ruler" id="ruler"><span>00:00</span></div></div>
     <div class="track-row"><div class="track-label"><b>V1</b><span>VIDEO</span><button type="button" data-add-track="video" aria-label="Add video">＋</button></div><div class="track-lane" data-track-lane="video"></div></div>
