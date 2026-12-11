@@ -1878,3 +1878,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .brand img{width:30px;height:30px}
   .bg-brand-mark-image{width:31px;height:31px;flex-basis:31px}
 }
+
+.artora-feature-logo{
+  display:block;width:78px;height:78px;object-fit:contain;border-radius:17px;
+  filter:none;box-shadow:0 8px 26px rgba(0,0,0,.28);
+}
+.feature-app-tab-art.artora-feature-tab-mark>img{
+  display:block;width:100%;height:100%;max-width:68px;max-height:68px;
+  object-fit:contain;filter:none;
+}
