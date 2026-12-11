@@ -2221,7 +2221,13 @@ function ensureModePages(mode) {
   if(!Array.isArray(pagesByMode[mode]))pagesByMode[mode]=[];
   if(!Number.isInteger(activePageIndexes[mode]))activePageIndexes[mode]=0;
   if(!pagesByMode[mode].length) {
-    pagesByMode[mode].push(workspaces[mode]?clone(workspaces[mode]):newDocument(mode));
+    if(workspaces[mode]) pagesByMode[mode].push(clone(workspaces[mode]));
+    else {
+      const previousDoc=doc;
+      const created=newDocument(mode);
+      pagesByMode[mode].push(clone(created));
+      doc=previousDoc;
+    }
     activePageIndexes[mode]=0;
   }
   activePageIndexes[mode]=Math.max(0,Math.min(activePageIndexes[mode],pagesByMode[mode].length-1));
@@ -2233,6 +2239,11 @@ remember=function() {
     pagesByMode[doc.mode][activePageIndexes[doc.mode]]=clone(doc);
   }
   baseRememberForPages();
+};
+const baseSetTitlePages=setTitle;
+setTitle=function(title) {
+  baseSetTitlePages(title);
+  if($('#pageTabList')&&doc&&Array.isArray(pagesByMode[doc.mode])&&pagesByMode[doc.mode].length)renderPageTabs();
 };
 function renderPageTabs() {
   const list=$('#pageTabList');if(!list||!doc)return;
