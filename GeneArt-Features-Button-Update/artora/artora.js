@@ -807,7 +807,7 @@ function positionTextEditor() {
  textEditor.style.height=Math.max(30,layer.h*scaleY)+'px';
  textEditor.style.fontSize=Math.max(8,(layer.fontSize||32)*scaleY)+'px';
  textEditor.style.fontWeight=layer.weight||'700';
- textEditor.style.fontFamily=layer.fontFamily||'Arial';
+ textEditor.style.fontFamily=layer.fontFamily||'Arial';textEditor.style.fontStyle=layer.fontStyle||'normal';
  textEditor.style.color=layer.color||'#17283b';
  textEditor.style.textAlign=layer.align||'left';
 }
@@ -1478,7 +1478,7 @@ async function runBackgroundAI(file) {
   $('#backgroundOriginalSize').textContent = (file.size/1024/1024).toFixed(1) + ' MB';
   $('#backgroundPreviewGrid').hidden = true; $('#backgroundResultActions').hidden = true;
   backgroundRunning = true;
-  setBackgroundProgress('Starting AI background removal…','The first run downloads the general model; a portrait model is available as a fallback. Both are cached by your browser.');
+  setBackgroundProgress('Starting AI background removal…','The compact MODNet model loads first; ISNet is used as a general-object fallback. Both cache in your browser.');
   try {
     const ai = await waitForArtoraAI();
     const blob = await ai.removeBackground(file, status => {
