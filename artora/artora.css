@@ -3546,3 +3546,114 @@ html,body{background:#242424!important}
   .statusbar{height:21px!important;padding:0 5px!important;font-size:7px!important}
   .menu-shortcuts{display:none!important}
 }
+
+
+/* ARTORA 2059 / LUMINA — futuristic pearl-glass painting workspace */
+:root{color-scheme:light}
+html,body{background:#eaf2f6!important;color:#304d60!important}
+.app-shell{grid-template-rows:60px minmax(0,1fr)!important;min-width:360px!important;background:#eaf2f6!important;color:#304d60!important}
+.topbar{height:60px!important;min-height:60px!important;padding:0 16px!important;gap:14px!important;background:linear-gradient(100deg,rgba(255,255,255,.98),rgba(239,249,253,.97))!important;border-bottom:1px solid #c7dce7!important;box-shadow:0 4px 18px rgba(42,90,119,.08)!important;backdrop-filter:blur(24px) saturate(145%)!important}
+.brand{min-width:130px!important;gap:8px!important}.brand img{width:31px!important;height:31px!important;filter:drop-shadow(0 3px 5px rgba(48,135,180,.15))!important}.brand span{color:#24465a!important}.brand small{color:#7894a4!important}
+.mode-switch{height:35px!important;gap:2px!important;padding:3px!important;border:1px solid #c5dbe6!important;border-radius:20px!important;background:#e8f2f7!important}
+.mode-button{height:27px!important;padding:0 12px!important;border:0!important;border-radius:15px!important;background:transparent!important;color:#617e8e!important;font-size:9px!important;font-weight:700!important}
+.mode-button:hover{background:#fff!important;color:#2b7399!important}.mode-button.active{background:linear-gradient(120deg,#fff,#e8f5fb)!important;color:#247da8!important;box-shadow:0 2px 9px rgba(53,128,165,.13),inset 0 0 0 1px #c7e4f1!important}
+.mode-dot{background:#a5bbc8!important}.mode-button.active .mode-dot{background:#42a7d6!important;box-shadow:0 0 8px rgba(66,167,214,.55)!important}
+.top-actions{flex:1 1 auto!important;min-width:0!important;max-width:none!important;gap:5px!important;overflow-x:auto!important}
+.top-button,.export-format{height:31px!important;padding:0 10px!important;border:1px solid #c5d8e2!important;border-radius:8px!important;background:rgba(255,255,255,.88)!important;color:#456477!important;font-size:9px!important;font-weight:700!important;box-shadow:0 2px 7px rgba(46,89,113,.04)!important}
+.top-button:hover,.export-format:hover{background:#fff!important;border-color:#83bdd7!important;color:#1e759e!important}
+.top-button.save-button{background:linear-gradient(120deg,#eaf8fc,#edf2ff)!important;border-color:#b8dce9!important;color:#2f7599!important}
+.top-button.export-button{background:linear-gradient(115deg,#3e9fc8,#6a8fdf)!important;border-color:#62aed0!important;color:#fff!important;box-shadow:0 5px 13px rgba(60,143,190,.18)!important}
+.export-format{min-width:60px!important;padding:0 6px!important}
+.icon-action{width:30px!important;height:30px!important;border:1px solid #c5d9e3!important;border-radius:9px!important;background:#fff!important;color:#4e7388!important}
+.icon-action:hover{color:#2385b4!important;border-color:#8dc7df!important}.icon-action svg{width:16px!important;height:16px!important}
+.workspace{min-height:0!important;grid-template-columns:160px minmax(360px,1fr) 315px!important;background:#dce8ee!important}
+.toolbox{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;padding:10px 7px 14px!important;overflow-y:auto!important;background:linear-gradient(180deg,#f9fcfe,#eaf3f7)!important;border-right:1px solid #c4d8e2!important;box-shadow:inset -1px 0 #fff!important}
+.toolbox-heading{padding:4px 7px 8px!important;color:#7894a4!important;font-size:8px!important;letter-spacing:.17em!important}
+.tool-button{position:relative!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:33px!important;min-height:33px!important;gap:10px!important;padding:0 10px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#587586!important;box-shadow:none!important;text-align:left!important}
+.tool-button svg{display:block!important;width:20px!important;height:20px!important;flex:0 0 20px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 1px 1px rgba(45,125,166,.1))!important}
+.tool-button span{display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:inherit!important;font-size:9px!important;font-weight:650!important}
+.tool-button:hover{background:rgba(255,255,255,.9)!important;color:#267ca8!important;box-shadow:0 2px 8px rgba(58,118,149,.07)!important}
+.tool-button.active{background:linear-gradient(100deg,#e0f2fa,#edf3ff)!important;color:#197eae!important;box-shadow:inset 0 0 0 1px #c6e3ef,0 3px 10px rgba(61,140,182,.09)!important}
+.tool-button.active:before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:3px;background:linear-gradient(180deg,#4eb6e0,#8d91e5)!important}
+.toolbox-divider{height:1px!important;width:auto!important;margin:5px 5px!important;background:#cbdde5!important}
+.toolbox-tip{color:#7893a2!important;font-size:8px!important}
+.color-wheel-dock{display:block!important;border-top:1px solid #cbdde5!important;background:rgba(255,255,255,.42)!important;border-radius:11px!important}
+.color-wheel-heading strong{color:#3d5d70!important}.color-wheel-heading span{color:#7994a3!important}
+.editor{min-width:0!important;min-height:0!important;display:grid!important;grid-template-rows:34px 46px 40px 30px minmax(0,1fr) 23px!important;overflow:hidden!important;background:#eff6f9!important}
+.studio-menu-bar{height:34px!important;background:rgba(247,251,253,.98)!important;border-bottom:1px solid #c9dce5!important;padding:0 11px!important}
+.studio-menu-buttons button{height:31px!important;padding:0 10px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:#536f80!important;font-size:9px!important}
+.studio-menu-buttons button:hover,.studio-menu-buttons button.active{background:#e3f1f8!important;color:#247aa4!important}
+.menu-shortcuts{color:#7c96a5!important}
+.tool-options-toolbar{height:46px!important;background:linear-gradient(100deg,#fff,#edf7fb)!important;border-bottom:1px solid #ccdee6!important;box-shadow:0 2px 9px rgba(44,92,118,.04)!important;padding:0 12px!important;gap:11px!important}
+.tool-options-kicker{color:#80a0b2!important}.tool-options-identity strong{color:#34596d!important}
+.tool-options-separator{background:#d1e0e7!important}
+.tool-setting-group label{color:#5d7b8c!important}.tool-setting-group label b{color:#36586d!important}
+.tool-setting-group input[type=color]{border:1px solid #bdd2dd!important;border-radius:7px!important;background:#fff!important}
+.tool-setting-group input[type=range]{accent-color:#419fca!important}
+.tool-setting-group select{border:1px solid #bfd2dd!important;border-radius:7px!important;background:#fff!important;color:#3f6073!important}
+.toolbar-utility-button{border:1px solid #c3dbe7!important;border-radius:8px!important;background:linear-gradient(120deg,#fff,#e9f5fa)!important;color:#397b9f!important}
+.toolbar-utility-button:hover{background:#fff!important;color:#1f83b5!important}
+.document-bar{height:40px!important;background:#f8fbfd!important;border-bottom:1px solid #c9dbe4!important;padding:0 12px!important}
+.document-name strong{color:#35576a!important}.saved-label{color:#7993a1!important}
+.canvas-actions button{border:1px solid #c2d6e0!important;border-radius:7px!important;background:#fff!important;color:#4b6c7e!important}
+.canvas-actions button:hover{border-color:#8fc3dc!important;color:#267ead!important}
+.page-tabs{height:30px!important;background:#eaf2f6!important;border-bottom:1px solid #c5d6df!important}
+.page-tab{border-radius:9px 9px 0 0!important;color:#6d8998!important}
+.page-tab.active{border-color:#cbdce5!important;border-bottom-color:#fff!important;background:#fff!important;color:#2d7ea7!important}
+.page-tab.active:after{background:linear-gradient(90deg,#3eadd7,#8e92e5)!important}
+.canvas-stage{padding:23px!important;background:radial-gradient(rgba(94,143,169,.17) .8px,transparent .8px),linear-gradient(145deg,#eaf2f6,#dce8ee)!important;background-size:22px 22px,auto!important}
+.canvas-wrap{box-shadow:0 12px 32px rgba(43,71,89,.18),0 0 0 1px rgba(96,127,147,.34)!important}
+.stage-hint{border:1px solid #c3d5df!important;border-radius:16px!important;background:rgba(249,252,254,.95)!important;color:#557485!important;box-shadow:0 5px 16px rgba(50,94,117,.08)!important}
+.statusbar{background:#f4f8fa!important;border-top:1px solid #c7d8e1!important;color:#718b99!important}
+.inspector{grid-template-rows:40px minmax(0,1fr)!important;background:linear-gradient(180deg,#f8fbfd,#edf4f7)!important;border-left:1px solid #c3d6e0!important}
+.inspector-tabs{height:40px!important;background:#f4f9fb!important;border-bottom:1px solid #ccdde5!important}
+.inspector-tab{color:#6e8795!important;border-radius:7px 7px 0 0!important}
+.inspector-tab.active{background:#fff!important;color:#277ea9!important}
+.inspector-tab.active:after{background:linear-gradient(90deg,#40a6d2,#8e91dd)!important}
+.inspector-panel{background:transparent!important;color:#415d6e!important}
+.panel-title{color:#36596d!important}.field-label{color:#5f7a8b!important}
+.field-label input,.field-label select,.property-input{border:1px solid #c4d7e1!important;border-radius:7px!important;background:#fff!important;color:#3c5b6d!important}
+.panel-actions button,.secondary-button{border:1px solid #c3d8e2!important;border-radius:7px!important;background:#fff!important;color:#4e7184!important}
+.primary-button{border:1px solid #55a6ce!important;border-radius:8px!important;background:linear-gradient(120deg,#43a4d0,#658fe0)!important;color:#fff!important}
+.layer-item{border:1px solid #d0dfe6!important;border-radius:8px!important;background:#fff!important;color:#456373!important}
+.layer-item.selected{border-color:#8fc5de!important;background:#e7f4fa!important}
+.history-entry{border-bottom:1px solid #d6e2e8!important;color:#557282!important}
+.history-entry:hover,.history-entry.current{background:#e7f3f8!important;border-color:#8fc4de!important}
+.color-swatch{border-color:#c0d0d9!important;box-shadow:0 2px 5px rgba(43,90,116,.08)!important}
+.start-screen{background:radial-gradient(ellipse at 50% 0%,rgba(110,198,229,.20),transparent 48%),linear-gradient(145deg,#fafdff,#eaf2f6 72%,#f4f6ff)!important}
+.start-screen-header h1{color:#2d4c60!important}.start-screen-header p{color:#688392!important}.start-eyebrow{color:#3b96c4!important}
+.start-action-card{border:1px solid #c8dce6!important;border-radius:13px!important;background:linear-gradient(145deg,#fff,#ebf5fa)!important;box-shadow:0 7px 20px rgba(46,98,127,.07)!important}
+.start-action-card:hover{border-color:#8bbfd8!important;background:#fff!important}
+.start-action-card strong{color:#34566b!important}.start-action-card small{color:#6f8b9a!important}
+.start-action-icon{background:transparent!important;border:0!important;color:#308ec1!important}
+.start-dropzone{border:1px dashed #aac7d6!important;border-radius:12px!important;background:rgba(255,255,255,.7)!important;color:#587789!important}
+.modal-backdrop,.bg-modal-backdrop{background:rgba(144,171,188,.28)!important;backdrop-filter:blur(12px) saturate(130%)!important}
+.modal-card,.background-modal{border:1px solid #c5d8e3!important;border-radius:16px!important;background:linear-gradient(145deg,#fff,#eef5f8)!important;color:#36576b!important}
+.modal-header{border-bottom:1px solid #d6e3e9!important}.modal-header h2{color:#31566c!important}.modal-header p{color:#718c9b!important}
+.modal-tools input{border:1px solid #c2d6e0!important;border-radius:8px!important;background:#fff!important;color:#35586d!important}
+.template-card{border:1px solid #cbdbe3!important;border-radius:11px!important;background:#fff!important}
+.template-info strong{color:#35576b!important}.template-info small{color:#718a98!important}
+.signature-paper{border-radius:8px!important}
+.toast{border:1px solid #bfd3df!important;border-radius:12px!important;background:rgba(255,255,255,.96)!important;color:#35586b!important}
+.background-studio{background:#eff5f8!important;color:#35566a!important}
+.bg-studio-header{background:rgba(255,255,255,.96)!important;border-bottom:1px solid #c9dce5!important}
+.bg-studio-brand strong,.bg-studio-title h1{color:#31566b!important}.bg-studio-brand small,.bg-studio-title>span,.bg-studio-title small{color:#7894a3!important}
+.bg-workspace-bar{background:#edf4f7!important;border-bottom:1px solid #c9dce5!important}
+.bg-workspace-tabs button{color:#668595!important}.bg-workspace-tabs button.active{color:#277da6!important;background:#fff!important}
+.bg-studio-body{background:#e3edf2!important}
+.bg-left-rail{background:#f3f8fa!important;border-right:1px solid #c7d9e2!important}
+.bg-rail-heading{color:#7893a1!important}.bg-rail-tool{color:#587485!important}.bg-rail-tool:hover{background:#e5f0f5!important;color:#267ca7!important}
+.bg-rail-tool.active{background:#e1f1f8!important;color:#267ba5!important}.bg-rail-tool.active:before{background:#48a8d4!important}
+.bg-center-workspace{background:#d9e4ea!important;background-image:none!important}
+.bg-canvas-toolbar{background:#f7fafc!important;border-bottom:1px solid #c8d9e2!important}
+.bg-source-meta strong{color:#35576b!important}.bg-source-meta span{color:#78919f!important}.bg-mode-indicator{color:#3988b3!important}
+.bg-right-dock{background:#f1f6f8!important;border-left:1px solid #c5d8e1!important}
+.bg-dock-section,.bg-panel,.bg-processing-state{background:#fff!important;border-color:#ccdce4!important;color:#35566a!important}
+.bg-preview-card-head,.preview-card-head{background:#eaf2f6!important;color:#4e6b7c!important}
+.bg-small-action,.bg-header-button{border:1px solid #c3d7e1!important;border-radius:8px!important;background:#fff!important;color:#4e788f!important}
+.bg-small-action:hover,.bg-header-button:hover{background:#f4fbff!important;color:#1e7ba9!important}
+.bg-export-primary{background:linear-gradient(120deg,#419fca,#688ee0)!important;color:#fff!important}
+.bg-studio-footer{background:#edf3f6!important;border-top:1px solid #c8d9e1!important;color:#688493!important}
+@media(max-width:1100px){.workspace{grid-template-columns:58px minmax(0,1fr)!important}.toolbox{padding:7px 4px!important}.tool-button{height:35px!important;min-height:35px!important;justify-content:center!important;padding:3px!important}.tool-button span{display:none!important}.tool-button svg{width:20px!important;height:20px!important}.tool-button.active:before{left:0!important;right:auto!important;top:6px!important;bottom:6px!important;width:3px!important;height:auto!important}}
+@media(max-width:700px){.app-shell{grid-template-rows:auto minmax(0,1fr)!important}.topbar{height:auto!important;min-height:55px!important;flex-wrap:wrap!important;padding:6px 8px!important;gap:5px!important}.top-actions{width:100%!important;max-width:none!important;overflow-x:auto!important}.brand{min-width:105px!important}.brand img{width:27px!important;height:27px!important}.mode-switch{margin-left:auto!important}.workspace{grid-template-columns:46px minmax(0,1fr)!important}.editor{grid-template-rows:30px 42px 35px 27px minmax(0,1fr) 21px!important}.tool-options-toolbar{height:42px!important;gap:6px!important;padding:0 6px!important}.tool-options-identity{flex-basis:66px!important}.tool-setting-group input[type=range]{width:48px!important;max-width:48px!important}.document-bar{height:35px!important;padding:0 5px!important}.canvas-stage{padding:8px!important}.inspector{width:min(318px,88vw)!important}}
+@media(prefers-reduced-motion:reduce){.tool-button,.mode-button,.top-button{transition:none!important}}
