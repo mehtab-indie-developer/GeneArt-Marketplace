@@ -2794,7 +2794,7 @@ function createNewPage() {
   activePageIndexes[mode]=pagesByMode[mode].length-1;
   doc=clone(fresh);undoStack=[];redoStack=[];historyLabels=[];redoLabels=[];
   cropRect=null;zoom=1;activeSelectionMask=null;activeSelectionBounds=null;activeSelectionOutline=null;
-  drawAll();renderPageTabs();setInspector(mode==='image'?'layers':'assets');setTool('select');syncStartScreen();scheduleSave();
+  drawAll();renderPageTabs();setInspector(mode==='image'?'layers':'assets');setTool('select');syncStartScreen();hideStartScreen();scheduleSave();
   say('New page created.');
 }
 function switchPage(index) {
