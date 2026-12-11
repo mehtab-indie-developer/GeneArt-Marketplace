@@ -25,12 +25,13 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#aboutClose').click();
     await page.locator('#aboutOverlay').waitFor({ state: 'hidden' });
     await page.locator('#categoryGrid [data-category]').first().click();
-    const categoryResultLabel = await page.locator('#resultsLabel').textContent();
-    await page.locator('#assetSearch').fill('asphalt');
-    await page.waitForTimeout(250);
-    const searchResultLabel = await page.locator('#resultsLabel').textContent();
-    assert.notEqual(searchResultLabel, categoryResultLabel, 'Search did not update the catalogue results');
+    const initialAssetCards = await page.locator('#assetGrid .asset-card').count();
+    assert(initialAssetCards > 0, 'Category browsing did not show any asset cards');
+    await page.locator('#assetSearch').fill('no-such-geneart-asset-991');
+    await page.locator('#emptyState').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#assetGrid .asset-card').count(), 0, 'Search did not filter out non-matching cards');
     await page.locator('#assetSearch').fill('');
+    await page.waitForFunction(() => document.querySelectorAll('#assetGrid .asset-card').length > 0);
 
     await page.locator('#featuresButton').click();
     await page.locator('#modalBackdrop:not([hidden])').waitFor({ state: 'visible' });
