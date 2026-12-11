@@ -89,7 +89,7 @@ async function createTransparentCutout(file, mask) {
       if (value < min) min = value;
       if (value > max) max = value;
     }
-    if (max - min < 2) throw new Error('The model could not distinguish the subject from its background.');
+    if (max - min < 0.000001) throw new Error('The model could not distinguish the subject from its background.');
 
     const canvas = document.createElement('canvas');
     canvas.width = width;
