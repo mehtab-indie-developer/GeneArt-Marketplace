@@ -1088,7 +1088,7 @@ const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selec
 const STORAGE_KEY = 'geneart_saved_assets_v3';
 const SOUND_KEY = 'geneart_interface_sound_v1';
 const state = {
-  category: 'all', subcategory: 'all', quickFilter: 'all', search: '', type: 'all', sort: 'featured',
+  category: 'all', subcategory: 'all', quickFilter: 'all', search: '', type: 'all', sort: 'featured', audioVisibleLimit: 30,
   saved: readSaved(), soundEnabled: readSoundPreference()
 };
 let toastTimer = 0;
@@ -1515,59 +1515,169 @@ function bootGeneArtModelCardPreviews(root) {
   });
 }
 
+function audioArtworkMarkup(asset) {
+  const rawKey = String(asset.id || asset.audioFilename || 'geneart-audio');
+  const key = rawKey.toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+  const seed = rawKey.split('').reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 17);
+  const hue = seed % 360;
+  const hue2 = (hue + 58 + (seed % 47)) % 360;
+  const bars = Array.from({ length: 27 }, (_, index) => {
+    const height = 22 + ((seed * (index + 5) + index * index * 13) % 118);
+    const x = 40 + index * 21;
+    const opacity = (0.34 + ((seed + index * 7) % 55) / 100).toFixed(2);
+    return '<rect x="' + x + '" y="' + (170 - height / 2) + '" width="9" height="' + height + '" rx="4.5" fill="#fff" opacity="' + opacity + '"/>';
+  }).join('');
+  const subcategory = Array.isArray(asset.subcategories) && asset.subcategories.length
+    ? asset.subcategories[0] : 'AUDIO';
+  return '<div class="ga-audio-art" style="--ga-audio-hue:' + hue + ';--ga-audio-hue2:' + hue2 + '" role="img" aria-label="' + escapeHTML(asset.name) + ' unique audio artwork">' +
+    '<svg class="ga-audio-art-svg" viewBox="0 0 640 340" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+        '<linearGradient id="' + key + '-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(' + hue + ',78%,36%)"/><stop offset="1" stop-color="hsl(' + hue2 + ',75%,13%)"/></linearGradient>' +
+        '<radialGradient id="' + key + '-glow"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="640" height="340" fill="url(#' + key + '-bg)"/>' +
+      '<circle cx="' + (150 + seed % 330) + '" cy="' + (95 + seed % 120) + '" r="' + (92 + seed % 65) + '" fill="url(#' + key + '-glow)"/>' +
+      '<circle cx="470" cy="170" r="' + (82 + seed % 27) + '" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>' +
+      '<circle cx="470" cy="170" r="' + (55 + seed % 17) + '" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="5 10"/>' +
+      '<path d="M0 250 C90 ' + (180 + seed % 50) + ', 150 ' + (315 - seed % 60) + ', 245 230 S420 110,640 215" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>' +
+      '<g transform="translate(0 0)">' + bars + '</g>' +
+      '<path d="M30 34 H610 M30 306 H610" stroke="#fff" stroke-opacity=".2" stroke-width="1"/>' +
+      '<path d="M30 44 H' + (120 + seed % 270) + '" stroke="#fff" stroke-opacity=".72" stroke-width="3"/>' +
+    '</svg>' +
+    '<div class="ga-audio-art-copy"><span>GENEART / AUDIO ASSET</span><strong>' + escapeHTML(asset.audioFilename || asset.id) + '</strong><small>' + escapeHTML(subcategory.toUpperCase()) + '</small></div>' +
+  '</div>';
+}
+
+function audioTrackCardMarkup(asset, featureLabel) {
+  const saved = state.saved.includes(asset.id);
+  const subcategory = Array.isArray(asset.subcategories) && asset.subcategories.length
+    ? asset.subcategories[0] : 'Audio';
+  const tags = (Array.isArray(asset.tags) ? asset.tags : []).slice(0, 4)
+    .map(tag => '<span>#' + escapeHTML(tag) + '</span>').join('');
+  const origin = creatorOriginBadgeMarkup(asset);
+  const filename = asset.audioFilename || 'audio.ogg';
+  const format = asset.format || 'OGG Vorbis (.ogg)';
+  const playerSource = asset.audioFile || '';
+  return '<article class="asset-card asset-card-audio ga-audio-track-card" data-audio-asset="' + escapeHTML(asset.id) + '">' +
+    '<div class="ga-audio-art-wrap">' +
+      audioArtworkMarkup(asset) +
+      (featureLabel ? '<span class="ga-audio-feature-badge">' + escapeHTML(featureLabel) + '</span>' : '') +
+      '<button class="asset-save ' + (saved ? 'is-saved' : '') + '" type="button" data-save="' + escapeHTML(asset.id) + '" aria-label="' + (saved ? 'Remove from' : 'Save to') + ' saved assets" aria-pressed="' + saved + '">' + (saved ? '♥' : '♡') + '</button>' +
+    '</div>' +
+    '<div class="ga-audio-track-content">' +
+      '<div class="ga-audio-track-eyebrow"><span>' + escapeHTML(subcategory.toUpperCase()) + '</span><span>CC0 1.0</span></div>' +
+      '<h3 title="' + escapeHTML(asset.name) + '">' + escapeHTML(asset.name) + '</h3>' +
+      '<p class="ga-audio-card-description">' + escapeHTML(asset.description || 'Individual audio asset preview.') + '</p>' +
+      '<div class="ga-audio-tag-list">' + tags + '</div>' +
+      '<div class="ga-audio-inline-player">' +
+        '<audio controls preload="none" data-ga-audio-track-player src="' + escapeHTML(playerSource) + '" aria-label="Play ' + escapeHTML(asset.name) + '">' +
+          'Your browser does not support the audio player.' +
+        '</audio>' +
+        '<div class="ga-audio-player-meta"><small data-ga-audio-status>READY TO PREVIEW</small><small data-audio-duration>Duration loads on play</small></div>' +
+      '</div>' +
+      '<div class="ga-audio-metadata-grid">' +
+        '<div><small>FILE FORMAT</small><strong>OGG Vorbis</strong></div>' +
+        '<div><small>FILE SIZE</small><strong>' + escapeHTML(asset.fileSize || 'Not supplied') + '</strong></div>' +
+        '<div><small>CREATOR</small><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div>' +
+        '<div><small>LICENSE</small><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong></div>' +
+      '</div>' +
+      (origin ? '<div class="ga-audio-origin-row"><small>CREATION ORIGIN</small>' + origin + '</div>' : '') +
+    '</div>' +
+    '<div class="ga-audio-card-actions">' +
+      '<a class="ga-audio-single-download" href="' + escapeHTML(playerSource) + '" download="' + escapeHTML(filename) + '"><span aria-hidden="true">↓</span> DOWNLOAD THIS SOUND</a>' +
+      '<span>' + escapeHTML(filename) + '</span>' +
+    '</div>' +
+  '</article>';
+}
+
+function bindGeneArtAudioTrackPlayers(root) {
+  if (!root) return;
+  root.querySelectorAll('audio[data-ga-audio-track-player]').forEach(player => {
+    if (player.dataset.gaAudioBound === 'true') return;
+    player.dataset.gaAudioBound = 'true';
+    const card = player.closest('[data-audio-asset]');
+    const status = card && card.querySelector('[data-ga-audio-status]');
+    const duration = card && card.querySelector('[data-audio-duration]');
+    player.addEventListener('play', () => {
+      document.querySelectorAll('audio[data-ga-audio-track-player]').forEach(other => {
+        if (other !== player && !other.paused) other.pause();
+      });
+      if (status) status.textContent = 'NOW PLAYING';
+      if (card) card.classList.add('is-playing');
+    });
+    player.addEventListener('pause', () => {
+      if (status && !player.ended) status.textContent = 'PAUSED';
+      if (card) card.classList.remove('is-playing');
+    });
+    player.addEventListener('ended', () => {
+      if (status) status.textContent = 'PLAYBACK COMPLETE';
+      if (card) card.classList.remove('is-playing');
+    });
+    player.addEventListener('loadedmetadata', () => {
+      if (duration) duration.textContent = formatGeneArtAudioDuration(player.duration);
+      if (status && player.paused) status.textContent = 'READY TO PREVIEW';
+    }, { once: true });
+    player.addEventListener('error', () => {
+      if (status) status.textContent = 'AUDIO FILE COULD NOT LOAD';
+      if (duration) duration.textContent = 'Preview unavailable';
+    });
+  });
+}
+
+function audioHomeFeaturePicks(items) {
+  if (!items.length) return [];
+  const latestFirst = [...items].sort((a, b) => {
+    const dateOrder = String(b.date || '').localeCompare(String(a.date || ''));
+    if (dateOrder) return dateOrder;
+    return String(b.audioFilename || b.id).localeCompare(String(a.audioFilename || a.id), undefined, { numeric: true, sensitivity: 'base' });
+  });
+  const latest = latestFirst[0];
+  const usageMetric = asset => Number(asset.downloadCount || asset.downloadsCount || asset.usageCount || 0);
+  const hasUsageData = items.some(asset => usageMetric(asset) > 0);
+  let featured = hasUsageData
+    ? [...items].sort((a, b) => usageMetric(b) - usageMetric(a))[0]
+    : (items.find(asset => asset.featured) || [...items].sort((a, b) =>
+        String(a.audioFilename || a.name).localeCompare(String(b.audioFilename || b.name), undefined, { numeric: true, sensitivity: 'base' })
+      )[0]);
+  if (featured && latest && featured.id === latest.id) {
+    featured = items.find(asset => asset.id !== latest.id) || null;
+  }
+  const result = [{ asset: latest, label: 'LATEST' }];
+  if (featured) result.push({ asset: featured, label: hasUsageData ? 'MOST DOWNLOADED' : 'FEATURED PICK' });
+  return result;
+}
+
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const isAudioAsset = asset.category === 'Audio';
-  if (isAudioAsset && asset.audioFile) {
-    return '<article class="asset-card asset-card-audio ga-audio-track-card">' +
-      '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
-        '<div class="asset-preview asset-preview-audio">' +
-          '<img class="asset-audio-cover" src="' + escapeHTML(asset.image) + '" alt="" loading="lazy">' +
-          '<span class="asset-kind">UI AUDIO</span>' +
-          '<span class="asset-hover-hint" aria-hidden="true">OPEN DETAILS <b>↗</b></span>' +
-        '</div>' +
-        '<div class="asset-body">' +
-          '<span class="asset-category">AUDIO / ' + escapeHTML(asset.subcategories[0]) + '</span>' +
-          '<h3 title="' + escapeHTML(asset.name) + '">' + escapeHTML(asset.name) + '</h3>' +
-          '<p class="ga-audio-card-description">' + escapeHTML(asset.description) + '</p>' +
-        '</div>' +
-      '</a>' +
-      '<div class="ga-audio-inline-player">' +
-        '<audio controls preload="none" src="' + escapeHTML(asset.audioFile) + '" aria-label="Listen to ' + escapeHTML(asset.name) + '"></audio>' +
-        '<small>LISTEN TO THIS SOUND</small>' +
-      '</div>' +
-      '<div class="ga-audio-card-footer"><span>' + escapeHTML(asset.fileSize) + ' · OGG</span><span>CC0</span></div>' +
-      '<button class="asset-save ' + (saved ? 'is-saved' : '') + '" type="button" data-save="' + escapeHTML(asset.id) + '" aria-label="' + (saved ? 'Remove from' : 'Save to') + ' saved assets" aria-pressed="' + saved + '">' + (saved ? '♥' : '♡') + '</button>' +
-    '</article>';
-  }
+  if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
   const showsCreatorOrigin = asset.category === '3D Models' || isAudioAsset;
   const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
   const previewContent = asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
     ? modelCardPreviewMarkup(asset)
-    : `<img class="${isAudioAsset ? 'asset-audio-cover' : ''}" src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} artwork preview" loading="lazy" onerror="this.style.opacity='.18';this.alt='Preview unavailable'">`;
-  return `<article class="asset-card ${isAudioAsset ? 'asset-card-audio' : ''}">
-    <a class="asset-card-link" href="#asset-${escapeHTML(asset.id)}" data-open-asset="${escapeHTML(asset.id)}" aria-label="Open ${escapeHTML(asset.name)} details">
-      <div class="asset-preview ${isAudioAsset ? 'asset-preview-audio' : ''}">
-        ${previewContent}
-        ${textureBadgeMarkup(asset)}
-        <span class="asset-kind">${escapeHTML(asset.category)}</span>
-        <span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span>
-      </div>
-      <div class="asset-body">
-        <span class="asset-category">${escapeHTML(asset.category)}</span>
-        ${originMarkup ? '<div class="asset-origin-line">' + originMarkup + '</div>' : ''}
-        <h3 title="${escapeHTML(asset.name)}">${escapeHTML(asset.name)}</h3>
-        <div class="asset-foot"><span class="asset-price free">FREE RESOURCE</span><span class="asset-card-arrow" aria-hidden="true">↗</span></div>
-      </div>
-    </a>
-    <button class="asset-save ${saved ? 'is-saved' : ''}" type="button" data-save="${escapeHTML(asset.id)}" aria-label="${saved ? 'Remove from' : 'Save to'} saved assets" aria-pressed="${saved}">${saved ? '♥' : '♡'}</button>
-  </article>`;
+    : '<img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" onerror="this.style.opacity=.18;this.alt=\'Preview unavailable\'">';
+  return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + '">' +
+    '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
+      '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + '">' +
+        previewContent + textureBadgeMarkup(asset) +
+        '<span class="asset-kind">' + escapeHTML(asset.category) + '</span>' +
+        '<span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span>' +
+      '</div>' +
+      '<div class="asset-body">' +
+        '<span class="asset-category">' + escapeHTML(asset.category) + '</span>' +
+        (originMarkup ? '<div class="asset-origin-line">' + originMarkup + '</div>' : '') +
+        '<h3 title="' + escapeHTML(asset.name) + '">' + escapeHTML(asset.name) + '</h3>' +
+        '<div class="asset-foot"><span class="asset-price free">FREE RESOURCE</span><span class="asset-card-arrow" aria-hidden="true">↗</span></div>' +
+      '</div>' +
+    '</a>' +
+    '<button class="asset-save ' + (saved ? 'is-saved' : '') + '" type="button" data-save="' + escapeHTML(asset.id) + '" aria-label="' + (saved ? 'Remove from' : 'Save to') + ' saved assets" aria-pressed="' + saved + '">' + (saved ? '♥' : '♡') + '</button>' +
+  '</article>';
 }
 function filteredAssets() {
   let list = ASSETS.filter(asset => {
     const searchable = `${asset.name} ${asset.category} ${asset.description} ${asset.tags.join(' ')} ${asset.platforms.map(platform => platform.name).join(' ')}`.toLowerCase();
     const matchesSearch = !state.search || searchable.includes(state.search.toLowerCase());
-    const matchesCategory = state.category === 'all' || asset.category === state.category;
+    const matchesCategory = state.category === 'all' ? (asset.category !== 'Audio' || Boolean(state.search)) : asset.category === state.category;
     const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio';
     const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
     const matchesType = state.type === 'all' || asset.type === state.type;
@@ -1660,7 +1770,7 @@ function renderMaterialSubcategoryFilters() {
         <span>${config.eyebrow}</span>
         <strong>${config.title}</strong>
       </div>
-      ${state.category === 'Audio' ? '<button class="ga-audio-zip-button" type="button" data-download-ui-audio data-default-label="↓ DOWNLOAD COMPLETE UI AUDIO (.ZIP)"><span>↓ DOWNLOAD COMPLETE UI AUDIO</span><small>51 individual sounds · ZIP generated on click</small></button>' : ''}
+      ${state.category === 'Audio' ? '<button class="ga-audio-zip-button" type="button" data-download-ui-audio data-default-label="↓ DOWNLOAD COMPLETE UI AUDIO (.ZIP)"><span>↓ DOWNLOAD COMPLETE UI AUDIO</span><small>${UI_AUDIO_ASSETS.length} individual OGG sounds · ZIP generated on click</small></button>' : ''}
     </div>
     <div class="mat-subcat-filter-options" role="group" aria-label="${config.groupLabel}">
       ${renderChip('all', config.allLabel)}
@@ -1722,11 +1832,11 @@ async function downloadGeneArtUIAudioZip(button) {
     }
     const csvCell = value => '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
     const csvRows = [
-      ['Filename','Title','Main category','Subcategory','Audio type','Description','Duration','Format','File size','Creator','License','Tags'],
+      ['Filename','Title','Main category','Subcategory','Audio type','Description','Duration','Format','File size','Creator','License','Creation origin','Tags'],
       ...UI_AUDIO_ASSETS.map(asset => [
         asset.audioFilename, asset.name, asset.category, asset.subcategories[0], asset.audioType,
         asset.description, 'Read by the browser player', asset.format, asset.fileSize,
-        asset.creatorName, asset.license, asset.tags.join(', ')
+        asset.creatorName, asset.license, asset.creatorOrigin || 'Unknown', asset.tags.join(', ')
       ])
     ];
     collection.file('GeneArt-Audio-Details.csv', csvRows.map(row => row.map(csvCell).join(',')).join('\r\n'));
@@ -1805,14 +1915,72 @@ function renderAssets() {
   const grid = $('#assetGrid');
   if (!grid) return;
   const list = filteredAssets();
-  grid.innerHTML = list.map(assetCard).join('');
+  const isAudioPage = state.category === 'Audio';
+  const isAudioLanding = isAudioPage && state.subcategory === 'all' && !String(state.search || '').trim() && state.quickFilter === 'all';
+  let displayedCount = 0;
+
+  grid.classList.toggle('ga-audio-home-groups', isAudioLanding);
+  grid.classList.toggle('ga-audio-selected-view', isAudioPage && !isAudioLanding);
+
+  if (isAudioLanding) {
+    const subcategories = Array.from(new Set(list.flatMap(asset =>
+      Array.isArray(asset.subcategories) ? asset.subcategories : []
+    ))).sort((a, b) => a.localeCompare(b));
+    let remaining = 30;
+    const sections = [];
+    subcategories.forEach((subcategory, index) => {
+      if (remaining <= 0) return;
+      const group = list.filter(asset =>
+        Array.isArray(asset.subcategories) && asset.subcategories.includes(subcategory)
+      );
+      const picks = audioHomeFeaturePicks(group).slice(0, Math.min(2, remaining));
+      if (!picks.length) return;
+      remaining -= picks.length;
+      displayedCount += picks.length;
+      const allCount = group.length;
+      sections.push(
+        '<section class="ga-audio-category-section">' +
+          '<header class="ga-audio-category-heading">' +
+            '<div><span>COLLECTION ' + String(index + 1).padStart(2, '0') + '</span><h2>' + escapeHTML(subcategory) + '</h2><p>' + allCount + ' individual sound' + (allCount === 1 ? '' : 's') + ' in this collection</p></div>' +
+            '<button type="button" class="ga-audio-category-open" data-asset-subcategory="' + escapeHTML(subcategory) + '">VIEW ALL ' + allCount + ' SOUNDS <b>↗</b></button>' +
+          '</header>' +
+          '<div class="ga-audio-card-grid">' + picks.map(item => audioTrackCardMarkup(item.asset, item.label)).join('') + '</div>' +
+        '</section>'
+      );
+    });
+    grid.innerHTML = sections.join('') || '';
+  } else if (isAudioPage || (state.category === 'all' && String(state.search || '').trim())) {
+    const limit = Math.max(30, Number(state.audioVisibleLimit) || 30);
+    const visible = list.slice(0, limit);
+    displayedCount = visible.length;
+    grid.innerHTML = visible.map(assetCard).join('') +
+      (list.length > visible.length
+        ? '<div class="ga-audio-load-more-wrap"><button type="button" class="ga-audio-load-more" data-audio-load-more>LOAD 30 MORE SOUNDS <b>↓</b><small>' + (list.length - visible.length) + ' remaining</small></button></div>'
+        : '');
+  } else {
+    displayedCount = list.length;
+    grid.innerHTML = list.map(assetCard).join('');
+  }
+
   bindAssetOpeners(grid);
+  bindGeneArtAudioTrackPlayers(grid);
   bootGeneArtModelCardPreviews(grid);
   const empty = $('#emptyState');
-  if (empty) empty.hidden = list.length !== 0;
-  grid.hidden = list.length === 0;
+  if (empty) empty.hidden = displayedCount !== 0;
+  grid.hidden = displayedCount === 0;
   const results = $('#resultsLabel');
-  if (results) results.textContent = `${list.length} ${list.length === 1 ? 'asset' : 'assets'} · ${state.category === 'all' ? 'all categories' : state.category}${(state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio') && state.subcategory !== 'all' ? ' · ' + state.subcategory : ''}`;
+  if (results) {
+    if (isAudioLanding) {
+      results.textContent = displayedCount + ' featured sounds shown · ' + list.length + ' sounds across ' +
+        new Set(list.flatMap(asset => asset.subcategories || [])).size + ' collections';
+    } else if (isAudioPage) {
+      results.textContent = displayedCount + ' sounds shown · ' + list.length + ' in ' + (state.subcategory === 'all' ? 'Audio' : state.subcategory);
+    } else {
+      results.textContent = displayedCount + ' ' + (displayedCount === 1 ? 'asset' : 'assets') + ' · ' +
+        (state.category === 'all' ? 'all categories' : state.category) +
+        ((state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio') && state.subcategory !== 'all' ? ' · ' + state.subcategory : '');
+    }
+  }
   const count = $('#savedCount');
   if (count) { count.textContent = state.saved.length; count.hidden = state.saved.length === 0; }
   $$('.filter-chip').forEach(button => button.classList.toggle('active', button.dataset.filter === state.quickFilter));
@@ -1822,7 +1990,7 @@ function syncControls() {
   pairs.forEach(([selector, value]) => { const control = $(selector); if (control) control.value = value; });
 }
 function clearFilters() {
-  Object.assign(state, { category: 'all', subcategory: 'all', quickFilter: 'all', search: '', type: 'all', sort: 'featured' });
+  Object.assign(state, { category: 'all', subcategory: 'all', quickFilter: 'all', search: '', type: 'all', sort: 'featured', audioVisibleLimit: 30 });
   syncControls();
   renderAssets();
 }
@@ -3879,6 +4047,7 @@ function chooseCategory(name) {
   state.category = name;
   state.subcategory = 'all';
   state.quickFilter = 'all';
+  state.audioVisibleLimit = 30;
   renderAssets();
   const section = $('#explore');
   if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -4187,9 +4356,17 @@ function initEvents() {
     const saveButton = event.target.closest('[data-save]');
     if (saveButton) { event.stopPropagation(); toggleSaved(saveButton.dataset.save); return; }
 
+    const audioLoadMoreButton = event.target.closest('[data-audio-load-more]');
+    if (audioLoadMoreButton && state.category === 'Audio') {
+      state.audioVisibleLimit = (Number(state.audioVisibleLimit) || 30) + 30;
+      renderAssets();
+      return;
+    }
+
     const assetSubcategoryButton = event.target.closest('[data-asset-subcategory]');
     if (assetSubcategoryButton && (state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio')) {
       state.subcategory = assetSubcategoryButton.dataset.assetSubcategory || 'all';
+      state.audioVisibleLimit = 30;
       renderAssets();
       return;
     }
