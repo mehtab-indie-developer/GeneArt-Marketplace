@@ -3519,6 +3519,7 @@ function showFeatures() {
             <div class="artora-access-card-top">
               <span class="artora-access-icon">AI</span>
               <span class="artora-access-status">MAIN FEATURE</span>
+              <span class="artora-access-available">AVAILABLE IN EDITOR</span>
               <span class="artora-access-index">01</span>
             </div>
             <h5>AI Background Remover</h5>
