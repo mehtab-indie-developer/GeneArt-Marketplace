@@ -52,15 +52,16 @@ async function loadPortraitFallback(onProgress) {
   if (!portraitModelPromise) {
     portraitModelPromise = pipeline('background-removal', 'Xenova/modnet', {
       dtype: 'q8',
+      revision: '7e0f55f28727b43369531f75e0539ecc4912af82',
       progress_callback: (event) => {
         if (!event) return;
         if (event.status === 'progress') {
           const total = Number(event.total) || 0;
           const loaded = Number(event.loaded) || 0;
           const percent = total > 0 ? Math.round(loaded / total * 100) : null;
-          report(onProgress, percent == null ? 'Loading portrait fallback model…' : 'Loading portrait fallback model… ' + percent + '%');
+          report(onProgress, percent == null ? 'Downloading lightweight background model…' : 'Downloading background model… ' + percent + '%');
         } else if (event.status === 'initiate') {
-          report(onProgress, 'Loading portrait fallback model…');
+          report(onProgress, 'Loading lightweight background model…');
         }
       }
     }).catch((error) => {
@@ -69,6 +70,32 @@ async function loadPortraitFallback(onProgress) {
     });
   }
   return portraitModelPromise;
+}
+
+async function loadGeneralModel(onProgress) {
+  if (!generalModelPromise) {
+    generalModelPromise = pipeline('image-segmentation', 'Ko033/isnet-general-use-onnx', {
+      dtype: 'q8',
+      revision: '5349b61',
+      progress_callback: (event) => {
+        if (!event) return;
+        if (event.status === 'progress') {
+          const total = Number(event.total) || 0;
+          const loaded = Number(event.loaded) || 0;
+          const percent = total > 0 ? Math.round(loaded / total * 100) : null;
+          report(onProgress, percent == null ? 'Downloading general-object model…' : 'Downloading general-object model… ' + percent + '%');
+        } else if (event.status === 'done') {
+          report(onProgress, 'General-object model ready.');
+        } else if (event.status === 'initiate') {
+          report(onProgress, 'Loading general-object model…');
+        }
+      }
+    }).catch((error) => {
+      generalModelPromise = null;
+      throw error;
+    });
+  }
+  return generalModelPromise;
 }
 
 function imageFromUrl(url) {
@@ -199,30 +226,30 @@ async function removeBackground(file, onProgress) {
     throw new TypeError('Please choose a valid image file.');
   }
 
-  let generalError = null;
+  let lightModelError = null;
+  try {
+    const result = await runPortraitFallback(file, onProgress);
+    window.ArtoraAI.lastModel = 'MODNet lightweight';
+    return result;
+  } catch (error) {
+    lightModelError = error;
+    report(onProgress, 'The lightweight model could not load. Trying the general-object AI model…');
+  }
+
   try {
     const result = await runGeneralModel(file, onProgress);
     window.ArtoraAI.lastModel = 'ISNet general-use';
     return result;
-  } catch (error) {
-    generalError = error;
-    report(onProgress, 'General image model could not finish. Trying the portrait fallback…');
-  }
-
-  try {
-    const result = await runPortraitFallback(file, onProgress);
-    window.ArtoraAI.lastModel = 'MODNet portrait fallback';
-    return result;
-  } catch (fallbackError) {
-    const primaryMessage = generalError && generalError.message ? generalError.message : 'General image AI failed.';
-    const fallbackMessage = fallbackError && fallbackError.message ? fallbackError.message : 'Portrait fallback failed.';
-    throw new Error(primaryMessage + ' Fallback also failed: ' + fallbackMessage);
+  } catch (generalError) {
+    const first = lightModelError && lightModelError.message ? lightModelError.message : 'Lightweight model failed.';
+    const second = generalError && generalError.message ? generalError.message : 'General-object model failed.';
+    throw new Error('Lightweight model: ' + first + ' | General model: ' + second);
   }
 }
 
 window.ArtoraAIError = null;
 window.ArtoraAI = {
-  model: 'ISNet general-use with MODNet portrait fallback (Apache-2.0)',
+  model: 'MODNet lightweight first, ISNet general-object fallback (Apache-2.0)',
   lastModel: null,
   removeBackground,
   preload: (onProgress) => loadGeneralModel(onProgress)
