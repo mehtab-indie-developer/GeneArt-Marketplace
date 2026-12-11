@@ -3101,3 +3101,137 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   .inspector{transition:none}
   .mode-button,.tool-button,.top-button,.toolbar-utility-button{transition:none}
 }
+
+
+/* ARTORA 2026 — artist-first workspace, informed by Krita + paint.net */
+.app-shell{grid-template-rows:64px minmax(0,1fr)!important;min-width:360px;background:#0a111b}
+.topbar{height:64px!important;min-height:64px!important;display:flex;align-items:center;gap:16px;padding:0 17px!important;background:#0d1622!important;border-bottom:1px solid rgba(153,183,212,.13)}
+.brand{flex:0 0 auto;min-width:137px}.mode-switch{flex:0 0 auto}
+.top-actions{min-width:0;max-width:none;overflow-x:auto;scrollbar-width:thin}
+.workspace{min-height:0!important;grid-template-columns:156px minmax(360px,1fr) 304px!important;background:#0b1420!important}
+.toolbox{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:min-content;align-content:start;align-items:stretch;gap:4px!important;padding:12px 8px 18px!important;overflow-y:auto!important;overflow-x:hidden!important;background:#101a27!important;border-right:1px solid rgba(151,181,212,.13)!important}
+.toolbox-heading,.toolbox-divider{grid-column:1/-1}
+.toolbox-heading{padding:5px 5px 8px!important;text-align:left!important;color:#7e94aa!important;font-size:8px!important;letter-spacing:.17em!important}
+.tool-button{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;height:49px!important;min-height:49px!important;gap:4px!important;padding:5px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#9aadc1!important;box-shadow:none!important;transition:color .14s ease,background .14s ease}
+.tool-button svg{display:block!important;width:20px!important;height:20px!important;flex:0 0 20px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.tool-button span{display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:inherit!important;font-size:8px!important;font-weight:650!important;line-height:1.15!important;text-align:center!important}
+.tool-button:hover{border:0!important;background:rgba(89,158,211,.07)!important;color:#eaf5ff!important}
+.tool-button.active{border:0!important;background:linear-gradient(180deg,rgba(47,137,207,.13),rgba(47,137,207,.035))!important;color:#8bd0ff!important;box-shadow:none!important}
+.tool-button.active:before{content:"";position:absolute;left:12px;right:12px;top:auto;bottom:0;width:auto;height:2px;border-radius:2px;background:#68c1ff;box-shadow:0 0 9px rgba(91,183,247,.38)}
+.toolbox-divider{width:auto!important;height:1px!important;margin:6px 5px!important;background:rgba(151,181,212,.13)!important}
+.toolbox-tip,.color-wheel-dock{display:none!important}
+.editor{min-width:0!important;min-height:0!important;display:grid!important;grid-template-rows:36px 50px 42px 34px minmax(0,1fr) 24px!important;overflow:hidden!important;background:#0b121c!important}
+.studio-menu-bar{height:36px!important;min-width:0!important;display:flex;align-items:center;padding:0 12px!important;background:#101a27!important;border-bottom:1px solid rgba(151,181,212,.12)!important}
+.studio-menu-buttons{min-width:0;gap:3px!important;overflow-x:auto;white-space:nowrap}
+.studio-menu-buttons button{height:32px!important;padding:0 11px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#91a8be!important;font-size:9px!important;font-weight:650!important}
+.studio-menu-buttons button:hover,.studio-menu-buttons button.active{color:#eff8ff!important;background:rgba(84,155,207,.09)!important}
+.menu-shortcuts{white-space:nowrap;color:#6f879f;font-size:8px}
+.tool-options-toolbar{min-width:0!important;width:100%;height:50px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:0 13px!important;overflow-x:auto!important;overflow-y:hidden!important;background:#121e2c!important;border-bottom:1px solid rgba(151,181,212,.13)!important;scrollbar-width:thin}
+.tool-options-identity{display:flex!important;flex:0 0 104px!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;min-width:0}
+.tool-options-kicker{color:#7189a1!important;font-size:7px!important;font-weight:800!important;letter-spacing:.15em!important}
+.tool-options-identity strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e4f1fc!important;font-size:10px!important;font-weight:700!important}
+.tool-options-separator{flex:0 0 1px!important;width:1px!important;height:25px!important;background:rgba(151,181,212,.17)!important}
+.tool-settings{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;gap:16px!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+.tool-setting-group{display:inline-flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;gap:7px!important;min-width:0!important;white-space:nowrap!important}
+.tool-setting-group[hidden]{display:none!important}
+.tool-setting-group label{display:inline-flex!important;align-items:center!important;gap:4px!important;margin:0!important;padding:0!important;color:#98aec3!important;font-size:8px!important;font-weight:650!important;white-space:nowrap!important}
+.tool-setting-group label b{color:#e0edf9!important;font:8px ui-monospace,Consolas,monospace!important}
+.tool-setting-group input[type=color]{width:27px!important;height:25px!important;padding:2px!important;border:1px solid rgba(151,181,212,.23)!important;border-radius:5px!important;background:#0c1724!important}
+.tool-setting-group input[type=range]{width:78px!important;max-width:9vw!important;height:18px!important;accent-color:#6fc4ff!important}
+.tool-setting-group select{height:27px!important;min-width:92px!important;border:1px solid rgba(151,181,212,.19)!important;border-radius:5px!important;background:#0d1926!important;color:#d8e8f7!important;padding:0 7px!important;font-size:8px!important}
+.tool-options-spacer{flex:1 0 8px!important}
+.toolbar-utility-button{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:7px!important;height:30px!important;padding:0 10px!important;border:0!important;border-radius:5px!important;background:rgba(77,147,198,.1)!important;color:#9bcff3!important;font-size:8px!important;font-weight:700!important}
+.toolbar-utility-button:hover{background:rgba(77,147,198,.18)!important;color:#fff!important}
+.toolbar-utility-button svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.document-bar{height:42px!important;min-width:0!important;padding:0 13px!important;background:#111c29!important;border-bottom:1px solid rgba(151,181,212,.12)!important}
+.document-name strong{max-width:260px!important;color:#e8f3fc!important;font-size:10px!important}
+.canvas-actions{gap:6px!important}
+.canvas-actions button{height:27px!important;padding:0 9px!important;border:1px solid rgba(151,181,212,.16)!important;border-radius:5px!important;background:#182737!important;color:#cfdeec!important;font-size:8px!important}
+.canvas-actions button:hover{background:#233b50!important;color:#fff!important}
+.canvas-actions span{font-size:8px!important;color:#b5cde1!important}
+.page-tabs{height:34px!important;min-width:0!important;padding:2px 9px 0!important;background:#0e1824!important;border-bottom:1px solid rgba(151,181,212,.13)!important}
+.page-tab{height:31px!important;max-width:205px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#849bb1!important;font-size:9px!important}
+.page-tab.active{color:#e6f4ff!important;background:rgba(71,141,192,.08)!important}
+.page-tab.active:after{height:2px!important;background:#68bdf4!important}
+.canvas-stage{position:relative!important;display:block!important;min-width:0!important;min-height:0!important;overflow:auto!important;padding:26px!important;background-color:#0a121d!important;background-image:radial-gradient(rgba(113,151,190,.17) .7px,transparent .7px)!important;background-size:20px 20px!important;overscroll-behavior:contain}
+.canvas-wrap{position:relative!important;display:block!important;width:max-content!important;height:max-content!important;max-width:none!important;max-height:none!important;margin:0 auto!important;flex:none!important;box-shadow:0 20px 58px rgba(0,0,0,.5),0 0 0 1px rgba(196,220,242,.18)!important}
+#artboard{display:block!important;max-width:none!important;max-height:none!important;background:transparent!important;touch-action:none}
+.stage-hint{bottom:12px!important;border:1px solid rgba(151,181,212,.14)!important;border-radius:6px!important;background:rgba(13,24,37,.94)!important;color:#94abc1!important;font-size:8px!important}
+.inspector{min-width:0!important;min-height:0!important;display:grid!important;grid-template-rows:45px minmax(0,1fr)!important;overflow:hidden!important;background:#111b29!important;border-left:1px solid rgba(151,181,212,.13)!important}
+.inspector-tabs{height:45px!important;display:flex!important;gap:0!important;padding:0 5px!important;overflow-x:auto!important;border-bottom:1px solid rgba(151,181,212,.13)!important}
+.inspector-tab{flex:1 0 auto!important;min-width:49px!important;position:relative!important;padding:0 7px!important;border:0!important;background:transparent!important;color:#839bb1!important;font-size:8px!important;font-weight:700!important}
+.inspector-tab.active{background:transparent!important;color:#e7f4ff!important}
+.inspector-tab.active:after{content:"";position:absolute;left:7px;right:7px;bottom:0;height:2px;background:linear-gradient(90deg,#42a0e6,#91d3ff)!important}
+.inspector-panel{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;padding:16px 14px 26px!important;background:transparent!important}
+.inspector-panel[hidden]{display:none!important}
+.statusbar{height:24px!important;padding:0 12px!important;background:#0d1723!important;border-top:1px solid rgba(151,181,212,.12)!important;color:#8198ae!important;font-size:8px!important}
+.exit-canvas-focus{display:none;position:absolute;z-index:15;top:14px;right:14px;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid rgba(151,190,222,.22);border-radius:7px;background:rgba(15,28,42,.92);color:#d8edff;box-shadow:0 8px 28px rgba(0,0,0,.26);font-size:9px;font-weight:700}
+.exit-canvas-focus svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.exit-canvas-focus:hover{background:#1a3851;color:#fff}
+.app-shell.canvas-focus>.topbar,.app-shell.canvas-focus .toolbox,.app-shell.canvas-focus .inspector,.app-shell.canvas-focus .studio-menu-bar,.app-shell.canvas-focus .tool-options-toolbar,.app-shell.canvas-focus .document-bar,.app-shell.canvas-focus .page-tabs,.app-shell.canvas-focus .statusbar{display:none!important}
+.app-shell.canvas-focus .workspace{grid-template-columns:minmax(0,1fr)!important}
+.app-shell.canvas-focus .editor{grid-template-rows:minmax(0,1fr)!important}
+.app-shell.canvas-focus .canvas-stage{height:100%;padding:28px!important}
+.app-shell.canvas-focus #exitCanvasFocus{display:flex!important}
+@media(max-width:1100px){
+  .workspace{grid-template-columns:62px minmax(0,1fr)!important}
+  .toolbox{grid-template-columns:1fr!important;gap:3px!important;padding:9px 5px!important}
+  .toolbox-heading{font-size:7px!important;text-align:center!important;padding:4px 0 6px!important}
+  .tool-button{width:100%!important;height:39px!important;min-height:39px!important;display:flex!important;flex-direction:row!important;justify-content:center!important;padding:3px!important;gap:0!important}
+  .tool-button span{display:none!important}
+  .tool-button svg{width:19px!important;height:19px!important}
+  .tool-button.active:before{left:0!important;right:auto!important;top:7px!important;bottom:7px!important;width:2px!important;height:auto!important}
+  .tool-settings{display:flex!important;max-width:max-content!important;overflow:visible!important}
+  .tool-options-toolbar{gap:9px!important;padding:0 9px!important}
+  .tool-options-identity{flex-basis:88px!important}
+  .tool-settings{gap:12px!important}
+  .inspector{position:fixed!important;z-index:50!important;top:0!important;right:0!important;bottom:0!important;width:min(330px,86vw)!important;height:100dvh!important;display:none!important;border-left:1px solid rgba(151,181,212,.18)!important;box-shadow:-18px 0 55px rgba(0,0,0,.45)!important}
+  body.mobile-inspector-open .inspector{display:grid!important}
+  .mobile-inspector-toggle{display:inline-flex!important}
+  .canvas-actions #toggleCanvasFocus{display:none}
+}
+@media(max-width:700px){
+  .app-shell{grid-template-rows:auto minmax(0,1fr)!important}
+  .topbar{height:auto!important;min-height:60px!important;flex-wrap:wrap!important;padding:7px 9px!important;gap:5px!important}
+  .top-actions{width:100%!important;max-width:none!important;overflow-x:auto!important}
+  .brand{min-width:105px!important}.brand img{width:29px!important;height:29px!important}
+  .mode-switch{margin-left:auto!important}
+  .workspace{grid-template-columns:48px minmax(0,1fr)!important}
+  .toolbox{padding:7px 3px!important}
+  .tool-button{height:36px!important;min-height:36px!important}
+  .tool-button svg{width:18px!important;height:18px!important}
+  .editor{grid-template-rows:32px 46px 38px 30px minmax(0,1fr) 22px!important}
+  .tool-options-toolbar{height:46px!important;gap:8px!important;padding:0 7px!important}
+  .tool-options-identity{flex-basis:72px!important}
+  .tool-options-kicker{font-size:6px!important}.tool-options-identity strong{font-size:8px!important}
+  .tool-options-separator{height:21px!important}
+  .tool-settings{gap:10px!important}.tool-setting-group{gap:5px!important}
+  .tool-setting-group label,.tool-setting-group label b{font-size:7px!important}
+  .tool-setting-group input[type=range]{width:60px!important;max-width:60px!important}
+  .tool-setting-group select{min-width:78px!important;height:25px!important;font-size:7px!important}
+  .toolbar-utility-button{height:26px!important;padding:0 7px!important}
+  .toolbar-utility-button span{display:none!important}
+  .document-bar{height:38px!important;padding:0 6px!important}
+  .document-name strong{max-width:95px!important;font-size:8px!important}.saved-label{display:none!important}
+  .canvas-actions{gap:3px!important}.canvas-actions button{height:24px!important;padding:0 5px!important;font-size:7px!important}
+  .canvas-actions #toggleCanvasFocus{display:none!important}
+  .page-tabs{height:30px!important;padding:1px 5px 0!important}
+  .page-tab{height:28px!important;min-width:70px!important;font-size:8px!important}
+  .canvas-stage{padding:10px!important}
+  .statusbar{height:22px!important;padding:0 6px!important;font-size:7px!important}
+  .menu-shortcuts{display:none!important}
+  .start-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){.tool-button,.mode-button,.toolbar-utility-button{transition:none!important}}
+
+/* Checkerboard transparency preview behind the actual editable artboard */
+#artboard{
+  background-color:#e7ebf0;
+  background-image:
+    linear-gradient(45deg,#c9d0d9 25%,transparent 25%),
+    linear-gradient(-45deg,#c9d0d9 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#c9d0d9 75%),
+    linear-gradient(-45deg,transparent 75%,#c9d0d9 75%);
+  background-size:20px 20px;
+  background-position:0 0,0 10px,10px -10px,-10px 0;
+}
