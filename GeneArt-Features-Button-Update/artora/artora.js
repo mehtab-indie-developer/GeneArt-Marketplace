@@ -624,13 +624,14 @@ function importImage(file){
    const scale=Math.min(doc.width*.86/img.naturalWidth,doc.height*.86/img.naturalHeight,1);
    const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
    addLayer(makeLayer('image',{name:file.name||'Imported image',src:reader.result,x:Math.round((doc.width-w)/2),y:Math.round((doc.height-h)/2),w:w,h:h}));
-   say('Image imported as a new layer.');
+   say('Image imported as a new layer.');setTool('select');
   };
   img.src=reader.result;
  };
  reader.readAsDataURL(file);
 }
-$('#imageFile').addEventListener('change',ev=>{const f=ev.target.files&&ev.target.files[0];if(f)importImage(f);ev.target.value='';});
+$('#imageFile').addEventListener('change',ev=>{const f=ev.target.files&&ev.target.files[0];if(f)importImage(f);else setTool('select');ev.target.value='';});
+$('#imageFile').addEventListener('cancel',()=>setTool('select'));
 
 function exportPng(){
  renderCanvas(false);
