@@ -1692,10 +1692,10 @@ let bgBrushLastPoint=null;
 function selectBackgroundPanel(name){
   const allowed=['refine','background','export'];
   const selected=allowed.includes(name)?name:'refine';
-  $('[data-bg-tab]').forEach(button=>button.classList.toggle('active',button.dataset.bgTab===selected));
+  $$('[data-bg-tab]').forEach(button=>button.classList.toggle('active',button.dataset.bgTab===selected));
   allowed.forEach(key=>$('#bgPanel'+key[0].toUpperCase()+key.slice(1)).hidden=key!==selected);
 }
-$('[data-bg-tab]').forEach(button=>button.addEventListener('click',()=>selectBackgroundPanel(button.dataset.bgTab)));
+$$('[data-bg-tab]').forEach(button=>button.addEventListener('click',()=>selectBackgroundPanel(button.dataset.bgTab)));
 
 function setBackgroundView(mode){
   const grid=$('#backgroundPreviewGrid');
@@ -1703,14 +1703,14 @@ function setBackgroundView(mode){
   grid.classList.remove('view-original','view-result');
   if(view==='original')grid.classList.add('view-original');
   if(view==='result')grid.classList.add('view-result');
-  $('[data-bg-view]').forEach(button=>button.classList.toggle('active',button.dataset.bgView===view));
+  $$('[data-bg-view]').forEach(button=>button.classList.toggle('active',button.dataset.bgView===view));
 }
-$('[data-bg-view]').forEach(button=>button.addEventListener('click',()=>setBackgroundView(button.dataset.bgView)));
+$$('[data-bg-view]').forEach(button=>button.addEventListener('click',()=>setBackgroundView(button.dataset.bgView)));
 
 function setBgZoom(value){
   bgZoom=Math.max(.5,Math.min(2.5,Math.round(value*100)/100));
   $('#bgZoomLabel').textContent=Math.round(bgZoom*100)+'%';
-  $('.background-preview img').forEach(image=>image.style.transform=image.id==='backgroundResultPreview'?'none':'scale('+bgZoom+')');
+  $$('.background-preview img').forEach(image=>image.style.transform=image.id==='backgroundResultPreview'?'none':'scale('+bgZoom+')');
   const wrap=$('#bgResultImageWrap');if(wrap)wrap.style.transform='scale('+bgZoom+')';
 }
 $('#bgZoomOut').addEventListener('click',()=>setBgZoom(bgZoom-.1));
