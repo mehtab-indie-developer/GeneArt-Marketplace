@@ -1811,6 +1811,22 @@ function clearFilters() {
   syncControls();
   renderAssets();
 }
+function decorateGeneArtOpenDownloadActions(root) {
+  if (!root) return;
+  root.querySelectorAll('a, button').forEach(control => {
+    if (control.disabled || control.getAttribute('aria-disabled') === 'true') return;
+    if (control.matches('.mat-related-card, .ga-related-card, .asset-card-link')) return;
+    const label = [
+      control.textContent || '',
+      control.getAttribute('aria-label') || '',
+      control.getAttribute('title') || ''
+    ].join(' ').replace(/\\s+/g, ' ').trim();
+    if (!/^\\s*(open|download|launch)\\b/i.test(label)) return;
+    control.classList.add('ga-red-rotating-action');
+    control.setAttribute('data-ga-action-animated', 'true');
+  });
+}
+
 function openModal(content) {
   const backdrop = $('#modalBackdrop');
   const contentHost = $('#modalContent');
@@ -1819,6 +1835,7 @@ function openModal(content) {
   lastFocusedElement = document.activeElement;
   panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel','ga-app-store-modal-panel');
   contentHost.innerHTML = content;
+  decorateGeneArtOpenDownloadActions(contentHost);
   panel.scrollTop = 0;
   contentHost.scrollTop = 0;
   window.scrollTo({ top: 0, behavior: 'auto' });
