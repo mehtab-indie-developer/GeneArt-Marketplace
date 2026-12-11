@@ -1,5 +1,5 @@
-const CACHE_NAME='geneart-vibeedit-v6';
-const APP_FILES=['./','./index.html','./vibeedit.css?v=6','./vibeedit.js?v=6','./manifest.webmanifest','./icon.svg'];
+const CACHE_NAME='geneart-vibeedit-v7';
+const APP_FILES=['./','./index.html','./vibeedit.css?v=7','./vibeedit.js?v=7','./manifest.webmanifest','./icon.svg','./hero-studio.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(
   caches.open(CACHE_NAME).then(async cache=>{
