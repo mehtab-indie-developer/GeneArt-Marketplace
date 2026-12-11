@@ -3362,25 +3362,25 @@ function showFeatures() {
   const renderFeatureDetail = item => `
     <section class="feature-app-detail" aria-live="polite">
       <header class="feature-app-identity">
-        <div class="feature-app-identity-art">
-          <img src="${escapeHTML(item.image)}" alt="Existing GeneArt feature artwork for ${escapeHTML(item.name)}">
+        <div class="feature-app-identity-art ${item.id === 'artora' ? 'artora-feature-identity-mark' : ''}">
+          ${item.id === 'artora' ? '<span class="artora-feature-monogram" aria-hidden="true">A</span><span class="artora-feature-monogram-caption">ARTORA STUDIO</span>' : `<img src="${escapeHTML(item.image)}" alt="Feature artwork for ${escapeHTML(item.name)}">`}
         </div>
         <div class="feature-app-identity-copy">
           <span class="feature-app-kicker">FEATURE ${item.number} / GENEART APPLICATION</span>
           <h3>${escapeHTML(item.name)}</h3>
           <p>${escapeHTML(item.detail)}</p>
         </div>
-        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'WORKSPACE PREVIEW' : item.id === 'vibeedit' ? 'EDITOR TEMPLATE READY' : 'NOT CONNECTED YET'}</span>
+        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'OPEN IN EDITOR' : item.id === 'vibeedit' ? 'EDITOR TEMPLATE READY' : 'NOT CONNECTED YET'}</span>
       </header>
 
       <section class="feature-app-preview-section" aria-label="Application workflow previews">
         <div class="feature-app-section-heading">
           <div>
             <span>01 / TOOL PREVIEWS</span>
-            <h4>${item.id === 'artora' ? 'Artora editor workspace' : item.id === 'vibeedit' ? 'VibeEdit video editor template' : 'Application screenshots'}</h4>
-            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'Full-screen monochrome editing studio with selection and paint tools, Layers and History, text and font controls, free templates, creator tools and a background-removal workflow.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
+            <h4>${item.id === 'artora' ? 'Features available in Artora' : item.id === 'vibeedit' ? 'VibeEdit video editor template' : 'Application screenshots'}</h4>
+            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'Explore the tools and creator workflows that open directly inside the Artora editor. Choose Open Editor to use the workspace; no separate feature download is needed.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? 'EDITOR / FREE TEMPLATES' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : 'PREVIEW IMAGES COMING SOON'}</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? 'PUBLIC EDITOR / 08 FEATURE GROUPS' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
         ${item.id === 'converthub' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
@@ -3389,14 +3389,86 @@ function showFeatures() {
             <figcaption><strong>ConvertHub workspace</strong><span>10 conversion studios</span></figcaption>
           </figure>
         </div>` : item.id === 'artora' ? `
-        <div class="artora-preview-hero">
-          <div class="artora-preview-hero-copy">
-            <span class="artora-preview-eyebrow">ARTORA / FEATURE SCREENSHOTS</span>
-            <h4>Explore the Artora studio.</h4>
-            <p>See the main AI Background Remover first, followed by the image editor, creative tools, templates and creator studio.</p>
+        <section class="artora-access-panel" aria-label="Artora features available in the editor">
+          <header class="artora-access-heading">
+            <div>
+              <span class="artora-access-eyebrow">ARTORA / OPEN EDITOR FEATURES</span>
+              <h4>Explore what you can use.</h4>
+              <p>These are the tools and creative workspaces available from Artora's editor. Open the editor to access them directly—no separate app download for each feature.</p>
+            </div>
+            <div class="artora-access-count"><strong>08</strong><span>FEATURE GROUPS</span></div>
+          </header>
+
+          <article class="artora-access-card artora-access-card-main">
+            <div class="artora-access-card-top">
+              <span class="artora-access-icon">AI</span>
+              <span class="artora-access-status">MAIN FEATURE</span>
+              <span class="artora-access-index">01</span>
+            </div>
+            <h5>AI Background Remover</h5>
+            <p>Upload a photo and create a transparent subject cutout inside the dedicated Background Remover studio.</p>
+            <div class="artora-access-tags"><span>Automatic cutout</span><span>Original / result view</span><span>Edge refinement</span><span>Erase / restore brush</span><span>Background replacement</span><span>Transparent PNG</span><span>JPEG composite</span></div>
+          </article>
+
+          <div class="artora-access-grid">
+            <article class="artora-access-card">
+              <div class="artora-access-card-top"><span class="artora-access-icon">IMG</span><span class="artora-access-index">02</span></div>
+              <h5>Image Editing Tools</h5>
+              <p>Work directly on the canvas with selection, painting and pixel-editing tools.</p>
+              <div class="artora-access-tags"><span>Move & select</span><span>Rect / ellipse / lasso</span><span>Brush & eraser</span><span>Pencil & shapes</span><span>Gradient & fill</span><span>Magic Wand</span><span>Clone & recolour</span><span>Crop & zoom</span></div>
+            </article>
+
+            <article class="artora-access-card">
+              <div class="artora-access-card-top"><span class="artora-access-icon">Aa</span><span class="artora-access-index">03</span></div>
+              <h5>Text & Typography</h5>
+              <p>Add editable text to your design and adjust its appearance and placement.</p>
+              <div class="artora-access-tags"><span>Font family</span><span>Font size</span><span>Bold / italic</span><span>Colour</span><span>Position & resize</span></div>
+            </article>
+
+            <article class="artora-access-card">
+              <div class="artora-access-card-top"><span class="artora-access-icon">LYR</span><span class="artora-access-index">04</span></div>
+              <h5>Pages, Layers & History</h5>
+              <p>Build a design from multiple elements and move through your editing history.</p>
+              <div class="artora-access-tags"><span>New page</span><span>Layer panel</span><span>Layer selection</span><span>History</span><span>Undo / redo</span><span>Image insert</span></div>
+            </article>
+
+            <article class="artora-access-card">
+              <div class="artora-access-card-top"><span class="artora-access-icon">UI</span><span class="artora-access-index">05</span></div>
+              <h5>UI Design Workspace</h5>
+              <p>Switch to the UI Design mode to create interface layouts and work with design components.</p>
+              <div class="artora-access-tags"><span>UI mode</span><span>Layout canvas</span><span>Component palette</span><span>Interface designs</span></div>
+            </article>
+
+            <article class="artora-access-card">
+              <div class="artora-access-card-top"><span class="artora-access-icon">YT</span><span class="artora-access-index">06</span></div>
+              <h5>YouTube Design Workspace</h5>
+              <p>Use the dedicated YouTube mode for channel graphics and thumbnail design.</p>
+              <div class="artora-access-tags"><span>Thumbnail layouts</span><span>Channel artwork</span><span>Editable text</span><span>Images & graphics</span></div>
+            </article>
+
+            <article class="artora-access-card">
+              <div class="artora-access-card-top"><span class="artora-access-icon">TPL</span><span class="artora-access-index">07</span></div>
+              <h5>Free Template Library</h5>
+              <p>Start with a ready-made design and customise it in the editor.</p>
+              <div class="artora-access-tags"><span>Image templates</span><span>UI templates</span><span>YouTube templates</span><span>Editable layouts</span></div>
+            </article>
+
+            <article class="artora-access-card">
+              <div class="artora-access-card-top"><span class="artora-access-icon">SG</span><span class="artora-access-index">08</span></div>
+              <h5>Signature & Creator Badge Studio</h5>
+              <p>Create a drawn or typed signature and add decorative creator badges to your artwork.</p>
+              <div class="artora-access-tags"><span>Draw signature</span><span>Typed signature</span><span>Transparent PNG</span><span>Blue badge</span><span>CCO badge</span><span>Golden badge</span></div>
+            </article>
+
+            <article class="artora-access-card artora-access-card-export">
+              <div class="artora-access-card-top"><span class="artora-access-icon">⇩</span><span class="artora-access-index">EXPORT</span></div>
+              <h5>Save & Export</h5>
+              <p>Export your design from the editor in a supported image format.</p>
+              <div class="artora-access-tags"><span>PNG</span><span>JPEG</span><span>WebP</span><span>Transparent output where supported</span></div>
+            </article>
           </div>
-          <div class="artora-preview-count"><strong>05</strong><span>FEATURE SCREENS</span></div>
-        </div>
+          <div class="artora-access-footer"><span class="artora-access-dot"></span><strong>ONE EDITOR · MULTIPLE CREATIVE TOOLS</strong><span>Open Artora to access the workspaces above.</span></div>
+        </section>
         <div class="artora-preview-actions">
           <a class="artora-gold-cta artora-open-cta" href="artora/index.html" data-launch-artora>
             <span class="artora-cta-icon" aria-hidden="true">↗</span>
@@ -3408,30 +3480,7 @@ function showFeatures() {
             <span class="artora-cta-copy"><strong>Download Artora ZIP</strong><small>Editor source · templates · setup guide</small></span>
             <span class="artora-cta-arrow" aria-hidden="true">↓</span>
           </a>
-        </div>
-        <div class="feature-app-preview-grid feature-app-preview-grid-live feature-app-preview-grid-artora">
-          <figure class="feature-app-preview-shot feature-app-preview-shot-primary artora-background-hero">
-            <div class="artora-main-feature-label"><span>MAIN FEATURE</span><b>01 / AI BACKGROUND REMOVER</b></div>
-            <img src="assets/features/screenshots/artora-background-remover.svg?v=20261211-1209-valid-svg" alt="Artora professional AI Background Remover full workspace showing original image, transparent cutout, refinement and export controls" loading="eager" decoding="async">
-            <figcaption><div><strong>01 / AI Background Remover</strong><span>Automatic cutout · transparent checkerboard · edge controls · PNG export</span></div><a href="assets/features/screenshots/artora-background-remover.svg?v=20261211-1209-valid-svg" download="Artora-Background-Remover.svg">View / save screen ↓</a></figcaption>
-          </figure>
-          <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/artora-workspace.svg" alt="Artora full-screen image editor workspace with tool rail, large canvas, History, Layers and colour wheel" loading="lazy" decoding="async">
-            <figcaption><div><strong>02 / Full editor workspace</strong><span>Canvas · tool rail · History · Layers · colour wheel</span></div><a href="assets/features/screenshots/artora-workspace.svg" download="Artora-Editor-Workspace.svg">View / save screen ↓</a></figcaption>
-          </figure>
-          <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/artora-image-tools.svg" alt="Artora image editing tools including selection, brush, eraser, pencil, gradient, Magic Wand, fill, clone, recolour and crop" loading="lazy" decoding="async">
-            <figcaption><div><strong>03 / Image editing tools</strong><span>Selection · painting · pixel tools · crop · zoom</span></div><a href="assets/features/screenshots/artora-image-tools.svg" download="Artora-Image-Tools.svg">View / save screen ↓</a></figcaption>
-          </figure>
-          <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/artora-template-library.svg" alt="Artora free template library for social, print, product, UI and YouTube designs" loading="lazy" decoding="async">
-            <figcaption><div><strong>04 / Free template library</strong><span>Social · print · product · UI/UX · YouTube</span></div><a href="assets/features/screenshots/artora-template-library.svg" download="Artora-Template-Library.svg">View / save screen ↓</a></figcaption>
-          </figure>
-          <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/artora-creator-studio.svg" alt="Artora Signature Studio, creator badge library and typography controls" loading="lazy" decoding="async">
-            <figcaption><div><strong>05 / Creator design tools</strong><span>Signatures · creator badges · font controls</span></div><a href="assets/features/screenshots/artora-creator-studio.svg" download="Artora-Creator-Studio.svg">View / save screen ↓</a></figcaption>
-          </figure>
-        </div>        </div>` : item.id === 'vibeedit' ? `
+        </div>` : item.id === 'vibeedit' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
           <figure class="feature-app-preview-shot">
             <img src="assets/features/screenshots/vibeedit-workspace.svg" alt="VibeEdit video editor workspace with preview monitor, timeline and creator presets" loading="lazy" decoding="async">
@@ -3501,7 +3550,7 @@ ${item.id === 'artora' ? '' : `
 
     <div class="feature-app-switcher" role="group" aria-label="Choose a GeneArt application">
       ${featureItems.map(item => `<button class="feature-app-tab" type="button" data-feature-id="${escapeHTML(item.id)}" aria-pressed="false" aria-label="Show ${escapeHTML(item.name)}">
-        <span class="feature-app-tab-art"><img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async"></span>
+        <span class="feature-app-tab-art ${item.id === 'artora' ? 'artora-feature-tab-mark' : ''}">${item.id === 'artora' ? '<span aria-hidden="true">A</span>' : `<img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">`}</span>
         <strong>${escapeHTML(item.name)}</strong>
         <small>${escapeHTML(item.detail)}</small>
       </button>`).join('')}
@@ -3532,7 +3581,7 @@ ${item.id === 'artora' ? '' : `
       if (!detailHost) throw new Error('The feature detail panel was not created.');
       detailHost.innerHTML = renderFeatureDetail(selected);
       if (footerNote) footerNote.textContent = selected.id === 'artora'
-        ? 'ARTORA / 05 FEATURE PREVIEWS / SOURCE ZIP AVAILABLE'
+        ? 'ARTORA / OPEN ACCESS FEATURES / SOURCE ZIP AVAILABLE'
         : selected.id === 'vibeedit'
           ? 'VIBEEDIT / EDITOR TEMPLATE READY'
           : selected.id === 'converthub'
