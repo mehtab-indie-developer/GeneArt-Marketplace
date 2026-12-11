@@ -6553,3 +6553,149 @@ html[data-site-theme="poison"]{background:#26320b!important}
   .artora-gold-cta::before{animation:none;display:none}
   .artora-gold-cta,.artora-preview-grid-artora .feature-app-preview-shot{transition:none}
 }
+
+
+/* GENEART APPS & GAMES — clean white Play Store-style listing and submission form */
+.modal-panel.ga-app-store-modal-panel,
+.modal-panel.ga-app-submit-modal-panel{
+  background:#fff!important;color:#202124!important;
+}
+.modal-panel.ga-app-store-modal-panel .modal-close,
+.modal-panel.ga-app-submit-modal-panel .modal-close{
+  top:12px;right:14px;width:40px;height:40px;border:1px solid #dadce0;
+  border-radius:50%;background:#fff;color:#3c4043;box-shadow:0 1px 4px rgba(60,64,67,.18);
+}
+.ga-app-store-page{
+  --play-ink:#202124;--play-muted:#5f6368;--play-line:#dadce0;--play-blue:#0b57d0;
+  min-height:100dvh;width:100%;box-sizing:border-box;padding:0 0 30px;
+  background:#fff!important;color:var(--play-ink)!important;font-family:Arial,Roboto,sans-serif;
+}
+.ga-play-topbar{
+  min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:0 clamp(17px,4vw,58px);border-bottom:1px solid #e8eaed;color:#5f6368;
+  font-size:12px;letter-spacing:.01em;background:#fff;position:sticky;top:0;z-index:3;
+}
+.ga-play-topbar b{font-size:14px;color:#3c4043;font-weight:600}
+.ga-play-topbar i{font-style:normal;color:#9aa0a6;padding:0 8px}
+.ga-play-topbar>span:last-child{font-size:10px;font-weight:700;letter-spacing:.08em}
+.ga-play-page-content{width:min(100%,1040px);margin:0 auto;padding:25px clamp(16px,4vw,32px) 45px}
+.ga-play-demo-note{margin:14px auto 0;width:min(100%,1040px);padding:9px 16px;background:#fff8e1;color:#805b00;border-bottom:1px solid #f4d98c;font-size:11px}
+.ga-play-app-head{display:flex;align-items:center;gap:20px;padding:16px 0 20px}
+.ga-play-icon{width:88px;height:88px;flex:0 0 88px;overflow:hidden;border-radius:20px;border:1px solid #e8eaed;background:#f1f3f4;box-shadow:0 1px 2px rgba(60,64,67,.12)}
+.ga-play-icon img{display:block;width:100%;height:100%;object-fit:cover}
+.ga-play-app-title{min-width:0}
+.ga-play-app-title h1{margin:0 0 6px;color:#202124;font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.ga-play-developer{display:inline-block;color:#01875f;font-size:14px;text-decoration:none;font-weight:500}
+.ga-play-app-title p{margin:6px 0 0;color:#5f6368;font-size:13px}
+.ga-play-stats{display:flex;align-items:stretch;gap:0;padding:15px 0;border-top:1px solid #e8eaed;border-bottom:1px solid #e8eaed;overflow-x:auto}
+.ga-play-stat{min-width:0;flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 12px;border-right:1px solid #dadce0;text-align:center}
+.ga-play-stat:last-child{border-right:0}
+.ga-play-stat strong{color:#3c4043;font-size:14px;font-weight:600;white-space:nowrap}
+.ga-play-stat strong span{font-size:12px}
+.ga-play-stat small{color:#5f6368;font-size:10px;white-space:nowrap}
+.ga-play-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:19px 0 23px}
+.ga-play-download-button{
+  min-width:180px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:0;border-radius:24px;padding:0 25px;background:#0b57d0;color:#fff;text-decoration:none;
+  font-size:14px;font-weight:600;letter-spacing:.01em;box-shadow:none;cursor:pointer;
+}
+.ga-play-download-button:hover{background:#0847ad}
+.ga-play-download-button>span{font-size:18px;line-height:1}
+.ga-play-download-button.is-unavailable{background:#f1f3f4;color:#80868b;cursor:not-allowed}
+.ga-play-save{min-height:42px;padding:0 19px;border:1px solid #dadce0;border-radius:22px;background:#fff;color:#1967d2;font-size:13px;font-weight:600;cursor:pointer}
+.ga-play-free-tag{padding:6px 11px;border-radius:15px;background:#e6f4ea;color:#137333;font-size:11px;font-weight:700}
+.ga-play-section{padding:20px 0;border-top:1px solid #e8eaed}
+.ga-play-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ga-play-section-heading h2{margin:0;color:#202124;font-size:18px;font-weight:600}
+.ga-play-section-heading>span{color:#5f6368;font-size:12px}
+.ga-play-screenshot-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(225px,31%);gap:12px;overflow-x:auto;padding:1px 2px 10px;scroll-snap-type:x mandatory}
+.ga-play-screenshot-strip figure{margin:0;overflow:hidden;border:1px solid #dadce0;border-radius:12px;background:#f8f9fa;scroll-snap-align:start}
+.ga-play-screenshot-strip img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.ga-play-description{max-width:850px;margin:0;color:#3c4043;font-size:14px;line-height:1.75;white-space:pre-line}
+.ga-play-muted{margin:0;color:#5f6368;font-size:13px;line-height:1.6}
+.ga-play-list{margin:0;padding-left:21px;color:#3c4043;font-size:13px;line-height:1.9}
+.ga-play-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ga-play-chip{padding:7px 12px;border:1px solid #dadce0;border-radius:18px;color:#3c4043;background:#fff;font-size:12px}
+.ga-play-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+.ga-play-info-grid>div{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #f1f3f4}
+.ga-play-info-grid span{color:#5f6368;font-size:12px}
+.ga-play-info-grid strong{color:#202124;font-size:12px;font-weight:500;text-align:right;overflow-wrap:anywhere}
+.ga-play-privacy{padding-top:14px}
+.ga-play-link{color:#1967d2;font-size:13px;text-decoration:none}
+.ga-play-file-list{display:grid;gap:9px}
+.ga-play-file-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 15px;border:1px solid #dadce0;border-radius:10px;color:#202124;text-decoration:none}
+.ga-play-file-row>span{display:grid;gap:4px}
+.ga-play-file-row strong{font-size:13px;font-weight:600}
+.ga-play-file-row small{color:#5f6368;font-size:11px}
+.ga-play-file-row>b{color:#1967d2;font-size:20px}
+.ga-play-rating-summary{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.ga-play-rating-summary>strong{font-size:38px;color:#202124;font-weight:400}
+.ga-play-rating-summary>span{color:#f9ab00;font-size:22px;letter-spacing:1px}
+.ga-play-rating-summary>small{width:100%;color:#5f6368;font-size:11px}
+.ga-app-store-page .ga-related-section{margin:20px 0 0;background:#fff!important;border:1px solid #e8eaed!important}
+.ga-app-store-page .ga-related-section .mat-related-heading h3{color:#202124}
+.ga-app-store-page .ga-related-section .mat-related-heading>span{color:#5f6368}
+.ga-app-store-page .ga-related-card{border-color:#e8eaed;background:#fff}
+.ga-app-store-page .ga-related-card .mat-related-copy strong{color:#202124}
+.ga-app-store-page .ga-related-card .mat-related-copy small{color:#5f6368}
+.ga-app-store-page .ga-related-card .mat-related-copy em{color:#137333}
+.ga-play-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid #e8eaed;color:#5f6368;font-size:10px}
+
+/* White Play Store-style contributor submission form */
+.ga-app-submit-page{
+  --submit-line:#dadce0;min-height:100dvh;padding:0 clamp(14px,4vw,54px) 30px;
+  background:#fff!important;color:#202124!important;font-family:Arial,Roboto,sans-serif;
+}
+.ga-app-submit-topbar{position:sticky;top:0;z-index:3;margin:0 -1px;padding:18px 55px 17px 0;background:#fff;border-bottom:1px solid #e8eaed;color:#5f6368;font-size:10px}
+.ga-app-submit-topbar i{color:#1a73e8}
+.ga-app-submit-hero{max-width:1100px;grid-template-columns:minmax(0,1fr) minmax(220px,.42fr);gap:28px;padding:27px 0 22px;border-bottom:1px solid #e8eaed}
+.ga-app-submit-eyebrow{color:#188038;font-size:9px}
+.ga-app-submit-eyebrow b,.ga-app-submit-eyebrow span{border:1px solid #ceead6;background:#e6f4ea;color:#137333}
+.ga-app-submit-hero h1{color:#202124;font-size:clamp(32px,4vw,48px);letter-spacing:-.04em}
+.ga-app-submit-hero h1 em{color:#1a73e8}
+.ga-app-submit-hero-copy>p{color:#5f6368;font-size:13px}
+.ga-app-submit-hero-facts{color:#5f6368;font-size:8px}
+.ga-app-submit-hero-facts b{color:#1a73e8}
+.ga-app-submit-hero-note{border:1px solid #dadce0;border-radius:12px;background:#f8f9fa;box-shadow:none}
+.ga-app-submit-note-icon{border:0;background:#e8f0fe;color:#1a73e8}
+.ga-app-submit-hero-note strong{color:#202124}
+.ga-app-submit-hero-note p{color:#5f6368;font-size:11px}
+.ga-app-submit-note-status{color:#188038}
+.ga-app-submit-note-status i{background:#188038;box-shadow:none}
+.ga-app-submit-upload-state,.ga-app-submit-upload-state.is-ready{border:1px solid #f9d98a;background:#fef7e0}
+.ga-app-submit-upload-state strong,.ga-app-submit-upload-state.is-ready strong{color:#805b00}
+.ga-app-submit-upload-state p{color:#5f6368}
+.ga-app-submit-form{max-width:1100px}
+.ga-app-submit-section{border:1px solid #dadce0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(60,64,67,.08)}
+.ga-app-submit-section-heading{border-bottom:1px solid #e8eaed;color:#3c4043;font-size:10px}
+.ga-app-submit-section-heading small{color:#5f6368}
+.ga-app-submit-field>span{color:#3c4043}
+.ga-app-submit-field input,.ga-app-submit-field select,.ga-app-submit-field textarea{border:1px solid #dadce0!important;border-radius:7px!important;background:#fff!important;color:#202124!important;box-shadow:none!important}
+.ga-app-submit-field input::placeholder,.ga-app-submit-field textarea::placeholder{color:#80868b}
+.ga-app-submit-field small{color:#5f6368}
+.ga-app-submit-platforms label span{border:1px solid #dadce0;background:#fff;color:#3c4043}
+.ga-app-submit-platforms input:checked+span{border-color:#1a73e8;background:#e8f0fe;color:#174ea6}
+.ga-app-submit-checklist>div{border:1px solid #e8eaed;background:#f8f9fa}
+.ga-app-submit-checklist>div b{color:#1a73e8}
+.ga-app-submit-checklist>div strong{color:#202124}
+.ga-app-submit-checklist>div small,.ga-app-submit-file-note{color:#5f6368}
+.ga-app-submit-consent{color:#3c4043}
+.ga-app-submit-form-footer{border-top:1px solid #e8eaed}
+.ga-app-submit-status strong{color:#202124}
+.ga-app-submit-status span,.ga-app-submit-form-footer>p{color:#5f6368}
+.ga-app-submit-button{border:0;border-radius:24px;background:#0b57d0;color:#fff;box-shadow:none}
+.ga-app-submit-button:hover:not(:disabled){background:#0847ad;box-shadow:none}
+.ga-app-submit-footer{border-top:1px solid #e8eaed;color:#5f6368}
+@media(max-width:650px){
+ .ga-play-page-content{padding:18px 16px 32px}
+ .ga-play-icon{width:72px;height:72px;flex-basis:72px;border-radius:17px}
+ .ga-play-app-head{gap:14px}
+ .ga-play-stat{padding:0 9px}
+ .ga-play-stat strong{font-size:12px}
+ .ga-play-stat small{font-size:9px}
+ .ga-play-screenshot-strip{grid-auto-columns:minmax(220px,78%)}
+ .ga-play-info-grid{grid-template-columns:1fr}
+ .ga-app-submit-hero{grid-template-columns:1fr}
+ .ga-app-submit-page{padding-left:12px;padding-right:12px}
+}
+@media(prefers-reduced-motion:reduce){.ga-play-download-button{transition:none}}
