@@ -2305,7 +2305,7 @@ function renderPageTabs() {
   ensureModePages(doc.mode);
   const pages=pagesByMode[doc.mode],active=activePageIndexes[doc.mode];
   list.innerHTML=pages.map((page,index)=>{
-    const title=page.title||('Page '+(index+1));
+    const title=(index===active?doc:page).title||('Page '+(index+1));
     return '<button class="page-tab '+(index===active?'active':'')+'" type="button" data-page-index="'+index+'" title="'+esc(title)+'">' +
       '<span class="page-tab-title">'+esc(title)+'</span>' +
       (pages.length>1?'<span class="page-tab-close" data-close-page="'+index+'" title="Close page">×</span>':'') +
@@ -2364,6 +2364,7 @@ function switchPage(index) {
   drawAll();renderPageTabs();setInspector(doc.mode==='image'?'layers':'assets');setTool('select');syncStartScreen();scheduleSave();
 }
 function closePage(index) {
+  remember();
   ensureModePages(doc.mode);
   const pages=pagesByMode[doc.mode];
   if(pages.length<=1){say('Keep at least one page open.');return;}
