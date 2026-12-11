@@ -5658,3 +5658,98 @@ html[data-site-theme="poison"]{background:#26320b!important}
   .feature-app-preview-grid-artora .feature-app-preview-shot figcaption{align-items:flex-start;flex-direction:column;gap:6px}
   .feature-app-actions a.feature-app-download{width:100%}
 }
+
+
+/* GeneArt Apps & Games — Play Store inspired item details */
+.modal-panel.ga-app-store-modal-panel{
+  width:100vw;max-width:100vw;height:100dvh;min-height:100dvh;max-height:100dvh;
+  margin:0;padding:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;
+  border:0;border-radius:0;background:#0a111b;color:#eaf4ff;box-shadow:none
+}
+.modal-panel.ga-app-store-modal-panel::-webkit-scrollbar,
+.modal-panel.ga-app-store-modal-panel *::-webkit-scrollbar{display:none;width:0;height:0}
+.modal-panel.ga-app-store-modal-panel .modal-close{
+  position:fixed;top:14px;right:16px;z-index:80;margin:0;float:none;
+  width:38px;height:38px;border:1px solid rgba(135,190,230,.25);
+  background:rgba(10,22,35,.9);color:#e9f6ff;border-radius:11px;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);backdrop-filter:blur(12px)
+}
+.ga-app-store-page{
+  --store-ink:#eaf4ff;--store-muted:#91a7ba;--store-blue:#48b8f2;--store-line:rgba(137,183,219,.17);
+  min-height:100dvh;width:100%;box-sizing:border-box;padding:22px clamp(16px,4vw,64px) 28px;
+  background:radial-gradient(ellipse at 8% 0%,rgba(36,138,197,.19),transparent 38%),
+    radial-gradient(ellipse at 93% 18%,rgba(42,102,180,.13),transparent 36%),
+    linear-gradient(145deg,#0b1420 0%,#09111b 56%,#0c1723 100%);
+  color:var(--store-ink)
+}
+.ga-store-topbar{display:flex;justify-content:space-between;gap:14px;padding:0 52px 17px 0;border-bottom:1px solid var(--store-line);color:#8faec5;font-size:9px;font-weight:900;letter-spacing:.17em}
+.ga-store-topbar i{padding:0 8px;color:#3eb4ef;font-style:normal}
+.ga-store-hero{
+  display:grid;grid-template-columns:116px minmax(0,1fr);gap:24px;align-items:center;
+  max-width:1350px;margin:0 auto;padding:36px 0 30px;border-bottom:1px solid var(--store-line)
+}
+.ga-store-app-icon{width:116px;height:116px;overflow:hidden;display:grid;place-items:center;border:1px solid rgba(132,198,236,.27);border-radius:25px;background:linear-gradient(145deg,#152d43,#0c1b2a);box-shadow:0 16px 42px rgba(0,0,0,.32),0 0 28px rgba(40,155,210,.1)}
+.ga-store-app-icon img{width:100%;height:100%;padding:10px;box-sizing:border-box;object-fit:contain}
+.ga-store-hero-copy{min-width:0}
+.ga-store-kicker{margin-bottom:8px;color:#6ebde8;font-size:8px;font-weight:900;letter-spacing:.18em}
+.ga-store-hero h1{margin:0;color:#f0f8ff;font-size:clamp(25px,3.2vw,42px);line-height:1.12;letter-spacing:-.045em;font-weight:850}
+.ga-store-developer{margin-top:8px;color:#7dc8f1;font-size:12px;font-weight:750}
+.ga-store-category-line{margin-top:6px;color:#91a8bb;font-size:11px}
+.ga-store-quick-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:13px;color:#b1c3d2;font-size:10px}
+.ga-store-quick-meta>span{padding-right:17px;border-right:1px solid var(--store-line)}
+.ga-store-quick-meta>span:last-child{border:0}
+.ga-store-rating{color:#a9dfff;font-weight:850}
+.ga-store-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:19px}
+.ga-store-availability,.ga-store-save-button{min-height:37px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid rgba(132,187,223,.27);border-radius:8px;background:rgba(255,255,255,.035);color:#d4e8f6;font-size:9px;font-weight:900;letter-spacing:.08em}
+.ga-store-availability{border-color:rgba(71,190,146,.26);background:rgba(50,159,121,.09);color:#81dbb7}
+.ga-store-availability.is-pending{border-color:rgba(132,187,223,.2);background:rgba(255,255,255,.03);color:#9bb4c8}
+.ga-store-save-button{cursor:pointer}
+.ga-store-free-label{padding:7px 10px;border:1px solid rgba(71,190,146,.25);border-radius:7px;background:rgba(50,159,121,.09);color:#81dbb7;font-size:9px;font-weight:850;text-transform:uppercase}
+.ga-store-content{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.85fr);gap:clamp(16px,3vw,32px);max-width:1350px;margin:24px auto 0;align-items:start}
+.ga-store-main-column,.ga-store-side-column{display:grid;gap:14px;min-width:0}
+.ga-store-section{min-width:0;padding:18px;border:1px solid var(--store-line);border-radius:13px;background:linear-gradient(145deg,rgba(18,34,49,.88),rgba(12,23,35,.9));box-shadow:0 12px 30px rgba(0,0,0,.13)}
+.ga-store-section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;color:#b7d1e4;font-size:9px;font-weight:900;letter-spacing:.13em}
+.ga-store-section-heading small{color:#6489a5;font-size:8px;letter-spacing:.12em}
+.ga-store-body-copy{margin:0;color:#b5c7d6;font-size:12px;line-height:1.85;white-space:pre-line}
+.ga-store-info-list{display:grid}
+.ga-store-info-row{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;padding:10px 0;border-bottom:1px solid rgba(137,183,219,.11)}
+.ga-store-info-row:first-child{padding-top:0}.ga-store-info-row:last-child{border-bottom:0;padding-bottom:0}
+.ga-store-info-row span{flex:0 0 38%;color:#7896ad;font-size:9px;font-weight:750}
+.ga-store-info-row strong{min-width:0;color:#d9e8f3;font-size:10px;line-height:1.55;text-align:right;font-weight:700;overflow-wrap:anywhere}
+.ga-store-platforms{display:flex;flex-wrap:wrap;gap:8px}
+.ga-app-store-page .platform-chip{border-color:rgba(91,174,222,.2);background:rgba(28,102,149,.13);color:#dcedf8}
+.ga-app-store-page .platform-chip i{background:linear-gradient(135deg,#176b9c,#238dbc);box-shadow:none}
+.ga-store-screenshots{display:grid;grid-auto-columns:minmax(220px,31%);grid-auto-flow:column;gap:11px;overflow-x:auto;padding-bottom:7px;scroll-snap-type:x mandatory}
+.ga-store-screenshots figure{margin:0;overflow:hidden;border:1px solid var(--store-line);border-radius:9px;background:#0d1c2a;scroll-snap-align:start}
+.ga-store-screenshots img{display:block;width:100%;height:100%;max-height:300px;object-fit:cover}
+.ga-store-download-options{display:grid;gap:8px}
+.ga-store-download-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid rgba(75,168,220,.22);border-radius:9px;background:rgba(19,84,125,.12);color:#e2f2fd;text-decoration:none}
+.ga-store-download-link>span{display:grid;gap:4px}.ga-store-download-link strong{font-size:10px}.ga-store-download-link small{color:#8faec5;font-size:9px}
+.ga-store-download-link>b{color:#58b9ec;font-size:18px}
+.ga-store-download-empty{display:flex;align-items:center;gap:11px;padding:12px;border:1px dashed rgba(132,187,223,.22);border-radius:9px;color:#b5c7d6}
+.ga-store-download-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:rgba(49,148,201,.12);color:#6ec6f1;font-size:20px}
+.ga-store-download-empty>span:last-child{display:grid;gap:5px}.ga-store-download-empty strong{font-size:10px}.ga-store-download-empty small{font-size:9px;line-height:1.5;color:#8fa6b9}
+.ga-store-requirements{margin:0;padding-left:18px;color:#b6c7d5;font-size:11px;line-height:1.9}
+.ga-store-tags{display:flex;flex-wrap:wrap;gap:7px}.ga-store-tag{padding:6px 9px;border:1px solid rgba(74,165,216,.18);border-radius:20px;background:rgba(43,120,166,.1);color:#92d3f5;font-size:9px}
+.ga-store-privacy-link{color:#75c6f1;font-size:10px;text-decoration:none}
+.ga-store-footer{max-width:1350px;margin:22px auto 0;padding-top:13px;border-top:1px solid var(--store-line);display:flex;justify-content:space-between;gap:12px;color:#68859d;font-size:8px;font-weight:900;letter-spacing:.15em}
+.ga-app-store-page .ga-related-section{max-width:1350px;margin:22px auto 0;background:rgba(17,33,48,.82);border-color:var(--store-line)}
+.ga-app-store-page .ga-related-section .mat-related-heading h3{color:#d9efff}
+.ga-app-store-page .ga-related-section .mat-related-heading>span{color:#6d9cba}
+.ga-app-store-page .ga-related-card{border-color:var(--store-line);background:#0c1a28}
+.ga-app-store-page .ga-related-card .mat-related-copy strong{color:#d9efff}
+.ga-app-store-page .ga-related-card .mat-related-copy small{color:#8ba7bc}
+.ga-app-store-page .ga-related-card .mat-related-copy em{color:#6ec8f4}
+@media(max-width:850px){.ga-store-content{grid-template-columns:minmax(0,1fr)}.ga-store-side-column{order:2}}
+@media(max-width:600px){
+  .ga-app-store-page{padding:15px 12px 22px}
+  .ga-store-hero{grid-template-columns:78px minmax(0,1fr);gap:13px;padding:25px 0 20px}
+  .ga-store-app-icon{width:78px;height:78px;border-radius:18px}
+  .ga-store-hero h1{font-size:24px}
+  .ga-store-quick-meta{gap:9px;font-size:9px}
+  .ga-store-quick-meta>span{padding-right:8px}
+  .ga-store-content{gap:11px;margin-top:13px}
+  .ga-store-section{padding:13px}
+  .ga-store-screenshots{grid-auto-columns:minmax(190px,74%)}
+  .ga-store-footer{font-size:7px;flex-wrap:wrap}
+}
