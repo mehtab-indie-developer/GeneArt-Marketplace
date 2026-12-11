@@ -3545,7 +3545,7 @@ ${item.id === 'artora' ? '' : `
       <div>
         <div class="eyebrow">GENEART / APPLICATIONS</div>
         <h2>Explore the <em>GeneArt apps.</em></h2>
-        <p>Select any app to view its layout, real tool-preview spaces and confirmed information.</p>
+        <p>Explore the features available inside each GeneArt workspace, then open the tools you want to use.</p>
       </div>
       <span class="features-popup-count">06 APPLICATIONS</span>
     </div>
