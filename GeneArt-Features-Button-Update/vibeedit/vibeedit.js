@@ -184,7 +184,7 @@ function setToolTab(tab){
  state.toolTab=tab;const panel=$('#mediaPanel');if(panel)panel.dataset.tool=tab;
  $('.tool-tab').forEach(button=>{const active=button.dataset.toolTab===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
  const libraryMode=tab==='media'||tab==='audio';
- $('#uploadCard').hidden=!libraryMode;$('#libraryHeading').hidden=!libraryMode;$('#mediaList').hidden=!libraryMode;$('#mediaPanelNote').hidden=!libraryMode;
+ $('#uploadCard').hidden=!libraryMode;$('#libraryHeading').hidden=!libraryMode;$('#mediaList').hidden=!libraryMode;$('#mediaPanelNote').hidden=!libraryMode;$('#mediaLibraryTools').hidden=!libraryMode;
  $('#mediaInput').accept=tab==='audio'?'audio/*':'video/*,image/*,audio/*';
  const upload=$('#uploadCard');
  if(tab==='audio'){
@@ -196,6 +196,11 @@ function setToolTab(tab){
  }
  filterMediaItems();
  renderToolShelf(tab);
+ const workspace={media:'edit',effects:'color',audio:'audio',text:'titles',transitions:'transitions'}[tab]||'edit';
+ $('[data-workspace-tab]').forEach(button=>{
+  const active=button.dataset.workspaceTab===workspace;
+  button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+ });
 }
 function filterMediaItems(){
  const query=($('#mediaSearch')?.value||'').trim().toLowerCase();
