@@ -202,7 +202,7 @@
         <button class="primary-button" id="chooseBackgroundImage" type="button">Upload image</button>
         <small>PNG · JPG · WEBP · up to 20 MB</small>
       </div>
-      <div class="background-progress" id="backgroundProgress" hidden><span class="progress-spinner"></span><div><strong id="backgroundProgressTitle">Preparing AI remover…</strong><small id="backgroundProgressText">Model files download only when first needed and are cached in your browser.</small></div></div>
+      <div class="background-progress" id="backgroundProgress" hidden><span class="progress-spinner"></span><div class="background-progress-copy"><strong id="backgroundProgressTitle">Preparing AI remover…</strong><small id="backgroundProgressText">Model files download only when first needed and are cached in your browser.</small><button class="text-button" id="retryFailedBackground" type="button" hidden>Try again</button></div></div>
       <div class="background-preview-grid" id="backgroundPreviewGrid" hidden>
         <article class="background-preview-card"><div class="preview-card-head">ORIGINAL <span id="backgroundOriginalSize"></span></div><div class="background-preview"><img id="backgroundOriginalPreview" alt="Original uploaded image"></div></article>
         <article class="background-preview-card"><div class="preview-card-head">TRANSPARENT RESULT <span class="transparent-tag">PNG / ALPHA</span></div><div class="background-preview checker-preview"><img id="backgroundResultPreview" alt="Background-removed result"></div></article>
@@ -226,7 +226,7 @@
   </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261212-07-bgfix"></script>
+<script src="artora.js?v=20261212-08-bgfix-ui"></script>
 <script type="module" src="artora-ai.js?v=20261212-07-bgfix"></script>
 </body>
 </html>
