@@ -1668,7 +1668,7 @@ function renderMaterialSubcategoryFilters() {
 
   host.hidden = false;
   host.innerHTML = `
-    <div class="mat-subcat-filter-heading">
+    <div class="mat-subcat-filter-heading${state.category === 'Audio' ? '' : ' mat-subcat-filter-heading-plain'}">
       <div class="mat-subcat-filter-intro">
         <span>${config.eyebrow}</span>
         <strong>${config.title}</strong>
