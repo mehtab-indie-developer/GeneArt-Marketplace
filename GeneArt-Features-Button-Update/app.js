@@ -4337,14 +4337,14 @@ const renderFeatureDetail = item => `
           <h3>${escapeHTML(item.name)}</h3>
           <p>${escapeHTML(item.detail)}</p>
         </div>
-        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'OPEN IN EDITOR' : item.id === 'vibeedit' ? 'EDITOR TEMPLATE READY' : 'NOT CONNECTED YET'}</span>
+        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'OPEN IN EDITOR' : item.id === 'vibeedit' ? 'BROWSER EDITOR READY' : 'NOT CONNECTED YET'}</span>
       </header>
 
       <section class="feature-app-preview-section" aria-label="Application workflow previews">
         <div class="feature-app-section-heading">
           <div>
             <span>01 / TOOL PREVIEWS</span>
-            <h4>${item.id === 'artora' ? 'Features available in Artora' : item.id === 'vibeedit' ? 'VibeEdit video editor template' : 'Application screenshots'}</h4>
+            <h4>${item.id === 'artora' ? 'Features available in Artora' : item.id === 'vibeedit' ? 'VibeEdit video editing studio' : 'Application screenshots'}</h4>
             <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'Explore the tools and creator workflows that open directly inside the Artora editor. Choose Open Editor to use the workspace; no separate feature download is needed.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
           <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? 'PUBLIC EDITOR / 09 FEATURE GROUPS' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : 'PREVIEW IMAGES COMING SOON'}</small>
@@ -4500,7 +4500,7 @@ ${item.id === 'artora' ? '' : `
       if (footerNote) footerNote.textContent = selected.id === 'artora'
         ? 'ARTORA / OPEN ACCESS FEATURES / SOURCE ZIP AVAILABLE'
         : selected.id === 'vibeedit'
-          ? 'VIBEEDIT / EDITOR TEMPLATE READY'
+          ? 'VIBEEDIT / BROWSER EDITOR + SOURCE ZIP READY'
           : selected.id === 'converthub'
             ? 'CONVERTHUB / LIVE WORKSPACE PREVIEW'
             : 'FEATURE PREVIEW';
