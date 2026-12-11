@@ -1434,7 +1434,8 @@ async function waitForArtoraAI() {
   if (window.ArtoraAI) return window.ArtoraAI;
   await Promise.race([
     new Promise(resolve => window.addEventListener('artora-ai-ready',resolve,{once:true})),
-    new Promise((_,reject) => setTimeout(()=>reject(new Error('AI engine did not load. Check your internet connection and refresh Artora.')),25000))
+    new Promise((_,reject) => window.addEventListener('artora-ai-error',event=>reject(new Error(event.detail&&event.detail.message?event.detail.message:'AI library failed to load.')), {once:true})),
+    new Promise((_,reject) => setTimeout(()=>reject(new Error('AI engine did not load. Check your internet connection and refresh Artora.')),12000))
   ]);
   if (!window.ArtoraAI) throw new Error('AI background removal is unavailable.');
   return window.ArtoraAI;
