@@ -1710,7 +1710,7 @@ $('[data-bg-view]').forEach(button=>button.addEventListener('click',()=>setBackg
 function setBgZoom(value){
   bgZoom=Math.max(.5,Math.min(2.5,Math.round(value*100)/100));
   $('#bgZoomLabel').textContent=Math.round(bgZoom*100)+'%';
-  $('.background-preview img').forEach(image=>image.style.transform='scale('+bgZoom+')');
+  $('.background-preview img').forEach(image=>image.style.transform=image.id==='backgroundResultPreview'?'none':'scale('+bgZoom+')');
   const wrap=$('#bgResultImageWrap');if(wrap)wrap.style.transform='scale('+bgZoom+')';
 }
 $('#bgZoomOut').addEventListener('click',()=>setBgZoom(bgZoom-.1));
@@ -1858,7 +1858,9 @@ async function initializeBackgroundManualMask(blob){
   }
   ctx.putImageData(pixels,0,0);
   backgroundManualMaskCanvas=mask;
-  backgroundInitialMaskData=ctx.getImageData(0,0,mask.width,mask.height);
+  const initialPixels=ctx.getImageData(0,0,mask.width,mask.height).data;
+  backgroundInitialMaskData=new Uint8ClampedArray(mask.width*mask.height);
+  for(let p=0;p<backgroundInitialMaskData.length;p++)backgroundInitialMaskData[p]=initialPixels[p*4+3];
   backgroundBrushUndo=[];
   const overlay=$('#bgManualBrushOverlay');
   overlay.width=mask.width;overlay.height=mask.height;overlay.hidden=false;
@@ -1922,8 +1924,18 @@ function drawBgBrushCursor(event){
 function saveBgBrushUndo(){
   if(!backgroundManualMaskCanvas)return;
   const ctx=backgroundManualMaskCanvas.getContext('2d',{willReadFrequently:true});
-  backgroundBrushUndo.push(ctx.getImageData(0,0,backgroundManualMaskCanvas.width,backgroundManualMaskCanvas.height));
-  if(backgroundBrushUndo.length>12)backgroundBrushUndo.shift();
+  const pixels=ctx.getImageData(0,0,backgroundManualMaskCanvas.width,backgroundManualMaskCanvas.height).data;
+  const alpha=new Uint8ClampedArray(backgroundManualMaskCanvas.width*backgroundManualMaskCanvas.height);
+  for(let p=0;p<alpha.length;p++)alpha[p]=pixels[p*4+3];
+  backgroundBrushUndo.push(alpha);
+  if(backgroundBrushUndo.length>4)backgroundBrushUndo.shift();
+}
+function restoreBgBrushAlpha(alpha){
+  const width=backgroundManualMaskCanvas.width,height=backgroundManualMaskCanvas.height;
+  const ctx=backgroundManualMaskCanvas.getContext('2d');
+  const image=ctx.createImageData(width,height);
+  for(let p=0;p<alpha.length;p++){const i=p*4;image.data[i]=255;image.data[i+1]=255;image.data[i+2]=255;image.data[i+3]=alpha[p];}
+  ctx.putImageData(image,0,0);
 }
 const bgBrushOverlay=$('#bgManualBrushOverlay');
 bgBrushOverlay.addEventListener('pointerdown',event=>{
@@ -1959,15 +1971,13 @@ $('#bgBrushRestore').addEventListener('click',()=>chooseBgBrush('restore'));
 $('#bgBrushSize').addEventListener('input',()=>$('#bgBrushSizeValue').textContent=$('#bgBrushSize').value+' px');
 $('#bgBrushUndo').addEventListener('click',async()=>{
   if(!backgroundManualMaskCanvas||!backgroundBrushUndo.length){say('There is no brush stroke to undo.');return;}
-  const ctx=backgroundManualMaskCanvas.getContext('2d');
-  ctx.putImageData(backgroundBrushUndo.pop(),0,0);
+  restoreBgBrushAlpha(backgroundBrushUndo.pop());
   try{await rebuildCutoutFromManualMask();say('Last manual brush stroke undone.');}
   catch(error){say(error.message||'Could not undo the brush stroke.');}
 });
 $('#bgBrushReset').addEventListener('click',async()=>{
   if(!backgroundManualMaskCanvas||!backgroundInitialMaskData){say('Remove a background before resetting the brush.');return;}
-  const ctx=backgroundManualMaskCanvas.getContext('2d');
-  ctx.putImageData(backgroundInitialMaskData,0,0);backgroundBrushUndo=[];
+  restoreBgBrushAlpha(backgroundInitialMaskData);backgroundBrushUndo=[];
   try{await rebuildCutoutFromManualMask();say('Manual edge brush reset to the AI result.');}
   catch(error){say(error.message||'Could not reset the manual brush.');}
 });
