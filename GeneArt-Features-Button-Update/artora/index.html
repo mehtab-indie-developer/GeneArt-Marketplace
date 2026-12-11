@@ -183,6 +183,11 @@
         </div>
       </div>
       <div class="background-footer"><span><i class="privacy-dot"></i> Your uploaded photo is processed in this browser, not sent to an Artora server.</span><button class="text-button" id="backgroundStartOver" type="button">Choose another image</button></div>
+      <div hidden aria-hidden="true">
+        <span id="backgroundTargetName"></span><span id="sampledColourChip"></span><span id="sampledColourText"></span>
+        <button id="pickBackgroundColour" type="button"></button><button id="autoRemoveBackground" type="button"></button><button id="removeSampledBackground" type="button"></button>
+        <input id="backgroundTolerance" type="range" value="48"><span id="backgroundToleranceValue"></span>
+      </div>
     </div>
   </section>
 </div>
