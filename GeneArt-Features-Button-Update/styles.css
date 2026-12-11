@@ -5545,3 +5545,116 @@ html[data-site-theme="poison"]{background:#26320b!important}
 
 /* VibeEdit launch link uses the same presentation as feature action buttons. */
 .feature-app-actions>a{display:flex;min-height:42px;align-items:center;justify-content:center;gap:10px;border-radius:9px;font-size:10px;font-weight:850;letter-spacing:.02em;text-decoration:none;}
+
+
+/* ARTORA FEATURE PREVIEW — real feature screens and direct download actions */
+.feature-app-preview-grid-artora{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:14px;
+}
+.feature-app-preview-grid-artora .feature-app-preview-shot-primary{grid-column:1/-1}
+.feature-app-preview-grid-artora .feature-app-preview-shot{
+  min-width:0;
+  border:1px solid rgba(135,160,193,.28);
+  border-radius:10px;
+  background:linear-gradient(145deg,#151922,#090d14);
+}
+.feature-app-preview-grid-artora .feature-app-preview-shot img{
+  height:clamp(185px,21vw,270px);
+  padding:9px;
+  object-fit:contain;
+  background:linear-gradient(145deg,#262b33,#0c1016);
+}
+.feature-app-preview-grid-artora .feature-app-preview-shot-primary img{
+  height:clamp(300px,38vw,480px);
+  padding:12px;
+}
+.feature-app-preview-grid-artora .feature-app-preview-shot figcaption{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:58px;
+  padding:10px 13px;
+  background:#10141a;
+}
+.feature-app-preview-grid-artora .feature-app-preview-shot figcaption>div{
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  gap:5px;
+}
+.feature-app-preview-grid-artora .feature-app-preview-shot figcaption strong{
+  color:#f1f3f6;
+  font-size:11px;
+  font-weight:850;
+}
+.feature-app-preview-grid-artora .feature-app-preview-shot figcaption span{
+  color:#9ba7b5;
+  font-size:9px;
+  line-height:1.4;
+}
+.feature-app-preview-grid-artora .feature-app-preview-shot figcaption a{
+  flex:0 0 auto;
+  color:#dceeff;
+  font-size:9px;
+  font-weight:800;
+  text-decoration:none;
+}
+.feature-app-preview-grid-artora .feature-app-preview-shot figcaption a:hover{
+  color:#fff;
+  text-decoration:underline;
+}
+.feature-app-actions a.feature-app-download{
+  display:flex;
+  min-height:42px;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:8px 12px;
+  border:1px solid rgba(166,130,221,.28);
+  border-radius:9px;
+  color:#e5dcf5;
+  background:linear-gradient(120deg,rgba(80,51,131,.3),rgba(37,35,83,.42));
+  font-size:10px;
+  font-weight:850;
+  text-decoration:none;
+}
+.feature-app-actions a.feature-app-download:hover{
+  border-color:rgba(191,169,239,.8);
+  color:#fff;
+  background:linear-gradient(120deg,rgba(99,68,158,.52),rgba(48,47,102,.6));
+}
+.feature-app-load-error{
+  display:grid;
+  gap:10px;
+  margin-top:18px;
+  padding:22px;
+  border:1px solid rgba(235,120,120,.45);
+  border-radius:12px;
+  background:rgba(81,24,28,.22);
+  color:#f4e6e6;
+}
+.feature-app-load-error strong{font-size:14px;color:#fff}
+.feature-app-load-error p{margin:0;color:#d8bebe;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.feature-app-load-error button{
+  justify-self:start;
+  min-height:36px;
+  padding:0 15px;
+  border:1px solid #8e7777;
+  border-radius:7px;
+  background:#342426;
+  color:#fff;
+  font-size:10px;
+  font-weight:800;
+}
+@media(max-width:700px){
+  .feature-app-preview-grid-artora{grid-template-columns:1fr;gap:10px}
+  .feature-app-preview-grid-artora .feature-app-preview-shot-primary{grid-column:auto}
+  .feature-app-preview-grid-artora .feature-app-preview-shot img,
+  .feature-app-preview-grid-artora .feature-app-preview-shot-primary img{height:auto;max-height:none;aspect-ratio:16/9;padding:6px}
+  .feature-app-preview-grid-artora .feature-app-preview-shot figcaption{align-items:flex-start;flex-direction:column;gap:6px}
+  .feature-app-actions a.feature-app-download{width:100%}
+}
