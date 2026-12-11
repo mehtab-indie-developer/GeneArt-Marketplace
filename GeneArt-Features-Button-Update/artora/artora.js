@@ -1,527 +1,701 @@
-const toolButtons = [...document.querySelectorAll('[data-tool]')];
-const notice = document.getElementById('previewNotice');
-const zoomValue = document.getElementById('zoomValue');
-const artboard = document.getElementById('artboard');
-const uiElements = document.getElementById('uiElements');
-const youtubeOverlay = document.getElementById('youtubeOverlay');
-const templateOverlay = document.getElementById('templateOverlay');
-const templateGrid = document.getElementById('templateGrid');
-const templateSearch = document.getElementById('templateSearch');
-const layerList = document.querySelector('.layers-panel .layer-list');
-const signatureOverlay = document.getElementById('signatureOverlay');
-const tickOverlay = document.getElementById('tickOverlay');
-let zoom = 68;
-let noticeTimer;
-let activeTemplateFilter = 'All';
-let activeMode = 'photo';
-let selectedComponent = null;
-let componentCounter = 0;
-let signatureDrawing = false;
-let signatureHasInk = false;
-const insertedComponents = [];
+(() => {
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const canvas = $('#artboard');
+const ctx = canvas.getContext('2d');
+const stage = $('#canvasStage');
+const props = $('#propertiesPanel');
+const layersPanel = $('#layersPanel');
+const assetsPanel = $('#assetsPanel');
+const toast = $('#toast');
+let doc, nextId=1, activeTool='select', activeColor=$('#activeColor').value, brushSize=8, zoom=1;
+let pointerAction=null, cropRect=null, undoStack=[], redoStack=[], toastTimer=0, saveTimer=0;
+let signatureInk=false, signatureDown=false, workspaces={image:null,ui:null,youtube:null};
+const imageCache = new Map();
 
 const templates = [
-  {id:'social-post',name:'Social Post',category:'Social',mode:'photo',size:'1080 × 1080 px',width:1080,height:1080,description:'Square post / brand quote',src:'templates/social-post.svg'},
-  {id:'youtube-thumbnail',name:'Creator Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'General YouTube thumbnail layout',src:'templates/youtube-thumbnail.svg',headline:'NEXT LEVEL',subtitle:'THE ULTIMATE GUIDE'},
-  {id:'youtube-gaming',name:'Gaming Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'High-energy gaming video cover',src:'templates/youtube-gaming.svg',headline:'INSANE CLUTCH!',subtitle:'ONE MATCH CHANGED EVERYTHING'},
-  {id:'youtube-tutorial',name:'Tutorial Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'Clean step-by-step tutorial cover',src:'templates/youtube-tutorial.svg',headline:'LEARN THIS NOW',subtitle:'A SIMPLE STEP-BY-STEP GUIDE'},
-  {id:'youtube-reaction',name:'Reaction Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'Bright expressive reaction layout',src:'templates/youtube-reaction.svg',headline:'I CAN’T BELIEVE IT!',subtitle:'WAIT UNTIL THE END'},
-  {id:'youtube-tech-review',name:'Tech Review Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'Dark premium tech review cover',src:'templates/youtube-tech-review.svg',headline:'WORTH THE HYPE?',subtitle:'HONEST REVIEW'},
-  {id:'youtube-vlog',name:'Vlog Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'Travel and lifestyle video cover',src:'templates/youtube-vlog.svg',headline:'BEST DAY EVER',subtitle:'COME WITH ME'},
-  {id:'youtube-howto',name:'How-to Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'Alternate creator tutorial cover',src:'templates/youtube-tutorial.svg',headline:'HOW TO DO IT',subtitle:'QUICK TIPS THAT WORK'},
-  {id:'poster-a4',name:'Editorial Poster',category:'Print',mode:'photo',size:'900 × 1273 px',width:900,height:1273,description:'A4-inspired / event poster',src:'templates/poster-a4.svg'},
-  {id:'story-vertical',name:'Story / Reel',category:'Social',mode:'photo',size:'720 × 1280 px',width:720,height:1280,description:'Vertical story / mobile content',src:'templates/story-vertical.svg'},
-  {id:'product-ad',name:'Product Advertisement',category:'Marketing',mode:'photo',size:'1080 × 1350 px',width:1080,height:1350,description:'Product campaign / promotion',src:'templates/product-ad.svg'},
-  {id:'channel-banner',name:'Channel Banner',category:'Video',mode:'photo',size:'1280 × 720 px',width:1280,height:720,description:'Channel identity / header artwork',src:'templates/channel-banner.svg'},
-  {id:'ui-dashboard',name:'Web Dashboard',category:'UI / UX',mode:'ui',size:'1440 × 900 px',width:1440,height:900,description:'Desktop admin / analytics dashboard',src:'templates/ui-dashboard.svg'},
-  {id:'ui-mobile-app',name:'Mobile App Screen',category:'UI / UX',mode:'ui',size:'430 × 900 px',width:430,height:900,description:'Mobile finance / account interface',src:'templates/ui-mobile-app.svg'},
-  {id:'ui-login',name:'Login Experience',category:'UI / UX',mode:'ui',size:'1440 × 900 px',width:1440,height:900,description:'Desktop authentication screen',src:'templates/ui-login.svg'},
-  {id:'ui-ecommerce',name:'E-commerce Landing',category:'UI / UX',mode:'ui',size:'1440 × 900 px',width:1440,height:900,description:'Online store / product landing page',src:'templates/ui-ecommerce.svg'}
+ {id:'social-post',name:'Social Post',cat:'Image',mode:'image',w:1080,h:1080,src:'templates/social-post.svg'},
+ {id:'poster-a4',name:'Editorial Poster',cat:'Image',mode:'image',w:900,h:1273,src:'templates/poster-a4.svg'},
+ {id:'story-vertical',name:'Story / Reel',cat:'Image',mode:'image',w:720,h:1280,src:'templates/story-vertical.svg'},
+ {id:'product-ad',name:'Product Advertisement',cat:'Image',mode:'image',w:1080,h:1350,src:'templates/product-ad.svg'},
+ {id:'channel-banner',name:'Channel Banner',cat:'Image',mode:'image',w:1280,h:720,src:'templates/channel-banner.svg'},
+ {id:'ui-dashboard',name:'Web Dashboard',cat:'UI',mode:'ui',w:1440,h:900,src:'templates/ui-dashboard.svg'},
+ {id:'ui-mobile-app',name:'Mobile App Screen',cat:'UI',mode:'ui',w:430,h:900,src:'templates/ui-mobile-app.svg'},
+ {id:'ui-login',name:'Login Experience',cat:'UI',mode:'ui',w:1440,h:900,src:'templates/ui-login.svg'},
+ {id:'ui-ecommerce',name:'E-commerce Landing',cat:'UI',mode:'ui',w:1440,h:900,src:'templates/ui-ecommerce.svg'},
+ {id:'youtube-gaming',name:'Gaming Thumbnail',cat:'YouTube',mode:'youtube',w:1280,h:720,src:'templates/youtube-gaming.svg'},
+ {id:'youtube-tutorial',name:'Tutorial Thumbnail',cat:'YouTube',mode:'youtube',w:1280,h:720,src:'templates/youtube-tutorial.svg'},
+ {id:'youtube-reaction',name:'Reaction Thumbnail',cat:'YouTube',mode:'youtube',w:1280,h:720,src:'templates/youtube-reaction.svg'},
+ {id:'youtube-tech-review',name:'Tech Review Thumbnail',cat:'YouTube',mode:'youtube',w:1280,h:720,src:'templates/youtube-tech-review.svg'},
+ {id:'youtube-vlog',name:'Vlog Thumbnail',cat:'YouTube',mode:'youtube',w:1280,h:720,src:'templates/youtube-vlog.svg'}
+];
+const badges = [
+ {id:'blue',name:'Blue Tick',detail:'Classic blue creator mark',base:'#1682df',ink:'#fff',shape:'circle',label:'✓'},
+ {id:'cco',name:'CCO Tick',detail:'CCO creator mark',base:'#234c75',ink:'#edf8ff',shape:'shield',label:'CCO'},
+ {id:'gold',name:'Golden Tick',detail:'Gold premium creator mark',base:'#d7a52c',ink:'#382809',shape:'seal',label:'✓'},
+ {id:'creator',name:'Creator Tick',detail:'Creator profile badge',base:'#7959d8',ink:'#fff',shape:'circle',label:'✦'},
+ {id:'official',name:'Official Badge',detail:'Official-style artwork label',base:'#2879a6',ink:'#fff',shape:'shield',label:'✓'},
+ {id:'partner',name:'Partner Badge',detail:'Partner creator asset',base:'#249b8c',ink:'#fff',shape:'hex',label:'◆'},
+ {id:'premium',name:'Premium Badge',detail:'Gold premium emblem',base:'#bd8c35',ink:'#231a08',shape:'seal',label:'★'},
+ {id:'staff',name:'Staff Badge',detail:'Team and staff asset',base:'#d86f38',ink:'#fff',shape:'circle',label:'✓'},
+ {id:'artist',name:'Artist Badge',detail:'Artist portfolio mark',base:'#d45b92',ink:'#fff',shape:'diamond',label:'✦'},
+ {id:'verified',name:'Verified-style Tick',detail:'Decorative check mark',base:'#2b91ca',ink:'#fff',shape:'circle',label:'✓'}
+];
+const uiComponents = [
+ {id:'heading',name:'Heading',desc:'Large title text',icon:'T'},
+ {id:'button',name:'Button',desc:'Primary action button',icon:'▰'},
+ {id:'card',name:'Content card',desc:'Card with title and text',icon:'▣'},
+ {id:'input',name:'Input field',desc:'Form input visual',icon:'▱'},
+ {id:'navbar',name:'Navigation bar',desc:'Top navigation bar',icon:'☰'},
+ {id:'badge',name:'Badge',desc:'Status/category chip',icon:'●'},
+ {id:'avatar',name:'Avatar',desc:'Profile circle',icon:'◉'},
+ {id:'image',name:'Image block',desc:'Image placeholder',icon:'▧'}
 ];
 
-const components = [
-  {id:'button',name:'Button',icon:'▰',description:'Primary action button'},
-  {id:'heading',name:'Heading',icon:'T',description:'Editable title text'},
-  {id:'card',name:'Content Card',icon:'▣',description:'Title and supporting text'},
-  {id:'input',name:'Input Field',icon:'▱',description:'Form input placeholder'},
-  {id:'navbar',name:'Navigation Bar',icon:'☰',description:'Top navigation strip'},
-  {id:'badge',name:'Badge',icon:'◉',description:'Status or category label'},
-  {id:'avatar',name:'Avatar',icon:'●',description:'Profile image placeholder'},
-  {id:'divider',name:'Divider',icon:'━',description:'Section separator'},
-  {id:'image',name:'Image Placeholder',icon:'▧',description:'Visual content block'},
-  {id:'label',name:'Body Text',icon:'Aa',description:'Editable supporting copy'}
-];
+function say(message) {
+ toast.textContent=message;
+ toast.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove('show'),2500);
+}
+function esc(v) {
+ return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function clone(v){return JSON.parse(JSON.stringify(v));}
+function makeLayer(type,extra) {
+ const layer={id:'layer-'+(nextId++),type,name:type.charAt(0).toUpperCase()+type.slice(1),visible:true,locked:false,opacity:1,x:0,y:0,w:180,h:60};
+ return Object.assign(layer,extra||{});
+}
+function newDocument(mode) {
+ const dimensions={image:[1200,800,'Untitled image'],ui:[1440,900,'Untitled interface'],youtube:[1280,720,'YouTube thumbnail']}[mode];
+ doc={mode:mode,width:dimensions[0],height:dimensions[1],title:dimensions[2],selected:null,layers:[]};
+ doc.layers.push(makeLayer('rect',{name:'Background',x:0,y:0,w:doc.width,h:doc.height,fill:mode==='youtube'?'#152b42':'#ffffff',locked:true}));
+ if(mode==='youtube'){
+  doc.layers.push(makeLayer('text',{name:'Thumbnail headline',x:65,y:220,w:1000,h:120,text:'YOUR VIDEO TITLE',fontSize:78,color:'#ffffff',weight:'900',shadow:true}));
+  doc.layers.push(makeLayer('text',{name:'Supporting line',x:72,y:365,w:900,h:56,text:'ADD A SHORT SECOND LINE',fontSize:27,color:'#ffffff',weight:'700'}));
+ }
+ if(mode==='ui')doc.layers.push(makeLayer('text',{name:'Interface heading',x:80,y:90,w:720,h:75,text:'Design your interface',fontSize:48,color:'#172b43',weight:'700'}));
+ return doc;
+}
+function remember(){if(doc)workspaces[doc.mode]=clone(doc);}
+function checkpoint(){
+ if(!doc)return;
+ undoStack.push(clone(doc));
+ if(undoStack.length>25)undoStack.shift();
+ redoStack=[];
+}
+function restore(s){
+ doc=clone(s);
+ nextId=Math.max(1,...doc.layers.map(l=>Number((l.id.match(/\d+/)||['0'])[0])+1));
+ drawAll();scheduleSave();
+}
+function undo(){
+ if(!undoStack.length){say('Nothing to undo.');return;}
+ redoStack.push(clone(doc));restore(undoStack.pop());say('Undo complete.');
+}
+function redo(){
+ if(!redoStack.length){say('Nothing to redo.');return;}
+ undoStack.push(clone(doc));restore(redoStack.pop());say('Redo complete.');
+}
+function scheduleSave(){
+ if(!doc)return;
+ remember();
+ $('#savedState').textContent='Saving…';
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(()=>{
+  try{localStorage.setItem('artora-data-v3',JSON.stringify({active:doc.mode,workspaces}));$('#savedState').textContent='Saved locally';}
+  catch(e){$('#savedState').textContent='Storage full';say('Browser storage is full. Save a project backup or export your PNG.');}
+ },250);
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function dataUrlBlob(url){
+ const parts=url.split(','),head=parts[0],data=parts[1]||'';
+ const mime=(head.match(/:(.*?);/)||[])[1]||'image/png';
+ const binary=atob(data),bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new Blob([bytes],{type:mime});
+}
+function saveProject(){
+ remember();
+ const project={app:'Artora',version:1,active:doc.mode,workspaces:workspaces};
+ try{localStorage.setItem('artora-data-v3',JSON.stringify(project));}catch(e){}
+ const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'});
+ downloadBlob(blob,(doc.title||'artora-project').replace(/[^\w-]+/g,'-').toLowerCase()+'.artora.json');
+ $('#savedState').textContent='Project saved';
+ say('Project backup downloaded and saved in this browser.');
+}
+function setTitle(title){
+ doc.title=title||'Untitled design';
+ $('#documentTitle').textContent=doc.title;
+ document.title=doc.title+' — Artora';
+}
+function updateMeta(){
+ $('#documentDimensions').textContent=doc.width+' × '+doc.height+' px';
+ $('#layerCount').textContent=String(doc.layers.length);
+ setTitle(doc.title);
+}
 
-const ticks = [
-  {id:'blue',name:'Blue Tick',description:'Classic blue creator mark',base:'#1976ed',accent:'#fff',symbol:'✓',shape:'circle'},
-  {id:'cco',name:'CCO Tick',description:'CCO creator community mark',base:'#214f78',accent:'#eaf7ff',symbol:'CCO',shape:'shield'},
-  {id:'gold',name:'Golden Tick',description:'Gold premium creator mark',base:'#d8a52c',accent:'#3b2b0b',symbol:'✓',shape:'seal'},
-  {id:'creator',name:'Creator Tick',description:'Creative profile badge',base:'#7959d8',accent:'#fff',symbol:'✦',shape:'circle'},
-  {id:'official',name:'Official Tick',description:'Official-style design badge',base:'#2879a6',accent:'#fff',symbol:'✓',shape:'shield'},
-  {id:'partner',name:'Partner Tick',description:'Partner artwork badge',base:'#269b8e',accent:'#fff',symbol:'◆',shape:'hex'},
-  {id:'premium',name:'Premium Tick',description:'Premium gold badge',base:'#bd8c35',accent:'#231b0b',symbol:'★',shape:'seal'},
-  {id:'staff',name:'Staff Tick',description:'Team / staff design badge',base:'#d86f38',accent:'#fff',symbol:'✓',shape:'circle'},
-  {id:'artist',name:'Artist Tick',description:'Artist portfolio badge',base:'#d45b92',accent:'#fff',symbol:'✦',shape:'diamond'},
-  {id:'verified',name:'Verified Tick',description:'Generic check design',base:'#2b91ca',accent:'#fff',symbol:'✓',shape:'circle'}
-];
-
-function showNotice(message) {
-  notice.textContent = message;
-  notice.classList.add('show');
-  clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(() => notice.classList.remove('show'), 2700);
+function loadImage(src){
+ if(!imageCache.has(src)){
+  const img=new Image(),record={img:img,ready:false};
+  img.onload=()=>{record.ready=true;renderCanvas();};
+  img.onerror=()=>say('An image layer failed to load.');
+  img.src=src;imageCache.set(src,record);
+ }
+ return imageCache.get(src);
 }
-function updateZoom() {
-  zoomValue.textContent = zoom + '%';
-  artboard.style.transform = 'scale(' + (zoom / 68) + ')';
+function roundRect(x,y,w,h,r){
+ ctx.beginPath();
+ if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);
+ else ctx.rect(x,y,w,h);
 }
-function activateDockTab(panelName) {
-  document.querySelectorAll('.dock-tab').forEach(button => button.classList.toggle('active', button.dataset.panel === panelName));
-  if (!layerList) return;
-  if (panelName === 'Components') renderComponentPalette();
-  else if (panelName === 'Layers') renderLayers();
-  else if (panelName === 'YouTube') renderYouTubePanel();
-  else layerList.innerHTML = '<div class="empty-panel-state">' + panelName + ' panel<br><small>Additional panel controls will be developed with the editor engine.</small></div>';
+function drawText(text,x,y,maxWidth,fontSize){
+ const words=String(text||'').split(/\s+/);
+ let line='',yy=y;
+ for(const word of words){
+  const trial=line?line+' '+word:word;
+  if(line&&ctx.measureText(trial).width>maxWidth){ctx.fillText(line,x,yy);line=word;yy+=fontSize*1.2;}
+  else line=trial;
+ }
+ if(line)ctx.fillText(line,x,yy);
 }
-function setMode(mode, notify = true) {
-  activeMode = ['ui','youtube'].includes(mode) ? mode : 'photo';
-  if (activeMode === 'youtube' && artboard.dataset.activeTemplateMode !== 'youtube') {
-    const defaultThumbnail = templates.find(item => item.id === 'youtube-gaming');
-    if (defaultThumbnail) {
-      artboard.querySelector(':scope > img').src = defaultThumbnail.src;
-      artboard.style.aspectRatio = '16 / 9';
-      artboard.dataset.activeTemplateMode = 'youtube';
-      artboard.querySelector('.artboard-tag').textContent = 'YOUTUBE GAMING · 1280 × 720';
-      document.getElementById('youtubeHeadline').textContent = defaultThumbnail.headline;
-      document.getElementById('youtubeSubtitle').textContent = defaultThumbnail.subtitle;
-      const title = document.querySelector('.doc-tab span:nth-child(2)');
-      if (title) title.textContent = 'YouTube Gaming Thumbnail';
-      document.querySelector('.canvas-breadcrumb strong').textContent = 'YouTube Gaming Thumbnail';
-      document.querySelector('.doc-tab-info').textContent = '1280 × 720 px · RGB / 8';
-      document.querySelector('.canvas-status span:first-child').textContent = '100% · 1280 × 720 px · RGB / 8-bit';
-      document.querySelector('.canvas-status span:last-child').textContent = 'ARTORA / YOUTUBE THUMBNAIL STUDIO';
-    }
+function drawComponent(l){
+ const x=l.x,y=l.y,w=l.w,h=l.h;
+ ctx.textBaseline='middle';
+ if(l.component==='button'){
+  roundRect(x,y,w,h,8);ctx.fillStyle=l.fill||'#246fc0';ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='700 15px Arial';ctx.textAlign='center';ctx.fillText(l.text||'Get started',x+w/2,y+h/2,w-16);ctx.textAlign='left';
+ }else if(l.component==='card'){
+  roundRect(x,y,w,h,10);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#d8e1ea';ctx.stroke();
+  ctx.fillStyle='#1b2e45';ctx.font='700 17px Arial';ctx.fillText(l.text||'Card title',x+15,y+29,w-30);
+  ctx.fillStyle='#718196';ctx.font='12px Arial';ctx.fillText(l.subtitle||'Add a short description',x+15,y+57,w-30);
+ }else if(l.component==='input'){
+  roundRect(x,y,w,h,6);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#bdcbd8';ctx.stroke();
+  ctx.fillStyle='#8392a2';ctx.font='12px Arial';ctx.fillText(l.text||'Enter your text',x+12,y+h/2,w-24);
+ }else if(l.component==='navbar'){
+  roundRect(x,y,w,h,7);ctx.fillStyle='#182b42';ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='700 12px Arial';ctx.fillText(l.text||'BRAND     Home     Features     About',x+15,y+h/2,w-30);
+ }else if(l.component==='badge'){
+  roundRect(x,y,w,h,h/2);ctx.fillStyle=l.fill||'#d9f3e9';ctx.fill();
+  ctx.fillStyle=l.textColor||'#176c59';ctx.font='700 11px Arial';ctx.textAlign='center';ctx.fillText(l.text||'NEW',x+w/2,y+h/2);ctx.textAlign='left';
+ }else if(l.component==='avatar'){
+  ctx.beginPath();ctx.arc(x+w/2,y+h/2,Math.min(w,h)/2,0,Math.PI*2);ctx.fillStyle=l.fill||'#287dbb';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();
+ }else if(l.component==='image'){
+  roundRect(x,y,w,h,7);ctx.fillStyle='#e8f0f7';ctx.fill();ctx.strokeStyle='#97aec2';ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='#7e9cb5';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+14,y+h-14);ctx.lineTo(x+w*.42,y+h*.42);ctx.lineTo(x+w*.62,y+h*.62);ctx.lineTo(x+w-14,y+18);ctx.stroke();
+  ctx.fillStyle='#54738d';ctx.font='11px Arial';ctx.fillText('IMAGE',x+13,y+17);
+ }
+}
+function drawLayer(l){
+ if(!l.visible)return;
+ ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,Number(l.opacity==null?1:l.opacity)));
+ if(l.type==='rect'){
+  ctx.fillStyle=l.fill||'#ffffff';ctx.fillRect(l.x,l.y,l.w,l.h);
+  if(l.stroke){ctx.strokeStyle=l.stroke;ctx.lineWidth=l.strokeWidth||1;ctx.strokeRect(l.x,l.y,l.w,l.h);}
+ }else if(l.type==='path'){
+  if(l.points&&l.points.length){
+   ctx.globalCompositeOperation=l.erase?'destination-out':'source-over';
+   ctx.strokeStyle=l.color||'#111111';ctx.lineWidth=l.size||8;ctx.lineCap='round';ctx.lineJoin='round';
+   ctx.beginPath();ctx.moveTo(l.points[0].x,l.points[0].y);
+   l.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
+   if(l.points.length===1)ctx.lineTo(l.points[0].x+.1,l.points[0].y+.1);
+   ctx.stroke();
   }
-  document.querySelectorAll('[data-mode-button]').forEach(button => button.classList.toggle('active', button.dataset.modeButton === activeMode));
-  artboard.classList.toggle('ui-mode', activeMode === 'ui');
-  artboard.classList.toggle('youtube-mode', activeMode === 'youtube');
-  youtubeOverlay.hidden = activeMode !== 'youtube';
-  const label = document.querySelector('.context-tool strong');
-  if (label) label.textContent = activeMode === 'ui' ? 'UI Select / Move' : activeMode === 'youtube' ? 'Thumbnail Select / Move' : 'Move Tool';
-  const sync = document.querySelector('.sync-state');
-  if (sync) sync.innerHTML = '<i></i> ' + (activeMode === 'ui' ? 'UI Design workspace' : activeMode === 'youtube' ? 'YouTube Thumbnail Studio' : 'Image editing workspace');
-  activateDockTab(activeMode === 'ui' ? 'Components' : activeMode === 'youtube' ? 'YouTube' : 'Layers');
-  if (notify) showNotice(activeMode === 'ui' ? 'UI Design mode · choose a UI template or add a component.' : activeMode === 'youtube' ? 'YouTube Studio · 1280 × 720 thumbnail workspace.' : 'Image mode · choose a creative template or prepare your image.');
+ }else if(l.type==='text'){
+  ctx.fillStyle=l.color||'#17283b';ctx.font=(l.weight||'600')+' '+(l.fontSize||32)+'px '+(l.fontFamily||'Arial');
+  ctx.textBaseline='top';
+  if(l.shadow){ctx.shadowColor='#0009';ctx.shadowBlur=8;ctx.shadowOffsetY=3;}
+  drawText(l.text,l.x,l.y,Math.max(30,l.w||700),l.fontSize||32);
+ }else if(l.type==='image'){
+  const item=loadImage(l.src);
+  if(item.ready){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(item.img,l.x,l.y,l.w,l.h);}
+ }else if(l.type==='component')drawComponent(l);
+ ctx.restore();
 }
-function renderComponentPalette() {
-  layerList.innerHTML = '<div class="component-palette">' + components.map(item => `
-    <button type="button" data-add-component="${item.id}">
-      <span class="component-icon">${item.icon}</span>
-      <strong>${item.name}</strong>
-      <small>${item.description}</small>
-    </button>`).join('') + '<p class="component-palette-note">Select an element to add it to the canvas. Drag its blue handle to reposition it. Double-click editable text to change the label.</p></div>';
+function getBounds(l){
+ if(l.type==='path'&&l.points&&l.points.length){
+  const xs=l.points.map(p=>p.x),ys=l.points.map(p=>p.y);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),pad=l.size||8;
+  return {x:minX-pad,y:minY-pad,w:Math.max(10,maxX-minX+pad*2),h:Math.max(10,maxY-minY+pad*2)};
+ }
+ return {x:l.x||0,y:l.y||0,w:Math.max(12,l.w||80),h:Math.max(12,l.h||35)};
 }
-function componentMarkup(type) {
-  switch (type) {
-    case 'button': return '<button class="ui-element-content ui-el-button" contenteditable="true" spellcheck="false">Get started</button>';
-    case 'heading': return '<div class="ui-element-content ui-el-heading" contenteditable="true" spellcheck="false">Your headline</div>';
-    case 'card': return '<div class="ui-element-content ui-el-card" contenteditable="true" spellcheck="false"><strong>Card title</strong><span>Add a short supporting description to explain this section.</span></div>';
-    case 'input': return '<div class="ui-element-content ui-el-input" contenteditable="true" spellcheck="false">Enter your text…</div>';
-    case 'navbar': return '<div class="ui-element-content ui-el-navbar" contenteditable="true" spellcheck="false">BRAND　　Home　 Features　 About</div>';
-    case 'badge': return '<div class="ui-element-content ui-el-badge" contenteditable="true" spellcheck="false">NEW</div>';
-    case 'avatar': return '<div class="ui-element-content ui-el-avatar" aria-label="Avatar placeholder"></div>';
-    case 'divider': return '<div class="ui-element-content ui-el-divider"></div>';
-    case 'image': return '<div class="ui-element-content ui-el-image">▧ Image</div>';
-    default: return '<div class="ui-element-content ui-el-label" contenteditable="true" spellcheck="false">Supporting text</div>';
-  }
+function drawSelection(l){
+ const b=getBounds(l);
+ ctx.save();ctx.strokeStyle='#1689e6';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(b.x-2,b.y-2,b.w+4,b.h+4);ctx.setLineDash([]);
+ ctx.fillStyle='#1689e6';
+ [[b.x-3,b.y-3],[b.x+b.w-3,b.y-3],[b.x-3,b.y+b.h-3],[b.x+b.w-3,b.y+b.h-3]].forEach(p=>ctx.fillRect(p[0],p[1],6,6));
+ ctx.restore();
 }
-function renderLayers() {
-  const base = ['<div class="layer-row"><span class="eye">◉</span><span class="layer-thumb thumb-type">T</span><div><strong>Template artwork</strong><small>Background / SVG</small></div><span class="lock">▢</span></div>'];
-  const added = insertedComponents.map(item => `
-    <div class="layer-row ${selectedComponent === item.element ? 'selected' : ''}" data-component-layer="${item.element.dataset.componentId}">
-      <span class="eye" data-toggle-visible="${item.element.dataset.componentId}" title="Toggle visibility">${item.element.hidden ? '○' : '◉'}</span>
-      <span class="layer-thumb thumb-type">${item.label.slice(0,1)}</span>
-      <div><strong>${item.label}</strong><small>${item.kind}</small></div>
-      <span class="lock">◇</span>
-    </div>`).reverse();
-  layerList.innerHTML = base.concat(added).join('') || '<div class="empty-panel-state">No layers yet.</div>';
+function renderCanvas(showSelection){
+ if(!doc)return;
+ if(canvas.width!==doc.width)canvas.width=doc.width;
+ if(canvas.height!==doc.height)canvas.height=doc.height;
+ ctx.clearRect(0,0,doc.width,doc.height);
+ doc.layers.forEach(drawLayer);
+ const selected=doc.layers.find(l=>l.id===doc.selected);
+ if(showSelection!==false&&selected&&!selected.locked)drawSelection(selected);
+ if(showSelection!==false&&cropRect){
+  ctx.save();ctx.fillStyle='#1689e622';ctx.fillRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);
+  ctx.strokeStyle='#1689e6';ctx.lineWidth=2;ctx.setLineDash([7,4]);ctx.strokeRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);ctx.restore();
+ }
 }
-function selectComponent(element) {
-  selectedComponent = element;
-  uiElements.querySelectorAll('.ui-element').forEach(item => item.classList.toggle('selected', item === element));
-  renderLayers();
+function fitCanvas(){
+ if(!doc)return;
+ const pad=window.innerWidth<700?24:90;
+ const scale=Math.min(Math.max(120,stage.clientWidth-pad)/doc.width,Math.max(120,stage.clientHeight-pad)/doc.height)*zoom;
+ canvas.style.width=Math.round(doc.width*scale)+'px';
+ canvas.style.height=Math.round(doc.height*scale)+'px';
+ $('#zoomLabel').textContent=zoom===1?'Fit':Math.round(zoom*100)+'%';
 }
-function bindElementDrag(element) {
-  const handle = element.querySelector('.ui-drag-handle');
-  if (!handle) return;
-  handle.addEventListener('pointerdown', event => {
-    event.preventDefault();
-    event.stopPropagation();
-    selectComponent(element);
-    const bounds = artboard.getBoundingClientRect();
-    const startX = event.clientX;
-    const startY = event.clientY;
-    const startLeft = parseFloat(element.style.left) || 0;
-    const startTop = parseFloat(element.style.top) || 0;
-    const dxPct = 100 / bounds.width;
-    const dyPct = 100 / bounds.height;
-    handle.setPointerCapture(event.pointerId);
-    const move = moveEvent => {
-      const left = Math.max(0, Math.min(90, startLeft + (moveEvent.clientX - startX) * dxPct));
-      const top = Math.max(0, Math.min(94, startTop + (moveEvent.clientY - startY) * dyPct));
-      element.style.left = left + '%';
-      element.style.top = top + '%';
-    };
-    const finish = () => {
-      handle.removeEventListener('pointermove',move);
-      handle.removeEventListener('pointerup',finish);
-      handle.removeEventListener('pointercancel',finish);
-    };
-    handle.addEventListener('pointermove',move);
-    handle.addEventListener('pointerup',finish);
-    handle.addEventListener('pointercancel',finish);
-  });
+function drawAll(){
+ renderCanvas(true);updateMeta();renderProperties();renderLayers();renderAssets();fitCanvas();
+ $$('.mode-button').forEach(b=>b.classList.toggle('active',b.dataset.mode===doc.mode));
 }
-function addDesignElement(label, content, kind = 'UI component', extraClass = '') {
-  componentCounter += 1;
-  const element = document.createElement('div');
-  element.className = 'ui-element ' + extraClass;
-  element.dataset.componentId = 'design-' + componentCounter;
-  element.dataset.componentType = kind.toLowerCase().replace(/\s+/g,'-');
-  element.style.left = (12 + ((componentCounter - 1) % 4) * 20) + '%';
-  element.style.top = (18 + (Math.floor((componentCounter - 1) / 4) % 4) * 18) + '%';
-  element.innerHTML = '<span class="ui-drag-handle" title="Drag to move">' + escapeHtml(label.toUpperCase()) + ' · DRAG</span>' + content;
-  uiElements.appendChild(element);
-  insertedComponents.push({element,label,kind});
-  bindElementDrag(element);
-  selectComponent(element);
-  showNotice(label + ' added to the canvas · drag the blue handle to move it.');
-  return element;
+function selectedLayer(){return doc.layers.find(l=>l.id===doc.selected)||null;}
+function addLayer(layer){
+ checkpoint();doc.layers.push(layer);doc.selected=layer.id;drawAll();scheduleSave();
+ $('#stageHint').hidden=true;return layer;
 }
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+function selectLayer(id){doc.selected=id;renderCanvas(true);renderProperties();renderLayers();}
+function setInspector(name){
+ $$('.inspector-tab').forEach(b=>b.classList.toggle('active',b.dataset.inspector===name));
+ props.hidden=name!=='properties';layersPanel.hidden=name!=='layers';assetsPanel.hidden=name!=='assets';
 }
-function clearComponents() {
-  uiElements.innerHTML = '';
-  insertedComponents.length = 0;
-  selectedComponent = null;
-  componentCounter = 0;
-  renderLayers();
+function setTool(name){
+ activeTool=name;$$('.tool-button').forEach(b=>b.classList.toggle('active',b.dataset.tool===name));
+ const labels={select:'Select / move',brush:'Brush drawing',eraser:'Eraser',text:'Text placement',shape:'Rectangle shape',crop:'Crop area',image:'Insert image'};
+ $('#toolStatus').textContent=labels[name]||name;
+ canvas.style.cursor=name==='select'?'default':name==='text'?'text':name==='image'?'copy':'crosshair';
+ if(name==='image')$('#imageFile').click();
 }
-function addComponent(type) {
-  const definition = components.find(item => item.id === type);
-  if (!definition) return;
-  addDesignElement(definition.name, componentMarkup(type), 'UI component');
-}
-function renderYouTubePanel() {
-  layerList.innerHTML = `
-   <div class="youtube-studio-panel">
-    <p>THUMBNAIL WORKSPACE / 1280 × 720 PX</p>
-    <label>Thumbnail headline<input id="ytHeadlineInput" type="text" maxlength="54" value="${escapeHtml(document.getElementById('youtubeHeadline').textContent)}"></label>
-    <label>Supporting line<input id="ytSubtitleInput" type="text" maxlength="80" value="${escapeHtml(document.getElementById('youtubeSubtitle').textContent)}"></label>
-    <div class="youtube-setting-row">
-     <label>Text colour<input id="ytTextColor" type="color" value="#ffffff"></label>
-     <label>Title size<input id="ytTextSize" type="range" min="25" max="100" value="68"></label>
-    </div>
-    <label class="youtube-check"><input id="ytShowSafeArea" type="checkbox"> Show safe-area guide</label>
-    <button class="youtube-action" id="ytAddTitle" type="button">＋ Add editable title layer</button>
-    <button class="youtube-action" id="ytAddCallout" type="button">＋ Add callout badge</button>
-    <p>Tip: keep important words near the middle so they remain clear on smaller screens.</p>
-   </div>`;
-  const headline = document.getElementById('ytHeadlineInput');
-  const subtitle = document.getElementById('ytSubtitleInput');
-  const color = document.getElementById('ytTextColor');
-  const size = document.getElementById('ytTextSize');
-  const safe = document.getElementById('ytShowSafeArea');
-  headline.addEventListener('input', () => document.getElementById('youtubeHeadline').textContent = headline.value.toUpperCase());
-  subtitle.addEventListener('input', () => document.getElementById('youtubeSubtitle').textContent = subtitle.value.toUpperCase());
-  color.addEventListener('input', () => document.getElementById('youtubeHeadline').style.color = color.value);
-  size.addEventListener('input', () => document.getElementById('youtubeHeadline').style.fontSize = size.value + 'px');
-  safe.addEventListener('change', () => youtubeOverlay.classList.toggle('show-safe',safe.checked));
-  document.getElementById('ytAddTitle').addEventListener('click', () => addDesignElement('YouTube title','<div class="ui-element-content yt-custom-title" contenteditable="true" spellcheck="false">YOUR TITLE</div>','YouTube text layer','youtube-custom-element'));
-  document.getElementById('ytAddCallout').addEventListener('click', () => addDesignElement('YouTube callout','<div class="ui-element-content yt-custom-callout" contenteditable="true" spellcheck="false">NEW</div>','YouTube callout','youtube-custom-element'));
-}
-function selectComponentInCanvas(element) {
-  selectedComponent = element;
-  uiElements.querySelectorAll('.ui-element').forEach(item => item.classList.toggle('selected', item === element));
-  renderLayers();
-}
-function xmlEscape(value) {
-  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
-}
-function tickSvg(tick, customLabel = '') {
-  const label = customLabel || tick.symbol;
-  const base = tick.base;
-  const accent = tick.accent;
-  let shape = '';
-  if (tick.shape === 'shield') shape = '<path d="M60 8 105 24v34q0 42-45 59Q15 100 15 58V24Z" fill="' + base + '" stroke="' + accent + '" stroke-width="4"/>';
-  else if (tick.shape === 'seal') shape = '<path d="M60 5 72 14 88 9 96 24 112 31 108 48 116 60 108 73 112 89 96 96 88 112 72 106 60 117 48 106 32 112 24 96 8 89 12 73 4 60 12 48 8 31 24 24 32 9 48 14Z" fill="' + base + '" stroke="' + accent + '" stroke-width="3"/>';
-  else if (tick.shape === 'hex') shape = '<path d="M34 7h52l27 53-27 53H34L7 60Z" fill="' + base + '" stroke="' + accent + '" stroke-width="4"/>';
-  else if (tick.shape === 'diamond') shape = '<path d="M60 5 115 60 60 115 5 60Z" fill="' + base + '" stroke="' + accent + '" stroke-width="4"/>';
-  else shape = '<circle cx="60" cy="60" r="52" fill="' + base + '" stroke="' + accent + '" stroke-width="4"/>';
-  const isCco = tick.id === 'cco' || customLabel;
-  const symbol = isCco ? '<text x="60" y="68" font-family="Arial" font-size="' + (label.length > 7 ? 20 : 28) + '" font-weight="bold" text-anchor="middle" fill="' + accent + '">' + xmlEscape(label) + '</text>' :
-    '<path d="m34 62 17 17 37-42" fill="none" stroke="' + accent + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' + shape + symbol + '</svg>';
-}
-function svgData(svg) {
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-function renderTickLibrary() {
-  const grid = document.getElementById('tickGrid');
-  grid.innerHTML = ticks.map(tick => `
-    <button class="tick-card" type="button" data-add-tick="${tick.id}">
-      ${tickSvg(tick)}
-      <span><strong>${tick.name}</strong><small>${tick.description}</small></span>
-    </button>`).join('');
-}
-function addTick(tick, customLabel = '') {
-  const badgeSvg = tickSvg(tick, customLabel);
-  const label = customLabel ? customLabel + ' Tick' : tick.name;
-  const content = '<img class="stamp-image" alt="" src="' + svgData(badgeSvg) + '"><span class="stamp-caption">' + escapeHtml(label) + '</span>';
-  addDesignElement(label,content,'Decorative badge','tick-stamp');
-  closeTickLibrary();
-}
-function openOverlay(overlay) {
-  overlay.hidden = false;
-  document.body.style.overflow = 'hidden';
-}
-function closeOverlay(overlay) {
-  overlay.hidden = true;
-  if (templateOverlay.hidden && signatureOverlay.hidden && tickOverlay.hidden) document.body.style.overflow = '';
-}
-function openTemplateLibrary() {
-  templateOverlay.hidden = false;
-  templateSearch.value = '';
-  activeTemplateFilter = activeMode === 'ui' ? 'UI / UX' : activeMode === 'youtube' ? 'YouTube' : 'All';
-  document.querySelectorAll('[data-template-filter]').forEach(button => button.classList.toggle('active',button.dataset.templateFilter === activeTemplateFilter));
-  renderTemplates();
-  document.body.style.overflow = 'hidden';
-  document.getElementById('closeTemplates').focus();
-}
-function closeTemplateLibrary() {
-  templateOverlay.hidden = true;
-  if (signatureOverlay.hidden && tickOverlay.hidden) document.body.style.overflow = '';
-}
-function renderTemplates() {
-  const query = templateSearch.value.trim().toLowerCase();
-  const results = templates.filter(item => {
-    const categoryMatch = activeTemplateFilter === 'All' || item.category === activeTemplateFilter;
-    const queryMatch = (item.name + ' ' + item.category + ' ' + item.description).toLowerCase().includes(query);
-    return categoryMatch && queryMatch;
-  });
-  templateGrid.innerHTML = results.length ? results.map(item => `
-    <article class="template-card">
-      <div class="template-preview"><img src="${item.src}" alt="${item.name} original Artora template preview" loading="lazy"></div>
-      <div class="template-card-meta">
-        <div class="template-card-top"><h3>${item.name}</h3><span class="free-tag">FREE</span></div>
-        <p>${item.size} · ${item.category}</p>
-        <button class="use-template" type="button" data-use-template="${item.id}">Use template →</button>
-      </div>
-    </article>`).join('') : '<div class="template-empty">No templates match your search.</div>';
-}
-function applyTemplate(id) {
-  const item = templates.find(template => template.id === id);
-  if (!item) return;
-  const image = artboard.querySelector(':scope > img');
-  image.src = item.src;
-  image.alt = item.name + ' template preview';
-  artboard.style.aspectRatio = item.width + ' / ' + item.height;
-  artboard.dataset.activeTemplateMode = item.mode;
-  artboard.classList.toggle('ui-mode', item.mode === 'ui');
-  artboard.classList.toggle('youtube-mode', item.mode === 'youtube');
-  artboard.querySelector('.artboard-tag').textContent = item.name.toUpperCase() + ' · FREE TEMPLATE';
-  document.getElementById('youtubeHeadline').textContent = item.headline || 'YOUR VIDEO TITLE';
-  document.getElementById('youtubeSubtitle').textContent = item.subtitle || 'THE STORY STARTS HERE';
-  document.getElementById('youtubeHeadline').style.color = '#ffffff';
-  document.getElementById('youtubeHeadline').style.fontSize = '';
-  const docTitle = document.querySelector('.doc-tab span:nth-child(2)');
-  if (docTitle) docTitle.textContent = item.name;
-  document.querySelector('.canvas-breadcrumb strong').textContent = item.name;
-  document.querySelector('.doc-tab-info').textContent = item.size + ' · RGB / 8';
-  document.querySelector('.canvas-status span:first-child').textContent = '100% · ' + item.size + ' · RGB / 8-bit';
-  document.querySelector('.canvas-status span:last-child').textContent = item.mode === 'ui' ? 'ARTORA / UI DESIGN TEMPLATE' : item.mode === 'youtube' ? 'ARTORA / YOUTUBE THUMBNAIL STUDIO' : 'ARTORA / IMAGE TEMPLATE PREVIEW';
-  clearComponents();
-  setMode(item.mode,false);
-  closeTemplateLibrary();
-  zoom = 68;
-  updateZoom();
-  showNotice(item.name + ' loaded on canvas.');
-}
-
-/* Signature Studio */
-const signatureCanvas = document.getElementById('signatureCanvas');
-const signatureContext = signatureCanvas.getContext('2d');
-function signaturePoint(event) {
-  const rect = signatureCanvas.getBoundingClientRect();
-  return {x:(event.clientX-rect.left)*(signatureCanvas.width/rect.width),y:(event.clientY-rect.top)*(signatureCanvas.height/rect.height)};
-}
-signatureCanvas.addEventListener('pointerdown', event => {
-  event.preventDefault();
-  signatureDrawing = true;
-  signatureHasInk = true;
-  signatureCanvas.setPointerCapture(event.pointerId);
-  const p = signaturePoint(event);
-  signatureContext.beginPath();
-  signatureContext.moveTo(p.x,p.y);
-  signatureContext.lineCap = 'round';
-  signatureContext.lineJoin = 'round';
-  signatureContext.strokeStyle = document.getElementById('signatureColor').value;
-  signatureContext.fillStyle = signatureContext.strokeStyle;
-  signatureContext.lineWidth = Number(document.getElementById('signatureWidth').value) * (signatureCanvas.width/signatureCanvas.clientWidth);
-  signatureContext.beginPath();
-  signatureContext.arc(p.x,p.y,signatureContext.lineWidth/2,0,Math.PI*2);
-  signatureContext.fill();
-  signatureContext.beginPath();
-  signatureContext.moveTo(p.x,p.y);
-});
-signatureCanvas.addEventListener('pointermove', event => {
-  if (!signatureDrawing) return;
-  const p = signaturePoint(event);
-  signatureContext.lineTo(p.x,p.y);
-  signatureContext.stroke();
-});
-function endSignatureStroke() { signatureDrawing = false; }
-signatureCanvas.addEventListener('pointerup',endSignatureStroke);
-signatureCanvas.addEventListener('pointercancel',endSignatureStroke);
-document.getElementById('signatureColor').addEventListener('change', () => {});
-document.getElementById('signatureWidth').addEventListener('change', () => {});
-document.getElementById('clearSignature').addEventListener('click', () => {
-  signatureContext.clearRect(0,0,signatureCanvas.width,signatureCanvas.height);
-  signatureHasInk = false;
-});
-document.getElementById('downloadSignature').addEventListener('click', () => {
-  if (!signatureHasInk) { showNotice('Draw your signature before downloading.'); return; }
-  const link = document.createElement('a');
-  link.href = signatureCanvas.toDataURL('image/png');
-  link.download = 'artora-signature.png';
-  link.click();
-});
-function openSignatureStudio() {
-  signatureOverlay.hidden = false;
-  document.body.style.overflow = 'hidden';
-}
-function closeSignatureStudio() {
-  signatureOverlay.hidden = true;
-  if (templateOverlay.hidden && tickOverlay.hidden) document.body.style.overflow = '';
-}
-document.querySelectorAll('[data-signature-tab]').forEach(button => button.addEventListener('click', () => {
-  document.querySelectorAll('[data-signature-tab]').forEach(item => item.classList.toggle('active',item === button));
-  document.getElementById('signatureDrawPanel').hidden = button.dataset.signatureTab !== 'draw';
-  document.getElementById('signatureTypePanel').hidden = button.dataset.signatureTab !== 'type';
+$$('.tool-button').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+$$('.inspector-tab').forEach(b=>b.addEventListener('click',()=>{
+ setInspector(b.dataset.inspector);
+ if(window.innerWidth<900)document.body.classList.add('mobile-inspector-open');
 }));
-const signatureText = document.getElementById('signatureText');
-const signatureFont = document.getElementById('signatureFont');
-const typedPreview = document.getElementById('typedSignaturePreview');
-function updateTypedSignature() {
-  typedPreview.textContent = signatureText.value || 'Your signature';
-  typedPreview.className = 'typed-signature-preview ' + (signatureFont.value === 'cursive' ? '' : signatureFont.value);
+function addText(x,y,initial){
+ const value=window.prompt('Enter your text',initial||'Your text');
+ if(value===null||!value.trim())return;
+ const size=doc.mode==='youtube'?58:doc.mode==='ui'?36:44;
+ addLayer(makeLayer('text',{name:value.slice(0,28),x:x,y:y,w:Math.max(100,Math.min(850,doc.width-x-20)),h:size*1.5,text:value,fontSize:size,color:activeColor,weight:'700',fontFamily:'Arial'}));
 }
-signatureText.addEventListener('input',updateTypedSignature);
-signatureFont.addEventListener('change',updateTypedSignature);
-document.getElementById('insertDrawnSignature').addEventListener('click', () => {
-  if (!signatureHasInk) { showNotice('Draw your signature in the pad first.'); return; }
-  const image = signatureCanvas.toDataURL('image/png');
-  addDesignElement('Drawn signature','<img class="stamp-image" alt="Drawn signature" src="' + image + '">','Signature','signature-object');
-  closeSignatureStudio();
-});
-document.getElementById('insertTypedSignature').addEventListener('click', () => {
-  const text = signatureText.value.trim();
-  if (!text) { showNotice('Type a name or signature first.'); return; }
-  const font = signatureFont.value;
-  addDesignElement('Typed signature','<span class="typed-signature ' + font + '" contenteditable="true" spellcheck="false">' + escapeHtml(text) + '</span>','Signature','signature-object');
-  closeSignatureStudio();
-});
-document.getElementById('openSignature').addEventListener('click',openSignatureStudio);
-document.getElementById('closeSignature').addEventListener('click',closeSignatureStudio);
-signatureOverlay.addEventListener('click',event => {if(event.target===signatureOverlay)closeSignatureStudio();});
-
-/* Tick Library */
-function openTickLibrary() {
-  renderTickLibrary();
-  openOverlay(tickOverlay);
-  document.getElementById('closeTickLibrary').focus();
+function pointFromEvent(ev){
+ const r=canvas.getBoundingClientRect();
+ return {x:(ev.clientX-r.left)*doc.width/r.width,y:(ev.clientY-r.top)*doc.height/r.height};
 }
-function closeTickLibrary() { closeOverlay(tickOverlay); }
-document.getElementById('openTickLibrary').addEventListener('click',openTickLibrary);
-document.getElementById('closeTickLibrary').addEventListener('click',closeTickLibrary);
-tickOverlay.addEventListener('click',event => {if(event.target===tickOverlay)closeTickLibrary();});
-document.getElementById('tickGrid').addEventListener('click',event => {
-  const button=event.target.closest('[data-add-tick]');
-  if(!button)return;
-  const tick=ticks.find(item=>item.id===button.dataset.addTick);
-  if(tick)addTick(tick);
+function hitLayer(x,y){
+ for(let i=doc.layers.length-1;i>=0;i--){
+  const l=doc.layers[i];if(!l.visible||l.locked)continue;
+  const b=getBounds(l);
+  if(x>=b.x-6&&x<=b.x+b.w+6&&y>=b.y-6&&y<=b.y+b.h+6)return l;
+ }
+ return null;
+}
+function cropCanvas(box){
+ const x=Math.max(0,Math.floor(box.x)),y=Math.max(0,Math.floor(box.y));
+ const w=Math.min(doc.width-x,Math.floor(box.w)),h=Math.min(doc.height-y,Math.floor(box.h));
+ if(w<18||h<18){say('Crop area is too small.');return;}
+ renderCanvas(false);
+ const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;
+ tmp.getContext('2d').drawImage(canvas,x,y,w,h,0,0,w,h);
+ const src=tmp.toDataURL('image/png');
+ checkpoint();doc.width=w;doc.height=h;
+ doc.layers=[makeLayer('image',{name:'Cropped artwork',src:src,x:0,y:0,w:w,h:h})];
+ doc.selected=doc.layers[0].id;drawAll();scheduleSave();say('Canvas cropped.');
+}
+canvas.addEventListener('pointerdown',ev=>{
+ if(!doc||(ev.pointerType==='mouse'&&ev.button!==0))return;
+ const p=pointFromEvent(ev);$('#stageHint').hidden=true;
+ if(activeTool==='text'){addText(p.x,p.y,'Your text');return;}
+ if(activeTool==='image'){$('#imageFile').click();return;}
+ ev.preventDefault();
+ if(canvas.setPointerCapture)canvas.setPointerCapture(ev.pointerId);
+ if(activeTool==='brush'||activeTool==='eraser'){
+  checkpoint();
+  const l=makeLayer('path',{name:activeTool==='brush'?'Brush stroke':'Eraser stroke',points:[p],color:activeColor,size:brushSize,erase:activeTool==='eraser'});
+  doc.layers.push(l);doc.selected=l.id;pointerAction={kind:'paint',layer:l};renderCanvas();return;
+ }
+ if(activeTool==='shape'){
+  checkpoint();const l=makeLayer('rect',{name:'Rectangle',x:p.x,y:p.y,w:1,h:1,fill:activeColor});
+  doc.layers.push(l);doc.selected=l.id;pointerAction={kind:'shape',layer:l,start:p};renderCanvas();return;
+ }
+ if(activeTool==='crop'){cropRect={x:p.x,y:p.y,w:0,h:0};pointerAction={kind:'crop',start:p};renderCanvas();return;}
+ const l=hitLayer(p.x,p.y);
+ if(l){selectLayer(l.id);if(!l.locked){checkpoint();pointerAction={kind:'move',layer:l,start:p,originX:l.x||0,originY:l.y||0};}}
+ else{doc.selected=null;renderCanvas();renderProperties();renderLayers();}
 });
-document.getElementById('addCustomTick').addEventListener('click',() => {
-  const label=document.getElementById('customTickText').value.trim().toUpperCase();
-  if(!label){showNotice('Enter a short custom badge label first.');return;}
-  addTick({id:'custom',name:label,base:'#426e9d',accent:'#fff',symbol:label,shape:'shield'},label);
+canvas.addEventListener('pointermove',ev=>{
+ if(!pointerAction)return;
+ const p=pointFromEvent(ev),a=pointerAction;
+ if(a.kind==='paint'){a.layer.points.push(p);renderCanvas();}
+ if(a.kind==='shape'){a.layer.x=Math.min(a.start.x,p.x);a.layer.y=Math.min(a.start.y,p.y);a.layer.w=Math.abs(p.x-a.start.x);a.layer.h=Math.abs(p.y-a.start.y);renderCanvas();}
+ if(a.kind==='crop'){cropRect={x:Math.min(a.start.x,p.x),y:Math.min(a.start.y,p.y),w:Math.abs(p.x-a.start.x),h:Math.abs(p.y-a.start.y)};renderCanvas();}
+ if(a.kind==='move'){a.layer.x=a.originX+p.x-a.start.x;a.layer.y=a.originY+p.y-a.start.y;renderCanvas();}
+});
+function finishPointer(){
+ if(!pointerAction)return;const a=pointerAction;pointerAction=null;
+ if(a.kind==='crop'&&cropRect){const box=Object.assign({},cropRect);cropRect=null;cropCanvas(box);return;}
+ if(a.kind==='shape'&&(a.layer.w<4||a.layer.h<4)){doc.layers=doc.layers.filter(l=>l.id!==a.layer.id);doc.selected=null;}
+ drawAll();scheduleSave();
+}
+canvas.addEventListener('pointerup',finishPointer);
+canvas.addEventListener('pointercancel',finishPointer);
+
+function renderProperties(){
+ const l=selectedLayer();
+ if(!l){
+  props.innerHTML='<h3 class="panel-title">Document</h3>'+
+   '<label class="field-label">Document name<input id="documentName" value="'+esc(doc.title)+'"></label>'+
+   '<div class="panel-kicker">Canvas dimensions</div><div class="property-grid">'+
+   '<label class="field-label">Width<input id="docWidth" type="number" min="1" max="6000" value="'+doc.width+'"></label>'+
+   '<label class="field-label">Height<input id="docHeight" type="number" min="1" max="6000" value="'+doc.height+'"></label></div>'+
+   '<div class="panel-actions"><button id="applySize" type="button">Apply size</button><button id="whiteBg" type="button">White background</button></div>'+
+   '<p class="property-help">Select a canvas element or a layer to edit its position, size, colour and text.</p>';
+  return;
+ }
+ let html='<h3 class="panel-title">Layer properties</h3>'+
+ '<label class="field-label">Layer name<input data-prop="name" value="'+esc(l.name)+'"></label>'+
+ '<div class="panel-kicker">Position & dimensions</div><div class="property-grid">'+
+ '<label class="field-label">X<input data-prop="x" type="number" value="'+Math.round(l.x||0)+'"></label>'+
+ '<label class="field-label">Y<input data-prop="y" type="number" value="'+Math.round(l.y||0)+'"></label>'+
+ '<label class="field-label">Width<input data-prop="w" type="number" min="1" value="'+Math.round(l.w||80)+'"></label>'+
+ '<label class="field-label">Height<input data-prop="h" type="number" min="1" value="'+Math.round(l.h||35)+'"></label></div>'+
+ '<div class="panel-kicker">Appearance</div><label class="field-label">Opacity <span id="opacityText">'+Math.round((l.opacity==null?1:l.opacity)*100)+'%</span><input data-prop="opacity" type="range" min="0" max="100" value="'+Math.round((l.opacity==null?1:l.opacity)*100)+'"></label>';
+ if(['rect','text','path','component'].includes(l.type))html+='<label class="field-label">Colour<input data-prop="'+(l.type==='rect'||l.type==='component'?'fill':'color')+'" type="color" value="'+esc(l.fill||l.color||'#236fce')+'"></label>';
+ if(l.type==='text'||l.type==='component')html+='<label class="field-label">Text<input data-prop="text" value="'+esc(l.text||'')+'"></label>';
+ if(l.type==='text')html+='<div class="property-grid"><label class="field-label">Font size<input data-prop="fontSize" type="number" min="6" max="240" value="'+(l.fontSize||32)+'"></label>'+
+ '<label class="field-label">Weight<select data-prop="weight"><option value="400" '+(l.weight==='400'?'selected':'')+'>Regular</option><option value="600" '+(l.weight==='600'?'selected':'')+'>Semi-bold</option><option value="700" '+(l.weight==='700'?'selected':'')+'>Bold</option><option value="900" '+(l.weight==='900'?'selected':'')+'>Black</option></select></label></div>';
+ html+='<div class="panel-actions"><button id="duplicate" type="button">Duplicate</button><button id="deleteSelected" type="button">Delete</button></div>'+
+ '<p class="property-help">Drag the selected layer to move it. Use the values above for precise placement.</p>';
+ props.innerHTML=html;
+}
+function updateProp(key,value,rerender){
+ const l=selectedLayer();if(!l)return;
+ if(['x','y','w','h','fontSize'].includes(key))l[key]=Number(value);
+ else if(key==='opacity')l.opacity=Number(value)/100;
+ else l[key]=value;
+ renderCanvas();
+ if(rerender){renderProperties();renderLayers();}
+ scheduleSave();
+}
+props.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.id==='documentName'){setTitle(t.value);scheduleSave();return;}
+ if(t.dataset.prop){
+  updateProp(t.dataset.prop,t.value,false);
+  if(t.dataset.prop==='opacity')$('#opacityText').textContent=t.value+'%';
+ }
+});
+props.addEventListener('change',ev=>{if(ev.target.dataset.prop)updateProp(ev.target.dataset.prop,ev.target.value,true);});
+function deleteSelected(){
+ const l=selectedLayer();if(!l){say('Select a layer first.');return;}
+ if(l.locked){say('This layer is locked.');return;}
+ checkpoint();doc.layers=doc.layers.filter(a=>a.id!==l.id);doc.selected=null;drawAll();scheduleSave();say('Layer deleted.');
+}
+props.addEventListener('click',ev=>{
+ if(ev.target.id==='duplicate'){
+  const l=selectedLayer();if(!l)return;const copy=clone(l);copy.id='layer-'+nextId++;copy.name=l.name+' copy';copy.x=(l.x||0)+24;copy.y=(l.y||0)+24;addLayer(copy);say('Layer duplicated.');
+ }
+ if(ev.target.id==='deleteSelected')deleteSelected();
+ if(ev.target.id==='applySize'){
+  const w=Math.max(1,Math.min(6000,Number($('#docWidth').value)||doc.width)),h=Math.max(1,Math.min(6000,Number($('#docHeight').value)||doc.height));
+  checkpoint();doc.width=w;doc.height=h;drawAll();scheduleSave();say('Canvas size updated.');
+ }
+ if(ev.target.id==='whiteBg'){
+  const bg=doc.layers.find(a=>a.name==='Background');if(bg){checkpoint();bg.fill='#ffffff';renderCanvas();scheduleSave();}
+ }
 });
 
-toolButtons.forEach(button => button.addEventListener('click', () => {
-  toolButtons.forEach(item => item.classList.toggle('active', item === button));
-  const name = button.dataset.tool;
-  const label = document.querySelector('.context-tool strong');
-  if (label) label.textContent = name + ' Tool';
-  showNotice(name + ' selected · the full image editing engine will be connected next.');
+function renderLayers(){
+ const rows=doc.layers.slice().reverse();
+ $('#layerCount').textContent=String(rows.length);
+ if(!rows.length){layersPanel.innerHTML='<div class="empty-state">No layers. Add text, shapes or images to begin.</div>';return;}
+ let html='<h3 class="panel-title">Layers <span>'+rows.length+'</span></h3>'+
+ '<div class="panel-actions"><button id="addEmptyLayer" type="button">＋ Empty layer</button><button id="deleteFromLayers" type="button">Delete</button></div><div class="layer-list">';
+ rows.forEach(l=>{
+  html+='<div class="layer-item '+(l.id===doc.selected?'selected':'')+'">'+
+   '<button class="layer-visibility" data-vis="'+l.id+'" type="button" title="Toggle visibility">'+(l.visible?'◉':'○')+'</button>'+
+   '<button class="layer-name" data-select="'+l.id+'" type="button">'+esc(l.name)+'<small class="layer-kind">'+esc(l.type)+'</small></button>'+
+   '<button class="layer-order" data-up="'+l.id+'" type="button" title="Move forward">↑</button>'+
+   '<button class="layer-delete" data-delete="'+l.id+'" type="button" title="Delete">×</button></div>';
+ });
+ layersPanel.innerHTML=html+'</div>';
+}
+layersPanel.addEventListener('click',ev=>{
+ const vis=ev.target.closest('[data-vis]');if(vis){const l=doc.layers.find(a=>a.id===vis.dataset.vis);if(l){checkpoint();l.visible=!l.visible;drawAll();scheduleSave();}return;}
+ const sel=ev.target.closest('[data-select]');if(sel){doc.selected=sel.dataset.select;drawAll();return;}
+ const del=ev.target.closest('[data-delete]');if(del){doc.selected=del.dataset.delete;deleteSelected();return;}
+ const up=ev.target.closest('[data-up]');if(up){const i=doc.layers.findIndex(a=>a.id===up.dataset.up);if(i>=0&&i<doc.layers.length-1){checkpoint();const row=doc.layers.splice(i,1)[0];doc.layers.splice(i+1,0,row);drawAll();scheduleSave();}return;}
+ if(ev.target.id==='addEmptyLayer'){addLayer(makeLayer('path',{name:'Empty paint layer',points:[],color:activeColor,size:brushSize}));say('Empty paint layer added.');}
+ if(ev.target.id==='deleteFromLayers')deleteSelected();
+});
+
+function renderAssets(){
+ let cards=[];
+ if(doc.mode==='ui')cards=uiComponents.map(c=>({id:'ui-'+c.id,name:c.name,desc:c.desc,icon:c.icon}));
+ else if(doc.mode==='youtube')cards=[
+  {id:'yt-title',name:'Add headline',desc:'Large video title',icon:'T'},
+  {id:'yt-subtitle',name:'Add subtitle',desc:'Supporting line',icon:'Aa'},
+  {id:'yt-callout',name:'Add callout badge',desc:'Highlight an important hook',icon:'✦'},
+  {id:'place-image',name:'Place image',desc:'Import your subject',icon:'▧'},
+  {id:'templates',name:'Thumbnail templates',desc:'Gaming, tutorial, vlog',icon:'▦'}
+ ];
+ else cards=[
+  {id:'new-text',name:'Add text',desc:'Create editable text',icon:'T'},
+  {id:'new-shape',name:'Add rectangle',desc:'Create a shape layer',icon:'□'},
+  {id:'place-image',name:'Place image',desc:'Import a photo or graphic',icon:'▧'},
+  {id:'templates',name:'Browse templates',desc:'Free starter designs',icon:'▦'},
+  {id:'signature',name:'Signature Studio',desc:'Draw or type a signature',icon:'✒'},
+  {id:'ticks',name:'Tick Library',desc:'Creator marks and badges',icon:'✓'}
+ ];
+ let html='<h3 class="panel-title">'+(doc.mode==='ui'?'UI components':doc.mode==='youtube'?'YouTube Studio':'Quick tools')+'</h3><div class="asset-grid">';
+ cards.forEach(c=>{html+='<button class="asset-card" type="button" data-asset="'+c.id+'"><span class="asset-icon">'+esc(c.icon)+'</span><strong>'+esc(c.name)+'</strong><small>'+esc(c.desc)+'</small></button>';});
+ assetsPanel.innerHTML=html+'</div><p class="asset-note">'+(doc.mode==='ui'?'Insert UI elements, then move them and edit their labels in Properties.':doc.mode==='youtube'?'Create a 1280 × 720 thumbnail. Add your own subject image and title, then export PNG.':'Every inserted item becomes a separate editable layer.')+'</p>';
+}
+assetsPanel.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-asset]');if(!b)return;const id=b.dataset.asset;
+ if(id.indexOf('ui-')===0){addUiComponent(id.slice(3));return;}
+ if(id==='new-text'||id==='yt-title'||id==='yt-subtitle'){addText(id==='yt-subtitle'?80:70,id==='yt-subtitle'?470:220,id==='yt-title'?'YOUR VIDEO TITLE':id==='yt-subtitle'?'Supporting line':'Your text');return;}
+ if(id==='new-shape'){addLayer(makeLayer('rect',{name:'Rectangle',x:120,y:120,w:260,h:150,fill:activeColor}));return;}
+ if(id==='yt-callout'){addLayer(makeLayer('component',{name:'Thumbnail callout',component:'badge',x:930,y:560,w:220,h:55,text:'WATCH NOW',fill:'#f1b52c',textColor:'#2b1b05'}));return;}
+ if(id==='place-image'){$('#imageFile').click();return;}
+ if(id==='templates'){openTemplates();return;}
+ if(id==='signature'){$('#signatureModal').hidden=false;return;}
+ if(id==='ticks'){$('#ticksModal').hidden=false;renderBadges();return;}
+});
+function addUiComponent(type){
+ const specs={
+  heading:{name:'Heading',w:400,h:70,text:'Your heading',fontSize:36,color:'#1c3048',weight:'700'},
+  button:{name:'Button',w:180,h:48,text:'Get started',fill:'#246fc0'},
+  card:{name:'Content card',w:280,h:120,text:'Card title',subtitle:'Add a short description'},
+  input:{name:'Input field',w:270,h:44,text:'Enter your text'},
+  navbar:{name:'Navigation bar',w:520,h:58,text:'BRAND     Home     Features     About'},
+  badge:{name:'Badge',w:100,h:34,text:'NEW',fill:'#d9f3e9',textColor:'#176c59'},
+  avatar:{name:'Avatar',w:70,h:70,fill:'#287dbb'},
+  image:{name:'Image block',w:220,h:140}
+ };
+ const p=specs[type];if(!p)return;
+ addLayer(makeLayer('component',Object.assign({},p,{component:type,x:Math.max(20,(doc.width-p.w)/2),y:Math.max(20,(doc.height-p.h)/2)})));
+ setInspector('properties');say(p.name+' added. Drag it on the canvas to move it.');
+}
+
+function openTemplates(){
+ $('#templateSearch').value='';
+ $$('#templateFilters button').forEach(b=>b.classList.toggle('selected',b.dataset.filter==='All'));
+ $('#templatesModal').hidden=false;renderTemplates();
+}
+function renderTemplates(){
+ const q=$('#templateSearch').value.trim().toLowerCase();
+ const filter=$('#templateFilters .selected')?.dataset.filter||'All';
+ const items=templates.filter(t=>(filter==='All'||t.cat===filter)&&(t.name+' '+t.cat).toLowerCase().includes(q));
+ let html='';
+ items.forEach(t=>{html+='<article class="template-card"><img src="'+t.src+'" alt="'+esc(t.name)+' preview"><div class="template-info"><strong>'+esc(t.name)+'</strong><small>'+t.w+' × '+t.h+' px · '+t.cat+' · Free</small><button type="button" data-use-template="'+t.id+'">Use template</button></div></article>';});
+ $('#templateGrid').innerHTML=html||'<div class="empty-state">No templates match your search.</div>';
+}
+$('#templatesAction').addEventListener('click',openTemplates);
+$('#templateSearch').addEventListener('input',renderTemplates);
+$('#templateFilters').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-filter]');if(!b)return;
+ $$('#templateFilters button').forEach(x=>x.classList.toggle('selected',x===b));renderTemplates();
+});
+$('#templateGrid').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-use-template]');if(!b)return;
+ const t=templates.find(x=>x.id===b.dataset.useTemplate);if(!t)return;
+ if(doc.mode!==t.mode){remember();doc=workspaces[t.mode]?clone(workspaces[t.mode]):newDocument(t.mode);}
+ checkpoint();doc.width=t.w;doc.height=t.h;doc.title=t.name;
+ doc.layers=[makeLayer('rect',{name:'Canvas background',x:0,y:0,w:t.w,h:t.h,fill:t.mode==='youtube'?'#14283d':'#ffffff',locked:true}),makeLayer('image',{name:t.name+' template',src:t.src,x:0,y:0,w:t.w,h:t.h,locked:true})];
+ doc.selected=null;
+ if(t.mode==='youtube'){
+  doc.layers.push(makeLayer('text',{name:'Editable headline',x:70,y:220,w:1000,h:110,text:'YOUR VIDEO TITLE',fontSize:76,color:'#ffffff',weight:'900',shadow:true}));
+  doc.layers.push(makeLayer('text',{name:'Editable subtitle',x:76,y:360,w:850,h:52,text:'ADD YOUR SUPPORTING LINE',fontSize:26,color:'#ffffff',weight:'700'}));
+ }
+ $$('.mode-button').forEach(x=>x.classList.toggle('active',x.dataset.mode===t.mode));
+ $('#templatesModal').hidden=true;zoom=1;drawAll();setInspector('layers');scheduleSave();say(t.name+' loaded. Add editable layers on top.');
+});
+$$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.closeModal).hidden=true));
+$$('.modal-backdrop').forEach(m=>m.addEventListener('click',ev=>{if(ev.target===m)m.hidden=true;}));
+
+function signaturePoint(ev){
+ const r=$('#signatureCanvas').getBoundingClientRect();
+ return {x:(ev.clientX-r.left)*1000/r.width,y:(ev.clientY-r.top)*280/r.height};
+}
+$('#signatureCanvas').addEventListener('pointerdown',ev=>{
+ ev.preventDefault();signatureDown=true;signatureInk=true;
+ const c=$('#signatureCanvas');c.setPointerCapture(ev.pointerId);
+ const p=signaturePoint(ev);
+ const sc=$('#signatureCanvas').getContext('2d');
+ sc.strokeStyle=$('#signatureColor').value;sc.lineWidth=Number($('#signatureWidth').value)*(1000/c.clientWidth);sc.lineCap='round';sc.lineJoin='round';
+ sc.beginPath();sc.moveTo(p.x,p.y);sc.lineTo(p.x+.1,p.y+.1);sc.stroke();sc.beginPath();sc.moveTo(p.x,p.y);
+});
+$('#signatureCanvas').addEventListener('pointermove',ev=>{
+ if(!signatureDown)return;const p=signaturePoint(ev);sigCtx.lineTo(p.x,p.y);sigCtx.stroke();
+});
+function endSignature(){signatureDown=false;}
+$('#signatureCanvas').addEventListener('pointerup',endSignature);
+$('#signatureCanvas').addEventListener('pointercancel',endSignature);
+$('#clearSignature').addEventListener('click',()=>{
+ sigCtx.clearRect(0,0,1000,280);signatureInk=false;
+});
+$$('[data-signature-mode]').forEach(b=>b.addEventListener('click',()=>{
+ $$('.signature-tabs button').forEach(x=>x.classList.toggle('selected',x===b));
+ const draw=b.dataset.signatureMode==='draw';
+ $('#signatureDrawPane').hidden=!draw;$('#signatureTypePane').hidden=draw;
 }));
-
-document.querySelectorAll('.dock-tab').forEach(button => button.addEventListener('click', () => {
-  if (button.dataset.panel === 'YouTube') setMode('youtube');
-  else activateDockTab(button.dataset.panel);
-}));
-layerList.addEventListener('click', event => {
-  const addButton = event.target.closest('[data-add-component]');
-  if (addButton) { addComponent(addButton.dataset.addComponent); return; }
-  const visibility = event.target.closest('[data-toggle-visible]');
-  if (visibility) {
-    const record = insertedComponents.find(item => item.element.dataset.componentId === visibility.dataset.toggleVisible);
-    if (record) { record.element.hidden = !record.element.hidden; renderLayers(); }
-    return;
-  }
-  const layer = event.target.closest('[data-component-layer]');
-  if (layer) {
-    const record = insertedComponents.find(item => item.element.dataset.componentId === layer.dataset.componentLayer);
-    if (record) selectComponentInCanvas(record.element);
-  }
+function updateSignaturePreview(){
+ const p=$('#typedSignaturePreview');p.textContent=$('#signatureText').value||'Your signature';p.className='typed-preview '+$('#signatureFont').value;
+}
+$('#signatureText').addEventListener('input',updateSignaturePreview);
+$('#signatureFont').addEventListener('change',updateSignaturePreview);
+$('#signatureAction').addEventListener('click',()=>$('#signatureModal').hidden=false);
+$('#downloadSignature').addEventListener('click',()=>{
+ if(!signatureInk){say('Draw your signature first.');return;}
+ downloadBlob(dataUrlBlob($('#signatureCanvas').toDataURL('image/png')),'artora-signature.png');
+ say('Transparent signature PNG downloaded.');
 });
-document.querySelectorAll('[data-mode-button]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.modeButton)));
-document.getElementById('zoomOut').addEventListener('click', () => { zoom = Math.max(25, zoom - 5); updateZoom(); });
-document.getElementById('zoomIn').addEventListener('click', () => { zoom = Math.min(150, zoom + 5); updateZoom(); });
-document.getElementById('fitCanvas').addEventListener('click', () => { zoom = 68; updateZoom(); showNotice('Canvas fit to workspace.'); });
-
-document.getElementById('openTemplates').addEventListener('click',openTemplateLibrary);
-document.getElementById('canvasTemplates').addEventListener('click',openTemplateLibrary);
-document.getElementById('closeTemplates').addEventListener('click',closeTemplateLibrary);
-templateOverlay.addEventListener('click',event => {if(event.target===templateOverlay)closeTemplateLibrary();});
-templateGrid.addEventListener('click',event => {
-  const button=event.target.closest('[data-use-template]');
-  if(button)applyTemplate(button.dataset.useTemplate);
+$('#insertSignature').addEventListener('click',()=>{
+ if(!signatureInk){say('Draw your signature first.');return;}
+ const src=$('#signatureCanvas').toDataURL('image/png');
+ addLayer(makeLayer('image',{name:'Drawn signature',src:src,x:80,y:doc.height*.68,w:Math.min(500,doc.width*.48),h:140}));
+ $('#signatureModal').hidden=true;say('Signature inserted as a movable layer.');
 });
-templateSearch.addEventListener('input',renderTemplates);
-document.querySelectorAll('[data-template-filter]').forEach(button => button.addEventListener('click',() => {
-  activeTemplateFilter=button.dataset.templateFilter;
-  document.querySelectorAll('[data-template-filter]').forEach(item=>item.classList.toggle('active',item===button));
-  renderTemplates();
-}));
-document.addEventListener('keydown',event => {
-  if(event.key==='Escape'){
-    if(!templateOverlay.hidden)closeTemplateLibrary();
-    if(!signatureOverlay.hidden)closeSignatureStudio();
-    if(!tickOverlay.hidden)closeTickLibrary();
-  }
-});
-document.querySelectorAll('.main-menus button,.top-actions button:not(#openTemplates):not(#openSignature):not(#openTickLibrary):not([data-mode-button]),.new-tab,.canvas-controls button:not(#zoomOut):not(#zoomIn):not(#fitCanvas):not(#canvasTemplates),.layer-actions button,.layer-footer button,.panel-heading button').forEach(button => {
-  button.addEventListener('click', () => showNotice('Workspace layout preview · this command will be wired to the editor engine next.'));
+$('#insertTypedSignature').addEventListener('click',()=>{
+ const text=$('#signatureText').value.trim();if(!text){say('Type your signature first.');return;}
+ const f=$('#signatureFont').value;
+ addLayer(makeLayer('text',{name:'Typed signature',x:80,y:doc.height*.68,w:600,h:90,text:text,fontSize:54,color:'#17263b',weight:'400',fontFamily:f==='serif'?'Georgia':f==='sans'?'Segoe Print':'cursive'}));
+ $('#signatureModal').hidden=true;say('Typed signature inserted as editable text.');
 });
 
-uiElements.addEventListener('click',event => {
-  const element=event.target.closest('.ui-element');
-  if(element)selectComponentInCanvas(element);
+function badgeSvg(b,label){
+ const text=label||b.label;let shape='';
+ if(b.shape==='shield')shape='<path d="M60 7 106 24v34q0 42-46 55Q14 100 14 58V24Z" fill="'+b.base+'" stroke="'+b.ink+'" stroke-width="4"/>';
+ else if(b.shape==='seal')shape='<path d="M60 5 72 14 88 9 96 24 112 31 108 48 116 60 108 73 112 89 96 96 88 112 72 106 60 117 48 106 32 112 24 96 8 89 12 73 4 60 12 48 8 31 24 24 32 9 48 14Z" fill="'+b.base+'" stroke="'+b.ink+'" stroke-width="3"/>';
+ else if(b.shape==='hex')shape='<path d="M34 7h52l27 53-27 53H34L7 60Z" fill="'+b.base+'" stroke="'+b.ink+'" stroke-width="4"/>';
+ else if(b.shape==='diamond')shape='<path d="M60 5 115 60 60 115 5 60Z" fill="'+b.base+'" stroke="'+b.ink+'" stroke-width="4"/>';
+ else shape='<circle cx="60" cy="60" r="52" fill="'+b.base+'" stroke="'+b.ink+'" stroke-width="4"/>';
+ const glyph=text==='✓'?'<path d="m34 62 17 17 37-42" fill="none" stroke="'+b.ink+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>':
+ '<text x="60" y="68" font-family="Arial" font-size="'+(text.length>6?17:text.length>3?22:29)+'" font-weight="bold" text-anchor="middle" fill="'+b.ink+'">'+esc(text)+'</text>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">'+shape+glyph+'</svg>';
+}
+function renderBadges(){
+ let html='';
+ badges.forEach(b=>{
+  const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(badgeSvg(b));
+  html+='<button type="button" class="tick-card" data-badge="'+b.id+'"><img alt="" src="'+src+'"><span><strong>'+esc(b.name)+'</strong><small>'+esc(b.detail)+'</small></span></button>';
+ });
+ $('#tickGrid').innerHTML=html;
+}
+function addBadge(b,label){
+ const name=label||b.name,src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(badgeSvg(b,label));
+ addLayer(makeLayer('image',{name:name,src:src,x:doc.width*.68,y:doc.height*.14,w:150,h:150}));
+ $('#ticksModal').hidden=true;say(name+' added as a movable layer.');
+}
+$('#ticksAction').addEventListener('click',()=>{$('#ticksModal').hidden=false;renderBadges();});
+$('#tickGrid').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-badge]');if(!b)return;
+ const item=badges.find(x=>x.id===b.dataset.badge);if(item)addBadge(item);
 });
-uiElements.addEventListener('dblclick',event => {
-  const editable=event.target.closest('[contenteditable="true"]');
-  if(editable){editable.focus();showNotice('Text is editable · click outside when finished.');}
+$('#createCustomBadge').addEventListener('click',()=>{
+ const label=$('#customBadgeText').value.trim().toUpperCase();if(!label){say('Enter a badge label first.');return;}
+ addBadge({name:label,base:'#446d9d',ink:'#ffffff',shape:'shield',label:label},label);
 });
-setMode('photo',false);
-renderLayers();
+
+function importImage(file){
+ if(!file)return;
+ if(!file.type.startsWith('image/')){say('Choose an image file.');return;}
+ if(file.size>20*1024*1024){say('Please use an image smaller than 20 MB.');return;}
+ const reader=new FileReader();
+ reader.onerror=()=>say('Could not read that image file.');
+ reader.onload=()=>{
+  const img=new Image();
+  img.onerror=()=>say('That image format could not be opened.');
+  img.onload=()=>{
+   const scale=Math.min(doc.width*.86/img.naturalWidth,doc.height*.86/img.naturalHeight,1);
+   const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+   addLayer(makeLayer('image',{name:file.name||'Imported image',src:reader.result,x:Math.round((doc.width-w)/2),y:Math.round((doc.height-h)/2),w:w,h:h}));
+   say('Image imported as a new layer.');
+  };
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+}
+$('#imageFile').addEventListener('change',ev=>{const f=ev.target.files&&ev.target.files[0];if(f)importImage(f);ev.target.value='';});
+
+function exportPng(){
+ renderCanvas(false);
+ try{downloadBlob(dataUrlBlob(canvas.toDataURL('image/png')),(doc.title||'artora-design').replace(/[^\w-]+/g,'-').toLowerCase()+'.png');say('PNG exported.');}
+ catch(e){say('PNG export failed. Make sure imported images have finished loading.');}
+ renderCanvas(true);
+}
+$('#exportPng').addEventListener('click',exportPng);
+$('#saveProject').addEventListener('click',saveProject);
+$('#openImage').addEventListener('click',()=>$('#imageFile').click());
+$('#openProject').addEventListener('click',()=>$('#projectFile').click());
+$('#projectFile').addEventListener('change',ev=>{
+ const file=ev.target.files&&ev.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const obj=JSON.parse(reader.result),packs=obj.workspaces?obj.workspaces:{[obj.mode||'image']:obj};
+   const mode=obj.active||Object.keys(packs)[0];
+   if(!packs[mode]||!Array.isArray(packs[mode].layers))throw new Error('Invalid project');
+   workspaces=packs;doc=clone(packs[mode]);undoStack=[];redoStack=[];drawAll();setInspector(doc.mode==='image'?'layers':'assets');scheduleSave();say('Artora project opened.');
+  }catch(e){say('That file is not a valid Artora project.');}
+ };
+ reader.onerror=()=>say('Could not read project file.');
+ reader.readAsText(file);ev.target.value='';
+});
+$('#newDocument').addEventListener('click',()=>{
+ if(!confirm('Start a new document? Current work is saved in this browser.'))return;
+ remember();checkpoint();doc=newDocument(doc.mode);zoom=1;drawAll();scheduleSave();say('New document created.');
+});
+$('#undoAction').addEventListener('click',undo);$('#redoAction').addEventListener('click',redo);
+$('#zoomIn').addEventListener('click',()=>{zoom=Math.min(2.5,zoom*1.15);fitCanvas();});
+$('#zoomOut').addEventListener('click',()=>{zoom=Math.max(.35,zoom/1.15);fitCanvas();});
+$('#fitCanvas').addEventListener('click',()=>{zoom=1;fitCanvas();});
+$('#clearSelection').addEventListener('click',()=>{doc.selected=null;renderCanvas();renderProperties();renderLayers();});
+$('#activeColor').addEventListener('input',ev=>activeColor=ev.target.value);
+$('#brushSize').addEventListener('input',ev=>{brushSize=Number(ev.target.value);$('#brushSizeValue').textContent=brushSize+' px';});
+$('#toggleInspector').addEventListener('click',()=>document.body.classList.toggle('mobile-inspector-open'));
+document.addEventListener('pointerdown',ev=>{
+ if(window.innerWidth<900&&document.body.classList.contains('mobile-inspector-open')&&ev.target.closest('.canvas-stage'))document.body.classList.remove('mobile-inspector-open');
+});
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'){$$('.modal-backdrop').forEach(m=>m.hidden=true);document.body.classList.remove('mobile-inspector-open');}
+ if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ev.preventDefault();ev.shiftKey?redo():undo();}
+ if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='y'){ev.preventDefault();redo();}
+ if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='s'){ev.preventDefault();saveProject();}
+ if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='o'){ev.preventDefault();$('#imageFile').click();}
+ if(ev.key==='Delete'&&selectedLayer()&&!selectedLayer().locked&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))deleteSelected();
+});
+function startMode(mode){
+ if(doc.mode===mode)return;remember();
+ doc=workspaces[mode]?clone(workspaces[mode]):newDocument(mode);
+ undoStack=[];redoStack=[];cropRect=null;zoom=1;
+ drawAll();setInspector(mode==='image'?'layers':'assets');scheduleSave();
+ say(mode==='youtube'?'YouTube thumbnail studio ready.':mode==='ui'?'UI design studio ready.':'Image editor ready.');
+}
+$$('.mode-button').forEach(b=>b.addEventListener('click',()=>startMode(b.dataset.mode)));
+
+function initialize(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('artora-data-v3')||'null');
+  if(saved&&saved.workspaces){workspaces=saved.workspaces;const mode=saved.active||'image';doc=workspaces[mode]?clone(workspaces[mode]):newDocument('image');}
+  else{
+   const old=JSON.parse(localStorage.getItem('artora-workspaces-v2')||'null');
+   if(old&&old.workspaces){workspaces=old.workspaces;doc=workspaces[old.activeMode]?clone(workspaces[old.activeMode]):newDocument('image');}
+   else doc=newDocument('image');
+  }
+ }catch(e){doc=newDocument('image');}
+ drawAll();setInspector(doc.mode==='image'?'layers':'assets');
+ setTool('select');$('#stageHint').hidden=doc.layers.length>1;
+ window.addEventListener('resize',fitCanvas);
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitCanvas).observe(stage);
+}
+initialize();
+})();
