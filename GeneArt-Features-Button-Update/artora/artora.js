@@ -2158,7 +2158,7 @@ pointerFinishUpgrade = function(event) {
   if(pointerAction.kind==='extended-shape') {
     event.preventDefault();event.stopImmediatePropagation();
     const layer=pointerAction.layer;pointerAction=null;
-    if(Math.abs(layer.w)<2||Math.abs(layer.h)<2){doc.layers=doc.layers.filter(l=>l.id!==layer.id);doc.selected=null;}
+    const tooSmall=layer.type==='line'?Math.hypot(layer.w,layer.h)<2:(Math.abs(layer.w)<2||Math.abs(layer.h)<2);if(tooSmall){doc.layers=doc.layers.filter(l=>l.id!==layer.id);doc.selected=null;}
     drawAll();scheduleSave();return;
   }
   if(pointerAction.kind==='clone') {
@@ -3209,6 +3209,38 @@ stage.addEventListener('wheel',event=>{
   zoom=event.deltaY<0?Math.min(4,zoom*1.12):Math.max(.25,zoom/1.12);
   fitCanvas();
 },{passive:false});
+
+
+/* Property panel edits are real history steps: record the before-state once per edit. */
+let propertyEditSnapshot=null;
+let propertyEditLabel='Layer properties';
+function beginPropertyEdit(target){
+  if(!target||!target.matches||!target.matches('[data-prop]')||!doc)return;
+  if(propertyEditSnapshot)commitPropertyEdit();
+  propertyEditSnapshot=clone(doc);
+  const labels={x:'Move layer',y:'Move layer',w:'Resize layer',h:'Resize layer',opacity:'Change layer opacity',fill:'Change layer fill',color:'Change layer colour',text:'Edit layer text',fontFamily:'Change font family',fontSize:'Change font size',weight:'Change font weight',fontStyle:'Change font style',blendMode:'Change blend mode',name:'Rename layer'};
+  propertyEditLabel=labels[target.dataset.prop]||'Edit layer properties';
+}
+function commitPropertyEdit(){
+  if(!propertyEditSnapshot)return;
+  const before=propertyEditSnapshot;
+  const label=propertyEditLabel;
+  propertyEditSnapshot=null;
+  if(!doc||JSON.stringify(before)===JSON.stringify(doc))return;
+  undoStack.push(before);
+  if(undoStack.length>60)undoStack.shift();
+  historyLabels.push(label);
+  if(historyLabels.length>undoStack.length)historyLabels=historyLabels.slice(-undoStack.length);
+  redoStack=[];
+  redoLabels=[];
+  renderHistoryPanel();
+}
+props.addEventListener('pointerdown',event=>beginPropertyEdit(event.target.closest('[data-prop]')),true);
+props.addEventListener('focusin',event=>beginPropertyEdit(event.target.closest('[data-prop]')),true);
+props.addEventListener('change',()=>commitPropertyEdit());
+props.addEventListener('focusout',event=>{
+  if(event.target&&event.target.matches&&event.target.matches('[data-prop]'))commitPropertyEdit();
+},true);
 
 syncToolOptions(activeTool);
 syncFullscreenButton();
