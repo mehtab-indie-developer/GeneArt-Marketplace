@@ -442,7 +442,7 @@ layersPanel.addEventListener('click',ev=>{
  const sel=ev.target.closest('[data-select]');if(sel){doc.selected=sel.dataset.select;drawAll();return;}
  const del=ev.target.closest('[data-delete]');if(del){doc.selected=del.dataset.delete;deleteSelected();return;}
  const up=ev.target.closest('[data-up]');if(up){const i=doc.layers.findIndex(a=>a.id===up.dataset.up);if(i>=0&&i<doc.layers.length-1){checkpoint();const row=doc.layers.splice(i,1)[0];doc.layers.splice(i+1,0,row);drawAll();scheduleSave();}return;}
- if(ev.target.id==='addEmptyLayer'){addLayer(makeLayer('path',{name:'Empty paint layer',points:[],color:activeColor,size:brushSize}));say('Empty paint layer added.');}
+ if(ev.target.id==='addEmptyLayer'){addLayer(makeLayer('paint',{name:'Paint layer',x:0,y:0,w:doc.width,h:doc.height,paintWidth:doc.width,paintHeight:doc.height,strokes:[],baseSrc:null,baseRect:null}));say('Empty paint layer added.');}
  if(ev.target.id==='deleteFromLayers')deleteSelected();
 });
 
@@ -2158,7 +2158,7 @@ pointerFinishUpgrade = function(event) {
   if(pointerAction.kind==='extended-shape') {
     event.preventDefault();event.stopImmediatePropagation();
     const layer=pointerAction.layer;pointerAction=null;
-    if(Math.abs(layer.w)<2||Math.abs(layer.h)<2){doc.layers=doc.layers.filter(l=>l.id!==layer.id);doc.selected=null;}
+    const tooSmall=layer.type==='line'?Math.hypot(layer.w,layer.h)<2:(Math.abs(layer.w)<2||Math.abs(layer.h)<2);if(tooSmall){doc.layers=doc.layers.filter(l=>l.id!==layer.id);doc.selected=null;}
     drawAll();scheduleSave();return;
   }
   if(pointerAction.kind==='clone') {
@@ -2279,7 +2279,7 @@ function runStudioCommand(command) {
   if(command==='flip-h'){rotateSelectedImage('h');return;}
   if(command==='flip-v'){rotateSelectedImage('v');return;}
   if(command==='canvas-size'){setInspector('properties');say('Set document width and height in Properties.');return;}
-  if(command==='new-layer'){addLayer(makeLayer('path',{name:'New paint layer',points:[],color:activeColor,size:brushSize}));return;}
+  if(command==='new-layer'){addLayer(makeLayer('paint',{name:'Paint layer',x:0,y:0,w:doc.width,h:doc.height,paintWidth:doc.width,paintHeight:doc.height,strokes:[],baseSrc:null,baseRect:null}));return;}
   if(command==='duplicate'){const layer=selectedLayer();if(!layer){say('Select a layer first.');return;}const copy=clone(layer);copy.id='layer-'+nextId++;copy.name=layer.name+' copy';copy.x=(layer.x||0)+18;copy.y=(layer.y||0)+18;addLayer(copy);return;}
   if(command==='delete'){deleteSelected();return;}
   if(command==='flatten'){flattenDocument();return;}
@@ -3209,6 +3209,270 @@ stage.addEventListener('wheel',event=>{
   zoom=event.deltaY<0?Math.min(4,zoom*1.12):Math.max(.25,zoom/1.12);
   fitCanvas();
 },{passive:false});
+
+
+/* Property panel edits are real history steps: record the before-state once per edit. */
+let propertyEditSnapshot=null;
+let propertyEditLabel='Layer properties';
+function beginPropertyEdit(target){
+  if(!target||!target.matches||!target.matches('[data-prop]')||!doc)return;
+  if(propertyEditSnapshot)commitPropertyEdit();
+  propertyEditSnapshot=clone(doc);
+  const labels={x:'Move layer',y:'Move layer',w:'Resize layer',h:'Resize layer',opacity:'Change layer opacity',fill:'Change layer fill',color:'Change layer colour',text:'Edit layer text',fontFamily:'Change font family',fontSize:'Change font size',weight:'Change font weight',fontStyle:'Change font style',blendMode:'Change blend mode',name:'Rename layer'};
+  propertyEditLabel=labels[target.dataset.prop]||'Edit layer properties';
+}
+function commitPropertyEdit(){
+  if(!propertyEditSnapshot)return;
+  const before=propertyEditSnapshot;
+  const label=propertyEditLabel;
+  propertyEditSnapshot=null;
+  if(!doc||JSON.stringify(before)===JSON.stringify(doc))return;
+  undoStack.push(before);
+  if(undoStack.length>60)undoStack.shift();
+  historyLabels.push(label);
+  if(historyLabels.length>undoStack.length)historyLabels=historyLabels.slice(-undoStack.length);
+  redoStack=[];
+  redoLabels=[];
+  renderHistoryPanel();
+}
+props.addEventListener('pointerdown',event=>beginPropertyEdit(event.target.closest('[data-prop]')),true);
+props.addEventListener('focusin',event=>beginPropertyEdit(event.target.closest('[data-prop]')),true);
+props.addEventListener('change',()=>commitPropertyEdit());
+props.addEventListener('focusout',event=>{
+  if(event.target&&event.target.matches&&event.target.matches('[data-prop]'))commitPropertyEdit();
+},true);
+
+
+/* Raster-style paint layers: multiple strokes per layer and layer-local erasing. */
+const paintLayerCache = new WeakMap();
+
+function paintStrokeSegment(ctx2, stroke, startIndex) {
+  const points=Array.isArray(stroke.points)?stroke.points:[];
+  if(!points.length)return;
+  ctx2.save();
+  ctx2.globalCompositeOperation=stroke.erase?'destination-out':'source-over';
+  ctx2.globalAlpha=Math.max(0,Math.min(1,Number(stroke.opacity==null?1:stroke.opacity)));
+  ctx2.strokeStyle=stroke.color||'#111111';
+  ctx2.fillStyle=stroke.color||'#111111';
+  ctx2.lineCap='round';
+  ctx2.lineJoin='round';
+  const size=Math.max(.5,Number(stroke.size)||1);
+  const hardness=Math.max(0,Math.min(100,Number(stroke.hardness==null?100:stroke.hardness)));
+  const blur=Math.max(0,(100-hardness)/100*size*.18);
+  ctx2.filter=blur>0?'blur('+blur+'px)':'none';
+  if(points.length===1&&startIndex===0){
+    const p=points[0];
+    const pressure=stroke.pressureAware?(.2+.8*(Number(p.pressure)||1)):1;
+    ctx2.beginPath();
+    ctx2.arc(p.x,p.y,Math.max(.5,size*pressure/2),0,Math.PI*2);
+    ctx2.fill();
+  }else{
+    const first=Math.max(1,startIndex||1);
+    for(let i=first;i<points.length;i++){
+      const a=points[i-1],b=points[i];
+      const pressure=stroke.pressureAware?(.2+.8*(Number(b.pressure)||1)):1;
+      ctx2.lineWidth=size*pressure;
+      ctx2.beginPath();ctx2.moveTo(a.x,a.y);ctx2.lineTo(b.x,b.y);ctx2.stroke();
+    }
+  }
+  ctx2.restore();
+}
+
+function getPaintLayerBitmap(layer) {
+  const width=Math.max(1,Math.round(Number(layer.paintWidth)||doc.width));
+  const height=Math.max(1,Math.round(Number(layer.paintHeight)||doc.height));
+  const strokes=Array.isArray(layer.strokes)?layer.strokes:[];
+  const imageRecord=layer.baseSrc?loadImage(layer.baseSrc):null;
+  const baseReady=!imageRecord||imageRecord.ready;
+  let cache=paintLayerCache.get(layer);
+  let rebuild=!cache||cache.width!==width||cache.height!==height||cache.baseSrc!==(layer.baseSrc||null)||
+    (cache.basePending&&baseReady)||cache.strokeCount>strokes.length;
+  if(!rebuild&&cache){
+    for(let i=0;i<Math.min(cache.strokeCount,strokes.length);i++){
+      const current=(strokes[i].points||[]).length;
+      if((cache.pointCounts[i]||0)>current){rebuild=true;break;}
+    }
+  }
+  if(rebuild){
+    const bitmap=document.createElement('canvas');
+    bitmap.width=width;bitmap.height=height;
+    const bitmapContext=bitmap.getContext('2d');
+    if(imageRecord&&imageRecord.ready){
+      const rect=layer.baseRect||{x:0,y:0,w:width,h:height};
+      bitmapContext.drawImage(imageRecord.img,rect.x||0,rect.y||0,rect.w||width,rect.h||height);
+    }
+    cache={bitmap,context:bitmapContext,width,height,baseSrc:layer.baseSrc||null,basePending:!!layer.baseSrc&&!baseReady,strokeCount:0,pointCounts:[]};
+    paintLayerCache.set(layer,cache);
+  }
+  for(let i=cache.strokeCount;i<strokes.length;i++){
+    paintStrokeSegment(cache.context,strokes[i],0);
+    cache.pointCounts[i]=(strokes[i].points||[]).length;
+  }
+  for(let i=0;i<cache.strokeCount;i++){
+    const previous=cache.pointCounts[i]||0;
+    const current=(strokes[i].points||[]).length;
+    if(current>previous){
+      paintStrokeSegment(cache.context,strokes[i],Math.max(1,previous));
+      cache.pointCounts[i]=current;
+    }
+  }
+  cache.strokeCount=strokes.length;
+  return cache.bitmap;
+}
+
+const drawLayerBeforePaintEngine=drawLayer;
+drawLayer=function(layer){
+  if(!layer||layer.type!=='paint')return drawLayerBeforePaintEngine(layer);
+  if(!layer.visible)return;
+  const bitmap=getPaintLayerBitmap(layer);
+  ctx.save();
+  ctx.globalCompositeOperation=layer.blendMode||'source-over';
+  ctx.globalAlpha=Math.max(0,Math.min(1,Number(layer.opacity==null?1:layer.opacity)));
+  ctx.drawImage(bitmap,layer.x||0,layer.y||0,layer.w||doc.width,layer.h||doc.height);
+  ctx.restore();
+};
+
+const getBoundsBeforePaintEngine=getBounds;
+getBounds=function(layer){
+  if(!layer||layer.type!=='paint')return getBoundsBeforePaintEngine(layer);
+  const width=Math.max(1,Number(layer.paintWidth)||doc.width);
+  const height=Math.max(1,Number(layer.paintHeight)||doc.height);
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  const include=(x,y)=>{minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);};
+  const base=layer.baseRect;
+  if(layer.baseSrc&&base){
+    include(base.x||0,base.y||0);
+    include((base.x||0)+(base.w||width),(base.y||0)+(base.h||height));
+  }
+  (layer.strokes||[]).forEach(stroke=>{
+    const pad=Math.max(1,(Number(stroke.size)||1)/2);
+    (stroke.points||[]).forEach(point=>{include(point.x-pad,point.y-pad);include(point.x+pad,point.y+pad);});
+  });
+  if(!Number.isFinite(minX))return {x:layer.x||0,y:layer.y||0,w:1,h:1};
+  const sx=(layer.w||doc.width)/width,sy=(layer.h||doc.height)/height;
+  return {x:(layer.x||0)+minX*sx,y:(layer.y||0)+minY*sy,w:Math.max(1,(maxX-minX)*sx),h:Math.max(1,(maxY-minY)*sy)};
+};
+
+const selectedImageLayerBeforePaintEngine=selectedImageLayer;
+selectedImageLayer=function(){
+  const selected=selectedLayer();
+  if(selected&&selected.type==='paint'&&!selected.locked){
+    const bitmap=getPaintLayerBitmap(selected);
+    checkpoint('Rasterise paint layer');
+    const oldBase=selected.baseSrc;
+    selected.type='image';
+    selected.src=bitmap.toDataURL('image/png');
+    delete selected.baseSrc;delete selected.baseRect;delete selected.strokes;
+    delete selected.paintWidth;delete selected.paintHeight;
+    paintLayerCache.delete(selected);
+    if(oldBase)imageCache.delete(oldBase);
+    drawAll();scheduleSave();
+    return selected;
+  }
+  return selectedImageLayerBeforePaintEngine();
+};
+
+const restoreBeforePaintEngine=restore;
+restore=function(snapshot){
+  paintLayerCache.delete(doc&&doc.layers?doc.layers.find(layer=>layer.type==='paint'):null);
+  return restoreBeforePaintEngine(snapshot);
+};
+
+function beginPaintLayerStroke(event,point) {
+  let layer=selectedLayer();
+  checkpoint(activeTool==='eraser'?'Erase paint layer':activeTool==='pencil'?'Pencil stroke':'Brush stroke');
+  if(layer&&layer.type==='image'&&!layer.locked&&layer.visible!==false){
+    const oldSrc=layer.src;
+    const rect={x:layer.x||0,y:layer.y||0,w:layer.w||doc.width,h:layer.h||doc.height};
+    layer.type='paint';
+    layer.baseSrc=oldSrc;
+    layer.baseRect=rect;
+    layer.paintWidth=doc.width;
+    layer.paintHeight=doc.height;
+    layer.strokes=[];
+    layer.x=0;layer.y=0;layer.w=doc.width;layer.h=doc.height;
+    delete layer.src;
+    paintLayerCache.delete(layer);
+    imageCache.delete(oldSrc);
+  }else if(!layer||layer.type!=='paint'||layer.locked||layer.visible===false){
+    layer=makeLayer('paint',{name:'Paint layer',x:0,y:0,w:doc.width,h:doc.height,paintWidth:doc.width,paintHeight:doc.height,strokes:[],baseSrc:null,baseRect:null});
+    doc.layers.push(layer);doc.selected=layer.id;
+  }
+  if(!Array.isArray(layer.strokes))layer.strokes=[];
+  if(!layer.paintWidth)layer.paintWidth=doc.width;
+  if(!layer.paintHeight)layer.paintHeight=doc.height;
+  const width=Math.max(1,Number(layer.paintWidth)||doc.width),height=Math.max(1,Number(layer.paintHeight)||doc.height);
+  const localPoint={
+    x:(point.x-(layer.x||0))*width/Math.max(1,layer.w||doc.width),
+    y:(point.y-(layer.y||0))*height/Math.max(1,layer.h||doc.height)
+  };
+  const pressure=event.pointerType==='pen'&&event.pressure>0?event.pressure:1;
+  const isErase=activeTool==='eraser',isPencil=activeTool==='pencil';
+  const preset=brushPreset;
+  const size=isErase?eraserSize:isPencil?1:preset==='pencil'?1:brushSize;
+  const stroke={
+    points:[Object.assign({},localPoint,{pressure})],
+    color:activeColor,
+    size:size,
+    opacity:isErase?brushOpacity:(preset==='marker'?Math.min(brushOpacity,.58):brushOpacity),
+    hardness:preset==='soft'?Math.min(brushHardness,48):brushHardness,
+    pressureAware:isPencil||event.pointerType==='pen',
+    erase:isErase
+  };
+  layer.strokes.push(stroke);
+  pointerAction={kind:'paint-layer',layer,stroke};
+  $('#stageHint').hidden=true;
+  renderCanvas(false);renderProperties();renderLayers();
+}
+
+const restoreForPaintPointer=pointerDownUpgrade;
+const restoreForPaintMove=pointerMoveUpgrade;
+const restoreForPaintFinish=pointerFinishUpgrade;
+canvas.removeEventListener('pointerdown',restoreForPaintPointer,true);
+canvas.removeEventListener('pointermove',restoreForPaintMove,true);
+canvas.removeEventListener('pointerup',restoreForPaintFinish,true);
+canvas.removeEventListener('pointercancel',restoreForPaintFinish,true);
+pointerDownUpgrade=function(event){
+  const panGesture=event.target===canvas&&(event.button===1||(event.button===0&&spacePanHeld));
+  if(panGesture){restoreForPaintPointer(event);return;}
+  if(event.target===canvas&&['brush','eraser','pencil'].includes(activeTool)){
+    if(event.pointerType==='mouse'&&event.button!==0)return;
+    event.preventDefault();event.stopImmediatePropagation();
+    if(canvas.setPointerCapture)canvas.setPointerCapture(event.pointerId);
+    beginPaintLayerStroke(event,pointFromEvent(event));
+    return;
+  }
+  restoreForPaintPointer(event);
+};
+pointerMoveUpgrade=function(event){
+  if(pointerAction&&pointerAction.kind==='paint-layer'){
+    event.preventDefault();event.stopImmediatePropagation();
+    const point=pointFromEvent(event);
+    const layer=pointerAction.layer,stroke=pointerAction.stroke;
+    const width=Math.max(1,Number(layer.paintWidth)||doc.width),height=Math.max(1,Number(layer.paintHeight)||doc.height);
+    stroke.points.push({
+      x:(point.x-(layer.x||0))*width/Math.max(1,layer.w||doc.width),
+      y:(point.y-(layer.y||0))*height/Math.max(1,layer.h||doc.height),
+      pressure:event.pointerType==='pen'&&event.pressure>0?event.pressure:1
+    });
+    updateBrushCursor(event);renderCanvas(false);return;
+  }
+  restoreForPaintMove(event);
+};
+pointerFinishUpgrade=function(event){
+  if(pointerAction&&pointerAction.kind==='paint-layer'){
+    event.preventDefault();event.stopImmediatePropagation();
+    pointerAction=null;drawAll();scheduleSave();
+    if(event.pointerType!=='mouse'&&brushCursor)brushCursor.style.display='none';
+    say(activeTool==='eraser'?'Layer pixels erased.':'Stroke added to the active paint layer.');
+    return;
+  }
+  restoreForPaintFinish(event);
+};
+canvas.addEventListener('pointerdown',pointerDownUpgrade,true);
+canvas.addEventListener('pointermove',pointerMoveUpgrade,true);
+canvas.addEventListener('pointerup',pointerFinishUpgrade,true);
+canvas.addEventListener('pointercancel',pointerFinishUpgrade,true);
 
 syncToolOptions(activeTool);
 syncFullscreenButton();
