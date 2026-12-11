@@ -184,6 +184,56 @@ const ASSETS = [
     platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }],
     license: 'Demo listing — license not yet assigned', tags: ['game', 'indie', 'starter', 'app'], featured: false, date: '2026-10-29', downloads: []
   },
+
+  {
+    id: 'app-artora', name: 'Artora', category: 'Apps & Games', type: 'app', price: 'Free',
+    image: 'assets/features/cards/artora.svg',
+    description: 'A GeneArt image-editing workspace preview. This listing demonstrates how application information, screenshots, supported platforms, requirements and download files will be presented once supplied.',
+    format: 'Application preview',
+    license: '',
+    creatorName: '',
+    platforms: [],
+    tags: ['image editor', 'art', 'creative tools'],
+    downloads: [],
+    featured: false, date: '2026-12-11'
+  },
+  {
+    id: 'app-converthub', name: 'ConvertHub', category: 'Apps & Games', type: 'app', price: 'Free',
+    image: 'assets/features/cards/converthub.webp',
+    description: 'A GeneArt file-conversion workspace preview. Final supported formats, system requirements, version details and download files can be added to this listing.',
+    format: 'Application preview',
+    license: '',
+    creatorName: '',
+    platforms: [],
+    tags: ['file conversion', 'productivity', 'tools'],
+    downloads: [],
+    featured: false, date: '2026-12-11'
+  },
+  {
+    id: 'app-vtuber-kit', name: 'VTuber Kit', category: 'Apps & Games', type: 'app', price: 'Free',
+    image: 'assets/features/cards/vtuber-kit.webp',
+    description: 'A VTuber creation and streaming resource listing preview. Add the verified features, supported operating systems, version, screenshots and download files when ready.',
+    format: 'Application preview',
+    license: '',
+    creatorName: '',
+    platforms: [],
+    tags: ['VTuber', 'avatar', 'streaming'],
+    downloads: [],
+    featured: false, date: '2026-12-11'
+  },
+  {
+    id: 'app-vibeedit', name: 'VibeEdit', category: 'Apps & Games', type: 'app', price: 'Free',
+    image: 'assets/features/cards/vibeedit.webp',
+    description: 'A GeneArt video-editing application listing preview. Add confirmed editing features, system requirements, release information, screenshots and the direct download when supplied.',
+    format: 'Application preview',
+    license: '',
+    creatorName: '',
+    platforms: [],
+    tags: ['video editor', 'creative tools', 'video'],
+    downloads: [],
+    featured: false, date: '2026-12-11'
+  },
+
   ,
   ,
   ,
@@ -795,7 +845,7 @@ function openModal(content) {
   const panel = $('.modal-panel');
   if (!backdrop || !contentHost || !panel) return;
   lastFocusedElement = document.activeElement;
-  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel');
+  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel','ga-app-store-modal-panel');
   contentHost.innerHTML = content;
   panel.scrollTop = 0;
   contentHost.scrollTop = 0;
@@ -827,7 +877,7 @@ function restoreHomeScroll() {
   html.style.height = '';
   html.style.touchAction = '';
   if (panel) {
-    panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel');
+    panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel','ga-app-store-modal-panel');
     panel.style.removeProperty('position');
     panel.style.removeProperty('overflow');
     panel.style.removeProperty('max-height');
@@ -857,7 +907,7 @@ function closeModal() {
   });
   const panel = $('.modal-panel');
   if (panel) {
-    panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel', 'ga-vrm-modal-panel');
+    panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel', 'ga-vrm-modal-panel','ga-app-store-modal-panel');
     panel.removeAttribute('style');
   }
   const contentHost = $('#modalContent');
@@ -1333,7 +1383,7 @@ function showVRMAsset(asset) {
   );
 
   const panel = $('.modal-panel');
-  if (panel) panel.classList.add('ga-vrm-modal-panel');
+  if (panel) panel.classList.add('ga-vrm-modal-panel','ga-app-store-modal-panel');
   bindAssetOpeners($('#modalContent'));
 
   const page = $('.ga-vrm-detail-page');
@@ -2008,7 +2058,7 @@ function showAudioAsset(asset) {
   );
 
   const panel = $('.modal-panel');
-  if (panel) panel.classList.add('audio-viewer-panel');
+  if (panel) panel.classList.add('audio-viewer-panel','ga-app-store-modal-panel');
   bindAssetOpeners($('#modalContent'));
   const page = $('.audio-detail-page');
   if (!page) return;
@@ -2034,12 +2084,125 @@ function showAudioAsset(asset) {
   });
 }
 
+function showAppGameAsset(asset) {
+  const saved = state.saved.includes(asset.id);
+  const clean = value => {
+    const text = String(value ?? '').trim();
+    return !text || /^(not supplied|not specified|unknown|n\/a|none)$/i.test(text) ? '' : text;
+  };
+  const optional = value => clean(value) ? escapeHTML(clean(value)) : '';
+  const infoRows = [
+    ['App version', asset.appVersion || asset.version],
+    ['Developer', asset.developer || asset.creatorName || asset.creator || asset.author],
+    ['Category', asset.category],
+    ['File format', asset.format],
+    ['File size', asset.fileSize],
+    ['Updated', asset.updatedDate],
+    ['Added to GeneArt', asset.date],
+    ['Content rating', asset.contentRating],
+    ['License', asset.license],
+    ['Supported systems', asset.systems],
+    ['Compatibility', asset.compatibility]
+  ].filter(([, value]) => clean(value));
+
+  const platforms = Array.isArray(asset.platforms) ? asset.platforms.filter(p => p && clean(p.name)) : [];
+  const platformMarkupForStore = platforms.map(platformMarkup).join('');
+  const tags = (Array.isArray(asset.tags) ? asset.tags : []).filter(Boolean)
+    .map(tag => '<span class="ga-store-tag">#' + escapeHTML(tag) + '</span>').join('');
+  const screenshots = (Array.isArray(asset.screenshots) ? asset.screenshots : [])
+    .concat(Array.isArray(asset.previewImages) ? asset.previewImages : []).filter(Boolean).slice(0, 12);
+  const screenshotsMarkup = screenshots.length
+    ? '<section class="ga-store-section"><div class="ga-store-section-heading"><span>SCREENSHOTS & PREVIEWS</span><small>' + screenshots.length + ' IMAGES</small></div><div class="ga-store-screenshots">' +
+      screenshots.map((src, index) => '<figure><img src="' + escapeHTML(src) + '" alt="' + escapeHTML(asset.name) + ' screenshot ' + (index + 1) + '" loading="lazy" decoding="async"></figure>').join('') +
+      '</div></section>'
+    : '';
+
+  const downloads = (Array.isArray(asset.downloads) ? asset.downloads : [])
+    .map(item => ({ ...item, safeUrl: safeDownloadURL(item && item.url) }))
+    .filter(item => item.safeUrl);
+  const downloadMarkupForStore = downloads.length
+    ? '<div class="ga-store-download-options">' + downloads.map(item =>
+        '<a class="ga-store-download-link" href="' + escapeHTML(item.safeUrl) + '" rel="noopener">' +
+          '<span><strong>' + escapeHTML(item.label || item.format || 'Download') + '</strong><small>' + escapeHTML(item.platform || item.format || 'File') + '</small></span><b>↓</b>' +
+        '</a>'
+      ).join('') + '</div>'
+    : '<div class="ga-store-download-empty"><span class="ga-store-download-icon">↓</span><span><strong>Download not added yet</strong><small>The download section will activate when a verified file link is provided.</small></span></div>';
+
+  const rating = Number(asset.rating);
+  const ratingMarkup = Number.isFinite(rating) && rating > 0
+    ? '<span class="ga-store-rating">' + rating.toFixed(1) + ' ★</span>'
+    : '';
+  const summaryBits = [];
+  if (ratingMarkup) summaryBits.push(ratingMarkup);
+  if (clean(asset.downloadCount)) summaryBits.push('<span>' + escapeHTML(asset.downloadCount) + ' downloads</span>');
+  if (clean(asset.fileSize)) summaryBits.push('<span>' + escapeHTML(asset.fileSize) + '</span>');
+  const requirements = Array.isArray(asset.systemRequirements)
+    ? asset.systemRequirements.filter(Boolean)
+    : (Array.isArray(asset.requirements) ? asset.requirements.filter(Boolean) : []);
+  const requirementsMarkup = requirements.length
+    ? '<section class="ga-store-section"><div class="ga-store-section-heading"><span>SYSTEM REQUIREMENTS</span><small>BEFORE INSTALLATION</small></div><ul class="ga-store-requirements">' +
+      requirements.map(value => '<li>' + escapeHTML(value) + '</li>').join('') +
+      '</ul></section>'
+    : '';
+  const whatsNew = clean(asset.releaseNotes || asset.whatsNew)
+    ? '<section class="ga-store-section"><div class="ga-store-section-heading"><span>WHAT’S NEW</span><small>' + (optional(asset.appVersion || asset.version) || 'RELEASE NOTES') + '</small></div><p class="ga-store-body-copy">' + escapeHTML(asset.releaseNotes || asset.whatsNew) + '</p></section>'
+    : '';
+  const privacy = clean(asset.privacyPolicyUrl)
+    ? '<a class="ga-store-privacy-link" href="' + escapeHTML(asset.privacyPolicyUrl) + '" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a>'
+    : '';
+
+  openModal(
+    '<div class="ga-app-store-page">' +
+      '<div class="ga-store-topbar"><span>GENEART <i>/</i> APP MARKET</span><span>APPS & GAMES</span></div>' +
+      '<section class="ga-store-hero">' +
+        '<div class="ga-store-app-icon"><img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' icon" onerror="this.style.opacity=.15" decoding="async"></div>' +
+        '<div class="ga-store-hero-copy">' +
+          '<div class="ga-store-kicker">GENEART APPLICATION LISTING</div>' +
+          '<h1 id="modalTitle">' + escapeHTML(asset.name) + '</h1>' +
+          (clean(asset.developer || asset.creatorName || asset.creator || asset.author) ? '<div class="ga-store-developer">' + escapeHTML(asset.developer || asset.creatorName || asset.creator || asset.author) + '</div>' : '') +
+          '<div class="ga-store-category-line">' + escapeHTML((asset.subcategories || []).filter(Boolean).join(' · ') || asset.category) + '</div>' +
+          (summaryBits.length ? '<div class="ga-store-quick-meta">' + summaryBits.join('') + '</div>' : '') +
+          '<div class="ga-store-action-row">' +
+            (downloads.length ? '<span class="ga-store-availability">DOWNLOAD AVAILABLE</span>' : '<span class="ga-store-availability is-pending">DOWNLOAD NOT ADDED</span>') +
+            '<button class="ga-store-save-button" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button>' +
+            '<span class="ga-store-free-label">' + escapeHTML(clean(asset.price) || 'Free') + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+      '<div class="ga-store-content">' +
+        '<div class="ga-store-main-column">' +
+          (clean(asset.description) ? '<section class="ga-store-section ga-store-about"><div class="ga-store-section-heading"><span>ABOUT THIS APP / GAME</span><small>OVERVIEW</small></div><p class="ga-store-body-copy">' + escapeHTML(asset.description) + '</p></section>' : '') +
+          screenshotsMarkup +
+          '<section class="ga-store-section"><div class="ga-store-section-heading"><span>DOWNLOAD</span><small>AVAILABLE FILES</small></div>' + downloadMarkupForStore + '</section>' +
+          whatsNew +
+          requirementsMarkup +
+          (platforms.length ? '<section class="ga-store-section"><div class="ga-store-section-heading"><span>SUPPORTED PLATFORMS</span><small>COMPATIBILITY</small></div><div class="ga-store-platforms">' + platformMarkupForStore + '</div></section>' : '') +
+          (tags ? '<section class="ga-store-section"><div class="ga-store-section-heading"><span>DISCOVER MORE</span><small>TOPICS</small></div><div class="ga-store-tags">' + tags + '</div></section>' : '') +
+          (privacy ? '<section class="ga-store-section"><div class="ga-store-section-heading"><span>PRIVACY</span></div>' + privacy + '</section>' : '') +
+        '</div>' +
+        '<aside class="ga-store-side-column">' +
+          '<section class="ga-store-section"><div class="ga-store-section-heading"><span>APP INFORMATION</span><small>DETAILS</small></div><div class="ga-store-info-list">' +
+            infoRows.map(([label, value]) => '<div class="ga-store-info-row"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(value) + '</strong></div>').join('') +
+          '</div></section>' +
+        '</aside>' +
+      '</div>' +
+      relatedItemsMarkup(asset) +
+      '<footer class="ga-store-footer"><span>GENEART / APPS & GAMES</span><span>EXPLORE · SAVE · DOWNLOAD</span></footer>' +
+    '</div>'
+  );
+
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.add('ga-app-store-modal-panel');
+  bindAssetOpeners($('#modalContent'));
+}
+
 function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
   if (asset.category === 'Textures & Materials') { showMaterialAsset(asset); return; }
   if (asset.category === 'VRoid / VRM') { showVRMAsset(asset); return; }
   if (asset.category === '3D Models' && (asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz')) { show3DModelAsset(asset); return; }
+  if (asset.category === 'Apps & Games') { showAppGameAsset(asset); return; }
   if (asset.category === 'Audio') { showAudioAsset(asset); return; }
   const saved = state.saved.includes(asset.id);
   const platforms = asset.platforms.map(platformMarkup).join('');
@@ -2800,7 +2963,7 @@ function resetHomeAfterReturn() {
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
   }
-  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel');
+  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel','ga-app-store-modal-panel');
   const contentHost = $('#modalContent');
   if (contentHost) contentHost.replaceChildren();
   const aboutOverlay = $('#aboutOverlay');
@@ -2836,7 +2999,7 @@ window.addEventListener('pageshow', event => {
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
   }
-  if (panel) panel.classList.remove('features-modal-panel', 'audio-viewer-panel');
+  if (panel) panel.classList.remove('features-modal-panel', 'audio-viewer-panel','ga-app-store-modal-panel');
   const contentHost = $('#modalContent');
   if (contentHost) contentHost.replaceChildren();
   document.body.classList.remove('modal-open');
