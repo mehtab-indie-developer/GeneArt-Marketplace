@@ -15,7 +15,7 @@
  <nav class="main-menus" aria-label="Editor menus">
   <button>File</button><button>Edit</button><button>Image</button><button>Layer</button><button>Type</button><button>Select</button><button>Filter</button><button>View</button><button>Window</button><button>Help</button>
  </nav>
- <div class="top-actions"><span class="sync-state"><i></i> Workspace preview</span><button class="templates-btn" id="openTemplates" type="button">Templates</button><button class="top-icon" title="Search">⌕</button><button class="top-icon" title="Settings">⚙</button><button class="share-btn">Share</button><button class="export-btn" disabled>Export <span>⌄</span></button></div>
+ <div class="top-actions"><span class="sync-state"><i></i> Workspace preview</span><div class="mode-switcher" role="group" aria-label="Choose editor mode"><button class="active" type="button" data-mode-button="photo">Image</button><button type="button" data-mode-button="ui">UI Design</button></div><button class="templates-btn" id="openTemplates" type="button">Templates</button><button class="top-icon" title="Search">⌕</button><button class="top-icon" title="Settings">⚙</button><button class="share-btn">Share</button><button class="export-btn" disabled>Export <span>⌄</span></button></div>
 </header>
 
 <div class="document-tabs">
@@ -67,13 +67,13 @@
   <div class="canvas-viewport" id="canvasViewport">
    <div class="canvas-ruler ruler-top"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000 px</span></div>
    <div class="canvas-ruler ruler-left"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000</span><span>1100</span><span>1200 px</span></div>
-   <div class="artboard" id="artboard"><img src="../assets/features/screenshots/artora-canvas.svg" alt="Artora sample editorial portrait canvas"><div class="artboard-tag">PORTRAIT STUDY · 01</div></div>
+   <div class="artboard" id="artboard"><img src="../assets/features/screenshots/artora-canvas.svg" alt="Artora sample editorial portrait canvas"><div class="artboard-tag">PORTRAIT STUDY · 01</div><div class="ui-elements" id="uiElements" aria-label="UI design elements"></div></div>
   </div>
   <div class="canvas-status"><span>100% <i>·</i> 1080 × 1350 px <i>·</i> RGB / 8-bit</span><span>ARTORA / DESIGN PREVIEW</span></div>
  </main>
 
  <aside class="right-dock">
-  <div class="dock-tabs"><button class="dock-tab active" data-panel="Layers">Layers</button><button class="dock-tab" data-panel="Channels">Channels</button><button class="dock-tab" data-panel="Paths">Paths</button></div>
+  <div class="dock-tabs"><button class="dock-tab active" data-panel="Layers">Layers</button><button class="dock-tab" data-panel="Components">Components</button><button class="dock-tab" data-panel="Channels">Channels</button><button class="dock-tab" data-panel="Paths">Paths</button></div>
   <section class="dock-panel">
    <div class="panel-heading"><strong>Properties</strong><button>⋯</button></div>
    <div class="property-tabs"><span class="active">Transform</span><span>Align</span><span>Appearance</span></div>
@@ -115,7 +115,7 @@
     <button data-template-filter="Social">Social</button>
     <button data-template-filter="Video">Video</button>
     <button data-template-filter="Print">Print</button>
-    <button data-template-filter="Marketing">Marketing</button>
+    <button data-template-filter="Marketing">Marketing</button><button data-template-filter="UI / UX">UI / UX</button>
    </div>
   </div>
   <div class="template-grid" id="templateGrid"></div>
