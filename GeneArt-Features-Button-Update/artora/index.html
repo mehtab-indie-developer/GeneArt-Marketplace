@@ -15,7 +15,7 @@
  <nav class="main-menus" aria-label="Editor menus">
   <button>File</button><button>Edit</button><button>Image</button><button>Layer</button><button>Type</button><button>Select</button><button>Filter</button><button>View</button><button>Window</button><button>Help</button>
  </nav>
- <div class="top-actions"><span class="sync-state"><i></i> Workspace preview</span><button class="top-icon" title="Search">⌕</button><button class="top-icon" title="Settings">⚙</button><button class="share-btn">Share</button><button class="export-btn" disabled>Export <span>⌄</span></button></div>
+ <div class="top-actions"><span class="sync-state"><i></i> Workspace preview</span><button class="templates-btn" id="openTemplates" type="button">Templates</button><button class="top-icon" title="Search">⌕</button><button class="top-icon" title="Settings">⚙</button><button class="share-btn">Share</button><button class="export-btn" disabled>Export <span>⌄</span></button></div>
 </header>
 
 <div class="document-tabs">
@@ -62,7 +62,7 @@
  <main class="canvas-area">
   <div class="canvas-toolbar">
    <div class="canvas-breadcrumb"><span>DOCUMENT</span><b> / </b><strong>Portrait Study 01</strong><em>Unsaved preview</em></div>
-   <div class="canvas-controls"><button id="zoomOut" title="Zoom out">−</button><span id="zoomValue">68%</span><button id="zoomIn" title="Zoom in">＋</button><span class="vline"></span><button id="fitCanvas">Fit</button><button title="Center canvas">◎</button></div>
+   <div class="canvas-controls"><button id="zoomOut" title="Zoom out">−</button><span id="zoomValue">68%</span><button id="zoomIn" title="Zoom in">＋</button><span class="vline"></span><button id="fitCanvas">Fit</button><button id="canvasTemplates" title="Browse free templates">▦</button><button title="Center canvas">◎</button></div>
   </div>
   <div class="canvas-viewport" id="canvasViewport">
    <div class="canvas-ruler ruler-top"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000 px</span></div>
@@ -102,6 +102,26 @@
  </aside>
 </div>
 <div class="preview-notice" id="previewNotice">Artora workspace design preview · editing tools will be connected in the next stage.</div>
+<div class="template-overlay" id="templateOverlay" hidden>
+ <section class="template-dialog" role="dialog" aria-modal="true" aria-labelledby="templateTitle">
+  <header class="template-header">
+   <div><span class="template-kicker">ARTORA / TEMPLATE LIBRARY</span><h2 id="templateTitle">Start with a template</h2><p>Original, free starter layouts made for Artora. Choose one to preview it on your canvas.</p></div>
+   <button class="template-close" id="closeTemplates" type="button" aria-label="Close templates">×</button>
+  </header>
+  <div class="template-controls">
+   <label class="template-search">⌕ <input id="templateSearch" type="search" placeholder="Search templates..."></label>
+   <div class="template-filters" role="group" aria-label="Filter templates">
+    <button class="active" data-template-filter="All">All</button>
+    <button data-template-filter="Social">Social</button>
+    <button data-template-filter="Video">Video</button>
+    <button data-template-filter="Print">Print</button>
+    <button data-template-filter="Marketing">Marketing</button>
+   </div>
+  </div>
+  <div class="template-grid" id="templateGrid"></div>
+  <footer class="template-footer"><span><i></i> FREE STARTER TEMPLATES</span><span>ORIGINAL GENEART DESIGNS · PERSONAL & CREATIVE USE</span></footer>
+ </section>
+</div>
 </div>
 <script src="artora.js?v=20261211-01"></script>
 </body></html>
