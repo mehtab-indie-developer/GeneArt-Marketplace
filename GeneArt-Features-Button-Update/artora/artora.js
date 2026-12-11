@@ -1981,6 +1981,7 @@ $('#bgBrushReset').addEventListener('click',async()=>{
   try{await rebuildCutoutFromManualMask();say('Manual edge brush reset to the AI result.');}
   catch(error){say(error.message||'Could not reset the manual brush.');}
 });
+chooseBgBrush('erase');
 
 $('#bgUseCurrentLayer').addEventListener('click',useCurrentCanvasImageForBackground);
 $('#bgRailUseLayer').addEventListener('click',useCurrentCanvasImageForBackground);
