@@ -1682,7 +1682,7 @@ function audioPackCardMarkup(items) {
   if (!pack.length) return '';
   const ids = pack.map(item => item.id).join(',');
   const categories = Array.from(new Set(pack.flatMap(item => item.subcategories || [])));
-  const title = pack.length === UI_AUDIO_ASSETS.length ? 'UI Sound Effects Pack' : 'Sound Preview Pack';
+  const title = pack.length === getGeneArtShortAudioAssets().length ? 'UI Sound Effects Pack' : 'Sound Preview Pack';
   return '<article class="asset-card asset-card-audio ga-audio-pack-card">' +
     '<button class="ga-audio-pack-open" type="button" data-open-audio-pack="' + escapeHTML(ids) + '" aria-label="Open sound pack with ' + pack.length + ' sounds">' +
       '<span class="ga-audio-pack-art">' + audioArtworkMarkup(pack[0]) + '<b>' + pack.length + ' SOUNDS</b></span>' +
@@ -1746,7 +1746,7 @@ function showAudioPack(assets, selectedId) {
           '</div>' +
           '<div class="ga-audio-pack-nav"><button type="button" data-audio-pack-step="-1">← PREVIOUS</button><button type="button" data-audio-pack-step="1">NEXT SOUND →</button></div>' +
           '<div class="audio-waveform" aria-hidden="true">' + waveBars + '</div>' +
-          '<audio class="ga-audio-detail-player" data-audio-pack-player controls preload="none" playsinline aria-label="Listen to selected sound"></audio>' +
+          '<audio class="ga-audio-detail-player" data-audio-pack-player controls preload="metadata" playsinline aria-label="Listen to selected sound"></audio>' +
           '<div class="ga-audio-playback-actions">' +
             '<button class="audio-play-button" type="button" data-audio-pack-play><span class="audio-play-icon" aria-hidden="true">▶</span> PLAY SELECTED SOUND</button>' +
             '<a class="ga-audio-open-file" data-audio-pack-download href="' + escapeHTML(new URL(firstAsset.audioFile, window.location.href).href) + '" download>DOWNLOAD THIS SOUND ↓</a>' +
@@ -2082,7 +2082,7 @@ function renderMaterialSubcategoryFilters() {
         <span>${config.eyebrow}</span>
         <strong>${config.title}</strong>
       </div>
-      ${state.category === 'Audio' ? '<button class="ga-audio-zip-button" type="button" data-download-ui-audio data-default-label="↓ DOWNLOAD COMPLETE UI AUDIO (.ZIP)"><span>↓ DOWNLOAD COMPLETE UI AUDIO</span><small>${UI_AUDIO_ASSETS.length} individual OGG sounds · ZIP generated on click</small></button>' : ''}
+      ${state.category === 'Audio' ? '<button class="ga-audio-zip-button" type="button" data-download-ui-audio data-default-label="↓ DOWNLOAD SHORT SOUND PACK (.ZIP)"><span>↓ DOWNLOAD SHORT SOUND PACK</span><small>${getGeneArtShortAudioAssets().length} short OGG sounds · ZIP generated on click</small></button>' : ''}
     </div>
     <div class="mat-subcat-filter-options" role="group" aria-label="${config.groupLabel}">
       ${renderChip('all', config.allLabel)}
@@ -2119,7 +2119,8 @@ function loadGeneArtJSZip() {
 }
 async function downloadGeneArtUIAudioZip(button) {
   if (!button || button.disabled) return;
-  const originalLabel = button.dataset.defaultLabel || button.textContent.trim() || '↓ DOWNLOAD COMPLETE UI AUDIO (.ZIP)';
+  const originalLabel = button.dataset.defaultLabel || button.textContent.trim() || '↓ DOWNLOAD SHORT SOUND PACK (.ZIP)';
+  const zipAssets = getGeneArtShortAudioAssets();
   button.disabled = true;
   button.textContent = 'PREPARING AUDIO ZIP…';
   try {
@@ -2129,8 +2130,8 @@ async function downloadGeneArtUIAudioZip(button) {
     const audioFolder = collection.folder('Audio');
     const batchSize = 6;
     let completed = 0;
-    for (let index = 0; index < UI_AUDIO_ASSETS.length; index += batchSize) {
-      const batch = UI_AUDIO_ASSETS.slice(index, index + batchSize);
+    for (let index = 0; index < zipAssets.length; index += batchSize) {
+      const batch = zipAssets.slice(index, index + batchSize);
       const downloaded = await Promise.all(batch.map(async asset => {
         const response = await fetch(new URL(asset.audioFile, document.baseURI).href);
         if (!response.ok) throw new Error('Could not retrieve ' + asset.audioFilename + ' (HTTP ' + response.status + ').');
@@ -2140,12 +2141,12 @@ async function downloadGeneArtUIAudioZip(button) {
         audioFolder.file(item.asset.audioFilename, item.blob);
         completed++;
       });
-      button.textContent = 'ADDING SOUNDS ' + completed + '/' + UI_AUDIO_ASSETS.length;
+      button.textContent = 'ADDING SOUNDS ' + completed + '/' + zipAssets.length;
     }
     const csvCell = value => '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
     const csvRows = [
       ['Filename','Title','Main category','Subcategory','Audio type','Description','Duration','Format','File size','Creator','License','Creation origin','Tags'],
-      ...UI_AUDIO_ASSETS.map(asset => [
+      ...zipAssets.map(asset => [
         asset.audioFilename, asset.name, asset.category, asset.subcategories[0], asset.audioType,
         asset.description, 'Read by the browser player', asset.format, asset.fileSize,
         asset.creatorName, asset.license, asset.creatorOrigin || 'Unknown', asset.tags.join(', ')
@@ -2154,7 +2155,7 @@ async function downloadGeneArtUIAudioZip(button) {
     collection.file('GeneArt-Audio-Details.csv', csvRows.map(row => row.map(csvCell).join(',')).join('\r\n'));
     collection.file('README.txt',
       'GENEART — UI AUDIO COLLECTION\n' +
-      'Files included: ' + UI_AUDIO_ASSETS.length + ' individual OGG sound effects.\n' +
+      'Files included: ' + zipAssets.length + ' individual short OGG sound effects.\n' +
       'Main category: Audio\n' +
       'Subcategories: Button Clicks, Mouse Actions, Hover & Rollover, Switches & Toggles.\n' +
       'Creator: Kenney Vleugels (Kenney.nl).\n' +
@@ -2184,7 +2185,7 @@ async function downloadGeneArtUIAudioZip(button) {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
-    showToast('GeneArt UI Audio ZIP is ready — ' + UI_AUDIO_ASSETS.length + ' sounds.');
+    showToast('GeneArt UI Audio ZIP is ready — ' + zipAssets.length + ' sounds.');
   } catch (error) {
     console.error('GeneArt could not create the UI Audio ZIP:', error);
     showToast(error && error.message ? error.message : 'Could not create the audio ZIP. Please try again.');
