@@ -85,6 +85,23 @@ function activateDockTab(panelName) {
 }
 function setMode(mode, notify = true) {
   activeMode = ['ui','youtube'].includes(mode) ? mode : 'photo';
+  if (activeMode === 'youtube' && artboard.dataset.activeTemplateMode !== 'youtube') {
+    const defaultThumbnail = templates.find(item => item.id === 'youtube-gaming');
+    if (defaultThumbnail) {
+      artboard.querySelector(':scope > img').src = defaultThumbnail.src;
+      artboard.style.aspectRatio = '16 / 9';
+      artboard.dataset.activeTemplateMode = 'youtube';
+      artboard.querySelector('.artboard-tag').textContent = 'YOUTUBE GAMING · 1280 × 720';
+      document.getElementById('youtubeHeadline').textContent = defaultThumbnail.headline;
+      document.getElementById('youtubeSubtitle').textContent = defaultThumbnail.subtitle;
+      const title = document.querySelector('.doc-tab span:nth-child(2)');
+      if (title) title.textContent = 'YouTube Gaming Thumbnail';
+      document.querySelector('.canvas-breadcrumb strong').textContent = 'YouTube Gaming Thumbnail';
+      document.querySelector('.doc-tab-info').textContent = '1280 × 720 px · RGB / 8';
+      document.querySelector('.canvas-status span:first-child').textContent = '100% · 1280 × 720 px · RGB / 8-bit';
+      document.querySelector('.canvas-status span:last-child').textContent = 'ARTORA / YOUTUBE THUMBNAIL STUDIO';
+    }
+  }
   document.querySelectorAll('[data-mode-button]').forEach(button => button.classList.toggle('active', button.dataset.modeButton === activeMode));
   artboard.classList.toggle('ui-mode', activeMode === 'ui');
   artboard.classList.toggle('youtube-mode', activeMode === 'youtube');
@@ -310,6 +327,7 @@ function applyTemplate(id) {
   image.src = item.src;
   image.alt = item.name + ' template preview';
   artboard.style.aspectRatio = item.width + ' / ' + item.height;
+  artboard.dataset.activeTemplateMode = item.mode;
   artboard.classList.toggle('ui-mode', item.mode === 'ui');
   artboard.classList.toggle('youtube-mode', item.mode === 'youtube');
   artboard.querySelector('.artboard-tag').textContent = item.name.toUpperCase() + ' · FREE TEMPLATE';
@@ -349,7 +367,11 @@ signatureCanvas.addEventListener('pointerdown', event => {
   signatureContext.lineCap = 'round';
   signatureContext.lineJoin = 'round';
   signatureContext.strokeStyle = document.getElementById('signatureColor').value;
+  signatureContext.fillStyle = signatureContext.strokeStyle;
   signatureContext.lineWidth = Number(document.getElementById('signatureWidth').value) * (signatureCanvas.width/signatureCanvas.clientWidth);
+  signatureContext.beginPath();
+  signatureContext.arc(p.x,p.y,signatureContext.lineWidth/2,0,Math.PI*2);
+  signatureContext.fill();
 });
 signatureCanvas.addEventListener('pointermove', event => {
   if (!signatureDrawing) return;
