@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202124">
+<meta name="description" content="Artora — GeneArt's professional image editing workspace.">
+<title>Artora — Image Editor | GeneArt</title>
+<link rel="icon" href="../assets/features/cards/artora.svg" type="image/svg+xml">
+<link rel="stylesheet" href="artora.css?v=20261211-01">
+</head>
+<body>
+<div class="editor-app">
+<header class="app-topbar">
+ <div class="brand-zone"><a class="brand-icon" href="../index.html" title="Back to GeneArt"><img src="../assets/features/cards/artora.svg" alt=""></a><div class="brand-name">ARTORA <small>BY GENEART</small></div></div>
+ <nav class="main-menus" aria-label="Editor menus">
+  <button>File</button><button>Edit</button><button>Image</button><button>Layer</button><button>Type</button><button>Select</button><button>Filter</button><button>View</button><button>Window</button><button>Help</button>
+ </nav>
+ <div class="top-actions"><span class="sync-state"><i></i> Workspace preview</span><button class="top-icon" title="Search">⌕</button><button class="top-icon" title="Settings">⚙</button><button class="share-btn">Share</button><button class="export-btn" disabled>Export <span>⌄</span></button></div>
+</header>
+
+<div class="document-tabs">
+ <div class="doc-tab active"><span class="doc-dot"></span><span>Portrait Study 01</span><small>×</small></div><button class="new-tab" title="New document">＋</button>
+ <div class="doc-tab-info">1080 × 1350 px <span>·</span> RGB / 8</div>
+</div>
+
+<div class="context-bar">
+ <div class="context-tool"><span class="tool-preview">↖</span><strong>Move Tool</strong><span class="context-divider"></span><label>Auto-select <input type="checkbox" checked disabled></label><label>Show transform controls <input type="checkbox" disabled></label></div>
+ <div class="context-coordinates"><span>X <b>0 px</b></span><span>Y <b>0 px</b></span><span>W <b>100%</b></span><span>H <b>100%</b></span><span class="context-divider"></span><span class="muted">Align</span><span class="align-icons">☰　▤　▥</span></div>
+</div>
+
+<div class="workspace">
+ <aside class="tool-rail" aria-label="Tools">
+  <div class="tool-group">
+   <button class="tool-button active" data-tool="Move" title="Move tool" aria-label="Move tool">↖</button>
+   <button class="tool-button" data-tool="Marquee" title="Marquee selection" aria-label="Marquee selection">▧</button>
+   <button class="tool-button" data-tool="Lasso" title="Lasso selection" aria-label="Lasso selection">〰</button>
+   <button class="tool-button" data-tool="Object Select" title="Object selection" aria-label="Object selection">◉</button>
+   <button class="tool-button" data-tool="Crop" title="Crop tool" aria-label="Crop tool">⛶</button>
+   <button class="tool-button" data-tool="Eyedropper" title="Eyedropper" aria-label="Eyedropper">◈</button>
+  </div>
+  <div class="tool-separator"></div>
+  <div class="tool-group">
+   <button class="tool-button" data-tool="Brush" title="Brush" aria-label="Brush">🖌</button>
+   <button class="tool-button" data-tool="Eraser" title="Eraser" aria-label="Eraser">▱</button>
+   <button class="tool-button" data-tool="Gradient" title="Gradient" aria-label="Gradient">◩</button>
+   <button class="tool-button" data-tool="Clone Stamp" title="Clone stamp" aria-label="Clone stamp">✣</button>
+   <button class="tool-button" data-tool="Healing" title="Healing brush" aria-label="Healing brush">✚</button>
+   <button class="tool-button" data-tool="Blur" title="Blur / sharpen" aria-label="Blur">◌</button>
+  </div>
+  <div class="tool-separator"></div>
+  <div class="tool-group">
+   <button class="tool-button" data-tool="Text" title="Text" aria-label="Text tool">T</button>
+   <button class="tool-button" data-tool="Pen" title="Pen" aria-label="Pen tool">✒</button>
+   <button class="tool-button" data-tool="Shapes" title="Shapes" aria-label="Shapes">□</button>
+   <button class="tool-button" data-tool="Hand" title="Hand / pan" aria-label="Hand tool">✋</button>
+   <button class="tool-button" data-tool="Zoom" title="Zoom" aria-label="Zoom">⌕</button>
+  </div>
+  <div class="tool-colors"><span class="fg-color"></span><span class="bg-color"></span><button title="Default colors">↙</button></div>
+  <div class="tool-rail-footer"><button title="More tools">•••</button></div>
+ </aside>
+
+ <main class="canvas-area">
+  <div class="canvas-toolbar">
+   <div class="canvas-breadcrumb"><span>DOCUMENT</span><b> / </b><strong>Portrait Study 01</strong><em>Unsaved preview</em></div>
+   <div class="canvas-controls"><button id="zoomOut" title="Zoom out">−</button><span id="zoomValue">68%</span><button id="zoomIn" title="Zoom in">＋</button><span class="vline"></span><button id="fitCanvas">Fit</button><button title="Center canvas">◎</button></div>
+  </div>
+  <div class="canvas-viewport" id="canvasViewport">
+   <div class="canvas-ruler ruler-top"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000 px</span></div>
+   <div class="canvas-ruler ruler-left"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000</span><span>1100</span><span>1200 px</span></div>
+   <div class="artboard" id="artboard"><img src="../assets/features/screenshots/artora-canvas.svg" alt="Artora sample editorial portrait canvas"><div class="artboard-tag">PORTRAIT STUDY · 01</div></div>
+  </div>
+  <div class="canvas-status"><span>100% <i>·</i> 1080 × 1350 px <i>·</i> RGB / 8-bit</span><span>ARTORA / DESIGN PREVIEW</span></div>
+ </main>
+
+ <aside class="right-dock">
+  <div class="dock-tabs"><button class="dock-tab active" data-panel="Layers">Layers</button><button class="dock-tab" data-panel="Channels">Channels</button><button class="dock-tab" data-panel="Paths">Paths</button></div>
+  <section class="dock-panel">
+   <div class="panel-heading"><strong>Properties</strong><button>⋯</button></div>
+   <div class="property-tabs"><span class="active">Transform</span><span>Align</span><span>Appearance</span></div>
+   <div class="property-grid"><label>W <span>1080 px</span></label><label>H <span>1350 px</span></label><label>X <span>0 px</span></label><label>Y <span>0 px</span></label></div>
+   <div class="property-line"><span>Rotation</span><b>0.0°</b></div><div class="fake-slider"><i style="width:50%"></i></div>
+   <div class="property-line"><span>Opacity</span><b>100%</b></div><div class="fake-slider"><i style="width:100%"></i></div>
+  </section>
+  <section class="dock-panel color-panel">
+   <div class="panel-heading"><strong>Color</strong><button>⋯</button></div>
+   <div class="color-tabs"><span class="active">Color</span><span>Swatches</span><span>Gradients</span></div>
+   <div class="color-body"><div class="color-square"></div><div class="hue-strip"></div><div class="color-values"><label>HEX <b>#2F87C8</b></label><label>RGB <b>47 / 135 / 200</b></label></div></div>
+  </section>
+  <section class="dock-panel layers-panel" id="layerPanel">
+   <div class="panel-heading"><strong>Layers</strong><div class="layer-actions"><button title="New group">▱</button><button title="New layer">＋</button><button title="Delete layer">⌫</button></div></div>
+   <div class="layer-search">⌕ <span>Search layers</span><kbd>⌘ F</kbd></div>
+   <div class="layer-blend"><span>Normal</span><span>Opacity <b>100%</b></span></div>
+   <div class="layer-list">
+    <div class="layer-row selected"><span class="eye">◉</span><span class="layer-thumb thumb-type">T</span><div><strong>Editorial Typography</strong><small>Text layer</small></div><span class="lock">▢</span></div>
+    <div class="layer-row"><span class="eye">◉</span><span class="layer-thumb"><img src="../assets/features/screenshots/artora-canvas.svg" alt=""></span><div><strong>Portrait Subject</strong><small>Pixel layer</small></div><span class="lock">▢</span></div>
+    <div class="layer-row"><span class="eye">◉</span><span class="layer-thumb thumb-mask">◐</span><div><strong>Subject Mask</strong><small>Layer mask</small></div><span class="lock">▢</span></div>
+    <div class="layer-row"><span class="eye">◉</span><span class="layer-thumb thumb-bg">▧</span><div><strong>Background</strong><small>Pixel layer</small></div><span class="lock">▢</span></div>
+   </div>
+   <div class="layer-footer"><button>fx</button><button>◐</button><button>▧</button><button>▱</button><button>＋</button><button>⌫</button></div>
+  </section>
+  <section class="dock-panel history-panel"><div class="panel-heading"><strong>History</strong><button>⋯</button></div><div class="history-entry active">◉ <span>Open document</span></div><div class="history-entry">◦ <span>Original state</span></div></section>
+ </aside>
+</div>
+<div class="preview-notice" id="previewNotice">Artora workspace design preview · editing tools will be connected in the next stage.</div>
+</div>
+<script src="artora.js?v=20261211-01"></script>
+</body></html>
