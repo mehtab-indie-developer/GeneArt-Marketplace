@@ -20,13 +20,13 @@
  <div class="project-title-wrap"><span class="live-dot"></span><input id="projectName" class="project-name" value="Untitled project" maxlength="60" aria-label="Project name"><span class="offline-indicator" id="offlineStatus">OFFLINE READY</span></div>
  <div class="top-actions">
   <button class="button button-subtle" id="openTemplateBrowserButton" type="button"><span class="button-icon">▦</span> Templates</button>
+  <button class="button button-subtle" id="installButton" type="button" hidden>Install app</button>
   <button class="button button-subtle" id="newProjectButton" type="button">New</button>
   <button class="button button-subtle" id="saveProjectButton" type="button">Save</button>
   <button class="button button-subtle" id="openProjectButton" type="button">Projects</button>
   <button class="button button-subtle theme-button" id="themeToggleButton" type="button" aria-label="Switch colour theme">☼ Light</button>
   <button class="button button-primary" id="exportButton" type="button" disabled>Export video ↗</button>
  </div>
- <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open editor panels">☰</button>
 </header>
 
 <nav class="mobile-toolbar" aria-label="Editor panels">
@@ -39,7 +39,7 @@
  <aside class="panel media-panel" id="mediaPanel">
   <div class="panel-heading"><div><span class="eyebrow">01 · ASSETS</span><h2>Media library</h2></div><span class="panel-count" id="mediaCount">00</span></div>
   <label class="upload-card" id="uploadCard" for="mediaInput"><span class="upload-icon">＋</span><strong>Import media</strong><small>Drop files here or browse your device</small><span class="upload-formats">VIDEO · IMAGE · AUDIO</span><input id="mediaInput" type="file" accept="video/*,audio/*,image/*" multiple></label>
-  <div class="media-actions"><button id="addTitleButton" class="small-action" type="button">＋ Add text</button><button id="addImageOverlayButton" class="small-action" type="button">＋ Add image</button></div>
+  <div class="media-actions"><button id="addTitleButton" class="small-action" type="button">＋ Add text</button><button id="addImageOverlayButton" class="small-action" type="button">＋ Add image</button><button id="addColorButton" class="small-action" type="button">＋ Colour card</button></div>
   <input id="imageInput" type="file" accept="image/*" hidden>
   <div class="library-heading"><strong>Project files</strong><span>DRAG TO TIMELINE</span></div>
   <div class="media-list" id="mediaList"><div class="empty-media"><span>▧</span><strong>Your library is empty</strong><small>Import a video, image or audio file to begin.</small></div></div>
