@@ -103,12 +103,36 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['animation', 'motion', 'workflow'], featured: false, date: '2026-11-10', downloads: []
   },
   {
-    id: 'vroid-studio', name: 'VRoid Character Study', category: 'VRoid / VRM', type: '3d', price: 'Free',
+    id: 'vrm-character-demo',
+    name: 'VRM Character Demo',
+    category: 'VRoid / VRM',
+    type: '3d',
+    price: 'Free',
     image: 'assets/previews/vrm-character.svg',
-    description: 'A stylized avatar concept for the VRoid / VRM category. Final listings should explain model structure, expression sets, rigging, permissions and supported applications.',
-    format: 'VRM · VRoid project (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
-    platforms: [{ name: 'VRoid Studio', icon: 'V' }, { name: 'Unity', icon: '◈' }, { name: 'Blender', icon: 'B' }],
-    license: 'Demo listing — license not yet assigned', tags: ['VRoid', 'VRM', 'avatar', 'VTuber'], featured: false, date: '2026-11-08', downloads: []
+    description: 'A sample humanoid avatar listing for the GeneArt VRoid / VRM library. The profile shows the information creators should provide: VRM version, file format, intended use, rig, expressions, supported tools, file size and license. Replace the temporary character preview and sample specifications with the final asset details before publishing.',
+    format: 'VRM 1.0 (.vrm)',
+    fileSize: 'Awaiting final .vrm file upload',
+    compatibility: 'VRoid Studio · Blender (VRM add-on) · Unity (UniVRM) — verify exact versions',
+    platforms: [{ name: 'VRoid Studio', icon: 'V' }, { name: 'Blender', icon: 'B' }, { name: 'Unity', icon: '◈' }],
+    license: 'Demo listing — replace with the verified asset license',
+    creatorName: 'Demo Creator',
+    creatorOrigin: '',
+    modelPreviewUrl: 'assets/3dmodel/scene.gltf',
+    vrmVersion: 'VRM 1.0',
+    assetVersion: '1.0.0 · Demo',
+    modelType: 'Humanoid avatar',
+    modelUsage: 'VTuber avatar · virtual streaming · animation · compatible social-VR workflows',
+    sourceTool: 'VRoid Studio · Example',
+    rigType: 'VRM Humanoid',
+    expressions: 'To be confirmed on the final model',
+    physics: 'Spring Bone settings · To be confirmed',
+    vrmDownloadUrl: '',
+    vrmDownloadName: 'VRM_Character_Demo.vrm',
+    subcategories: ['Avatars', 'VTuber'],
+    tags: ['VRM', 'VRoid', 'avatar', 'VTuber', 'humanoid'],
+    featured: false,
+    date: '2026-12-11',
+    downloads: []
   },
   {
     id: 'vfx-particles', name: 'Prism Particle Effects', category: 'VFX', type: 'motion', price: 'Free',
@@ -1197,6 +1221,90 @@ function show3DModelAsset(asset) {
   init3DModelViewer(asset);
 }
 
+
+function showVRMAsset(asset) {
+  const saved = state.saved.includes(asset.id);
+  const profile = [
+    ['VRM VERSION', asset.vrmVersion || 'Not supplied'],
+    ['ASSET VERSION', asset.assetVersion || 'Not supplied'],
+    ['FILE FORMAT', asset.format || 'VRM (.vrm)'],
+    ['MODEL TYPE', asset.modelType || 'Not supplied'],
+    ['INTENDED USE', asset.modelUsage || 'Not supplied'],
+    ['SOURCE TOOL', asset.sourceTool || 'Not supplied'],
+    ['HUMANOID RIG', asset.rigType || 'Not supplied'],
+    ['EXPRESSIONS', asset.expressions || 'Not supplied'],
+    ['PHYSICS', asset.physics || 'Not supplied'],
+    ['FILE SIZE', asset.fileSize || 'Not supplied'],
+    ['COMPATIBILITY', asset.compatibility || 'Not supplied']
+  ];
+  const profileMarkup = profile.map(([label, value]) =>
+    '<div><small>' + escapeHTML(label) + '</small><strong>' + escapeHTML(value) + '</strong></div>'
+  ).join('');
+
+  openModal(
+    '<div class="ga-model-detail-page ga-vrm-detail-page">' +
+      '<header class="ga-model-header">' +
+        '<a class="ga-model-exit" href="./index.html#top" aria-label="Return to GeneArt home">× <span>BACK TO HOME</span></a>' +
+        '<div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / AVATAR STUDIO</span><h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><p>VRoid / VRM character profile · humanoid avatar preview</p></div>' +
+        '<div class="ga-model-header-badges"><span class="ga-model-badge">' + escapeHTML(asset.vrmVersion || 'VRM') + '</span><span class="ga-model-badge">SAMPLE AVATAR</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
+      '</header>' +
+      '<div class="ga-model-workspace">' +
+        '<div class="ga-model-left-column">' +
+          '<section class="ga-model-viewport-section">' +
+            '<div class="ga-model-viewport-label"><span><i></i> 01 / LIVE AVATAR VIEWPORT</span><span data-ga-model-status>LOADING CHARACTER PREVIEW</span></div>' +
+            '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage data-background="dark"><canvas data-ga-model-canvas aria-label="Interactive VRM character preview"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>AVATAR / GENEART-VRM</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> LOADING AVATAR PREVIEW…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART AVATAR VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>' +
+            '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>' +
+            '<div class="ga-model-animation-tools" role="group" aria-label="Avatar animation controls"><span class="ga-model-animation-heading"><i></i> ANIMATION</span><div class="ga-model-animation-switch"><button type="button" class="is-active" data-ga-model-animation="idle" aria-pressed="true" disabled><i></i><span>IDLE</span></button><button type="button" data-ga-model-animation="walk" aria-pressed="false" disabled><i></i><span>WALK</span></button></div><button class="ga-model-playback-button" type="button" data-ga-model-playback aria-pressed="false" disabled><span aria-hidden="true">Ⅱ</span> PAUSE</button><small data-ga-model-animation-status>LOADING ANIMATIONS…</small></div>' +
+            '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div>' +
+          '</section>' +
+        '</div>' +
+        '<div class="ga-model-right-column">' +
+          '<div class="ga-model-description-card"><span>AVATAR OVERVIEW</span><p>' + escapeHTML(asset.description || 'VRM character and avatar information.') + '</p></div>' +
+          '<section class="ga-model-spec-section ga-vrm-profile-section"><div class="ga-model-section-heading"><span>02 / VRM PROFILE</span><small>VERSION · FORMAT · USAGE</small></div><div class="ga-model-spec-grid ga-vrm-profile-grid">' + profileMarkup + '</div><div class="ga-model-meta-line"><span>CREATION ORIGIN</span>' + creatorOriginBadgeMarkup(asset) + '<span>LICENSE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy license and attribution" title="Copy license and attribution">COPY</button><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
+          '<section class="ga-model-download-section ga-vrm-download-section"><div class="ga-model-section-heading"><span>03 / DIRECT DOWNLOAD</span><small>VRM FILE · .VRM</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Download the VRM character</strong><small>Direct file download. The button will download the .vrm file once its real file URL is added to this asset record.</small></div><div class="ga-model-download-controls"><button type="button" data-vrm-download>↓ DIRECT DOWNLOAD · .VRM</button></div></div></section>' +
+        '</div>' +
+      '</div>' +
+      relatedItemsMarkup(asset) +
+      '<footer class="ga-model-footer"><span>GENEART / AVATAR STUDIO</span><span>VIEW · INSPECT · DOWNLOAD</span></footer>' +
+    '</div>'
+  );
+
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.add('ga-model-modal-panel');
+  bindAssetOpeners($('#modalContent'));
+
+  const page = $('.ga-vrm-detail-page');
+  if (!page) return;
+  page.addEventListener('click', event => {
+    const button = event.target.closest('[data-vrm-download]');
+    if (!button) return;
+    const url = safeDownloadURL(asset.vrmDownloadUrl);
+    if (!url) {
+      showToast('Direct VRM download will activate when the .vrm file URL is added.');
+      return;
+    }
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = asset.vrmDownloadName || 'VRM_Character.vrm';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    showGeneArtDownloadAnimation(asset.name, 'VRM');
+  });
+
+  // The current repository has a temporary glTF character preview. Swap this
+  // field for the final preview path when the actual VRM character is added.
+  if (asset.modelPreviewUrl) {
+    init3DModelViewer(Object.assign({}, asset, { modelViewerUrl: asset.modelPreviewUrl }));
+  } else {
+    const status = $('[data-ga-model-status]', page);
+    const loading = $('[data-ga-model-loading]', page);
+    if (status) status.textContent = 'PREVIEW FILE NOT CONNECTED';
+    if (loading) loading.textContent = 'UPLOAD A CHARACTER PREVIEW TO ENABLE THE VIEWPORT';
+  }
+}
+
 function init3DModelViewer(asset) {
   const stage = $('[data-ga-model-stage]');
   const canvas = $('[data-ga-model-canvas]');
@@ -1627,6 +1735,7 @@ function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
   if (asset.category === 'Textures & Materials') { showMaterialAsset(asset); return; }
+  if (asset.category === 'VRoid / VRM') { showVRMAsset(asset); return; }
   if (asset.category === '3D Models' && (asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz')) { show3DModelAsset(asset); return; }
   if (asset.category === 'Audio') { showAudioAsset(asset); return; }
   const saved = state.saved.includes(asset.id);
