@@ -7,7 +7,7 @@
 <meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
 <title>Artora Studio — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg" type="image/svg+xml">
-<link rel="stylesheet" href="artora.css?v=20261211-06-workbench">
+<link rel="stylesheet" href="artora.css?v=20261211-07-mobile-ready">
 </head>
 <body>
 <div class="app-shell">
@@ -21,6 +21,7 @@
   <div class="top-actions">
     <button class="top-button" id="newDocument" type="button" title="Start a new document">New</button>
     <button class="top-button" id="openImage" type="button" title="Open an image from your computer">Open image</button>
+    <button class="top-button" id="openProject" type="button" title="Open an Artora project backup">Open project</button>
     <button class="icon-action" id="undoAction" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 7 7v1"/></svg></button>
     <button class="icon-action" id="redoAction" type="button" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5m5 5h-9a7 7 0 0 0-7 7v1"/></svg></button>
     <span class="top-divider"></span>
@@ -58,7 +59,7 @@
       <div class="canvas-actions">
         <button id="zoomOut" type="button" title="Zoom out">−</button><span id="zoomLabel">Fit</span><button id="zoomIn" type="button" title="Zoom in">＋</button>
         <span class="bar-divider"></span><button id="fitCanvas" type="button">Fit canvas</button>
-        <button id="clearSelection" type="button">Deselect</button>
+        <button id="clearSelection" type="button">Deselect</button><button id="toggleInspector" type="button" class="mobile-inspector-toggle">Panels</button>
       </div>
     </div>
     <section class="canvas-stage" id="canvasStage" aria-label="Canvas workspace">
@@ -119,6 +120,6 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261211-06-workbench"></script>
+<script src="artora.js?v=20261211-07-mobile-ready"></script>
 </body>
 </html>
