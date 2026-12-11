@@ -4,6 +4,8 @@ const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const canvas = $('#artboard');
 const ctx = canvas.getContext('2d');
+const signatureCanvas = $('#signatureCanvas');
+const sigCtx = signatureCanvas.getContext('2d');
 const stage = $('#canvasStage');
 const props = $('#propertiesPanel');
 const layersPanel = $('#layersPanel');
@@ -481,7 +483,11 @@ function addUiComponent(type){
   image:{name:'Image block',w:220,h:140}
  };
  const p=specs[type];if(!p)return;
- addLayer(makeLayer('component',Object.assign({},p,{component:type,x:Math.max(20,(doc.width-p.w)/2),y:Math.max(20,(doc.height-p.h)/2)})));
+ if(type==='heading'){
+  addLayer(makeLayer('text',Object.assign({},p,{type:'text',name:p.name,x:Math.max(20,(doc.width-p.w)/2),y:Math.max(20,(doc.height-p.h)/2),fontFamily:'Arial'})));
+ }else{
+  addLayer(makeLayer('component',Object.assign({},p,{component:type,x:Math.max(20,(doc.width-p.w)/2),y:Math.max(20,(doc.height-p.h)/2)})));
+ }
  setInspector('properties');say(p.name+' added. Drag it on the canvas to move it.');
 }
 
