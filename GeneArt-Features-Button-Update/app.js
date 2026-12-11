@@ -6,6 +6,9 @@
 
 'use strict';
 
+// Paste the GeneArt MEGA File Request URL here to activate incoming app/game uploads.
+const GENEART_APP_SUBMISSION_UPLOAD_URL = '';
+
 const CATEGORIES = [
   { name: 'Textures & Materials', image: 'assets/categories/textures-materials.webp', mark: 'TX' },
   { name: '3D Models', image: 'assets/categories/3d-models.webp', mark: '3D' },
@@ -1785,8 +1788,36 @@ async function downloadGeneArtUIAudioZip(button) {
   }
 }
 
+
+function renderAppSubmissionBanner() {
+  const heading = document.querySelector('#explore .explore-heading');
+  if (!heading) return;
+  let host = document.getElementById('gaAppSubmissionBanner');
+  if (!host) {
+    host = document.createElement('section');
+    host.id = 'gaAppSubmissionBanner';
+    host.className = 'ga-app-submit-banner-wrap';
+    heading.insertAdjacentElement('afterend', host);
+  }
+  const visible = state.category === 'Apps & Games';
+  host.hidden = !visible;
+  if (!visible) { host.innerHTML = ''; return; }
+  host.innerHTML = `
+    <div class="ga-app-submit-banner">
+      <div class="ga-app-submit-banner-mark" aria-hidden="true"><span>＋</span><i></i></div>
+      <div class="ga-app-submit-banner-copy">
+        <div class="ga-app-submit-eyebrow">GENEART CREATOR SUBMISSIONS <span>FREE</span></div>
+        <h3>Have an app or game to share?</h3>
+        <p>Send us your listing details and project files. Every submission is reviewed before it appears in the live library.</p>
+        <div class="ga-app-submit-points"><span>NO GENEART ACCOUNT</span><span>FREE SUBMISSION</span><span>MANUAL REVIEW</span></div>
+      </div>
+      <button class="ga-app-submit-cta" type="button" data-open-app-submission><span>SUBMIT YOUR APP / GAME</span><b>↗</b></button>
+    </div>`;
+}
+
 function renderAssets() {
   renderMaterialSubcategoryFilters();
+  renderAppSubmissionBanner();
   const grid = $('#assetGrid');
   if (!grid) return;
   const list = filteredAssets();
@@ -1833,7 +1864,7 @@ function openModal(content) {
   const panel = $('.modal-panel');
   if (!backdrop || !contentHost || !panel) return;
   lastFocusedElement = document.activeElement;
-  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel','ga-app-store-modal-panel');
+  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel');
   contentHost.innerHTML = content;
   decorateGeneArtOpenDownloadActions(contentHost);
   panel.scrollTop = 0;
@@ -1866,7 +1897,7 @@ function restoreHomeScroll() {
   html.style.height = '';
   html.style.touchAction = '';
   if (panel) {
-    panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel','ga-app-store-modal-panel');
+    panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel');
     panel.style.removeProperty('position');
     panel.style.removeProperty('overflow');
     panel.style.removeProperty('max-height');
@@ -1896,7 +1927,7 @@ function closeModal() {
   });
   const panel = $('.modal-panel');
   if (panel) {
-    panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel', 'ga-vrm-modal-panel','ga-app-store-modal-panel');
+    panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel', 'ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel');
     panel.removeAttribute('style');
   }
   const contentHost = $('#modalContent');
@@ -3532,6 +3563,158 @@ function toggleSaved(id) {
   persistSaved();
   renderAssets();
 }
+
+function showAppSubmissionForm() {
+  const uploadUrl = safeDownloadURL(GENEART_APP_SUBMISSION_UPLOAD_URL);
+  const uploadReady = Boolean(uploadUrl);
+  openModal(`
+    <div class="ga-app-submit-page">
+      <header class="ga-app-submit-topbar"><span>GENEART <i>/</i> CREATOR SUBMISSIONS</span><span>APPS &amp; GAMES</span></header>
+      <section class="ga-app-submit-hero">
+        <div class="ga-app-submit-hero-copy">
+          <div class="ga-app-submit-eyebrow">OPEN CREATOR SUBMISSIONS <b>FREE</b></div>
+          <h1>Bring your work<br><em>to GeneArt.</em></h1>
+          <p>Submit your app or game for a free review. Share the information visitors need, provide your files and previews, and let the GeneArt team review everything before publishing.</p>
+          <div class="ga-app-submit-hero-facts"><span><b>01</b> SEND DETAILS</span><span><b>02</b> UPLOAD FILES</span><span><b>03</b> REVIEW &amp; APPROVAL</span></div>
+        </div>
+        <aside class="ga-app-submit-hero-note">
+          <span class="ga-app-submit-note-icon">✦</span><strong>No GeneArt account needed</strong>
+          <p>There is no sign-up or payment for submitting. Your listing is not published automatically; you will be contacted after review.</p>
+          <span class="ga-app-submit-note-status"><i></i> HUMAN REVIEW BEFORE PUBLISHING</span>
+        </aside>
+      </section>
+      <div class="ga-app-submit-upload-state ${uploadReady?'is-ready':'is-pending'}">
+        <span class="ga-app-submit-upload-state-icon">${uploadReady?'✓':'!'}</span>
+        <div><strong>${uploadReady?'Secure file upload is connected':'File upload destination is not connected yet'}</strong>
+        <p>${uploadReady?'The MEGA File Request page will open after you prepare your details. Upload the app package and the listed materials there.':'The form can prepare your details file, but it cannot transfer app files until GeneArt adds its MEGA File Request link. Nothing is marked as submitted yet.'}</p></div>
+      </div>
+      <form class="ga-app-submit-form" id="gaAppSubmissionForm">
+        <section class="ga-app-submit-section">
+          <div class="ga-app-submit-section-heading"><span>01 / CREATOR CONTACT</span><small>PRIVATE REVIEW INFORMATION</small></div>
+          <div class="ga-app-submit-grid">
+            <label class="ga-app-submit-field"><span>Your name <b>*</b></span><input name="submitterName" type="text" maxlength="100" autocomplete="name" placeholder="Name of the person submitting" required></label>
+            <label class="ga-app-submit-field"><span>Contact email <b>*</b></span><input name="contactEmail" type="email" maxlength="160" autocomplete="email" placeholder="you@example.com" required><small>Used only to contact you about this submission.</small></label>
+            <label class="ga-app-submit-field"><span>Creator / studio name</span><input name="creatorName" type="text" maxlength="100" placeholder="Public creator name (optional)"></label>
+            <label class="ga-app-submit-field"><span>Creator website or profile</span><input name="creatorLink" type="url" maxlength="400" placeholder="https://... (optional)"></label>
+          </div>
+        </section>
+        <section class="ga-app-submit-section">
+          <div class="ga-app-submit-section-heading"><span>02 / LISTING DETAILS</span><small>PLAY STORE-STYLE LISTING TEMPLATE</small></div>
+          <div class="ga-app-submit-grid">
+            <label class="ga-app-submit-field"><span>App / game name <b>*</b></span><input name="appName" type="text" maxlength="100" placeholder="Official title" required></label>
+            <label class="ga-app-submit-field"><span>Submission type <b>*</b></span><select name="listingType" required><option value="">Choose one</option><option>App</option><option>Game</option><option>Creative tool</option><option>Developer utility</option></select></label>
+            <label class="ga-app-submit-field"><span>Store category <b>*</b></span><select name="storeCategory" required><option value="">Choose a category</option><option>Art &amp; Design</option><option>Audio &amp; Video</option><option>Education</option><option>Entertainment</option><option>Games</option><option>Productivity</option><option>Developer Tools</option><option>3D &amp; Animation</option><option>Utilities</option><option>Other</option></select></label>
+            <label class="ga-app-submit-field"><span>Current version <b>*</b></span><input name="appVersion" type="text" maxlength="40" placeholder="e.g. 1.0.0" required></label>
+            <label class="ga-app-submit-field ga-app-submit-field-full"><span>Short description <b>*</b> <small>Maximum 160 characters</small></span><input name="shortDescription" type="text" maxlength="160" placeholder="One clear sentence describing your app or game" required></label>
+            <label class="ga-app-submit-field ga-app-submit-field-full"><span>Full description <b>*</b></span><textarea name="fullDescription" rows="5" maxlength="4000" placeholder="Explain what it does, its main features, how it works and who it is for." required></textarea></label>
+            <label class="ga-app-submit-field"><span>Release date</span><input name="releaseDate" type="date"></label>
+            <label class="ga-app-submit-field"><span>File size</span><input name="fileSize" type="text" maxlength="50" placeholder="e.g. 240 MB"></label>
+            <label class="ga-app-submit-field ga-app-submit-field-full"><span>Tags / keywords</span><input name="tags" type="text" maxlength="300" placeholder="3D, drawing, puzzle, editor (separate with commas)"></label>
+          </div>
+        </section>
+        <section class="ga-app-submit-section">
+          <div class="ga-app-submit-section-heading"><span>03 / PLATFORMS &amp; TECHNICAL INFO</span><small>SELECT ALL THAT APPLY</small></div>
+          <div class="ga-app-submit-platforms" role="group" aria-label="Supported platforms">
+            <label><input type="checkbox" name="platforms" value="Windows"><span>Windows</span></label><label><input type="checkbox" name="platforms" value="macOS"><span>macOS</span></label>
+            <label><input type="checkbox" name="platforms" value="Linux"><span>Linux</span></label><label><input type="checkbox" name="platforms" value="Android"><span>Android</span></label>
+            <label><input type="checkbox" name="platforms" value="iOS"><span>iOS</span></label><label><input type="checkbox" name="platforms" value="Web"><span>Web</span></label>
+            <label><input type="checkbox" name="platforms" value="VR"><span>VR</span></label><label><input type="checkbox" name="platforms" value="Other"><span>Other</span></label>
+          </div>
+          <div class="ga-app-submit-grid ga-app-submit-grid-spaced">
+            <label class="ga-app-submit-field ga-app-submit-field-full"><span>System requirements</span><textarea name="requirements" rows="3" maxlength="1200" placeholder="OS version, memory, storage, graphics or other requirements. Write Not applicable for web apps."></textarea></label>
+            <label class="ga-app-submit-field"><span>Content rating <b>*</b></span><select name="contentRating" required><option value="">Choose one</option><option>Everyone</option><option>10+</option><option>Teen (13+)</option><option>Not rated yet</option></select></label>
+            <label class="ga-app-submit-field"><span>License / usage terms <b>*</b></span><select name="license" required><option value="">Choose one</option><option>Freeware</option><option>Open source</option><option>CC0</option><option>CC BY</option><option>Other — explain in notes</option></select></label>
+            <label class="ga-app-submit-field ga-app-submit-field-full"><span>License details or special permissions</span><textarea name="licenseNotes" rows="2" maxlength="1200" placeholder="Include the license URL or explain any conditions."></textarea></label>
+          </div>
+        </section>
+        <section class="ga-app-submit-section">
+          <div class="ga-app-submit-section-heading"><span>04 / PREVIEWS, DOWNLOAD &amp; SUPPORT</span><small>LINKS AND FILE CHECKLIST</small></div>
+          <div class="ga-app-submit-grid">
+            <label class="ga-app-submit-field"><span>Official website / demo link</span><input name="websiteUrl" type="url" maxlength="400" placeholder="https://... (optional)"></label>
+            <label class="ga-app-submit-field"><span>Privacy policy link</span><input name="privacyUrl" type="url" maxlength="400" placeholder="https://... (if applicable)"></label>
+            <label class="ga-app-submit-field"><span>Support page / contact link</span><input name="supportUrl" type="url" maxlength="400" placeholder="https://... (optional)"></label>
+            <label class="ga-app-submit-field"><span>Existing public package link</span><input name="packageUrl" type="url" maxlength="600" placeholder="Optional backup link to the app files"></label>
+            <label class="ga-app-submit-field ga-app-submit-field-full"><span>What’s new in this version</span><textarea name="releaseNotes" rows="3" maxlength="2000" placeholder="New features, fixes and improvements."></textarea></label>
+          </div>
+          <div class="ga-app-submit-checklist">
+            <div><b>FILE 01</b><strong>App / game package</strong><small>Upload the complete build or project archive. Include a README or installation guide.</small></div>
+            <div><b>FILE 02</b><strong>App icon</strong><small>One clear square PNG or WebP image for the listing.</small></div>
+            <div><b>FILE 03</b><strong>Screenshots</strong><small>Provide 2–8 genuine screenshots showing the real app or game.</small></div>
+            <div><b>FILE 04</b><strong>SubmissionDetails.txt</strong><small>GeneArt generates this file when you prepare the form. Upload it with the other files.</small></div>
+          </div>
+          <p class="ga-app-submit-file-note">Do not upload someone else’s work without permission. Do not include private keys, passwords, personal documents or unrelated files.</p>
+        </section>
+        <section class="ga-app-submit-section">
+          <div class="ga-app-submit-section-heading"><span>05 / CREATOR DECLARATION</span><small>REQUIRED BEFORE REVIEW</small></div>
+          <label class="ga-app-submit-consent"><input type="checkbox" name="rightsConfirmed" value="Yes" required><span>I own this app/game or have permission to submit it and let GeneArt distribute the submitted files for free.</span></label>
+          <label class="ga-app-submit-consent"><input type="checkbox" name="safetyConfirmed" value="Yes" required><span>The information is accurate, and the files do not contain malware, hidden tracking or harmful functionality.</span></label>
+          <label class="ga-app-submit-consent"><input type="checkbox" name="reviewConfirmed" value="Yes" required><span>I understand that submission is free but does not guarantee approval or immediate publication. GeneArt may request changes or decline a submission.</span></label>
+        </section>
+        <div class="ga-app-submit-form-footer">
+          <div class="ga-app-submit-status" id="gaAppSubmissionStatus" role="status" aria-live="polite">
+            <strong>${uploadReady?'Ready for submission':'Upload connection pending'}</strong>
+            <span>${uploadReady?'Complete the form, prepare your details and upload the listed files.':'You can download the details template now. File transfer becomes available after the upload link is connected.'}</span>
+          </div>
+          <button class="ga-app-submit-button" type="submit"><span>${uploadReady?'PREPARE DETAILS & OPEN UPLOAD':'DOWNLOAD SUBMISSION DETAILS'}</span><b>↗</b></button>
+          <p>GeneArt resources are free. There is no submission fee and no GeneArt account is required.</p>
+        </div>
+      </form>
+      <footer class="ga-app-submit-footer"><span>GENEART / CREATOR SUBMISSIONS</span><span>SUBMIT → REVIEW → APPROVE → PUBLISH</span></footer>
+    </div>`);
+
+  const panel = document.querySelector('.modal-panel');
+  if (panel) panel.classList.add('ga-app-submit-modal-panel');
+  const form = document.getElementById('gaAppSubmissionForm');
+  if (!form) return;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const status = document.getElementById('gaAppSubmissionStatus');
+    const selectedPlatforms = Array.from(form.querySelectorAll('input[name="platforms"]:checked')).map(input => input.value);
+    if (!selectedPlatforms.length) {
+      if (status) status.innerHTML = '<strong>Select at least one platform</strong><span>Choose at least one supported platform, then submit again.</span>';
+      form.querySelector('input[name="platforms"]')?.focus();
+      return;
+    }
+    const data = new FormData(form);
+    const fields = [
+      ['Submitter name','submitterName'],['Private contact email','contactEmail'],['Public creator / studio name','creatorName'],
+      ['Creator website / profile','creatorLink'],['App / game name','appName'],['Submission type','listingType'],
+      ['Store category','storeCategory'],['App version','appVersion'],['Short description','shortDescription'],
+      ['Full description','fullDescription'],['Release date','releaseDate'],['File size','fileSize'],['Tags / keywords','tags'],
+      ['System requirements','requirements'],['Content rating','contentRating'],['License / usage terms','license'],
+      ['License details','licenseNotes'],['Official website / demo','websiteUrl'],['Privacy policy','privacyUrl'],
+      ['Support page / contact','supportUrl'],['Existing public package link','packageUrl'],['Release notes','releaseNotes']
+    ];
+    const lines = [
+      'GENEART — APP / GAME SUBMISSION','Submission status: Waiting for manual GeneArt review',
+      'Publication: Not automatic; approval is required','Submission fee: Free','',
+      ...fields.map(([label,key])=>label+': '+String(data.get(key)||'').trim()),
+      'Supported platforms: '+selectedPlatforms.join(', '),'','CREATOR DECLARATIONS',
+      'Ownership / distribution permission: '+(data.get('rightsConfirmed')||'No'),
+      'Accuracy / file safety confirmation: '+(data.get('safetyConfirmed')||'No'),
+      'Manual review acknowledgement: '+(data.get('reviewConfirmed')||'No'),'',
+      'FILES TO UPLOAD WITH THIS TEXT FILE','1. Complete app/game package or project archive',
+      '2. Square app icon (PNG or WebP)','3. Two to eight real screenshots',
+      '4. README / installation guide, when applicable','5. License file or supporting documentation',
+      '','Keep this text file with the uploaded package so GeneArt can match the details to the files.'
+    ];
+    const blob = new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'});
+    const objectUrl = URL.createObjectURL(blob);
+    const download = document.createElement('a');
+    const safeName = String(data.get('appName')||'GeneArt_App').trim().replace(/[^a-z0-9_-]+/gi,'_').slice(0,60)||'GeneArt_App';
+    download.href=objectUrl; download.download=safeName+'_GeneArt_SubmissionDetails.txt';
+    document.body.appendChild(download); download.click(); download.remove();
+    window.setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
+    if(uploadUrl){
+      const uploadWindow=window.open(uploadUrl,'_blank','noopener,noreferrer');
+      if(status){status.innerHTML='<strong>Details file prepared — finish the upload</strong><span>Your details file was downloaded. Upload it with the app package, icon and screenshots on the MEGA File Request page. Your listing remains unpublished until GeneArt reviews it.</span>';status.classList.add('is-ready');}
+      if(!uploadWindow&&status)status.innerHTML='<strong>Upload page could not open automatically</strong><span>Your details file was downloaded. Open the GeneArt upload link and upload the details file with your app files.</span>';
+    }else if(status){
+      status.innerHTML='<strong>Details template downloaded — not submitted yet</strong><span>Your app files have NOT been sent. GeneArt still needs to connect its MEGA File Request URL before creators can upload through this page.</span>';
+    }
+  });
+}
+
 function chooseCategory(name) {
   state.category = name;
   state.subcategory = 'all';
@@ -3745,6 +3928,13 @@ function initHeroShowcase() {
 
 function initEvents() {
   document.addEventListener('click', event => {
+    const submitButton = event.target.closest?.('[data-open-app-submission]');
+    if (!submitButton) return;
+    event.preventDefault();
+    showAppSubmissionForm();
+  }, true);
+
+  document.addEventListener('click', event => {
     const zipButton = event.target.closest?.('[data-download-ui-audio]');
     if (!zipButton) return;
     event.preventDefault();
@@ -3957,7 +4147,7 @@ function resetHomeAfterReturn() {
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
   }
-  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel','ga-app-store-modal-panel');
+  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel');
   const contentHost = $('#modalContent');
   if (contentHost) contentHost.replaceChildren();
   const aboutOverlay = $('#aboutOverlay');
@@ -3993,7 +4183,7 @@ window.addEventListener('pageshow', event => {
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
   }
-  if (panel) panel.classList.remove('features-modal-panel', 'audio-viewer-panel','ga-app-store-modal-panel');
+  if (panel) panel.classList.remove('features-modal-panel', 'audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel');
   const contentHost = $('#modalContent');
   if (contentHost) contentHost.replaceChildren();
   document.body.classList.remove('modal-open');
