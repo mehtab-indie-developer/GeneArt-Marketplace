@@ -679,7 +679,7 @@ document.addEventListener('keydown',ev=>{
  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='y'){ev.preventDefault();redo();}
  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='s'){ev.preventDefault();saveProject();}
  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='o'){ev.preventDefault();$('#imageFile').click();}
- if(ev.key==='Delete'&&selectedLayer()&&!selectedLayer().locked&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))deleteSelected();
+ if(ev.key==='Delete'&&activeSelectionMask&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){ev.preventDefault();deleteImagePixelsInSelection();return;}if(ev.key==='Delete'&&selectedLayer()&&!selectedLayer().locked&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))deleteSelected();
 });
 function startMode(mode){
  if(doc.mode===mode)return;remember();
@@ -1902,6 +1902,280 @@ exportPng = function() {
   },requested, requested === 'image/jpeg' ? 0.92 : undefined);
 };
 $('#exportPng').addEventListener('click',exportPng);
+
+
+/* Region selections: rectangle, ellipse, freehand lasso and true non-destructive Magic Wand. */
+let activeSelectionMask = null;
+let activeSelectionBounds = null;
+let activeSelectionOutline = null;
+let selectionPreview = null;
+const selectionTools = new Set(['select-rect','select-ellipse','lasso']);
+
+function pointBounds(points) {
+  const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  return {x:minX,y:minY,w:Math.max(1,maxX-minX),h:Math.max(1,maxY-minY)};
+}
+function maskCanvasFromOutline(outline) {
+  const mask=document.createElement('canvas');mask.width=doc.width;mask.height=doc.height;
+  const mctx=mask.getContext('2d');
+  mctx.fillStyle='#ffffff';mctx.beginPath();
+  if(outline.mode==='rect')mctx.rect(outline.x,outline.y,outline.w,outline.h);
+  else if(outline.mode==='ellipse')mctx.ellipse(outline.x+outline.w/2,outline.y+outline.h/2,Math.max(0.5,outline.w/2),Math.max(0.5,outline.h/2),0,0,Math.PI*2);
+  else if(outline.mode==='lasso'){
+    const points=outline.points||[];
+    if(points.length<3)return mask;
+    mctx.moveTo(points[0].x,points[0].y);points.slice(1).forEach(p=>mctx.lineTo(p.x,p.y));mctx.closePath();
+  }
+  mctx.fill();return mask;
+}
+function setActiveSelection(mask,bounds,outline) {
+  activeSelectionMask=mask;
+  activeSelectionBounds=bounds;
+  activeSelectionOutline=outline||{mode:'rect',x:bounds.x,y:bounds.y,w:bounds.w,h:bounds.h};
+  selectionPreview=null;
+  renderCanvas(false);
+  say('Selection created. Use Delete, Copy to new layer or Crop to selection.');
+}
+function clearActiveSelection() {
+  activeSelectionMask=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
+  renderCanvas(true);
+}
+function drawSelectionOutline(ctx2, outline) {
+  if(!outline)return;
+  const path=()=>{
+    ctx2.beginPath();
+    if(outline.mode==='rect')ctx2.rect(outline.x,outline.y,outline.w,outline.h);
+    else if(outline.mode==='ellipse')ctx2.ellipse(outline.x+outline.w/2,outline.y+outline.h/2,Math.max(.5,outline.w/2),Math.max(.5,outline.h/2),0,0,Math.PI*2);
+    else if(outline.mode==='lasso'||outline.mode==='magic'){
+      if(outline.points&&outline.points.length){ctx2.moveTo(outline.points[0].x,outline.points[0].y);outline.points.slice(1).forEach(p=>ctx2.lineTo(p.x,p.y));ctx2.closePath();}
+      else ctx2.rect(outline.x,outline.y,outline.w,outline.h);
+    }
+  };
+  ctx2.save();path();ctx2.lineWidth=Math.max(1.2,doc.width/Math.max(1,canvas.getBoundingClientRect().width));
+  ctx2.setLineDash([6*doc.width/Math.max(1,canvas.getBoundingClientRect().width),4*doc.width/Math.max(1,canvas.getBoundingClientRect().width)]);
+  ctx2.lineDashOffset=0;ctx2.strokeStyle='#17202a';ctx2.stroke();
+  ctx2.lineDashOffset=5*doc.width/Math.max(1,canvas.getBoundingClientRect().width);ctx2.strokeStyle='#f5f9fd';ctx2.stroke();
+  ctx2.restore();
+}
+const baseRenderCanvasForSelection=renderCanvas;
+renderCanvas=function(showSelection) {
+  baseRenderCanvasForSelection(showSelection);
+  const mask=activeSelectionMask;
+  if(mask) {
+    ctx.save();ctx.globalAlpha=.2;ctx.drawImage(mask,0,0);ctx.restore();
+    drawSelectionOutline(ctx,activeSelectionOutline);
+  }
+  if(selectionPreview) {
+    ctx.save();ctx.fillStyle='#3c9fe8';ctx.globalAlpha=.16;
+    const p=selectionPreview;
+    if(p.mode==='rect')ctx.fillRect(p.bounds.x,p.bounds.y,p.bounds.w,p.bounds.h);
+    else if(p.mode==='ellipse'){ctx.beginPath();ctx.ellipse(p.bounds.x+p.bounds.w/2,p.bounds.y+p.bounds.h/2,p.bounds.w/2,p.bounds.h/2,0,0,Math.PI*2);ctx.fill();}
+    else if(p.points.length>2){ctx.beginPath();ctx.moveTo(p.points[0].x,p.points[0].y);p.points.slice(1).forEach(q=>ctx.lineTo(q.x,q.y));ctx.closePath();ctx.fill();}
+    ctx.globalAlpha=1;drawSelectionOutline(ctx,p.mode==='lasso'?{mode:'lasso',points:p.points}:Object.assign({mode:p.mode},p.bounds));
+    ctx.restore();
+  }
+};
+function beginRegionSelection(mode,point,event) {
+  if(canvas.setPointerCapture)canvas.setPointerCapture(event.pointerId);
+  pointerAction={kind:'region-selection',mode,start:point,points:[point]};
+  selectionPreview={mode,points:[point],bounds:{x:point.x,y:point.y,w:0,h:0}};
+  activeSelectionMask=null;activeSelectionBounds=null;activeSelectionOutline=null;
+  $('#stageHint').hidden=true;renderCanvas(false);
+}
+function updateRegionSelection(point) {
+  const action=pointerAction;if(!action||action.kind!=='region-selection')return;
+  if(action.mode==='lasso')action.points.push(point);
+  const points=action.mode==='lasso'?action.points:[action.start,point];
+  selectionPreview={mode:action.mode,points:points,bounds:pointBounds(points)};
+  renderCanvas(false);
+}
+function finishRegionSelection() {
+  const action=pointerAction;if(!action||action.kind!=='region-selection')return;
+  pointerAction=null;
+  const bounds=pointBounds(action.mode==='lasso'?action.points:[action.start,selectionPreview.points[selectionPreview.points.length-1]]);
+  if(bounds.w<2||bounds.h<2){selectionPreview=null;renderCanvas(true);say('Selection is too small.');return;}
+  const outline=action.mode==='lasso'?{mode:'lasso',points:action.points}:Object.assign({mode:action.mode},bounds);
+  const mask=maskCanvasFromOutline(outline);
+  setActiveSelection(mask,bounds,outline);
+}
+function createMagicWandSelection(point) {
+  try {
+    baseRenderCanvasForSelection(false);
+    const width=doc.width,height=doc.height,total=width*height;
+    if(total>12000000)throw new Error('Magic Wand selection is limited to 12 megapixels for browser memory.');
+    const image=ctx.getImageData(0,0,width,height),data=image.data;
+    const x=Math.max(0,Math.min(width-1,Math.floor(point.x))),y=Math.max(0,Math.min(height-1,Math.floor(point.y)));
+    const seedIndex=y*width+x,offset=seedIndex*4,sr=data[offset],sg=data[offset+1],sb=data[offset+2],sa=data[offset+3];
+    const threshold=toolTolerance*toolTolerance*3;
+    const visited=new Uint8Array(total),queue=new Uint32Array(total),maskData=new ImageData(width,height);
+    let head=0,tail=0,minX=width,minY=height,maxX=-1,maxY=-1;
+    const add=index=>{
+      if(index<0||index>=total||visited[index])return;
+      visited[index]=1;const i=index*4,dr=data[i]-sr,dg=data[i+1]-sg,db=data[i+2]-sb;
+      const alphaMatch=sa<8?data[i+3]<8:Math.abs(data[i+3]-sa)<100;
+      if(alphaMatch&&dr*dr+dg*dg+db*db<=threshold)queue[tail++]=index;
+    };
+    add(seedIndex);
+    while(head<tail){
+      const index=queue[head++],i=index*4,px=index%width,py=(index/width)|0;
+      maskData.data[i]=58;maskData.data[i+1]=150;maskData.data[i+2]=224;maskData.data[i+3]=255;
+      minX=Math.min(minX,px);minY=Math.min(minY,py);maxX=Math.max(maxX,px);maxY=Math.max(maxY,py);
+      if(px>0)add(index-1);if(px<width-1)add(index+1);if(py>0)add(index-width);if(py<height-1)add(index+width);
+    }
+    if(!tail){say('No connected pixels matched that colour.');return;}
+    const mask=document.createElement('canvas');mask.width=width;mask.height=height;
+    mask.getContext('2d').putImageData(maskData,0,0);
+    setActiveSelection(mask,{x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1},{mode:'magic',x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1});
+    say('Magic Wand selected '+tail.toLocaleString()+' connected pixels.');
+  } catch(error) { say(error.message||'Magic Wand selection failed.'); }
+}
+function selectionMaskForImageLayer(layer,width,height) {
+  const mask=document.createElement('canvas');mask.width=width;mask.height=height;
+  const mctx=mask.getContext('2d');
+  mctx.drawImage(activeSelectionMask,layer.x,layer.y,layer.w,layer.h,0,0,width,height);
+  return mask;
+}
+async function deleteImagePixelsInSelection() {
+  if(!activeSelectionMask){say('Create a selection first.');return;}
+  const layer=selectedImageLayer();
+  if(!layer){say('Select an unlocked image layer before deleting selected pixels.');return;}
+  try{
+    const image=await waitForImage(layer.src),temp=document.createElement('canvas');
+    temp.width=image.naturalWidth;temp.height=image.naturalHeight;
+    const tctx=temp.getContext('2d');tctx.drawImage(image,0,0);
+    const mask=selectionMaskForImageLayer(layer,temp.width,temp.height);
+    tctx.globalCompositeOperation='destination-out';tctx.drawImage(mask,0,0);tctx.globalCompositeOperation='source-over';
+    const old=layer.src;checkpoint('Delete selected pixels');layer.src=temp.toDataURL('image/png');imageCache.delete(old);
+    clearActiveSelection();drawAll();scheduleSave();say('Selected pixels removed from the active image layer.');
+  }catch(error){say(error.message||'Could not clear selected pixels.');}
+}
+function makeSelectionImage() {
+  if(!activeSelectionMask){say('Create a selection first.');return null;}
+  baseRenderCanvasForSelection(false);
+  const bounds=activeSelectionBounds,x=Math.max(0,Math.floor(bounds.x)),y=Math.max(0,Math.floor(bounds.y));
+  const w=Math.min(doc.width-x,Math.max(1,Math.ceil(bounds.w))),h=Math.min(doc.height-y,Math.max(1,Math.ceil(bounds.h)));
+  const out=document.createElement('canvas');out.width=w;out.height=h;
+  const octx=out.getContext('2d');octx.drawImage(canvas,x,y,w,h,0,0,w,h);
+  octx.globalCompositeOperation='destination-in';octx.drawImage(activeSelectionMask,x,y,w,h,0,0,w,h);
+  octx.globalCompositeOperation='source-over';
+  return {canvas:out,x,y,w,h};
+}
+function copySelectionToLayer(cut) {
+  const selection=makeSelectionImage();if(!selection)return;
+  const src=selection.canvas.toDataURL('image/png');
+  checkpoint(cut?'Cut selection to new layer':'Copy selection to new layer');
+  if(cut) {
+    const layer=selectedImageLayer();
+    if(layer) {
+      const old=layer.src,mask=selectionMaskForImageLayer(layer,layer.w>0?loadImage(layer.src).img.naturalWidth:1,layer.h>0?loadImage(layer.src).img.naturalHeight:1);
+      const image=loadImage(layer.src);
+      if(image.ready) {
+        const temp=document.createElement('canvas');temp.width=image.img.naturalWidth;temp.height=image.img.naturalHeight;
+        const tctx=temp.getContext('2d');tctx.drawImage(image.img,0,0);tctx.globalCompositeOperation='destination-out';tctx.drawImage(mask,0,0);
+        layer.src=temp.toDataURL('image/png');imageCache.delete(old);
+      }
+    }
+  }
+  const next=makeLayer('image',{name:cut?'Cut selection':'Copied selection',src,x:selection.x,y:selection.y,w:selection.w,h:selection.h});
+  doc.layers.push(next);doc.selected=next.id;
+  clearActiveSelection();drawAll();scheduleSave();say(cut?'Selection moved to a new layer.':'Selection copied to a new layer.');
+}
+function cropToActiveSelection() {
+  const selection=makeSelectionImage();if(!selection)return;
+  const src=selection.canvas.toDataURL('image/png');checkpoint('Crop to selection');
+  doc.width=selection.w;doc.height=selection.h;
+  doc.layers=[makeLayer('image',{name:'Selection crop',src,x:0,y:0,w:selection.w,h:selection.h})];
+  doc.selected=doc.layers[0].id;clearActiveSelection();drawAll();scheduleSave();say('Canvas cropped to selected pixels.');
+}
+function invertActiveSelection() {
+  if(!activeSelectionMask){say('Create a selection first.');return;}
+  const w=doc.width,h=doc.height,source=activeSelectionMask.getContext('2d').getImageData(0,0,w,h);
+  const mask=document.createElement('canvas');mask.width=w;mask.height=h;
+  const out=mask.getContext('2d').createImageData(w,h);
+  let minX=w,minY=h,maxX=-1,maxY=-1;
+  for(let i=0;i<source.data.length;i+=4){
+    const alpha=source.data[i+3]?0:255;
+    out.data[i]=58;out.data[i+1]=150;out.data[i+2]=224;out.data[i+3]=alpha;
+    if(alpha){const p=i/4,x=p%w,y=(p/w)|0;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);}
+  }
+  mask.getContext('2d').putImageData(out,0,0);
+  activeSelectionMask=mask;activeSelectionBounds={x:minX,y:minY,w:Math.max(1,maxX-minX+1),h:Math.max(1,maxY-minY+1)};
+  activeSelectionOutline={mode:'magic',x:0,y:0,w:doc.width,h:doc.height};renderCanvas(false);say('Selection inverted.');
+}
+function selectAllCanvas() {
+  const outline={mode:'rect',x:0,y:0,w:doc.width,h:doc.height};
+  setActiveSelection(maskCanvasFromOutline(outline),outline,outline);
+}
+function commandSelection(command) {
+  if(command==='select-all')selectAllCanvas();
+  else if(command==='deselect')clearActiveSelection();
+  else if(command==='invert-selection')invertActiveSelection();
+  else if(command==='copy-selection')copySelectionToLayer(false);
+  else if(command==='cut-selection')copySelectionToLayer(true);
+  else if(command==='crop-selection')cropToActiveSelection();
+}
+const previousRunStudioCommandSelection=runStudioCommand;
+runStudioCommand=function(command) {
+  if(['select-all','deselect','invert-selection','copy-selection','cut-selection','crop-selection'].includes(command)){commandSelection(command);return;}
+  previousRunStudioCommandSelection(command);
+};
+menuDefinitions.image.push(
+  ['SELECTION','select-all','Select all'],
+  ['','invert-selection','Invert selection'],
+  ['','copy-selection','Copy selection to new layer'],
+  ['','cut-selection','Cut selection to new layer'],
+  ['','crop-selection','Crop to selection'],
+  ['','deselect','Deselect']
+);
+const previousSetToolSelection=setTool;
+setTool=function(name) {
+  previousSetToolSelection(name);
+  const names={'select-rect':'Rectangle selection','select-ellipse':'Ellipse selection',lasso:'Freehand lasso',wand:'Magic Wand selection'};
+  if(names[name])$('#toolStatus').textContent=names[name]+' active';
+  if(selectionTools.has(name)||name==='wand')canvas.style.cursor='crosshair';
+};
+const priorPointerDownSelection=pointerDownUpgrade;
+const priorPointerMoveSelection=pointerMoveUpgrade;
+const priorPointerFinishSelection=pointerFinishUpgrade;
+canvas.removeEventListener('pointerdown',priorPointerDownSelection,true);
+canvas.removeEventListener('pointermove',priorPointerMoveSelection,true);
+canvas.removeEventListener('pointerup',priorPointerFinishSelection,true);
+canvas.removeEventListener('pointercancel',priorPointerFinishSelection,true);
+pointerDownUpgrade=function(event) {
+  if(!doc||(event.pointerType==='mouse'&&event.button!==0))return;
+  const point=pointFromEvent(event);
+  if(selectionTools.has(activeTool)){
+    event.preventDefault();event.stopImmediatePropagation();
+    beginRegionSelection(activeTool==='select-rect'?'rect':activeTool==='select-ellipse'?'ellipse':'lasso',point,event);return;
+  }
+  if(activeTool==='wand'){
+    event.preventDefault();event.stopImmediatePropagation();createMagicWandSelection(point);return;
+  }
+  priorPointerDownSelection(event);
+};
+pointerMoveUpgrade=function(event) {
+  if(pointerAction&&pointerAction.kind==='region-selection'){
+    event.preventDefault();event.stopImmediatePropagation();updateRegionSelection(pointFromEvent(event));return;
+  }
+  priorPointerMoveSelection(event);
+};
+pointerFinishUpgrade=function(event) {
+  if(pointerAction&&pointerAction.kind==='region-selection'){
+    event.preventDefault();event.stopImmediatePropagation();finishRegionSelection();return;
+  }
+  priorPointerFinishSelection(event);
+};
+canvas.addEventListener('pointerdown',pointerDownUpgrade,true);
+canvas.addEventListener('pointermove',pointerMoveUpgrade,true);
+canvas.addEventListener('pointerup',pointerFinishUpgrade,true);
+canvas.addEventListener('pointercancel',pointerFinishUpgrade,true);
+$('#clearSelection').addEventListener('click',clearActiveSelection);
+document.addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='a'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){
+    event.preventDefault();selectAllCanvas();
+  }
+});
 
 function initialize(){
  try{
