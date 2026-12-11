@@ -3223,3 +3223,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   .start-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(prefers-reduced-motion:reduce){.tool-button,.mode-button,.toolbar-utility-button{transition:none!important}}
+
+/* Checkerboard transparency preview behind the actual editable artboard */
+#artboard{
+  background-color:#e7ebf0;
+  background-image:
+    linear-gradient(45deg,#c9d0d9 25%,transparent 25%),
+    linear-gradient(-45deg,#c9d0d9 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#c9d0d9 75%),
+    linear-gradient(-45deg,transparent 75%,#c9d0d9 75%);
+  background-size:20px 20px;
+  background-position:0 0,0 10px,10px -10px,-10px 0;
+}
