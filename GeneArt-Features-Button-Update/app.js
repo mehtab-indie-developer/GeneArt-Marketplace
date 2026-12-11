@@ -3393,7 +3393,7 @@ function showAsset(id) {
     : '<div class="ga-asset-gallery-note"><span>GENEART PREVIEW</span><span>ORIGINAL ASSET IMAGE</span></div>';
 
   let markup = '<div class="asset-detail-page">';
-  markup += '<div class="detail-topline"><span>GENEART / ASSET LIBRARY</span><span>' + escapeHTML(String(asset.category || "ASSET").toUpperCase()) + '</span></div>';
+  markup += '<div class="detail-topline"><div class="ga-asset-top-ident"><span>GENEART / ASSET LIBRARY</span><span class="ga-asset-top-category">' + escapeHTML(String(asset.category || "ASSET").toUpperCase()) + '</span></div><button class="ga-asset-top-close" type="button" data-modal-close aria-label="Close asset details">CLOSE <b>×</b></button></div>';
   markup += '<div class="detail-hero-grid" id="gaAssetOverview"><div class="ga-asset-preview-column">';
   markup += '<div class="detail-visual ga-asset-main-preview" data-ga-asset-preview>';
   markup += '<div class="ga-asset-preview-toolbar"><span><i></i> LIVE ASSET PREVIEW</span><span data-ga-preview-count>01 / ' + previewCount + '</span></div>';
@@ -3406,17 +3406,25 @@ function showAsset(id) {
   markup += '<p class="detail-description">' + escapeHTML(asset.description || "Explore this GeneArt digital resource and its available details.") + '</p>';
   markup += '<div class="ga-asset-quick-facts"><span><i>✓</i> Preview available</span><span><i>◇</i> ' + escapeHTML(asset.format || "Digital file") + '</span><span><i>↓</i> ' + (Array.isArray(asset.downloads) && asset.downloads.length ? asset.downloads.length + " download options" : "Details and preview") + '</span></div>';
   markup += '<div class="detail-heading-actions"><button class="button button-dark" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? "♥ Saved to library" : "♡ Save to library") + '</button><button class="ga-asset-share-button" type="button" data-ga-share-asset>SHARE ASSET ↗</button><button class="ga-asset-copy-link" type="button" data-ga-copy-asset-link>COPY LINK</button><button class="ga-asset-copy-details" type="button" data-ga-copy-details>COPY DETAILS</button><span class="detail-live-note"><i></i> PREVIEW AVAILABLE</span></div><div class="detail-download-panel ga-hero-download-panel" id="gaAssetDownloads"><div class="ga-hero-download-heading">DOWNLOAD OPTIONS <span>FILES &amp; FORMATS</span></div>' + downloadMarkup(asset) + '</div></div></div>';
-  markup += '<nav class="ga-asset-section-nav" aria-label="Asset details sections"><button type="button" class="is-active" data-ga-detail-jump="gaAssetOverview">Overview</button><button type="button" data-ga-detail-jump="gaAssetSpecs">Specifications</button><button type="button" data-ga-detail-jump="gaAssetCompatibility">Compatibility</button><button type="button" data-ga-detail-jump="gaAssetDownloads">Downloads</button><button type="button" data-ga-detail-jump="gaAssetRelated">Related assets</button></nav>';
+  markup += '<nav class="ga-asset-section-nav" aria-label="Asset details sections"><button type="button" class="is-active" data-ga-detail-jump="gaAssetOverview">Overview</button><button type="button" data-ga-detail-jump="gaAssetSpecs">Specifications</button><button type="button" data-ga-detail-jump="gaAssetCompatibility">Compatibility</button><button type="button" data-ga-detail-jump="gaAssetCreator">Creator &amp; License</button><button type="button" data-ga-detail-jump="gaAssetDownloads">Downloads</button><button type="button" data-ga-detail-jump="gaAssetRelated">Related assets</button></nav>';
   markup += '<div class="detail-section-heading" id="gaAssetSpecs"><span>01 / SPECIFICATIONS</span><i></i></div><div class="detail-spec-grid">';
   markup += '<div><small>CATEGORY</small><strong>' + escapeHTML(asset.category || "—") + '</strong></div><div><small>FILE FORMAT</small><strong>' + escapeHTML(asset.format || "Not supplied") + '</strong></div><div><small>FILE SIZE</small><strong>' + escapeHTML(asset.fileSize || "Not supplied") + '</strong></div>';
   markup += '<div><small>LICENSE</small><div class="ga-license-value"><strong>' + escapeHTML(asset.license || "Not supplied") + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy license" title="Copy license">COPY</button></div></div>';
   markup += '<div><small>RELEASE DATE</small><strong>' + escapeHTML(asset.date || "Not supplied") + '</strong></div><div><small>ASSET ID</small><strong class="ga-asset-id-value">' + escapeHTML(asset.id) + '</strong></div></div>';
   markup += '<div class="detail-section-heading" id="gaAssetCompatibility"><span>02 / PLATFORMS & COMPATIBILITY</span><i></i></div>';
   markup += '<p class="detail-section-note">' + (asset.compatibility ? escapeHTML(asset.compatibility) : "Platform tags are provided as listing guidance. Verify exact support and version requirements before publishing.") + '</p><div class="platform-list">' + platforms + '</div>';
+  markup += '<div class="detail-section-heading" id="gaAssetCreator"><span>03 / CREATOR &amp; USAGE</span><i></i></div>';
+  const creatorName = String(asset.creatorName || asset.creator || asset.author || "").trim();
+  const creatorUrl = safeDownloadURL(asset.creatorUrl);
+  const creatorOrigin = creatorOriginBadgeMarkup(asset);
+  const licenseName = String(asset.license || asset.licence || "").trim();
+  const licenseNeedsReview = !licenseName || /demo|not supplied|not yet assigned|see model-specific/i.test(licenseName);
+  const creatorVersion = [asset.assetVersion, asset.updatedDate].filter(Boolean).map(value => escapeHTML(value)).join(" · ");
+  markup += '<div class="ga-asset-owner-grid"><article class="ga-asset-owner-card"><div class="ga-asset-owner-icon">✦</div><div class="ga-asset-owner-copy"><small>CREATED BY</small><strong>' + escapeHTML(creatorName || "Creator details not supplied") + '</strong><p>' + (creatorName ? "Creator attribution provided with this listing." : "A creator name has not been added to this listing yet.") + '</p>' + (creatorOrigin ? '<div class="ga-asset-origin-line">' + creatorOrigin + '</div>' : '') + (creatorUrl ? '<a class="ga-asset-creator-link" href="' + escapeHTML(creatorUrl) + '" target="_blank" rel="noopener noreferrer">VISIT CREATOR PAGE ↗</a>' : '') + '</div></article><article class="ga-asset-owner-card ga-asset-license-card"><div class="ga-asset-owner-icon">◇</div><div class="ga-asset-owner-copy"><small>LICENSE &amp; USAGE</small><strong>' + escapeHTML(licenseName || "License not supplied") + '</strong><span class="ga-asset-license-status ' + (licenseNeedsReview ? 'is-review' : 'is-listed') + '">' + (licenseNeedsReview ? 'REVIEW TERMS' : 'LICENSE LISTED') + '</span><p>' + (licenseNeedsReview ? "Confirm the original license and permissions with the creator before using or redistributing this asset." : "Review the license’s original terms before redistribution or commercial use.") + '</p><button class="ga-asset-attribution-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" title="Copy asset name, creator and license">COPY ATTRIBUTION</button></div></article>' + (creatorVersion ? '<article class="ga-asset-owner-card ga-asset-release-card"><div class="ga-asset-owner-icon">⌁</div><div class="ga-asset-owner-copy"><small>RELEASE INFORMATION</small><strong>' + creatorVersion + '</strong><p>Version and update information supplied by the listing.</p></div></article>' : '') + '</div>';
   markup += '<div class="detail-section-heading" id="gaAssetTags"><span>03 / TAGS</span><i></i></div><div class="detail-tags">' + (tags || '<span class="detail-tag">#GeneArt</span>') + '</div>';
   
   markup += '<div id="gaAssetRelated">' + relatedItemsMarkup(asset) + '</div><div class="detail-bottom-actions"><button class="button button-outline" type="button" data-modal-close>Close asset view</button><span>GENEART / DIGITAL ASSET MARKETPLACE</span></div>';
-  markup += '<div class="ga-asset-lightbox" data-ga-asset-lightbox hidden role="dialog" aria-modal="true" aria-label="Expanded asset preview"><div class="ga-asset-lightbox-bar"><div><span>GENEART / FULL PREVIEW</span><strong data-ga-lightbox-title>' + escapeHTML(asset.name) + '</strong></div><div class="ga-asset-lightbox-actions"><button type="button" data-ga-preview-zoom="out" aria-label="Zoom out">−</button><button type="button" data-ga-preview-zoom="reset">100%</button><button type="button" data-ga-preview-zoom="in" aria-label="Zoom in">＋</button><button type="button" data-ga-preview-close aria-label="Close preview">×</button></div></div><div class="ga-asset-lightbox-stage"><button type="button" class="ga-lightbox-step ga-lightbox-step-prev" data-ga-preview-step="prev" aria-label="Previous image">‹</button><img data-ga-lightbox-image src="' + escapeHTML(firstPreview) + '" alt="' + escapeHTML(asset.name) + ' full preview"><button type="button" class="ga-lightbox-step ga-lightbox-step-next" data-ga-preview-step="next" aria-label="Next image">›</button></div><div class="ga-asset-lightbox-footer"><span data-ga-lightbox-count>IMAGE 01 / ' + previewCount + '</span><span>SCROLL TO ZOOM · ← / → CHANGE IMAGE · ESC CLOSE</span></div></div>';
+  markup += '<div class="ga-asset-lightbox" data-ga-asset-lightbox hidden role="dialog" aria-modal="true" aria-label="Expanded asset preview"><div class="ga-asset-lightbox-bar"><div><span>GENEART / FULL PREVIEW</span><strong data-ga-lightbox-title>' + escapeHTML(asset.name) + '</strong></div><div class="ga-asset-lightbox-actions"><button type="button" data-ga-preview-zoom="out" aria-label="Zoom out">−</button><button type="button" data-ga-preview-zoom="reset">100%</button><button type="button" data-ga-preview-zoom="in" aria-label="Zoom in">＋</button><button type="button" data-ga-preview-open-file title="Open original image file">↗</button><button type="button" data-ga-preview-close aria-label="Close preview">×</button></div></div><div class="ga-asset-lightbox-stage"><button type="button" class="ga-lightbox-step ga-lightbox-step-prev" data-ga-preview-step="prev" aria-label="Previous image">‹</button><img data-ga-lightbox-image src="' + escapeHTML(firstPreview) + '" alt="' + escapeHTML(asset.name) + ' full preview"><button type="button" class="ga-lightbox-step ga-lightbox-step-next" data-ga-preview-step="next" aria-label="Next image">›</button></div><div class="ga-asset-lightbox-footer"><span data-ga-lightbox-count>IMAGE 01 / ' + previewCount + '</span><span>SCROLL TO ZOOM · ← / → CHANGE IMAGE · ESC CLOSE</span></div></div>';
   markup += '</div>';
   openModal(markup);
 
@@ -3456,6 +3464,12 @@ function showAsset(id) {
   const closePreview = () => { if (!lightbox) return; lightbox.hidden = true; document.body.classList.remove("ga-preview-open"); if (previewOpener && previewOpener.isConnected) previewOpener.focus({preventScroll:true}); previewOpener = null; };
 
   page.addEventListener("click", async event => {
+    const openOriginal = event.target.closest("[data-ga-preview-open-file]");
+    if (openOriginal) {
+      const sourceImage = previewImages[previewIndex];
+      if (sourceImage) window.open(sourceImage, "_blank", "noopener,noreferrer");
+      return;
+    }
     const step = event.target.closest("[data-ga-preview-step]");
     if (step) { showPreview(previewIndex + (step.dataset.gaPreviewStep === "next" ? 1 : -1)); return; }
     const thumb = event.target.closest("[data-ga-preview-thumb]");
@@ -3504,6 +3518,25 @@ function showAsset(id) {
       } catch (error) { if (error && error.name !== "AbortError") showToast("Could not share the link. Use Copy Link instead."); }
     }
   });
+  const assetModalPanel = $(".modal-panel");
+  const navItems = Array.from(page.querySelectorAll("[data-ga-detail-jump]"));
+  const syncActiveSection = () => {
+    if (!assetModalPanel || !navItems.length) return;
+    const panelTop = assetModalPanel.getBoundingClientRect().top + 115;
+    let active = navItems[0];
+    navItems.forEach(button => {
+      const target = page.querySelector("#" + button.dataset.gaDetailJump);
+      if (target && target.getBoundingClientRect().top <= panelTop) active = button;
+    });
+    navItems.forEach(button => {
+      const selected = button === active;
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-current", selected ? "location" : "false");
+    });
+  };
+  if (assetModalPanel) assetModalPanel.addEventListener("scroll", syncActiveSection, {passive:true});
+  window.requestAnimationFrame(syncActiveSection);
+
   const copyAssetText = async value => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(value);
