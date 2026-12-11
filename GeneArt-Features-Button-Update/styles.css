@@ -5861,3 +5861,5 @@ html[data-site-theme="poison"]{background:#26320b!important}
   .mat-subcat-filter-heading{align-items:stretch;flex-direction:column;gap:12px;width:100%}
   .ga-audio-zip-button{width:100%;align-items:center;text-align:center}
 }
+
+.mat-subcat-filter-heading-plain{display:contents}
