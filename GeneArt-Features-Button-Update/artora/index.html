@@ -1,153 +1,124 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#202124">
-<meta name="description" content="Artora — GeneArt's professional image editing workspace.">
-<title>Artora — Image Editor | GeneArt</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111820">
+<meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
+<title>Artora Studio — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg" type="image/svg+xml">
-<link rel="stylesheet" href="artora.css?v=20261211-04-creator-youtube">
+<link rel="stylesheet" href="artora.css?v=20261211-06-workbench">
 </head>
 <body>
-<div class="editor-app">
-<header class="app-topbar">
- <div class="brand-zone"><a class="brand-icon" href="../index.html" title="Back to GeneArt"><img src="../assets/features/cards/artora.svg" alt=""></a><div class="brand-name">ARTORA <small>BY GENEART</small></div></div>
- <nav class="main-menus" aria-label="Editor menus">
-  <button>File</button><button>Edit</button><button>Image</button><button>Layer</button><button>Type</button><button>Select</button><button>Filter</button><button>View</button><button>Window</button><button>Help</button>
- </nav>
- <div class="top-actions"><span class="sync-state"><i></i> Workspace preview</span><div class="mode-switcher" role="group" aria-label="Choose editor mode"><button class="active" type="button" data-mode-button="photo">Image</button><button type="button" data-mode-button="ui">UI Design</button><button type="button" data-mode-button="youtube">YouTube</button></div><button class="action-tool-btn" id="openSignature" type="button">Signature</button><button class="action-tool-btn" id="openTickLibrary" type="button">Tick Library</button><button class="templates-btn" id="openTemplates" type="button">Templates</button><button class="top-icon" title="Search">⌕</button><button class="top-icon" title="Settings">⚙</button><button class="share-btn">Share</button><button class="export-btn" disabled>Export <span>⌄</span></button></div>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="../index.html" title="Back to GeneArt"><img src="../assets/features/cards/artora.svg" alt=""><span>ARTORA<small>BY GENEART</small></span></a>
+  <div class="mode-switch" role="group" aria-label="Workspace">
+    <button class="mode-button active" data-mode="image" type="button"><span class="mode-dot"></span>Image</button>
+    <button class="mode-button" data-mode="ui" type="button"><span class="mode-dot"></span>UI Design</button>
+    <button class="mode-button" data-mode="youtube" type="button"><span class="mode-dot"></span>YouTube</button>
+  </div>
+  <div class="top-actions">
+    <button class="top-button" id="newDocument" type="button" title="Start a new document">New</button>
+    <button class="top-button" id="openImage" type="button" title="Open an image from your computer">Open image</button>
+    <button class="icon-action" id="undoAction" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 7 7v1"/></svg></button>
+    <button class="icon-action" id="redoAction" type="button" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5m5 5h-9a7 7 0 0 0-7 7v1"/></svg></button>
+    <span class="top-divider"></span>
+    <button class="top-button" id="templatesAction" type="button">Templates</button>
+    <button class="top-button" id="signatureAction" type="button">Signature</button>
+    <button class="top-button" id="ticksAction" type="button">Tick library</button>
+    <button class="top-button save-button" id="saveProject" type="button">Save project</button>
+    <button class="top-button export-button" id="exportPng" type="button">Export PNG</button>
+  </div>
 </header>
 
-<div class="document-tabs">
- <div class="doc-tab active"><span class="doc-dot"></span><span>Portrait Study 01</span><small>×</small></div><button class="new-tab" title="New document">＋</button>
- <div class="doc-tab-info">1080 × 1350 px <span>·</span> RGB / 8</div>
-</div>
-
-<div class="context-bar">
- <div class="context-tool"><span class="tool-preview">↖</span><strong>Move Tool</strong><span class="context-divider"></span><label>Auto-select <input type="checkbox" checked disabled></label><label>Show transform controls <input type="checkbox" disabled></label></div>
- <div class="context-coordinates"><span>X <b>0 px</b></span><span>Y <b>0 px</b></span><span>W <b>100%</b></span><span>H <b>100%</b></span><span class="context-divider"></span><span class="muted">Align</span><span class="align-icons">☰　▤　▥</span></div>
-</div>
-
 <div class="workspace">
- <aside class="tool-rail" aria-label="Tools">
-  <div class="tool-group">
-   <button class="tool-button active" data-tool="Move" title="Move tool" aria-label="Move tool">↖</button>
-   <button class="tool-button" data-tool="Marquee" title="Marquee selection" aria-label="Marquee selection">▧</button>
-   <button class="tool-button" data-tool="Lasso" title="Lasso selection" aria-label="Lasso selection">〰</button>
-   <button class="tool-button" data-tool="Object Select" title="Object selection" aria-label="Object selection">◉</button>
-   <button class="tool-button" data-tool="Crop" title="Crop tool" aria-label="Crop tool">⛶</button>
-   <button class="tool-button" data-tool="Eyedropper" title="Eyedropper" aria-label="Eyedropper">◈</button>
-  </div>
-  <div class="tool-separator"></div>
-  <div class="tool-group">
-   <button class="tool-button" data-tool="Brush" title="Brush" aria-label="Brush">🖌</button>
-   <button class="tool-button" data-tool="Eraser" title="Eraser" aria-label="Eraser">▱</button>
-   <button class="tool-button" data-tool="Gradient" title="Gradient" aria-label="Gradient">◩</button>
-   <button class="tool-button" data-tool="Clone Stamp" title="Clone stamp" aria-label="Clone stamp">✣</button>
-   <button class="tool-button" data-tool="Healing" title="Healing brush" aria-label="Healing brush">✚</button>
-   <button class="tool-button" data-tool="Blur" title="Blur / sharpen" aria-label="Blur">◌</button>
-  </div>
-  <div class="tool-separator"></div>
-  <div class="tool-group">
-   <button class="tool-button" data-tool="Text" title="Text" aria-label="Text tool">T</button>
-   <button class="tool-button" data-tool="Pen" title="Pen" aria-label="Pen tool">✒</button>
-   <button class="tool-button" data-tool="Shapes" title="Shapes" aria-label="Shapes">□</button>
-   <button class="tool-button" data-tool="Hand" title="Hand / pan" aria-label="Hand tool">✋</button>
-   <button class="tool-button" data-tool="Zoom" title="Zoom" aria-label="Zoom">⌕</button>
-  </div>
-  <div class="tool-colors"><span class="fg-color"></span><span class="bg-color"></span><button title="Default colors">↙</button></div>
-  <div class="tool-rail-footer"><button title="More tools">•••</button></div>
- </aside>
+  <aside class="toolbox" aria-label="Canvas tools">
+    <div class="toolbox-heading">TOOLS</div>
+    <button class="tool-button active" type="button" data-tool="select" title="Move and select layers"><svg viewBox="0 0 24 24"><path d="m5 3 14 11-7 1-3 6z"/></svg><span>Move</span></button>
+    <button class="tool-button" type="button" data-tool="brush" title="Draw with the selected colour"><svg viewBox="0 0 24 24"><path d="m4 16 9-9 4 4-9 9H4zM13 7l2-2 4 4-2 2M4 20h16"/></svg><span>Brush</span></button>
+    <button class="tool-button" type="button" data-tool="eraser" title="Erase painted pixels"><svg viewBox="0 0 24 24"><path d="m4 15 9-10 7 6-9 10H7zM9 21h11"/></svg><span>Eraser</span></button>
+    <button class="tool-button" type="button" data-tool="text" title="Add editable text"><svg viewBox="0 0 24 24"><path d="M4 6V4h16v2M12 4v16M8 20h8"/></svg><span>Text</span></button>
+    <button class="tool-button" type="button" data-tool="shape" title="Draw a rectangle"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/></svg><span>Shape</span></button>
+    <button class="tool-button" type="button" data-tool="crop" title="Crop the document"><svg viewBox="0 0 24 24"><path d="M7 3v14a2 2 0 0 0 2 2h12M3 7h14a2 2 0 0 1 2 2v12"/></svg><span>Crop</span></button>
+    <button class="tool-button" type="button" data-tool="image" title="Insert an image"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5L5 19"/></svg><span>Image</span></button>
+    <div class="toolbox-divider"></div>
+    <div class="tool-settings">
+      <label for="activeColor">Colour</label>
+      <input id="activeColor" type="color" value="#236fce" aria-label="Active drawing colour">
+      <label for="brushSize">Size <b id="brushSizeValue">8 px</b></label>
+      <input id="brushSize" type="range" min="1" max="80" value="8">
+    </div>
+    <div class="toolbox-tip">Select a tool, then use it directly on the canvas.</div>
+  </aside>
 
- <main class="canvas-area">
-  <div class="canvas-toolbar">
-   <div class="canvas-breadcrumb"><span>DOCUMENT</span><b> / </b><strong>Portrait Study 01</strong><em>Unsaved preview</em></div>
-   <div class="canvas-controls"><button id="zoomOut" title="Zoom out">−</button><span id="zoomValue">68%</span><button id="zoomIn" title="Zoom in">＋</button><span class="vline"></span><button id="fitCanvas">Fit</button><button id="canvasTemplates" title="Browse free templates">▦</button><button title="Center canvas">◎</button></div>
-  </div>
-  <div class="canvas-viewport" id="canvasViewport">
-   <div class="canvas-ruler ruler-top"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000 px</span></div>
-   <div class="canvas-ruler ruler-left"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000</span><span>1100</span><span>1200 px</span></div>
-   <div class="artboard" id="artboard"><img src="../assets/features/screenshots/artora-canvas.svg" alt="Artora sample editorial portrait canvas"><div class="artboard-tag">PORTRAIT STUDY · 01</div><div class="ui-elements" id="uiElements" aria-label="Design elements"></div><div class="youtube-overlay" id="youtubeOverlay" hidden><div class="youtube-headline" id="youtubeHeadline">YOUR VIDEO TITLE</div><div class="youtube-subtitle" id="youtubeSubtitle">THE STORY STARTS HERE</div><div class="youtube-safe-area">SAFE AREA</div></div></div>
-  </div>
-  <div class="canvas-status"><span>100% <i>·</i> 1080 × 1350 px <i>·</i> RGB / 8-bit</span><span>ARTORA / DESIGN PREVIEW</span></div>
- </main>
+  <main class="editor">
+    <div class="document-bar">
+      <div class="document-name"><span class="document-status"></span><strong id="documentTitle">Untitled design</strong><span class="saved-label" id="savedState">Unsaved</span></div>
+      <div class="canvas-actions">
+        <button id="zoomOut" type="button" title="Zoom out">−</button><span id="zoomLabel">Fit</span><button id="zoomIn" type="button" title="Zoom in">＋</button>
+        <span class="bar-divider"></span><button id="fitCanvas" type="button">Fit canvas</button>
+        <button id="clearSelection" type="button">Deselect</button>
+      </div>
+    </div>
+    <section class="canvas-stage" id="canvasStage" aria-label="Canvas workspace">
+      <div class="canvas-wrap" id="canvasWrap"><canvas id="artboard" width="1200" height="800" aria-label="Artora editable design canvas"></canvas></div>
+      <div class="stage-hint" id="stageHint">Choose a tool or open an image to get started.</div>
+    </section>
+    <footer class="statusbar"><span id="documentDimensions">1200 × 800 px</span><span id="toolStatus">Move tool active</span><span>ARTORA STUDIO</span></footer>
+  </main>
 
- <aside class="right-dock">
-  <div class="dock-tabs"><button class="dock-tab active" data-panel="Layers">Layers</button><button class="dock-tab" data-panel="Components">Components</button><button class="dock-tab" data-panel="Channels">Channels</button><button class="dock-tab" data-panel="Paths">Paths</button><button class="dock-tab" data-panel="YouTube">YT Studio</button></div>
-  <section class="dock-panel">
-   <div class="panel-heading"><strong>Properties</strong><button>⋯</button></div>
-   <div class="property-tabs"><span class="active">Transform</span><span>Align</span><span>Appearance</span></div>
-   <div class="property-grid"><label>W <span>1080 px</span></label><label>H <span>1350 px</span></label><label>X <span>0 px</span></label><label>Y <span>0 px</span></label></div>
-   <div class="property-line"><span>Rotation</span><b>0.0°</b></div><div class="fake-slider"><i style="width:50%"></i></div>
-   <div class="property-line"><span>Opacity</span><b>100%</b></div><div class="fake-slider"><i style="width:100%"></i></div>
+  <aside class="inspector">
+    <div class="inspector-tabs">
+      <button class="inspector-tab active" type="button" data-inspector="properties">Properties</button>
+      <button class="inspector-tab" type="button" data-inspector="layers">Layers <span id="layerCount">1</span></button>
+      <button class="inspector-tab" type="button" data-inspector="assets">Assets</button>
+    </div>
+    <section class="inspector-panel" id="propertiesPanel"></section>
+    <section class="inspector-panel" id="layersPanel" hidden></section>
+    <section class="inspector-panel assets-panel" id="assetsPanel" hidden></section>
+  </aside>
+</div>
+</div>
+
+<input id="imageFile" type="file" accept="image/*" hidden>
+<input id="projectFile" type="file" accept="application/json,.json" hidden>
+
+<div class="modal-backdrop" id="templatesModal" hidden>
+  <section class="modal-card template-modal" role="dialog" aria-modal="true" aria-labelledby="templatesTitle">
+    <header class="modal-header"><div><span class="eyebrow">ARTORA / STARTER DESIGNS</span><h2 id="templatesTitle">Template library</h2><p>Choose a starter layout. You can add your own text, images, shapes and badges on top.</p></div><button class="modal-close" type="button" data-close-modal="templatesModal" aria-label="Close">×</button></header>
+    <div class="modal-tools"><input id="templateSearch" type="search" placeholder="Search templates…"><div id="templateFilters" class="filter-row"><button class="selected" data-filter="All" type="button">All</button><button data-filter="Image" type="button">Image</button><button data-filter="UI" type="button">UI</button><button data-filter="YouTube" type="button">YouTube</button></div></div>
+    <div class="template-grid" id="templateGrid"></div>
   </section>
-  <section class="dock-panel color-panel">
-   <div class="panel-heading"><strong>Color</strong><button>⋯</button></div>
-   <div class="color-tabs"><span class="active">Color</span><span>Swatches</span><span>Gradients</span></div>
-   <div class="color-body"><div class="color-square"></div><div class="hue-strip"></div><div class="color-values"><label>HEX <b>#2F87C8</b></label><label>RGB <b>47 / 135 / 200</b></label></div></div>
+</div>
+
+<div class="modal-backdrop" id="signatureModal" hidden>
+  <section class="modal-card signature-modal" role="dialog" aria-modal="true" aria-labelledby="signatureTitle">
+    <header class="modal-header"><div><span class="eyebrow">ARTORA / CREATOR TOOL</span><h2 id="signatureTitle">Signature studio</h2><p>Draw a signature or type one. Insert it into your design or download it as a transparent PNG.</p></div><button class="modal-close" type="button" data-close-modal="signatureModal" aria-label="Close">×</button></header>
+    <div class="signature-tabs"><button class="selected" type="button" data-signature-mode="draw">Draw signature</button><button type="button" data-signature-mode="type">Type signature</button></div>
+    <div id="signatureDrawPane">
+      <div class="signature-paper"><canvas id="signatureCanvas" width="1000" height="280"></canvas><span>DRAW YOUR SIGNATURE</span></div>
+      <div class="signature-controls"><label>Ink <input id="signatureColor" type="color" value="#17263b"></label><label>Stroke <select id="signatureWidth"><option value="3">Fine</option><option value="6" selected>Medium</option><option value="10">Bold</option></select></label><button class="secondary-button" id="clearSignature" type="button">Clear</button></div>
+      <div class="modal-footer-actions"><button class="secondary-button" id="downloadSignature" type="button">Download transparent PNG</button><button class="primary-button" id="insertSignature" type="button">Insert into design</button></div>
+    </div>
+    <div id="signatureTypePane" hidden>
+      <label class="field-label">Signature text<input id="signatureText" maxlength="48" placeholder="Type your name"></label>
+      <label class="field-label">Style<select id="signatureFont"><option value="cursive">Elegant script</option><option value="serif">Classic italic</option><option value="sans">Modern handwritten</option></select></label>
+      <div class="typed-preview" id="typedSignaturePreview">Your signature</div>
+      <div class="modal-footer-actions"><button class="primary-button" id="insertTypedSignature" type="button">Insert into design</button></div>
+    </div>
   </section>
-  <section class="dock-panel layers-panel" id="layerPanel">
-   <div class="panel-heading"><strong>Layers</strong><div class="layer-actions"><button title="New group">▱</button><button title="New layer">＋</button><button title="Delete layer">⌫</button></div></div>
-   <div class="layer-search">⌕ <span>Search layers</span><kbd>⌘ F</kbd></div>
-   <div class="layer-blend"><span>Normal</span><span>Opacity <b>100%</b></span></div>
-   <div class="layer-list">
-    <div class="layer-row selected"><span class="eye">◉</span><span class="layer-thumb thumb-type">T</span><div><strong>Editorial Typography</strong><small>Text layer</small></div><span class="lock">▢</span></div>
-    <div class="layer-row"><span class="eye">◉</span><span class="layer-thumb"><img src="../assets/features/screenshots/artora-canvas.svg" alt=""></span><div><strong>Portrait Subject</strong><small>Pixel layer</small></div><span class="lock">▢</span></div>
-    <div class="layer-row"><span class="eye">◉</span><span class="layer-thumb thumb-mask">◐</span><div><strong>Subject Mask</strong><small>Layer mask</small></div><span class="lock">▢</span></div>
-    <div class="layer-row"><span class="eye">◉</span><span class="layer-thumb thumb-bg">▧</span><div><strong>Background</strong><small>Pixel layer</small></div><span class="lock">▢</span></div>
-   </div>
-   <div class="layer-footer"><button>fx</button><button>◐</button><button>▧</button><button>▱</button><button>＋</button><button>⌫</button></div>
+</div>
+
+<div class="modal-backdrop" id="ticksModal" hidden>
+  <section class="modal-card tick-modal" role="dialog" aria-modal="true" aria-labelledby="ticksTitle">
+    <header class="modal-header"><div><span class="eyebrow">ARTORA / CREATOR ASSETS</span><h2 id="ticksTitle">Tick & badge library</h2><p>Decorative creator marks for artwork and mockups. They do not represent real verification from any platform.</p></div><button class="modal-close" type="button" data-close-modal="ticksModal" aria-label="Close">×</button></header>
+    <div class="custom-badge-row"><label class="field-label">Custom badge text<input id="customBadgeText" maxlength="12" placeholder="e.g. ARTIST"></label><button class="primary-button" id="createCustomBadge" type="button">Create badge</button></div>
+    <div class="tick-grid" id="tickGrid"></div>
   </section>
-  <section class="dock-panel history-panel"><div class="panel-heading"><strong>History</strong><button>⋯</button></div><div class="history-entry active">◉ <span>Open document</span></div><div class="history-entry">◦ <span>Original state</span></div></section>
- </aside>
 </div>
-<div class="preview-notice" id="previewNotice">Artora workspace design preview · editing tools will be connected in the next stage.</div>
-<div class="template-overlay" id="templateOverlay" hidden>
- <section class="template-dialog" role="dialog" aria-modal="true" aria-labelledby="templateTitle">
-  <header class="template-header">
-   <div><span class="template-kicker">ARTORA / TEMPLATE LIBRARY</span><h2 id="templateTitle">Start with a template</h2><p>Original, free starter layouts made for Artora. Choose one to preview it on your canvas.</p></div>
-   <button class="template-close" id="closeTemplates" type="button" aria-label="Close templates">×</button>
-  </header>
-  <div class="template-controls">
-   <label class="template-search">⌕ <input id="templateSearch" type="search" placeholder="Search templates..."></label>
-   <div class="template-filters" role="group" aria-label="Filter templates">
-    <button class="active" data-template-filter="All">All</button>
-    <button data-template-filter="Social">Social</button>
-    <button data-template-filter="Video">Video</button>
-    <button data-template-filter="Print">Print</button>
-    <button data-template-filter="Marketing">Marketing</button><button data-template-filter="UI / UX">UI / UX</button><button data-template-filter="YouTube">YouTube</button>
-   </div>
-  </div>
-  <div class="template-grid" id="templateGrid"></div>
-  <footer class="template-footer"><span><i></i> FREE STARTER TEMPLATES</span><span>ORIGINAL GENEART DESIGNS · PERSONAL & CREATIVE USE</span></footer>
- </section>
-</div>
-<div class="signature-overlay" id="signatureOverlay" hidden>
- <section class="signature-dialog" role="dialog" aria-modal="true" aria-labelledby="signatureTitle">
-  <header class="tool-modal-header"><div><span class="template-kicker">ARTORA / CREATOR TOOLS</span><h2 id="signatureTitle">Signature Studio</h2><p>Draw a signature with your mouse or touch, or type one with a script style.</p></div><button class="template-close" id="closeSignature" type="button" aria-label="Close signature studio">×</button></header>
-  <div class="signature-tabs"><button class="active" data-signature-tab="draw">Draw signature</button><button data-signature-tab="type">Type signature</button></div>
-  <div class="signature-draw-panel" id="signatureDrawPanel">
-   <div class="signature-pad-wrap"><canvas id="signatureCanvas" width="1000" height="300" aria-label="Draw your signature here"></canvas><span>DRAW HERE · MOUSE / TOUCH</span></div>
-   <div class="signature-options"><label>Ink colour <input type="color" id="signatureColor" value="#17263b"></label><label>Stroke <select id="signatureWidth"><option value="3">Fine</option><option value="5" selected>Medium</option><option value="8">Bold</option></select></label><button id="clearSignature" type="button">Clear</button><button id="downloadSignature" type="button">Download PNG</button></div>
-   <button class="tool-primary" id="insertDrawnSignature" type="button">Insert drawn signature</button>
-  </div>
-  <div class="signature-type-panel" id="signatureTypePanel" hidden>
-   <label class="signature-label">Your signature<input id="signatureText" type="text" maxlength="48" placeholder="Type your name"></label>
-   <label class="signature-label">Signature style<select id="signatureFont"><option value="cursive">Elegant script</option><option value="serif">Classic serif italic</option><option value="sans">Modern handwritten</option></select></label>
-   <div class="typed-signature-preview" id="typedSignaturePreview">Your signature</div>
-   <button class="tool-primary" id="insertTypedSignature" type="button">Insert typed signature</button>
-  </div>
-  <footer class="template-footer"><span><i></i> SIGNATURES ARE INSERTED AS DESIGN ELEMENTS</span><span>KEEP SIGNATURE USE AUTHORIZED</span></footer>
- </section>
-</div>
-<div class="tick-overlay" id="tickOverlay" hidden>
- <section class="tick-dialog" role="dialog" aria-modal="true" aria-labelledby="tickTitle">
-  <header class="tool-modal-header"><div><span class="template-kicker">ARTORA / CREATOR ASSETS</span><h2 id="tickTitle">Tick Library</h2><p>Decorative verification-style badges for creator artwork, thumbnails and mockups. These do not grant platform verification.</p></div><button class="template-close" id="closeTickLibrary" type="button" aria-label="Close tick library">×</button></header>
-  <div class="tick-custom-row"><label>Custom badge text <input id="customTickText" type="text" maxlength="14" placeholder="e.g. ARTIST"></label><button id="addCustomTick" type="button">Create custom tick</button></div>
-  <div class="tick-grid" id="tickGrid"></div>
-  <footer class="template-footer"><span><i></i> CREATOR DESIGN ASSETS</span><span>ADD TO CANVAS · MOVE · RESIZE LATER</span></footer>
- </section>
-</div>
-</div>
-<script src="artora.js?v=20261211-05-creator-youtube"></script>
-</body></html>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="artora.js?v=20261211-06-workbench"></script>
+</body>
+</html>
