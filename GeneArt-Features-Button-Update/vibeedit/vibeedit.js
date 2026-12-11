@@ -673,6 +673,10 @@ function applyPlatformPreset(key){
 }
 function openStartMediaPicker(){
  const input=$('#startMediaInput');if(!input)return;
+ $('#startScreen').hidden=true;
+ $('#editorApp').hidden=false;
+ setToolTab('media');
+ showStatus('EDITOR READY · IMPORT MEDIA TO BEGIN');
  input.value='';
  try{
   if(typeof input.showPicker==='function')input.showPicker();
