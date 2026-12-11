@@ -1041,30 +1041,6 @@ function getBackgroundLayer(){
  for(let i=doc.layers.length-1;i>=0;i--)if(doc.layers[i].type==='image'&&!doc.layers[i].locked)return doc.layers[i];
  return null;
 }
-function openBackgroundRemover(){
- const layer=getBackgroundLayer();
- if(layer){
-   doc.selected=layer.id;backgroundLayerId=layer.id;backgroundSample=null;backgroundSamplePoint=null;
-   $('#sampledColourChip').style.background='';
-   $('#sampledColourText').textContent='No background colour sampled';
-   $('#removeSampledBackground').disabled=true;
-   $('#backgroundTargetName').textContent=layer.name;
-   drawAll();setInspector('properties');
- }
- $('#backgroundModal').hidden=false;
- $('#backgroundResultActions').hidden=false;
- $('#backgroundProgress').hidden=true;
- if(!backgroundSourceFile){
-   $('#backgroundDropzone').hidden=false;
-   $('#bgEmptyHint').hidden=false;
-   $('#backgroundPreviewGrid').hidden=true;
-   $('#bgCanvasFilename').textContent='Untitled image';
-   $('#bgHeaderFilename').textContent='NO IMAGE LOADED · UPLOAD TO START';
-   $('#bgStatusText').textContent='READY · WAITING FOR IMAGE';
- }
- $('#backgroundFile').value='';
- $('#bgUseCurrentLayer').disabled=!layer;
-}
 function waitForImage(src){
  return new Promise(function(resolve,reject){
   const rec=loadImage(src);
