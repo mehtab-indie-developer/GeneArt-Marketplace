@@ -3425,56 +3425,56 @@ function showFeatures() {
 
           <div class="artora-access-grid">
             <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">IMG</span><span class="artora-access-index">02</span></div>
+              <div class="artora-access-card-top"><span class="artora-access-icon">IMG</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">02</span></div>
               <h5>Image Editing Tools</h5>
               <p>Work directly on the canvas with selection, painting and pixel-editing tools.</p>
               <div class="artora-access-tags"><span>Move & select</span><span>Rect / ellipse / lasso</span><span>Brush & eraser</span><span>Pencil & shapes</span><span>Gradient & fill</span><span>Magic Wand</span><span>Clone & recolour</span><span>Crop & zoom</span></div>
             </article>
 
             <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">Aa</span><span class="artora-access-index">03</span></div>
+              <div class="artora-access-card-top"><span class="artora-access-icon">Aa</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">03</span></div>
               <h5>Text & Typography</h5>
               <p>Add editable text to your design and adjust its appearance and placement.</p>
               <div class="artora-access-tags"><span>Font family</span><span>Font size</span><span>Bold / italic</span><span>Colour</span><span>Position & resize</span></div>
             </article>
 
             <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">LYR</span><span class="artora-access-index">04</span></div>
+              <div class="artora-access-card-top"><span class="artora-access-icon">LYR</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">04</span></div>
               <h5>Pages, Layers & History</h5>
               <p>Build a design from multiple elements and move through your editing history.</p>
               <div class="artora-access-tags"><span>New page</span><span>Layer panel</span><span>Layer selection</span><span>History</span><span>Undo / redo</span><span>Image insert</span></div>
             </article>
 
             <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">UI</span><span class="artora-access-index">05</span></div>
+              <div class="artora-access-card-top"><span class="artora-access-icon">UI</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">05</span></div>
               <h5>UI Design Workspace</h5>
               <p>Switch to the UI Design mode to create interface layouts and work with design components.</p>
               <div class="artora-access-tags"><span>UI mode</span><span>Layout canvas</span><span>Component palette</span><span>Interface designs</span></div>
             </article>
 
             <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">YT</span><span class="artora-access-index">06</span></div>
+              <div class="artora-access-card-top"><span class="artora-access-icon">YT</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">06</span></div>
               <h5>YouTube Design Workspace</h5>
               <p>Use the dedicated YouTube mode for channel graphics and thumbnail design.</p>
               <div class="artora-access-tags"><span>Thumbnail layouts</span><span>Channel artwork</span><span>Editable text</span><span>Images & graphics</span></div>
             </article>
 
             <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">TPL</span><span class="artora-access-index">07</span></div>
+              <div class="artora-access-card-top"><span class="artora-access-icon">TPL</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">07</span></div>
               <h5>Free Template Library</h5>
               <p>Start with a ready-made design and customise it in the editor.</p>
               <div class="artora-access-tags"><span>Image templates</span><span>UI templates</span><span>YouTube templates</span><span>Editable layouts</span></div>
             </article>
 
             <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">SG</span><span class="artora-access-index">08</span></div>
+              <div class="artora-access-card-top"><span class="artora-access-icon">SG</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">08</span></div>
               <h5>Signature & Creator Badge Studio</h5>
               <p>Create a drawn or typed signature and add decorative creator badges to your artwork.</p>
               <div class="artora-access-tags"><span>Draw signature</span><span>Typed signature</span><span>Transparent PNG</span><span>Blue badge</span><span>CCO badge</span><span>Golden badge</span></div>
             </article>
 
             <article class="artora-access-card artora-access-card-export">
-              <div class="artora-access-card-top"><span class="artora-access-icon">⇩</span><span class="artora-access-index">EXPORT</span></div>
+              <div class="artora-access-card-top"><span class="artora-access-icon">⇩</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">EXPORT</span></div>
               <h5>Save & Export</h5>
               <p>Export your design from the editor in a supported image format.</p>
               <div class="artora-access-tags"><span>PNG</span><span>JPEG</span><span>WebP</span><span>Transparent output where supported</span></div>
