@@ -1851,8 +1851,8 @@ function decorateGeneArtOpenDownloadActions(root) {
       control.textContent || '',
       control.getAttribute('aria-label') || '',
       control.getAttribute('title') || ''
-    ].join(' ').replace(/\\s+/g, ' ').trim();
-    if (!/\\b(open|download|launch)\\b/i.test(label)) return;
+    ].join(' ').replace(/\s+/g, ' ').trim();
+    if (!/\b(open|download|launch)\b/i.test(label)) return;
     control.classList.add('ga-red-rotating-action');
     control.setAttribute('data-ga-action-animated', 'true');
   });
