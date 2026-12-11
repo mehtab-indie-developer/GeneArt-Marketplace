@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="VibeEdit">
 <title>VibeEdit Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="vibeedit.css?v=11">
-<script src="vibeedit.js?v=11" defer></script>
+<link rel="stylesheet" href="vibeedit.css?v=12">
+<script src="vibeedit.js?v=12" defer></script>
 </head>
 <body>
 <div class="app-shell" id="editorApp" hidden>
@@ -179,10 +179,11 @@
    <h1>Make every frame <em>feel like a story.</em></h1>
    <p class="intro-description">Cut video, layer sound, shape titles and create a look that is yours. A multi-track editing studio that runs in your browser, with your source media staying on your device.</p>
    <div class="start-choice-grid" id="startChoiceGrid">
-    <button class="intro-cta intro-cta-primary" id="startImportButton" type="button"><span class="intro-cta-icon">↗</span><span class="intro-cta-copy"><strong>Start creating</strong><small>Import footage and open your workspace</small></span><span class="intro-cta-arrow">↗</span></button>
+    <button class="intro-cta intro-cta-primary" id="startImportButton" type="button"><span class="intro-cta-icon">▶</span><span class="intro-cta-copy"><strong>Open Editor</strong><small>Enter your full video editing workspace</small></span><span class="intro-cta-arrow">↗</span></button>
     <button class="intro-cta intro-cta-secondary" id="startTemplatesButton" type="button"><span class="intro-cta-icon">▦</span><span class="intro-cta-copy"><strong>Explore templates</strong><small>Start with a ready-made creative layout</small></span><span class="intro-cta-arrow">→</span></button>
    </div>
-   <div class="start-template-grid" id="startTemplateGrid" hidden>
+   <button class="intro-import-link" id="startImportMediaButton" type="button">＋ Import media directly</button>
+    <div class="start-template-grid" id="startTemplateGrid" hidden>
     <div class="template-grid-heading"><div><span class="eyebrow">NO SUBSCRIPTION · NO TEMPLATE FEES</span><h2>Choose your starting style</h2></div><button class="text-button" id="backToChoices" type="button">← Back</button></div>
     <div class="template-cards">
      <button type="button" class="big-template cinematic-art" data-start-template="cinematic"><b>01</b><strong>CINEMATIC TRAILER</strong><small>16:9 · dramatic storytelling</small></button>
