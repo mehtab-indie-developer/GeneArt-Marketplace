@@ -20,3 +20,11 @@ RUN LOCALLY
 The editor should be served over HTTP rather than opened as a file:// URL.
 AI background removal requires an internet connection the first time so the browser can download the Transformers.js runtime and model files.
 This is a web application source package, not a native Windows or macOS installer.
+
+
+BACKGROUND REMOVER STUDIO
+- Full-screen three-column workspace with source and cutout comparison.
+- Subject refinement: edge softness, expand/contract, edge contrast.
+- Manual Erase and Restore brush with brush size, undo and reset.
+- Background preview choices: transparent checker, dark, light, green, solid colour or custom image.
+- Exports: transparent PNG, composited PNG and JPEG, plus Edit in Artora.
