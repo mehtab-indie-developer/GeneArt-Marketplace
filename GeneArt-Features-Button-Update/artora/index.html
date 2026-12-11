@@ -15,7 +15,7 @@
  <nav class="main-menus" aria-label="Editor menus">
   <button>File</button><button>Edit</button><button>Image</button><button>Layer</button><button>Type</button><button>Select</button><button>Filter</button><button>View</button><button>Window</button><button>Help</button>
  </nav>
- <div class="top-actions"><span class="sync-state"><i></i> Workspace preview</span><div class="mode-switcher" role="group" aria-label="Choose editor mode"><button class="active" type="button" data-mode-button="photo">Image</button><button type="button" data-mode-button="ui">UI Design</button></div><button class="templates-btn" id="openTemplates" type="button">Templates</button><button class="top-icon" title="Search">⌕</button><button class="top-icon" title="Settings">⚙</button><button class="share-btn">Share</button><button class="export-btn" disabled>Export <span>⌄</span></button></div>
+ <div class="top-actions"><span class="sync-state"><i></i> Workspace preview</span><div class="mode-switcher" role="group" aria-label="Choose editor mode"><button class="active" type="button" data-mode-button="photo">Image</button><button type="button" data-mode-button="ui">UI Design</button><button type="button" data-mode-button="youtube">YouTube</button></div><button class="action-tool-btn" id="openSignature" type="button">Signature</button><button class="action-tool-btn" id="openTickLibrary" type="button">Tick Library</button><button class="templates-btn" id="openTemplates" type="button">Templates</button><button class="top-icon" title="Search">⌕</button><button class="top-icon" title="Settings">⚙</button><button class="share-btn">Share</button><button class="export-btn" disabled>Export <span>⌄</span></button></div>
 </header>
 
 <div class="document-tabs">
@@ -67,13 +67,13 @@
   <div class="canvas-viewport" id="canvasViewport">
    <div class="canvas-ruler ruler-top"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000 px</span></div>
    <div class="canvas-ruler ruler-left"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000</span><span>1100</span><span>1200 px</span></div>
-   <div class="artboard" id="artboard"><img src="../assets/features/screenshots/artora-canvas.svg" alt="Artora sample editorial portrait canvas"><div class="artboard-tag">PORTRAIT STUDY · 01</div><div class="ui-elements" id="uiElements" aria-label="UI design elements"></div></div>
+   <div class="artboard" id="artboard"><img src="../assets/features/screenshots/artora-canvas.svg" alt="Artora sample editorial portrait canvas"><div class="artboard-tag">PORTRAIT STUDY · 01</div><div class="ui-elements" id="uiElements" aria-label="Design elements"></div><div class="youtube-overlay" id="youtubeOverlay" hidden><div class="youtube-headline" id="youtubeHeadline">YOUR VIDEO TITLE</div><div class="youtube-subtitle" id="youtubeSubtitle">THE STORY STARTS HERE</div><div class="youtube-safe-area">SAFE AREA</div></div></div>
   </div>
   <div class="canvas-status"><span>100% <i>·</i> 1080 × 1350 px <i>·</i> RGB / 8-bit</span><span>ARTORA / DESIGN PREVIEW</span></div>
  </main>
 
  <aside class="right-dock">
-  <div class="dock-tabs"><button class="dock-tab active" data-panel="Layers">Layers</button><button class="dock-tab" data-panel="Components">Components</button><button class="dock-tab" data-panel="Channels">Channels</button><button class="dock-tab" data-panel="Paths">Paths</button></div>
+  <div class="dock-tabs"><button class="dock-tab active" data-panel="Layers">Layers</button><button class="dock-tab" data-panel="Components">Components</button><button class="dock-tab" data-panel="Channels">Channels</button><button class="dock-tab" data-panel="Paths">Paths</button><button class="dock-tab" data-panel="YouTube">YT Studio</button></div>
   <section class="dock-panel">
    <div class="panel-heading"><strong>Properties</strong><button>⋯</button></div>
    <div class="property-tabs"><span class="active">Transform</span><span>Align</span><span>Appearance</span></div>
@@ -115,13 +115,39 @@
     <button data-template-filter="Social">Social</button>
     <button data-template-filter="Video">Video</button>
     <button data-template-filter="Print">Print</button>
-    <button data-template-filter="Marketing">Marketing</button><button data-template-filter="UI / UX">UI / UX</button>
+    <button data-template-filter="Marketing">Marketing</button><button data-template-filter="UI / UX">UI / UX</button><button data-template-filter="YouTube">YouTube</button>
    </div>
   </div>
   <div class="template-grid" id="templateGrid"></div>
   <footer class="template-footer"><span><i></i> FREE STARTER TEMPLATES</span><span>ORIGINAL GENEART DESIGNS · PERSONAL & CREATIVE USE</span></footer>
  </section>
 </div>
+<div class="signature-overlay" id="signatureOverlay" hidden>
+ <section class="signature-dialog" role="dialog" aria-modal="true" aria-labelledby="signatureTitle">
+  <header class="tool-modal-header"><div><span class="template-kicker">ARTORA / CREATOR TOOLS</span><h2 id="signatureTitle">Signature Studio</h2><p>Draw a signature with your mouse or touch, or type one with a script style.</p></div><button class="template-close" id="closeSignature" type="button" aria-label="Close signature studio">×</button></header>
+  <div class="signature-tabs"><button class="active" data-signature-tab="draw">Draw signature</button><button data-signature-tab="type">Type signature</button></div>
+  <div class="signature-draw-panel" id="signatureDrawPanel">
+   <div class="signature-pad-wrap"><canvas id="signatureCanvas" width="1000" height="300" aria-label="Draw your signature here"></canvas><span>DRAW HERE · MOUSE / TOUCH</span></div>
+   <div class="signature-options"><label>Ink colour <input type="color" id="signatureColor" value="#17263b"></label><label>Stroke <select id="signatureWidth"><option value="3">Fine</option><option value="5" selected>Medium</option><option value="8">Bold</option></select></label><button id="clearSignature" type="button">Clear</button></div>
+   <button class="tool-primary" id="insertDrawnSignature" type="button">Insert drawn signature</button>
+  </div>
+  <div class="signature-type-panel" id="signatureTypePanel" hidden>
+   <label class="signature-label">Your signature<input id="signatureText" type="text" maxlength="48" placeholder="Type your name"></label>
+   <label class="signature-label">Signature style<select id="signatureFont"><option value="cursive">Elegant script</option><option value="serif">Classic serif italic</option><option value="sans">Modern handwritten</option></select></label>
+   <div class="typed-signature-preview" id="typedSignaturePreview">Your signature</div>
+   <button class="tool-primary" id="insertTypedSignature" type="button">Insert typed signature</button>
+  </div>
+  <footer class="template-footer"><span><i></i> SIGNATURES ARE INSERTED AS DESIGN ELEMENTS</span><span>KEEP SIGNATURE USE AUTHORIZED</span></footer>
+ </section>
 </div>
-<script src="artora.js?v=20261211-02-ui-design"></script>
+<div class="tick-overlay" id="tickOverlay" hidden>
+ <section class="tick-dialog" role="dialog" aria-modal="true" aria-labelledby="tickTitle">
+  <header class="tool-modal-header"><div><span class="template-kicker">ARTORA / CREATOR ASSETS</span><h2 id="tickTitle">Tick Library</h2><p>Decorative verification-style badges for creator artwork, thumbnails and mockups. These do not grant platform verification.</p></div><button class="template-close" id="closeTickLibrary" type="button" aria-label="Close tick library">×</button></header>
+  <div class="tick-custom-row"><label>Custom badge text <input id="customTickText" type="text" maxlength="14" placeholder="e.g. ARTIST"></label><button id="addCustomTick" type="button">Create custom tick</button></div>
+  <div class="tick-grid" id="tickGrid"></div>
+  <footer class="template-footer"><span><i></i> CREATOR DESIGN ASSETS</span><span>ADD TO CANVAS · MOVE · RESIZE LATER</span></footer>
+ </section>
+</div>
+</div>
+<script src="artora.js?v=20261211-03-creator-youtube"></script>
 </body></html>
