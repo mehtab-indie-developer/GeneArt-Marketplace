@@ -1646,7 +1646,7 @@ $('#retryBackgroundAI').addEventListener('click', () => { if (backgroundSourceFi
 $('#retryFailedBackground').addEventListener('click', () => {
   if (backgroundSourceFile) runBackgroundAI(backgroundSourceFile);
 });
-$('#previewBackground').addEventListener('change',updateBackgroundPreviewStyle);
+
 $('#downloadBackgroundResult').addEventListener('click',()=>downloadBackgroundExport().catch(error=>say(error.message||'Could not export the image.')));
 $('#editBackgroundResult').addEventListener('click', async () => {
   if (!backgroundFinalBlob) { say('Remove the background first.'); return; }
