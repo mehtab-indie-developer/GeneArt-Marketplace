@@ -5863,3 +5863,276 @@ html[data-site-theme="poison"]{background:#26320b!important}
 }
 
 .mat-subcat-filter-heading-plain{display:contents}
+
+
+/* ==========================================================
+   GENEART DETAIL VIEW / RED ROTATING ACTION RINGS
+   Larger, clearer asset previews and a signature red orbit on
+   explicit Open / Download actions in every asset viewer.
+   ========================================================== */
+.modal-backdrop:has(.asset-detail-page){
+  padding:clamp(12px,2vw,28px);
+  align-items:center;
+}
+.modal-panel:has(.asset-detail-page){
+  width:min(1420px,97vw);
+  max-width:1420px;
+  max-height:96dvh;
+  padding:clamp(18px,2.5vw,34px);
+  border-radius:20px;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+.asset-detail-page{
+  width:min(1320px,100%);
+  margin:0 auto;
+  padding:4px 2px 18px;
+}
+.asset-detail-page .detail-topline{
+  align-items:center;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  font-size:10px;
+}
+.asset-detail-page .detail-hero-grid{
+  grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);
+  align-items:stretch;
+  gap:clamp(22px,3vw,44px);
+}
+.asset-detail-page .detail-visual{
+  min-height:clamp(390px,57vh,650px);
+  aspect-ratio:4/3;
+  border-radius:18px;
+  border-color:rgba(255,60,82,.32);
+  background:
+    radial-gradient(ellipse at 18% 14%,rgba(255,55,79,.18),transparent 40%),
+    radial-gradient(ellipse at 84% 85%,rgba(145,63,88,.16),transparent 43%),
+    #09090d;
+  box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 0 1px rgba(255,60,82,.06);
+}
+.asset-detail-page .detail-visual img{
+  min-height:clamp(390px,57vh,650px);
+  object-fit:contain;
+  padding:clamp(10px,2vw,24px);
+}
+.asset-detail-page .detail-heading{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(5px,1vw,16px) 0;
+}
+.asset-detail-page .detail-heading h2{
+  max-width:13ch;
+  font-size:clamp(30px,3.6vw,52px);
+  line-height:1.02;
+  letter-spacing:-.055em;
+}
+.asset-detail-page .detail-description{
+  max-width:62ch;
+  font-size:clamp(13px,1.05vw,15px);
+  line-height:1.75;
+  color:#c2b9be;
+}
+.asset-detail-page .detail-section-heading{
+  margin-top:30px;
+}
+.asset-detail-page .detail-spec-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+.asset-detail-page .detail-spec-grid>div{
+  min-width:0;
+  min-height:82px;
+  padding:14px;
+  border-radius:10px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.09);
+}
+.asset-detail-page .detail-spec-grid small{
+  font-size:9px;
+  letter-spacing:.13em;
+}
+.asset-detail-page .detail-spec-grid strong{
+  font-size:12px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.asset-detail-page .detail-download-panel{
+  padding:clamp(14px,2vw,22px);
+  border:1px solid rgba(255,58,82,.2);
+  border-radius:13px;
+  background:linear-gradient(120deg,rgba(255,42,67,.075),rgba(255,255,255,.025));
+}
+.asset-detail-page .download-options{
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px;
+}
+.asset-detail-page .download-option{
+  min-height:64px;
+}
+.asset-detail-page .detail-bottom-actions{
+  margin-top:26px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.10);
+}
+.modal-panel:has(.ga-model-detail-page).ga-model-modal-panel{
+  width:100vw;
+  max-width:100vw;
+  height:100dvh;
+  max-height:100dvh;
+  padding:clamp(16px,2.4vw,34px);
+}
+.modal-panel.ga-model-modal-panel .ga-model-viewport-shell{
+  height:clamp(460px,68vh,780px);
+  min-height:440px;
+}
+.modal-panel.ga-model-modal-panel .ga-model-workspace{
+  grid-template-columns:minmax(0,1.16fr) minmax(360px,.84fr);
+  gap:clamp(14px,2vw,26px);
+  align-items:start;
+}
+.modal-panel.ga-model-modal-panel .ga-model-download-section{
+  border-color:rgba(255,52,77,.25);
+  box-shadow:0 0 28px rgba(255,44,68,.06);
+}
+.modal-panel:has(.material-detail-page).material-viewer-panel{
+  width:min(1540px,99vw);
+  height:98dvh;
+  max-height:98dvh;
+  padding:clamp(14px,2vw,28px);
+}
+.modal-panel.material-viewer-panel .mat-stage{
+  min-height:clamp(410px,62vh,720px);
+}
+.material-detail-page .mat-download-row{
+  border-color:rgba(255,57,79,.3);
+  background:linear-gradient(110deg,rgba(255,43,67,.10),rgba(25,25,36,.7));
+  border-radius:12px;
+  padding:clamp(14px,2vw,22px);
+}
+.material-detail-page .mat-download-row>div:first-child>strong{
+  font-size:clamp(15px,1.5vw,19px);
+}
+.material-detail-page .mat-download-actions{
+  min-width:min(360px,45%);
+}
+.modal-panel:has(.ga-vrm-detail-page).ga-vrm-modal-panel{
+  width:min(1500px,98vw);
+  max-height:97dvh;
+  padding:clamp(15px,2vw,28px);
+}
+.modal-panel.ga-vrm-modal-panel .ga-vrm-gallery-main{
+  min-height:clamp(380px,60vh,660px);
+}
+.modal-panel:has(.ga-app-store-page).ga-app-store-modal-panel{
+  width:min(1320px,97vw);
+  max-height:96dvh;
+  padding:clamp(18px,2.4vw,34px);
+}
+.modal-panel.ga-app-store-modal-panel .ga-store-hero{
+  gap:clamp(18px,3vw,38px);
+  padding-top:clamp(22px,3vh,38px);
+  padding-bottom:clamp(22px,3vh,38px);
+}
+.modal-panel.ga-app-store-modal-panel .ga-store-app-icon{
+  width:clamp(100px,12vw,150px);
+  height:clamp(100px,12vw,150px);
+}
+.modal-panel.audio-viewer-panel .audio-player-panel{
+  min-height:0;
+}
+.modal-panel.audio-viewer-panel .audio-vinyl-scene{
+  min-height:clamp(320px,48vh,560px);
+}
+
+/* One consistent animated red line orbit for Open and Download actions. */
+.ga-red-rotating-action{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,73,92,.78)!important;
+  color:#fff!important;
+  background:#120b0e!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 17px rgba(255,35,66,.13)!important;
+  text-decoration:none!important;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+.ga-red-rotating-action::before{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  inset:-190%;
+  pointer-events:none;
+  background:conic-gradient(from 0deg,
+    transparent 0deg 286deg,
+    rgba(255,20,48,.25) 300deg,
+    #ff233f 315deg,
+    #ffb3bd 324deg,
+    #ff304d 332deg,
+    transparent 346deg 360deg);
+  animation:geneArtRedActionOrbit 2.15s linear infinite;
+}
+.ga-red-rotating-action::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:1.5px;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(115deg,#241015,#0e0d11 72%);
+}
+.ga-red-rotating-action>*{
+  position:relative;
+  z-index:1;
+}
+.ga-red-rotating-action:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.13);
+  box-shadow:0 12px 32px rgba(0,0,0,.38),0 0 25px rgba(255,39,65,.25)!important;
+}
+.ga-red-rotating-action:focus-visible{
+  outline:2px solid #ff7b8d!important;
+  outline-offset:3px;
+}
+.ga-red-rotating-action:disabled,
+.ga-red-rotating-action[aria-disabled="true"]{
+  opacity:.45;
+  filter:grayscale(.4);
+  cursor:not-allowed;
+}
+@keyframes geneArtRedActionOrbit{
+  to{transform:rotate(360deg)}
+}
+@media(max-width:900px){
+  .modal-backdrop:has(.asset-detail-page){padding:0}
+  .modal-panel:has(.asset-detail-page){width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;padding:20px 16px}
+  .asset-detail-page .detail-hero-grid{grid-template-columns:minmax(0,1fr);gap:17px}
+  .asset-detail-page .detail-visual,
+  .asset-detail-page .detail-visual img{min-height:clamp(280px,48vh,480px)}
+  .asset-detail-page .detail-visual{aspect-ratio:16/10}
+  .asset-detail-page .detail-heading h2{max-width:none;font-size:clamp(28px,6vw,42px)}
+  .asset-detail-page .detail-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modal-panel.ga-model-modal-panel .ga-model-workspace{grid-template-columns:minmax(0,1fr)}
+  .modal-panel.ga-model-modal-panel .ga-model-left-column{position:relative;top:auto}
+  .modal-panel.ga-model-modal-panel .ga-model-viewport-shell{height:clamp(380px,58vh,600px)}
+  .modal-panel.ga-model-modal-panel .ga-model-right-column{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modal-panel.ga-model-modal-panel .ga-model-description-card,
+  .modal-panel.ga-model-modal-panel .ga-model-download-section{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .modal-panel:has(.asset-detail-page){padding:16px 12px 22px}
+  .asset-detail-page .detail-visual,
+  .asset-detail-page .detail-visual img{min-height:240px}
+  .asset-detail-page .detail-spec-grid{grid-template-columns:1fr 1fr}
+  .modal-panel.ga-model-modal-panel .ga-model-right-column{grid-template-columns:minmax(0,1fr)}
+  .modal-panel.ga-model-modal-panel .ga-model-viewport-shell{height:clamp(330px,50vh,460px);min-height:320px}
+  .modal-panel.material-viewer-panel .mat-stage{min-height:320px}
+  .modal-panel.ga-vrm-modal-panel .ga-vrm-gallery-main{min-height:260px}
+  .modal-panel.ga-app-store-modal-panel .ga-store-hero{grid-template-columns:76px minmax(0,1fr)}
+  .modal-panel.ga-app-store-modal-panel .ga-store-app-icon{width:76px;height:76px}
+  .modal-panel.audio-viewer-panel .audio-vinyl-scene{min-height:290px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ga-red-rotating-action::before{animation:none!important}
+}
