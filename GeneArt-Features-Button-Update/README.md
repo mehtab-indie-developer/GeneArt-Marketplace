@@ -100,13 +100,13 @@ Then open `http://localhost:8000`.
 5. In Cloudflare Workers Builds, set the repository root directory to `GeneArt-Features-Button-Update` (this is where `wrangler.jsonc` lives), leave the build command blank, and use `npx wrangler deploy` as the deploy command.
 6. After deployment completes, hard-refresh the site with `Ctrl + Shift + R`.
 
-The repository keeps the deployable website inside `GeneArt-Features-Button-Update/`. The Wrangler configuration in that folder points `assets.directory` to `./`, which contains `index.html`, `styles.css`, `app.js`, the `background-remover/` tool page and the `assets/` folder.
+The repository keeps the deployable website inside `GeneArt-Features-Button-Update/`. The Wrangler configuration in that folder points `assets.directory` to `./`, which contains `index.html`, `styles.css`, `app.js`, the `artora/` image and UI design workspace, the `background-remover/` processing module and the `assets/` folder.
 
 
 ## Features popup
 - A **Features** button is available in desktop and mobile navigation.
-- It opens six GeneArt application entries: Background Remover, ConvertHub, VTuber Kit, VibeEdit, GTV and 3D Clone Studio.
+- It opens six GeneArt application entries: Artora, ConvertHub, VTuber Kit, VibeEdit, GTV and 3D Clone Studio.
 - Individual feature artworks are stored in `assets/features/cards/`.
-- Background Remover opens the working `background-remover/` browser workspace. The first run downloads the lightweight AI model; subsequent runs use the browser cache.
-- Background removal runs locally in the visitor's browser and exports a transparent PNG. The library is loaded from `@bg0/browser` (Apache-2.0); ONNX model weights retain their upstream licences.
+- Artora opens the Photoshop-inspired image and UI design workspace at `artora/`. The first workspace build includes Image and UI Design modes, a professional canvas layout, original free templates for social/video/print/marketing and UI/UX, and a component palette with placeable UI elements.
+- The background-removal engine is retained as a planned Artora capability; it will be integrated into the image-editing workspace rather than listed as a separate GeneArt feature.
 - The popup can be closed with the close control, backdrop click, or Escape.
