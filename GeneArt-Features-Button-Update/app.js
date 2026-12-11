@@ -2030,7 +2030,8 @@ function filteredAssets() {
     const searchable = `${asset.name} ${asset.category} ${asset.description} ${asset.tags.join(' ')} ${asset.platforms.map(platform => platform.name).join(' ')}`.toLowerCase();
     const matchesSearch = !state.search || searchable.includes(state.search.toLowerCase());
     const matchesCategory = state.category === 'all' ? (asset.category !== 'Audio' || Boolean(state.search)) : asset.category === state.category;
-    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio';
+    // UI Audio subcategories are intentionally combined in one shared sound-pack detail page.
+    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models';
     const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
     const matchesType = state.type === 'all' || asset.type === state.type;
     const matchesQuick = state.quickFilter === 'all' ||
@@ -2100,6 +2101,13 @@ function renderMaterialSubcategoryFilters() {
       subcategories: ['Blender Add-ons', 'Web Tools', 'Plugins', 'SDKs & APIs', 'Scripts & Utilities', 'Developer Tools', 'Pipeline Tools', 'Game Engine Tools', 'Design & Workflow Tools']
     }
   };
+  // Do not split Button Clicks, Mouse Actions, Hover & Rollover, or Switches into separate Audio collections.
+  // All short UI sounds are browsed together inside the single UI Audio pack player.
+  if (state.category === 'Audio') {
+    host.hidden = true;
+    host.innerHTML = '';
+    return;
+  }
   const config = categoryConfig[state.category];
   if (!config) {
     host.hidden = true;
@@ -2277,7 +2285,8 @@ function renderAssets() {
   if (!grid) return;
   const list = filteredAssets();
   const isAudioPage = state.category === 'Audio';
-  const isAudioLanding = isAudioPage && state.subcategory === 'all' && !String(state.search || '').trim() && state.quickFilter === 'all';
+  if (isAudioPage) state.subcategory = 'all';
+  const isAudioLanding = isAudioPage && !String(state.search || '').trim() && state.quickFilter === 'all';
   let displayedCount = 0;
 
   grid.classList.toggle('ga-audio-home-groups', isAudioLanding);
@@ -2315,7 +2324,7 @@ function renderAssets() {
     if (isAudioPage) {
       const shortCount = list.filter(asset => asset.category === 'Audio' && !isGeneArtLongAudio(asset)).length;
       const longCount = list.filter(asset => asset.category === 'Audio' && isGeneArtLongAudio(asset)).length;
-      results.textContent = (shortCount ? shortCount + ' short sounds grouped in one pack' : 'No short sounds') +
+      results.textContent = (shortCount ? shortCount + ' short UI sounds in one shared player' : 'No short sounds') +
         (longCount ? ' · ' + longCount + ' long-form sound' + (longCount === 1 ? '' : 's') + ' shown separately' : '');
     } else {
       results.textContent = displayedCount + ' ' + (displayedCount === 1 ? 'asset' : 'assets') + ' · ' +
