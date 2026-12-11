@@ -2,9 +2,8 @@ let pipeline, env;
 try {
   ({ pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1'));
 } catch (error) {
-  window.dispatchEvent(new CustomEvent('artora-ai-error', {
-    detail: { message: 'The AI library could not be loaded. Check your internet connection and refresh the editor.' }
-  }));
+  window.ArtoraAIError = 'The AI library could not be downloaded. Check your internet connection or browser content blocker, then refresh Artora.';
+  window.dispatchEvent(new CustomEvent('artora-ai-error', { detail: { message: window.ArtoraAIError } }));
   throw error;
 }
 
@@ -17,34 +16,62 @@ if (env.backends && env.backends.onnx && env.backends.onnx.wasm) {
     : 1;
 }
 
-let removerPromise = null;
+let generalModelPromise = null;
+let portraitModelPromise = null;
 
-async function getRemover(onProgress) {
-  if (!removerPromise) {
-    removerPromise = pipeline('image-segmentation', 'Ko033/isnet-general-use-onnx', {
+function report(onProgress, message) {
+  if (typeof onProgress === 'function') onProgress(message);
+}
+
+async function loadGeneralModel(onProgress) {
+  if (!generalModelPromise) {
+    generalModelPromise = pipeline('image-segmentation', 'Ko033/isnet-general-use-onnx', {
       dtype: 'q8',
       progress_callback: (event) => {
-        if (!onProgress || !event) return;
+        if (!event) return;
         if (event.status === 'progress') {
           const total = Number(event.total) || 0;
           const loaded = Number(event.loaded) || 0;
-          const pct = total > 0 ? Math.round(loaded / total * 100) : null;
-          onProgress(pct == null ? 'Downloading general image AI model…' : 'Downloading AI model… ' + pct + '%');
+          const percent = total > 0 ? Math.round(loaded / total * 100) : null;
+          report(onProgress, percent == null ? 'Downloading general image AI model…' : 'Downloading general image AI model… ' + percent + '%');
         } else if (event.status === 'done') {
-          onProgress('AI model ready. Preparing the subject mask…');
+          report(onProgress, 'General AI model ready. Preparing the subject mask…');
         } else if (event.status === 'initiate') {
-          onProgress('Loading general image AI model…');
+          report(onProgress, 'Loading general image AI model…');
         }
       }
     }).catch((error) => {
-      removerPromise = null;
+      generalModelPromise = null;
       throw error;
     });
   }
-  return removerPromise;
+  return generalModelPromise;
 }
 
-function loadImageFromUrl(url) {
+async function loadPortraitFallback(onProgress) {
+  if (!portraitModelPromise) {
+    portraitModelPromise = pipeline('background-removal', 'Xenova/modnet', {
+      dtype: 'q8',
+      progress_callback: (event) => {
+        if (!event) return;
+        if (event.status === 'progress') {
+          const total = Number(event.total) || 0;
+          const loaded = Number(event.loaded) || 0;
+          const percent = total > 0 ? Math.round(loaded / total * 100) : null;
+          report(onProgress, percent == null ? 'Loading portrait fallback model…' : 'Loading portrait fallback model… ' + percent + '%');
+        } else if (event.status === 'initiate') {
+          report(onProgress, 'Loading portrait fallback model…');
+        }
+      }
+    }).catch((error) => {
+      portraitModelPromise = null;
+      throw error;
+    });
+  }
+  return portraitModelPromise;
+}
+
+function imageFromUrl(url) {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
@@ -53,48 +80,57 @@ function loadImageFromUrl(url) {
   });
 }
 
-function maskChannelValue(mask, pixelIndex) {
-  const channels = Number(mask.channels) || 1;
+function rawMaskValue(mask, pixelIndex) {
+  const channels = Math.max(1, Number(mask.channels) || 1);
   const offset = pixelIndex * channels;
   const data = mask.data;
-  if (!data || offset >= data.length) return 0;
+  if (!data || offset + channels > data.length) return 0;
   if (channels === 1) return Number(data[offset]) || 0;
-  const r = Number(data[offset]) || 0;
-  const g = Number(data[offset + 1]) || r;
-  const b = Number(data[offset + 2]) || r;
-  return (r + g + b) / 3;
+  return ((Number(data[offset]) || 0) + (Number(data[offset + 1]) || 0) + (Number(data[offset + 2]) || 0)) / 3;
 }
 
-async function createTransparentCutout(file, mask) {
-  if (!mask || !mask.data || !mask.width || !mask.height) {
-    throw new Error('The AI model did not return a usable subject mask.');
+async function maskToTransparentPng(file, mask) {
+  if (!mask || !mask.data || !Number(mask.width) || !Number(mask.height)) {
+    throw new Error('The general AI model returned no usable subject mask.');
   }
 
-  const inputUrl = URL.createObjectURL(file);
+  const sourceUrl = URL.createObjectURL(file);
   try {
-    const image = await loadImageFromUrl(inputUrl);
+    const image = await imageFromUrl(sourceUrl);
     const width = image.naturalWidth;
     const height = image.naturalHeight;
     const totalPixels = width * height;
+
     if (!width || !height) throw new Error('The uploaded image has invalid dimensions.');
-    if (totalPixels > 20000000) {
-      throw new Error('This image is too large for local processing. Resize it to 20 megapixels or less and try again.');
+    if (totalPixels > 12000000) {
+      throw new Error('This image is too large for local processing. Resize it to 12 megapixels or less and try again.');
     }
 
-    let min = 255;
-    let max = 0;
+    const channels = Math.max(1, Number(mask.channels) || 1);
     const maskPixels = Number(mask.width) * Number(mask.height);
-    for (let i = 0; i < maskPixels; i++) {
-      const value = maskChannelValue(mask, i);
-      if (value < min) min = value;
-      if (value > max) max = value;
+    if (mask.data.length < maskPixels * channels) {
+      throw new Error('The AI mask is incomplete. Please retry with this image.');
     }
-    if (max - min < 0.000001) throw new Error('The model could not distinguish the subject from its background.');
+
+    let min = Infinity;
+    let max = -Infinity;
+    for (let i = 0; i < maskPixels; i++) {
+      const value = rawMaskValue(mask, i);
+      if (Number.isFinite(value)) {
+        if (value < min) min = value;
+        if (value > max) max = value;
+      }
+    }
+    if (!Number.isFinite(min) || !Number.isFinite(max) || max - min < 0.000001) {
+      throw new Error('The AI could not distinguish the main subject. Try another image with a clearer subject.');
+    }
 
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
     const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) throw new Error('Your browser could not create an image-processing canvas.');
+
     context.drawImage(image, 0, 0, width, height);
     const imageData = context.getImageData(0, 0, width, height);
     const pixels = imageData.data;
@@ -103,47 +139,92 @@ async function createTransparentCutout(file, mask) {
       const maskY = Math.min(mask.height - 1, Math.floor(y * mask.height / height));
       for (let x = 0; x < width; x++) {
         const maskX = Math.min(mask.width - 1, Math.floor(x * mask.width / width));
-        const maskValue = maskChannelValue(mask, maskY * mask.width + maskX);
-        const normalized = Math.max(0, Math.min(1, (maskValue - min) / (max - min)));
-        const imageOffset = (y * width + x) * 4;
-        pixels[imageOffset + 3] = Math.round(pixels[imageOffset + 3] * normalized);
+        const value = rawMaskValue(mask, maskY * mask.width + maskX);
+        const alpha = Math.max(0, Math.min(1, (value - min) / (max - min)));
+        const pixelOffset = (y * width + x) * 4;
+        pixels[pixelOffset + 3] = Math.round(pixels[pixelOffset + 3] * alpha);
       }
     }
 
     context.putImageData(imageData, 0, 0);
     const blob = await new Promise((resolve, reject) => {
-      canvas.toBlob((value) => value ? resolve(value) : reject(new Error('Could not create a transparent PNG.')), 'image/png');
+      canvas.toBlob((result) => result ? resolve(result) : reject(new Error('Could not encode the transparent PNG.')), 'image/png');
     });
-    if (!blob || blob.size < 100) throw new Error('The AI returned an empty cut-out.');
+    if (!blob || blob.size < 100) throw new Error('The AI returned an empty image.');
     return blob;
+  } finally {
+    URL.revokeObjectURL(sourceUrl);
+  }
+}
+
+async function runGeneralModel(file, onProgress) {
+  const model = await loadGeneralModel(onProgress);
+  const inputUrl = URL.createObjectURL(file);
+  try {
+    report(onProgress, 'Finding the subject and separating the background…');
+    // This model is published specifically for the image-segmentation pipeline.
+    const output = await model(inputUrl);
+    const selected = Array.isArray(output)
+      ? output.find((item) => item && item.mask && item.mask.data)
+      : (output && output.mask ? output : null);
+    if (!selected || !selected.mask) throw new Error('The general AI model returned no segmentation mask.');
+    report(onProgress, 'Building the transparent PNG…');
+    return await maskToTransparentPng(file, selected.mask);
+  } finally {
+    URL.revokeObjectURL(inputUrl);
+  }
+}
+
+async function runPortraitFallback(file, onProgress) {
+  const model = await loadPortraitFallback(onProgress);
+  const inputUrl = URL.createObjectURL(file);
+  try {
+    report(onProgress, 'Trying the portrait-matting fallback…');
+    // The official background-removal pipeline returns an RGBA RawImage.
+    const output = await model(inputUrl);
+    const rawImage = Array.isArray(output) ? output[0] : output;
+    if (!rawImage || typeof rawImage.toBlob !== 'function') {
+      throw new Error('The portrait fallback did not return an exportable image.');
+    }
+    const blob = await rawImage.toBlob();
+    if (!blob || blob.size < 100) throw new Error('The portrait fallback returned an empty image.');
+    return blob.type === 'image/png' ? blob : new Blob([blob], { type: 'image/png' });
   } finally {
     URL.revokeObjectURL(inputUrl);
   }
 }
 
 async function removeBackground(file, onProgress) {
-  if (!(file instanceof Blob)) throw new TypeError('Please choose an image file.');
-  const segmenter = await getRemover(onProgress);
-  const inputUrl = URL.createObjectURL(file);
+  if (!(file instanceof Blob) || !file.type.startsWith('image/')) {
+    throw new TypeError('Please choose a valid image file.');
+  }
+
+  let generalError = null;
   try {
-    if (onProgress) onProgress('Analysing the image and separating the subject…');
-    const output = await segmenter(inputUrl);
-    const selected = Array.isArray(output) ? output.find((item) => item && item.mask) : null;
-    if (!selected || !selected.mask) {
-      throw new Error('The AI did not return a usable segmentation mask for this image.');
-    }
-    if (onProgress) onProgress('Converting the AI mask into a transparent PNG…');
-    const blob = await createTransparentCutout(file, selected.mask);
-    if (onProgress) onProgress('Transparent image ready.');
-    return blob;
-  } finally {
-    URL.revokeObjectURL(inputUrl);
+    const result = await runGeneralModel(file, onProgress);
+    window.ArtoraAI.lastModel = 'ISNet general-use';
+    return result;
+  } catch (error) {
+    generalError = error;
+    report(onProgress, 'General image model could not finish. Trying the portrait fallback…');
+  }
+
+  try {
+    const result = await runPortraitFallback(file, onProgress);
+    window.ArtoraAI.lastModel = 'MODNet portrait fallback';
+    return result;
+  } catch (fallbackError) {
+    const primaryMessage = generalError && generalError.message ? generalError.message : 'General image AI failed.';
+    const fallbackMessage = fallbackError && fallbackError.message ? fallbackError.message : 'Portrait fallback failed.';
+    throw new Error(primaryMessage + ' Fallback also failed: ' + fallbackMessage);
   }
 }
 
+window.ArtoraAIError = null;
 window.ArtoraAI = {
-  model: 'Ko033/isnet-general-use-onnx (Apache-2.0, quantized general-use segmentation)',
+  model: 'ISNet general-use with MODNet portrait fallback (Apache-2.0)',
+  lastModel: null,
   removeBackground,
-  preload: (onProgress) => getRemover(onProgress)
+  preload: (onProgress) => loadGeneralModel(onProgress)
 };
 window.dispatchEvent(new CustomEvent('artora-ai-ready'));
