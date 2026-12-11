@@ -1,11 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t d">
-<title id="t">Artora image editor icon</title><desc id="d">Layered image frame with an abstract luminous aperture.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111a2c"/><stop offset="1" stop-color="#080d19"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#51e7f2"/><stop offset=".52" stop-color="#328cff"/><stop offset="1" stop-color="#a47aff"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<rect x="14" y="14" width="484" height="484" rx="112" fill="url(#bg)" stroke="#40536c" stroke-width="8"/>
-<rect x="78" y="82" width="356" height="348" rx="42" fill="#121f33" stroke="url(#a)" stroke-width="10"/>
-<path d="M104 350 202 235l68 77 55-59 83 97v52H104Z" fill="url(#a)" opacity=".9"/>
-<circle cx="197" cy="177" r="37" fill="#65e9f4"/>
-<path d="M256 113v286M119 256h274" stroke="#e5f6ff" stroke-width="3" opacity=".2"/>
-<path d="m256 117 38 83 91 13-66 64 16 91-79-43-79 43 16-91-66-64 91-13z" fill="none" stroke="#e9fbff" stroke-width="9" stroke-linejoin="round" opacity=".95" filter="url(#g)"/>
-<path d="M112 112h54M112 112v54M400 112h-54M400 112v54M112 400h54M112 400v-54M400 400h-54M400 400v-54" stroke="#8defff" stroke-width="8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Artora — creative image studio</title>
+<desc id="desc">A refined geometric A monogram in warm metallic champagne on a dark graphite background, with a small aperture glint.</desc>
+<defs>
+  <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#1b1c20"/>
+    <stop offset=".56" stop-color="#0e1014"/>
+    <stop offset="1" stop-color="#08090c"/>
+  </linearGradient>
+  <linearGradient id="gold" x1=".05" y1="0" x2=".9" y2="1">
+    <stop stop-color="#fff0c1"/>
+    <stop offset=".22" stop-color="#e6c77f"/>
+    <stop offset=".53" stop-color="#b88a43"/>
+    <stop offset=".78" stop-color="#f1d89c"/>
+    <stop offset="1" stop-color="#9d7135"/>
+  </linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#fff7de"/>
+    <stop offset="1" stop-color="#d2ad64"/>
+  </linearGradient>
+  <radialGradient id="halo" cx=".48" cy=".23" r=".72">
+    <stop stop-color="#c8a35a" stop-opacity=".17"/>
+    <stop offset="1" stop-color="#c8a35a" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="12" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect x="12" y="12" width="488" height="488" rx="116" fill="url(#ground)" stroke="#5b4b30" stroke-width="5"/>
+<rect x="18" y="18" width="476" height="476" rx="110" fill="url(#halo)"/>
+<path d="M256 73c-26 0-45 14-55 42L91 414h76l88-243 90 243h76L311 115c-10-28-29-42-55-42Z" fill="url(#gold)"/>
+<path d="M174 291h164l22 59H152l22-59Z" fill="url(#shine)"/>
+<path d="M256 73c-26 0-45 14-55 42L91 414h76l88-243 90 243h76L311 115c-10-28-29-42-55-42Z" fill="none" stroke="#fff1c8" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round"/>
+<path d="M338 101l8-20 8 20 20 8-20 8-8 20-8-20-20-8 20-8Z" fill="#fff0c4" filter="url(#softGlow)"/>
+<circle cx="345" cy="109" r="4" fill="#fff"/>
+<path d="M116 445h280" stroke="#8b7045" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
 </svg>
