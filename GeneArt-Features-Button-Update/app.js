@@ -3429,8 +3429,8 @@ function showFeatures() {
         <div class="feature-app-preview-grid feature-app-preview-grid-live feature-app-preview-grid-artora">
           <figure class="feature-app-preview-shot feature-app-preview-shot-primary artora-background-hero">
             <div class="artora-main-feature-label"><span>MAIN FEATURE</span><b>01 / AI BACKGROUND REMOVER</b></div>
-            <img src="assets/features/screenshots/artora-background-remover.svg?v=20261212-04-artora-gallery" alt="Artora professional AI Background Remover full workspace showing original image, transparent cutout, refinement and export controls" loading="eager" decoding="async">
-            <figcaption><div><strong>01 / AI Background Remover</strong><span>Automatic cutout · transparent checkerboard · edge controls · PNG export</span></div><a href="assets/features/screenshots/artora-background-remover.svg?v=20261212-04-artora-gallery" download="Artora-Background-Remover.svg">View / save screen ↓</a></figcaption>
+            <img src="assets/features/screenshots/artora-background-remover.svg?v=20261211-1209-valid-svg" alt="Artora professional AI Background Remover full workspace showing original image, transparent cutout, refinement and export controls" loading="eager" decoding="async">
+            <figcaption><div><strong>01 / AI Background Remover</strong><span>Automatic cutout · transparent checkerboard · edge controls · PNG export</span></div><a href="assets/features/screenshots/artora-background-remover.svg?v=20261211-1209-valid-svg" download="Artora-Background-Remover.svg">View / save screen ↓</a></figcaption>
           </figure>
           <figure class="feature-app-preview-shot">
             <img src="assets/features/screenshots/artora-workspace.svg" alt="Artora full-screen image editor workspace with tool rail, large canvas, History, Layers and colour wheel" loading="lazy" decoding="async">
