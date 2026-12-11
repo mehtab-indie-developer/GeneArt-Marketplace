@@ -18,6 +18,20 @@ const BASE = 'http://127.0.0.1:8787';
     const homeResponse = await page.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 60000 });
     assert(homeResponse && homeResponse.ok(), 'Homepage did not load successfully');
     await page.locator('#featuresButton').waitFor({ state: 'visible' });
+
+    // Homepage overlay, category browsing and live search must respond.
+    await page.locator('#aboutButton').click();
+    await page.locator('#aboutOverlay').waitFor({ state: 'visible' });
+    await page.locator('#aboutClose').click();
+    await page.locator('#aboutOverlay').waitFor({ state: 'hidden' });
+    await page.locator('#categoryGrid [data-category]').first().click();
+    const categoryResultLabel = await page.locator('#resultsLabel').textContent();
+    await page.locator('#assetSearch').fill('asphalt');
+    await page.waitForTimeout(250);
+    const searchResultLabel = await page.locator('#resultsLabel').textContent();
+    assert.notEqual(searchResultLabel, categoryResultLabel, 'Search did not update the catalogue results');
+    await page.locator('#assetSearch').fill('');
+
     await page.locator('#featuresButton').click();
     await page.locator('#modalBackdrop:not([hidden])').waitFor({ state: 'visible' });
     const launch = page.locator('#modalContent [data-launch-artora]');
@@ -31,9 +45,13 @@ const BASE = 'http://127.0.0.1:8787';
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
 
-    // Switch tools and dock tabs: each click must change the active state/panel.
-    await page.locator('.tool-button[data-tool="brush"]').click();
-    assert(await page.locator('.tool-button[data-tool="brush"]').evaluate(el => el.classList.contains('active')), 'Brush button did not activate');
+    // Exercise the selectable paint, selection, shape and navigation tools.
+    const selectableTools = ['select','select-rect','select-ellipse','lasso','brush','eraser','text','shape','crop','pencil','line','ellipse','gradient','wand','fill','picker','clone','recolor','zoom'];
+    for (const tool of selectableTools) {
+      const control = page.locator('.tool-button[data-tool="' + tool + '"]');
+      await control.click();
+      assert(await control.evaluate(el => el.classList.contains('active')), 'Tool did not activate: ' + tool);
+    }
 
     await page.locator('.inspector-tab[data-inspector="history"]').click();
     assert(!(await page.locator('#historyPanel').evaluate(el => el.hidden)), 'History tab did not open its panel');
@@ -72,7 +90,33 @@ const BASE = 'http://127.0.0.1:8787';
 
     await page.locator('#templatesAction').click();
     await page.locator('#templatesModal:not([hidden])').waitFor({ state: 'visible' });
-    await page.locator('#templatesModal .modal-close').click();
+    await page.locator('#templateGrid [data-use-template]').first().click();
+    await page.locator('#templatesModal').waitFor({ state: 'hidden' });
+
+    // Upload a real PNG through the Open Image button and confirm its pixels arrive.
+    const pngDataUrl = await page.evaluate(() => {
+      const source = document.createElement('canvas');
+      source.width = 64; source.height = 48;
+      const context = source.getContext('2d');
+      context.fillStyle = '#e53935';
+      context.fillRect(0, 0, source.width, source.height);
+      return source.toDataURL('image/png');
+    });
+    await page.locator('#openImage').click();
+    await page.locator('#imageFile').setInputFiles({
+      name: 'geneart-browser-smoke.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(pngDataUrl.split(',')[1], 'base64')
+    });
+    await page.waitForFunction(() => {
+      const board = document.querySelector('#artboard');
+      return board && board.width === 64 && board.height === 48;
+    }, { timeout: 15000 });
+    const importedPixel = await page.evaluate(() => {
+      const board = document.querySelector('#artboard');
+      return Array.from(board.getContext('2d').getImageData(32, 24, 1, 1).data);
+    });
+    assert(importedPixel[0] > 180 && importedPixel[1] < 100 && importedPixel[2] < 100, 'Imported image pixels were not rendered');
 
     assert.equal(errors.length, 0, 'Browser runtime errors: ' + errors.join(' | '));
     assert.equal(failedRequests.length, 0, 'Failed network requests: ' + failedRequests.join(' | '));
