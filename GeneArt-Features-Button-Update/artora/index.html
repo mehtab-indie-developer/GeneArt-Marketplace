@@ -7,7 +7,7 @@
 <meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
 <title>Artora Studio — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg" type="image/svg+xml">
-<link rel="stylesheet" href="artora.css?v=20261212-11-classic-paint-ui">
+<link rel="stylesheet" href="artora.css?v=20261212-12-mono-studio">
 </head>
 <body>
 <div class="app-shell">
@@ -223,7 +223,7 @@
   <section class="modal-card background-modal" role="dialog" aria-modal="true" aria-labelledby="backgroundTitle">
     <header class="modal-header">
       <div><span class="eyebrow">ARTORA / AI IMAGE LAB</span><h2 id="backgroundTitle">Background Remover</h2>
-      <p>Upload a photo and Artora automatically separates the main subject from the background, including people, products and animals. Complex scenes may need a little refinement. The general-use AI runs in your browser. Its model downloads the first time and is cached for later edits; a separate portrait model can download if the general model fails.</p></div>
+      <p>Upload a photo and Artora automatically removes its background. The compact model is loaded first; a general-object model is available if it cannot process the image. Model files are cached by your browser after the first download.</p></div>
       <button class="modal-close" type="button" data-close-modal="backgroundModal" aria-label="Close">×</button>
     </header>
     <div class="background-lab">
@@ -256,7 +256,7 @@
   </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261212-09-classic-paint-ui"></script>
-<script type="module" src="artora-ai.js?v=20261212-08-bgfix-ui"></script>
+<script src="artora.js?v=20261212-12-mono-studio"></script>
+<script type="module" src="artora-ai.js?v=20261212-12-mono-studio"></script>
 </body>
 </html>
