@@ -1529,6 +1529,19 @@ function audioArtworkMarkup(asset) {
   }).join('');
   const subcategory = Array.isArray(asset.subcategories) && asset.subcategories.length
     ? asset.subcategories[0] : 'AUDIO';
+  const iconRotation = (seed % 13) - 6;
+  const iconScale = 0.88 + ((seed % 19) / 100);
+  let soundIcon = '';
+  if (subcategory === 'Button Clicks') {
+    soundIcon = '<g stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="-88" y="-58" width="176" height="116" rx="22" fill="#fff" fill-opacity=".13"/><path d="M-8-28 L-8 33 L8 17 L26 48 L42 40 L24 9 L48 8 Z" fill="#fff" stroke="none"/><path d="M-116-68 l-17-17 M-122-20 h-22 M98-65 l18-18 M115-14 h23" opacity=".72"/></g><circle cx="76" cy="57" r="12" fill="#fff" fill-opacity=".68"/>';
+  } else if (subcategory === 'Mouse Actions') {
+    soundIcon = '<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M0-88 C-47-88-66-58-66-20 V32 C-66 76-39 94 0 94 S66 76 66 32 V-20 C66-58 47-88 0-88Z" fill="#fff" fill-opacity=".13"/><path d="M0-82 V-30 M-66-14 H66" opacity=".82"/><path d="M-95-10 l-20-12 M95-10 l20-12" opacity=".62"/></g><circle cx="0" cy="-48" r="8" fill="#fff"/>';
+  } else if (subcategory === 'Hover & Rollover') {
+    soundIcon = '<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M-22-86 L-22 72 L15 36 L43 82 L65 70 L38 27 L82 18 Z" fill="#fff" fill-opacity=".15"/><path d="M-94-60 l-20-20 M0-112 v-24 M95-60 l20-20 M114 2 h27 M-102 10 h-27" opacity=".78"/><circle cx="88" cy="-88" r="12" fill="#fff" fill-opacity=".35" stroke="none"/></g>';
+  } else {
+    const knobX = seed % 2 ? 40 : -40;
+    soundIcon = '<g stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="-112" y="-58" width="224" height="116" rx="58" fill="#fff" fill-opacity=".13"/><circle cx="' + knobX + '" cy="0" r="43" fill="#fff" fill-opacity=".9" stroke="none"/><path d="M-154-88 h-22 M154-88 h22 M-154 88 h-22 M154 88 h22" fill="none" opacity=".72"/></g><path d="M-128 0 H-160 M128 0 H160" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>';
+  }
   return '<div class="ga-audio-art" style="--ga-audio-hue:' + hue + ';--ga-audio-hue2:' + hue2 + '" role="img" aria-label="' + escapeHTML(asset.name) + ' unique audio artwork">' +
     '<svg class="ga-audio-art-svg" viewBox="0 0 640 340" aria-hidden="true" focusable="false">' +
       '<defs>' +
@@ -1537,8 +1550,9 @@ function audioArtworkMarkup(asset) {
       '</defs>' +
       '<rect width="640" height="340" fill="url(#' + key + '-bg)"/>' +
       '<circle cx="' + (150 + seed % 330) + '" cy="' + (95 + seed % 120) + '" r="' + (92 + seed % 65) + '" fill="url(#' + key + '-glow)"/>' +
-      '<circle cx="470" cy="170" r="' + (82 + seed % 27) + '" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>' +
-      '<circle cx="470" cy="170" r="' + (55 + seed % 17) + '" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="5 10"/>' +
+      '<circle cx="470" cy="170" r="' + (105 + seed % 19) + '" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2"/>' +
+      '<circle cx="470" cy="170" r="' + (78 + seed % 13) + '" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="5 10"/>' +
+      '<g transform="translate(470 170) rotate(' + iconRotation + ') scale(' + iconScale + ')">' + soundIcon + '</g>' +
       '<path d="M0 250 C90 ' + (180 + seed % 50) + ', 150 ' + (315 - seed % 60) + ', 245 230 S420 110,640 215" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>' +
       '<g transform="translate(0 0)">' + bars + '</g>' +
       '<path d="M30 34 H610 M30 306 H610" stroke="#fff" stroke-opacity=".2" stroke-width="1"/>' +
@@ -3134,6 +3148,8 @@ function showAudioAsset(asset) {
   const formats = Array.isArray(asset.downloadFormats) && asset.downloadFormats.length
     ? asset.downloadFormats
     : ['WAV', 'MP3'];
+  const audioSourceUrl = asset.audioFile ? new URL(asset.audioFile, window.location.href).href : '';
+  const audioArtwork = audioArtworkMarkup(asset);
   const formatOptions = formats.map((format, index) =>
     '<option value="' + escapeHTML(format) + '"' + (index === 0 ? ' selected' : '') + '>' + escapeHTML(format) + '</option>'
   ).join('');
@@ -3160,7 +3176,7 @@ function showAudioAsset(asset) {
         '<section class="audio-player-panel" aria-label="Audio player preview">' +
           '<div class="audio-player-topline"><span><i></i> GENEART PLAYER / 001</span><span>' + escapeHTML(asset.duration || '00:00') + '</span></div>' +
           '<div class="audio-vinyl-scene" style="--vinyl-hue:' + vinylHue + '" aria-label="Animated vinyl record player">' +
-            '<img class="audio-cover-backdrop" src="' + escapeHTML(asset.image) + '" alt="' + escapeHTML(asset.name) + ' artwork" loading="lazy">' +
+            '<div class="audio-cover-backdrop audio-cover-backdrop-generated" aria-label="' + escapeHTML(asset.name) + ' individual artwork">' + audioArtwork + '</div>' +
             '<div class="audio-cover-shade" aria-hidden="true"></div>' +
             '<div class="audio-vinyl-halo"></div>' + vinylParticles +
             '<div class="audio-vinyl-record">' +
@@ -3172,8 +3188,14 @@ function showAudioAsset(asset) {
           '</div>' +
           '<div class="audio-player-track-line"><div><span>NOW SELECTED</span><strong>' + escapeHTML(asset.name) + '</strong></div><span class="audio-player-duration">' + escapeHTML(asset.duration || '—') + '</span></div>' +
           '<div class="audio-waveform" aria-hidden="true">' + waveBars + '</div>' +
-          '<audio class="ga-audio-detail-player" data-audio-detail-player controls preload="metadata" src="' + escapeHTML(asset.audioFile || '') + '" aria-label="Listen to ' + escapeHTML(asset.name) + '">Your browser does not support the audio player.</audio>' +
-          '<p class="audio-player-note" data-audio-player-status>REAL AUDIO PREVIEW · OGG VORBIS</p>' +
+          '<audio class="ga-audio-detail-player" data-audio-detail-player controls preload="auto" playsinline aria-label="Listen to ' + escapeHTML(asset.name) + '">' +
+            '<source src="' + escapeHTML(audioSourceUrl) + '" type="audio/ogg; codecs=vorbis">' +
+            'Your browser does not support OGG audio playback.</audio>' +
+          '<div class="ga-audio-playback-actions">' +
+            '<button class="audio-play-button" type="button" data-audio-play-action><span class="audio-play-icon" aria-hidden="true">▶</span> PLAY THIS SOUND</button>' +
+            '<a class="ga-audio-open-file" href="' + escapeHTML(audioSourceUrl) + '" target="_blank" rel="noopener noreferrer">OPEN AUDIO FILE ↗</a>' +
+          '</div>' +
+          '<p class="audio-player-note" data-audio-player-status>LOADING AUDIO FILE…</p>' +
         '</section>' +
         '<section class="audio-information-panel">' +
           '<div class="audio-info-kicker"><span>' + escapeHTML(subcategory.toUpperCase()) + '</span><i></i><span>' + escapeHTML(asset.audioType || 'Audio Asset') + '</span></div>' +
@@ -3216,14 +3238,48 @@ function showAudioAsset(asset) {
   const detailPlayer = page.querySelector('[data-audio-detail-player]');
   const durationOutput = page.querySelector('[data-audio-duration]');
   const playerStatus = page.querySelector('[data-audio-player-status]');
+  const playAction = page.querySelector('[data-audio-play-action]');
+  const describeAudioError = () => {
+    if (!playerStatus) return;
+    const code = detailPlayer && detailPlayer.error ? detailPlayer.error.code : 0;
+    const messages = {
+      1: 'PLAYBACK WAS ABORTED · TRY AGAIN',
+      2: 'NETWORK ERROR · CHECK THE AUDIO FILE URL',
+      3: 'AUDIO DECODE ERROR · FILE MAY BE DAMAGED',
+      4: 'OGG SOURCE NOT SUPPORTED OR FILE NOT FOUND'
+    };
+    playerStatus.textContent = messages[code] || 'AUDIO COULD NOT LOAD · USE OPEN AUDIO FILE TO TEST THE SOURCE';
+    if (playAction) playAction.textContent = '↻ RETRY PLAYBACK';
+  };
   if (detailPlayer) {
     detailPlayer.addEventListener('loadedmetadata', () => {
       if (durationOutput) durationOutput.textContent = formatGeneArtAudioDuration(detailPlayer.duration);
-      if (playerStatus) playerStatus.textContent = 'READY TO PLAY · REAL AUDIO';
+      if (playerStatus) playerStatus.textContent = 'AUDIO READY · PRESS PLAY';
+      if (playAction) playAction.innerHTML = '<span class="audio-play-icon" aria-hidden="true">▶</span> PLAY THIS SOUND';
     }, { once: true });
-    detailPlayer.addEventListener('error', () => {
-      if (playerStatus) playerStatus.textContent = 'AUDIO FILE COULD NOT BE LOADED';
+    detailPlayer.addEventListener('canplay', () => {
+      if (playerStatus && !detailPlayer.paused) playerStatus.textContent = 'PLAYING · REAL OGG AUDIO';
     });
+    detailPlayer.addEventListener('playing', () => {
+      if (playerStatus) playerStatus.textContent = 'PLAYING · REAL OGG AUDIO';
+      if (playAction) playAction.innerHTML = '<span class="audio-play-icon" aria-hidden="true">Ⅱ</span> PAUSE SOUND';
+      page.classList.add('is-playing');
+    });
+    detailPlayer.addEventListener('pause', () => {
+      if (playerStatus && !detailPlayer.ended && !detailPlayer.error) playerStatus.textContent = 'PAUSED';
+      if (playAction) playAction.innerHTML = '<span class="audio-play-icon" aria-hidden="true">▶</span> PLAY THIS SOUND';
+      page.classList.remove('is-playing');
+    });
+    detailPlayer.addEventListener('ended', () => {
+      if (playerStatus) playerStatus.textContent = 'PLAYBACK COMPLETE';
+      if (playAction) playAction.innerHTML = '<span class="audio-play-icon" aria-hidden="true">↻</span> PLAY AGAIN';
+      page.classList.remove('is-playing');
+    });
+    detailPlayer.addEventListener('error', describeAudioError);
+    detailPlayer.addEventListener('stalled', () => {
+      if (playerStatus && !detailPlayer.error) playerStatus.textContent = 'AUDIO STREAM STALLED · CHECK CONNECTION';
+    });
+    detailPlayer.load();
   }
 
   page.addEventListener('click', event => {
@@ -3234,7 +3290,23 @@ function showAudioAsset(asset) {
       closeModal();
       return;
     }
-    // Native HTML audio controls handle playback for this individual OGG file.
+    const playButton = event.target.closest('[data-audio-play-action]');
+    if (playButton && detailPlayer) {
+      event.preventDefault();
+      if (!detailPlayer.paused) {
+        detailPlayer.pause();
+        return;
+      }
+      const playback = detailPlayer.play();
+      if (playback && typeof playback.then === 'function') {
+        playback.then(() => {
+          if (playerStatus) playerStatus.textContent = 'PLAYING · REAL OGG AUDIO';
+        }).catch(error => {
+          if (playerStatus) playerStatus.textContent = 'PLAY FAILED · ' + String(error && error.name || 'BROWSER ERROR').toUpperCase();
+          console.warn('GeneArt audio playback failed:', error);
+        });
+      }
+    }
   });
 }
 
