@@ -371,7 +371,7 @@ function applyTemplate(key){
  const textClip={...clipDefaultText(p.title,p.subtitle),start:0,duration:8};state.clips.push(textClip);
  const sub={...clipDefaultText(p.subtitle,''),start:8,duration:5,fontSize:34,textColor:'#d9def4',textPosition:'bottom'};state.clips.push(sub);
  setCanvasSize();updateBackgroundUI();updateTimeline();renderInspector();drawFrame(0);
- $('#startScreen').hidden=true;$('#editorApp').hidden=false;$('#previewMessage').textContent='FREE TEMPLATE · ADD YOUR OWN MEDIA';showStatus('FREE TEMPLATE LOADED · '+p.name.toUpperCase());scheduleSave();
+ $('#startScreen').hidden=true;$('#editorApp').hidden=false;$('#templateModal').hidden=true;$('#previewMessage').textContent='FREE TEMPLATE · ADD YOUR OWN MEDIA';showStatus('FREE TEMPLATE LOADED · '+p.name.toUpperCase());scheduleSave();
 }
 function clipDefaultText(text,subtitle){return{id:uid(),assetId:null,track:'text',start:0,duration:8,inPoint:0,volume:1,muted:false,speed:1,opacity:1,text,subtitle,fontSize:70,fontFamily:'Arial',textColor:'#ffffff',subtitleColor:'#e0e5e5',outline:true,bold:true,italic:false,textAlign:'center',textX:50,textY:50,textEffect:'shadow',textPosition:'center',fadeIn:.4,fadeOut:.4};}
 async function openProjects(){
