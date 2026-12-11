@@ -110,7 +110,7 @@ const ASSETS = [
     price: 'Free',
     image: 'assets/previews/vrm-character.svg',
     description: 'A sample humanoid avatar listing for the GeneArt VRoid / VRM library. The profile shows the information creators should provide: VRM version, file format, intended use, rig, expressions, supported tools, file size and license. Replace the temporary character preview and sample specifications with the final asset details before publishing.',
-    format: 'VRM 1.0 (.vrm)',
+    format: 'VRM 0.0 (.vrm)',
     fileSize: 'Awaiting final .vrm file upload',
     compatibility: 'VRoid Studio · Blender (VRM add-on) · Unity (UniVRM) — verify exact versions',
     platforms: [{ name: 'VRoid Studio', icon: 'V' }, { name: 'Blender', icon: 'B' }, { name: 'Unity', icon: '◈' }],
@@ -118,7 +118,7 @@ const ASSETS = [
     creatorName: 'Demo Creator',
     creatorOrigin: '',
     modelPreviewUrl: 'assets/3dmodel/scene.gltf',
-    vrmVersion: 'VRM 1.0',
+    vrmVersion: 'VRM 0.0',
     assetVersion: '1.0.0 · Demo',
     modelType: 'Humanoid avatar',
     modelUsage: 'VTuber avatar · virtual streaming · animation · compatible social-VR workflows',
@@ -126,6 +126,15 @@ const ASSETS = [
     rigType: 'VRM Humanoid',
     expressions: 'To be confirmed on the final model',
     physics: 'Spring Bone settings · To be confirmed',
+    conditionsOfUse: {
+      avatarUse: 'Allow',
+      violentActs: 'Allow',
+      sexualActs: 'Allow',
+      corporateUse: 'Allow',
+      individualCommercialUse: 'Allow',
+      redistribution: 'Allow',
+      alterations: 'Allow'
+    },
     vrmDownloadUrl: '',
     vrmDownloadName: 'VRM_Character_Demo.vrm',
     subcategories: ['Avatars', 'VTuber'],
@@ -1240,6 +1249,25 @@ function showVRMAsset(asset) {
   const profileMarkup = profile.map(([label, value]) =>
     '<div><small>' + escapeHTML(label) + '</small><strong>' + escapeHTML(value) + '</strong></div>'
   ).join('');
+  const conditionsOfUse = asset.conditionsOfUse || {};
+  const conditionRows = [
+    ['Avatar Use', 'avatarUse'],
+    ['Violent acts', 'violentActs'],
+    ['Sexual acts', 'sexualActs'],
+    ['Corporate use', 'corporateUse'],
+    ['Individual commercial use', 'individualCommercialUse'],
+    ['Redistribution', 'redistribution'],
+    ['Alterations', 'alterations']
+  ];
+  const conditionsMarkup = conditionRows.map(([label, key]) => {
+    const value = String(conditionsOfUse[key] || 'Not specified');
+    const stateClass = value.toLowerCase() === 'allow' || value.toLowerCase() === 'allowed'
+      ? 'is-allowed'
+      : value.toLowerCase() === 'disallow' || value.toLowerCase() === 'not allowed'
+        ? 'is-disallowed'
+        : 'is-unspecified';
+    return '<div class="ga-vrm-condition-item"><small>' + escapeHTML(label) + '</small><strong class="ga-vrm-condition-value ' + stateClass + '">' + escapeHTML(value) + '</strong></div>';
+  }).join('');
 
   openModal(
     '<div class="ga-model-detail-page ga-vrm-detail-page">' +
@@ -1261,7 +1289,8 @@ function showVRMAsset(asset) {
         '<div class="ga-model-right-column">' +
           '<div class="ga-model-description-card"><span>AVATAR OVERVIEW</span><p>' + escapeHTML(asset.description || 'VRM character and avatar information.') + '</p></div>' +
           '<section class="ga-model-spec-section ga-vrm-profile-section"><div class="ga-model-section-heading"><span>02 / VRM PROFILE</span><small>VERSION · FORMAT · USAGE</small></div><div class="ga-model-spec-grid ga-vrm-profile-grid">' + profileMarkup + '</div><div class="ga-model-meta-line"><span>CREATION ORIGIN</span>' + creatorOriginBadgeMarkup(asset) + '<span>LICENSE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy license and attribution" title="Copy license and attribution">COPY</button><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
-          '<section class="ga-model-download-section ga-vrm-download-section"><div class="ga-model-section-heading"><span>03 / DIRECT DOWNLOAD</span><small>VRM FILE · .VRM</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Download the VRM character</strong><small>Direct file download. The button will download the .vrm file once its real file URL is added to this asset record.</small></div><div class="ga-model-download-controls"><button type="button" data-vrm-download>↓ DIRECT DOWNLOAD · .VRM</button></div></div></section>' +
+          '<section class="ga-model-spec-section ga-vrm-conditions-section"><div class="ga-model-section-heading"><span>03 / CONDITIONS OF USE</span><small>MODEL DATA PERMISSIONS</small></div><div class="ga-vrm-conditions-grid">' + conditionsMarkup + '</div><p class="ga-vrm-conditions-note">Usage permissions are shown as supplied for this specific model.</p></section>' +
+          '<section class="ga-model-download-section ga-vrm-download-section"><div class="ga-model-section-heading"><span>04 / DIRECT DOWNLOAD</span><small>VRM FILE · .VRM</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Download the VRM character</strong><small>Direct file download. The button will download the .vrm file once its real file URL is added to this asset record.</small></div><div class="ga-model-download-controls"><button type="button" data-vrm-download>↓ DIRECT DOWNLOAD · .VRM</button></div></div></section>' +
         '</div>' +
       '</div>' +
       relatedItemsMarkup(asset) +
