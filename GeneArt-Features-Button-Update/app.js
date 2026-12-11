@@ -28,7 +28,7 @@ const CATEGORIES = [
 ];
 
 const FEATURE_ITEMS = [
-  { id: 'artora', name: 'Artora', detail: 'Professional Image Editor', image: 'assets/features/cards/artora.svg', number: '01' },
+  { id: 'artora', name: 'Artora', detail: 'Professional Image Editor', image: 'assets/features/cards/artora.svg?v=20261212-artora-logo-01', number: '01' },
   { id: 'converthub', name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
   { id: 'vtuber-kit', name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
   { id: 'vibeedit', name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
