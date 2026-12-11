@@ -689,6 +689,459 @@ function startMode(mode){
 }
 $$('.mode-button').forEach(b=>b.addEventListener('click',()=>startMode(b.dataset.mode)));
 
+
+/* Paint.NET-style interaction upgrade: accurate transform handles, direct text editing,
+   live circular brush/eraser cursor, and local background colour removal. */
+let eraserSize = 24;
+let backgroundPickMode = false;
+let backgroundSample = null;
+let backgroundLayerId = null;
+let editingTextLayer = null;
+let textOriginalValue = '';
+let brushCursor = $('#brushCursor');
+let textEditor = $('#textEditor');
+
+drawSelection = function(layer) {
+ if (activeTool !== 'select') return;
+ const b = getBounds(layer);
+ const r = canvas.getBoundingClientRect();
+ const handleSize = 8 * (doc.width / r.width);
+ ctx.save();
+ ctx.strokeStyle = '#526879';
+ ctx.lineWidth = 1.3 * (doc.width / r.width);
+ ctx.setLineDash([5 * (doc.width / r.width), 4 * (doc.width / r.width)]);
+ ctx.strokeRect(b.x,b.y,b.w,b.h);
+ ctx.setLineDash([]);
+ const points = [
+  [b.x,b.y], [b.x+b.w/2,b.y], [b.x+b.w,b.y],
+  [b.x+b.w,b.y+b.h/2], [b.x+b.w,b.y+b.h],
+  [b.x+b.w/2,b.y+b.h], [b.x,b.y+b.h], [b.x,b.y+b.h/2]
+ ];
+ points.forEach(function(p){
+  ctx.fillStyle = '#f5f8fb';
+  ctx.strokeStyle = '#344a5b';
+  ctx.lineWidth = 1.2 * (doc.width / r.width);
+  ctx.beginPath();
+  ctx.rect(p[0]-handleSize/2,p[1]-handleSize/2,handleSize,handleSize);
+  ctx.fill();ctx.stroke();
+ });
+ ctx.restore();
+};
+
+function selectionHandleAt(layer, point) {
+ const b = getBounds(layer);
+ const points = [
+  {name:'nw',x:b.x,y:b.y},{name:'n',x:b.x+b.w/2,y:b.y},{name:'ne',x:b.x+b.w,y:b.y},
+  {name:'e',x:b.x+b.w,y:b.y+b.h/2},{name:'se',x:b.x+b.w,y:b.y+b.h},
+  {name:'s',x:b.x+b.w/2,y:b.y+b.h},{name:'sw',x:b.x,y:b.y+b.h},
+  {name:'w',x:b.x,y:b.y+b.h/2}
+ ];
+ const radius = Math.max(7, 10 * doc.width / canvas.getBoundingClientRect().width);
+ for (const h of points) {
+  if (Math.abs(point.x-h.x)<=radius && Math.abs(point.y-h.y)<=radius) return h.name;
+ }
+ return null;
+}
+function resizeLayerFromOriginal(layer, original, handle, startPoint, currentPoint) {
+ const ob = getBounds(original);
+ let left=ob.x, top=ob.y, right=ob.x+ob.w, bottom=ob.y+ob.h;
+ const dx=currentPoint.x-startPoint.x, dy=currentPoint.y-startPoint.y;
+ if (handle.indexOf('w')>=0) left=Math.min(right-8,ob.x+dx);
+ if (handle.indexOf('e')>=0) right=Math.max(left+8,ob.x+ob.w+dx);
+ if (handle.indexOf('n')>=0) top=Math.min(bottom-8,ob.y+dy);
+ if (handle.indexOf('s')>=0) bottom=Math.max(top+8,ob.y+ob.h+dy);
+ const next={x:left,y:top,w:right-left,h:bottom-top};
+ if (layer.type==='path') {
+  const sx=next.w/Math.max(1,ob.w), sy=next.h/Math.max(1,ob.h);
+  layer.points=original.points.map(function(p){return {x:next.x+(p.x-ob.x)*sx,y:next.y+(p.y-ob.y)*sy};});
+ } else {
+  layer.x=next.x;layer.y=next.y;layer.w=next.w;layer.h=next.h;
+  if(layer.type==='text') {
+   const scale=Math.min(next.w/Math.max(1,ob.w),next.h/Math.max(1,ob.h));
+   layer.fontSize=Math.max(6,Math.min(240,Math.round((original.fontSize||32)*scale)));
+  }
+ }
+}
+function cursorDiameter() {
+ const size=activeTool==='eraser'?eraserSize:brushSize;
+ const scale=canvas.getBoundingClientRect().width/Math.max(1,doc.width);
+ return Math.max(2,size*scale);
+}
+function updateBrushCursor(event) {
+ if (!brushCursor || !doc || (activeTool!=='brush'&&activeTool!=='eraser')) {
+  if(brushCursor)brushCursor.style.display='none';
+  return;
+ }
+ const rect=canvas.getBoundingClientRect();
+ if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom) {
+  brushCursor.style.display='none';return;
+ }
+ const diameter=cursorDiameter();
+ brushCursor.style.display='block';
+ brushCursor.style.left=(event.clientX-rect.left)+'px';
+ brushCursor.style.top=(event.clientY-rect.top)+'px';
+ brushCursor.style.width=diameter+'px';
+ brushCursor.style.height=diameter+'px';
+ brushCursor.style.borderColor=activeTool==='eraser'?'#fff':'#fff';
+}
+canvas.addEventListener('pointerleave',function(){if(brushCursor)brushCursor.style.display='none';});
+canvas.addEventListener('pointermove',updateBrushCursor,true);
+canvas.addEventListener('pointerdown',updateBrushCursor,true);
+
+function positionTextEditor() {
+ if(!editingTextLayer||!textEditor||textEditor.hidden)return;
+ const layer=editingTextLayer;
+ const canvasRect=canvas.getBoundingClientRect();
+ const wrapRect=$('#canvasWrap').getBoundingClientRect();
+ const scaleX=canvasRect.width/doc.width, scaleY=canvasRect.height/doc.height;
+ textEditor.style.left=(canvasRect.left-wrapRect.left+layer.x*scaleX)+'px';
+ textEditor.style.top=(canvasRect.top-wrapRect.top+layer.y*scaleY)+'px';
+ textEditor.style.width=Math.max(70,layer.w*scaleX)+'px';
+ textEditor.style.height=Math.max(30,layer.h*scaleY)+'px';
+ textEditor.style.fontSize=Math.max(8,(layer.fontSize||32)*scaleY)+'px';
+ textEditor.style.fontWeight=layer.weight||'700';
+ textEditor.style.fontFamily=layer.fontFamily||'Arial';
+ textEditor.style.color=layer.color||'#17283b';
+ textEditor.style.textAlign=layer.align||'left';
+}
+function commitTextEdit(cancel) {
+ if(!editingTextLayer)return;
+ const layer=editingTextLayer;
+ if(cancel)layer.text=textOriginalValue;
+ else layer.text=textEditor.value;
+ layer.name=(layer.text||'Text').trim().slice(0,28)||'Text';
+ editingTextLayer=null;
+ textEditor.hidden=true;
+ renderCanvas(true);renderProperties();renderLayers();scheduleSave();
+ if(activeTool==='text')setTool('select');
+}
+function beginTextEdit(layer) {
+ editingTextLayer=layer;
+ textOriginalValue=layer.text||'';
+ textEditor.value=layer.text||'';
+ textEditor.hidden=false;
+ positionTextEditor();
+ textEditor.focus();
+ textEditor.select();
+}
+textEditor.addEventListener('input',function(){
+ if(!editingTextLayer)return;
+ editingTextLayer.text=textEditor.value;
+ renderCanvas(false);
+});
+textEditor.addEventListener('blur',function(){commitTextEdit(false);});
+textEditor.addEventListener('keydown',function(event){
+ if(event.key==='Escape'){event.preventDefault();commitTextEdit(true);}
+ if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();commitTextEdit(false);}
+});
+const previousFitCanvas=fitCanvas;
+fitCanvas=function(){previousFitCanvas();positionTextEditor();};
+const previousSetTool=setTool;
+setTool=function(name){
+ if(editingTextLayer&&name!=='text')commitTextEdit(false);
+ previousSetTool(name);
+ if(brushCursor)brushCursor.style.display='none';
+ const settings=$('.tool-settings');
+ if(settings){
+  const sizeLabel=settings.querySelector('label[for="brushSize"]');
+  if(sizeLabel)sizeLabel.firstChild.textContent=name==='eraser'?'Brush size':'Brush size';
+  $('#brushSize').parentElement;
+ }
+};
+
+addText=function(x,y,initial){
+ const size=doc.mode==='youtube'?58:doc.mode==='ui'?36:44;
+ const layer=makeLayer('text',{name:'Text',x:Math.max(0,x),y:Math.max(0,y),w:Math.max(130,Math.min(700,doc.width-x-20)),h:size*2,text:initial||'Text',fontSize:size,color:activeColor,weight:'700',fontFamily:'Arial'});
+ addLayer(layer);
+ setTool('text');
+ beginTextEdit(layer);
+};
+
+function pointerDownUpgrade(event) {
+ if(!doc||(event.pointerType==='mouse'&&event.button!==0))return;
+ const point=pointFromEvent(event);
+ if(backgroundPickMode) {
+  event.preventDefault();event.stopImmediatePropagation();
+  const layer=doc.layers.find(function(l){return l.id===backgroundLayerId;});
+  if(!layer||layer.type!=='image'){backgroundPickMode=false;say('Select an image layer first.');return;}
+  if(point.x<layer.x||point.y<layer.y||point.x>layer.x+layer.w||point.y>layer.y+layer.h){say('Tap inside the selected image to sample its background.');return;}
+  const record=loadImage(layer.src);
+  if(!record.ready){say('Image is still loading. Try again in a moment.');return;}
+  const sx=Math.max(0,Math.min(record.img.naturalWidth-1,Math.floor((point.x-layer.x)*record.img.naturalWidth/layer.w)));
+  const sy=Math.max(0,Math.min(record.img.naturalHeight-1,Math.floor((point.y-layer.y)*record.img.naturalHeight/layer.h)));
+  const sampleCanvas=document.createElement('canvas');sampleCanvas.width=1;sampleCanvas.height=1;
+  const sampleCtx=sampleCanvas.getContext('2d');sampleCtx.drawImage(record.img,sx,sy,1,1,0,0,1,1);
+  const rgba=sampleCtx.getImageData(0,0,1,1).data;
+  backgroundSample=[rgba[0],rgba[1],rgba[2]];
+  $('#sampledColourChip').style.background='rgb('+backgroundSample.join(',')+')';
+  $('#sampledColourText').textContent='Sampled RGB '+backgroundSample.join(' / ');
+  $('#removeSampledBackground').disabled=false;
+  backgroundPickMode=false;$('#backgroundModal').hidden=false;
+  say('Background colour sampled. Adjust tolerance, then remove it.');
+  return;
+ }
+ if(activeTool==='text') {
+  event.preventDefault();event.stopImmediatePropagation();
+  if(editingTextLayer)commitTextEdit(false);
+  addText(point.x,point.y,'Text');
+  return;
+ }
+ if(activeTool==='image') {
+  event.preventDefault();event.stopImmediatePropagation();
+  $('#imageFile').click();return;
+ }
+ event.preventDefault();event.stopImmediatePropagation();
+ if(canvas.setPointerCapture)canvas.setPointerCapture(event.pointerId);
+ $('#stageHint').hidden=true;
+ if(activeTool==='brush'||activeTool==='eraser') {
+  checkpoint();
+  const isErase=activeTool==='eraser';
+  const layer=makeLayer('path',{name:isErase?'Eraser stroke':'Brush stroke',points:[point],color:activeColor,size:isErase?eraserSize:brushSize,erase:isErase});
+  doc.layers.push(layer);doc.selected=layer.id;
+  pointerAction={kind:'paint',layer:layer};
+  renderCanvas(false);updateBrushCursor(event);return;
+ }
+ if(activeTool==='shape') {
+  checkpoint();
+  const layer=makeLayer('rect',{name:'Rectangle',x:point.x,y:point.y,w:1,h:1,fill:activeColor});
+  doc.layers.push(layer);doc.selected=layer.id;
+  pointerAction={kind:'shape',layer:layer,start:point};
+  renderCanvas(false);return;
+ }
+ if(activeTool==='crop') {
+  cropRect={x:point.x,y:point.y,w:0,h:0};
+  pointerAction={kind:'crop',start:point};renderCanvas(false);return;
+ }
+ if(activeTool==='select') {
+  const selected=selectedLayer();
+  if(selected&&!selected.locked) {
+   const handle=selectionHandleAt(selected,point);
+   if(handle) {
+    checkpoint();
+    pointerAction={kind:'resize',layer:selected,original:clone(selected),handle:handle,start:point};
+    return;
+   }
+  }
+  const hit=hitLayer(point.x,point.y);
+  if(hit) {
+   doc.selected=hit.id;renderCanvas(true);renderProperties();renderLayers();
+   if(!hit.locked) {
+    checkpoint();
+    pointerAction={kind:'move',layer:hit,original:clone(hit),start:point,originX:hit.x||0,originY:hit.y||0};
+   }
+  } else {
+   doc.selected=null;renderCanvas(false);renderProperties();renderLayers();
+  }
+ }
+}
+function pointerMoveUpgrade(event) {
+ updateBrushCursor(event);
+ if(!pointerAction)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const point=pointFromEvent(event),action=pointerAction;
+ if(action.kind==='paint') {
+  action.layer.points.push(point);renderCanvas(false);
+ } else if(action.kind==='shape') {
+  action.layer.x=Math.min(action.start.x,point.x);action.layer.y=Math.min(action.start.y,point.y);
+  action.layer.w=Math.abs(point.x-action.start.x);action.layer.h=Math.abs(point.y-action.start.y);renderCanvas(false);
+ } else if(action.kind==='crop') {
+  cropRect={x:Math.min(action.start.x,point.x),y:Math.min(action.start.y,point.y),w:Math.abs(point.x-action.start.x),h:Math.abs(point.y-action.start.y)};
+  renderCanvas(false);
+ } else if(action.kind==='move') {
+  const dx=point.x-action.start.x,dy=point.y-action.start.y;
+  if(action.layer.type==='path') {
+   action.layer.points=action.original.points.map(function(p){return {x:p.x+dx,y:p.y+dy};});
+  } else {
+   action.layer.x=action.originX+dx;action.layer.y=action.originY+dy;
+  }
+  renderCanvas(false);
+ } else if(action.kind==='resize') {
+  resizeLayerFromOriginal(action.layer,action.original,action.handle,action.start,point);
+  renderCanvas(false);
+ }
+}
+function pointerFinishUpgrade(event) {
+ if(!pointerAction)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const action=pointerAction;pointerAction=null;
+ if(action.kind==='crop'&&cropRect) {
+  const selection=Object.assign({},cropRect);cropRect=null;cropCanvas(selection);return;
+ }
+ if(action.kind==='shape'&&(action.layer.w<4||action.layer.h<4)) {
+  doc.layers=doc.layers.filter(function(l){return l.id!==action.layer.id;});doc.selected=null;
+ }
+ drawAll();scheduleSave();
+ if(event.pointerType!=='mouse'&&brushCursor)brushCursor.style.display='none';
+}
+canvas.addEventListener('pointerdown',pointerDownUpgrade,true);
+canvas.addEventListener('pointermove',pointerMoveUpgrade,true);
+canvas.addEventListener('pointerup',pointerFinishUpgrade,true);
+canvas.addEventListener('pointercancel',pointerFinishUpgrade,true);
+
+$('#brushSize').addEventListener('input',function(){
+ brushSize=Number(this.value);$('#brushSizeValue').textContent=brushSize+' px';
+ if(activeTool==='brush')say('Brush size: '+brushSize+' px');
+});
+$('#eraserSize').addEventListener('input',function(){
+ eraserSize=Number(this.value);$('#eraserSizeValue').textContent=eraserSize+' px';
+ if(activeTool==='eraser')say('Eraser size: '+eraserSize+' px');
+});
+$('#activeColor').addEventListener('change',function(){
+ activeColor=this.value;
+ if(activeTool==='brush')say('Brush colour updated.');
+});
+
+const previousRenderProperties=renderProperties;
+renderProperties=function(){
+ previousRenderProperties();
+ const layer=selectedLayer();
+ if(layer&&layer.type==='image') {
+  const button=document.createElement('button');
+  button.type='button';button.id='openBackgroundRemover';button.className='primary-button';
+  button.style.width='100%';button.style.marginTop='10px';button.textContent='Remove background';
+  props.appendChild(button);
+ }
+};
+const previousRenderAssets=renderAssets;
+renderAssets=function(){
+ previousRenderAssets();
+ if(doc.mode==='image') {
+  const grid=assetsPanel.querySelector('.asset-grid');
+  if(grid)grid.insertAdjacentHTML('beforeend','<button class="asset-card" type="button" data-asset="background-remover"><span class="asset-icon">◐</span><strong>Background Remover</strong><small>Remove a plain background from an image layer</small></button>');
+ }
+};
+function getBackgroundLayer(){
+ let layer=selectedLayer();
+ if(layer&&layer.type==='image')return layer;
+ for(let i=doc.layers.length-1;i>=0;i--)if(doc.layers[i].type==='image'&&!doc.layers[i].locked)return doc.layers[i];
+ return null;
+}
+function openBackgroundRemover(){
+ const layer=getBackgroundLayer();
+ if(!layer){say('Import an image first, then select its image layer.');$('#imageFile').click();return;}
+ doc.selected=layer.id;backgroundLayerId=layer.id;drawAll();setInspector('properties');
+ $('#backgroundTargetName').textContent=layer.name;
+ $('#backgroundModal').hidden=false;
+}
+function waitForImage(src){
+ return new Promise(function(resolve,reject){
+  const rec=loadImage(src);
+  if(rec.ready){resolve(rec.img);return;}
+  if(!rec.img.complete){
+   rec.img.addEventListener('load',function(){resolve(rec.img);},{once:true});
+   rec.img.addEventListener('error',function(){reject(new Error('Image failed to load'));},{once:true});
+  } else if(rec.img.naturalWidth)resolve(rec.img);
+  else reject(new Error('Image failed to load'));
+ });
+}
+function colourNear(data,index,seeds,tolerance){
+ const offset=index*4;
+ if(data[offset+3]<8)return true;
+ const threshold=tolerance*tolerance*3;
+ for(let i=0;i<seeds.length;i++){
+  const seed=seeds[i],dr=data[offset]-seed[0],dg=data[offset+1]-seed[1],db=data[offset+2]-seed[2];
+  if(dr*dr+dg*dg+db*db<=threshold)return true;
+ }
+ return false;
+}
+async function removeImageBackground(layer,seeds,tolerance){
+ if(!layer||layer.type!=='image'){say('Select an image layer first.');return;}
+ try {
+  say('Removing background…');
+  const img=await waitForImage(layer.src);
+  const width=img.naturalWidth,height=img.naturalHeight,total=width*height;
+  if(!width||!height)throw new Error('Image dimensions are invalid');
+  if(total>12000000)throw new Error('This image is very large. Resize it to 12 megapixels or less for local background removal.');
+  const temp=document.createElement('canvas');temp.width=width;temp.height=height;
+  const tempCtx=temp.getContext('2d',{willReadFrequently:true});tempCtx.drawImage(img,0,0);
+  const imageData=tempCtx.getImageData(0,0,width,height),data=imageData.data;
+  const colors=seeds&&seeds.length?seeds:[
+   [data[0],data[1],data[2]],
+   [data[(width-1)*4],data[(width-1)*4+1],data[(width-1)*4+2]],
+   [data[((height-1)*width)*4],data[((height-1)*width)*4+1],data[((height-1)*width)*4+2]],
+   [data[(total-1)*4],data[(total-1)*4+1],data[(total-1)*4+2]]
+  ];
+  const visited=new Uint8Array(total),queue=new Uint32Array(total);
+  let head=0,tail=0;
+  function add(index){
+   if(index<0||index>=total||visited[index])return;
+   visited[index]=1;
+   if(colourNear(data,index,colors,tolerance))queue[tail++]=index;
+  }
+  if(seeds&&seeds.length&&seeds[0].index!=null)add(seeds[0].index);
+  else {add(0);add(width-1);add((height-1)*width);add(total-1);}
+  while(head<tail){
+   const index=queue[head++];data[index*4+3]=0;
+   const x=index%width,y=(index/width)|0;
+   if(x>0)add(index-1);
+   if(x<width-1)add(index+1);
+   if(y>0)add(index-width);
+   if(y<height-1)add(index+width);
+  }
+  tempCtx.putImageData(imageData,0,0);
+  const out=temp.toDataURL('image/png');
+  checkpoint();
+  imageCache.delete(layer.src);
+  layer.src=out;layer.name=layer.name.replace(' (cutout)','')+' (cutout)';
+  renderAll();scheduleSave();$('#backgroundModal').hidden=true;
+  say('Background removed from '+tail.toLocaleString()+' connected pixels. Use Undo to reverse.');
+ } catch(error) {
+  say(error&&error.message?error.message:'Background removal failed.');
+ }
+}
+$('#pickBackgroundColour').addEventListener('click',function(){
+ const layer=getBackgroundLayer();
+ if(!layer){say('Import and select an image first.');return;}
+ backgroundLayerId=layer.id;backgroundPickMode=true;$('#backgroundModal').hidden=true;
+ say('Tap or click the background area inside the selected image.');
+});
+$('#autoRemoveBackground').addEventListener('click',function(){
+ const layer=doc.layers.find(function(l){return l.id===backgroundLayerId;})||getBackgroundLayer();
+ removeImageBackground(layer,null,Number($('#backgroundTolerance').value));
+});
+$('#removeSampledBackground').addEventListener('click',function(){
+ if(!backgroundSample){say('Pick a background colour from your image first.');return;}
+ const layer=doc.layers.find(function(l){return l.id===backgroundLayerId;})||getBackgroundLayer();
+ const record=loadImage(layer.src);
+ if(!record.ready){say('Image is still loading. Try again.');return;}
+ const point=backgroundSamplePoint;
+ const seedIndex=point?point.y*record.img.naturalWidth+point.x:null;
+ const seed=[backgroundSample[0],backgroundSample[1],backgroundSample[2]];
+ if(seedIndex!=null)seed.index=seedIndex;
+ removeImageBackground(layer,[seed],Number($('#backgroundTolerance').value));
+});
+let backgroundSamplePoint=null;
+$('#backgroundTolerance').addEventListener('input',function(){
+ $('#backgroundToleranceValue').textContent=this.value;
+});
+props.addEventListener('click',function(event){
+ if(event.target.id==='openBackgroundRemover')openBackgroundRemover();
+});
+assetsPanel.addEventListener('click',function(event){
+ const button=event.target.closest('[data-asset="background-remover"]');
+ if(button)openBackgroundRemover();
+});
+$('#backgroundModal').addEventListener('click',function(event){if(event.target===this)this.hidden=true;});
+$('#backgroundModal [data-close-modal]').addEventListener('click',function(){$('#backgroundModal').hidden=true;});
+const previousPointerDownForSample=pointerDownUpgrade;
+pointerDownUpgrade = function(event) {
+ if(backgroundPickMode) {
+  const layer=doc.layers.find(function(l){return l.id===backgroundLayerId;});
+  if(layer&&layer.type==='image') {
+   const point=pointFromEvent(event);
+   if(point.x>=layer.x&&point.y>=layer.y&&point.x<=layer.x+layer.w&&point.y<=layer.y+layer.h) {
+    const record=loadImage(layer.src);
+    if(record.ready) {
+     const sx=Math.max(0,Math.min(record.img.naturalWidth-1,Math.floor((point.x-layer.x)*record.img.naturalWidth/layer.w)));
+     const sy=Math.max(0,Math.min(record.img.naturalHeight-1,Math.floor((point.y-layer.y)*record.img.naturalHeight/layer.h)));
+     backgroundSamplePoint={x:sx,y:sy};
+    }
+   }
+  }
+ }
+ previousPointerDownForSample(event);
+};
+
 function initialize(){
  try{
   const saved=JSON.parse(localStorage.getItem('artora-data-v3')||'null');
