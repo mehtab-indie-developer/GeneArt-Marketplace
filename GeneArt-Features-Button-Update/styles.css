@@ -5541,3 +5541,7 @@ html[data-site-theme="poison"]{background:#26320b!important}
 .ga-vrm-gallery-thumb.is-active{opacity:1;border-color:#369fe0;box-shadow:0 0 0 2px rgba(54,159,224,.16);transform:translateY(-2px)}
 @media(max-width:1080px){.ga-vrm-image-detail-page .ga-vrm-gallery-main{height:clamp(360px,58vh,620px)}}
 @media(max-width:680px){.ga-vrm-image-detail-page .ga-vrm-gallery-card{padding:8px}.ga-vrm-image-detail-page .ga-vrm-gallery-main{height:clamp(340px,54vh,500px);min-height:320px}.ga-vrm-gallery-arrow{width:36px;height:44px}.ga-vrm-gallery-thumbs{gap:6px}}
+
+
+/* VibeEdit launch link uses the same presentation as feature action buttons. */
+.feature-app-actions>a{display:flex;min-height:42px;align-items:center;justify-content:center;gap:10px;border-radius:9px;font-size:10px;font-weight:850;letter-spacing:.02em;text-decoration:none;}
