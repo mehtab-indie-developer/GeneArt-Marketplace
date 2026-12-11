@@ -1,74 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" role="img" aria-label="VibeEdit video editor interface preview">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
 <defs>
- <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10182a"/><stop offset="1" stop-color="#070b13"/></linearGradient>
- <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#354c72"/><stop offset=".48" stop-color="#5c477f"/><stop offset="1" stop-color="#111a33"/></linearGradient>
- <linearGradient id="purple" x2="1"><stop stop-color="#7c5cf0"/><stop offset="1" stop-color="#42b9df"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="20"/></filter>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#121a2c"/><stop offset="1" stop-color="#080d16"/></linearGradient>
+ <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#203e62"/><stop offset=".45" stop-color="#654d82"/><stop offset="1" stop-color="#10172a"/></linearGradient>
+ <linearGradient id="purple" x2="1"><stop stop-color="#8668fb"/><stop offset="1" stop-color="#35b8db"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="24"/></filter>
 </defs>
-<rect width="1440" height="810" fill="#070b13"/>
-<rect x="22" y="22" width="1396" height="766" rx="22" fill="url(#bg)" stroke="#34425a" stroke-width="2"/>
-<rect x="22" y="22" width="1396" height="58" rx="22" fill="#0c1321"/>
-<path d="M22 80h1396" stroke="#2a3850"/>
-<rect x="44" y="38" width="30" height="30" rx="8" fill="#392c75" stroke="#9b86ff"/>
-<text x="59" y="59" text-anchor="middle" fill="#fff" font-family="Arial" font-size="20" font-weight="bold">V</text>
-<text x="86" y="51" fill="#f3f5ff" font-family="Arial" font-size="15" font-weight="bold" letter-spacing="3">VIBEEDIT</text>
-<text x="86" y="65" fill="#8494ad" font-family="Arial" font-size="8" letter-spacing="2">BY GENEART</text>
-<rect x="1180" y="36" width="92" height="29" rx="7" fill="#151f31" stroke="#35425a"/>
-<text x="1226" y="55" fill="#c7d0e1" text-anchor="middle" font-family="Arial" font-size="10">RESET</text>
-<rect x="1283" y="36" width="112" height="29" rx="7" fill="url(#purple)"/>
-<text x="1339" y="55" fill="#fff" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold">EXPORT VIDEO ↗</text>
-<rect x="42" y="100" width="220" height="651" rx="12" fill="#111a29" stroke="#2d3a51"/>
-<text x="62" y="132" fill="#9c88ff" font-family="Arial" font-size="9" letter-spacing="2">01 / MEDIA</text>
-<text x="62" y="155" fill="#f0f3ff" font-family="Arial" font-size="16" font-weight="bold">Project media</text>
-<rect x="60" y="176" width="184" height="125" rx="10" fill="#18243a" stroke="#7d6ce4" stroke-dasharray="5 5"/>
-<circle cx="152" cy="216" r="17" fill="#55459e"/>
-<text x="152" y="223" fill="#fff" text-anchor="middle" font-family="Arial" font-size="22">+</text>
-<text x="152" y="251" fill="#e6ebfa" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold">Import video</text>
-<text x="152" y="270" fill="#8b9ab3" text-anchor="middle" font-family="Arial" font-size="9">MP4 · WEBM · MOV</text>
-<rect x="42" y="100" width="220" height="651" rx="12" fill="none" stroke="#2d3a51"/>
-<text x="285" y="130" fill="#9c88ff" font-family="Arial" font-size="9" letter-spacing="2">02 / CANVAS</text>
-<text x="385" y="130" fill="#f0f3ff" font-family="Arial" font-size="13" font-weight="bold">Preview monitor</text>
-<rect x="284" y="151" width="648" height="385" rx="13" fill="#070b13" stroke="#35425a"/>
-<rect x="311" y="170" width="594" height="348" rx="6" fill="url(#screen)"/>
-<circle cx="720" cy="305" r="130" fill="#bd87fc" opacity=".3" filter="url(#glow)"/>
-<path d="M311 445 490 275l104 102 111-130 200 190v81H311z" fill="#0e1a31" opacity=".85"/>
-<path d="M311 465 480 350l110 89 130-115 185 144v50H311z" fill="#182849"/>
-<text x="356" y="390" fill="#fff" font-family="Arial" font-weight="bold" font-size="39" letter-spacing="3">YOUR STORY</text>
-<text x="358" y="419" fill="#d5d7ee" font-family="Arial" font-size="12" letter-spacing="4">A VIBEEDIT CREATOR TEMPLATE</text>
-<rect x="284" y="548" width="648" height="36" rx="7" fill="#111b2b" stroke="#2e3c53"/>
-<circle cx="305" cy="566" r="10" fill="#3e3479" stroke="#8d78ff"/>
-<path d="M302 560v12l9-6z" fill="#fff"/>
-<text x="325" y="570" fill="#c1cde1" font-family="Arial" font-size="10">00:04 / 00:38</text>
-<text x="825" y="570" fill="#8493ac" font-family="Arial" font-size="9">VOL ▰▰▰▰▱</text>
-<rect x="284" y="596" width="648" height="155" rx="10" fill="#111a29" stroke="#2d3a51"/>
-<text x="305" y="622" fill="#9c88ff" font-family="Arial" font-size="9" letter-spacing="2">03 / EDIT</text>
-<text x="383" y="622" fill="#eff3ff" font-family="Arial" font-size="12" font-weight="bold">Timeline</text>
-<path d="M324 646h590" stroke="#36445b"/>
-<g fill="#74839d" font-family="Arial" font-size="8"><text x="324" y="641">00:00</text><text x="445" y="641">00:10</text><text x="566" y="641">00:20</text><text x="687" y="641">00:30</text><text x="808" y="641">00:40</text></g>
-<rect x="324" y="657" width="590" height="48" rx="6" fill="#0b1220" stroke="#29364d"/>
-<rect x="328" y="661" width="380" height="40" rx="5" fill="#393172" stroke="#8e78f0"/>
-<text x="341" y="685" fill="#fff" font-family="Arial" font-size="10" font-weight="bold">VIDEO CLIP · TRIM / TITLE / LOOK</text>
-<rect x="951" y="100" width="447" height="651" rx="12" fill="#111a29" stroke="#2d3a51"/>
-<text x="976" y="132" fill="#9c88ff" font-family="Arial" font-size="9" letter-spacing="2">04 / DESIGN</text>
-<text x="976" y="155" fill="#f0f3ff" font-family="Arial" font-size="16" font-weight="bold">Inspector</text>
-<text x="976" y="192" fill="#e6ebfa" font-family="Arial" font-size="11" font-weight="bold">Creator templates</text>
-<rect x="974" y="208" width="400" height="60" rx="7" fill="#1c2340" stroke="#8a76ee"/>
-<rect x="985" y="217" width="74" height="42" rx="4" fill="#40336c"/>
-<text x="1030" y="240" fill="#fff" text-anchor="middle" font-family="Arial" font-size="8" font-weight="bold">THE STORY</text>
-<text x="1072" y="233" fill="#f0f3ff" font-family="Arial" font-size="11" font-weight="bold">Cinematic intro</text>
-<text x="1072" y="249" fill="#8998b1" font-family="Arial" font-size="9">Wide · dramatic title</text>
-<rect x="974" y="279" width="400" height="60" rx="7" fill="#121c2d" stroke="#2a3850"/>
-<rect x="985" y="288" width="74" height="42" rx="4" fill="#6a3d75"/>
-<text x="1030" y="312" fill="#fff" text-anchor="middle" font-family="Arial" font-size="8" font-weight="bold">MAKE IT MOVE</text>
-<text x="1072" y="304" fill="#f0f3ff" font-family="Arial" font-size="11" font-weight="bold">Social reel</text>
-<text x="1072" y="320" fill="#8998b1" font-family="Arial" font-size="9">Vertical · punchy caption</text>
-<text x="976" y="381" fill="#e6ebfa" font-family="Arial" font-size="11" font-weight="bold">Canvas format</text>
-<g font-family="Arial" font-size="10" fill="#d9e2f2"><rect x="974" y="395" width="126" height="37" rx="6" fill="#342a62" stroke="#8c76ec"/><text x="1037" y="418" text-anchor="middle">▭ 16:9</text><rect x="1109" y="395" width="126" height="37" rx="6" fill="#111c2d" stroke="#29374d"/><text x="1172" y="418" text-anchor="middle">▯ 9:16</text><rect x="1244" y="395" width="130" height="37" rx="6" fill="#111c2d" stroke="#29374d"/><text x="1309" y="418" text-anchor="middle">□ 1:1</text></g>
-<text x="976" y="469" fill="#e6ebfa" font-family="Arial" font-size="11" font-weight="bold">Title &amp; caption</text>
-<rect x="974" y="483" width="400" height="34" rx="6" fill="#0b1220" stroke="#2b3950"/>
-<text x="988" y="505" fill="#9eabc0" font-family="Arial" font-size="10">YOUR STORY</text>
-<rect x="974" y="526" width="400" height="34" rx="6" fill="#0b1220" stroke="#2b3950"/>
-<text x="988" y="548" fill="#9eabc0" font-family="Arial" font-size="10">A VIBEEDIT CREATOR TEMPLATE</text>
-<text x="976" y="599" fill="#e6ebfa" font-family="Arial" font-size="11" font-weight="bold">Look &amp; feel</text>
-<g font-family="Arial" font-size="9"><rect x="974" y="613" width="83" height="29" rx="14" fill="#372c66" stroke="#917cff"/><text x="1015" y="631" fill="#fff" text-anchor="middle">Original</text><rect x="1064" y="613" width="83" height="29" rx="14" fill="#121b2b" stroke="#2a3850"/><text x="1105" y="631" fill="#aab6ca" text-anchor="middle">Cinema</text><rect x="1154" y="613" width="83" height="29" rx="14" fill="#121b2b" stroke="#2a3850"/><text x="1195" y="631" fill="#aab6ca" text-anchor="middle">Warm</text><rect x="1244" y="613" width="83" height="29" rx="14" fill="#121b2b" stroke="#2a3850"/><text x="1285" y="631" fill="#aab6ca" text-anchor="middle">Mono</text></g>
+<rect width="1600" height="900" fill="#080c15"/>
+<rect x="24" y="24" width="1552" height="852" rx="24" fill="url(#bg)" stroke="#34435c" stroke-width="2"/>
+<rect x="24" y="24" width="1552" height="62" rx="24" fill="#0e1624"/>
+<path d="M24 86h1552" stroke="#26354c"/>
+<rect x="48" y="42" width="34" height="34" rx="9" fill="#443581" stroke="#a291ff"/>
+<text x="65" y="66" text-anchor="middle" fill="#fff" font-family="Arial" font-size="23" font-weight="bold">V</text>
+<text x="96" y="58" fill="#f2f4ff" font-family="Arial" font-size="15" font-weight="bold" letter-spacing="3">VIBEEDIT</text>
+<text x="96" y="74" fill="#91a0b8" font-family="Arial" font-size="8" letter-spacing="2">BY GENEART</text>
+<text x="650" y="61" fill="#dbe4f6" font-family="Arial" font-size="12">Untitled creator project</text>
+<circle cx="630" cy="57" r="5" fill="#58d6ad"/>
+<rect x="1328" y="43" width="88" height="30" rx="7" fill="#151f30" stroke="#35425a"/>
+<text x="1372" y="62" text-anchor="middle" fill="#c8d3e6" font-family="Arial" font-size="10">SAVE</text>
+<rect x="1427" y="43" width="125" height="30" rx="7" fill="url(#purple)"/>
+<text x="1489" y="62" text-anchor="middle" fill="#fff" font-family="Arial" font-size="10" font-weight="bold">EXPORT VIDEO ↗</text>
+<rect x="46" y="107" width="267" height="738" rx="13" fill="#111b2b" stroke="#2e3b52"/>
+<text x="68" y="142" fill="#9e8aff" font-family="Arial" font-size="9" letter-spacing="2">01 / PROJECT</text>
+<text x="68" y="166" fill="#f0f3ff" font-family="Arial" font-size="17" font-weight="bold">Media library</text>
+<rect x="68" y="186" width="223" height="101" rx="10" fill="#17243a" stroke="#7468c9" stroke-dasharray="5 5"/>
+<circle cx="180" cy="218" r="17" fill="#57479e"/>
+<text x="180" y="226" text-anchor="middle" fill="#fff" font-family="Arial" font-size="23">+</text>
+<text x="180" y="257" text-anchor="middle" fill="#e6edfc" font-family="Arial" font-size="12" font-weight="bold">Import media</text>
+<text x="180" y="273" text-anchor="middle" fill="#8c9bb4" font-family="Arial" font-size="9">VIDEO · PHOTO · AUDIO</text>
+<text x="68" y="324" fill="#8292aa" font-family="Arial" font-size="9" letter-spacing="2">FREE CREATOR TEMPLATES</text>
+<g font-family="Arial">
+ <rect x="68" y="340" width="223" height="52" rx="7" fill="#27234e"/><text x="83" y="362" fill="#fff" font-size="11" font-weight="bold">CINEMATIC TRAILER</text><text x="83" y="378" fill="#adb8d2" font-size="8">16:9 · Dramatic storytelling</text>
+ <rect x="68" y="400" width="223" height="52" rx="7" fill="#3e2853"/><text x="83" y="422" fill="#fff" font-size="11" font-weight="bold">SOCIAL REEL</text><text x="83" y="438" fill="#adb8d2" font-size="8">9:16 · Vertical creator</text>
+ <rect x="68" y="460" width="223" height="52" rx="7" fill="#23454b"/><text x="83" y="482" fill="#fff" font-size="11" font-weight="bold">PRODUCT SHOWCASE</text><text x="83" y="498" fill="#adb8d2" font-size="8">1:1 · Promotional video</text>
+ <rect x="68" y="520" width="223" height="52" rx="7" fill="#1c4652"/><text x="83" y="542" fill="#fff" font-size="11" font-weight="bold">TUTORIAL</text><text x="83" y="558" fill="#adb8d2" font-size="8">16:9 · How-to content</text>
+ <rect x="68" y="580" width="223" height="52" rx="7" fill="#482c4b"/><text x="83" y="602" fill="#fff" font-size="11" font-weight="bold">PODCAST CLIP</text><text x="83" y="618" fill="#adb8d2" font-size="8">9:16 · Creator conversation</text>
+</g>
+<text x="345" y="140" fill="#9e8aff" font-family="Arial" font-size="9" letter-spacing="2">02 / MONITOR</text>
+<text x="454" y="140" fill="#eff3ff" font-family="Arial" font-size="13" font-weight="bold">Program preview</text>
+<rect x="345" y="163" width="828" height="457" rx="13" fill="#070b13" stroke="#34425d"/>
+<rect x="370" y="184" width="778" height="415" rx="5" fill="url(#screen)"/>
+<circle cx="850" cy="350" r="174" fill="#b68aff" opacity=".24" filter="url(#glow)"/>
+<path d="M370 520 565 315l139 131 170-186 274 263v76H370z" fill="#101a31" opacity=".95"/>
+<path d="M370 540 572 421l140 89 154-114 282 163v40H370z" fill="#1a2d4a"/>
+<text x="430" y="438" fill="#fff" font-family="Arial" font-size="44" font-weight="bold" letter-spacing="3">YOUR NEXT STORY</text>
+<text x="434" y="470" fill="#d8def1" font-family="Arial" font-size="12" letter-spacing="4">CREATE · MOVE · INSPIRE</text>
+<rect x="345" y="631" width="828" height="42" rx="8" fill="#111b2b" stroke="#2e3b52"/>
+<circle cx="370" cy="652" r="11" fill="#3c316f" stroke="#917cff"/><path d="M368 645v14l11-7z" fill="#fff"/>
+<text x="393" y="656" fill="#d4dced" font-family="Arial" font-size="10">00:04:12.0 / 00:30:00.0</text>
+<text x="1020" y="656" fill="#9eabc1" font-family="Arial" font-size="9">MASTER ▰▰▰▰▱</text>
+<rect x="345" y="690" width="828" height="155" rx="11" fill="#111a29" stroke="#2e3b52"/>
+<text x="367" y="716" fill="#9e8aff" font-family="Arial" font-size="9" letter-spacing="2">03 / EDIT SUITE</text>
+<text x="478" y="716" fill="#eff3ff" font-family="Arial" font-size="12" font-weight="bold">Multi-track timeline</text>
+<g font-family="Arial" font-size="9" fill="#8595b0"><text x="435" y="740">00:00</text><text x="568" y="740">00:10</text><text x="701" y="740">00:20</text><text x="834" y="740">00:30</text><text x="967" y="740">00:40</text></g>
+<path d="M420 744h720" stroke="#34435a"/>
+<g><rect x="368" y="753" width="40" height="18" rx="4" fill="#1d2a45"/><text x="388" y="766" text-anchor="middle" fill="#cbd6ee" font-family="Arial" font-size="8">V1</text><rect x="420" y="751" width="340" height="22" rx="4" fill="#3d3479" stroke="#8876f0"/><text x="432" y="766" fill="#fff" font-family="Arial" font-size="8">MAIN VIDEO CLIP</text></g>
+<g><rect x="368" y="777" width="40" height="18" rx="4" fill="#1d2a45"/><text x="388" y="790" text-anchor="middle" fill="#cbd6ee" font-family="Arial" font-size="8">V2</text><rect x="510" y="775" width="220" height="22" rx="4" fill="#215368" stroke="#58c7dc"/><text x="521" y="790" fill="#fff" font-family="Arial" font-size="8">OVERLAY</text></g>
+<g><rect x="368" y="801" width="40" height="18" rx="4" fill="#1d2a45"/><text x="388" y="814" text-anchor="middle" fill="#cbd6ee" font-family="Arial" font-size="8">T</text><rect x="438" y="799" width="180" height="22" rx="4" fill="#77552f" stroke="#d49c57"/><text x="449" y="814" fill="#fff" font-family="Arial" font-size="8">TITLE / CAPTION</text><rect x="635" y="799" width="210" height="22" rx="4" fill="#77552f" stroke="#d49c57"/></g>
+<rect x="1193" y="107" width="361" height="738" rx="13" fill="#111b2b" stroke="#2e3b52"/>
+<text x="1217" y="142" fill="#9e8aff" font-family="Arial" font-size="9" letter-spacing="2">04 / CONTROLS</text>
+<text x="1217" y="166" fill="#f0f3ff" font-family="Arial" font-size="17" font-weight="bold">Inspector</text>
+<text x="1217" y="208" fill="#e7edfb" font-family="Arial" font-size="11" font-weight="bold">Clip transform</text>
+<text x="1217" y="236" fill="#8292aa" font-family="Arial" font-size="8">FIT / CROP</text>
+<rect x="1217" y="246" width="314" height="34" rx="6" fill="#0b1220" stroke="#34415a"/>
+<text x="1229" y="267" fill="#dfe7f7" font-family="Arial" font-size="10">Fill frame (crop)  ▾</text>
+<text x="1217" y="312" fill="#e7edfb" font-family="Arial" font-size="11" font-weight="bold">Colour adjustments</text>
+<g font-family="Arial" font-size="8" fill="#8e9db4"><text x="1217" y="340">BRIGHTNESS</text><text x="1217" y="382">CONTRAST</text><text x="1217" y="424">SATURATION</text></g>
+<g><rect x="1217" y="348" width="314" height="5" rx="3" fill="#29354a"/><rect x="1217" y="348" width="205" height="5" rx="3" fill="url(#purple)"/><rect x="1217" y="390" width="314" height="5" rx="3" fill="#29354a"/><rect x="1217" y="390" width="170" height="5" rx="3" fill="url(#purple)"/><rect x="1217" y="432" width="314" height="5" rx="3" fill="#29354a"/><rect x="1217" y="432" width="240" height="5" rx="3" fill="url(#purple)"/></g>
+<rect x="1217" y="459" width="14" height="14" rx="3" fill="#6450ac"/><path d="m1220 466 3 3 6-7" stroke="#fff" stroke-width="1.5" fill="none"/>
+<text x="1240" y="470" fill="#b8c4d9" font-family="Arial" font-size="9">Enable chroma key / green screen</text>
+<text x="1217" y="513" fill="#e7edfb" font-family="Arial" font-size="11" font-weight="bold">Timing / speed</text>
+<rect x="1217" y="528" width="149" height="34" rx="6" fill="#0b1220" stroke="#34415a"/><text x="1229" y="549" fill="#b8c5d9" font-family="Arial" font-size="9">Duration · 30:00</text>
+<rect x="1380" y="528" width="151" height="34" rx="6" fill="#0b1220" stroke="#34415a"/><text x="1392" y="549" fill="#b8c5d9" font-family="Arial" font-size="9">Speed · 1.0×</text>
+<text x="1217" y="606" fill="#e7edfb" font-family="Arial" font-size="11" font-weight="bold">Canvas &amp; background</text>
+<rect x="1217" y="620" width="314" height="34" rx="6" fill="#0b1220" stroke="#34415a"/><text x="1229" y="641" fill="#b8c5d9" font-family="Arial" font-size="9">Use imported photo/video  ▾</text>
+<text x="1217" y="700" fill="#a5b3c8" font-family="Arial" font-size="9">FREE TEMPLATES / LOCAL PROJECTS</text>
+<text x="1217" y="720" fill="#a5b3c8" font-family="Arial" font-size="9">OFFLINE-READY AFTER FIRST LOAD</text>
 </svg>
