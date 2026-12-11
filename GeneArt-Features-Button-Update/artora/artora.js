@@ -372,6 +372,8 @@ signatureCanvas.addEventListener('pointerdown', event => {
   signatureContext.beginPath();
   signatureContext.arc(p.x,p.y,signatureContext.lineWidth/2,0,Math.PI*2);
   signatureContext.fill();
+  signatureContext.beginPath();
+  signatureContext.moveTo(p.x,p.y);
 });
 signatureCanvas.addEventListener('pointermove', event => {
   if (!signatureDrawing) return;
@@ -387,6 +389,13 @@ document.getElementById('signatureWidth').addEventListener('change', () => {});
 document.getElementById('clearSignature').addEventListener('click', () => {
   signatureContext.clearRect(0,0,signatureCanvas.width,signatureCanvas.height);
   signatureHasInk = false;
+});
+document.getElementById('downloadSignature').addEventListener('click', () => {
+  if (!signatureHasInk) { showNotice('Draw your signature before downloading.'); return; }
+  const link = document.createElement('a');
+  link.href = signatureCanvas.toDataURL('image/png');
+  link.download = 'artora-signature.png';
+  link.click();
 });
 function openSignatureStudio() {
   signatureOverlay.hidden = false;
