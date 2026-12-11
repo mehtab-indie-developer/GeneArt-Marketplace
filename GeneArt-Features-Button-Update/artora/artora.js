@@ -844,7 +844,7 @@ setTool=function(name){
  const settings=$('.tool-settings');
  if(settings){
   const sizeLabel=settings.querySelector('label[for="brushSize"]');
-  if(sizeLabel)sizeLabel.firstChild.textContent=name==='eraser'?'Brush size':'Brush size';
+  if(sizeLabel)sizeLabel.firstChild.textContent=name==='eraser'?'Eraser size':'Brush size';
   $('#brushSize').parentElement;
  }
 };
@@ -873,6 +873,7 @@ function pointerDownUpgrade(event) {
   const sampleCtx=sampleCanvas.getContext('2d');sampleCtx.drawImage(record.img,sx,sy,1,1,0,0,1,1);
   const rgba=sampleCtx.getImageData(0,0,1,1).data;
   backgroundSample=[rgba[0],rgba[1],rgba[2]];
+  backgroundSamplePoint={x:sx,y:sy};
   $('#sampledColourChip').style.background='rgb('+backgroundSample.join(',')+')';
   $('#sampledColourText').textContent='Sampled RGB '+backgroundSample.join(' / ');
   $('#removeSampledBackground').disabled=false;
@@ -1123,24 +1124,7 @@ assetsPanel.addEventListener('click',function(event){
 });
 $('#backgroundModal').addEventListener('click',function(event){if(event.target===this)this.hidden=true;});
 $('#backgroundModal [data-close-modal]').addEventListener('click',function(){$('#backgroundModal').hidden=true;});
-const previousPointerDownForSample=pointerDownUpgrade;
-pointerDownUpgrade = function(event) {
- if(backgroundPickMode) {
-  const layer=doc.layers.find(function(l){return l.id===backgroundLayerId;});
-  if(layer&&layer.type==='image') {
-   const point=pointFromEvent(event);
-   if(point.x>=layer.x&&point.y>=layer.y&&point.x<=layer.x+layer.w&&point.y<=layer.y+layer.h) {
-    const record=loadImage(layer.src);
-    if(record.ready) {
-     const sx=Math.max(0,Math.min(record.img.naturalWidth-1,Math.floor((point.x-layer.x)*record.img.naturalWidth/layer.w)));
-     const sy=Math.max(0,Math.min(record.img.naturalHeight-1,Math.floor((point.y-layer.y)*record.img.naturalHeight/layer.h)));
-     backgroundSamplePoint={x:sx,y:sy};
-    }
-   }
-  }
- }
- previousPointerDownForSample(event);
-};
+
 
 function initialize(){
  try{
