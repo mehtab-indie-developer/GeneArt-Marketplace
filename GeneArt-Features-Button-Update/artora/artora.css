@@ -432,3 +432,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .start-action-icon{grid-row:1/3}
  .start-screen{gap:12px}
 }
+
+.background-progress-copy{min-width:0;flex:1}
+.background-progress-copy button{display:inline-block;margin-top:7px;padding:0;border:0;background:transparent;color:#83c9f4;font-size:9px}
+.background-progress.error{border-color:#a85d5d;background:#291d22}
+.background-progress.error strong{color:#ffc2bd}
+.background-progress.error small{color:#d0a4a1;overflow-wrap:anywhere}
+.background-progress .progress-spinner[hidden]{display:none}
