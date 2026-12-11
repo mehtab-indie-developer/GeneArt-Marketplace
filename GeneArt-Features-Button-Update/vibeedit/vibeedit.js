@@ -70,7 +70,7 @@ function clipDefault(asset,track,start){
 }
 function appendAsset(asset,autoAdd=true){
  state.assets.push(asset);
- const row=document.createElement('div');row.className='media-item';row.dataset.assetId=asset.id;row.dataset.mediaType=asset.type;row.hidden=state.toolTab==='audio'&&asset.type!=='audio';row.draggable=true;
+ const row=document.createElement('div');row.className='media-item';row.dataset.order=String(state.assets.length-1);row.dataset.assetId=asset.id;row.dataset.mediaType=asset.type;row.hidden=state.toolTab==='audio'&&asset.type!=='audio';row.draggable=true;
  const icon=asset.type==='video'?'▶':asset.type==='audio'?'♫':'▧';
  row.innerHTML='<div class="media-thumb">'+icon+'</div><div class="media-meta"><strong title="'+txt(asset.name)+'">'+txt(asset.name)+'</strong><small>'+asset.type.toUpperCase()+' · '+formatBytes(asset.size)+(asset.duration?' · '+fmt(asset.duration):'')+'</small></div><div class="media-buttons"><button type="button" data-media-add="'+asset.id+'">＋ Timeline</button><button type="button" data-media-bg="'+asset.id+'">Background</button></div>';
  const thumb=row.querySelector('.media-thumb');if(asset.type==='image'&&asset.url){thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+asset.url+'")';}
@@ -194,9 +194,38 @@ function setToolTab(tab){
   upload.querySelector('strong').textContent='Import media';upload.querySelector('small').textContent='Drop files here or browse your device';upload.querySelector('.upload-formats').textContent='VIDEO · IMAGE · AUDIO';
   $('#libraryHeading strong').textContent='Project files';$('#libraryHeading span').textContent='DRAG TO TIMELINE';
  }
- $('#mediaList .media-item').forEach(row=>{row.hidden=tab==='audio'&&row.dataset.mediaType!=='audio';});
+ filterMediaItems();
  renderToolShelf(tab);
 }
+function filterMediaItems(){
+ const query=($('#mediaSearch')?.value||'').trim().toLowerCase();
+ const audioOnly=state.toolTab==='audio';
+ $$('.media-item').forEach(row=>{
+  const matches=!query||row.textContent.toLowerCase().includes(query);
+  row.hidden=(audioOnly&&row.dataset.mediaType!=='audio')||!matches;
+ });
+}
+function sortMediaItems(){
+ const host=$('#mediaList'),mode=$('#mediaSort')?.value||'recent';if(!host)return;
+ const rows=$$('.media-item',host);
+ const order=new Map(state.assets.map((asset,index)=>[asset.id,index]));
+ rows.sort((a,b)=>{
+  if(mode==='name')return (a.querySelector('.media-meta strong')?.textContent||'').localeCompare(b.querySelector('.media-meta strong')?.textContent||'');
+  if(mode==='type')return (a.dataset.mediaType||'').localeCompare(b.dataset.mediaType||'')||(a.querySelector('.media-meta strong')?.textContent||'').localeCompare(b.querySelector('.media-meta strong')?.textContent||'');
+  return (order.get(b.dataset.assetId)||0)-(order.get(a.dataset.assetId)||0);
+ });
+ rows.forEach(row=>host.appendChild(row));filterMediaItems();
+}
+function setWorkspaceTab(key){
+ const tools={edit:'media',color:'effects',audio:'audio',titles:'text',transitions:'transitions'};
+ if(!Object.prototype.hasOwnProperty.call(tools,key))return;
+ $$('[data-workspace-tab]').forEach(button=>{
+  const active=button.dataset.workspaceTab===key;
+  button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+ });
+ setToolTab(tools[key]);
+}
+
 function updateHistoryButtons(){
  const undo=$('#undoButton'),redo=$('#redoButton');if(undo)undo.disabled=state.historyIndex<=0;if(redo)redo.disabled=state.historyIndex<0||state.historyIndex>=state.history.length-1;
 }
@@ -500,7 +529,7 @@ async function createProjectFromRecord(rec){
  state.projectId=rec.id;state.projectName=rec.name||'Untitled project';state.ratio=rec.ratio||'landscape';state.backgroundColor=rec.backgroundColor||'#080c16';state.backgroundMode=rec.backgroundMode||'color';state.backgroundAssetId=rec.backgroundAssetId||'';state.fps=rec.fps||30;state.clips=Array.isArray(rec.clips)?rec.clips:[];state.playhead=0;state.selectedId=null;
  state.assets.forEach(a=>{if(a.url)URL.revokeObjectURL(a.url)});state.assets=[];
  $('#mediaList').innerHTML='';
- for(const id of rec.assetIds||[]){const item=await dbGet('assets',id);if(!item)continue;const a={id:item.id,name:item.name,type:item.type,size:item.size,duration:item.duration||0,blob:item.blob,url:URL.createObjectURL(item.blob)};makeElement(a);state.assets.push(a);const row=document.createElement('div');row.className='media-item';row.dataset.assetId=a.id;row.dataset.mediaType=a.type;row.innerHTML='<div class="media-thumb">'+(a.type==='video'?'▶':a.type==='audio'?'♫':'▧')+'</div><div class="media-meta"><strong>'+txt(a.name)+'</strong><small>'+a.type.toUpperCase()+' · '+formatBytes(a.size)+'</small></div><div class="media-buttons"><button data-media-add="'+a.id+'" type="button">＋ Timeline</button><button data-media-bg="'+a.id+'" type="button">Background</button></div>';$('#mediaList').appendChild(row);}
+ for(const id of rec.assetIds||[]){const item=await dbGet('assets',id);if(!item)continue;const a={id:item.id,name:item.name,type:item.type,size:item.size,duration:item.duration||0,blob:item.blob,url:URL.createObjectURL(item.blob)};makeElement(a);state.assets.push(a);const row=document.createElement('div');row.className='media-item';row.dataset.order=String(state.assets.length-1);row.dataset.assetId=a.id;row.dataset.mediaType=a.type;row.innerHTML='<div class="media-thumb">'+(a.type==='video'?'▶':a.type==='audio'?'♫':'▧')+'</div><div class="media-meta"><strong>'+txt(a.name)+'</strong><small>'+a.type.toUpperCase()+' · '+formatBytes(a.size)+'</small></div><div class="media-buttons"><button data-media-add="'+a.id+'" type="button">＋ Timeline</button><button data-media-bg="'+a.id+'" type="button">Background</button></div>';$('#mediaList').appendChild(row);}
  $('#mediaCount').textContent=String(state.assets.length).padStart(2,'0');if(!state.assets.length)$('#mediaList').innerHTML='<div class="empty-media"><span>▧</span><strong>No media found</strong><small>Import the original media again if it is missing.</small></div>';
  $('#projectName').value=state.projectName;$('#aspectRatio').value=state.ratio;$('#frameRate').value=String(state.fps);updateBackgroundUI();refreshBackgroundOptions();setCanvasSize();updateTimeline();renderInspector();drawFrame(0);
  state.restoring=false;setToolTab('media');resetHistory();$('#startScreen').hidden=true;$('#editorApp').hidden=false;showStatus('PROJECT OPENED · LOCAL FILES');
@@ -642,6 +671,29 @@ function applyPlatformPreset(key){
  $$('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform===key));
  $('#platformHint').textContent=p.hint;drawFrame(state.playhead);scheduleSave();
 }
+function openStartMediaPicker(){
+ const input=$('#startMediaInput');if(!input)return;
+ input.value='';
+ try{
+  if(typeof input.showPicker==='function')input.showPicker();
+  else input.click();
+ }catch(error){input.click();}
+}
+function wireStartScreenActions(){
+ const start=$('#startImportButton'),browse=$('#startTemplatesButton'),back=$('#backToChoices'),input=$('#startMediaInput');
+ if(start)start.addEventListener('click',openStartMediaPicker);
+ if(input)input.addEventListener('change',event=>{if(event.target.files&&event.target.files.length)importFiles(event.target.files);});
+ if(browse)browse.addEventListener('click',()=>{
+  const choices=$('.start-choice-grid'),grid=$('#startTemplateGrid');
+  if(choices)choices.hidden=true;if(grid){grid.hidden=false;grid.scrollIntoView({block:'nearest',behavior:'smooth'});}
+ });
+ if(back)back.addEventListener('click',()=>{
+  const choices=$('.start-choice-grid'),grid=$('#startTemplateGrid');
+  if(grid)grid.hidden=true;if(choices)choices.hidden=false;
+ });
+ $$('[data-start-template]').forEach(button=>button.addEventListener('click',()=>applyTemplate(button.dataset.startTemplate)));
+}
+
 function wireIntroEffects(){
  const screen=$('#startScreen');
  if(!screen||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
@@ -662,6 +714,12 @@ function wireIntroEffects(){
 function wireStudioEnhancements(){
  const setTheme=theme=>{document.documentElement.dataset.theme=theme;$('#themeToggleButton').textContent=theme==='light'?'◐ Dark':'☼ Light';};
  $('#toolTabs').addEventListener('click',event=>{const button=event.target.closest('[data-tool-tab]');if(button)setToolTab(button.dataset.toolTab);});
+ $('#workspaceBar')?.addEventListener('click',event=>{
+  const button=event.target.closest('[data-workspace-tab]');if(button)setWorkspaceTab(button.dataset.workspaceTab);
+ });
+ $('#workspaceExportButton')?.addEventListener('click',()=>$('#exportButton').click());
+ $('#mediaSearch')?.addEventListener('input',filterMediaItems);
+ $('#mediaSort')?.addEventListener('change',sortMediaItems);
  $('#toolShelf').addEventListener('click',event=>{
   const action=event.target.closest('[data-tool-action]'),textPreset=event.target.closest('[data-text-preset]'),look=event.target.closest('[data-look-preset]'),transition=event.target.closest('[data-transition-preset]');
   if(action){
@@ -722,14 +780,10 @@ function wireStudioEnhancements(){
 function init(){
  $('#editorApp').hidden=true;
  wireIntroEffects();
+ wireStartScreenActions();
  wireStudioEnhancements();
  $('#undoButton').addEventListener('click',()=>applyHistory(state.historyIndex-1));
  $('#redoButton').addEventListener('click',()=>applyHistory(state.historyIndex+1));
- $('#startImportButton').addEventListener('click',()=>$('#startMediaInput').click());
- $('#startMediaInput').addEventListener('change',e=>importFiles(e.target.files));
- $('#startTemplatesButton').addEventListener('click',()=>{$('.start-choice-grid').hidden=true;$('#startTemplateGrid').hidden=false;});
- $('#backToChoices').addEventListener('click',()=>{$('#startTemplateGrid').hidden=true;$('.start-choice-grid').hidden=false;});
- $$('[data-start-template]').forEach(b=>b.addEventListener('click',()=>applyTemplate(b.dataset.startTemplate)));
  $('#mediaInput').addEventListener('change',e=>importFiles(e.target.files));
  $('#uploadCard').addEventListener('dragover',e=>{e.preventDefault();$('#uploadCard').classList.add('dragover');});
  $('#uploadCard').addEventListener('dragleave',()=>$('#uploadCard').classList.remove('dragover'));
