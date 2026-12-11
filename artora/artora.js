@@ -270,7 +270,7 @@ function addLayer(layer){
 }
 function selectLayer(id){doc.selected=id;renderCanvas(true);renderProperties();renderLayers();}
 function setInspector(name){
- $$$('.inspector-tab').forEach(b=>b.classList.toggle('active',b.dataset.inspector===name));
+ $$('.inspector-tab').forEach(b=>b.classList.toggle('active',b.dataset.inspector===name));
  props.hidden=name!=='properties';layersPanel.hidden=name!=='layers';assetsPanel.hidden=name!=='assets';
 }
 function setTool(name){
@@ -281,7 +281,7 @@ function setTool(name){
  if(name==='image')$('#imageFile').click();
 }
 $$('.tool-button').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
-$$$('.inspector-tab').forEach(b=>b.addEventListener('click',()=>{
+$$('.inspector-tab').forEach(b=>b.addEventListener('click',()=>{
  setInspector(b.dataset.inspector);
  if(window.innerWidth<900)document.body.classList.add('mobile-inspector-open');
 }));
