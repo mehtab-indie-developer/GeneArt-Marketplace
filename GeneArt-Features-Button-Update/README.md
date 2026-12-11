@@ -112,3 +112,11 @@ The repository keeps the deployable website inside `GeneArt-Features-Button-Upda
 - The background-removal engine is retained as a planned Artora capability; it will be integrated into the image-editing workspace rather than listed as a separate GeneArt feature.
 - VibeEdit opens a browser-based single-clip video editor starter with three creator presets, trim points, title/subtitle overlays, aspect ratios, colour looks and WebM export where supported.
 - The popup can be closed with the close control, backdrop click, or Escape.
+
+
+## App submissions and feature downloads
+
+- The Apps & Games creator submission form accepts one app icon and 2–8 genuine screenshots (PNG, JPG or WebP), previews the selected images, allows screenshots to be removed and includes a required feature list in the generated details file.
+- Image selection is local to the browser. After the details file is prepared, creators still need to upload the original image files and app package to the linked GeneArt upload destination.
+- Feature detail pages show verified feature lists for Artora, ConvertHub and VibeEdit. Apps without a connected working preview are labelled as in development.
+- VibeEdit includes a standalone source ZIP download. The ZIP is source code, not a native Windows installer.
