@@ -3,21 +3,32 @@ const notice = document.getElementById('previewNotice');
 const zoomValue = document.getElementById('zoomValue');
 const artboard = document.getElementById('artboard');
 const uiElements = document.getElementById('uiElements');
+const youtubeOverlay = document.getElementById('youtubeOverlay');
 const templateOverlay = document.getElementById('templateOverlay');
 const templateGrid = document.getElementById('templateGrid');
 const templateSearch = document.getElementById('templateSearch');
 const layerList = document.querySelector('.layers-panel .layer-list');
+const signatureOverlay = document.getElementById('signatureOverlay');
+const tickOverlay = document.getElementById('tickOverlay');
 let zoom = 68;
 let noticeTimer;
 let activeTemplateFilter = 'All';
 let activeMode = 'photo';
 let selectedComponent = null;
 let componentCounter = 0;
+let signatureDrawing = false;
+let signatureHasInk = false;
 const insertedComponents = [];
 
 const templates = [
   {id:'social-post',name:'Social Post',category:'Social',mode:'photo',size:'1080 × 1080 px',width:1080,height:1080,description:'Square post / brand quote',src:'templates/social-post.svg'},
-  {id:'youtube-thumbnail',name:'YouTube Thumbnail',category:'Video',mode:'photo',size:'1280 × 720 px',width:1280,height:720,description:'Video cover / creator content',src:'templates/youtube-thumbnail.svg'},
+  {id:'youtube-thumbnail',name:'Creator Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'General YouTube thumbnail layout',src:'templates/youtube-thumbnail.svg',headline:'NEXT LEVEL',subtitle:'THE ULTIMATE GUIDE'},
+  {id:'youtube-gaming',name:'Gaming Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'High-energy gaming video cover',src:'templates/youtube-gaming.svg',headline:'INSANE CLUTCH!',subtitle:'ONE MATCH CHANGED EVERYTHING'},
+  {id:'youtube-tutorial',name:'Tutorial Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'Clean step-by-step tutorial cover',src:'templates/youtube-tutorial.svg',headline:'LEARN THIS NOW',subtitle:'A SIMPLE STEP-BY-STEP GUIDE'},
+  {id:'youtube-reaction',name:'Reaction Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'Bright expressive reaction layout',src:'templates/youtube-reaction.svg',headline:'I CAN’T BELIEVE IT!',subtitle:'WAIT UNTIL THE END'},
+  {id:'youtube-tech-review',name:'Tech Review Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'Dark premium tech review cover',src:'templates/youtube-tech-review.svg',headline:'WORTH THE HYPE?',subtitle:'HONEST REVIEW'},
+  {id:'youtube-vlog',name:'Vlog Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'Travel and lifestyle video cover',src:'templates/youtube-vlog.svg',headline:'BEST DAY EVER',subtitle:'COME WITH ME'},
+  {id:'youtube-tutorial',name:'How-to Thumbnail',category:'YouTube',mode:'youtube',size:'1280 × 720 px',width:1280,height:720,description:'Alternate creator tutorial cover',src:'templates/youtube-tutorial.svg',headline:'HOW TO DO IT',subtitle:'QUICK TIPS THAT WORK'},
   {id:'poster-a4',name:'Editorial Poster',category:'Print',mode:'photo',size:'900 × 1273 px',width:900,height:1273,description:'A4-inspired / event poster',src:'templates/poster-a4.svg'},
   {id:'story-vertical',name:'Story / Reel',category:'Social',mode:'photo',size:'720 × 1280 px',width:720,height:1280,description:'Vertical story / mobile content',src:'templates/story-vertical.svg'},
   {id:'product-ad',name:'Product Advertisement',category:'Marketing',mode:'photo',size:'1080 × 1350 px',width:1080,height:1350,description:'Product campaign / promotion',src:'templates/product-ad.svg'},
@@ -41,11 +52,24 @@ const components = [
   {id:'label',name:'Body Text',icon:'Aa',description:'Editable supporting copy'}
 ];
 
+const ticks = [
+  {id:'blue',name:'Blue Tick',description:'Classic blue creator mark',base:'#1976ed',accent:'#fff',symbol:'✓',shape:'circle'},
+  {id:'cco',name:'CCO Tick',description:'CCO creator community mark',base:'#214f78',accent:'#eaf7ff',symbol:'CCO',shape:'shield'},
+  {id:'gold',name:'Golden Tick',description:'Gold premium creator mark',base:'#d8a52c',accent:'#3b2b0b',symbol:'✓',shape:'seal'},
+  {id:'creator',name:'Creator Tick',description:'Creative profile badge',base:'#7959d8',accent:'#fff',symbol:'✦',shape:'circle'},
+  {id:'official',name:'Official Tick',description:'Official-style design badge',base:'#2879a6',accent:'#fff',symbol:'✓',shape:'shield'},
+  {id:'partner',name:'Partner Tick',description:'Partner artwork badge',base:'#269b8e',accent:'#fff',symbol:'◆',shape:'hex'},
+  {id:'premium',name:'Premium Tick',description:'Premium gold badge',base:'#bd8c35',accent:'#231b0b',symbol:'★',shape:'seal'},
+  {id:'staff',name:'Staff Tick',description:'Team / staff design badge',base:'#d86f38',accent:'#fff',symbol:'✓',shape:'circle'},
+  {id:'artist',name:'Artist Tick',description:'Artist portfolio badge',base:'#d45b92',accent:'#fff',symbol:'✦',shape:'diamond'},
+  {id:'verified',name:'Verified Tick',description:'Generic check design',base:'#2b91ca',accent:'#fff',symbol:'✓',shape:'circle'}
+];
+
 function showNotice(message) {
   notice.textContent = message;
   notice.classList.add('show');
   clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(() => notice.classList.remove('show'), 2600);
+  noticeTimer = setTimeout(() => notice.classList.remove('show'), 2700);
 }
 function updateZoom() {
   zoomValue.textContent = zoom + '%';
@@ -56,20 +80,22 @@ function activateDockTab(panelName) {
   if (!layerList) return;
   if (panelName === 'Components') renderComponentPalette();
   else if (panelName === 'Layers') renderLayers();
+  else if (panelName === 'YouTube') renderYouTubePanel();
   else layerList.innerHTML = '<div class="empty-panel-state">' + panelName + ' panel<br><small>Additional panel controls will be developed with the editor engine.</small></div>';
 }
 function setMode(mode, notify = true) {
-  activeMode = mode === 'ui' ? 'ui' : 'photo';
+  activeMode = ['ui','youtube'].includes(mode) ? mode : 'photo';
   document.querySelectorAll('[data-mode-button]').forEach(button => button.classList.toggle('active', button.dataset.modeButton === activeMode));
   artboard.classList.toggle('ui-mode', activeMode === 'ui');
+  artboard.classList.toggle('youtube-mode', activeMode === 'youtube');
+  youtubeOverlay.hidden = activeMode !== 'youtube';
   const label = document.querySelector('.context-tool strong');
-  if (label) label.textContent = activeMode === 'ui' ? 'UI Select / Move' : 'Move Tool';
+  if (label) label.textContent = activeMode === 'ui' ? 'UI Select / Move' : activeMode === 'youtube' ? 'Thumbnail Select / Move' : 'Move Tool';
   const sync = document.querySelector('.sync-state');
-  if (sync) sync.innerHTML = '<i></i> ' + (activeMode === 'ui' ? 'UI Design workspace' : 'Image editing workspace');
-  activateDockTab(activeMode === 'ui' ? 'Components' : 'Layers');
-  if (notify) showNotice(activeMode === 'ui' ? 'UI Design mode · choose a UI template or add a component.' : 'Image mode · choose a creative template or prepare your image.');
+  if (sync) sync.innerHTML = '<i></i> ' + (activeMode === 'ui' ? 'UI Design workspace' : activeMode === 'youtube' ? 'YouTube Thumbnail Studio' : 'Image editing workspace');
+  activateDockTab(activeMode === 'ui' ? 'Components' : activeMode === 'youtube' ? 'YouTube' : 'Layers');
+  if (notify) showNotice(activeMode === 'ui' ? 'UI Design mode · choose a UI template or add a component.' : activeMode === 'youtube' ? 'YouTube Studio · 1280 × 720 thumbnail workspace.' : 'Image mode · choose a creative template or prepare your image.');
 }
-
 function renderComponentPalette() {
   layerList.innerHTML = '<div class="component-palette">' + components.map(item => `
     <button type="button" data-add-component="${item.id}">
@@ -93,14 +119,12 @@ function componentMarkup(type) {
   }
 }
 function renderLayers() {
-  const base = [
-    '<div class="layer-row"><span class="eye">◉</span><span class="layer-thumb thumb-type">T</span><div><strong>Template artwork</strong><small>Background / SVG</small></div><span class="lock">▢</span></div>'
-  ];
+  const base = ['<div class="layer-row"><span class="eye">◉</span><span class="layer-thumb thumb-type">T</span><div><strong>Template artwork</strong><small>Background / SVG</small></div><span class="lock">▢</span></div>'];
   const added = insertedComponents.map(item => `
     <div class="layer-row ${selectedComponent === item.element ? 'selected' : ''}" data-component-layer="${item.element.dataset.componentId}">
       <span class="eye" data-toggle-visible="${item.element.dataset.componentId}" title="Toggle visibility">${item.element.hidden ? '○' : '◉'}</span>
       <span class="layer-thumb thumb-type">${item.label.slice(0,1)}</span>
-      <div><strong>${item.label}</strong><small>UI component</small></div>
+      <div><strong>${item.label}</strong><small>${item.kind}</small></div>
       <span class="lock">◇</span>
     </div>`).reverse();
   layerList.innerHTML = base.concat(added).join('') || '<div class="empty-panel-state">No layers yet.</div>';
@@ -110,32 +134,9 @@ function selectComponent(element) {
   uiElements.querySelectorAll('.ui-element').forEach(item => item.classList.toggle('selected', item === element));
   renderLayers();
 }
-function addComponent(type) {
-  const definition = components.find(item => item.id === type);
-  if (!definition) return;
-  componentCounter += 1;
-  const element = document.createElement('div');
-  element.className = 'ui-element';
-  element.dataset.componentId = 'ui-' + componentCounter;
-  element.dataset.componentType = type;
-  element.style.left = (12 + ((componentCounter - 1) % 3) * 23) + '%';
-  element.style.top = (18 + (Math.floor((componentCounter - 1) / 3) % 4) * 17) + '%';
-  element.innerHTML = '<span class="ui-drag-handle" title="Drag to move">' + definition.name.toUpperCase() + ' · DRAG</span>' + componentMarkup(type);
-  uiElements.appendChild(element);
-  const record = {element,label:definition.name};
-  insertedComponents.push(record);
-  selectComponent(element);
-  showNotice(definition.name + ' added · drag the blue handle to position it.');
-}
-function clearComponents() {
-  uiElements.innerHTML = '';
-  insertedComponents.length = 0;
-  selectedComponent = null;
-  componentCounter = 0;
-  renderLayers();
-}
 function bindElementDrag(element) {
   const handle = element.querySelector('.ui-drag-handle');
+  if (!handle) return;
   handle.addEventListener('pointerdown', event => {
     event.preventDefault();
     event.stopPropagation();
@@ -149,8 +150,8 @@ function bindElementDrag(element) {
     const dyPct = 100 / bounds.height;
     handle.setPointerCapture(event.pointerId);
     const move = moveEvent => {
-      const left = Math.max(0, Math.min(86, startLeft + (moveEvent.clientX - startX) * dxPct));
-      const top = Math.max(0, Math.min(92, startTop + (moveEvent.clientY - startY) * dyPct));
+      const left = Math.max(0, Math.min(90, startLeft + (moveEvent.clientX - startX) * dxPct));
+      const top = Math.max(0, Math.min(94, startTop + (moveEvent.clientY - startY) * dyPct));
       element.style.left = left + '%';
       element.style.top = top + '%';
     };
@@ -164,67 +165,126 @@ function bindElementDrag(element) {
     handle.addEventListener('pointercancel',finish);
   });
 }
-const originalAddComponent = addComponent;
-addComponent = function(type) {
-  originalAddComponent(type);
-  const latest = insertedComponents[insertedComponents.length - 1];
-  if (latest) bindElementDrag(latest.element);
-};
-uiElements.addEventListener('click', event => {
-  const element = event.target.closest('.ui-element');
-  if (element) selectComponent(element);
-});
-uiElements.addEventListener('dblclick', event => {
-  const editable = event.target.closest('[contenteditable="true"]');
-  if (editable) {
-    editable.focus();
-    showNotice('Text is editable · click outside the element when finished.');
-  }
-});
-
-toolButtons.forEach(button => button.addEventListener('click', () => {
-  toolButtons.forEach(item => item.classList.toggle('active', item === button));
-  const name = button.dataset.tool;
-  const label = document.querySelector('.context-tool strong');
-  if (label) label.textContent = name + ' Tool';
-  showNotice(name + ' selected · the full image editing engine will be connected next.');
-}));
-
-document.querySelectorAll('.dock-tab').forEach(button => button.addEventListener('click', () => {
-  activateDockTab(button.dataset.panel);
-}));
-layerList.addEventListener('click', event => {
-  const addButton = event.target.closest('[data-add-component]');
-  if (addButton) { addComponent(addButton.dataset.addComponent); return; }
-  const visibility = event.target.closest('[data-toggle-visible]');
-  if (visibility) {
-    const record = insertedComponents.find(item => item.element.dataset.componentId === visibility.dataset.toggleVisible);
-    if (record) { record.element.hidden = !record.element.hidden; renderLayers(); }
-    return;
-  }
-  const layer = event.target.closest('[data-component-layer]');
-  if (layer) {
-    const record = insertedComponents.find(item => item.element.dataset.componentId === layer.dataset.componentLayer);
-    if (record) selectComponent(record.element);
-  }
-});
-document.querySelectorAll('[data-mode-button]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.modeButton)));
-document.getElementById('zoomOut').addEventListener('click', () => { zoom = Math.max(25, zoom - 5); updateZoom(); });
-document.getElementById('zoomIn').addEventListener('click', () => { zoom = Math.min(150, zoom + 5); updateZoom(); });
-document.getElementById('fitCanvas').addEventListener('click', () => { zoom = 68; updateZoom(); showNotice('Canvas fit to workspace.'); });
-
+function addDesignElement(label, content, kind = 'UI component', extraClass = '') {
+  componentCounter += 1;
+  const element = document.createElement('div');
+  element.className = 'ui-element ' + extraClass;
+  element.dataset.componentId = 'design-' + componentCounter;
+  element.dataset.componentType = kind.toLowerCase().replace(/\s+/g,'-');
+  element.style.left = (12 + ((componentCounter - 1) % 4) * 20) + '%';
+  element.style.top = (18 + (Math.floor((componentCounter - 1) / 4) % 4) * 18) + '%';
+  element.innerHTML = '<span class="ui-drag-handle" title="Drag to move">' + escapeHtml(label.toUpperCase()) + ' · DRAG</span>' + content;
+  uiElements.appendChild(element);
+  insertedComponents.push({element,label,kind});
+  bindElementDrag(element);
+  selectComponent(element);
+  showNotice(label + ' added to the canvas · drag the blue handle to move it.');
+  return element;
+}
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function clearComponents() {
+  uiElements.innerHTML = '';
+  insertedComponents.length = 0;
+  selectedComponent = null;
+  componentCounter = 0;
+  renderLayers();
+}
+function addComponent(type) {
+  const definition = components.find(item => item.id === type);
+  if (!definition) return;
+  addDesignElement(definition.name, componentMarkup(type), 'UI component');
+}
+function renderYouTubePanel() {
+  layerList.innerHTML = `
+   <div class="youtube-studio-panel">
+    <p>THUMBNAIL WORKSPACE / 1280 × 720 PX</p>
+    <label>Thumbnail headline<input id="ytHeadlineInput" type="text" maxlength="54" value="${escapeHtml(document.getElementById('youtubeHeadline').textContent)}"></label>
+    <label>Supporting line<input id="ytSubtitleInput" type="text" maxlength="80" value="${escapeHtml(document.getElementById('youtubeSubtitle').textContent)}"></label>
+    <div class="youtube-setting-row">
+     <label>Text colour<input id="ytTextColor" type="color" value="#ffffff"></label>
+     <label>Title size<input id="ytTextSize" type="range" min="25" max="100" value="68"></label>
+    </div>
+    <label class="youtube-check"><input id="ytShowSafeArea" type="checkbox"> Show safe-area guide</label>
+    <button class="youtube-action" id="ytAddTitle" type="button">＋ Add editable title layer</button>
+    <button class="youtube-action" id="ytAddCallout" type="button">＋ Add callout badge</button>
+    <p>Tip: keep important words near the middle so they remain clear on smaller screens.</p>
+   </div>`;
+  const headline = document.getElementById('ytHeadlineInput');
+  const subtitle = document.getElementById('ytSubtitleInput');
+  const color = document.getElementById('ytTextColor');
+  const size = document.getElementById('ytTextSize');
+  const safe = document.getElementById('ytShowSafeArea');
+  headline.addEventListener('input', () => document.getElementById('youtubeHeadline').textContent = headline.value.toUpperCase());
+  subtitle.addEventListener('input', () => document.getElementById('youtubeSubtitle').textContent = subtitle.value.toUpperCase());
+  color.addEventListener('input', () => document.getElementById('youtubeHeadline').style.color = color.value);
+  size.addEventListener('input', () => document.getElementById('youtubeHeadline').style.fontSize = size.value + 'px');
+  safe.addEventListener('change', () => youtubeOverlay.classList.toggle('show-safe',safe.checked));
+  document.getElementById('ytAddTitle').addEventListener('click', () => addDesignElement('YouTube title','<div class="ui-element-content yt-custom-title" contenteditable="true" spellcheck="false">YOUR TITLE</div>','YouTube text layer','youtube-custom-element'));
+  document.getElementById('ytAddCallout').addEventListener('click', () => addDesignElement('YouTube callout','<div class="ui-element-content yt-custom-callout" contenteditable="true" spellcheck="false">NEW</div>','YouTube callout','youtube-custom-element'));
+}
+function selectComponentInCanvas(element) {
+  selectedComponent = element;
+  uiElements.querySelectorAll('.ui-element').forEach(item => item.classList.toggle('selected', item === element));
+  renderLayers();
+}
+function xmlEscape(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
+}
+function tickSvg(tick, customLabel = '') {
+  const label = customLabel || tick.symbol;
+  const base = tick.base;
+  const accent = tick.accent;
+  let shape = '';
+  if (tick.shape === 'shield') shape = '<path d="M60 8 105 24v34q0 42-45 59Q15 100 15 58V24Z" fill="' + base + '" stroke="' + accent + '" stroke-width="4"/>';
+  else if (tick.shape === 'seal') shape = '<path d="M60 5 72 14 88 9 96 24 112 31 108 48 116 60 108 73 112 89 96 96 88 112 72 106 60 117 48 106 32 112 24 96 8 89 12 73 4 60 12 48 8 31 24 24 32 9 48 14Z" fill="' + base + '" stroke="' + accent + '" stroke-width="3"/>';
+  else if (tick.shape === 'hex') shape = '<path d="M34 7h52l27 53-27 53H34L7 60Z" fill="' + base + '" stroke="' + accent + '" stroke-width="4"/>';
+  else if (tick.shape === 'diamond') shape = '<path d="M60 5 115 60 60 115 5 60Z" fill="' + base + '" stroke="' + accent + '" stroke-width="4"/>';
+  else shape = '<circle cx="60" cy="60" r="52" fill="' + base + '" stroke="' + accent + '" stroke-width="4"/>';
+  const isCco = tick.id === 'cco' || customLabel;
+  const symbol = isCco ? '<text x="60" y="68" font-family="Arial" font-size="' + (label.length > 7 ? 20 : 28) + '" font-weight="bold" text-anchor="middle" fill="' + accent + '">' + xmlEscape(label) + '</text>' :
+    '<path d="m34 62 17 17 37-42" fill="none" stroke="' + accent + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' + shape + symbol + '</svg>';
+}
+function svgData(svg) {
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function renderTickLibrary() {
+  const grid = document.getElementById('tickGrid');
+  grid.innerHTML = ticks.map(tick => `
+    <button class="tick-card" type="button" data-add-tick="${tick.id}">
+      ${tickSvg(tick)}
+      <span><strong>${tick.name}</strong><small>${tick.description}</small></span>
+    </button>`).join('');
+}
+function addTick(tick, customLabel = '') {
+  const badgeSvg = tickSvg(tick, customLabel);
+  const label = customLabel ? customLabel + ' Tick' : tick.name;
+  const content = '<img class="stamp-image" alt="" src="' + svgData(badgeSvg) + '"><span class="stamp-caption">' + escapeHtml(label) + '</span>';
+  addDesignElement(label,content,'Decorative badge','tick-stamp');
+  closeTickLibrary();
+}
+function openOverlay(overlay) {
+  overlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeOverlay(overlay) {
+  overlay.hidden = true;
+  if (templateOverlay.hidden && signatureOverlay.hidden && tickOverlay.hidden) document.body.style.overflow = '';
+}
 function openTemplateLibrary() {
   templateOverlay.hidden = false;
   templateSearch.value = '';
-  activeTemplateFilter = activeMode === 'ui' ? 'UI / UX' : 'All';
-  document.querySelectorAll('[data-template-filter]').forEach(button => button.classList.toggle('active', button.dataset.templateFilter === activeTemplateFilter));
+  activeTemplateFilter = activeMode === 'ui' ? 'UI / UX' : activeMode === 'youtube' ? 'YouTube' : 'All';
+  document.querySelectorAll('[data-template-filter]').forEach(button => button.classList.toggle('active',button.dataset.templateFilter === activeTemplateFilter));
   renderTemplates();
   document.body.style.overflow = 'hidden';
   document.getElementById('closeTemplates').focus();
 }
 function closeTemplateLibrary() {
   templateOverlay.hidden = true;
-  document.body.style.overflow = '';
+  if (signatureOverlay.hidden && tickOverlay.hidden) document.body.style.overflow = '';
 }
 function renderTemplates() {
   const query = templateSearch.value.trim().toLowerCase();
@@ -246,44 +306,191 @@ function renderTemplates() {
 function applyTemplate(id) {
   const item = templates.find(template => template.id === id);
   if (!item) return;
-  const image = artboard.querySelector('img');
+  const image = artboard.querySelector(':scope > img');
   image.src = item.src;
   image.alt = item.name + ' template preview';
   artboard.style.aspectRatio = item.width + ' / ' + item.height;
   artboard.classList.toggle('ui-mode', item.mode === 'ui');
+  artboard.classList.toggle('youtube-mode', item.mode === 'youtube');
   artboard.querySelector('.artboard-tag').textContent = item.name.toUpperCase() + ' · FREE TEMPLATE';
+  document.getElementById('youtubeHeadline').textContent = item.headline || 'YOUR VIDEO TITLE';
+  document.getElementById('youtubeSubtitle').textContent = item.subtitle || 'THE STORY STARTS HERE';
+  document.getElementById('youtubeHeadline').style.color = '#ffffff';
+  document.getElementById('youtubeHeadline').style.fontSize = '';
   const docTitle = document.querySelector('.doc-tab span:nth-child(2)');
   if (docTitle) docTitle.textContent = item.name;
   document.querySelector('.canvas-breadcrumb strong').textContent = item.name;
   document.querySelector('.doc-tab-info').textContent = item.size + ' · RGB / 8';
   document.querySelector('.canvas-status span:first-child').textContent = '100% · ' + item.size + ' · RGB / 8-bit';
-  document.querySelector('.canvas-status span:last-child').textContent = item.mode === 'ui' ? 'ARTORA / UI DESIGN TEMPLATE' : 'ARTORA / IMAGE TEMPLATE PREVIEW';
+  document.querySelector('.canvas-status span:last-child').textContent = item.mode === 'ui' ? 'ARTORA / UI DESIGN TEMPLATE' : item.mode === 'youtube' ? 'ARTORA / YOUTUBE THUMBNAIL STUDIO' : 'ARTORA / IMAGE TEMPLATE PREVIEW';
   clearComponents();
-  setMode(item.mode, false);
+  setMode(item.mode,false);
   closeTemplateLibrary();
   zoom = 68;
   updateZoom();
   showNotice(item.name + ' loaded on canvas.');
 }
-document.getElementById('openTemplates').addEventListener('click', openTemplateLibrary);
-document.getElementById('canvasTemplates').addEventListener('click', openTemplateLibrary);
-document.getElementById('closeTemplates').addEventListener('click', closeTemplateLibrary);
-templateOverlay.addEventListener('click', event => { if (event.target === templateOverlay) closeTemplateLibrary(); });
-templateGrid.addEventListener('click', event => {
-  const button = event.target.closest('[data-use-template]');
-  if (button) applyTemplate(button.dataset.useTemplate);
+
+/* Signature Studio */
+const signatureCanvas = document.getElementById('signatureCanvas');
+const signatureContext = signatureCanvas.getContext('2d');
+function signaturePoint(event) {
+  const rect = signatureCanvas.getBoundingClientRect();
+  return {x:(event.clientX-rect.left)*(signatureCanvas.width/rect.width),y:(event.clientY-rect.top)*(signatureCanvas.height/rect.height)};
+}
+signatureCanvas.addEventListener('pointerdown', event => {
+  event.preventDefault();
+  signatureDrawing = true;
+  signatureHasInk = true;
+  signatureCanvas.setPointerCapture(event.pointerId);
+  const p = signaturePoint(event);
+  signatureContext.beginPath();
+  signatureContext.moveTo(p.x,p.y);
+  signatureContext.lineCap = 'round';
+  signatureContext.lineJoin = 'round';
+  signatureContext.strokeStyle = document.getElementById('signatureColor').value;
+  signatureContext.lineWidth = Number(document.getElementById('signatureWidth').value) * (signatureCanvas.width/signatureCanvas.clientWidth);
 });
-templateSearch.addEventListener('input', renderTemplates);
-document.querySelectorAll('[data-template-filter]').forEach(button => button.addEventListener('click', () => {
-  activeTemplateFilter = button.dataset.templateFilter;
-  document.querySelectorAll('[data-template-filter]').forEach(item => item.classList.toggle('active', item === button));
+signatureCanvas.addEventListener('pointermove', event => {
+  if (!signatureDrawing) return;
+  const p = signaturePoint(event);
+  signatureContext.lineTo(p.x,p.y);
+  signatureContext.stroke();
+});
+function endSignatureStroke() { signatureDrawing = false; }
+signatureCanvas.addEventListener('pointerup',endSignatureStroke);
+signatureCanvas.addEventListener('pointercancel',endSignatureStroke);
+document.getElementById('signatureColor').addEventListener('change', () => {});
+document.getElementById('signatureWidth').addEventListener('change', () => {});
+document.getElementById('clearSignature').addEventListener('click', () => {
+  signatureContext.clearRect(0,0,signatureCanvas.width,signatureCanvas.height);
+  signatureHasInk = false;
+});
+function openSignatureStudio() {
+  signatureOverlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeSignatureStudio() {
+  signatureOverlay.hidden = true;
+  if (templateOverlay.hidden && tickOverlay.hidden) document.body.style.overflow = '';
+}
+document.querySelectorAll('[data-signature-tab]').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-signature-tab]').forEach(item => item.classList.toggle('active',item === button));
+  document.getElementById('signatureDrawPanel').hidden = button.dataset.signatureTab !== 'draw';
+  document.getElementById('signatureTypePanel').hidden = button.dataset.signatureTab !== 'type';
+}));
+const signatureText = document.getElementById('signatureText');
+const signatureFont = document.getElementById('signatureFont');
+const typedPreview = document.getElementById('typedSignaturePreview');
+function updateTypedSignature() {
+  typedPreview.textContent = signatureText.value || 'Your signature';
+  typedPreview.className = 'typed-signature-preview ' + (signatureFont.value === 'cursive' ? '' : signatureFont.value);
+}
+signatureText.addEventListener('input',updateTypedSignature);
+signatureFont.addEventListener('change',updateTypedSignature);
+document.getElementById('insertDrawnSignature').addEventListener('click', () => {
+  if (!signatureHasInk) { showNotice('Draw your signature in the pad first.'); return; }
+  const image = signatureCanvas.toDataURL('image/png');
+  addDesignElement('Drawn signature','<img class="stamp-image" alt="Drawn signature" src="' + image + '">','Signature','signature-object');
+  closeSignatureStudio();
+});
+document.getElementById('insertTypedSignature').addEventListener('click', () => {
+  const text = signatureText.value.trim();
+  if (!text) { showNotice('Type a name or signature first.'); return; }
+  const font = signatureFont.value;
+  addDesignElement('Typed signature','<span class="typed-signature ' + font + '" contenteditable="true" spellcheck="false">' + escapeHtml(text) + '</span>','Signature','signature-object');
+  closeSignatureStudio();
+});
+document.getElementById('openSignature').addEventListener('click',openSignatureStudio);
+document.getElementById('closeSignature').addEventListener('click',closeSignatureStudio);
+signatureOverlay.addEventListener('click',event => {if(event.target===signatureOverlay)closeSignatureStudio();});
+
+/* Tick Library */
+function openTickLibrary() {
+  renderTickLibrary();
+  openOverlay(tickOverlay);
+  document.getElementById('closeTickLibrary').focus();
+}
+function closeTickLibrary() { closeOverlay(tickOverlay); }
+document.getElementById('openTickLibrary').addEventListener('click',openTickLibrary);
+document.getElementById('closeTickLibrary').addEventListener('click',closeTickLibrary);
+tickOverlay.addEventListener('click',event => {if(event.target===tickOverlay)closeTickLibrary();});
+document.getElementById('tickGrid').addEventListener('click',event => {
+  const button=event.target.closest('[data-add-tick]');
+  if(!button)return;
+  const tick=ticks.find(item=>item.id===button.dataset.addTick);
+  if(tick)addTick(tick);
+});
+document.getElementById('addCustomTick').addEventListener('click',() => {
+  const label=document.getElementById('customTickText').value.trim().toUpperCase();
+  if(!label){showNotice('Enter a short custom badge label first.');return;}
+  addTick({id:'custom',name:label,base:'#426e9d',accent:'#fff',symbol:label,shape:'shield'},label);
+});
+
+toolButtons.forEach(button => button.addEventListener('click', () => {
+  toolButtons.forEach(item => item.classList.toggle('active', item === button));
+  const name = button.dataset.tool;
+  const label = document.querySelector('.context-tool strong');
+  if (label) label.textContent = name + ' Tool';
+  showNotice(name + ' selected · the full image editing engine will be connected next.');
+}));
+
+document.querySelectorAll('.dock-tab').forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.panel === 'YouTube') setMode('youtube');
+  else activateDockTab(button.dataset.panel);
+}));
+layerList.addEventListener('click', event => {
+  const addButton = event.target.closest('[data-add-component]');
+  if (addButton) { addComponent(addButton.dataset.addComponent); return; }
+  const visibility = event.target.closest('[data-toggle-visible]');
+  if (visibility) {
+    const record = insertedComponents.find(item => item.element.dataset.componentId === visibility.dataset.toggleVisible);
+    if (record) { record.element.hidden = !record.element.hidden; renderLayers(); }
+    return;
+  }
+  const layer = event.target.closest('[data-component-layer]');
+  if (layer) {
+    const record = insertedComponents.find(item => item.element.dataset.componentId === layer.dataset.componentLayer);
+    if (record) selectComponentInCanvas(record.element);
+  }
+});
+document.querySelectorAll('[data-mode-button]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.modeButton)));
+document.getElementById('zoomOut').addEventListener('click', () => { zoom = Math.max(25, zoom - 5); updateZoom(); });
+document.getElementById('zoomIn').addEventListener('click', () => { zoom = Math.min(150, zoom + 5); updateZoom(); });
+document.getElementById('fitCanvas').addEventListener('click', () => { zoom = 68; updateZoom(); showNotice('Canvas fit to workspace.'); });
+
+document.getElementById('openTemplates').addEventListener('click',openTemplateLibrary);
+document.getElementById('canvasTemplates').addEventListener('click',openTemplateLibrary);
+document.getElementById('closeTemplates').addEventListener('click',closeTemplateLibrary);
+templateOverlay.addEventListener('click',event => {if(event.target===templateOverlay)closeTemplateLibrary();});
+templateGrid.addEventListener('click',event => {
+  const button=event.target.closest('[data-use-template]');
+  if(button)applyTemplate(button.dataset.useTemplate);
+});
+templateSearch.addEventListener('input',renderTemplates);
+document.querySelectorAll('[data-template-filter]').forEach(button => button.addEventListener('click',() => {
+  activeTemplateFilter=button.dataset.templateFilter;
+  document.querySelectorAll('[data-template-filter]').forEach(item=>item.classList.toggle('active',item===button));
   renderTemplates();
 }));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !templateOverlay.hidden) closeTemplateLibrary();
+document.addEventListener('keydown',event => {
+  if(event.key==='Escape'){
+    if(!templateOverlay.hidden)closeTemplateLibrary();
+    if(!signatureOverlay.hidden)closeSignatureStudio();
+    if(!tickOverlay.hidden)closeTickLibrary();
+  }
 });
-document.querySelectorAll('.main-menus button,.top-actions button:not(#openTemplates),.new-tab,.canvas-controls button:not(#zoomOut):not(#zoomIn):not(#fitCanvas):not(#canvasTemplates),.layer-actions button,.layer-footer button,.panel-heading button').forEach(button => {
+document.querySelectorAll('.main-menus button,.top-actions button:not(#openTemplates):not(#openSignature):not(#openTickLibrary):not([data-mode-button]),.new-tab,.canvas-controls button:not(#zoomOut):not(#zoomIn):not(#fitCanvas):not(#canvasTemplates),.layer-actions button,.layer-footer button,.panel-heading button').forEach(button => {
   button.addEventListener('click', () => showNotice('Workspace layout preview · this command will be wired to the editor engine next.'));
+});
+
+uiElements.addEventListener('click',event => {
+  const element=event.target.closest('.ui-element');
+  if(element)selectComponentInCanvas(element);
+});
+uiElements.addEventListener('dblclick',event => {
+  const editable=event.target.closest('[contenteditable="true"]');
+  if(editable){editable.focus();showNotice('Text is editable · click outside when finished.');}
 });
 setMode('photo',false);
 renderLayers();
