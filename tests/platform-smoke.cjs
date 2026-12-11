@@ -59,6 +59,10 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('.inspector-tab[data-inspector="layers"]').click();
     assert(!(await page.locator('#layersPanel').evaluate(el => el.hidden)), 'Layers tab did not open its panel');
 
+    // Return to Brush after cycling through the complete tool strip.
+    await page.locator('.tool-button[data-tool="brush"]').click();
+    assert(await page.locator('.tool-button[data-tool="brush"]').evaluate(el => el.classList.contains('active')), 'Brush button did not reactivate');
+
     // Paint one mark on the canvas and verify its pixels change.
     const rect = await canvas.boundingBox();
     assert(rect && rect.width > 10 && rect.height > 10, 'Canvas has no usable drawing area');
