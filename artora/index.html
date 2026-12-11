@@ -7,7 +7,7 @@
 <meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
 <title>Artora Studio — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg" type="image/svg+xml">
-<link rel="stylesheet" href="artora.css?v=20261212-12-mono-studio">
+<link rel="stylesheet" href="artora.css?v=20261212-14-bg-remover-pro">
 </head>
 <body>
 <div class="app-shell">
@@ -219,44 +219,231 @@
   </section>
 </div>
 
-<div class="modal-backdrop" id="backgroundModal" hidden>
-  <section class="modal-card background-modal" role="dialog" aria-modal="true" aria-labelledby="backgroundTitle">
-    <header class="modal-header">
-      <div><span class="eyebrow">ARTORA / AI IMAGE LAB</span><h2 id="backgroundTitle">Background Remover</h2>
-      <p>Upload a photo and Artora automatically removes its background. The compact model is loaded first; a general-object model is available if it cannot process the image. Model files are cached by your browser after the first download.</p></div>
-      <button class="modal-close" type="button" data-close-modal="backgroundModal" aria-label="Close">×</button>
+<div class="modal-backdrop bg-modal-backdrop" id="backgroundModal" hidden>
+  <section class="background-modal background-studio" role="dialog" aria-modal="true" aria-labelledby="backgroundTitle">
+    <header class="bg-studio-header">
+      <div class="bg-studio-brand">
+        <span class="bg-brand-mark">A</span>
+        <div><strong>ARTORA</strong><small>AI IMAGE LAB</small></div>
+      </div>
+      <div class="bg-studio-title">
+        <span>IMAGE PROCESSING / CUTOUT WORKSPACE</span>
+        <h1 id="backgroundTitle">Background Remover</h1>
+        <small id="bgHeaderFilename">NO IMAGE LOADED · UPLOAD TO START</small>
+      </div>
+      <div class="bg-studio-header-actions">
+        <button id="bgUseCurrentLayer" type="button" class="bg-header-button">Use canvas image</button>
+        <button id="chooseBackgroundImage" type="button" class="bg-header-button">Open image</button>
+        <button id="backgroundStartOver" type="button" class="bg-header-button">Replace image</button>
+        <button class="bg-close-button" type="button" data-close-modal="backgroundModal" aria-label="Close Background Remover">×</button>
+      </div>
     </header>
-    <div class="background-lab">
-      <div class="background-upload" id="backgroundDropzone">
-        <div class="upload-symbol">↑</div><strong>Drop an image here</strong><span>or choose a file from your computer</span>
-        <button class="primary-button" id="chooseBackgroundImage" type="button">Upload image</button>
-        <small>PNG · JPG · WEBP · up to 20 MB</small>
+
+    <nav class="bg-workspace-bar" aria-label="Background remover workspace">
+      <div class="bg-workspace-tabs">
+        <button type="button" class="active" data-bg-tab="refine"><span>01</span> Refine Subject</button>
+        <button type="button" data-bg-tab="background"><span>02</span> Background</button>
+        <button type="button" data-bg-tab="export"><span>03</span> Export</button>
       </div>
-      <div class="background-progress" id="backgroundProgress" hidden><span class="progress-spinner"></span><div class="background-progress-copy"><strong id="backgroundProgressTitle">Preparing AI remover…</strong><small id="backgroundProgressText">Model files download only when first needed and are cached in your browser.</small><button class="text-button" id="retryFailedBackground" type="button" hidden>Try again</button></div></div>
-      <div class="background-preview-grid" id="backgroundPreviewGrid" hidden>
-        <article class="background-preview-card"><div class="preview-card-head">ORIGINAL <span id="backgroundOriginalSize"></span></div><div class="background-preview"><img id="backgroundOriginalPreview" alt="Original uploaded image"></div></article>
-        <article class="background-preview-card"><div class="preview-card-head">TRANSPARENT RESULT <span class="transparent-tag">PNG / ALPHA</span></div><div class="background-preview checker-preview"><img id="backgroundResultPreview" alt="Background-removed result"></div></article>
-      </div>
-      <div class="background-result-actions" id="backgroundResultActions" hidden>
-        <label class="field-label">Edge softness <b id="edgeSoftnessValue">1</b><input id="edgeSoftness" type="range" min="0" max="4" value="1"></label>
-        <label class="field-label">Preview background<select id="previewBackground"><option value="checker">Transparent checker</option><option value="dark">Dark</option><option value="light">Light</option><option value="green">Green</option></select></label>
-        <div class="background-button-row">
-          <button class="secondary-button" id="retryBackgroundAI" type="button">Run AI again</button>
-          <button class="secondary-button" id="downloadBackgroundResult" type="button">Download transparent PNG</button>
-          <button class="primary-button" id="editBackgroundResult" type="button">Edit in Artora</button>
+      <div class="bg-workspace-status"><i></i><span id="bgStatusText">READY · WAITING FOR IMAGE</span></div>
+    </nav>
+
+    <div class="background-lab bg-studio-body">
+      <aside class="bg-left-rail">
+        <div class="bg-rail-section">
+          <span class="bg-rail-heading">SOURCE</span>
+          <button type="button" class="bg-rail-tool active" id="bgRailOpen" title="Open source image">
+            <span class="bg-rail-icon">＋</span><b>Open image</b>
+          </button>
+          <button type="button" class="bg-rail-tool" id="bgRailUseLayer" title="Use selected canvas image">
+            <span class="bg-rail-icon">▧</span><b>Canvas layer</b>
+          </button>
         </div>
-      </div>
-      <div class="background-footer"><span><i class="privacy-dot"></i> Your uploaded photo is processed in this browser, not sent to an Artora server.</span><button class="text-button" id="backgroundStartOver" type="button">Choose another image</button></div>
-      <div hidden aria-hidden="true">
-        <span id="backgroundTargetName"></span><span id="sampledColourChip"></span><span id="sampledColourText"></span>
-        <button id="pickBackgroundColour" type="button"></button><button id="autoRemoveBackground" type="button"></button><button id="removeSampledBackground" type="button"></button>
-        <input id="backgroundTolerance" type="range" value="48"><span id="backgroundToleranceValue"></span>
-      </div>
+        <div class="bg-rail-divider"></div>
+        <div class="bg-rail-section">
+          <span class="bg-rail-heading">VIEW</span>
+          <button type="button" class="bg-rail-tool active" data-bg-view="compare"><span class="bg-rail-icon">◫</span><b>Compare</b></button>
+          <button type="button" class="bg-rail-tool" data-bg-view="original"><span class="bg-rail-icon">◧</span><b>Original</b></button>
+          <button type="button" class="bg-rail-tool" data-bg-view="result"><span class="bg-rail-icon">◩</span><b>Cutout</b></button>
+        </div>
+        <div class="bg-rail-divider"></div>
+        <div class="bg-rail-section">
+          <span class="bg-rail-heading">MANUAL REFINE</span>
+          <button type="button" class="bg-rail-tool" id="bgBrushErase" title="Erase more background"><span class="bg-rail-icon">⌫</span><b>Erase</b></button>
+          <button type="button" class="bg-rail-tool" id="bgBrushRestore" title="Restore missing subject pixels"><span class="bg-rail-icon">＋</span><b>Restore</b></button>
+        </div>
+        <div class="bg-rail-divider"></div>
+        <div class="bg-rail-section bg-zoom-controls">
+          <span class="bg-rail-heading">CANVAS ZOOM</span>
+          <div class="bg-zoom-row">
+            <button type="button" id="bgZoomOut" aria-label="Zoom out">−</button>
+            <strong id="bgZoomLabel">100%</strong>
+            <button type="button" id="bgZoomIn" aria-label="Zoom in">＋</button>
+          </div>
+          <button type="button" class="bg-fit-button" id="bgFitCanvas">FIT TO SCREEN</button>
+        </div>
+        <div class="bg-rail-spacer"></div>
+        <div class="bg-privacy-note"><i></i><span>LOCAL PROCESSING<br>Images stay in this browser.</span></div>
+      </aside>
+
+      <main class="bg-center-workspace">
+        <div class="bg-canvas-toolbar">
+          <div class="bg-source-meta">
+            <strong id="bgCanvasFilename">Untitled image</strong>
+            <span id="backgroundOriginalSize">No source image</span>
+          </div>
+          <div class="bg-canvas-toolbar-actions">
+            <span class="bg-mode-indicator">AI CUTOUT</span>
+            <button type="button" id="retryBackgroundAI" class="bg-small-action">Re-run AI</button>
+          </div>
+        </div>
+
+        <div class="background-upload bg-upload-large" id="backgroundDropzone">
+          <div class="bg-upload-icon">↑</div>
+          <strong>Drop your image to remove its background</strong>
+          <span>Product photos, portraits, artwork and other images</span>
+          <button class="primary-button" id="bgMainUpload" type="button">Choose image</button>
+          <small>PNG · JPG · WEBP · up to 20 MB</small>
+          <div class="bg-upload-foot"><span>01 / SOURCE IMAGE</span><span>ON-DEVICE AI PROCESSING</span></div>
+        </div>
+
+        <div class="background-progress bg-processing-state" id="backgroundProgress" hidden>
+          <span class="progress-spinner"></span>
+          <div class="background-progress-copy">
+            <strong id="backgroundProgressTitle">Preparing AI remover…</strong>
+            <small id="backgroundProgressText">The AI model will download on first use and be cached by your browser.</small>
+            <div class="bg-progress-track"><i></i></div>
+            <button class="text-button" id="retryFailedBackground" type="button" hidden>Try again</button>
+          </div>
+        </div>
+
+        <div class="background-preview-grid bg-preview-stage" id="backgroundPreviewGrid" hidden>
+          <article class="background-preview-card bg-preview-card-original">
+            <div class="preview-card-head"><span class="bg-preview-heading"><i class="bg-preview-dot original"></i> ORIGINAL</span><span id="backgroundOriginalSizeLabel"></span></div>
+            <div class="background-preview bg-original-preview"><img id="backgroundOriginalPreview" alt="Original uploaded image"></div>
+            <div class="bg-preview-foot"><span>Source image</span><span id="bgOriginalDimensions">Original</span></div>
+          </article>
+          <article class="background-preview-card bg-preview-card-result">
+            <div class="preview-card-head"><span class="bg-preview-heading"><i class="bg-preview-dot result"></i> BACKGROUND REMOVED</span><span class="transparent-tag">TRANSPARENT / ALPHA</span></div>
+            <div class="background-preview checker-preview bg-preview-result"><div class="bg-result-image-wrap" id="bgResultImageWrap"><img id="backgroundResultPreview" alt="Background-removed transparent result"><canvas id="bgManualBrushOverlay" aria-label="Manual erase and restore brush surface" hidden></canvas></div></div>
+            <div class="bg-preview-foot"><span>Transparent cutout</span><span id="bgResultDimensions">PNG · Alpha</span></div>
+          </article>
+        </div>
+
+        <div class="bg-empty-hint" id="bgEmptyHint">
+          <span>ARTORA BACKGROUND REMOVER</span>
+          <strong>Make the subject the focus.</strong>
+          <small>Open an image to generate a transparent cutout, refine the edges, replace the background and export.</small>
+        </div>
+
+        <div class="bg-canvas-statusbar">
+          <span id="bgCanvasStatus">No image loaded</span>
+          <span>TRANSPARENT PREVIEW · PNG ALPHA</span>
+        </div>
+      </main>
+
+      <aside class="bg-right-dock" aria-label="Background remover controls">
+        <div class="bg-dock-heading"><span>PROPERTIES</span><span>AI STUDIO</span></div>
+
+        <div class="background-result-actions bg-control-stack">
+          <section class="bg-tab-panel" id="bgPanelRefine">
+            <div class="bg-panel-title"><span>SUBJECT REFINEMENT</span><b>01</b></div>
+            <p class="bg-panel-description">Fine-tune the AI cutout edge. Adjustments are applied to the transparent result.</p>
+            <label class="bg-control-label" for="edgeSoftness"><span>Edge softness</span><b id="edgeSoftnessValue">1</b></label>
+            <input id="edgeSoftness" type="range" min="0" max="8" value="1" step="1">
+            <div class="bg-range-labels"><span>Sharp</span><span>Soft</span></div>
+
+            <label class="bg-control-label" for="edgeExpand"><span>Expand / contract edge</span><b id="edgeExpandValue">0 px</b></label>
+            <input id="edgeExpand" type="range" min="-3" max="3" value="0" step="1">
+            <div class="bg-range-labels"><span>Contract</span><span>Expand</span></div>
+
+            <label class="bg-control-label" for="edgeContrast"><span>Edge contrast</span><b id="edgeContrastValue">0</b></label>
+            <input id="edgeContrast" type="range" min="-40" max="60" value="0" step="1">
+            <div class="bg-range-labels"><span>Softer</span><span>Sharper</span></div>
+
+            <div class="bg-panel-divider"></div>
+            <div class="bg-brush-settings">
+              <div class="bg-brush-heading"><strong>MANUAL EDGE BRUSH</strong><span id="bgBrushModeLabel">ERASE BACKGROUND</span></div>
+              <label class="bg-control-label" for="bgBrushSize"><span>Brush size</span><b id="bgBrushSizeValue">48 px</b></label>
+              <input id="bgBrushSize" type="range" min="8" max="160" value="48" step="1">
+              <div class="bg-range-labels"><span>Small detail</span><span>Large area</span></div>
+              <div class="bg-brush-actions"><button type="button" id="bgBrushUndo">Undo brush</button><button type="button" id="bgBrushReset">Reset brush</button></div>
+              <p class="bg-brush-help">Paint on the cutout: Erase removes unwanted background; Restore brings back missed subject detail.</p>
+            </div>
+            <div class="bg-panel-divider"></div>
+            <div class="bg-panel-actions">
+              <button type="button" id="resetEdgeControls">Reset refinement</button>
+              <button type="button" id="bgReprocessAI">Run AI again</button>
+            </div>
+            <div class="bg-quality-card"><i>✦</i><div><strong>AI subject isolation</strong><small>Automatic cutout with local edge refinement</small></div></div>
+          </section>
+
+          <section class="bg-tab-panel" id="bgPanelBackground" hidden>
+            <div class="bg-panel-title"><span>BACKGROUND REPLACEMENT</span><b>02</b></div>
+            <p class="bg-panel-description">Preview transparency or place the isolated subject over a solid colour or your own image.</p>
+            <label class="bg-control-label" for="previewBackground"><span>Preview background</span></label>
+            <select id="previewBackground" class="bg-select">
+              <option value="checker">Transparency checker</option>
+              <option value="dark">Studio dark</option>
+              <option value="light">Studio light</option>
+              <option value="green">Chroma green</option>
+              <option value="solid">Custom solid colour</option>
+              <option value="image">Image background</option>
+            </select>
+            <label class="bg-control-label" for="bgSolidColorPicker"><span>Solid colour</span></label>
+            <div class="bg-color-field"><input id="bgSolidColorPicker" type="color" value="#ffffff"><span id="bgSolidColorValue">#FFFFFF</span></div>
+            <input id="bgBackgroundImageFile" type="file" accept="image/*" hidden>
+            <button type="button" class="bg-wide-action" id="bgChooseBackgroundImage">＋ Add background image</button>
+            <button type="button" class="bg-wide-action subtle" id="bgClearBackgroundImage">Remove background image</button>
+            <div class="bg-background-swatches" id="bgBackgroundSwatches">
+              <button type="button" data-bg-color="#ffffff" title="White" style="--swatch:#fff"></button>
+              <button type="button" data-bg-color="#111111" title="Black" style="--swatch:#111"></button>
+              <button type="button" data-bg-color="#e8edf2" title="Light grey" style="--swatch:#e8edf2"></button>
+              <button type="button" data-bg-color="#1a4c73" title="Blue" style="--swatch:#1a4c73"></button>
+              <button type="button" data-bg-color="#14956b" title="Green" style="--swatch:#14956b"></button>
+              <button type="button" data-bg-color="#e6bd83" title="Warm" style="--swatch:#e6bd83"></button>
+            </div>
+            <div class="bg-panel-divider"></div>
+            <p class="bg-control-note">The transparent cutout stays unchanged. Background choices are used for previews and composite exports.</p>
+          </section>
+
+          <section class="bg-tab-panel" id="bgPanelExport" hidden>
+            <div class="bg-panel-title"><span>EXPORT SETTINGS</span><b>03</b></div>
+            <p class="bg-panel-description">Save the isolated subject with transparency or export a finished composite.</p>
+            <label class="bg-control-label" for="bgExportFormat"><span>File format</span></label>
+            <select id="bgExportFormat" class="bg-select">
+              <option value="png-transparent">PNG · Transparent</option>
+              <option value="png-composite">PNG · With background</option>
+              <option value="jpeg">JPEG · With background</option>
+            </select>
+            <label class="bg-control-label" for="bgExportQuality"><span>JPEG quality</span><b id="bgExportQualityValue">92%</b></label>
+            <input id="bgExportQuality" type="range" min="50" max="100" value="92">
+            <div class="bg-panel-divider"></div>
+            <button type="button" id="downloadBackgroundResult" class="bg-export-primary">↓ Download result</button>
+            <button type="button" id="downloadBackgroundComposite" class="bg-wide-action">↓ Download composite</button>
+            <button type="button" id="editBackgroundResult" class="bg-wide-action subtle">Open cutout in Artora</button>
+            <div class="bg-export-note"><span>✓</span> Transparent PNG keeps the alpha channel.</div>
+          </section>
+        </div>
+        <div class="bg-dock-footer"><span><i></i> PRIVATE / LOCAL PROCESSING</span><button type="button" id="bgResetWorkspace">RESET</button></div>
+      </aside>
+    </div>
+
+    <footer class="bg-studio-footer">
+      <div><i></i><span id="bgFooterMessage">Ready · Upload an image to begin</span></div>
+      <div><span>ARTORA AI IMAGE LAB</span><span class="bg-footer-separator">/</span><span>BACKGROUND REMOVER</span></div>
+    </footer>
+
+    <div hidden aria-hidden="true">
+      <span id="backgroundTargetName"></span><span id="sampledColourChip"></span><span id="sampledColourText"></span>
+      <button id="pickBackgroundColour" type="button"></button><button id="autoRemoveBackground" type="button"></button><button id="removeSampledBackground" type="button"></button>
+      <input id="backgroundTolerance" type="range" value="48"><span id="backgroundToleranceValue"></span>
     </div>
   </section>
 </div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261212-12-mono-studio"></script>
+<script src="artora.js?v=20261212-14-bg-remover-pro"></script>
 <script type="module" src="artora-ai.js?v=20261212-12-mono-studio"></script>
 </body>
 </html>
