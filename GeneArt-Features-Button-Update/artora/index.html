@@ -193,7 +193,7 @@
   <section class="modal-card background-modal" role="dialog" aria-modal="true" aria-labelledby="backgroundTitle">
     <header class="modal-header">
       <div><span class="eyebrow">ARTORA / AI IMAGE LAB</span><h2 id="backgroundTitle">Background Remover</h2>
-      <p>Upload a photo and Artora automatically creates a transparent cut-out. This lightweight AI model is tuned for people and portraits; complex product, animal or multi-object scenes may need Magic Wand refinements. The AI runs in your browser; its model downloads on first use and is cached for later edits.</p></div>
+      <p>Upload a photo and Artora automatically separates the main subject from the background, including people, products and animals. Complex scenes may need a little refinement. The general-use AI runs in your browser; its quantized model is about 46 MB on first use and is cached for later edits.</p></div>
       <button class="modal-close" type="button" data-close-modal="backgroundModal" aria-label="Close">×</button>
     </header>
     <div class="background-lab">
@@ -202,7 +202,7 @@
         <button class="primary-button" id="chooseBackgroundImage" type="button">Upload image</button>
         <small>PNG · JPG · WEBP · up to 20 MB</small>
       </div>
-      <div class="background-progress" id="backgroundProgress" hidden><span class="progress-spinner"></span><div><strong id="backgroundProgressTitle">Preparing AI remover…</strong><small id="backgroundProgressText">The model downloads only the first time.</small></div></div>
+      <div class="background-progress" id="backgroundProgress" hidden><span class="progress-spinner"></span><div><strong id="backgroundProgressTitle">Preparing AI remover…</strong><small id="backgroundProgressText">The 46 MB quantized model downloads only the first time.</small></div></div>
       <div class="background-preview-grid" id="backgroundPreviewGrid" hidden>
         <article class="background-preview-card"><div class="preview-card-head">ORIGINAL <span id="backgroundOriginalSize"></span></div><div class="background-preview"><img id="backgroundOriginalPreview" alt="Original uploaded image"></div></article>
         <article class="background-preview-card"><div class="preview-card-head">TRANSPARENT RESULT <span class="transparent-tag">PNG / ALPHA</span></div><div class="background-preview checker-preview"><img id="backgroundResultPreview" alt="Background-removed result"></div></article>
@@ -226,7 +226,7 @@
   </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261212-03-workspace-polish"></script>
-<script type="module" src="artora-ai.js?v=20261212-03-workspace-polish"></script>
+<script src="artora.js?v=20261212-05-general-ai"></script>
+<script type="module" src="artora-ai.js?v=20261212-05-general-ai"></script>
 </body>
 </html>
