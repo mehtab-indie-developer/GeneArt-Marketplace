@@ -3406,28 +3406,49 @@ function showFeatures() {
             <figcaption><strong>ConvertHub workspace</strong><span>10 conversion studios</span></figcaption>
           </figure>
         </div>` : item.id === 'artora' ? `
+        <div class="artora-preview-hero">
+          <div class="artora-preview-hero-copy">
+            <span class="artora-preview-eyebrow">ARTORA / FEATURE SCREENSHOTS</span>
+            <h4>Explore the Artora studio.</h4>
+            <p>See the main AI Background Remover first, followed by the image editor, creative tools, templates and creator studio.</p>
+          </div>
+          <div class="artora-preview-count"><strong>05</strong><span>FEATURE SCREENS</span></div>
+        </div>
+        <div class="artora-preview-actions">
+          <a class="artora-gold-cta artora-open-cta" href="artora/index.html" data-launch-artora>
+            <span class="artora-cta-icon" aria-hidden="true">↗</span>
+            <span class="artora-cta-copy"><strong>Open Artora Editor</strong><small>Launch the full editing workspace</small></span>
+            <span class="artora-cta-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="artora-gold-cta artora-download-cta" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/artora-source-download.zip" download="Artora-Source-Package.zip">
+            <span class="artora-cta-icon" aria-hidden="true">↓</span>
+            <span class="artora-cta-copy"><strong>Download Artora ZIP</strong><small>Editor source · templates · setup guide</small></span>
+            <span class="artora-cta-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
         <div class="feature-app-preview-grid feature-app-preview-grid-live feature-app-preview-grid-artora">
-          <figure class="feature-app-preview-shot feature-app-preview-shot-primary">
-            <img src="assets/features/screenshots/artora-workspace.svg" alt="Artora full-screen desktop image editor with tool rail, large canvas, History and Layers docks" loading="eager" decoding="async">
-            <figcaption><div><strong>01 / Full editor workspace</strong><span>Canvas · tool rail · History · Layers · colour wheel</span></div><a href="assets/features/screenshots/artora-workspace.svg" download="Artora-Editor-Workspace.svg">Download preview ↓</a></figcaption>
+          <figure class="feature-app-preview-shot feature-app-preview-shot-primary artora-background-hero">
+            <div class="artora-main-feature-label"><span>MAIN FEATURE</span><b>01 / AI BACKGROUND REMOVER</b></div>
+            <img src="assets/features/screenshots/artora-background-remover.svg?v=20261212-04-artora-gallery" alt="Artora professional AI Background Remover full workspace showing original image, transparent cutout, refinement and export controls" loading="eager" decoding="async">
+            <figcaption><div><strong>01 / AI Background Remover</strong><span>Automatic cutout · transparent checkerboard · edge controls · PNG export</span></div><a href="assets/features/screenshots/artora-background-remover.svg?v=20261212-04-artora-gallery" download="Artora-Background-Remover.svg">View / save screen ↓</a></figcaption>
           </figure>
           <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/artora-image-tools.svg" alt="Artora image tools including selection, brush, eraser, pencil, gradient, Magic Wand, fill, clone, recolour and crop" loading="lazy" decoding="async">
-            <figcaption><div><strong>02 / Image editing tools</strong><span>Selection · painting · pixel tools · crop · zoom</span></div><a href="assets/features/screenshots/artora-image-tools.svg" download="Artora-Image-Tools.svg">Download preview ↓</a></figcaption>
+            <img src="assets/features/screenshots/artora-workspace.svg" alt="Artora full-screen image editor workspace with tool rail, large canvas, History, Layers and colour wheel" loading="lazy" decoding="async">
+            <figcaption><div><strong>02 / Full editor workspace</strong><span>Canvas · tool rail · History · Layers · colour wheel</span></div><a href="assets/features/screenshots/artora-workspace.svg" download="Artora-Editor-Workspace.svg">View / save screen ↓</a></figcaption>
+          </figure>
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/artora-image-tools.svg" alt="Artora image editing tools including selection, brush, eraser, pencil, gradient, Magic Wand, fill, clone, recolour and crop" loading="lazy" decoding="async">
+            <figcaption><div><strong>03 / Image editing tools</strong><span>Selection · painting · pixel tools · crop · zoom</span></div><a href="assets/features/screenshots/artora-image-tools.svg" download="Artora-Image-Tools.svg">View / save screen ↓</a></figcaption>
           </figure>
           <figure class="feature-app-preview-shot">
             <img src="assets/features/screenshots/artora-template-library.svg" alt="Artora free template library for social, print, product, UI and YouTube designs" loading="lazy" decoding="async">
-            <figcaption><div><strong>03 / Free template library</strong><span>Social · print · product · UI/UX · YouTube</span></div><a href="assets/features/screenshots/artora-template-library.svg" download="Artora-Template-Library.svg">Download preview ↓</a></figcaption>
+            <figcaption><div><strong>04 / Free template library</strong><span>Social · print · product · UI/UX · YouTube</span></div><a href="assets/features/screenshots/artora-template-library.svg" download="Artora-Template-Library.svg">View / save screen ↓</a></figcaption>
           </figure>
           <figure class="feature-app-preview-shot">
             <img src="assets/features/screenshots/artora-creator-studio.svg" alt="Artora Signature Studio, creator badge library and typography controls" loading="lazy" decoding="async">
-            <figcaption><div><strong>04 / Creator design tools</strong><span>Signatures · creator badges · font controls</span></div><a href="assets/features/screenshots/artora-creator-studio.svg" download="Artora-Creator-Studio.svg">Download preview ↓</a></figcaption>
+            <figcaption><div><strong>05 / Creator design tools</strong><span>Signatures · creator badges · font controls</span></div><a href="assets/features/screenshots/artora-creator-studio.svg" download="Artora-Creator-Studio.svg">View / save screen ↓</a></figcaption>
           </figure>
-          <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/artora-background-remover.svg?v=20261212-03-background-remover-preview" alt="Artora background remover showing original image, transparent result and PNG download" loading="lazy" decoding="async">
-            <figcaption><div><strong>05 / Background Remover</strong><span>Upload · transparent preview · PNG export</span></div><a href="assets/features/screenshots/artora-background-remover.svg?v=20261212-03-background-remover-preview" download="Artora-Background-Remover.svg">Download preview ↓</a></figcaption>
-          </figure>
-        </div>` : item.id === 'vibeedit' ? `
+        </div>        </div>` : item.id === 'vibeedit' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
           <figure class="feature-app-preview-shot">
             <img src="assets/features/screenshots/vibeedit-workspace.svg" alt="VibeEdit video editor workspace with preview monitor, timeline and creator presets" loading="lazy" decoding="async">
@@ -3475,11 +3496,13 @@ function showFeatures() {
           <p>${escapeHTML(item.detail)}</p>
           <small>${item.id === 'artora' ? 'Artora is GeneArt’s full-screen image and creator-design workspace. Its editor interface includes Move, rectangular and elliptical selection, Lasso, Brush, Eraser, Pencil, Line, Ellipse, Gradient, Magic Wand, Fill, Colour Picker, Clone Stamp, Recolour, Crop, Text, Image Insert and Zoom tools. The workspace provides page tabs, Layers, History, colour controls, font family/size/weight/style settings, image-adjustment and effects menus, and PNG/JPEG/WebP export controls. Separate modes provide UI Design and YouTube thumbnail workspaces. Creator features include original starter templates, a UI component palette, drawn or typed Signature Studio, and a decorative Tick & Badge Library. The Background Remover workflow includes upload, original/result preview, edge-softness adjustment, transparent PNG download and Edit in Artora.' : item.id === 'vibeedit' ? 'VibeEdit is a free, offline-ready editing foundation with separate video, overlay, text and audio tracks; local media import; six built-in starter templates; landscape, portrait, square and 4:3 formats; crop/fit, scale and position controls; colour adjustments; a basic green-screen key; text titles; clip speed, fades, volume and mute; local project storage; and browser video export. The timeline does not impose a 30-minute cap. Long exports are rendered in real time and depend on device memory, codecs and browser file-writing support. Advanced keyframe animation, motion tracking, AI background removal, auto captions, professional colour grading, collaboration and guaranteed cross-device 4K export are not implemented yet.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
         </div>
+${item.id === 'artora' ? '' : `
         <div class="feature-app-actions">
           ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'artora' ? '<button class="feature-app-use" type="button" data-launch-artora>Open Editor <span aria-hidden="true">↗</span></button>' : item.id === 'vibeedit' ? '<a class="feature-app-use" href="vibeedit/index.html">Open VibeEdit <span aria-hidden="true">↗</span></a>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
           ${item.id === 'artora' ? '<a class="feature-app-download" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/artora-source-download.zip" download="Artora-Source-Package.zip">Download Source ZIP <span aria-hidden="true">↓</span></a>' : item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Download App <span aria-hidden="true">↓</span></button>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>'}
           <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'artora' ? 'Download the Artora source package with editor files, 15 SVG starter templates and preview artwork. Requires a local web server; this is not a Windows installer.' : item.id === 'vibeedit' ? 'Open the new single-clip editor template. Import your own video to try it.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
         </div>
+        `}
       </section>
     </section>`;
 
