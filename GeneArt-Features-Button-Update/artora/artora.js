@@ -1310,7 +1310,10 @@ drawLayer = function(layer) {
     (layer.type === 'rect' && layer.shapeStyle) ||
     (layer.type === 'path' && layer.pressureAware && layer.points && layer.points.length);
   if (!custom) {
+    ctx.save();
+    ctx.globalCompositeOperation = layer.blendMode || 'source-over';
     originalDrawLayerPro(layer);
+    ctx.restore();
     return;
   }
   ctx.save();
