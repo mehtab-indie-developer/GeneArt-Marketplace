@@ -2061,21 +2061,24 @@ function makeSelectionImage() {
   octx.globalCompositeOperation='source-over';
   return {canvas:out,x,y,w,h};
 }
-function copySelectionToLayer(cut) {
+async function copySelectionToLayer(cut) {
   const selection=makeSelectionImage();if(!selection)return;
   const src=selection.canvas.toDataURL('image/png');
+  const layer=selectedImageLayer();
+  let cutImage=null;
+  if(cut&&layer) {
+    try {
+      const image=await waitForImage(layer.src);
+      const temp=document.createElement('canvas');temp.width=image.naturalWidth;temp.height=image.naturalHeight;
+      const tctx=temp.getContext('2d');tctx.drawImage(image,0,0);
+      const mask=selectionMaskForImageLayer(layer,temp.width,temp.height);
+      tctx.globalCompositeOperation='destination-out';tctx.drawImage(mask,0,0);tctx.globalCompositeOperation='source-over';
+      cutImage=temp.toDataURL('image/png');
+    } catch(error) { say(error.message||'Could not cut the selected pixels.');return; }
+  }
   checkpoint(cut?'Cut selection to new layer':'Copy selection to new layer');
-  if(cut) {
-    const layer=selectedImageLayer();
-    if(layer) {
-      const old=layer.src,mask=selectionMaskForImageLayer(layer,layer.w>0?loadImage(layer.src).img.naturalWidth:1,layer.h>0?loadImage(layer.src).img.naturalHeight:1);
-      const image=loadImage(layer.src);
-      if(image.ready) {
-        const temp=document.createElement('canvas');temp.width=image.img.naturalWidth;temp.height=image.img.naturalHeight;
-        const tctx=temp.getContext('2d');tctx.drawImage(image.img,0,0);tctx.globalCompositeOperation='destination-out';tctx.drawImage(mask,0,0);
-        layer.src=temp.toDataURL('image/png');imageCache.delete(old);
-      }
-    }
+  if(cut&&layer&&cutImage) {
+    const old=layer.src;layer.src=cutImage;imageCache.delete(old);
   }
   const next=makeLayer('image',{name:cut?'Cut selection':'Copied selection',src,x:selection.x,y:selection.y,w:selection.w,h:selection.h});
   doc.layers.push(next);doc.selected=next.id;
