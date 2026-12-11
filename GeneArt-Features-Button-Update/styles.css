@@ -7735,6 +7735,27 @@ body.ga-preview-open{overflow:hidden}
 }
 
 
+
+/* Animated equalizer artwork for every individual Audio asset and related-sound tile. */
+.ga-audio-art-svg .ga-audio-equalizer-bar{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:gaAudioArtworkEqualizer var(--ga-audio-bar-speed,1.1s) ease-in-out var(--ga-audio-bar-delay,0s) infinite alternate;
+}
+@keyframes gaAudioArtworkEqualizer{
+  0%{transform:scaleY(.22);opacity:.32}
+  100%{transform:scaleY(1);opacity:.96}
+}
+.ga-related-grid .ga-related-card .mat-related-preview .ga-audio-art{
+  position:relative;inset:auto;width:100%;height:100%;
+}
+.ga-related-grid .ga-related-card .mat-related-preview .ga-audio-art-svg{
+  display:block;width:100%;height:100%;object-fit:cover;
+}
+@media(prefers-reduced-motion:reduce){
+  .ga-audio-art-svg .ga-audio-equalizer-bar{animation:none!important}
+}
+
 /* Audio: per-sound category illustrations plus explicit playback/fallback controls. */
 .ga-audio-art-svg{isolation:isolate}
 .audio-cover-backdrop-generated{
