@@ -13,6 +13,9 @@ try {
 env.allowLocalModels = false;
 env.useBrowserCache = true;
 if (env.backends && env.backends.onnx && env.backends.onnx.wasm) {
+  // Match the ONNX Runtime Web build pinned by Transformers.js 3.8.1.
+  env.backends.onnx.wasm.wasmPaths =
+    'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/';
   const threaded = !!window.crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined';
   env.backends.onnx.wasm.numThreads = threaded
     ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1))
