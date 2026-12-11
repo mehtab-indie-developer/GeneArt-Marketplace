@@ -1966,7 +1966,7 @@ function showFeatures() {
           <span>02 / INFORMATION</span>
           <h4>About ${escapeHTML(item.name)}</h4>
           <p>${escapeHTML(item.detail)}</p>
-          <small>${item.id === 'artora' ? 'Artora is GeneArt’s Photoshop-inspired image editor. This first build establishes its desktop workspace, canvas layout, professional tool rail, Layers and Properties panels, plus an original free template gallery. The actual editing engine, background remover, masks, filters and export tools will be connected in later development.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
+          <small>${item.id === 'artora' ? 'Artora is GeneArt’s Photoshop-inspired image and UI design workspace. This first build establishes its desktop editor shell, Image and UI Design modes, original free creative and UI/UX templates, plus a component palette for placing and editing interface elements. The full image-editing engine, advanced layer system, background remover, effects and production export will be developed in stages.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
         </div>
         <div class="feature-app-actions">
           ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'artora' ? '<button class="feature-app-use" type="button" data-launch-artora>Open Editor <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
