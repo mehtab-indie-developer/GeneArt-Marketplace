@@ -59,29 +59,6 @@
     <button class="tool-button" type="button" data-tool="recolor" title="Replace connected similar colours"><svg viewBox="0 0 24 24"><path d="M4 16c0-4 8-12 8-12s8 8 8 12a8 8 0 0 1-16 0zM8 17a4 4 0 0 0 4 3"/></svg><span>Recolor</span></button>
     <button class="tool-button" type="button" data-tool="zoom" title="Click to zoom in"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M10.5 7v7M7 10.5h7"/></svg><span>Zoom</span></button>
     <div class="toolbox-divider"></div>
-    <div class="tool-settings">
-      <label for="activeColor">Primary colour</label>
-      <input id="activeColor" type="color" value="#236fce" aria-label="Primary colour">
-      <label for="secondaryColor">Secondary colour</label>
-      <input id="secondaryColor" type="color" value="#ffffff" aria-label="Secondary colour">
-      <label for="toolTolerance">Magic tolerance <b id="toolToleranceValue">36</b></label>
-      <input id="toolTolerance" type="range" min="1" max="120" value="36">
-      <label for="shapeMode">Shape style</label>
-      <select id="shapeMode"><option value="fill">Filled</option><option value="stroke">Outline</option><option value="both">Fill + outline</option></select>
-      <label for="textFontFamily" id="textFontFamilyLabel">Text font</label>
-      <select id="textFontFamily">
-        <option value="Arial">Arial</option><option value="Inter">Inter</option>
-        <option value="Segoe UI">Segoe UI</option><option value="Helvetica">Helvetica</option>
-        <option value="Verdana">Verdana</option><option value="Tahoma">Tahoma</option>
-        <option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option>
-        <option value="Courier New">Courier New</option><option value="Trebuchet MS">Trebuchet MS</option>
-        <option value="Impact">Impact</option>
-      </select>
-      <label for="brushSize">Brush size <b id="brushSizeValue">8 px</b></label>
-      <input id="brushSize" type="range" min="1" max="120" value="8">
-      <label for="eraserSize">Eraser size <b id="eraserSizeValue">24 px</b></label>
-      <input id="eraserSize" type="range" min="1" max="240" value="24">
-    </div>
     <div class="toolbox-tip">Select a tool, then use it directly on the canvas.</div>
     <section class="color-wheel-dock" aria-label="Colour wheel">
       <div class="color-wheel-heading"><strong>Colours</strong><span>Primary / Secondary</span></div>
@@ -122,12 +99,65 @@
       <div class="menu-command-panel" id="menuCommandPanel" hidden></div>
       <div class="menu-shortcuts">Undo Ctrl+Z · Redo Ctrl+Y</div>
     </nav>
+    <div class="tool-options-toolbar" id="toolOptionsToolbar" role="toolbar" aria-label="Active tool options">
+      <div class="tool-options-identity">
+        <span class="tool-options-kicker">ACTIVE TOOL</span>
+        <strong id="activeToolName">Move / Select</strong>
+      </div>
+      <div class="tool-options-separator"></div>
+      <div class="tool-settings" id="toolSettings">
+        <div class="tool-setting-group" data-option-group="primary">
+          <label for="activeColor">Primary</label><input id="activeColor" type="color" value="#236fce" aria-label="Primary colour">
+        </div>
+        <div class="tool-setting-group" data-option-group="secondary">
+          <label for="secondaryColor">Secondary</label><input id="secondaryColor" type="color" value="#ffffff" aria-label="Secondary colour">
+        </div>
+        <div class="tool-setting-group" data-option-group="preset">
+          <label for="brushPreset">Brush preset</label>
+          <select id="brushPreset"><option value="hard">Hard round</option><option value="soft">Soft round</option><option value="marker">Marker</option></select>
+        </div>
+        <div class="tool-setting-group" data-option-group="brushSize">
+          <label for="brushSize">Size <b id="brushSizeValue">8 px</b></label><input id="brushSize" type="range" min="1" max="180" value="8">
+        </div>
+        <div class="tool-setting-group" data-option-group="eraserSize">
+          <label for="eraserSize">Eraser <b id="eraserSizeValue">24 px</b></label><input id="eraserSize" type="range" min="1" max="240" value="24">
+        </div>
+        <div class="tool-setting-group" data-option-group="opacity">
+          <label for="brushOpacity">Opacity <b id="brushOpacityValue">100%</b></label><input id="brushOpacity" type="range" min="5" max="100" value="100">
+        </div>
+        <div class="tool-setting-group" data-option-group="hardness">
+          <label for="brushHardness">Hardness <b id="brushHardnessValue">100%</b></label><input id="brushHardness" type="range" min="0" max="100" value="100">
+        </div>
+        <div class="tool-setting-group" data-option-group="tolerance">
+          <label for="toolTolerance">Tolerance <b id="toolToleranceValue">36</b></label><input id="toolTolerance" type="range" min="1" max="120" value="36">
+        </div>
+        <div class="tool-setting-group" data-option-group="shape">
+          <label for="shapeMode">Shape style</label><select id="shapeMode"><option value="fill">Filled</option><option value="stroke">Outline</option><option value="both">Fill + outline</option></select>
+        </div>
+        <div class="tool-setting-group" data-option-group="font">
+          <label for="textFontFamily" id="textFontFamilyLabel">Font</label>
+          <select id="textFontFamily">
+            <option value="Arial">Arial</option><option value="Inter">Inter</option>
+            <option value="Segoe UI">Segoe UI</option><option value="Helvetica">Helvetica</option>
+            <option value="Verdana">Verdana</option><option value="Tahoma">Tahoma</option>
+            <option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option>
+            <option value="Courier New">Courier New</option><option value="Trebuchet MS">Trebuchet MS</option>
+            <option value="Impact">Impact</option>
+          </select>
+        </div>
+      </div>
+      <span class="tool-options-spacer"></span>
+      <button type="button" class="toolbar-utility-button" id="toggleFullscreen" title="Enter full screen" aria-label="Enter full screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4"/></svg>
+        <span>Full screen</span>
+      </button>
+    </div>
     <div class="document-bar">
       <div class="document-name"><span class="document-status"></span><strong id="documentTitle">Untitled design</strong><span class="saved-label" id="savedState">Unsaved</span></div>
       <div class="canvas-actions">
         <button id="zoomOut" type="button" title="Zoom out">−</button><span id="zoomLabel">Fit</span><button id="zoomIn" type="button" title="Zoom in">＋</button>
         <span class="bar-divider"></span><button id="fitCanvas" type="button">Fit canvas</button>
-        <button id="clearSelection" type="button">Deselect</button><button id="toggleInspector" type="button" class="mobile-inspector-toggle">Panels</button>
+        <button id="clearSelection" type="button">Deselect</button><button id="toggleInspector" type="button" class="mobile-inspector-toggle">Panels</button><button id="toggleCanvasFocus" type="button" title="Hide panels for a larger canvas">Canvas focus</button>
       </div>
     </div>
     <div class="page-tabs" id="pageTabs" aria-label="Open pages">
