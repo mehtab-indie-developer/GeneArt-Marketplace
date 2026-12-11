@@ -141,7 +141,7 @@ const ASSETS = [
       alterations: 'Allow',
       attribution: 'Not required'
     },
-    vrmDownloadUrl: 'https://drive.google.com/uc?export=download&id=1i1Zb2HFF1EsbXpdF2BXkj-UFbcFOz45g',
+    vrmDownloadUrl: 'https://drive.usercontent.google.com/download?id=1i1Zb2HFF1EsbXpdF2BXkj-UFbcFOz45g&export=download&confirm=t',
     vrmDownloadName: 'VRM_Character_Demo.zip',
     subcategories: ['Avatars', 'VTuber'],
     tags: ['VRM', 'VRoid', 'avatar', 'VTuber', 'humanoid'],
