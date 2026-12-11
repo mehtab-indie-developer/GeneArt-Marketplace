@@ -182,6 +182,38 @@ const ASSETS = [
     downloads: []
   },
   {
+    id: 'pagepilot-web-tool',
+    name: 'PagePilot — Website Builder',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Web Tool',
+    price: 'Free',
+    image: 'assets/tools-demo/pagepilot-icon.svg',
+    subcategories: ['Web Tools'],
+    shortDescription: 'A fictional browser-based website builder sample for the GeneArt Web Tools collection.',
+    description: 'PagePilot is a fictional web-based website builder shown here to demonstrate how browser tools will appear in GeneArt. Its sample workspace includes page editing, reusable components and responsive preview controls. This is a visual listing demo, not a real online service.',
+    toolPreviewImages: [
+      'assets/tools-demo/pagepilot-workspace.svg',
+      'assets/tools-demo/pagepilot-components.svg',
+      'assets/tools-demo/pagepilot-responsive.svg'
+    ],
+    previewVideoUrl: '',
+    appVersion: 'Web demo · 1.0',
+    updatedDate: 'December 2026 · Demo',
+    format: 'Browser-based web application',
+    fileSize: 'No installation · sample',
+    compatibility: 'Modern desktop and mobile browsers · sample',
+    platforms: [{ name: 'Web Browser', icon: '◎' }, { name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Linux', icon: 'L' }, { name: 'Android', icon: 'A' }],
+    license: 'Demo listing · final license to be supplied',
+    systemRequirements: ['A modern web browser', 'Internet connection for online workspace features', 'Desktop or mobile device'],
+    features: ['Visual page layout editor', 'Reusable interface components', 'Responsive device preview', 'Browser-based workspace'],
+    installationSteps: ['Open the web tool from its verified official website.', 'Create or open a workspace.', 'Use the editor and preview controls in your browser.'],
+    tags: ['Web Tool', 'Website Builder', 'Browser App', 'Web Design', 'No Installation'],
+    featured: false,
+    date: '2026-12-11',
+    downloads: []
+  },
+  {
     id: 'indie-game-pack', name: 'Indie Game Starter Pack', category: 'Apps & Games', type: 'tool', price: 'Free',
     image: 'assets/previews/orbit-game.svg',
     description: 'A sample game-resource listing for testing discovery and detailed product information. A live entry should specify platform, system requirements, release version and verified download source.',
@@ -1771,7 +1803,7 @@ function renderMaterialSubcategoryFilters() {
       title: 'Browse tools by type',
       allLabel: 'All Tools',
       groupLabel: 'Filter tools by subcategory',
-      subcategories: ['Blender Add-ons', 'Plugins', 'SDKs & APIs', 'Scripts & Utilities', 'Developer Tools', 'Pipeline Tools', 'Game Engine Tools', 'Design & Workflow Tools']
+      subcategories: ['Blender Add-ons', 'Web Tools', 'Plugins', 'SDKs & APIs', 'Scripts & Utilities', 'Developer Tools', 'Pipeline Tools', 'Game Engine Tools', 'Design & Workflow Tools']
     }
   };
   const config = categoryConfig[state.category];
@@ -2050,6 +2082,7 @@ function openModal(content) {
   const panel = $('.modal-panel');
   if (!backdrop || !contentHost || !panel) return;
   lastFocusedElement = document.activeElement;
+  backdrop.classList.remove('ga-fullscreen-detail-open');
   panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel');
   contentHost.innerHTML = content;
   decorateGeneArtOpenDownloadActions(contentHost);
@@ -2107,6 +2140,7 @@ function closeModal() {
   geneArtToolGalleryTimer = null;
   const backdrop = $('#modalBackdrop');
   if (!backdrop) return;
+  backdrop.classList.remove('ga-fullscreen-detail-open');
   backdrop.hidden = true;
   backdrop.setAttribute('aria-hidden', 'true');
   $('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item => {
@@ -3456,6 +3490,8 @@ function showAppGameAsset(asset) {
   );
   const panel = $('.modal-panel');
   if (panel) panel.classList.add('ga-app-store-modal-panel');
+  const backdrop = $('#modalBackdrop');
+  if (backdrop) backdrop.classList.add('ga-fullscreen-detail-open');
   bindAssetOpeners($('#modalContent'));
 }
 
@@ -3591,6 +3627,8 @@ function showToolAsset(asset) {
   );
   const panel = $('.modal-panel');
   if (panel) panel.classList.add('ga-app-store-modal-panel');
+  const backdrop = $('#modalBackdrop');
+  if (backdrop) backdrop.classList.add('ga-fullscreen-detail-open');
   const root = $('#modalContent');
   bindAssetOpeners(root);
   const back = root && root.querySelector('[data-tool-back]');
