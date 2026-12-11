@@ -1570,6 +1570,8 @@ async function runBackgroundAI(file) {
       $('#backgroundProgressText').textContent = 'Processing in your browser. No Artora account or upload is required.';
     });
     backgroundBaseBlob = blob;
+    await initializeBackgroundManualMask(blob);
+    chooseBgBrush('erase');
     await showProcessedBackground();
     say('Background removed with '+(ai.lastModel||'AI')+'. Download the PNG or edit it in Artora.');
   } catch (error) {
@@ -1622,6 +1624,8 @@ function resetBackgroundLab() {
   if(backgroundReplacementUrl)URL.revokeObjectURL(backgroundReplacementUrl);
   backgroundReplacementUrl=null;backgroundReplacementFile=null;
   $('#bgBackgroundImageFile').value='';
+  backgroundManualMaskCanvas=null;backgroundInitialMaskData=null;backgroundBrushUndo=[];
+  const brushOverlay=$('#bgManualBrushOverlay');brushOverlay.hidden=true;brushOverlay.width=1;brushOverlay.height=1;
   $('#previewBackground').value='checker';
   $('#edgeSoftness').value='1';$('#edgeExpand').value='0';$('#edgeContrast').value='0';
   updateBackgroundPreviewStyle();
@@ -1678,6 +1682,12 @@ let backgroundReplacementFile=null;
 let backgroundReplacementUrl=null;
 let bgZoom=1;
 let bgRefineTimer=null;
+let backgroundManualMaskCanvas=null;
+let backgroundInitialMaskData=null;
+let backgroundBrushUndo=[];
+let bgBrushMode='erase';
+let bgBrushPointerActive=false;
+let bgBrushLastPoint=null;
 
 function selectBackgroundPanel(name){
   const allowed=['refine','background','export'];
@@ -1701,6 +1711,7 @@ function setBgZoom(value){
   bgZoom=Math.max(.5,Math.min(2.5,Math.round(value*100)/100));
   $('#bgZoomLabel').textContent=Math.round(bgZoom*100)+'%';
   $('.background-preview img').forEach(image=>image.style.transform='scale('+bgZoom+')');
+  const wrap=$('#bgResultImageWrap');if(wrap)wrap.style.transform='scale('+bgZoom+')';
 }
 $('#bgZoomOut').addEventListener('click',()=>setBgZoom(bgZoom-.1));
 $('#bgZoomIn').addEventListener('click',()=>setBgZoom(bgZoom+.1));
@@ -1832,6 +1843,135 @@ async function useCurrentCanvasImageForBackground(){
     runBackgroundAI(file);
   }catch(error){say(error.message||'Could not load the selected canvas image.');}
 }
+
+async function initializeBackgroundManualMask(blob){
+  const image=await imageFromBlob(blob);
+  const mask=document.createElement('canvas');
+  mask.width=image.naturalWidth;mask.height=image.naturalHeight;
+  const ctx=mask.getContext('2d',{willReadFrequently:true});
+  if(!ctx)throw new Error('Could not create the manual mask canvas.');
+  ctx.drawImage(image,0,0);
+  const pixels=ctx.getImageData(0,0,mask.width,mask.height);
+  for(let i=0;i<pixels.data.length;i+=4){
+    const alpha=pixels.data[i+3];
+    pixels.data[i]=255;pixels.data[i+1]=255;pixels.data[i+2]=255;pixels.data[i+3]=alpha;
+  }
+  ctx.putImageData(pixels,0,0);
+  backgroundManualMaskCanvas=mask;
+  backgroundInitialMaskData=ctx.getImageData(0,0,mask.width,mask.height);
+  backgroundBrushUndo=[];
+  const overlay=$('#bgManualBrushOverlay');
+  overlay.width=mask.width;overlay.height=mask.height;overlay.hidden=false;
+  overlay.getContext('2d').clearRect(0,0,overlay.width,overlay.height);
+}
+async function rebuildCutoutFromManualMask(){
+  if(!backgroundManualMaskCanvas||!backgroundSourceFile)return;
+  const source=await imageFromBlob(backgroundSourceFile);
+  const canvas=document.createElement('canvas');
+  canvas.width=source.naturalWidth;canvas.height=source.naturalHeight;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw new Error('Could not create the manual cutout canvas.');
+  ctx.drawImage(source,0,0);
+  ctx.globalCompositeOperation='destination-in';
+  ctx.drawImage(backgroundManualMaskCanvas,0,0,canvas.width,canvas.height);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('Could not apply the brush change.')),'image/png'));
+  backgroundBaseBlob=blob;
+  await showProcessedBackground();
+}
+function chooseBgBrush(mode){
+  bgBrushMode=mode==='restore'?'restore':'erase';
+  $('#bgBrushErase').classList.toggle('active',bgBrushMode==='erase');
+  $('#bgBrushRestore').classList.toggle('active',bgBrushMode==='restore');
+  $('#bgBrushModeLabel').textContent=bgBrushMode==='erase'?'ERASE BACKGROUND':'RESTORE SUBJECT';
+  $('#bgManualBrushOverlay').style.cursor=bgBrushMode==='erase'?'crosshair':'copy';
+}
+function bgBrushPoint(event){
+  const wrap=$('#bgResultImageWrap').getBoundingClientRect();
+  if(!wrap.width||!wrap.height||!backgroundManualMaskCanvas)return null;
+  const x=(event.clientX-wrap.left)/wrap.width*backgroundManualMaskCanvas.width;
+  const y=(event.clientY-wrap.top)/wrap.height*backgroundManualMaskCanvas.height;
+  if(x<0||y<0||x>backgroundManualMaskCanvas.width||y>backgroundManualMaskCanvas.height)return null;
+  return {x,y};
+}
+function paintBgBrushSegment(from,to){
+  const ctx=backgroundManualMaskCanvas.getContext('2d');
+  ctx.save();
+  ctx.globalCompositeOperation=bgBrushMode==='erase'?'destination-out':'source-over';
+  ctx.strokeStyle='#fff';ctx.fillStyle='#fff';
+  ctx.lineWidth=Number($('#bgBrushSize').value)||48;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  if(from&&to){
+    ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();
+  }else if(to){
+    ctx.beginPath();ctx.arc(to.x,to.y,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBgBrushCursor(event){
+  const overlay=$('#bgManualBrushOverlay');
+  if(overlay.hidden||!backgroundManualMaskCanvas)return;
+  const ctx=overlay.getContext('2d');
+  ctx.clearRect(0,0,overlay.width,overlay.height);
+  const point=bgBrushPoint(event);
+  if(!point)return;
+  ctx.save();ctx.beginPath();ctx.arc(point.x,point.y,(Number($('#bgBrushSize').value)||48)/2,0,Math.PI*2);
+  ctx.strokeStyle=bgBrushMode==='erase'?'#111':'#fff';ctx.lineWidth=2;ctx.stroke();
+  ctx.beginPath();ctx.arc(point.x,point.y,(Number($('#bgBrushSize').value)||48)/2+2,0,Math.PI*2);
+  ctx.strokeStyle=bgBrushMode==='erase'?'#fff':'#111';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+}
+function saveBgBrushUndo(){
+  if(!backgroundManualMaskCanvas)return;
+  const ctx=backgroundManualMaskCanvas.getContext('2d',{willReadFrequently:true});
+  backgroundBrushUndo.push(ctx.getImageData(0,0,backgroundManualMaskCanvas.width,backgroundManualMaskCanvas.height));
+  if(backgroundBrushUndo.length>12)backgroundBrushUndo.shift();
+}
+const bgBrushOverlay=$('#bgManualBrushOverlay');
+bgBrushOverlay.addEventListener('pointerdown',event=>{
+  if(!backgroundFinalBlob||!backgroundManualMaskCanvas)return;
+  const point=bgBrushPoint(event);if(!point)return;
+  event.preventDefault();
+  saveBgBrushUndo();
+  bgBrushPointerActive=true;bgBrushLastPoint=point;
+  bgBrushOverlay.setPointerCapture(event.pointerId);
+  paintBgBrushSegment(null,point);
+  drawBgBrushCursor(event);
+});
+bgBrushOverlay.addEventListener('pointermove',event=>{
+  if(bgBrushPointerActive&&backgroundManualMaskCanvas){
+    const point=bgBrushPoint(event);
+    if(point){paintBgBrushSegment(bgBrushLastPoint,point);bgBrushLastPoint=point;}
+  }else drawBgBrushCursor(event);
+});
+async function finishBgBrushStroke(){
+  if(!bgBrushPointerActive)return;
+  bgBrushPointerActive=false;bgBrushLastPoint=null;
+  $('#bgStatusText').textContent='APPLYING MANUAL EDGE BRUSH…';
+  try{await rebuildCutoutFromManualMask();say(bgBrushMode==='erase'?'Background erased from the cutout.':'Subject detail restored.');}
+  catch(error){say(error.message||'Could not apply the brush stroke.');}
+}
+bgBrushOverlay.addEventListener('pointerup',finishBgBrushStroke);
+bgBrushOverlay.addEventListener('pointercancel',finishBgBrushStroke);
+bgBrushOverlay.addEventListener('pointerleave',()=>{
+  if(!bgBrushPointerActive){const ctx=bgBrushOverlay.getContext('2d');ctx.clearRect(0,0,bgBrushOverlay.width,bgBrushOverlay.height);}
+});
+$('#bgBrushErase').addEventListener('click',()=>chooseBgBrush('erase'));
+$('#bgBrushRestore').addEventListener('click',()=>chooseBgBrush('restore'));
+$('#bgBrushSize').addEventListener('input',()=>$('#bgBrushSizeValue').textContent=$('#bgBrushSize').value+' px');
+$('#bgBrushUndo').addEventListener('click',async()=>{
+  if(!backgroundManualMaskCanvas||!backgroundBrushUndo.length){say('There is no brush stroke to undo.');return;}
+  const ctx=backgroundManualMaskCanvas.getContext('2d');
+  ctx.putImageData(backgroundBrushUndo.pop(),0,0);
+  try{await rebuildCutoutFromManualMask();say('Last manual brush stroke undone.');}
+  catch(error){say(error.message||'Could not undo the brush stroke.');}
+});
+$('#bgBrushReset').addEventListener('click',async()=>{
+  if(!backgroundManualMaskCanvas||!backgroundInitialMaskData){say('Remove a background before resetting the brush.');return;}
+  const ctx=backgroundManualMaskCanvas.getContext('2d');
+  ctx.putImageData(backgroundInitialMaskData,0,0);backgroundBrushUndo=[];
+  try{await rebuildCutoutFromManualMask();say('Manual edge brush reset to the AI result.');}
+  catch(error){say(error.message||'Could not reset the manual brush.');}
+});
+
 $('#bgUseCurrentLayer').addEventListener('click',useCurrentCanvasImageForBackground);
 $('#bgRailUseLayer').addEventListener('click',useCurrentCanvasImageForBackground);
 $('#bgRailOpen').addEventListener('click',()=>$('#backgroundFile').click());
