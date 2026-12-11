@@ -131,3 +131,6 @@
 @media(max-width:1100px){.action-tool-btn{padding:0 6px;font-size:8px}.mode-switcher button{padding:0 5px}.tick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.action-tool-btn{display:none}.mode-switcher button{padding:0 5px}.youtube-overlay{padding:6%}.youtube-headline{font-size:clamp(22px,5vw,42px)}}
 @media(max-width:580px){.tick-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}.tool-modal-header{padding:17px}.signature-draw-panel,.signature-type-panel{padding:14px 17px 18px}.tick-custom-row{padding:14px 14px 0}.signature-pad-wrap canvas{height:150px}.signature-overlay,.tick-overlay{padding:8px}}
+
+.signature-type-panel[hidden],.signature-draw-panel[hidden]{display:none!important}
+.youtube-overlay.show-safe .youtube-safe-area{opacity:.85}
