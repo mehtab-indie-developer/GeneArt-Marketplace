@@ -7,7 +7,7 @@
 <meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
 <title>Artora Studio — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg" type="image/svg+xml">
-<link rel="stylesheet" href="artora.css?v=20261212-01-paintnet-suite">
+<link rel="stylesheet" href="artora.css?v=20261212-02-workspace-start">
 </head>
 <body>
 <div class="app-shell">
@@ -19,7 +19,7 @@
     <button class="mode-button" data-mode="youtube" type="button"><span class="mode-dot"></span>YouTube</button>
   </div>
   <div class="top-actions">
-    <button class="top-button" id="newDocument" type="button" title="Start a new document">New</button>
+    <button class="top-button" id="newDocument" type="button" title="Create a new page">＋ New Page</button>
     <button class="top-button" id="openImage" type="button" title="Open an image from your computer">Open image</button>
     <button class="top-button" id="openProject" type="button" title="Open an Artora project backup">Open project</button>
     <button class="icon-action" id="undoAction" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 7 7v1"/></svg></button>
@@ -96,7 +96,34 @@
         <button id="clearSelection" type="button">Deselect</button><button id="toggleInspector" type="button" class="mobile-inspector-toggle">Panels</button>
       </div>
     </div>
+    <div class="page-tabs" id="pageTabs" aria-label="Open pages">
+      <div class="page-tab-list" id="pageTabList"></div>
+      <button class="page-add-button" id="addPageButton" type="button" title="Add a new page">＋</button>
+    </div>
     <section class="canvas-stage" id="canvasStage" aria-label="Canvas workspace">
+      <section class="start-screen" id="startScreen" aria-label="Start designing">
+        <div class="start-screen-header">
+          <span class="start-eyebrow">ARTORA STUDIO / IMAGE EDITOR</span>
+          <h1>What would you like to create?</h1>
+          <p>Open an image, start a new canvas, or continue with a design template.</p>
+        </div>
+        <div class="start-action-grid">
+          <button class="start-action-card primary-start-card" id="startUploadImage" type="button">
+            <span class="start-action-icon">↑</span><strong>Open an image</strong><small>Open PNG, JPG, WebP and more as a new page</small>
+          </button>
+          <button class="start-action-card" id="startNewPage" type="button">
+            <span class="start-action-icon">＋</span><strong>New page</strong><small>Create a blank canvas with custom dimensions</small>
+          </button>
+          <button class="start-action-card" id="startOpenProject" type="button">
+            <span class="start-action-icon">▧</span><strong>Open project</strong><small>Continue an Artora project backup</small>
+          </button>
+          <button class="start-action-card" id="startTemplates" type="button">
+            <span class="start-action-icon">▦</span><strong>Templates</strong><small>Start with a ready-made design layout</small>
+          </button>
+        </div>
+        <div class="start-dropzone" id="startDropzone"><span class="dropzone-line"></span><strong>Drag and drop an image anywhere here</strong><span>or click Open an image to browse your computer</span></div>
+        <div class="start-footer"><span><i class="start-ready-dot"></i> Ready to edit</span><span>Files open locally in your browser</span></div>
+      </section>
       <div class="canvas-wrap" id="canvasWrap"><canvas id="artboard" width="1200" height="800" aria-label="Artora editable design canvas"></canvas><div id="brushCursor" aria-hidden="true"></div><textarea id="textEditor" spellcheck="false" aria-label="Edit text on canvas" hidden></textarea></div>
       <div class="stage-hint" id="stageHint">Choose a tool or open an image to get started.</div>
     </section>
