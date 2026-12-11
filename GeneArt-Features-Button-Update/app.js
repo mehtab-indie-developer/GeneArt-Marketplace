@@ -108,16 +108,21 @@ const ASSETS = [
     category: 'VRoid / VRM',
     type: '3d',
     price: 'Free',
-    image: 'assets/previews/vrm-character.svg',
-    description: 'A sample humanoid avatar listing for the GeneArt VRoid / VRM library. The profile shows the information creators should provide: VRM version, file format, intended use, rig, expressions, supported tools, file size and license. Replace the temporary character preview and sample specifications with the final asset details before publishing.',
-    format: 'VRM 0.0 (.vrm)',
-    fileSize: 'Awaiting final .vrm file upload',
+    image: 'assets/VRM%20MODEL%201/vrm1.p.1.png',
+    vrmPreviewImages: [
+      'assets/VRM%20MODEL%201/vrm1.p.1.png',
+      'assets/VRM%20MODEL%201/vrm.1.p.2.png',
+      'assets/VRM%20MODEL%201/vrm.1.p.3.png'
+    ],
+    description: 'VRM 0.0 avatar preview with three image views. Review the model information and creator-provided Conditions of Use before downloading the ZIP archive.',
+    format: 'VRM 0.0 (.vrm) · ZIP archive',
+    fileSize: 'ZIP archive · Google Drive',
     compatibility: 'VRoid Studio · Blender (VRM add-on) · Unity (UniVRM) — verify exact versions',
     platforms: [{ name: 'VRoid Studio', icon: 'V' }, { name: 'Blender', icon: 'B' }, { name: 'Unity', icon: '◈' }],
-    license: 'Demo listing — replace with the verified asset license',
-    creatorName: 'Demo Creator',
+    license: 'See model-specific Conditions of Use',
+    creatorName: 'Not supplied',
     creatorOrigin: '',
-    vrmPreviewUrl: '',
+    
     vrmVersion: 'VRM 0.0',
     assetVersion: '1.0.0 · Demo',
     modelType: 'Humanoid avatar',
@@ -133,10 +138,11 @@ const ASSETS = [
       corporateUse: 'Allow',
       individualCommercialUse: 'Allow',
       redistribution: 'Allow',
-      alterations: 'Allow'
+      alterations: 'Allow',
+      attribution: 'Not required'
     },
-    vrmDownloadUrl: '',
-    vrmDownloadName: 'VRM_Character_Demo.vrm',
+    vrmDownloadUrl: 'https://drive.usercontent.google.com/download?id=1i1Zb2HFF1EsbXpdF2BXkj-UFbcFOz45g&export=download&confirm=t',
+    vrmDownloadName: 'VRM_Character_Demo.zip',
     subcategories: ['Avatars', 'VTuber'],
     tags: ['VRM', 'VRoid', 'avatar', 'VTuber', 'humanoid'],
     featured: false,
@@ -1236,19 +1242,20 @@ function showVRMAsset(asset) {
   const profile = [
     ['VRM VERSION', asset.vrmVersion || 'Not supplied'],
     ['ASSET VERSION', asset.assetVersion || 'Not supplied'],
-    ['FILE FORMAT', asset.format || 'VRM (.vrm)'],
+    ['FILE FORMAT', asset.format || 'VRM 0.0 (.vrm)'],
     ['MODEL TYPE', asset.modelType || 'Not supplied'],
     ['INTENDED USE', asset.modelUsage || 'Not supplied'],
     ['SOURCE TOOL', asset.sourceTool || 'Not supplied'],
     ['HUMANOID RIG', asset.rigType || 'Not supplied'],
     ['EXPRESSIONS', asset.expressions || 'Not supplied'],
     ['PHYSICS', asset.physics || 'Not supplied'],
-    ['FILE SIZE', asset.fileSize || 'Not supplied'],
+    ['FILE SIZE', asset.fileSize || 'ZIP archive'],
     ['COMPATIBILITY', asset.compatibility || 'Not supplied']
   ];
   const profileMarkup = profile.map(([label, value]) =>
     '<div class="ga-vrm-profile-card"><small>' + escapeHTML(label) + '</small><strong>' + escapeHTML(value) + '</strong></div>'
   ).join('');
+
   const conditionsOfUse = asset.conditionsOfUse || {};
   const conditionRows = [
     ['Avatar Use', 'avatarUse'],
@@ -1257,12 +1264,13 @@ function showVRMAsset(asset) {
     ['Corporate use', 'corporateUse'],
     ['Individual commercial use', 'individualCommercialUse'],
     ['Redistribution', 'redistribution'],
-    ['Alterations', 'alterations']
+    ['Alterations', 'alterations'],
+    ['Attribution', 'attribution']
   ];
   const conditionsMarkup = conditionRows.map(([label, key]) => {
     const value = String(conditionsOfUse[key] || 'Not specified');
     const normalized = value.toLowerCase();
-    const stateClass = normalized === 'allow' || normalized === 'allowed'
+    const stateClass = normalized === 'allow' || normalized === 'allowed' || normalized === 'not required'
       ? 'is-allowed'
       : normalized === 'disallow' || normalized === 'not allowed'
         ? 'is-disallowed'
@@ -1270,50 +1278,47 @@ function showVRMAsset(asset) {
     return '<div class="ga-vrm-condition-item"><span>' + escapeHTML(label) + '</span><strong class="ga-vrm-condition-value ' + stateClass + '">' + escapeHTML(value) + '</strong></div>';
   }).join('');
 
-  const previewUrl = String(asset.vrmPreviewUrl || '').trim();
-  const downloadUrl = String(asset.vrmDownloadUrl || previewUrl || '').trim();
+  const previewImages = (Array.isArray(asset.vrmPreviewImages) ? asset.vrmPreviewImages : []).filter(Boolean).slice(0, 3);
+  const downloadUrl = String(asset.vrmDownloadUrl || '').trim();
+  const firstImage = previewImages[0] || asset.image || '';
+  const slideMarkup = previewImages.map((src, index) =>
+    '<button class="ga-vrm-gallery-thumb' + (index === 0 ? ' is-active' : '') + '" type="button" data-vrm-thumb="' + index + '" aria-label="Show preview image ' + (index + 1) + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '">' +
+      '<img src="' + escapeHTML(src) + '" alt="" loading="lazy" decoding="async">' +
+      '<span>0' + (index + 1) + '</span>' +
+    '</button>'
+  ).join('');
 
   openModal(
-    '<div class="ga-vrm-detail-page">' +
+    '<div class="ga-vrm-detail-page ga-vrm-image-detail-page">' +
       '<header class="ga-vrm-header">' +
         '<a class="ga-vrm-back" href="./index.html#top" aria-label="Return to GeneArt home">← <span>BACK TO LIBRARY</span></a>' +
         '<div class="ga-vrm-title"><span>GENEART / AVATAR COLLECTION</span><h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><p>VRoid / VRM character asset</p></div>' +
-        '<div class="ga-vrm-header-actions"><span class="ga-vrm-version-chip">' + escapeHTML(asset.vrmVersion || 'VRM') + '</span><button class="ga-vrm-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
+        '<div class="ga-vrm-header-actions"><span class="ga-vrm-version-chip">' + escapeHTML(asset.vrmVersion || 'VRM 0.0') + '</span><button class="ga-vrm-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
       '</header>' +
       '<div class="ga-vrm-workspace">' +
         '<section class="ga-vrm-left-column">' +
-          '<div class="ga-vrm-stage-card">' +
-            '<div class="ga-vrm-stage-topline"><span><i></i> LIVE VRM VIEWPORT</span><span data-ga-vrm-status>WAITING FOR VRM FILE</span></div>' +
-            '<div class="ga-vrm-stage" data-ga-vrm-stage data-background="ice">' +
-              '<div class="ga-vrm-stage-grid" aria-hidden="true"></div><div class="ga-vrm-stage-glare" aria-hidden="true"></div>' +
-              '<canvas data-ga-vrm-canvas aria-label="Interactive VRM avatar preview"></canvas>' +
-              '<div class="ga-vrm-placeholder" data-ga-vrm-placeholder>' +
-                '<svg viewBox="0 0 240 300" role="img" aria-label="Abstract avatar silhouette placeholder"><defs><linearGradient id="gaVrmSilhouette" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#9fdcff"/><stop offset="1" stop-color="#398fe0"/></linearGradient></defs><circle cx="120" cy="72" r="39" fill="url(#gaVrmSilhouette)" opacity=".92"/><path d="M48 268c3-69 28-112 72-112s69 43 72 112" fill="url(#gaVrmSilhouette)" opacity=".72"/><path d="M77 171 120 194l43-23M120 194v74" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".86"/></svg>' +
-                '<strong>YOUR VRM CHARACTER GOES HERE</strong><span>Upload a real .vrm file to activate the live preview.</span><small>VRM 0.0 · HUMANOID AVATAR</small>' +
-              '</div>' +
-              '<div class="ga-vrm-corner ga-vrm-corner-tl"></div><div class="ga-vrm-corner ga-vrm-corner-tr"></div><div class="ga-vrm-corner ga-vrm-corner-bl"></div><div class="ga-vrm-corner ga-vrm-corner-br"></div>' +
-              '<div class="ga-vrm-stage-bottom"><span>DRAG TO ORBIT</span><span>SCROLL TO ZOOM</span><span>GENEART AVATAR ENGINE</span></div>' +
+          '<div class="ga-vrm-gallery-card">' +
+            '<div class="ga-vrm-gallery-topline"><span><i></i> MODEL IMAGE GALLERY</span><span data-vrm-slide-count>01 / ' + String(previewImages.length).padStart(2, '0') + '</span></div>' +
+            '<div class="ga-vrm-gallery-main">' +
+              '<img data-vrm-slide-image src="' + escapeHTML(firstImage) + '" alt="' + escapeHTML(asset.name) + ' preview 1" decoding="async">' +
+              '<div class="ga-vrm-gallery-shine" aria-hidden="true"></div>' +
+              '<span class="ga-vrm-gallery-index">GENEART / VRM</span>' +
+              '<button type="button" class="ga-vrm-gallery-arrow ga-vrm-gallery-prev" data-vrm-slide-step="-1" aria-label="Previous image">‹</button>' +
+              '<button type="button" class="ga-vrm-gallery-arrow ga-vrm-gallery-next" data-vrm-slide-step="1" aria-label="Next image">›</button>' +
             '</div>' +
-            '<div class="ga-vrm-view-controls">' +
-              '<button type="button" class="is-active" data-ga-vrm-action="rotate" aria-pressed="true">↻ Auto rotate</button>' +
-              '<button type="button" data-ga-vrm-action="zoom-in">＋ Zoom in</button>' +
-              '<button type="button" data-ga-vrm-action="zoom-out">− Zoom out</button>' +
-              '<button type="button" data-ga-vrm-action="reset">⌖ Reset view</button>' +
-              '<button type="button" data-ga-vrm-action="fullscreen">⛶ Fullscreen</button>' +
-            '</div>' +
-            '<div class="ga-vrm-stage-foot"><span>LIGHT ENVIRONMENT</span><button type="button" class="is-active" data-ga-vrm-background="ice">ICE</button><button type="button" data-ga-vrm-background="white">WHITE</button><button type="button" data-ga-vrm-background="blue">BLUE</button></div>' +
-            '<div class="ga-vrm-load-progress" data-ga-vrm-progress hidden><span></span></div>' +
+            '<div class="ga-vrm-gallery-bottom"><span>MODEL PREVIEW</span><span>IMAGE <b data-vrm-slide-current>01</b> / ' + String(previewImages.length).padStart(2, '0') + '</span></div>' +
+            '<div class="ga-vrm-gallery-thumbs">' + slideMarkup + '</div>' +
           '</div>' +
         '</section>' +
         '<aside class="ga-vrm-right-column">' +
           '<section class="ga-vrm-panel ga-vrm-overview"><span class="ga-vrm-eyebrow">AVATAR OVERVIEW</span><h3>' + escapeHTML(asset.name) + '</h3><p>' + escapeHTML(asset.description || 'VRoid / VRM character listing.') + '</p></section>' +
           '<section class="ga-vrm-panel"><div class="ga-vrm-section-head"><span>01 / MODEL INFORMATION</span><small>TECHNICAL PROFILE</small></div><div class="ga-vrm-profile-grid">' + profileMarkup + '</div><div class="ga-vrm-attribution"><div><small>CREATOR</small><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div><div><small>LICENSE</small><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong></div><div><small>CREATION ORIGIN</small>' + creatorOriginBadgeMarkup(asset) + '</div><button type="button" class="ga-vrm-copy" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '">COPY ATTRIBUTION</button></div></section>' +
-          '<section class="ga-vrm-panel"><div class="ga-vrm-section-head"><span>02 / CONDITIONS OF USE</span><small>THIS MODEL ONLY</small></div><div class="ga-vrm-conditions-grid">' + conditionsMarkup + '</div><p class="ga-vrm-conditions-note">Permissions are displayed separately for each model and should match its creator-provided terms.</p></section>' +
-          '<section class="ga-vrm-panel ga-vrm-download-panel"><div class="ga-vrm-section-head"><span>03 / GET THIS AVATAR</span><small>DIRECT FILE</small></div><p>Download the original VRM character file.</p><button class="ga-vrm-download" type="button" data-vrm-download ' + (downloadUrl ? '' : 'disabled') + '>↓ DOWNLOAD .VRM</button><small class="ga-vrm-download-note">' + (downloadUrl ? 'Original VRM file' : 'Waiting for the real .vrm file to be added.') + '</small></section>' +
+          '<section class="ga-vrm-panel"><div class="ga-vrm-section-head"><span>02 / CONDITIONS OF USE</span><small>THIS MODEL ONLY</small></div><div class="ga-vrm-conditions-grid">' + conditionsMarkup + '</div><p class="ga-vrm-conditions-note">These values are shown as provided for this model.</p></section>' +
+          '<section class="ga-vrm-panel ga-vrm-download-panel"><div class="ga-vrm-section-head"><span>03 / GET THIS AVATAR</span><small>ZIP ARCHIVE</small></div><p>Download the original VRM ZIP archive.</p><button class="ga-vrm-download" type="button" data-vrm-download ' + (downloadUrl ? '' : 'disabled') + '>↓ DOWNLOAD VRM ZIP</button><small class="ga-vrm-download-note">' + (downloadUrl ? 'Direct Google Drive download · ZIP archive' : 'Download file not supplied.') + '</small></section>' +
         '</aside>' +
       '</div>' +
       relatedItemsMarkup(asset) +
-      '<footer class="ga-vrm-footer"><span>GENEART / VRM LIBRARY</span><span>VIEW · INSPECT · DOWNLOAD</span></footer>' +
+      '<footer class="ga-vrm-footer"><span>GENEART / VRM LIBRARY</span><span>PREVIEW · CONDITIONS · DOWNLOAD</span></footer>' +
     '</div>'
   );
 
@@ -1323,86 +1328,62 @@ function showVRMAsset(asset) {
 
   const page = $('.ga-vrm-detail-page');
   if (!page) return;
+
+  let currentSlide = 0;
+  const image = page.querySelector('[data-vrm-slide-image]');
+  const count = page.querySelector('[data-vrm-slide-count]');
+  const currentLabel = page.querySelector('[data-vrm-slide-current]');
+  const thumbs = Array.from(page.querySelectorAll('[data-vrm-thumb]'));
+
+  function showSlide(index) {
+    if (!previewImages.length || !image) return;
+    currentSlide = (index + previewImages.length) % previewImages.length;
+    image.src = previewImages[currentSlide];
+    image.alt = asset.name + ' preview ' + (currentSlide + 1);
+    if (count) count.textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(previewImages.length).padStart(2, '0');
+    if (currentLabel) currentLabel.textContent = String(currentSlide + 1).padStart(2, '0');
+    thumbs.forEach((thumb, thumbIndex) => {
+      const active = thumbIndex === currentSlide;
+      thumb.classList.toggle('is-active', active);
+      thumb.setAttribute('aria-pressed', String(active));
+    });
+  }
+
   page.addEventListener('click', event => {
+    const thumb = event.target.closest('[data-vrm-thumb]');
+    if (thumb) {
+      showSlide(Number(thumb.dataset.vrmThumb) || 0);
+      return;
+    }
+    const step = event.target.closest('[data-vrm-slide-step]');
+    if (step) {
+      showSlide(currentSlide + Number(step.dataset.vrmSlideStep || 0));
+      return;
+    }
     const downloadButton = event.target.closest('[data-vrm-download]');
     if (downloadButton) {
       const url = safeDownloadURL(downloadUrl);
       if (!url) return;
       const link = document.createElement('a');
       link.href = url;
-      link.download = asset.vrmDownloadName || (asset.name.replace(/[^a-z0-9_-]+/gi, '_') + '.vrm');
+      link.download = asset.vrmDownloadName || (asset.name.replace(/[^a-z0-9_-]+/gi, '_') + '.zip');
+      link.rel = 'noopener';
       link.style.display = 'none';
       document.body.appendChild(link);
       link.click();
       link.remove();
-      showGeneArtDownloadAnimation(asset.name, 'VRM');
-      return;
-    }
-
-    const actionButton = event.target.closest('[data-ga-vrm-action]');
-    if (actionButton) {
-      const viewer = page.__geneArtVRMViewer;
-      if (!viewer) return;
-      const action = actionButton.dataset.gaVrmAction;
-      if (action === 'rotate') {
-        viewer.controls.autoRotate = !viewer.controls.autoRotate;
-        actionButton.classList.toggle('is-active', viewer.controls.autoRotate);
-        actionButton.setAttribute('aria-pressed', String(viewer.controls.autoRotate));
-      } else if (action === 'zoom-in') {
-        viewer.camera.position.sub(viewer.controls.target).multiplyScalar(0.82).add(viewer.controls.target);
-      } else if (action === 'zoom-out') {
-        viewer.camera.position.sub(viewer.controls.target).multiplyScalar(1.22).add(viewer.controls.target);
-      } else if (action === 'reset') {
-        viewer.camera.position.copy(viewer.homePosition);
-        viewer.controls.target.copy(viewer.homeTarget);
-        viewer.controls.update();
-      } else if (action === 'fullscreen') {
-        const stage = page.querySelector('[data-ga-vrm-stage]');
-        if (document.fullscreenElement) document.exitFullscreen?.();
-        else if (stage && stage.requestFullscreen) stage.requestFullscreen().catch(() => showToast('Fullscreen is not available in this browser.'));
-      }
-      return;
-    }
-
-    const backgroundButton = event.target.closest('[data-ga-vrm-background]');
-    if (backgroundButton) {
-      const viewer = page.__geneArtVRMViewer;
-      const mode = backgroundButton.dataset.gaVrmBackground;
-      const colors = { ice: 0xeaf6ff, white: 0xfafdff, blue: 0xd9edff };
-      page.querySelectorAll('[data-ga-vrm-background]').forEach(button => {
-        const active = button === backgroundButton;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-      const stage = page.querySelector('[data-ga-vrm-stage]');
-      if (stage) stage.dataset.background = mode;
-      if (viewer) {
-        viewer.scene.background = new viewer.THREE.Color(colors[mode] || colors.ice);
-        viewer.renderer.setClearColor(colors[mode] || colors.ice, 1);
-      }
-      return;
-    }
-
-    const playbackButton = event.target.closest('[data-ga-vrm-playback]');
-    if (playbackButton) {
-      const viewer = page.__geneArtVRMViewer;
-      if (!viewer || !viewer.mixer) return;
-      viewer.playing = !viewer.playing;
-      viewer.mixer.timeScale = viewer.playing ? 1 : 0;
-      playbackButton.textContent = viewer.playing ? 'Ⅱ PAUSE ANIMATION' : '▶ PLAY ANIMATION';
-      playbackButton.setAttribute('aria-pressed', String(viewer.playing));
+      showGeneArtDownloadAnimation(asset.name, 'VRM ZIP');
     }
   });
 
-  if (previewUrl) {
-    initVRMPreview(asset);
-  } else {
-    const status = $('[data-ga-vrm-status]', page);
-    const placeholder = $('[data-ga-vrm-placeholder]', page);
-    const progress = $('[data-ga-vrm-progress]', page);
-    if (status) status.textContent = 'WAITING FOR VRM FILE';
-    if (placeholder) placeholder.classList.add('is-visible');
-    if (progress) progress.hidden = true;
+  if (previewImages.length > 1) {
+    const slideshowTimer = window.setInterval(() => {
+      if (!page.isConnected) {
+        window.clearInterval(slideshowTimer);
+        return;
+      }
+      if (!page.matches(':hover') && !page.contains(document.activeElement)) showSlide(currentSlide + 1);
+    }, 4800);
   }
 }
 
