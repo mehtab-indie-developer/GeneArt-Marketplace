@@ -243,7 +243,7 @@ function syncMedia(t,play){
    if(Math.abs((a.el.currentTime||0)-expected)>.45){try{a.el.currentTime=clamp(expected,0,Math.max(0,(a.duration||expected+.1)-.03));}catch(_){}}
    a.el.playbackRate=clamp(c.speed||1,.25,3);
    if(a.gainNode)a.gainNode.gain.value=c.muted?0:clamp(c.volume??1,0,2)*(Number($('#masterVolume').value)/100);
-   else a.el.volume=c.muted?0:clamp(c.volume??1,0,1);
+   else a.el.volume=c.muted?0:clamp(c.volume??1,0,1)*(Number($('#masterVolume').value)/100);
    if(play&&a.el.paused)a.el.play().catch(()=>{});
    if(!play&&!a.el.paused)a.el.pause();
   }else if(!a.el.paused)a.el.pause();
@@ -353,7 +353,7 @@ async function exportVideo(){
  const exportLevel=Number($('#exportQuality').value)||720;
  if(exportLevel===2160&&window.matchMedia('(max-width: 700px)').matches&&!confirm('4K export is very demanding on mobile devices. Continue anyway?')){if(writer)await writer.abort();return;}
  setCanvasSize(exportLevel);
- if(state.audioContext){state.audioDestination=state.audioContext.createMediaStreamDestination();state.masterGain.connect(state.audioDestination);}
+ if(state.audioContext){if(state.audioDestination){try{state.masterGain.disconnect(state.audioDestination);}catch(_){}}state.audioDestination=state.audioContext.createMediaStreamDestination();state.masterGain.connect(state.audioDestination);}
  const fps=clamp(state.fps,24,60),stream=canvas.captureStream(fps);
  if(state.audioDestination)state.audioDestination.stream.getAudioTracks().forEach(track=>stream.addTrack(track));
  const bitrates={720:1800000,1080:3600000,2160:12000000};let recorder;try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrates[exportLevel]||1800000,audioBitsPerSecond:160000});}catch(e){recorder=new MediaRecorder(stream);}
@@ -391,12 +391,14 @@ function registerPWA(){
  if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(()=>{$('#storageStatus').textContent='OFFLINE APP CACHED';}).catch(()=>{$('#storageStatus').textContent='OFFLINE CACHE NOT AVAILABLE';});
 }
 function mobilePanels(){
- $$('.mobile-tab').forEach(b=>b.addEventListener('click',()=>{
-  $$('.mobile-tab').forEach(x=>x.classList.toggle('active',x===b));
+ const activate=b=>{
+  $('.mobile-tab').forEach(x=>x.classList.toggle('active',x===b));
   const target=b.dataset.mobilePanel;
   ['mediaPanel','timelinePanel','inspectorPanel'].forEach(id=>$('#'+id).classList.toggle('mobile-hidden',id!==target));
   if(target==='timelinePanel')$('#timelinePanel').scrollIntoView({block:'nearest'});
- }));
+ };
+ $('.mobile-tab').forEach(b=>b.addEventListener('click',()=>activate(b)));
+ if(window.matchMedia('(max-width: 620px)').matches){const initial=$('.mobile-tab.active')||$('.mobile-tab');if(initial)activate(initial);}
 }
 function init(){
  $('#editorApp').hidden=true;
