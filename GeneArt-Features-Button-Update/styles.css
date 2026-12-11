@@ -7336,3 +7336,28 @@ body.ga-preview-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .ga-asset-gallery-thumb,.ga-asset-main-preview>img[data-ga-preview-main],.ga-asset-lightbox-stage img{transition:none}
 }
+
+
+/* Asset detail enhancements: accessible navigation, shortcuts and quick-copy */
+.ga-asset-preview-stepper{position:absolute;z-index:7;inset:50% 10px auto;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+.ga-asset-preview-stepper button,.ga-lightbox-step{display:grid;place-items:center;width:38px;height:42px;border:1px solid #cbd3de;border-radius:9px;background:rgba(255,255,255,.94);color:#263342;font-size:27px;line-height:1;box-shadow:0 4px 16px rgba(30,42,58,.12);cursor:pointer;pointer-events:auto;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.ga-asset-preview-stepper button:hover,.ga-lightbox-step:hover{transform:scale(1.06);border-color:#dc5269;background:#fff0f3;color:#a9233c}
+.ga-asset-preview-stepper button:focus-visible,.ga-lightbox-step:focus-visible,.ga-asset-copy-details:focus-visible{outline:3px solid #e34c66;outline-offset:2px}
+.ga-asset-copy-details{min-height:36px;padding:8px 11px;border:1px solid #d4dbe4;border-radius:7px;background:#f5f7fa;color:#394555;font-size:9px;font-weight:850;letter-spacing:.05em;cursor:pointer;transition:background .16s,border-color .16s}
+.ga-asset-copy-details:hover,.ga-asset-copy-details.is-copied{border-color:#9bcbb0;background:#edfaf2;color:#226d42}
+.asset-detail-page .ga-asset-id-value{font-family:Consolas,monospace;font-size:10px;letter-spacing:0}
+.ga-asset-lightbox-stage{position:relative}
+.ga-lightbox-step{position:absolute;z-index:3;top:50%;width:44px;height:52px;transform:translateY(-50%);font-size:32px}
+.ga-lightbox-step:hover{transform:translateY(-50%) scale(1.06)}
+.ga-lightbox-step-prev{left:12px}
+.ga-lightbox-step-next{right:12px}
+.ga-asset-lightbox-stage img{max-width:calc(100% - 92px)}
+@media(max-width:600px){
+ .ga-asset-preview-stepper{inset:50% 6px auto}
+ .ga-asset-preview-stepper button{width:31px;height:36px;font-size:23px}
+ .ga-asset-copy-details{min-height:34px;padding:7px 9px}
+ .ga-lightbox-step{width:32px;height:40px;font-size:25px}
+ .ga-lightbox-step-prev{left:5px}
+ .ga-lightbox-step-next{right:5px}
+ .ga-asset-lightbox-stage img{max-width:calc(100% - 64px)}
+}
