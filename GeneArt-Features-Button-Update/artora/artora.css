@@ -244,3 +244,99 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .tool-settings label{line-height:1.2}
  .background-modal .modal-header p{font-size:9px}
 }
+
+
+/* Paint.NET-inspired studio menus, extended tool rack, dock panels and AI lab */
+.editor{grid-template-rows:32px 44px minmax(0,1fr) 28px}
+.studio-menu-bar{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:#19232d;border-bottom:1px solid #303d49}
+.studio-menu-buttons{height:100%;display:flex;align-items:stretch;gap:3px}
+.studio-menu-buttons button{min-width:58px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:#aebdca;font-size:9px;font-weight:650}
+.studio-menu-buttons button:hover,.studio-menu-buttons button.active{background:#263847;color:#f1f7fc}
+.menu-shortcuts{color:#718496;font:8px ui-monospace,Consolas,monospace}
+.menu-command-panel{position:absolute;top:31px;left:8px;z-index:30;width:min(650px,calc(100vw - 110px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:10px;border:1px solid #405365;border-radius:7px;background:#1b2732;box-shadow:0 16px 45px #000b}
+.menu-command-panel[hidden]{display:none}
+.menu-command-panel button{min-height:31px;padding:5px 8px;border:1px solid #344554;border-radius:4px;background:#202e3b;color:#d8e4ee;text-align:left;font-size:9px}
+.menu-command-panel button:hover{border-color:#4a9bd7;background:#25425a;color:white}
+.menu-command-panel .menu-group-title{grid-column:1/-1;margin:4px 0 2px;color:#79b8e5;font:8px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.export-format{width:62px;height:29px;border:1px solid #3a4b5a;border-radius:5px;background:#1b2732;color:#cbd9e5;padding:0 5px;font-size:9px}
+.toolbox{gap:3px}
+.tool-button{min-height:47px;width:60px;gap:3px}
+.tool-button svg{width:18px;height:18px}
+.tool-button span{font-size:8px}
+.tool-settings select{height:25px;width:100%;border:1px solid #3b4c5a;border-radius:4px;background:#1b2732;color:#dce7ef;padding:0 5px;font-size:9px}
+.tool-settings input[type=color]{height:23px}
+.inspector-tabs{gap:0;padding:0 3px}
+.inspector-tab{font-size:8px;padding:0 3px}
+.inspector-tab span{padding:1px 4px;margin-left:2px}
+.history-list{display:flex;flex-direction:column;gap:5px}
+.history-entry{display:flex;align-items:center;gap:8px;width:100%;min-height:34px;padding:5px 8px;border:1px solid #303f4d;border-radius:5px;background:#1c2731;color:#cbd8e3;text-align:left;font-size:9px}
+.history-entry:hover,.history-entry.current{border-color:#438fc3;background:#213b50}
+.history-entry small{margin-left:auto;color:#8397a9;font-size:8px}
+.history-index{display:grid;place-items:center;width:18px;height:18px;flex:0 0 auto;border-radius:4px;background:#304252;color:#d4e1ec;font:8px ui-monospace,Consolas,monospace}
+.color-swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.color-swatch{height:34px;border:1px solid #617282;border-radius:5px;cursor:pointer}
+.color-swatch:hover{outline:2px solid #70b7e7;outline-offset:2px}
+.color-panel-row{display:flex;align-items:center;gap:8px;margin:9px 0;color:#9dafbf;font-size:9px}
+.color-panel-row input{height:28px;width:45px;border:1px solid #42515f;background:#101820;padding:2px}
+.layer-blend-select{width:100%;height:28px;margin:6px 0 10px;border:1px solid #354351;border-radius:4px;background:#111820;color:#d9e4ed;font-size:9px}
+.background-modal{width:min(980px,100%)}
+.background-lab{padding:18px 20px 15px}
+.background-upload{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px dashed #527087;border-radius:9px;background:linear-gradient(135deg,#1c2d3a,#17232e);color:#dce9f3;text-align:center}
+.background-upload.dragover{border-color:#66b8f3;background:#203f57;box-shadow:inset 0 0 0 2px #4b9ed344}
+.upload-symbol{display:grid;place-items:center;width:43px;height:43px;border:1px solid #4c7693;border-radius:12px;background:#21445e;color:#b8e1ff;font-size:24px}
+.background-upload strong{font-size:14px}
+.background-upload span,.background-upload small{color:#8fa4b6;font-size:9px}
+.background-upload .primary-button{margin:4px 0}
+.background-progress{display:flex;align-items:center;gap:13px;margin-top:14px;padding:16px;border:1px solid #3a4c5c;border-radius:7px;background:#14202a}
+.background-progress[hidden],.background-preview-grid[hidden],.background-result-actions[hidden]{display:none}
+.background-progress strong,.background-progress small{display:block}
+.background-progress strong{color:#e2edf6;font-size:10px}
+.background-progress small{margin-top:4px;color:#8ea4b7;font-size:9px}
+.progress-spinner{width:26px;height:26px;flex:0 0 auto;border:2px solid #344958;border-top-color:#55b5f0;border-radius:50%;animation:artoraSpin .8s linear infinite}
+@keyframes artoraSpin{to{transform:rotate(360deg)}}
+.background-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.background-preview-card{min-width:0;overflow:hidden;border:1px solid #344655;border-radius:7px;background:#111a22}
+.preview-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid #2b3945;color:#98aec0;font:8px ui-monospace,Consolas,monospace;letter-spacing:.1em}
+.preview-card-head span{color:#7fa8c4;letter-spacing:0}
+.transparent-tag{padding:3px 5px;border:1px solid #3c6a55;border-radius:4px;color:#8ad7ae!important}
+.background-preview{height:300px;display:grid;place-items:center;overflow:hidden;background:#0f171e}
+.background-preview img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.checker-preview{background-color:#d9e0e7;background-image:linear-gradient(45deg,#bdc7d0 25%,transparent 25%),linear-gradient(-45deg,#bdc7d0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#bdc7d0 75%),linear-gradient(-45deg,transparent 75%,#bdc7d0 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0}
+.background-preview.dark{background:#121820}
+.background-preview.light{background:#f5f7fa}
+.background-preview.green{background:#19a36d}
+.background-result-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding:13px;border:1px solid #334451;border-radius:7px;background:#16232e}
+.background-result-actions .field-label{margin:0}
+.background-result-actions input[type=range]{width:100%;accent-color:#4ca9e8}
+.background-result-actions select{height:29px;border:1px solid #3b4b58;border-radius:4px;background:#111a22;color:#dce6ee;padding:0 8px}
+.background-button-row{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+.background-button-row button{min-width:140px}
+.background-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;color:#8498a9;font-size:8px}
+.background-footer span{display:flex;align-items:center;gap:6px}
+.privacy-dot{width:7px;height:7px;border-radius:50%;background:#44c28c;box-shadow:0 0 8px #44c28c77}
+.text-button{border:0;background:transparent;color:#75b9e7;font-size:9px}
+.text-button:hover{color:#d2edff;text-decoration:underline}
+@media(max-width:900px){
+ .menu-shortcuts{display:none}
+ .studio-menu-bar{padding:0 5px}
+ .studio-menu-buttons button{min-width:48px;padding:0 6px}
+ .inspector-tabs{overflow-x:auto}
+ .inspector-tab{min-width:48px;flex:1 0 auto}
+}
+@media(max-width:600px){
+ .editor{grid-template-rows:31px 40px minmax(0,1fr) 25px}
+ .studio-menu-bar{overflow:visible}
+ .studio-menu-buttons{gap:0}
+ .studio-menu-buttons button{min-width:0;padding:0 8px;font-size:8px}
+ .menu-command-panel{left:3px;width:calc(100vw - 64px);grid-template-columns:repeat(2,minmax(0,1fr))}
+ .background-lab{padding:10px}
+ .background-upload{min-height:160px}
+ .background-preview-grid{grid-template-columns:1fr}
+ .background-preview{height:190px}
+ .background-result-actions{grid-template-columns:1fr}
+ .background-button-row{grid-column:auto;flex-direction:column}
+ .background-button-row button{width:100%}
+ .background-footer{align-items:flex-start;flex-direction:column}
+ .export-format{width:54px;height:26px;font-size:8px}
+ .tool-button{min-height:44px}
+}
