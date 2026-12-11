@@ -393,13 +393,14 @@ Also test Google Drive/MEGA links in a private/incognito browser window. Do not 
 
 ## 11. Publish through GitHub and Cloudflare
 
-1. Upload the **contents** of the project folder directly to the GitHub repository root. Do not add another enclosing folder level.
-2. Keep `index.html`, `app.js`, `styles.css` and `wrangler.jsonc` visible at the repository root.
-3. Commit changes to the branch connected to Cloudflare (normally `main`).
-4. In Cloudflare Workers Builds, keep the root directory blank/default, leave the build command blank and use `npx wrangler deploy` as the deploy command.
-5. Wait for the deployment to finish, then open the site and hard-refresh with `Ctrl + Shift + R`.
+The repository keeps the website inside `GeneArt-Features-Button-Update/`. A **root-level `wrangler.jsonc`** points Cloudflare to that folder and to its Worker entry point. Do not move the website files or change this asset path unless you update the root Wrangler config too.
 
-The current `wrangler.jsonc` sets the static asset directory to `./`, the repository root. No frontend build step or npm dependency installation is required for this plain HTML/CSS/JavaScript project.
+1. Connect the GitHub repository's `main` branch to Cloudflare Workers Builds.
+2. Keep the Cloudflare root directory blank/default so the root-level `wrangler.jsonc` is used.
+3. Leave the build command blank and use `npx wrangler deploy --config wrangler.jsonc` as the deploy command.
+4. Confirm the deployment completes successfully, then open the deployed root URL and hard-refresh with `Ctrl + Shift + R`.
+
+The root `wrangler.jsonc` serves static assets from `./GeneArt-Features-Button-Update/` and runs `GeneArt-Features-Button-Update/src/worker.js` for the model proxy. No frontend build step or npm dependency installation is required for this plain HTML/CSS/JavaScript project.
 
 ---
 
