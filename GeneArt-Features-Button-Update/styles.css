@@ -8016,3 +8016,26 @@ body.ga-preview-open{overflow:hidden}
 @media(max-width:900px){.artora-visual-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}}
 @media(max-width:560px){.artora-visual-gallery{grid-template-columns:1fr!important}.artora-access-panel.artora-visual-panel{padding:9px!important}.artora-visual-copy strong{font-size:13px!important}.artora-visual-copy small{font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){.artora-visual-card{transition:none!important}}
+
+
+/* Edge-to-edge detail modal for Tools and Apps & Games. Scroll remains usable; bars are hidden. */
+.modal-backdrop.ga-fullscreen-detail-open{
+  display:block!important;position:fixed!important;inset:0!important;
+  width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  padding:0!important;margin:0!important;overflow:hidden!important;
+  place-items:unset!important;overscroll-behavior:contain
+}
+.modal-backdrop.ga-fullscreen-detail-open .modal-panel.ga-app-store-modal-panel{
+  position:absolute!important;inset:0!important;
+  width:100vw!important;max-width:none!important;
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:0!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  border:0!important;border-radius:0!important;
+  scrollbar-width:none!important;-ms-overflow-style:none!important
+}
+.modal-backdrop.ga-fullscreen-detail-open .modal-panel.ga-app-store-modal-panel::-webkit-scrollbar,
+.modal-backdrop.ga-fullscreen-detail-open .modal-panel.ga-app-store-modal-panel *::-webkit-scrollbar{
+  display:none!important;width:0!important;height:0!important
+}
+.ga-tools-detail-page,.ga-app-store-page{width:100%;min-height:100dvh;overflow-x:hidden}
