@@ -5780,7 +5780,10 @@ html[data-site-theme="poison"]{background:#26320b!important}
   border-radius:9px;
   background:linear-gradient(115deg,rgba(18,107,159,.92),rgba(75,73,165,.92));
   color:#f1fbff;
-  font:900 9px/1.2 inherit;
+  font-family:inherit;
+  font-size:9px;
+  font-weight:900;
+  line-height:1.2;
   letter-spacing:.08em;
   cursor:pointer;
   box-shadow:0 7px 20px rgba(25,116,178,.2),inset 0 1px rgba(255,255,255,.15);
