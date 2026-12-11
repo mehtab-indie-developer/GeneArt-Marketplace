@@ -842,7 +842,7 @@ setTool=function(name){
  if(editingTextLayer&&name!=='text')commitTextEdit(false);
  if(name==='background'){
   previousSetTool('select');
-  $('.tool-button').forEach(function(button){button.classList.toggle('active',button.dataset.tool==='background');});
+  $$('.tool-button').forEach(function(button){button.classList.toggle('active',button.dataset.tool==='background');});
   $('#toolStatus').textContent='Background remover';
   if(brushCursor)brushCursor.style.display='none';
   openBackgroundRemover();
@@ -1851,20 +1851,20 @@ const menuDefinitions={
   view:[['ZOOM','fit','Fit canvas'],['','zoom-in','Zoom in'],['','zoom-out','Zoom out'],['','zoom-100','Reset zoom'],['PANELS','history-panel','History'],['','colors-panel','Colours']]
 };
 const menuPanel=$('#menuCommandPanel');
-$('.studio-menu-buttons [data-menu]').forEach(button=>button.addEventListener('click',()=>{
+$$('.studio-menu-buttons [data-menu]').forEach(button=>button.addEventListener('click',()=>{
   const menu=button.dataset.menu;
   const isOpen=!menuPanel.hidden&&menuPanel.dataset.open===menu;
-  $('.studio-menu-buttons button').forEach(b=>b.classList.toggle('active',b===button&&!isOpen));
+  $$('.studio-menu-buttons button').forEach(b=>b.classList.toggle('active',b===button&&!isOpen));
   if(isOpen){menuPanel.hidden=true;return;}
   menuPanel.dataset.open=menu;menuPanel.innerHTML=menuDefinitions[menu].map(([group,id,label])=>(group?'<div class="menu-group-title">'+group+'</div>':'')+'<button type="button" data-command="'+id+'">'+label+'</button>').join('');
   menuPanel.hidden=false;
 }));
 menuPanel.addEventListener('click',event=>{
   const button=event.target.closest('[data-command]');if(!button)return;
-  runStudioCommand(button.dataset.command);menuPanel.hidden=true;$('.studio-menu-buttons button').forEach(b=>b.classList.remove('active'));
+  runStudioCommand(button.dataset.command);menuPanel.hidden=true;$$('.studio-menu-buttons button').forEach(b=>b.classList.remove('active'));
 });
 document.addEventListener('pointerdown',event=>{
-  if(!event.target.closest('.studio-menu-bar')){menuPanel.hidden=true;$('.studio-menu-buttons button').forEach(b=>b.classList.remove('active'));}
+  if(!event.target.closest('.studio-menu-bar')){menuPanel.hidden=true;$$('.studio-menu-buttons button').forEach(b=>b.classList.remove('active'));}
 });
 document.addEventListener('keydown',event=>{
   if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
