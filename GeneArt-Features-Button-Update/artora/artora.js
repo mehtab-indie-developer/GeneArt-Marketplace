@@ -2396,14 +2396,14 @@ startMode = function(mode) {
 function openImageAsNewPage(file) {
   if(!file)return;
   if(!file.type.startsWith('image/')){say('Choose an image file.');return;}
-  if(file.size>30*1024*1024){say('Please choose an image smaller than 30 MB.');return;}
+  if(file.size>20*1024*1024){say('Please choose an image smaller than 20 MB.');return;}
   const reader=new FileReader();
   reader.onerror=()=>say('Could not read that image.');
   reader.onload=()=>{
     const image=new Image();
     image.onerror=()=>say('This image format could not be opened by the browser.');
     image.onload=()=>{
-      const maxDimension=6000,scale=Math.min(maxDimension/image.naturalWidth,maxDimension/image.naturalHeight,1);
+      const maxDimension=4096,scale=Math.min(maxDimension/image.naturalWidth,maxDimension/image.naturalHeight,1);
       const width=Math.max(1,Math.round(image.naturalWidth*scale)),height=Math.max(1,Math.round(image.naturalHeight*scale));
       if(doc)remember();
       const source=newDocument('image');
