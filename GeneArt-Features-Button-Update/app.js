@@ -3817,100 +3817,19 @@ function showFeatures() {
             <figcaption><strong>ConvertHub workspace</strong><span>10 conversion studios</span></figcaption>
           </figure>
         </div>` : item.id === 'artora' ? `
-        <section class="artora-access-panel" aria-label="Artora features available in the editor">
-          <header class="artora-access-heading">
-            <div>
-              <span class="artora-access-eyebrow">ARTORA / OPEN EDITOR FEATURES</span>
-              <h4>Explore what you can use.</h4>
-              <p>These are the tools and creative workspaces available from Artora's editor. Open the editor to access them directly—no separate app download for each feature.</p>
-            </div>
-            <div class="artora-access-count"><strong>09</strong><span>FEATURE GROUPS</span></div>
-          </header>
-
-        <div class="artora-preview-actions">
-          <a class="artora-gold-cta artora-open-cta" href="artora/index.html" data-launch-artora>
-            <span class="artora-cta-icon" aria-hidden="true">↗</span>
-            <span class="artora-cta-copy"><strong>Open Artora Editor</strong><small>Launch the full editing workspace</small></span>
-            <span class="artora-cta-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="artora-gold-cta artora-download-cta" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/artora-source-download.zip" download="Artora-Source-Package.zip">
-            <span class="artora-cta-icon" aria-hidden="true">↓</span>
-            <span class="artora-cta-copy"><strong>Download Artora ZIP</strong><small>Editor source · templates · setup guide</small></span>
-            <span class="artora-cta-arrow" aria-hidden="true">↓</span>
-          </a>
-        </div>
-
-          <article class="artora-access-card artora-access-card-main">
-            <div class="artora-access-card-top">
-              <span class="artora-access-icon">AI</span>
-              <span class="artora-access-status">MAIN FEATURE</span>
-              <span class="artora-access-available">AVAILABLE IN EDITOR</span>
-              <span class="artora-access-index">01</span>
-            </div>
-            <h5>AI Background Remover</h5>
-            <p>Upload a photo and create a transparent subject cutout inside the dedicated Background Remover studio.</p>
-            <div class="artora-access-tags"><span>Automatic cutout</span><span>Original / result view</span><span>Edge refinement</span><span>Erase / restore brush</span><span>Background replacement</span><span>Transparent PNG</span><span>JPEG composite</span></div>
-          </article>
-
-          <div class="artora-access-grid">
-            <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">IMG</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">02</span></div>
-              <h5>Image Editing Tools</h5>
-              <p>Work directly on the canvas with selection, painting and pixel-editing tools.</p>
-              <div class="artora-access-tags"><span>Move & select</span><span>Rect / ellipse / lasso</span><span>Brush & eraser</span><span>Pencil & shapes</span><span>Gradient & fill</span><span>Magic Wand</span><span>Clone & recolour</span><span>Crop & zoom</span></div>
-            </article>
-
-            <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">Aa</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">03</span></div>
-              <h5>Text & Typography</h5>
-              <p>Add editable text to your design and adjust its appearance and placement.</p>
-              <div class="artora-access-tags"><span>Font family</span><span>Font size</span><span>Bold / italic</span><span>Colour</span><span>Position & resize</span></div>
-            </article>
-
-            <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">LYR</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">04</span></div>
-              <h5>Pages, Layers & History</h5>
-              <p>Build a design from multiple elements and move through your editing history.</p>
-              <div class="artora-access-tags"><span>New page</span><span>Layer panel</span><span>Layer selection</span><span>History</span><span>Undo / redo</span><span>Image insert</span></div>
-            </article>
-
-            <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">UI</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">05</span></div>
-              <h5>UI Design Workspace</h5>
-              <p>Switch to the UI Design mode to create interface layouts and work with design components.</p>
-              <div class="artora-access-tags"><span>UI mode</span><span>Layout canvas</span><span>Component palette</span><span>Interface designs</span></div>
-            </article>
-
-            <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">YT</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">06</span></div>
-              <h5>YouTube Design Workspace</h5>
-              <p>Use the dedicated YouTube mode for channel graphics and thumbnail design.</p>
-              <div class="artora-access-tags"><span>Thumbnail layouts</span><span>Channel artwork</span><span>Editable text</span><span>Images & graphics</span></div>
-            </article>
-
-            <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">TPL</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">07</span></div>
-              <h5>Free Template Library</h5>
-              <p>Start with a ready-made design and customise it in the editor.</p>
-              <div class="artora-access-tags"><span>Image templates</span><span>UI templates</span><span>YouTube templates</span><span>Editable layouts</span></div>
-            </article>
-
-            <article class="artora-access-card">
-              <div class="artora-access-card-top"><span class="artora-access-icon">SG</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">08</span></div>
-              <h5>Signature & Creator Badge Studio</h5>
-              <p>Create a drawn or typed signature and add decorative creator badges to your artwork.</p>
-              <div class="artora-access-tags"><span>Draw signature</span><span>Typed signature</span><span>Transparent PNG</span><span>Blue badge</span><span>CCO badge</span><span>Golden badge</span></div>
-            </article>
-
-            <article class="artora-access-card artora-access-card-export">
-              <div class="artora-access-card-top"><span class="artora-access-icon">⇩</span><span class="artora-access-available">AVAILABLE IN EDITOR</span><span class="artora-access-index">EXPORT</span></div>
-              <h5>Save & Export</h5>
-              <p>Export your design from the editor in a supported image format.</p>
-              <div class="artora-access-tags"><span>PNG</span><span>JPEG</span><span>WebP</span><span>Transparent output where supported</span></div>
-            </article>
-          </div>
-          <div class="artora-access-footer"><span class="artora-access-dot"></span><strong>ONE EDITOR · MULTIPLE CREATIVE TOOLS</strong><span>Open Artora to access the workspaces above.</span></div>
-        </section>
+        <section class="artora-access-panel artora-visual-panel" aria-label="Artora visual feature previews">
+  <div class="artora-visual-gallery">
+    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-background-remover.svg" alt="Background removal workspace preview" loading="lazy" decoding="async"></figure>
+    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-image-tools.svg" alt="Image painting and selection tools preview" loading="lazy" decoding="async"></figure>
+    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-workspace.svg" alt="Typography and text editing workspace preview" loading="lazy" decoding="async"></figure>
+    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-canvas.svg" alt="Layers and editing history workspace preview" loading="lazy" decoding="async"></figure>
+    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-ui-design.svg" alt="Interface design workspace preview" loading="lazy" decoding="async"></figure>
+    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-youtube-workspace.svg" alt="YouTube thumbnail design workspace preview" loading="lazy" decoding="async"></figure>
+    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-template-library.svg" alt="Template library preview" loading="lazy" decoding="async"></figure>
+    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-creator-studio.svg" alt="Signature and creator badge workspace preview" loading="lazy" decoding="async"></figure>
+    <figure class="artora-visual-card"><img src="assets/features/screenshots/artora-export.svg" alt="Image export workspace preview" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
 ` : item.id === 'vibeedit' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
           <figure class="feature-app-preview-shot">
