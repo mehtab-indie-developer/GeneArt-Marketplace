@@ -840,6 +840,14 @@ fitCanvas=function(){previousFitCanvas();positionTextEditor();};
 const previousSetTool=setTool;
 setTool=function(name){
  if(editingTextLayer&&name!=='text')commitTextEdit(false);
+ if(name==='background'){
+  previousSetTool('select');
+  $('.tool-button').forEach(function(button){button.classList.toggle('active',button.dataset.tool==='background');});
+  $('#toolStatus').textContent='Background remover';
+  if(brushCursor)brushCursor.style.display='none';
+  openBackgroundRemover();
+  return;
+ }
  previousSetTool(name);
  if(brushCursor)brushCursor.style.display='none';
  const settings=$('.tool-settings');
@@ -883,6 +891,7 @@ function pointerDownUpgrade(event) {
   const rgba=sampleCtx.getImageData(0,0,1,1).data;
   backgroundSample=[rgba[0],rgba[1],rgba[2]];
   backgroundSamplePoint={x:sx,y:sy};
+  setTool('select');
   $('#sampledColourChip').style.background='rgb('+backgroundSample.join(',')+')';
   $('#sampledColourText').textContent='Sampled RGB '+backgroundSample.join(' / ');
   $('#removeSampledBackground').disabled=false;
@@ -1029,7 +1038,11 @@ function getBackgroundLayer(){
 function openBackgroundRemover(){
  const layer=getBackgroundLayer();
  if(!layer){say('Import an image first, then select its image layer.');$('#imageFile').click();return;}
- doc.selected=layer.id;backgroundLayerId=layer.id;drawAll();setInspector('properties');
+ doc.selected=layer.id;backgroundLayerId=layer.id;backgroundSample=null;backgroundSamplePoint=null;
+ $('#sampledColourChip').style.background='';
+ $('#sampledColourText').textContent='No background colour sampled';
+ $('#removeSampledBackground').disabled=true;
+ drawAll();setInspector('properties');
  $('#backgroundTargetName').textContent=layer.name;
  $('#backgroundModal').hidden=false;
 }
