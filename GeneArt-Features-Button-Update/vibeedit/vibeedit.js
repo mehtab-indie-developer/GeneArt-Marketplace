@@ -28,7 +28,7 @@ function activeClips(t){return state.clips.filter(c=>t>=c.start&&t<c.start+c.dur
 function isVisual(a){return a&&(a.type==='video'||a.type==='image')}
 function dbOpen(){
  if(!('indexedDB'in window))return Promise.resolve(null);
- return new Promise(resolve=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('assets'))db.createObjectStore('assets',{keyPath:'id'});if(!db.objectStoreNames.contains('projects'))db.createObjectStore('projects',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);});
+ return new Promise(resolve=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('assets'))db.createObjectStore('assets',{keyPath:'id'});if(!db.objectStoreNames.contains('projects'))db.createObjectStore('projects',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);req.onblocked=()=>resolve(null);});
 }
 function dbPut(store,value){return new Promise((resolve,reject)=>{if(!state.db)return reject(new Error('Local browser storage is unavailable.'));const tx=state.db.transaction(store,'readwrite');tx.objectStore(store).put(value);tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||new Error('Could not save locally.'));});}
 function dbGet(store,key){return new Promise((resolve,reject)=>{if(!state.db)return resolve(null);const req=state.db.transaction(store,'readonly').objectStore(store).get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});}
@@ -677,12 +677,19 @@ function applyPlatformPreset(key){
  $$('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform===key));
  $('#platformHint').textContent=p.hint;drawFrame(state.playhead);scheduleSave();
 }
+function showEditor(){
+ const intro=$('#startScreen'),app=$('#editorApp');
+ if(intro)intro.hidden=true;
+ if(app)app.hidden=false;
+ if($('#toolTabs'))setToolTab('media');
+ if($('#statusMessage'))showStatus('EDITOR READY · IMPORT MEDIA TO BEGIN');
+ document.body.classList.add('vibeedit-editor-open');
+ requestAnimationFrame(()=>{try{setCanvasSize(Number($('#previewQuality')?.value)||540);updateTimeline();drawFrame(state.playhead||0);}catch(error){console.error('[VibeEdit] editor view refresh failed',error);}});
+}
 function openStartMediaPicker(){
- const input=$('#startMediaInput');if(!input)return;
- $('#startScreen').hidden=true;
- $('#editorApp').hidden=false;
- setToolTab('media');
- showStatus('EDITOR READY · IMPORT MEDIA TO BEGIN');
+ const input=$('#startMediaInput');
+ showEditor();
+ if(!input)return;
  input.value='';
  try{
   if(typeof input.showPicker==='function')input.showPicker();
@@ -690,8 +697,8 @@ function openStartMediaPicker(){
  }catch(error){input.click();}
 }
 function wireStartScreenActions(){
- const start=$('#startImportButton'),browse=$('#startTemplatesButton'),back=$('#backToChoices'),input=$('#startMediaInput');
- if(start)start.addEventListener('click',openStartMediaPicker);
+ const browse=$('#startTemplatesButton'),back=$('#backToChoices'),input=$('#startMediaInput');
+ if($('#startImportMediaButton'))$('#startImportMediaButton').addEventListener('click',openStartMediaPicker);
  if(input)input.addEventListener('change',event=>{if(event.target.files&&event.target.files.length)importFiles(event.target.files);});
  if(browse)browse.addEventListener('click',()=>{
   const choices=$('.start-choice-grid'),grid=$('#startTemplateGrid');
@@ -789,6 +796,8 @@ function wireStudioEnhancements(){
 
 function init(){
  $('#editorApp').hidden=true;
+ const openEditorButton=$('#startImportButton');
+ if(openEditorButton)openEditorButton.addEventListener('click',showEditor);
  wireIntroEffects();
  wireStartScreenActions();
  wireStudioEnhancements();
@@ -857,7 +866,7 @@ function init(){
 }
 async function boot(){
  init();state.db=await dbOpen();resetHistory();requestPersistentStorage();registerPWA();
- if(state.db){try{const rows=await dbAll('projects');if(rows.length){const latest=rows.sort((a,b)=>b.updatedAt-a.updatedAt)[0];$('#startScreen').hidden=false;}}catch(_){}}
+ if(state.db){try{await dbAll('projects');}catch(error){console.warn('[VibeEdit] saved project list unavailable',error);}}
  refreshBackgroundOptions();setCanvasSize();updateTimeline();drawFrame(0);
  if(navigator.storage?.estimate){try{const q=await navigator.storage.estimate();if(q.quota)$('#storageStatus').textContent='LOCAL STORAGE · '+formatBytes(q.usage||0)+' USED';}catch(_){}}
 }
