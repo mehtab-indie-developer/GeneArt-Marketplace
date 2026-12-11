@@ -7189,3 +7189,150 @@ body.ga-preview-open{overflow:hidden}
   .ga-audio-art-wrap{height:160px}
   .ga-audio-category-heading{padding:14px}
 }
+
+
+/* GeneArt asset detail: brighter UI, clearer text and viewport-aware layout */
+.modal-backdrop:has(.asset-detail-page){display:block;padding:0;overflow:hidden;background:rgba(25,31,42,.46);backdrop-filter:blur(8px)}
+.modal-panel:has(.asset-detail-page){
+ display:block;box-sizing:border-box;width:100vw;min-width:100vw;max-width:100vw;
+ height:100dvh;min-height:100dvh;max-height:100dvh;margin:0;padding:clamp(12px,1.6vw,24px);
+ border:0;border-radius:0;background:#f3f5f8!important;color:#202733!important;
+ overflow-x:hidden;overflow-y:auto;box-shadow:none;scrollbar-color:#b6beca #e8ebf0
+}
+.asset-detail-page{box-sizing:border-box;width:min(1540px,100%);max-width:1540px;margin:0 auto;padding:0 0 26px;color:#202733}
+.asset-detail-page .detail-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 10px;border-bottom:1px solid #dce1e8;color:#626d7c;font-size:10px;font-weight:850;letter-spacing:.15em}
+.asset-detail-page .detail-hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);align-items:stretch;gap:clamp(14px,1.6vw,24px);margin:clamp(12px,1.5vw,20px) 0 0}
+.ga-asset-preview-column{display:grid;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;min-width:0;min-height:0;gap:8px}
+.asset-detail-page .detail-visual.ga-asset-main-preview{
+ box-sizing:border-box;display:flex;align-items:center;justify-content:center;position:relative;min-width:0;
+ min-height:clamp(245px,36vh,390px)!important;height:clamp(245px,36vh,390px);max-height:390px;
+ aspect-ratio:16/10;padding:42px 14px 54px;overflow:hidden;border:1px solid #d5dce5;border-radius:15px;
+ background:radial-gradient(ellipse at 15% 10%,rgba(255,84,108,.13),transparent 39%),radial-gradient(ellipse at 88% 90%,rgba(80,132,190,.10),transparent 42%),linear-gradient(145deg,#fdfefe,#e7ebf1);
+ box-shadow:0 10px 30px rgba(37,49,67,.09)
+}
+.asset-detail-page .ga-asset-main-preview>img[data-ga-preview-main]{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:0!important;max-height:none!important;padding:0;object-fit:contain;transform-origin:center;transition:transform .18s ease,object-fit .18s ease;cursor:zoom-in}
+.asset-detail-page .ga-asset-main-preview>img[data-ga-preview-main].is-fill{object-fit:cover}
+.ga-asset-preview-toolbar{color:#5e6876;font-size:9px;letter-spacing:.12em}
+.ga-asset-preview-toolbar i{background:#e13c55;box-shadow:0 0 0 4px rgba(225,60,85,.12)}
+.ga-asset-preview-controls{left:10px;right:10px;bottom:10px;gap:6px}
+.ga-asset-preview-controls button,.ga-asset-lightbox-actions button{min-width:34px;min-height:32px;border:1px solid #cbd3de;border-radius:7px;background:rgba(255,255,255,.96);color:#28313e;box-shadow:0 2px 8px rgba(28,40,56,.08);font-size:10px;font-weight:850;backdrop-filter:blur(8px)}
+.ga-asset-preview-controls button:hover,.ga-asset-lightbox-actions button:hover{border-color:#df5368;background:#fff3f5;color:#a91f38}
+.ga-asset-preview-controls .ga-asset-expand-button{min-width:150px;border-color:#d9435c;background:#fff0f2;color:#a9223b;letter-spacing:.05em}
+.ga-asset-preview-column .detail-visual-label{z-index:4;left:14px;bottom:54px;padding:5px 8px;border:1px solid #dce2ea;border-radius:5px;background:rgba(255,255,255,.9);color:#606b79}
+.ga-asset-gallery{grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+.ga-asset-gallery-thumb{min-width:0;aspect-ratio:1.6;padding:2px;border:1px solid #d5dce5;border-radius:7px;background:#fff;box-shadow:0 2px 6px rgba(32,43,58,.05)}
+.ga-asset-gallery-thumb img{border-radius:4px}
+.ga-asset-gallery-thumb span{background:rgba(255,255,255,.94);color:#414b58;font-size:8px}
+.ga-asset-gallery-thumb:hover,.ga-asset-gallery-thumb.is-active{border-color:#e04760;box-shadow:0 0 0 1px #e04760,0 3px 10px rgba(224,71,96,.12)}
+.ga-asset-gallery-note{color:#788391;font-size:8px}
+.asset-detail-page .detail-heading{box-sizing:border-box;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(16px,1.8vw,26px);border:1px solid #dce2e9;border-radius:15px;background:#fff;color:#202733;box-shadow:0 10px 30px rgba(37,49,67,.07)}
+.asset-detail-page .detail-category-line{color:#697483;font-size:10px;font-weight:850;letter-spacing:.12em}
+.asset-detail-page .detail-heading h2{max-width:100%;margin:9px 0 10px;color:#19212d;font-size:clamp(27px,3vw,43px);line-height:1.04;letter-spacing:-.045em;overflow-wrap:anywhere}
+.asset-detail-page .detail-price-line{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.asset-detail-page .detail-price-line strong.free{padding:6px 9px;border:1px solid #b9dfca;border-radius:6px;background:#eaf8ef;color:#207444;font-size:9px;letter-spacing:.08em}
+.asset-detail-page .detail-price-line span{color:#6c7785;font-size:9px;font-weight:750;letter-spacing:.08em}
+.asset-detail-page .detail-description{max-width:68ch;margin:12px 0 0;color:#556171;font-size:clamp(12px,.9vw,14px);line-height:1.55;overflow-wrap:anywhere}
+.ga-asset-quick-facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.ga-asset-quick-facts span{min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #dfe4eb;border-radius:6px;background:#f5f7f9;color:#465160;font-size:9px;line-height:1.35;overflow-wrap:anywhere}
+.ga-asset-quick-facts i{color:#d83d57}
+.asset-detail-page .detail-heading-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:12px}
+.asset-detail-page .detail-heading-actions .button.button-dark{min-height:36px;padding:8px 12px;border:1px solid #283443;border-radius:7px;background:#283443;color:#fff;font-size:9px}
+.ga-asset-share-button,.ga-asset-copy-link{min-height:36px;padding:8px 11px;border:1px solid #d4dbe4;border-radius:7px;background:#fff;color:#394555;font-size:9px;font-weight:850;letter-spacing:.05em}
+.ga-asset-share-button:hover,.ga-asset-copy-link:hover{border-color:#dc4b63;background:#fff2f4;color:#a9253d}
+.asset-detail-page .detail-live-note{color:#647181;font-size:8px;font-weight:850}
+.asset-detail-page .detail-live-note i{background:#25a568;box-shadow:0 0 0 3px rgba(37,165,104,.12)}
+.asset-detail-page .ga-hero-download-panel{margin-top:12px;padding:10px;border:1px solid #dce2e9;border-radius:9px;background:#f8fafc}
+.ga-hero-download-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#344153;font-size:9px;font-weight:900;letter-spacing:.12em}
+.ga-hero-download-heading span{color:#7b8795;font-size:8px}
+.ga-hero-download-panel .download-unavailable{gap:9px;align-items:center}
+.ga-hero-download-panel .download-state-icon{width:31px;height:31px;border:1px solid #d8e0e9;border-radius:7px;background:#edf2f7;color:#536274;font-size:17px}
+.ga-hero-download-panel .download-unavailable>div:nth-child(2){gap:3px}
+.ga-hero-download-panel .download-unavailable strong{color:#263241;font-size:10px}
+.ga-hero-download-panel .download-unavailable small{display:-webkit-box;max-width:58ch;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:#657181;font-size:9px;line-height:1.4}
+.ga-hero-download-panel .download-disabled{padding:8px 10px;border:1px solid #d3dbe5;border-radius:6px;background:#e9edf2;color:#788391;font-size:8px;white-space:nowrap}
+.ga-hero-download-panel .download-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ga-hero-download-panel .download-option{min-width:0;min-height:44px;gap:7px;padding:7px 9px;border:1px solid #d8e0e9;border-radius:7px;background:#fff;color:#253142}
+.ga-hero-download-panel .download-option:hover{border-color:#df4b64;background:#fff5f6}
+.ga-hero-download-panel .download-option-icon{width:26px;height:26px;border-radius:6px;background:#fce8ec;color:#b82e47;font-size:11px}
+.ga-hero-download-panel .download-option strong{color:#263241;font-size:9px}
+.ga-hero-download-panel .download-option small{color:#6b7786;font-size:8px}
+.ga-hero-download-panel .download-option>b{color:#d53b55}
+.ga-asset-section-nav{position:sticky;top:0;z-index:12;display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding:8px 0;border-top:1px solid #dce2e9;border-bottom:1px solid #dce2e9;background:rgba(243,245,248,.96);backdrop-filter:blur(12px);scrollbar-width:none}
+.ga-asset-section-nav button{flex:none;min-height:32px;padding:7px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:#5b6675;font-size:10px;font-weight:800}
+.ga-asset-section-nav button:hover,.ga-asset-section-nav button.is-active{border-color:#e4a6b0;background:#fff0f2;color:#a5243d}
+.asset-detail-page .detail-section-heading{display:flex;align-items:center;gap:12px;margin:18px 0 9px;color:#303b49}
+.asset-detail-page .detail-section-heading span{color:#475364;font-size:9px;letter-spacing:.14em}
+.asset-detail-page .detail-section-heading i{flex:1;height:1px;background:#dce2e9}
+.asset-detail-page .detail-spec-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.asset-detail-page .detail-spec-grid>div{min-width:0;min-height:68px;padding:10px 11px;border:1px solid #dce2e9;border-radius:8px;background:#fff}
+.asset-detail-page .detail-spec-grid small{color:#748091;font-size:8px;letter-spacing:.12em}
+.asset-detail-page .detail-spec-grid strong{display:block;margin-top:4px;color:#253142;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.asset-detail-page .ga-license-value strong{display:inline}
+.asset-detail-page .detail-section-note{margin:0 0 10px;color:#596575;font-size:11px;line-height:1.55}
+.asset-detail-page .platform-list{display:flex;flex-wrap:wrap;gap:7px}
+.asset-detail-page .platform-chip{padding:6px 9px 6px 6px;border:1px solid #d5e0eb;border-radius:8px;background:#fff;color:#334153;font-size:10px}
+.asset-detail-page .platform-chip i{width:24px;height:24px;border-radius:6px;background:#e8eef6;color:#334f72;box-shadow:none}
+.asset-detail-page .detail-tags{display:flex;flex-wrap:wrap;gap:6px}
+.asset-detail-page .detail-tag{padding:6px 9px;border:1px solid #e2d7dc;border-radius:20px;background:#fff7f8;color:#9c3449;font-size:9px}
+.asset-detail-page .detail-bottom-actions{margin-top:20px;padding-top:13px;border-top:1px solid #dce2e9}
+.asset-detail-page .detail-bottom-actions>span{color:#778292}
+.asset-detail-page .detail-download-panel:not(.ga-hero-download-panel){border-color:#dce2e9;background:#fff}
+.asset-detail-page .download-unavailable strong{color:#263241}
+.asset-detail-page .download-unavailable small{color:#667283}
+.asset-detail-page .download-disabled{border-color:#d4dce5;background:#edf1f5;color:#768292}
+.asset-detail-page .download-option{border-color:#d9e1ea;background:#fff;color:#253142}
+.asset-detail-page .download-option strong{color:#273546}
+.asset-detail-page .download-option small{color:#687587}
+.asset-detail-page .download-option>b{color:#d53b55}
+.ga-asset-lightbox{background:#edf0f4;color:#202733}
+.ga-asset-lightbox-bar>div:first-child span,.ga-asset-lightbox-footer{color:#677384}
+.ga-asset-lightbox-bar strong{color:#202733}
+.ga-asset-lightbox-stage{margin:12px 0;border:1px solid #d9e0e8;border-radius:12px;background:#fff}
+.ga-asset-lightbox-stage img{filter:drop-shadow(0 12px 28px rgba(33,44,58,.14))}
+.ga-asset-lightbox-footer{border-top-color:#d9e0e8}
+.ga-asset-lightbox-actions [data-ga-preview-close]{background:#fff;color:#a52b43}
+.asset-detail-page .ga-red-rotating-action{color:#253142!important;background:#fff!important;box-shadow:0 3px 12px rgba(34,45,60,.08),0 0 10px rgba(255,48,72,.08)!important}
+.asset-detail-page .ga-red-rotating-action::after{background:linear-gradient(115deg,#fff,#fff7f8 72%)}
+.asset-detail-page .ga-red-rotating-action:hover{color:#a5223c!important;box-shadow:0 5px 16px rgba(34,45,60,.12),0 0 15px rgba(255,39,65,.13)!important}
+@media(max-width:900px){
+ .modal-panel:has(.asset-detail-page){padding:14px 12px}
+ .asset-detail-page .detail-hero-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .asset-detail-page .detail-visual.ga-asset-main-preview{height:clamp(220px,36vh,330px);min-height:clamp(220px,36vh,330px)!important;max-height:330px}
+ .asset-detail-page .detail-heading{padding:16px}
+ .asset-detail-page .detail-heading h2{font-size:clamp(25px,5vw,36px)}
+ .asset-detail-page .detail-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ga-asset-gallery{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .modal-panel:has(.asset-detail-page){padding:12px 10px 18px}
+ .asset-detail-page .detail-visual.ga-asset-main-preview{height:clamp(205px,34svh,280px);min-height:clamp(205px,34svh,280px)!important;padding:40px 8px 62px}
+ .ga-asset-preview-controls{left:6px;right:6px;gap:4px}
+ .ga-asset-preview-controls button{min-width:29px;min-height:29px;padding:5px 7px;font-size:9px}
+ .ga-asset-preview-controls .ga-asset-expand-button{min-width:126px}
+ .ga-asset-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .asset-detail-page .detail-heading{padding:14px}
+ .asset-detail-page .detail-heading h2{font-size:clamp(23px,7vw,31px)}
+ .asset-detail-page .detail-description{font-size:12px;line-height:1.5}
+ .ga-asset-quick-facts span{font-size:8px;padding:5px 6px}
+ .ga-hero-download-panel .download-unavailable{align-items:flex-start;flex-wrap:wrap}
+ .ga-hero-download-panel .download-unavailable>div:nth-child(2){min-width:calc(100% - 48px)}
+ .ga-hero-download-panel .download-disabled{margin-left:40px}
+ .ga-hero-download-panel .download-options{grid-template-columns:1fr}
+ .asset-detail-page .detail-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .ga-asset-section-nav{margin-top:10px}
+ .ga-asset-section-nav button{padding:7px 9px}
+ .ga-asset-lightbox{padding:10px 8px}
+ .ga-asset-lightbox-bar{align-items:flex-start}
+ .ga-asset-lightbox-footer span:last-child{display:none}
+}
+@media(max-height:720px) and (min-width:901px){
+ .asset-detail-page .detail-visual.ga-asset-main-preview{height:clamp(220px,33vh,300px);min-height:clamp(220px,33vh,300px)!important}
+ .asset-detail-page .detail-heading{padding:15px 18px}
+ .asset-detail-page .detail-description{font-size:12px;line-height:1.45}
+ .ga-asset-quick-facts{margin-top:8px}
+ .asset-detail-page .detail-heading-actions{margin-top:8px}
+ .asset-detail-page .ga-hero-download-panel{margin-top:8px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ga-asset-gallery-thumb,.ga-asset-main-preview>img[data-ga-preview-main],.ga-asset-lightbox-stage img{transition:none}
+}
