@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "VibeEdit by GeneArt",
+  "short_name": "VibeEdit",
+  "description": "Free offline-ready video editing workspace",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d17",
+  "theme_color": "#090d17",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
