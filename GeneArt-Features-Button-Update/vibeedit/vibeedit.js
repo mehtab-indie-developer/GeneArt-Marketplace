@@ -7,7 +7,7 @@ const canvas = document.createElement('canvas');
 const ctx = canvas.getContext('2d');
 const state = {
   file:null, url:null, duration:0, trimStart:0, trimEnd:0, ratio:'landscape',
-  filter:'none', position:'bottom', exporting:false, recorder:null, raf:0,
+  filter:'none', position:'bottom', exporting:false, cancelled:false, recorder:null, raf:0,
   template:'cinematic', title:'YOUR STORY', subtitle:'A VIBEEDIT CREATOR TEMPLATE'
 };
 const ratios = {
@@ -159,7 +159,8 @@ function filterCanvas(){
   return 'none';
 }
 function drawExportFrame(){
-  const format=ratios[state.ratio];canvas.width=format.w;canvas.height=format.h;
+  const format=ratios[state.ratio];
+  if(canvas.width!==format.w||canvas.height!==format.h){canvas.width=format.w;canvas.height=format.h;}
   ctx.fillStyle='#05070c';ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.save();ctx.filter=filterCanvas();drawCover(video,canvas.width,canvas.height);ctx.restore();
   const title=state.title,subtitle=state.subtitle;
@@ -204,7 +205,7 @@ async function exportVideo(){
   const mimeTypes=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
   const mimeType=mimeTypes.find(type=>MediaRecorder.isTypeSupported(type));
   if(!mimeType){setStatus('WEBM EXPORT IS NOT SUPPORTED IN THIS BROWSER');return;}
-  state.exporting=true;$('#exportButton').disabled=true;$('#exportOverlay').hidden=false;
+  state.exporting=true;state.cancelled=false;$('#exportButton').disabled=true;$('#exportOverlay').hidden=false;
   $('#exportMessage').textContent='Preparing the render canvas…';$('#exportProgress').style.width='0%';$('#exportPercent').textContent='0%';
   try{
     video.pause();video.currentTime=state.trimStart;
@@ -226,7 +227,8 @@ async function exportVideo(){
     state.recorder.onerror=event=>{closeExport('EXPORT FAILED · '+(event.error&&event.error.message||'RECORDER ERROR'));};
     state.recorder.onstop=()=>{
       const blob=new Blob(chunks,{type:mimeType});
-      if(blob.size>0){downloadBlob(blob,'vibeedit-'+Date.now()+'.webm');closeExport('EXPORT COMPLETE · WEBM DOWNLOADED');}
+      if(state.cancelled)closeExport('EXPORT CANCELLED');
+      else if(blob.size>0){downloadBlob(blob,'vibeedit-'+Date.now()+'.webm');closeExport('EXPORT COMPLETE · WEBM DOWNLOADED');}
       else closeExport('EXPORT FAILED · NO VIDEO DATA WAS CREATED');
       if(sourceStream)sourceStream.getTracks().forEach(track=>track.stop());
       stream.getTracks().forEach(track=>track.stop());
@@ -250,6 +252,7 @@ async function exportVideo(){
 }
 $('#exportButton').addEventListener('click',exportVideo);
 $('#cancelExport').addEventListener('click',()=>{
+  state.cancelled=true;
   if(state.recorder&&state.recorder.state!=='inactive'){state.recorder.stop();}
   else closeExport('EXPORT CANCELLED');
 });
