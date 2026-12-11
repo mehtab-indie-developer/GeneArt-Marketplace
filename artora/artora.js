@@ -1043,14 +1043,27 @@ function getBackgroundLayer(){
 }
 function openBackgroundRemover(){
  const layer=getBackgroundLayer();
- if(!layer){say('Import an image first, then select its image layer.');$('#imageFile').click();return;}
- doc.selected=layer.id;backgroundLayerId=layer.id;backgroundSample=null;backgroundSamplePoint=null;
- $('#sampledColourChip').style.background='';
- $('#sampledColourText').textContent='No background colour sampled';
- $('#removeSampledBackground').disabled=true;
- drawAll();setInspector('properties');
- $('#backgroundTargetName').textContent=layer.name;
+ if(layer){
+   doc.selected=layer.id;backgroundLayerId=layer.id;backgroundSample=null;backgroundSamplePoint=null;
+   $('#sampledColourChip').style.background='';
+   $('#sampledColourText').textContent='No background colour sampled';
+   $('#removeSampledBackground').disabled=true;
+   $('#backgroundTargetName').textContent=layer.name;
+   drawAll();setInspector('properties');
+ }
  $('#backgroundModal').hidden=false;
+ $('#backgroundResultActions').hidden=false;
+ $('#backgroundProgress').hidden=true;
+ if(!backgroundSourceFile){
+   $('#backgroundDropzone').hidden=false;
+   $('#bgEmptyHint').hidden=false;
+   $('#backgroundPreviewGrid').hidden=true;
+   $('#bgCanvasFilename').textContent='Untitled image';
+   $('#bgHeaderFilename').textContent='NO IMAGE LOADED · UPLOAD TO START';
+   $('#bgStatusText').textContent='READY · WAITING FOR IMAGE';
+ }
+ $('#backgroundFile').value='';
+ $('#bgUseCurrentLayer').disabled=!layer;
 }
 function waitForImage(src){
  return new Promise(function(resolve,reject){
@@ -1415,19 +1428,61 @@ function imageFromBlob(blob) {
     image.src = url;
   });
 }
-async function softenCutout(blob, amount) {
-  if (!amount) return blob;
-  const image = await imageFromBlob(blob);
-  const width = image.naturalWidth, height = image.naturalHeight;
-  const source = document.createElement('canvas'); source.width=width; source.height=height;
-  const sourceCtx=source.getContext('2d',{willReadFrequently:true});sourceCtx.drawImage(image,0,0);
+async function softenCutout(blob, settings, expandArgument, contrastArgument) {
+  const options = typeof settings === 'object' && settings !== null
+    ? settings
+    : { softness: Number(settings)||0, expand: Number(expandArgument)||0, contrast: Number(contrastArgument)||0 };
+  const softness=Math.max(0,Math.min(8,Number(options.softness)||0));
+  const expand=Math.max(-3,Math.min(3,Math.round(Number(options.expand)||0)));
+  const contrast=Math.max(-40,Math.min(60,Number(options.contrast)||0));
+  if(!softness&&!expand&&!contrast)return blob;
+
+  const image=await imageFromBlob(blob),width=image.naturalWidth,height=image.naturalHeight;
+  const source=document.createElement('canvas');source.width=width;source.height=height;
+  const sourceCtx=source.getContext('2d',{willReadFrequently:true});
+  if(!sourceCtx)throw new Error('Could not create the edge-refinement canvas.');
+  sourceCtx.drawImage(image,0,0);
   const original=sourceCtx.getImageData(0,0,width,height);
-  const matte=document.createElement('canvas');matte.width=width;matte.height=height;
-  const matteCtx=matte.getContext('2d',{willReadFrequently:true});matteCtx.filter='blur('+amount+'px)';matteCtx.drawImage(source,0,0);
-  const softened=matteCtx.getImageData(0,0,width,height);
-  for(let i=0;i<original.data.length;i+=4) original.data[i+3]=softened.data[i+3];
+  let alpha=new Uint8ClampedArray(width*height);
+
+  if(softness>0){
+    const matte=document.createElement('canvas');matte.width=width;matte.height=height;
+    const matteCtx=matte.getContext('2d',{willReadFrequently:true});
+    matteCtx.filter='blur('+softness+'px)';
+    matteCtx.drawImage(image,0,0);
+    const softened=matteCtx.getImageData(0,0,width,height).data;
+    for(let i=0,p=0;i<original.data.length;i+=4,p++)alpha[p]=softened[i+3];
+  }else{
+    for(let i=0,p=0;i<original.data.length;i+=4,p++)alpha[p]=original.data[i+3];
+  }
+
+  if(expand!==0){
+    const grow=expand>0,passes=Math.abs(expand);
+    for(let pass=0;pass<passes;pass++){
+      const next=new Uint8ClampedArray(alpha.length);
+      for(let y=0;y<height;y++){
+        const row=y*width;
+        for(let x=0;x<width;x++){
+          const p=row+x,center=alpha[p];
+          const left=x>0?alpha[p-1]:0;
+          const right=x<width-1?alpha[p+1]:0;
+          const up=y>0?alpha[p-width]:0;
+          const down=y<height-1?alpha[p+width]:0;
+          next[p]=grow?Math.max(center,left,right,up,down):Math.min(center,left,right,up,down);
+        }
+      }
+      alpha=next;
+    }
+  }
+
+  const contrastFactor=1+(contrast/100);
+  for(let p=0,i=3;p<alpha.length;p++,i+=4){
+    const normalized=alpha[p]/255;
+    const adjusted=Math.max(0,Math.min(1,(normalized-.5)*contrastFactor+.5));
+    original.data[i]=Math.round(adjusted*255);
+  }
   sourceCtx.putImageData(original,0,0);
-  return await new Promise(resolve=>source.toBlob(result=>resolve(result||blob),'image/png'));
+  return await new Promise((resolve,reject)=>source.toBlob(result=>result?resolve(result):reject(new Error('Could not create the refined transparent PNG.')),'image/png'));
 }
 function setBackgroundProgress(title, detail) {
   const panel = $('#backgroundProgress');
@@ -1454,17 +1509,34 @@ function revokeBackgroundPreviewUrls() {
   if (backgroundFinalUrl) URL.revokeObjectURL(backgroundFinalUrl);
   backgroundOriginalUrl = null; backgroundFinalUrl = null;
 }
+let bgPreviewRevision=0;
 async function showProcessedBackground() {
-  if (!backgroundBaseBlob) return;
-  const softness = Number($('#edgeSoftness').value) || 0;
-  $('#edgeSoftnessValue').textContent = String(softness);
-  backgroundFinalBlob = await softenCutout(backgroundBaseBlob, softness);
-  if (backgroundFinalUrl) URL.revokeObjectURL(backgroundFinalUrl);
-  backgroundFinalUrl = URL.createObjectURL(backgroundFinalBlob);
-  $('#backgroundResultPreview').src = backgroundFinalUrl;
-  $('#backgroundProgress').hidden = true;
-  $('#backgroundPreviewGrid').hidden = false;
-  $('#backgroundResultActions').hidden = false;
+  if(!backgroundBaseBlob)return;
+  const revision=++bgPreviewRevision;
+  const settings={
+    softness:Number($('#edgeSoftness').value)||0,
+    expand:Number($('#edgeExpand').value)||0,
+    contrast:Number($('#edgeContrast').value)||0
+  };
+  $('#edgeSoftnessValue').textContent=String(settings.softness);
+  $('#edgeExpandValue').textContent=(settings.expand>0?'+':'')+settings.expand+' px';
+  $('#edgeContrastValue').textContent=(settings.contrast>0?'+':'')+settings.contrast;
+  const refined=await softenCutout(backgroundBaseBlob,settings);
+  if(revision!==bgPreviewRevision)return;
+  backgroundFinalBlob=refined;
+  if(backgroundFinalUrl)URL.revokeObjectURL(backgroundFinalUrl);
+  backgroundFinalUrl=URL.createObjectURL(backgroundFinalBlob);
+  $('#backgroundResultPreview').src=backgroundFinalUrl;
+  $('#backgroundProgress').hidden=true;
+  $('#backgroundPreviewGrid').hidden=false;
+  $('#backgroundDropzone').hidden=true;
+  $('#bgEmptyHint').hidden=true;
+  $('#backgroundResultActions').hidden=false;
+  $('#bgResultDimensions').textContent='PNG · '+Math.round(backgroundFinalBlob.size/1024)+' KB';
+  $('#bgStatusText').textContent='CUTOUT READY · EDGE REFINEMENT AVAILABLE';
+  $('#bgCanvasStatus').textContent='Subject isolated · '+settings.softness+' px softness';
+  $('#bgFooterMessage').textContent='Cutout ready · Refine edges or replace the background';
+  updateBackgroundPreviewStyle();
 }
 async function runBackgroundAI(file) {
   if (!file) return;
@@ -1476,16 +1548,30 @@ async function runBackgroundAI(file) {
   backgroundOriginalUrl = URL.createObjectURL(file);
   $('#backgroundOriginalPreview').src = backgroundOriginalUrl;
   $('#backgroundOriginalSize').textContent = (file.size/1024/1024).toFixed(1) + ' MB';
-  $('#backgroundPreviewGrid').hidden = true; $('#backgroundResultActions').hidden = true;
+  $('#bgHeaderFilename').textContent = file.name || 'IMAGE LOADED';
+  $('#bgCanvasFilename').textContent = file.name || 'Untitled image';
+  $('#bgStatusText').textContent = 'AI PROCESSING · PLEASE WAIT';
+  $('#bgCanvasStatus').textContent = 'Analysing foreground and background…';
+  $('#bgFooterMessage').textContent = 'AI model running locally · Do not close this workspace';
+  $('#backgroundPreviewGrid').hidden = true; $('#backgroundResultActions').hidden = false;
+  $('#backgroundDropzone').hidden = true; $('#bgEmptyHint').hidden = true;
+  const sourceImage = await imageFromBlob(file);
+  $('#bgOriginalDimensions').textContent = sourceImage.naturalWidth+' × '+sourceImage.naturalHeight;
+  $('#backgroundOriginalSizeLabel').textContent = sourceImage.naturalWidth+' × '+sourceImage.naturalHeight+' px';
   backgroundRunning = true;
   setBackgroundProgress('Starting AI background removal…','The compact MODNet model loads first; ISNet is used as a general-object fallback. Both cache in your browser.');
   try {
+    const sourceImage = await imageFromBlob(file);
+    $('#bgOriginalDimensions').textContent = sourceImage.naturalWidth+' × '+sourceImage.naturalHeight;
+    $('#backgroundOriginalSizeLabel').textContent = sourceImage.naturalWidth+' × '+sourceImage.naturalHeight+' px';
     const ai = await waitForArtoraAI();
     const blob = await ai.removeBackground(file, status => {
       $('#backgroundProgressTitle').textContent = status;
       $('#backgroundProgressText').textContent = 'Processing in your browser. No Artora account or upload is required.';
     });
     backgroundBaseBlob = blob;
+    await initializeBackgroundManualMask(blob);
+    chooseBgBrush('erase');
     await showProcessedBackground();
     say('Background removed with '+(ai.lastModel||'AI')+'. Download the PNG or edit it in Artora.');
   } catch (error) {
@@ -1496,27 +1582,62 @@ async function runBackgroundAI(file) {
     $('#backgroundProgressTitle').textContent = 'Background removal could not finish';
     $('#backgroundProgressText').textContent = error && error.message ? error.message : 'Check your connection and try again.';
     $('#retryFailedBackground').hidden = !backgroundSourceFile;
+    $('#bgStatusText').textContent = 'PROCESSING FAILED · CHECK DETAILS';
+    $('#bgCanvasStatus').textContent = 'AI processing failed · Retry or choose another image';
+    $('#bgFooterMessage').textContent = 'AI processing failed · See error details and retry';
     say('AI background removal failed. The detailed reason is shown in the remover.');
   } finally {
     backgroundRunning = false;
   }
 }
 function openBackgroundRemover() {
-  $('#backgroundModal').hidden = false;
-  $('#backgroundPreviewGrid').hidden = true;
-  $('#backgroundResultActions').hidden = true;
-  $('#backgroundProgress').hidden = true;
-  $('#backgroundFile').value = '';
+  const layer=getBackgroundLayer();
+  $('#backgroundModal').hidden=false;
+  $('#backgroundProgress').hidden=true;
+  $('#backgroundResultActions').hidden=false;
+  $('#backgroundFile').value='';
+  if(layer){backgroundLayerId=layer.id;$('#backgroundTargetName').textContent=layer.name;}
+  $('#bgUseCurrentLayer').disabled=!layer;
+  if(!backgroundSourceFile){
+    $('#backgroundDropzone').hidden=false;
+    $('#bgEmptyHint').hidden=false;
+    $('#backgroundPreviewGrid').hidden=true;
+    $('#bgHeaderFilename').textContent='NO IMAGE LOADED · UPLOAD TO START';
+    $('#bgCanvasFilename').textContent='Untitled image';
+    $('#bgStatusText').textContent='READY · WAITING FOR IMAGE';
+    $('#bgCanvasStatus').textContent='No image loaded';
+  }
+  selectBackgroundPanel('refine');
 }
 function resetBackgroundLab() {
   revokeBackgroundPreviewUrls();
+  bgPreviewRevision++;
   backgroundSourceFile = null; backgroundBaseBlob = null; backgroundFinalBlob = null;
   $('#backgroundOriginalPreview').removeAttribute('src');
   $('#backgroundResultPreview').removeAttribute('src');
   $('#backgroundPreviewGrid').hidden = true;
-  $('#backgroundResultActions').hidden = true;
+  $('#backgroundResultActions').hidden = false;
   $('#backgroundProgress').hidden = true;
+  $('#backgroundDropzone').hidden = false;
+  $('#bgEmptyHint').hidden = false;
   $('#backgroundFile').value = '';
+  if(backgroundReplacementUrl)URL.revokeObjectURL(backgroundReplacementUrl);
+  backgroundReplacementUrl=null;backgroundReplacementFile=null;
+  $('#bgBackgroundImageFile').value='';
+  backgroundManualMaskCanvas=null;backgroundInitialMaskData=null;backgroundBrushUndo=[];
+  const brushOverlay=$('#bgManualBrushOverlay');brushOverlay.hidden=true;brushOverlay.width=1;brushOverlay.height=1;
+  $('#previewBackground').value='checker';
+  $('#edgeSoftness').value='1';$('#edgeExpand').value='0';$('#edgeContrast').value='0';
+  updateBackgroundPreviewStyle();
+  $('#bgHeaderFilename').textContent='NO IMAGE LOADED · UPLOAD TO START';
+  $('#bgCanvasFilename').textContent='Untitled image';
+  $('#bgStatusText').textContent='READY · WAITING FOR IMAGE';
+  $('#bgCanvasStatus').textContent='No image loaded';
+  $('#bgFooterMessage').textContent='Ready · Upload an image to begin';
+  $('#backgroundOriginalSize').textContent='No source image';
+  $('#bgOriginalDimensions').textContent='Original';
+  $('#bgResultDimensions').textContent='PNG · Alpha';
+  setBackgroundView('compare');setBgZoom(1);selectBackgroundPanel('refine');
 }
 $('#chooseBackgroundImage').addEventListener('click', () => $('#backgroundFile').click());
 $('#backgroundStartOver').addEventListener('click', () => { resetBackgroundLab(); $('#backgroundFile').click(); });
@@ -1529,19 +1650,8 @@ $('#retryBackgroundAI').addEventListener('click', () => { if (backgroundSourceFi
 $('#retryFailedBackground').addEventListener('click', () => {
   if (backgroundSourceFile) runBackgroundAI(backgroundSourceFile);
 });
-$('#edgeSoftness').addEventListener('input', () => {
-  $('#edgeSoftnessValue').textContent = $('#edgeSoftness').value;
-  if (backgroundBaseBlob) showProcessedBackground().catch(error => say(error.message || 'Could not soften the edge.'));
-});
-$('#previewBackground').addEventListener('change', event => {
-  const preview = $('#backgroundResultPreview').parentElement;
-  preview.classList.remove('dark','light','green','checker-preview');
-  preview.classList.add(event.target.value === 'checker' ? 'checker-preview' : event.target.value);
-});
-$('#downloadBackgroundResult').addEventListener('click', () => {
-  if (!backgroundFinalBlob) { say('Remove the background first.'); return; }
-  downloadBlob(backgroundFinalBlob, (backgroundSourceFile && backgroundSourceFile.name ? backgroundSourceFile.name.replace(/\.[^.]+$/,'') : 'artora-cutout') + '-transparent.png');
-});
+
+$('#downloadBackgroundResult').addEventListener('click',()=>downloadBackgroundExport().catch(error=>say(error.message||'Could not export the image.')));
 $('#editBackgroundResult').addEventListener('click', async () => {
   if (!backgroundFinalBlob) { say('Remove the background first.'); return; }
   try {
@@ -1558,13 +1668,335 @@ $('#editBackgroundResult').addEventListener('click', async () => {
   } catch(error) { say(error.message || 'Could not add this cut-out to the canvas.'); }
 });
 const dropzone = $('#backgroundDropzone');
-dropzone.addEventListener('click', event => { if (event.target.id !== 'chooseBackgroundImage') $('#backgroundFile').click(); });
+dropzone.addEventListener('click', event => { if (!event.target.closest('button')) $('#backgroundFile').click(); });
 dropzone.addEventListener('dragover', event => { event.preventDefault(); dropzone.classList.add('dragover'); });
 dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
 dropzone.addEventListener('drop', event => {
   event.preventDefault(); dropzone.classList.remove('dragover');
   const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
   if (file) runBackgroundAI(file);
+});
+
+
+let backgroundReplacementFile=null;
+let backgroundReplacementUrl=null;
+let bgZoom=1;
+let bgRefineTimer=null;
+let backgroundManualMaskCanvas=null;
+let backgroundInitialMaskData=null;
+let backgroundBrushUndo=[];
+let bgBrushMode='erase';
+let bgBrushPointerActive=false;
+let bgBrushLastPoint=null;
+
+function selectBackgroundPanel(name){
+  const allowed=['refine','background','export'];
+  const selected=allowed.includes(name)?name:'refine';
+  $('[data-bg-tab]').forEach(button=>button.classList.toggle('active',button.dataset.bgTab===selected));
+  allowed.forEach(key=>$('#bgPanel'+key[0].toUpperCase()+key.slice(1)).hidden=key!==selected);
+}
+$('[data-bg-tab]').forEach(button=>button.addEventListener('click',()=>selectBackgroundPanel(button.dataset.bgTab)));
+
+function setBackgroundView(mode){
+  const grid=$('#backgroundPreviewGrid');
+  const view=['compare','original','result'].includes(mode)?mode:'compare';
+  grid.classList.remove('view-original','view-result');
+  if(view==='original')grid.classList.add('view-original');
+  if(view==='result')grid.classList.add('view-result');
+  $('[data-bg-view]').forEach(button=>button.classList.toggle('active',button.dataset.bgView===view));
+}
+$('[data-bg-view]').forEach(button=>button.addEventListener('click',()=>setBackgroundView(button.dataset.bgView)));
+
+function setBgZoom(value){
+  bgZoom=Math.max(.5,Math.min(2.5,Math.round(value*100)/100));
+  $('#bgZoomLabel').textContent=Math.round(bgZoom*100)+'%';
+  $('.background-preview img').forEach(image=>image.style.transform=image.id==='backgroundResultPreview'?'none':'scale('+bgZoom+')');
+  const wrap=$('#bgResultImageWrap');if(wrap)wrap.style.transform='scale('+bgZoom+')';
+}
+$('#bgZoomOut').addEventListener('click',()=>setBgZoom(bgZoom-.1));
+$('#bgZoomIn').addEventListener('click',()=>setBgZoom(bgZoom+.1));
+$('#bgFitCanvas').addEventListener('click',()=>setBgZoom(1));
+
+function updateBackgroundPreviewStyle(){
+  const preview=$('#backgroundResultPreview').parentElement;
+  const mode=$('#previewBackground').value;
+  preview.classList.remove('dark','light','green','checker-preview');
+  preview.style.backgroundImage='';
+  preview.style.backgroundColor='';
+  if(mode==='checker')preview.classList.add('checker-preview');
+  else if(mode==='dark')preview.classList.add('dark');
+  else if(mode==='light')preview.classList.add('light');
+  else if(mode==='green')preview.classList.add('green');
+  else if(mode==='solid')preview.style.backgroundColor=$('#bgSolidColorPicker').value;
+  else if(mode==='image'&&backgroundReplacementUrl){
+    preview.style.backgroundImage='url("'+backgroundReplacementUrl+'")';
+    preview.style.backgroundSize='cover';
+    preview.style.backgroundPosition='center';
+  }else preview.classList.add('checker-preview');
+}
+$('#previewBackground').addEventListener('change',updateBackgroundPreviewStyle);
+$('#bgSolidColorPicker').addEventListener('input',()=>{
+  $('#bgSolidColorValue').textContent=$('#bgSolidColorPicker').value.toUpperCase();
+  if($('#previewBackground').value!=='solid')$('#previewBackground').value='solid';
+  updateBackgroundPreviewStyle();
+});
+$('#bgBackgroundSwatches').addEventListener('click',event=>{
+  const swatch=event.target.closest('[data-bg-color]');
+  if(!swatch)return;
+  $('#bgSolidColorPicker').value=swatch.dataset.bgColor;
+  $('#bgSolidColorValue').textContent=swatch.dataset.bgColor.toUpperCase();
+  $('#previewBackground').value='solid';
+  updateBackgroundPreviewStyle();
+});
+$('#bgChooseBackgroundImage').addEventListener('click',()=>$('#bgBackgroundImageFile').click());
+$('#bgBackgroundImageFile').addEventListener('change',event=>{
+  const file=event.target.files&&event.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/')){say('Choose a valid image file.');return;}
+  if(backgroundReplacementUrl)URL.revokeObjectURL(backgroundReplacementUrl);
+  backgroundReplacementFile=file;
+  backgroundReplacementUrl=URL.createObjectURL(file);
+  $('#previewBackground').value='image';
+  updateBackgroundPreviewStyle();
+  say('Background image selected for preview and composite export.');
+});
+$('#bgClearBackgroundImage').addEventListener('click',()=>{
+  if(backgroundReplacementUrl)URL.revokeObjectURL(backgroundReplacementUrl);
+  backgroundReplacementUrl=null;backgroundReplacementFile=null;
+  $('#bgBackgroundImageFile').value='';
+  $('#previewBackground').value='checker';
+  updateBackgroundPreviewStyle();
+});
+
+function scheduleBackgroundRefinement(){
+  if(!backgroundBaseBlob)return;
+  if(bgRefineTimer)clearTimeout(bgRefineTimer);
+  $('#bgStatusText').textContent='UPDATING EDGE REFINEMENT…';
+  bgRefineTimer=setTimeout(()=>{
+    showProcessedBackground().catch(error=>say(error.message||'Could not refine the edge.'));
+  },120);
+}
+$('#edgeSoftness').addEventListener('input',scheduleBackgroundRefinement);
+$('#edgeExpand').addEventListener('input',scheduleBackgroundRefinement);
+$('#edgeContrast').addEventListener('input',scheduleBackgroundRefinement);
+$('#resetEdgeControls').addEventListener('click',()=>{
+  $('#edgeSoftness').value='1';$('#edgeExpand').value='0';$('#edgeContrast').value='0';
+  scheduleBackgroundRefinement();
+});
+$('#bgReprocessAI').addEventListener('click',()=>{if(backgroundSourceFile)runBackgroundAI(backgroundSourceFile);});
+
+function drawCoverImage(context,image,width,height){
+  const scale=Math.max(width/image.naturalWidth,height/image.naturalHeight);
+  const sw=width/scale,sh=height/scale;
+  const sx=(image.naturalWidth-sw)/2,sy=(image.naturalHeight-sh)/2;
+  context.drawImage(image,sx,sy,sw,sh,0,0,width,height);
+}
+async function makeBackgroundComposite(format,quality){
+  if(!backgroundFinalBlob)throw new Error('Remove the background before exporting.');
+  const subject=await imageFromBlob(backgroundFinalBlob);
+  const canvas=document.createElement('canvas');
+  canvas.width=subject.naturalWidth;canvas.height=subject.naturalHeight;
+  const context=canvas.getContext('2d');
+  if(!context)throw new Error('Could not create the composite export canvas.');
+  const mode=$('#previewBackground').value;
+  if(mode==='image'&&backgroundReplacementFile){
+    const bg=await imageFromBlob(backgroundReplacementFile);
+    drawCoverImage(context,bg,canvas.width,canvas.height);
+  }else{
+    const color=mode==='dark'?'#121820':mode==='green'?'#19a36d':mode==='solid'?$('#bgSolidColorPicker').value:'#ffffff';
+    context.fillStyle=color;context.fillRect(0,0,canvas.width,canvas.height);
+  }
+  context.drawImage(subject,0,0);
+  const mime=format==='jpeg'?'image/jpeg':'image/png';
+  return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not create the composite export.')),mime,quality));
+}
+function backgroundBaseName(){
+  return backgroundSourceFile&&backgroundSourceFile.name?backgroundSourceFile.name.replace(/\.[^.]+$/,''):'artora-cutout';
+}
+async function downloadBackgroundExport(){
+  if(!backgroundFinalBlob){say('Remove the background first.');return;}
+  const format=$('#bgExportFormat').value;
+  if(format==='png-transparent'){
+    downloadBlob(backgroundFinalBlob,backgroundBaseName()+'-transparent.png');
+    return;
+  }
+  const mime=format==='jpeg'?'jpeg':'png';
+  const quality=(Number($('#bgExportQuality').value)||92)/100;
+  const blob=await makeBackgroundComposite(mime,quality);
+  downloadBlob(blob,backgroundBaseName()+(mime==='jpeg'?'-background.jpg':'-background.png'));
+}
+$('#bgExportQuality').addEventListener('input',()=>$('#bgExportQualityValue').textContent=$('#bgExportQuality').value+'%');
+$('#downloadBackgroundComposite').addEventListener('click',async()=>{
+  try{const blob=await makeBackgroundComposite('png',.92);downloadBlob(blob,backgroundBaseName()+'-composite.png');}
+  catch(error){say(error.message||'Could not export the composite.');}
+});
+
+async function useCurrentCanvasImageForBackground(){
+  const layer=getBackgroundLayer();
+  if(!layer){say('Import or select an image layer first.');return;}
+  try{
+    $('#backgroundTargetName').textContent=layer.name;
+    const response=await fetch(layer.src);
+    if(!response.ok)throw new Error('Could not read the selected canvas image.');
+    const blob=await response.blob();
+    const file=new File([blob],(layer.name||'artora-canvas-image').replace(/\.[^.]+$/,'')+'.png',{type:blob.type||'image/png'});
+    runBackgroundAI(file);
+  }catch(error){say(error.message||'Could not load the selected canvas image.');}
+}
+
+async function initializeBackgroundManualMask(blob){
+  const image=await imageFromBlob(blob);
+  const mask=document.createElement('canvas');
+  mask.width=image.naturalWidth;mask.height=image.naturalHeight;
+  const ctx=mask.getContext('2d',{willReadFrequently:true});
+  if(!ctx)throw new Error('Could not create the manual mask canvas.');
+  ctx.drawImage(image,0,0);
+  const pixels=ctx.getImageData(0,0,mask.width,mask.height);
+  for(let i=0;i<pixels.data.length;i+=4){
+    const alpha=pixels.data[i+3];
+    pixels.data[i]=255;pixels.data[i+1]=255;pixels.data[i+2]=255;pixels.data[i+3]=alpha;
+  }
+  ctx.putImageData(pixels,0,0);
+  backgroundManualMaskCanvas=mask;
+  const initialPixels=ctx.getImageData(0,0,mask.width,mask.height).data;
+  backgroundInitialMaskData=new Uint8ClampedArray(mask.width*mask.height);
+  for(let p=0;p<backgroundInitialMaskData.length;p++)backgroundInitialMaskData[p]=initialPixels[p*4+3];
+  backgroundBrushUndo=[];
+  const overlay=$('#bgManualBrushOverlay');
+  overlay.width=mask.width;overlay.height=mask.height;overlay.hidden=false;
+  overlay.getContext('2d').clearRect(0,0,overlay.width,overlay.height);
+}
+async function rebuildCutoutFromManualMask(){
+  if(!backgroundManualMaskCanvas||!backgroundSourceFile)return;
+  const source=await imageFromBlob(backgroundSourceFile);
+  const canvas=document.createElement('canvas');
+  canvas.width=source.naturalWidth;canvas.height=source.naturalHeight;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw new Error('Could not create the manual cutout canvas.');
+  ctx.drawImage(source,0,0);
+  ctx.globalCompositeOperation='destination-in';
+  ctx.drawImage(backgroundManualMaskCanvas,0,0,canvas.width,canvas.height);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('Could not apply the brush change.')),'image/png'));
+  backgroundBaseBlob=blob;
+  await showProcessedBackground();
+}
+function chooseBgBrush(mode){
+  bgBrushMode=mode==='restore'?'restore':'erase';
+  $('#bgBrushErase').classList.toggle('active',bgBrushMode==='erase');
+  $('#bgBrushRestore').classList.toggle('active',bgBrushMode==='restore');
+  $('#bgBrushModeLabel').textContent=bgBrushMode==='erase'?'ERASE BACKGROUND':'RESTORE SUBJECT';
+  $('#bgManualBrushOverlay').style.cursor=bgBrushMode==='erase'?'crosshair':'copy';
+}
+function bgBrushPoint(event){
+  const wrap=$('#bgResultImageWrap').getBoundingClientRect();
+  if(!wrap.width||!wrap.height||!backgroundManualMaskCanvas)return null;
+  const x=(event.clientX-wrap.left)/wrap.width*backgroundManualMaskCanvas.width;
+  const y=(event.clientY-wrap.top)/wrap.height*backgroundManualMaskCanvas.height;
+  if(x<0||y<0||x>backgroundManualMaskCanvas.width||y>backgroundManualMaskCanvas.height)return null;
+  return {x,y};
+}
+function paintBgBrushSegment(from,to){
+  const ctx=backgroundManualMaskCanvas.getContext('2d');
+  ctx.save();
+  ctx.globalCompositeOperation=bgBrushMode==='erase'?'destination-out':'source-over';
+  ctx.strokeStyle='#fff';ctx.fillStyle='#fff';
+  ctx.lineWidth=Number($('#bgBrushSize').value)||48;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  if(from&&to){
+    ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();
+  }else if(to){
+    ctx.beginPath();ctx.arc(to.x,to.y,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBgBrushCursor(event){
+  const overlay=$('#bgManualBrushOverlay');
+  if(overlay.hidden||!backgroundManualMaskCanvas)return;
+  const ctx=overlay.getContext('2d');
+  ctx.clearRect(0,0,overlay.width,overlay.height);
+  const point=bgBrushPoint(event);
+  if(!point)return;
+  ctx.save();ctx.beginPath();ctx.arc(point.x,point.y,(Number($('#bgBrushSize').value)||48)/2,0,Math.PI*2);
+  ctx.strokeStyle=bgBrushMode==='erase'?'#111':'#fff';ctx.lineWidth=2;ctx.stroke();
+  ctx.beginPath();ctx.arc(point.x,point.y,(Number($('#bgBrushSize').value)||48)/2+2,0,Math.PI*2);
+  ctx.strokeStyle=bgBrushMode==='erase'?'#fff':'#111';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+}
+function saveBgBrushUndo(){
+  if(!backgroundManualMaskCanvas)return;
+  const ctx=backgroundManualMaskCanvas.getContext('2d',{willReadFrequently:true});
+  const pixels=ctx.getImageData(0,0,backgroundManualMaskCanvas.width,backgroundManualMaskCanvas.height).data;
+  const alpha=new Uint8ClampedArray(backgroundManualMaskCanvas.width*backgroundManualMaskCanvas.height);
+  for(let p=0;p<alpha.length;p++)alpha[p]=pixels[p*4+3];
+  backgroundBrushUndo.push(alpha);
+  if(backgroundBrushUndo.length>4)backgroundBrushUndo.shift();
+}
+function restoreBgBrushAlpha(alpha){
+  const width=backgroundManualMaskCanvas.width,height=backgroundManualMaskCanvas.height;
+  const ctx=backgroundManualMaskCanvas.getContext('2d');
+  const image=ctx.createImageData(width,height);
+  for(let p=0;p<alpha.length;p++){const i=p*4;image.data[i]=255;image.data[i+1]=255;image.data[i+2]=255;image.data[i+3]=alpha[p];}
+  ctx.putImageData(image,0,0);
+}
+const bgBrushOverlay=$('#bgManualBrushOverlay');
+bgBrushOverlay.addEventListener('pointerdown',event=>{
+  if(!backgroundFinalBlob||!backgroundManualMaskCanvas)return;
+  const point=bgBrushPoint(event);if(!point)return;
+  event.preventDefault();
+  saveBgBrushUndo();
+  bgBrushPointerActive=true;bgBrushLastPoint=point;
+  bgBrushOverlay.setPointerCapture(event.pointerId);
+  paintBgBrushSegment(null,point);
+  drawBgBrushCursor(event);
+});
+bgBrushOverlay.addEventListener('pointermove',event=>{
+  if(bgBrushPointerActive&&backgroundManualMaskCanvas){
+    const point=bgBrushPoint(event);
+    if(point){paintBgBrushSegment(bgBrushLastPoint,point);bgBrushLastPoint=point;}
+  }else drawBgBrushCursor(event);
+});
+async function finishBgBrushStroke(){
+  if(!bgBrushPointerActive)return;
+  bgBrushPointerActive=false;bgBrushLastPoint=null;
+  $('#bgStatusText').textContent='APPLYING MANUAL EDGE BRUSH…';
+  try{await rebuildCutoutFromManualMask();say(bgBrushMode==='erase'?'Background erased from the cutout.':'Subject detail restored.');}
+  catch(error){say(error.message||'Could not apply the brush stroke.');}
+}
+bgBrushOverlay.addEventListener('pointerup',finishBgBrushStroke);
+bgBrushOverlay.addEventListener('pointercancel',finishBgBrushStroke);
+bgBrushOverlay.addEventListener('pointerleave',()=>{
+  if(!bgBrushPointerActive){const ctx=bgBrushOverlay.getContext('2d');ctx.clearRect(0,0,bgBrushOverlay.width,bgBrushOverlay.height);}
+});
+$('#bgBrushErase').addEventListener('click',()=>chooseBgBrush('erase'));
+$('#bgBrushRestore').addEventListener('click',()=>chooseBgBrush('restore'));
+$('#bgBrushSize').addEventListener('input',()=>$('#bgBrushSizeValue').textContent=$('#bgBrushSize').value+' px');
+$('#bgBrushUndo').addEventListener('click',async()=>{
+  if(!backgroundManualMaskCanvas||!backgroundBrushUndo.length){say('There is no brush stroke to undo.');return;}
+  restoreBgBrushAlpha(backgroundBrushUndo.pop());
+  try{await rebuildCutoutFromManualMask();say('Last manual brush stroke undone.');}
+  catch(error){say(error.message||'Could not undo the brush stroke.');}
+});
+$('#bgBrushReset').addEventListener('click',async()=>{
+  if(!backgroundManualMaskCanvas||!backgroundInitialMaskData){say('Remove a background before resetting the brush.');return;}
+  restoreBgBrushAlpha(backgroundInitialMaskData);backgroundBrushUndo=[];
+  try{await rebuildCutoutFromManualMask();say('Manual edge brush reset to the AI result.');}
+  catch(error){say(error.message||'Could not reset the manual brush.');}
+});
+chooseBgBrush('erase');
+
+$('#bgUseCurrentLayer').addEventListener('click',useCurrentCanvasImageForBackground);
+$('#bgRailUseLayer').addEventListener('click',useCurrentCanvasImageForBackground);
+$('#bgRailOpen').addEventListener('click',()=>$('#backgroundFile').click());
+$('#bgMainUpload').addEventListener('click',()=>$('#backgroundFile').click());
+$('#bgResetWorkspace').addEventListener('click',()=>{
+  resetBackgroundLab();
+  $('#backgroundDropzone').hidden=false;
+  $('#bgEmptyHint').hidden=false;
+  $('#bgHeaderFilename').textContent='NO IMAGE LOADED · UPLOAD TO START';
+  $('#bgCanvasFilename').textContent='Untitled image';
+  $('#bgStatusText').textContent='READY · WAITING FOR IMAGE';
+  $('#bgCanvasStatus').textContent='No image loaded';
+  $('#bgFooterMessage').textContent='Ready · Upload an image to begin';
+  setBackgroundView('compare');setBgZoom(1);selectBackgroundPanel('refine');
 });
 
 function pixelHex(r,g,b) {
