@@ -1,4 +1,10 @@
-import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+let pipeline, env;
+try {
+  ({ pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1'));
+} catch (error) {
+  window.dispatchEvent(new CustomEvent('artora-ai-error', { detail: { message: 'The AI library could not be loaded. Check your internet connection and refresh the editor.' } }));
+  throw error;
+}
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
