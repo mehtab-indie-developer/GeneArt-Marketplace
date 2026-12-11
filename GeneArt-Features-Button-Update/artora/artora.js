@@ -1146,8 +1146,8 @@ assetsPanel.addEventListener('click',function(event){
  const button=event.target.closest('[data-asset="background-remover"]');
  if(button)openBackgroundRemover();
 });
-$('#backgroundModal').addEventListener('click',function(event){if(event.target===this)this.hidden=true;});
-$('#backgroundModal [data-close-modal]').addEventListener('click',function(){$('#backgroundModal').hidden=true;});
+$('#backgroundModal').addEventListener('click',function(event){if(event.target===this){this.hidden=true;setTool('select');}});
+$('#backgroundModal [data-close-modal]').addEventListener('click',function(){$('#backgroundModal').hidden=true;setTool('select');});
 
 
 function initialize(){
