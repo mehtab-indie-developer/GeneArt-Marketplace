@@ -642,6 +642,23 @@ function applyPlatformPreset(key){
  $$('[data-platform]').forEach(b=>b.classList.toggle('active',b.dataset.platform===key));
  $('#platformHint').textContent=p.hint;drawFrame(state.playhead);scheduleSave();
 }
+function wireIntroEffects(){
+ const screen=$('#startScreen');
+ if(!screen||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ screen.addEventListener('pointermove',event=>{
+  if(event.pointerType==='touch')return;
+  const rect=screen.getBoundingClientRect();
+  const nx=(event.clientX-rect.left)/Math.max(1,rect.width)-.5;
+  const ny=(event.clientY-rect.top)/Math.max(1,rect.height)-.5;
+  screen.style.setProperty('--intro-x',(nx*-10).toFixed(1)+'px');
+  screen.style.setProperty('--intro-y',(ny*-7).toFixed(1)+'px');
+  screen.style.setProperty('--intro-art-x',(nx*8).toFixed(1)+'px');
+  screen.style.setProperty('--intro-art-y',(ny*7).toFixed(1)+'px');
+ });
+ screen.addEventListener('pointerleave',()=>{
+  ['--intro-x','--intro-y','--intro-art-x','--intro-art-y'].forEach(key=>screen.style.removeProperty(key));
+ });
+}
 function wireStudioEnhancements(){
  const setTheme=theme=>{document.documentElement.dataset.theme=theme;$('#themeToggleButton').textContent=theme==='light'?'◐ Dark':'☼ Light';};
  $('#toolTabs').addEventListener('click',event=>{const button=event.target.closest('[data-tool-tab]');if(button)setToolTab(button.dataset.toolTab);});
@@ -704,6 +721,7 @@ function wireStudioEnhancements(){
 
 function init(){
  $('#editorApp').hidden=true;
+ wireIntroEffects();
  wireStudioEnhancements();
  $('#undoButton').addEventListener('click',()=>applyHistory(state.historyIndex-1));
  $('#redoButton').addEventListener('click',()=>applyHistory(state.historyIndex+1));
