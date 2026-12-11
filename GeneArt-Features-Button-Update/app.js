@@ -1552,41 +1552,25 @@ function audioTrackCardMarkup(asset, featureLabel) {
   const saved = state.saved.includes(asset.id);
   const subcategory = Array.isArray(asset.subcategories) && asset.subcategories.length
     ? asset.subcategories[0] : 'Audio';
-  const tags = (Array.isArray(asset.tags) ? asset.tags : []).slice(0, 4)
-    .map(tag => '<span>#' + escapeHTML(tag) + '</span>').join('');
-  const origin = creatorOriginBadgeMarkup(asset);
   const filename = asset.audioFilename || 'audio.ogg';
-  const format = asset.format || 'OGG Vorbis (.ogg)';
-  const playerSource = asset.audioFile || '';
+  const origin = creatorOriginBadgeMarkup(asset);
+  const description = asset.description || 'Individual audio asset. Open to listen and view full details.';
+  const audioSize = asset.fileSize || 'Size not supplied';
   return '<article class="asset-card asset-card-audio ga-audio-track-card" data-audio-asset="' + escapeHTML(asset.id) + '">' +
     '<div class="ga-audio-art-wrap">' +
-      audioArtworkMarkup(asset) +
-      (featureLabel ? '<span class="ga-audio-feature-badge">' + escapeHTML(featureLabel) + '</span>' : '') +
+      '<button class="ga-audio-art-open" type="button" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
+        audioArtworkMarkup(asset) +
+        (featureLabel ? '<span class="ga-audio-feature-badge">' + escapeHTML(featureLabel) + '</span>' : '') +
+      '</button>' +
       '<button class="asset-save ' + (saved ? 'is-saved' : '') + '" type="button" data-save="' + escapeHTML(asset.id) + '" aria-label="' + (saved ? 'Remove from' : 'Save to') + ' saved assets" aria-pressed="' + saved + '">' + (saved ? '♥' : '♡') + '</button>' +
     '</div>' +
-    '<div class="ga-audio-track-content">' +
-      '<div class="ga-audio-track-eyebrow"><span>' + escapeHTML(subcategory.toUpperCase()) + '</span><span>CC0 1.0</span></div>' +
-      '<h3 title="' + escapeHTML(asset.name) + '">' + escapeHTML(asset.name) + '</h3>' +
-      '<p class="ga-audio-card-description">' + escapeHTML(asset.description || 'Individual audio asset preview.') + '</p>' +
-      '<div class="ga-audio-tag-list">' + tags + '</div>' +
-      '<div class="ga-audio-inline-player">' +
-        '<audio controls preload="none" data-ga-audio-track-player src="' + escapeHTML(playerSource) + '" aria-label="Play ' + escapeHTML(asset.name) + '">' +
-          'Your browser does not support the audio player.' +
-        '</audio>' +
-        '<div class="ga-audio-player-meta"><small data-ga-audio-status>READY TO PREVIEW</small><small data-audio-duration>Duration loads on play</small></div>' +
-      '</div>' +
-      '<div class="ga-audio-metadata-grid">' +
-        '<div><small>FILE FORMAT</small><strong>OGG Vorbis</strong></div>' +
-        '<div><small>FILE SIZE</small><strong>' + escapeHTML(asset.fileSize || 'Not supplied') + '</strong></div>' +
-        '<div><small>CREATOR</small><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div>' +
-        '<div><small>LICENSE</small><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong></div>' +
-      '</div>' +
-      (origin ? '<div class="ga-audio-origin-row"><small>CREATION ORIGIN</small>' + origin + '</div>' : '') +
-    '</div>' +
-    '<div class="ga-audio-card-actions">' +
-      '<a class="ga-audio-single-download" href="' + escapeHTML(playerSource) + '" download="' + escapeHTML(filename) + '"><span aria-hidden="true">↓</span> DOWNLOAD THIS SOUND</a>' +
-      '<span>' + escapeHTML(filename) + '</span>' +
-    '</div>' +
+    '<button class="ga-audio-track-open" type="button" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' audio details">' +
+      '<span class="ga-audio-track-eyebrow"><span>' + escapeHTML(subcategory.toUpperCase()) + '</span><span>OGG · CC0</span></span>' +
+      '<strong class="ga-audio-track-title">' + escapeHTML(asset.name) + '</strong>' +
+      '<span class="ga-audio-card-description">' + escapeHTML(description) + '</span>' +
+      '<span class="ga-audio-track-footer"><span>' + escapeHTML(audioSize) + '</span><b>VIEW DETAILS ↗</b></span>' +
+    '</button>' +
+    (origin ? '<div class="ga-audio-origin-row"><small>CREATION ORIGIN</small>' + origin + '</div>' : '') +
   '</article>';
 }
 
