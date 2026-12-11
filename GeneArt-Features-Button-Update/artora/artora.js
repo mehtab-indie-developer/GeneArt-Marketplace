@@ -1426,7 +1426,11 @@ async function softenCutout(blob, amount) {
   return await new Promise(resolve=>source.toBlob(result=>resolve(result||blob),'image/png'));
 }
 function setBackgroundProgress(title, detail) {
-  $('#backgroundProgress').hidden = false;
+  const panel = $('#backgroundProgress');
+  panel.hidden = false;
+  panel.classList.remove('error');
+  $('#backgroundProgress .progress-spinner').hidden = false;
+  $('#retryFailedBackground').hidden = true;
   $('#backgroundProgressTitle').textContent = title;
   $('#backgroundProgressText').textContent = detail || 'Please keep this workspace open while the cut-out is prepared.';
 }
@@ -1481,10 +1485,14 @@ async function runBackgroundAI(file) {
     await showProcessedBackground();
     say('Background removed with '+(ai.lastModel||'AI')+'. Download the PNG or edit it in Artora.');
   } catch (error) {
-    $('#backgroundProgress').hidden = false;
+    const panel = $('#backgroundProgress');
+    panel.hidden = false;
+    panel.classList.add('error');
+    $('#backgroundProgress .progress-spinner').hidden = true;
     $('#backgroundProgressTitle').textContent = 'Background removal could not finish';
     $('#backgroundProgressText').textContent = error && error.message ? error.message : 'Check your connection and try again.';
-    say('AI background removal failed.');
+    $('#retryFailedBackground').hidden = !backgroundSourceFile;
+    say('AI background removal failed. The detailed reason is shown in the remover.');
   } finally {
     backgroundRunning = false;
   }
@@ -1514,6 +1522,9 @@ $('#backgroundFile').addEventListener('change', event => {
   event.target.value = '';
 });
 $('#retryBackgroundAI').addEventListener('click', () => { if (backgroundSourceFile) runBackgroundAI(backgroundSourceFile); });
+$('#retryFailedBackground').addEventListener('click', () => {
+  if (backgroundSourceFile) runBackgroundAI(backgroundSourceFile);
+});
 $('#edgeSoftness').addEventListener('input', () => {
   $('#edgeSoftnessValue').textContent = $('#edgeSoftness').value;
   if (backgroundBaseBlob) showProcessedBackground().catch(error => say(error.message || 'Could not soften the edge.'));
