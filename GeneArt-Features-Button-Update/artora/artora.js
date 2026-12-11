@@ -680,7 +680,7 @@ document.addEventListener('keydown',ev=>{
  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ev.preventDefault();ev.shiftKey?redo():undo();}
  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='y'){ev.preventDefault();redo();}
  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='s'){ev.preventDefault();saveProject();}
- if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='o'){ev.preventDefault();$('#imageFile').click();}
+ if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='o'){ev.preventDefault();requestOpenImageAsPage();}
  if(ev.key==='Delete'&&activeSelectionMask&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){ev.preventDefault();deleteImagePixelsInSelection();return;}if(ev.key==='Delete'&&selectedLayer()&&!selectedLayer().locked&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))deleteSelected();
 });
 function startMode(mode){
@@ -1853,6 +1853,59 @@ const menuDefinitions={
   effects:[['BLUR & DETAIL','blur','Gaussian-style blur'],['','sharpen','Sharpen'],['ARTISTIC','emboss','Emboss'],['','edge','Edge detect'],['','noise','Add noise'],['','pixelate','Pixelate / mosaic'],['','vignette','Vignette']],
   view:[['ZOOM','fit','Fit canvas'],['','zoom-in','Zoom in'],['','zoom-out','Zoom out'],['','zoom-100','Reset zoom'],['PANELS','history-panel','History'],['','colors-panel','Colours']]
 };
+
+menuDefinitions.file=[
+  ['DOCUMENT','new-page','New page'],
+  ['','open-image','Open image as new page'],
+  ['','open-project','Open Artora project'],
+  ['','save-project','Save project backup'],
+  ['','export-image','Export current page'],
+  ['','close-page','Close current page']
+];
+menuDefinitions.edit=[
+  ['HISTORY','undo','Undo'],
+  ['','redo','Redo'],
+  ['SELECTION','select-all','Select all'],
+  ['','invert-selection','Invert selection'],
+  ['','copy-selection','Copy selection to new layer'],
+  ['','cut-selection','Cut selection to new layer'],
+  ['','crop-selection','Crop to selection'],
+  ['','deselect','Deselect']
+];
+menuDefinitions.window=[
+  ['PANELS','properties-panel','Properties'],
+  ['','layers-panel','Layers'],
+  ['','assets-panel','Assets'],
+  ['','history-panel','History'],
+  ['','colors-panel','Colours']
+];
+menuDefinitions.help=[
+  ['KEYBOARD SHORTCUTS','shortcuts','Show keyboard shortcuts'],
+  ['ABOUT','about','About Artora Studio']
+];
+const previousRunStudioCommandMenus=runStudioCommand;
+runStudioCommand=function(command) {
+  if(command==='new-page'){createNewPage();return;}
+  if(command==='open-image'){requestOpenImageAsPage();return;}
+  if(command==='open-project'){$('#projectFile').click();return;}
+  if(command==='save-project'){saveProject();return;}
+  if(command==='export-image'){exportPng();return;}
+  if(command==='close-page'){closePage(activePageIndexes[doc.mode]||0);return;}
+  if(command==='undo'){undo();return;}
+  if(command==='redo'){redo();return;}
+  if(command==='properties-panel'){setInspector('properties');return;}
+  if(command==='layers-panel'){setInspector('layers');return;}
+  if(command==='assets-panel'){setInspector('assets');return;}
+  if(command==='shortcuts'){say('Ctrl+N New Page · Ctrl+O Open Image · Ctrl+S Save Project · Ctrl+Z Undo · Ctrl+Y Redo · [ ] Brush size · + / − Zoom');return;}
+  if(command==='about'){say('Artora Studio by GeneArt · Browser-based image and design editor.');return;}
+  previousRunStudioCommandMenus(command);
+};
+document.addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='n'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){
+    event.preventDefault();createNewPage();
+  }
+});
+
 const menuPanel=$('#menuCommandPanel');
 $$('.studio-menu-buttons [data-menu]').forEach(button=>button.addEventListener('click',()=>{
   const menu=button.dataset.menu;
