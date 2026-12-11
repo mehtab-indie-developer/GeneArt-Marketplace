@@ -3634,7 +3634,7 @@ function showFeatures() {
     <section class="feature-app-detail" aria-live="polite">
       <header class="feature-app-identity">
         <div class="feature-app-identity-art ${item.id === 'artora' ? 'artora-feature-identity-mark' : ''}">
-          ${item.id === 'artora' ? '<span class="artora-feature-monogram" aria-hidden="true">A</span><span class="artora-feature-monogram-caption">ARTORA STUDIO</span>' : `<img src="${escapeHTML(item.image)}" alt="Feature artwork for ${escapeHTML(item.name)}">`}
+          ${item.id === 'artora' ? '<img class="artora-feature-logo" src="assets/features/cards/artora.svg?v=20261212-artora-logo-01" alt="Artora logo"><span class="artora-feature-monogram-caption">ARTORA STUDIO</span>' : `<img src="${escapeHTML(item.image)}" alt="Feature artwork for ${escapeHTML(item.name)}">`}
         </div>
         <div class="feature-app-identity-copy">
           <span class="feature-app-kicker">FEATURE ${item.number} / GENEART APPLICATION</span>
@@ -3824,7 +3824,7 @@ ${item.id === 'artora' ? '' : `
 
     <div class="feature-app-switcher" role="group" aria-label="Choose a GeneArt application">
       ${featureItems.map(item => `<button class="feature-app-tab" type="button" data-feature-id="${escapeHTML(item.id)}" aria-pressed="false" aria-label="Show ${escapeHTML(item.name)}">
-        <span class="feature-app-tab-art ${item.id === 'artora' ? 'artora-feature-tab-mark' : ''}">${item.id === 'artora' ? '<span aria-hidden="true">A</span>' : `<img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">`}</span>
+        <span class="feature-app-tab-art ${item.id === 'artora' ? 'artora-feature-tab-mark' : ''}">${item.id === 'artora' ? '<img src="assets/features/cards/artora.svg?v=20261212-artora-logo-01" alt="Artora logo">' : `<img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">`}</span>
         <strong>${escapeHTML(item.name)}</strong>
         <small>${escapeHTML(item.detail)}</small>
       </button>`).join('')}
