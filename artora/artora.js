@@ -12,6 +12,7 @@ const layersPanel = $('#layersPanel');
 const assetsPanel = $('#assetsPanel');
 const toast = $('#toast');
 let doc, nextId=1, activeTool='select', activeColor=$('#activeColor').value, brushSize=8, zoom=1;
+let brushOpacity=1, brushHardness=100, brushPreset='hard', spacePanHeld=false;
 let pointerAction=null, cropRect=null, undoStack=[], redoStack=[], toastTimer=0, saveTimer=0;
 let signatureInk=false, signatureDown=false, workspaces={image:null,ui:null,youtube:null};
 const imageCache = new Map();
@@ -203,6 +204,8 @@ function drawLayer(l){
   if(l.points&&l.points.length){
    ctx.globalCompositeOperation=l.erase?'destination-out':'source-over';
    ctx.strokeStyle=l.color||'#111111';ctx.lineWidth=l.size||8;ctx.lineCap='round';ctx.lineJoin='round';
+   const pathBlur=Math.max(0,(100-Number(l.hardness==null?100:l.hardness))/100*(l.size||8)*.18);
+   ctx.filter=pathBlur>0?'blur('+pathBlur+'px)':'none';
    ctx.beginPath();ctx.moveTo(l.points[0].x,l.points[0].y);
    l.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
    if(l.points.length===1)ctx.lineTo(l.points[0].x+.1,l.points[0].y+.1);
@@ -814,8 +817,16 @@ function positionTextEditor() {
 function commitTextEdit(cancel) {
  if(!editingTextLayer)return;
  const layer=editingTextLayer;
- if(cancel)layer.text=textOriginalValue;
- else layer.text=textEditor.value;
+ const editedText=textEditor.value;
+ if(cancel){
+  layer.text=textOriginalValue;
+ }else if(editedText!==textOriginalValue){
+  layer.text=textOriginalValue;
+  checkpoint('Edit text');
+  layer.text=editedText;
+ }else{
+  layer.text=editedText;
+ }
  layer.name=(layer.text||'Text').trim().slice(0,28)||'Text';
  editingTextLayer=null;
  textEditor.hidden=true;
@@ -921,7 +932,15 @@ function pointerDownUpgrade(event) {
  if(activeTool==='brush'||activeTool==='eraser') {
   checkpoint();
   const isErase=activeTool==='eraser';
-  const layer=makeLayer('path',{name:isErase?'Eraser stroke':'Brush stroke',points:[point],color:activeColor,size:isErase?eraserSize:brushSize,erase:isErase});
+  const layer=makeLayer('path',{
+    name:isErase?'Eraser stroke':'Brush stroke',
+    points:[point],color:activeColor,
+    size:isErase?eraserSize:(brushPreset==='pencil'?1:brushSize),
+    opacity:brushPreset==='marker'?Math.min(brushOpacity,.58):brushOpacity,
+    hardness:brushPreset==='soft'?Math.min(brushHardness,48):100,
+    brushPreset:brushPreset,
+    erase:isErase
+  });
   doc.layers.push(layer);doc.selected=layer.id;
   pointerAction={kind:'paint',layer:layer};
   renderCanvas(false);updateBrushCursor(event);return;
@@ -1333,6 +1352,8 @@ drawLayer = function(layer) {
   } else if (layer.type === 'path' && layer.pressureAware && layer.points && layer.points.length) {
     ctx.strokeStyle = layer.color || activeColor; ctx.fillStyle = layer.color || activeColor;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const pressureBlur=Math.max(0,(100-Number(layer.hardness==null?100:layer.hardness))/100*(layer.size||2)*.18);
+    ctx.filter=pressureBlur>0?'blur('+pressureBlur+'px)':'none';
     if (layer.points.length === 1) {
       const point = layer.points[0]; const radius = Math.max(.5, (layer.size || 2) * (.2 + .8 * (point.pressure || .5)) / 2);
       ctx.beginPath(); ctx.arc(point.x,point.y,radius,0,Math.PI*2); ctx.fill();
@@ -2989,18 +3010,24 @@ updateClassicWheelMarker(activeColor);
 $('#wheelPrimaryChip').style.background=activeColor;
 updateClassicSecondaryChip();
 
-const setInspectorClassicDocks=setInspector;
 setInspector=function(name){
-  setInspectorClassicDocks(name);
-  if(name==='layers'){
-    historyPanel.hidden=false;
-    layersPanel.hidden=false;
-    props.hidden=true;
-    assetsPanel.hidden=true;
-    colorsPanel.hidden=true;
-    renderHistoryPanel();
-    renderLayers();
-  }
+  const allowed=['properties','layers','assets','history','colors'];
+  const active=allowed.includes(name)?name:'properties';
+  $('.inspector-tab').forEach(button=>{
+    const selected=button.dataset.inspector===active;
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-selected',selected?'true':'false');
+  });
+  props.hidden=active!=='properties';
+  layersPanel.hidden=active!=='layers';
+  assetsPanel.hidden=active!=='assets';
+  historyPanel.hidden=active!=='history';
+  colorsPanel.hidden=active!=='colors';
+  if(active==='properties')renderProperties();
+  if(active==='layers')renderLayers();
+  if(active==='assets')renderAssets();
+  if(active==='history')renderHistoryPanel();
+  if(active==='colors')renderColorsPanel();
 };
 
 /* Contextual typography control in the left tool-options dock. */
@@ -3044,6 +3071,142 @@ fitCanvas=function(){
  canvas.style.height=Math.max(1,Math.round(doc.height*scale))+'px';
  $('#zoomLabel').textContent=zoom===1?'Fit':Math.round(scale*100)+'%';
 };
+
+
+
+/* ARTORA PRO WORKSPACE — contextual controls, panel switching and canvas navigation. */
+function syncToolOptions(name){
+  const labelNames={
+    select:'Move / Select', 'select-rect':'Rectangle Select','select-ellipse':'Ellipse Select',lasso:'Freehand Lasso',
+    brush:'Brush',eraser:'Eraser',text:'Text',shape:'Rectangle Shape',crop:'Crop',image:'Insert Image',
+    background:'Background Remover',pencil:'Pencil',line:'Line',ellipse:'Ellipse',gradient:'Gradient',
+    wand:'Magic Wand',fill:'Flood Fill',picker:'Colour Picker',clone:'Clone Stamp',recolor:'Recolour',zoom:'Zoom'
+  };
+  $('#activeToolName').textContent=labelNames[name]||name;
+  const groups={
+    primary:['brush','eraser','text','shape','pencil','line','ellipse','gradient','fill','recolor'],
+    secondary:['gradient'],
+    preset:['brush'],
+    brushSize:['brush','clone'],
+    eraserSize:['eraser'],
+    opacity:['brush','eraser'],
+    hardness:['brush','eraser'],
+    tolerance:['wand','fill','recolor'],
+    shape:['shape','ellipse','line'],
+    font:['text']
+  };
+  $('[data-option-group]').forEach(group=>{
+    const key=group.dataset.optionGroup;
+    group.hidden=!(groups[key]||[]).includes(name);
+  });
+}
+const setToolBeforeOptions=setTool;
+setTool=function(name){
+  setToolBeforeOptions(name);
+  syncToolOptions(name);
+};
+
+$('#brushPreset').addEventListener('change',event=>{
+  brushPreset=event.target.value;
+  if(brushPreset==='soft')$('#brushHardness').value=String(Math.min(brushHardness,48));
+  if(brushPreset==='hard')$('#brushHardness').value='100';
+  brushHardness=Number($('#brushHardness').value);
+  $('#brushHardnessValue').textContent=brushHardness+'%';
+  say(brushPreset==='soft'?'Soft round brush selected.':brushPreset==='marker'?'Marker preset selected.':brushPreset==='pencil'?'Fine pencil preset selected.':'Hard round brush selected.');
+});
+$('#brushOpacity').addEventListener('input',event=>{
+  brushOpacity=Number(event.target.value)/100;
+  $('#brushOpacityValue').textContent=event.target.value+'%';
+});
+$('#brushHardness').addEventListener('input',event=>{
+  brushHardness=Number(event.target.value);
+  $('#brushHardnessValue').textContent=brushHardness+'%';
+  if(brushPreset!=='soft'&&brushHardness<55){brushPreset='soft';$('#brushPreset').value='soft';}
+  if(brushPreset==='soft'&&brushHardness>55){brushPreset='hard';$('#brushPreset').value='hard';}
+});
+
+const appShell=$('.app-shell');
+function syncFullscreenButton(){
+  const active=!!document.fullscreenElement;
+  $('#toggleFullscreen').setAttribute('aria-label',active?'Exit full screen':'Enter full screen');
+  $('#toggleFullscreen').title=active?'Exit full screen':'Enter full screen';
+  $('#toggleFullscreen span').textContent=active?'Exit full screen':'Full screen';
+}
+$('#toggleFullscreen').addEventListener('click',async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else if(appShell.requestFullscreen)await appShell.requestFullscreen();
+    else throw new Error('Full screen is not supported by this browser.');
+  }catch(error){say(error.message||'Could not enter full screen.');}
+});
+document.addEventListener('fullscreenchange',syncFullscreenButton);
+$('#toggleCanvasFocus').addEventListener('click',()=>{
+  appShell.classList.toggle('canvas-focus');
+  const focused=appShell.classList.contains('canvas-focus');
+  $('#toggleCanvasFocus').textContent=focused?'Exit canvas focus':'Canvas focus';
+  $('#toggleCanvasFocus').title=focused?'Restore the editor panels':'Hide panels for a larger canvas';
+});
+document.addEventListener('keydown',event=>{
+  const tag=document.activeElement&&document.activeElement.tagName;
+  if(event.code==='Space'&&!event.repeat&&!['INPUT','TEXTAREA','SELECT'].includes(tag)){
+    spacePanHeld=true;
+    if(document.activeElement===document.body)event.preventDefault();
+  }
+});
+document.addEventListener('keyup',event=>{if(event.code==='Space')spacePanHeld=false;});
+window.addEventListener('blur',()=>{spacePanHeld=false;});
+
+const priorPanDown=pointerDownUpgrade;
+const priorPanMove=pointerMoveUpgrade;
+const priorPanFinish=pointerFinishUpgrade;
+canvas.removeEventListener('pointerdown',priorPanDown,true);
+canvas.removeEventListener('pointermove',priorPanMove,true);
+canvas.removeEventListener('pointerup',priorPanFinish,true);
+canvas.removeEventListener('pointercancel',priorPanFinish,true);
+pointerDownUpgrade=function(event){
+  const panGesture=event.target===canvas&&(event.button===1||(event.button===0&&spacePanHeld));
+  if(panGesture){
+    event.preventDefault();event.stopImmediatePropagation();
+    if(canvas.setPointerCapture)canvas.setPointerCapture(event.pointerId);
+    pointerAction={
+      kind:'pan',startX:event.clientX,startY:event.clientY,
+      scrollLeft:stage.scrollLeft,scrollTop:stage.scrollTop
+    };
+    canvas.style.cursor='grabbing';
+    return;
+  }
+  priorPanDown(event);
+};
+pointerMoveUpgrade=function(event){
+  if(pointerAction&&pointerAction.kind==='pan'){
+    event.preventDefault();event.stopImmediatePropagation();
+    stage.scrollLeft=pointerAction.scrollLeft-(event.clientX-pointerAction.startX);
+    stage.scrollTop=pointerAction.scrollTop-(event.clientY-pointerAction.startY);
+    return;
+  }
+  priorPanMove(event);
+};
+pointerFinishUpgrade=function(event){
+  if(pointerAction&&pointerAction.kind==='pan'){
+    event.preventDefault();event.stopImmediatePropagation();
+    pointerAction=null;canvas.style.cursor=activeTool==='select'?'default':'crosshair';
+    return;
+  }
+  priorPanFinish(event);
+};
+canvas.addEventListener('pointerdown',pointerDownUpgrade,true);
+canvas.addEventListener('pointermove',pointerMoveUpgrade,true);
+canvas.addEventListener('pointerup',pointerFinishUpgrade,true);
+canvas.addEventListener('pointercancel',pointerFinishUpgrade,true);
+stage.addEventListener('wheel',event=>{
+  if(!event.ctrlKey)return;
+  event.preventDefault();
+  zoom=event.deltaY<0?Math.min(4,zoom*1.12):Math.max(.25,zoom/1.12);
+  fitCanvas();
+},{passive:false});
+
+syncToolOptions(activeTool);
+syncFullscreenButton();
 
 initialize();
 })();
