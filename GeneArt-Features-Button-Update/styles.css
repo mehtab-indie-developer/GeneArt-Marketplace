@@ -8070,3 +8070,18 @@ body.ga-preview-open{overflow:hidden}
 .ga-audio-pack-page .audio-player-track-line>div>strong{max-width:100%}
 @media(max-width:760px){.ga-audio-pack-page .audio-detail-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.ga-audio-pack-card{max-width:none}.ga-audio-pack-art{height:145px}.ga-audio-pack-copy{padding:12px}.ga-audio-pack-page .audio-detail-layout{gap:12px}}
+
+
+/* Apps & Games full viewport layout sizing. The content itself stays scrollable. */
+.modal-backdrop.ga-fullscreen-detail-open .modal-panel.ga-app-store-modal-panel .ga-app-store-page{
+  width:100%;min-height:100dvh;box-sizing:border-box
+}
+.modal-backdrop.ga-fullscreen-detail-open .modal-panel.ga-app-store-modal-panel .ga-play-topbar{
+  width:100%;box-sizing:border-box
+}
+.modal-backdrop.ga-fullscreen-detail-open .modal-panel.ga-app-store-modal-panel .ga-play-page-content{
+  width:min(100%,1420px);box-sizing:border-box
+}
+.modal-backdrop.ga-fullscreen-detail-open .modal-panel.ga-app-store-modal-panel .ga-play-demo-note{
+  display:none!important
+}
