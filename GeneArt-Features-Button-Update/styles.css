@@ -7361,3 +7361,43 @@ body.ga-preview-open{overflow:hidden}
  .ga-lightbox-step-next{right:5px}
  .ga-asset-lightbox-stage img{max-width:calc(100% - 64px)}
 }
+
+
+/* Creator, licensing and top actions for the GeneArt asset detail experience */
+.asset-detail-page .detail-topline{min-height:40px}
+.ga-asset-top-ident{display:flex;align-items:center;gap:11px;min-width:0}
+.ga-asset-top-category{padding:5px 8px;border:1px solid #d9e0e8;border-radius:5px;background:#fff;color:#354356;font-size:8px;letter-spacing:.08em}
+.ga-asset-top-close{display:inline-flex;align-items:center;gap:9px;min-height:33px;padding:6px 11px;border:1px solid #d2dbe5;border-radius:7px;background:#fff;color:#455264;font-size:9px;font-weight:900;letter-spacing:.08em;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.ga-asset-top-close b{font-size:17px;line-height:12px;font-weight:600;color:#bd334d}
+.ga-asset-top-close:hover{border-color:#e2a1ad;background:#fff0f3;color:#9d243b}
+.ga-asset-owner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ga-asset-owner-card{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:15px;border:1px solid #dce2e9;border-radius:10px;background:#fff;box-shadow:0 5px 18px rgba(37,49,67,.045)}
+.ga-asset-owner-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #dce4ee;border-radius:9px;background:#f0f4f8;color:#c33a54;font-size:17px}
+.ga-asset-owner-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.ga-asset-owner-copy>small{color:#7a8695;font-size:8px;font-weight:900;letter-spacing:.14em}
+.ga-asset-owner-copy>strong{color:#263342;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.ga-asset-owner-copy>p{margin:0;color:#647181;font-size:10px;line-height:1.5}
+.ga-asset-origin-line{margin-top:2px}
+.ga-asset-owner-card .asset-origin-badge{font-size:8px}
+.ga-asset-creator-link{display:inline-flex;align-items:center;gap:5px;margin-top:4px;color:#b12e47;font-size:9px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.ga-asset-creator-link:hover{text-decoration:underline;color:#831d33}
+.ga-asset-license-status{display:inline-flex;align-items:center;min-height:19px;padding:3px 7px;border:1px solid #bbdfc8;border-radius:5px;background:#eff9f2;color:#287548;font-size:8px;font-weight:900;letter-spacing:.07em}
+.ga-asset-license-status.is-review{border-color:#efd5a0;background:#fff8e9;color:#8e5e16}
+.ga-asset-attribution-copy{margin-top:3px;padding:7px 9px;border:1px solid #d5dce5;border-radius:6px;background:#f6f8fa;color:#455365;font-size:8px;font-weight:900;letter-spacing:.07em;cursor:pointer}
+.ga-asset-attribution-copy:hover{border-color:#e1a2ae;background:#fff2f4;color:#a5263f}
+.ga-asset-release-card{grid-column:1/-1;align-items:center;padding:11px 15px}
+.ga-asset-release-card .ga-asset-owner-icon{flex-basis:30px;width:30px;height:30px}
+.asset-detail-page .detail-section-heading#gaAssetCreator{margin-top:24px}
+.ga-asset-section-nav button[aria-current="location"]{border-color:#e4a6b0;background:#fff0f2;color:#a5243d}
+.ga-asset-lightbox-actions [data-ga-preview-open-file]{font-size:15px}
+@media(max-width:900px){
+ .ga-asset-owner-grid{grid-template-columns:1fr}
+ .ga-asset-release-card{grid-column:auto}
+}
+@media(max-width:600px){
+ .ga-asset-top-ident{align-items:flex-start;flex-direction:column;gap:5px}
+ .ga-asset-top-close{min-height:31px;padding:5px 9px}
+ .ga-asset-owner-card{padding:12px}
+ .ga-asset-owner-copy>strong{font-size:13px}
+ .ga-asset-release-card{align-items:flex-start}
+}
