@@ -79,7 +79,7 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['UI', 'HUD', 'interface', 'game'], featured: true, date: '2026-11-16', downloads: []
   },
   {
-    id: 'nebula-artwork', name: 'Nebula — Abstract Artwork', category: 'Art', type: 'art', price: 'Free',
+    id: 'nebula-artwork', name: 'Nebula — Abstract Artwork', category: 'Art', type: 'art', price: 'Free', subcategories: ['Images'],
     image: 'assets/previews/nebula-art.svg',
     description: 'A space-inspired abstract artwork preview. Image listings can provide resolution, color profile, file type, license and a full-size preview for visitors.',
     format: 'PNG · JPG (example)', fileSize: 'Preview only', compatibility: 'Windows · macOS · Web',
@@ -2031,7 +2031,7 @@ function filteredAssets() {
     const matchesSearch = !state.search || searchable.includes(state.search.toLowerCase());
     const matchesCategory = state.category === 'all' ? (asset.category !== 'Audio' || Boolean(state.search)) : asset.category === state.category;
     // UI Audio subcategories are intentionally combined in one shared sound-pack detail page.
-    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models';
+    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Art';
     const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
     const matchesType = state.type === 'all' || asset.type === state.type;
     const matchesQuick = state.quickFilter === 'all' ||
@@ -2099,6 +2099,13 @@ function renderMaterialSubcategoryFilters() {
       allLabel: 'All Tools',
       groupLabel: 'Filter tools by subcategory',
       subcategories: ['Blender Add-ons', 'Web Tools', 'Plugins', 'SDKs & APIs', 'Scripts & Utilities', 'Developer Tools', 'Pipeline Tools', 'Game Engine Tools', 'Design & Workflow Tools']
+    },
+    'Art': {
+      eyebrow: 'GENEART ART LIBRARY',
+      title: 'Explore art by type',
+      allLabel: 'All Art',
+      groupLabel: 'Filter art by subcategory',
+      subcategories: ['Images', 'Paintings', 'HDR Images']
     }
   };
   // Do not split Button Clicks, Mouse Actions, Hover & Rollover, or Switches into separate Audio collections.
