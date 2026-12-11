@@ -4204,6 +4204,13 @@ function initEvents() {
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
+      const assetLightbox = $('[data-ga-asset-lightbox]');
+      if (assetLightbox && !assetLightbox.hidden) {
+        assetLightbox.hidden = true;
+        document.body.classList.remove('ga-preview-open');
+        event.preventDefault();
+        return;
+      }
       const ageGate = $('#geneartAgeGate');
       if (ageGate) ageGate.remove();
       if ($('#aboutOverlay') && !$('#aboutOverlay').hidden) closeAbout();
