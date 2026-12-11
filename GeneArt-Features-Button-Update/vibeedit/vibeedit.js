@@ -857,7 +857,7 @@ function init(){
 }
 async function boot(){
  init();state.db=await dbOpen();resetHistory();requestPersistentStorage();registerPWA();
- if(state.db){try{const rows=await dbAll('projects');if(rows.length){const latest=rows.sort((a,b)=>b.updatedAt-a.updatedAt)[0];$('#startScreen').hidden=false;$('#startCopy')?.setAttribute('data-recent','true');}}catch(_){}}
+ if(state.db){try{const rows=await dbAll('projects');if(rows.length){const latest=rows.sort((a,b)=>b.updatedAt-a.updatedAt)[0];$('#startScreen').hidden=false;}}catch(_){}}
  refreshBackgroundOptions();setCanvasSize();updateTimeline();drawFrame(0);
  if(navigator.storage?.estimate){try{const q=await navigator.storage.estimate();if(q.quota)$('#storageStatus').textContent='LOCAL STORAGE · '+formatBytes(q.usage||0)+' USED';}catch(_){}}
 }
