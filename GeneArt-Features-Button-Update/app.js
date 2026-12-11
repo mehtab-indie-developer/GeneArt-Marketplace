@@ -4310,7 +4310,23 @@ function showSupport() {
 function showFeatures() {
   const featureItems = FEATURE_ITEMS;
 
-  const renderFeatureDetail = item => `
+  const FEATURE_CAPABILITIES = {
+ artora:['Image editing and retouching tools','Brush, eraser, lasso and selection tools','Layers, history and canvas controls','Text and typography controls','UI design and component layouts','YouTube thumbnail workspace','Starter templates and creator assets','Signature and decorative badge studio','Background remover workflow','PNG, JPEG and WebP export'],
+ converthub:['Image Converter — PNG, JPG, WebP, AVIF and resize','Audio Converter — WAV and MP3','Video Converter — local video to WebM','PDF Tools — images to PDF, merge, split and PNG','Document Converter — TXT, HTML, Markdown and DOCX','Data Converter — CSV, JSON, XML, YAML and TSV','Archive Tools — ZIP, extract and GZIP','3D Model Converter — GLB, OBJ, STL and PLY','2D to 3D — image relief, raised text and STL','Vector & Technical — SVG, GeoJSON, KML and CSV'],
+ vibeedit:['Local video, image and audio import','Video, overlay, title and audio timeline tracks','Trim, move, split, duplicate and delete clips','Preview monitor with 16:9, 9:16, 1:1 and 4:3 formats','Text titles, subtitles, font and placement controls','Image crop, fit, scale, position and opacity','Nine visual looks, brightness, contrast and saturation','Basic green-screen colour key','Clip speed, volume, mute and audio fades','Offline-ready local projects and undo / redo','WebM or MP4 export when the browser supports it']
+};
+function renderFeatureCapabilities(item) {
+ const features=FEATURE_CAPABILITIES[item.id]||[];
+ return `<section class="feature-app-capabilities" aria-label="${escapeHTML(item.name)} features">
+  <div class="feature-app-section-heading"><div><span>02 / WHAT'S INCLUDED</span><h4>Features &amp; tools</h4>
+   <p>${features.length?'A clear list of currently available tools and workflows.':'Detailed features will be published when this application has a working preview.'}</p></div>
+   <small>${features.length?String(features.length).padStart(2,'0')+' FEATURES':'IN DEVELOPMENT'}</small>
+  </div>
+  ${features.length?'<ul class="feature-app-capability-list">'+features.map((feature,index)=>'<li><span>'+String(index+1).padStart(2,'0')+'</span><strong>'+escapeHTML(feature)+'</strong></li>').join('')+'</ul>':'<div class="feature-app-capability-empty">This listing is reserved for real application screenshots, feature details and a verified download when available.</div>'}
+ </section>`;
+}
+
+const renderFeatureDetail = item => `
     <section class="feature-app-detail" aria-live="polite">
       <header class="feature-app-identity">
         <div class="feature-app-identity-art ${item.id === 'artora' ? 'artora-feature-identity-mark' : ''}">
@@ -4421,9 +4437,10 @@ function showFeatures() {
         </div>`}
       </section>
 
+      ${renderFeatureCapabilities(item)}
       <section class="feature-app-bottom">
         <div class="feature-app-about">
-          <span>02 / INFORMATION</span>
+          <span>03 / INFORMATION</span>
           <h4>About ${escapeHTML(item.name)}</h4>
           <p>${escapeHTML(item.detail)}</p>
           <small>${item.id === 'artora' ? 'Artora is GeneArt’s full-screen image and creator-design workspace. Its editor interface includes Move, rectangular and elliptical selection, Lasso, Brush, Eraser, Pencil, Line, Ellipse, Gradient, Magic Wand, Fill, Colour Picker, Clone Stamp, Recolour, Crop, Text, Image Insert and Zoom tools. The workspace provides page tabs, Layers, History, colour controls, font family/size/weight/style settings, image-adjustment and effects menus, and PNG/JPEG/WebP export controls. Separate modes provide UI Design and YouTube thumbnail workspaces. Creator features include original starter templates, a UI component palette, drawn or typed Signature Studio, and a decorative Tick & Badge Library. The Background Remover workflow includes upload, original/result preview, edge-softness adjustment, transparent PNG download and Edit in Artora.' : item.id === 'vibeedit' ? 'VibeEdit is a free, offline-ready editing foundation with separate video, overlay, text and audio tracks; local media import; six built-in starter templates; landscape, portrait, square and 4:3 formats; crop/fit, scale and position controls; colour adjustments; a basic green-screen key; text titles; clip speed, fades, volume and mute; local project storage; and browser video export. The timeline does not impose a 30-minute cap. Long exports are rendered in real time and depend on device memory, codecs and browser file-writing support. Advanced keyframe animation, motion tracking, AI background removal, auto captions, professional colour grading, collaboration and guaranteed cross-device 4K export are not implemented yet.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
@@ -4431,8 +4448,8 @@ function showFeatures() {
 ${item.id === 'artora' ? '' : `
         <div class="feature-app-actions">
           ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'artora' ? '<button class="feature-app-use" type="button" data-launch-artora>Open Editor <span aria-hidden="true">↗</span></button>' : item.id === 'vibeedit' ? '<a class="feature-app-use" href="vibeedit/index.html">Open VibeEdit <span aria-hidden="true">↗</span></a>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
-          ${item.id === 'artora' ? '<a class="feature-app-download" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/artora-source-download.zip" download="Artora-Source-Package.zip">Download Source ZIP <span aria-hidden="true">↓</span></a>' : item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Download App <span aria-hidden="true">↓</span></button>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>'}
-          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'artora' ? 'Download the Artora source package with editor files, 15 SVG starter templates and preview artwork. Requires a local web server; this is not a Windows installer.' : item.id === 'vibeedit' ? 'Open the new single-clip editor template. Import your own video to try it.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
+          ${item.id === 'artora' ? '<a class="feature-app-download" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/artora-source-download.zip" download="Artora-Source-Package.zip">Download Source ZIP <span aria-hidden="true">↓</span></a>' : item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Install ConvertHub <span aria-hidden="true">↓</span></button>' : item.id === 'vibeedit' ? '<a class="feature-app-download" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/vibeedit-download.zip" download="VibeEdit-Source-Package.zip">Download VibeEdit ZIP <span aria-hidden="true">↓</span></a>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download unavailable <span aria-hidden="true">·</span></button>'}
+          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'artora' ? 'Download the Artora source package with editor files, 15 SVG starter templates and preview artwork. Requires a local web server; this is not a Windows installer.' : item.id === 'vibeedit' ? 'Open the browser editor, or download the complete VibeEdit source package. The ZIP is source code, not a Windows installer.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
         </div>
         `}
       </section>
@@ -4541,7 +4558,7 @@ function showAppSubmissionForm() {
       <div class="ga-app-submit-upload-state ${uploadReady?'is-ready':'is-pending'}">
         <span class="ga-app-submit-upload-state-icon">${uploadReady?'✓':'!'}</span>
         <div><strong>${uploadReady?'Secure file upload is connected':'File upload destination is not connected yet'}</strong>
-        <p>${uploadReady?'The MEGA File Request page will open after you prepare your details. Upload the app package and the listed materials there.':'The form can prepare your details file, but it cannot transfer app files until GeneArt adds its MEGA File Request link. Nothing is marked as submitted yet.'}</p></div>
+        <p>${uploadReady?'Choose your app icon and screenshots here. After preparing the details file, add the original images and app package to the secure upload page.':'The form can prepare your details file, but it cannot transfer app files until GeneArt adds its MEGA File Request link. Nothing is marked as submitted yet.'}</p></div>
       </div>
       <form class="ga-app-submit-form" id="gaAppSubmissionForm">
         <section class="ga-app-submit-section">
@@ -4562,6 +4579,7 @@ function showAppSubmissionForm() {
             <label class="ga-app-submit-field"><span>Current version <b>*</b></span><input name="appVersion" type="text" maxlength="40" placeholder="e.g. 1.0.0" required></label>
             <label class="ga-app-submit-field ga-app-submit-field-full"><span>Short description <b>*</b> <small>Maximum 160 characters</small></span><input name="shortDescription" type="text" maxlength="160" placeholder="One clear sentence describing your app or game" required></label>
             <label class="ga-app-submit-field ga-app-submit-field-full"><span>Full description <b>*</b></span><textarea name="fullDescription" rows="5" maxlength="4000" placeholder="Explain what it does, its main features, how it works and who it is for." required></textarea></label>
+            <label class="ga-app-submit-field ga-app-submit-field-full"><span>Main features <b>*</b> <small>Write one feature per line</small></span><textarea name="keyFeatures" rows="4" maxlength="2400" placeholder="Local image editing&#10;Batch export&#10;Layer-based workflow" required></textarea></label>
             <label class="ga-app-submit-field"><span>Release date</span><input name="releaseDate" type="date"></label>
             <label class="ga-app-submit-field"><span>File size</span><input name="fileSize" type="text" maxlength="50" placeholder="e.g. 240 MB"></label>
             <label class="ga-app-submit-field ga-app-submit-field-full"><span>Tags / keywords</span><input name="tags" type="text" maxlength="300" placeholder="3D, drawing, puzzle, editor (separate with commas)"></label>
@@ -4591,10 +4609,29 @@ function showAppSubmissionForm() {
             <label class="ga-app-submit-field"><span>Existing public package link</span><input name="packageUrl" type="url" maxlength="600" placeholder="Optional backup link to the app files"></label>
             <label class="ga-app-submit-field ga-app-submit-field-full"><span>What’s new in this version</span><textarea name="releaseNotes" rows="3" maxlength="2000" placeholder="New features, fixes and improvements."></textarea></label>
           </div>
+          <div class="ga-app-submit-image-uploads">
+            <section class="ga-app-submit-image-card" aria-labelledby="gaAppIconTitle">
+              <div class="ga-app-submit-image-card-heading"><span>APP ICON</span><small>PNG · JPG · WEBP / MAX 5 MB</small></div>
+              <label class="ga-app-submit-file-picker" for="gaAppIconInput">
+                <input id="gaAppIconInput" name="appIcon" type="file" accept="image/png,image/jpeg,image/webp" required>
+                <span class="ga-app-submit-file-picker-mark">＋</span><strong id="gaAppIconTitle">Choose app icon</strong><small>Square artwork recommended</small>
+              </label>
+              <div class="ga-app-submit-icon-preview" id="gaAppIconPreview" hidden><img alt="Selected app icon preview"><div><strong id="gaAppIconName"></strong><small>Selected icon</small></div><button type="button" data-clear-app-icon aria-label="Remove app icon">×</button></div>
+            </section>
+            <section class="ga-app-submit-image-card" aria-labelledby="gaAppScreenshotsTitle">
+              <div class="ga-app-submit-image-card-heading"><span>APP SCREENSHOTS</span><small>2–8 IMAGES / MAX 10 MB EACH</small></div>
+              <label class="ga-app-submit-file-picker ga-app-submit-file-picker-wide" for="gaAppScreenshotsInput">
+                <input id="gaAppScreenshotsInput" name="screenshots" type="file" accept="image/png,image/jpeg,image/webp" multiple required>
+                <span class="ga-app-submit-file-picker-mark">＋</span><strong id="gaAppScreenshotsTitle">Choose screenshots</strong><small>Upload 2–8 real images of the app or game</small>
+              </label>
+              <div class="ga-app-submit-screenshot-status" id="gaAppScreenshotStatus" aria-live="polite">No screenshots selected.</div>
+              <div class="ga-app-submit-screenshot-grid" id="gaAppScreenshotPreview"></div>
+            </section>
+          </div>
           <div class="ga-app-submit-checklist">
             <div><b>FILE 01</b><strong>App / game package</strong><small>Upload the complete build or project archive. Include a README or installation guide.</small></div>
-            <div><b>FILE 02</b><strong>App icon</strong><small>One clear square PNG or WebP image for the listing.</small></div>
-            <div><b>FILE 03</b><strong>Screenshots</strong><small>Provide 2–8 genuine screenshots showing the real app or game.</small></div>
+            <div><b>FILE 02</b><strong>App icon</strong><small>Choose the icon above, then add the original file to the secure upload page.</small></div>
+            <div><b>FILE 03</b><strong>Screenshots</strong><small>Choose 2–8 images above. Add the original files to the secure upload page too.</small></div>
             <div><b>FILE 04</b><strong>SubmissionDetails.txt</strong><small>GeneArt generates this file when you prepare the form. Upload it with the other files.</small></div>
           </div>
           <p class="ga-app-submit-file-note">Do not upload someone else’s work without permission. Do not include private keys, passwords, personal documents or unrelated files.</p>
@@ -4621,9 +4658,58 @@ function showAppSubmissionForm() {
   if (panel) panel.classList.add('ga-app-submit-modal-panel');
   const form = document.getElementById('gaAppSubmissionForm');
   if (!form) return;
+  const iconInput=form.querySelector('#gaAppIconInput'),screenshotInput=form.querySelector('#gaAppScreenshotsInput');
+  const iconPreview=form.querySelector('#gaAppIconPreview'),screenshotPreview=form.querySelector('#gaAppScreenshotPreview');
+  const screenshotStatus=form.querySelector('#gaAppScreenshotStatus');
+  let previewUrls=[];
+  const revokePreviewUrls=()=>{previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];};
+  const updateImagePreviews=()=>{
+    revokePreviewUrls();
+    const icon=iconInput?.files?.[0];
+    if(iconPreview){
+      if(icon){const url=URL.createObjectURL(icon);previewUrls.push(url);iconPreview.querySelector('img').src=url;$('#gaAppIconName',form).textContent=icon.name;iconPreview.hidden=false;}
+      else iconPreview.hidden=true;
+    }
+    const shots=Array.from(screenshotInput?.files||[]);
+    if(screenshotPreview){
+      screenshotPreview.innerHTML='';
+      shots.forEach((file,index)=>{
+        const url=URL.createObjectURL(file);previewUrls.push(url);
+        const figure=document.createElement('figure');figure.className='ga-app-submit-screenshot-thumb';
+        const image=document.createElement('img');image.src=url;image.alt='Screenshot '+(index+1)+': '+file.name;
+        const caption=document.createElement('figcaption');caption.textContent=(index+1).toString().padStart(2,'0')+' · '+file.name;
+        figure.append(image,caption);
+        if(window.DataTransfer){const remove=document.createElement('button');remove.type='button';remove.dataset.removeScreenshot=String(index);remove.setAttribute('aria-label','Remove '+file.name);remove.textContent='×';figure.appendChild(remove);}
+        screenshotPreview.appendChild(figure);
+      });
+    }
+    if(screenshotStatus)screenshotStatus.textContent=shots.length+' / 8 screenshots selected'+(shots.length<2?' · Add at least '+(2-shots.length)+' more':' · Ready for preview');
+    const countInvalid=shots.length<2||shots.length>8;
+    screenshotInput?.setCustomValidity(countInvalid?'Choose between 2 and 8 screenshots.':'');
+    if(iconInput&&icon){const valid=['image/png','image/jpeg','image/webp'].includes(icon.type);iconInput.setCustomValidity(!valid?'Use a PNG, JPG or WebP app icon.':icon.size>5*1024*1024?'The app icon must be 5 MB or smaller.':'');}
+    const invalidFile=shots.find(file=>!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>10*1024*1024);
+    if(invalidFile)screenshotInput?.setCustomValidity(!['image/png','image/jpeg','image/webp'].includes(invalidFile.type)?'Screenshots must be PNG, JPG or WebP images.':invalidFile.name+' is larger than 10 MB.');
+  };
+  iconInput?.addEventListener('change',updateImagePreviews);
+  screenshotInput?.addEventListener('change',updateImagePreviews);
+  form.addEventListener('click',event=>{
+    if(event.target.closest('[data-clear-app-icon]')){if(iconInput)iconInput.value='';updateImagePreviews();return;}
+    const remove=event.target.closest('[data-remove-screenshot]');
+    if(remove&&screenshotInput&&window.DataTransfer){
+      const index=Number(remove.dataset.removeScreenshot),dt=new DataTransfer();
+      Array.from(screenshotInput.files).forEach((file,i)=>{if(i!==index)dt.items.add(file);});
+      screenshotInput.files=dt.files;updateImagePreviews();
+    }
+  });
+  window.addEventListener('pagehide',revokePreviewUrls,{once:true});
   form.addEventListener('submit', event => {
     event.preventDefault();
     const status = document.getElementById('gaAppSubmissionStatus');
+    updateImagePreviews();
+    if(!iconInput?.files?.length){if(status)status.innerHTML='<strong>Choose an app icon</strong><span>Add one PNG, JPG or WebP app icon before preparing your submission.</span>';iconInput?.focus();return;}
+    const screenshotFiles=Array.from(screenshotInput?.files||[]);
+    if(screenshotFiles.length<2||screenshotFiles.length>8){if(status)status.innerHTML='<strong>Choose 2–8 screenshots</strong><span>Add at least two real screenshots and no more than eight.</span>';screenshotInput?.focus();return;}
+    if(screenshotFiles.some(file=>!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>10*1024*1024)){if(status)status.innerHTML='<strong>Check your screenshot files</strong><span>Use PNG, JPG or WebP images up to 10 MB each.</span>';screenshotInput?.focus();return;}
     const selectedPlatforms = Array.from(form.querySelectorAll('input[name="platforms"]:checked')).map(input => input.value);
     if (!selectedPlatforms.length) {
       if (status) status.innerHTML = '<strong>Select at least one platform</strong><span>Choose at least one supported platform, then submit again.</span>';
@@ -4644,12 +4730,16 @@ function showAppSubmissionForm() {
       'GENEART — APP / GAME SUBMISSION','Submission status: Waiting for manual GeneArt review',
       'Publication: Not automatic; approval is required','Submission fee: Free','',
       ...fields.map(([label,key])=>label+': '+String(data.get(key)||'').trim()),
+      'Main features:',String(data.get('keyFeatures')||'').trim(),'',
+      'App icon filename: '+(form.querySelector('#gaAppIconInput')?.files?.[0]?.name||'Not selected'),
+      'Screenshot files: '+Array.from(form.querySelector('#gaAppScreenshotsInput')?.files||[]).map(file=>file.name).join(', '),
       'Supported platforms: '+selectedPlatforms.join(', '),'','CREATOR DECLARATIONS',
       'Ownership / distribution permission: '+(data.get('rightsConfirmed')||'No'),
       'Accuracy / file safety confirmation: '+(data.get('safetyConfirmed')||'No'),
       'Manual review acknowledgement: '+(data.get('reviewConfirmed')||'No'),'',
       'FILES TO UPLOAD WITH THIS TEXT FILE','1. Complete app/game package or project archive',
-      '2. Square app icon (PNG or WebP)','3. Two to eight real screenshots',
+      '2. App icon file: '+(form.querySelector('#gaAppIconInput')?.files?.[0]?.name||'Not selected'),
+      '3. Screenshot images: '+Array.from(form.querySelector('#gaAppScreenshotsInput')?.files||[]).map(file=>file.name).join(', '),
       '4. README / installation guide, when applicable','5. License file or supporting documentation',
       '','Keep this text file with the uploaded package so GeneArt can match the details to the files.'
     ];
@@ -4662,7 +4752,7 @@ function showAppSubmissionForm() {
     window.setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
     if(uploadUrl){
       window.open(uploadUrl,'_blank','noopener,noreferrer');
-      if(status){status.innerHTML='<strong>Details file prepared — finish the upload</strong><span>Your details file was downloaded. Upload it with the app package, icon and screenshots on the MEGA File Request page. Your listing remains unpublished until GeneArt reviews it.</span>';status.classList.add('is-ready');}
+      if(status){status.innerHTML='<strong>Details file prepared — finish the upload</strong><span>Your details file was downloaded. On the MEGA page, upload the app package, icon, '+screenshotFiles.length+' screenshot images and the details file. Your listing remains unpublished until GeneArt reviews it.</span>';status.classList.add('is-ready');}
     }else if(status){
       status.innerHTML='<strong>Details template downloaded — not submitted yet</strong><span>Your app files have NOT been sent. GeneArt still needs to connect its MEGA File Request URL before creators can upload through this page.</span>';
     }
