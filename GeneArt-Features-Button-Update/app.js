@@ -3573,7 +3573,7 @@ function showAppSubmissionForm() {
       <section class="ga-app-submit-hero">
         <div class="ga-app-submit-hero-copy">
           <div class="ga-app-submit-eyebrow">OPEN CREATOR SUBMISSIONS <b>FREE</b></div>
-          <h1>Bring your work<br><em>to GeneArt.</em></h1>
+          <h1 id="modalTitle">Bring your work<br><em>to GeneArt.</em></h1>
           <p>Submit your app or game for a free review. Share the information visitors need, provide your files and previews, and let the GeneArt team review everything before publishing.</p>
           <div class="ga-app-submit-hero-facts"><span><b>01</b> SEND DETAILS</span><span><b>02</b> UPLOAD FILES</span><span><b>03</b> REVIEW &amp; APPROVAL</span></div>
         </div>
@@ -3706,9 +3706,8 @@ function showAppSubmissionForm() {
     document.body.appendChild(download); download.click(); download.remove();
     window.setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
     if(uploadUrl){
-      const uploadWindow=window.open(uploadUrl,'_blank','noopener,noreferrer');
+      window.open(uploadUrl,'_blank','noopener,noreferrer');
       if(status){status.innerHTML='<strong>Details file prepared — finish the upload</strong><span>Your details file was downloaded. Upload it with the app package, icon and screenshots on the MEGA File Request page. Your listing remains unpublished until GeneArt reviews it.</span>';status.classList.add('is-ready');}
-      if(!uploadWindow&&status)status.innerHTML='<strong>Upload page could not open automatically</strong><span>Your details file was downloaded. Open the GeneArt upload link and upload the details file with your app files.</span>';
     }else if(status){
       status.innerHTML='<strong>Details template downloaded — not submitted yet</strong><span>Your app files have NOT been sent. GeneArt still needs to connect its MEGA File Request URL before creators can upload through this page.</span>';
     }
