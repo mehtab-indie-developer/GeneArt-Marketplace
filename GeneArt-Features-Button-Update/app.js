@@ -2206,17 +2206,17 @@ function showFeatures() {
           <h3>${escapeHTML(item.name)}</h3>
           <p>${escapeHTML(item.detail)}</p>
         </div>
-        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'WORKSPACE PREVIEW' : 'NOT CONNECTED YET'}</span>
+        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'WORKSPACE PREVIEW' : item.id === 'vibeedit' ? 'EDITOR TEMPLATE READY' : 'NOT CONNECTED YET'}</span>
       </header>
 
       <section class="feature-app-preview-section" aria-label="Application workflow previews">
         <div class="feature-app-section-heading">
           <div>
             <span>01 / TOOL PREVIEWS</span>
-            <h4>${item.id === 'artora' ? 'Artora editor workspace' : 'Application screenshots'}</h4>
-            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'Photoshop-inspired desktop editor layout with a canvas, professional tool rail, Layers, Properties, and a free template gallery.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
+            <h4>${item.id === 'artora' ? 'Artora editor workspace' : item.id === 'vibeedit' ? 'VibeEdit video editor template' : 'Application screenshots'}</h4>
+            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'Photoshop-inspired desktop editor layout with a canvas, professional tool rail, Layers, Properties, and a free template gallery.' : item.id === 'vibeedit' ? 'An interactive single-clip editor starter with video import, creator presets, trim controls, text overlays, aspect-ratio presets and browser WebM export.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? 'EDITOR / FREE TEMPLATES' : 'PREVIEW IMAGES COMING SOON'}</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? 'EDITOR / FREE TEMPLATES' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
         ${item.id === 'converthub' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
@@ -2240,6 +2240,24 @@ function showFeatures() {
             <span class="feature-app-preview-plus" aria-hidden="true">▤</span>
             <strong>Professional panels</strong>
             <small>Tool rail, properties and layer dock</small>
+          </div>
+        </div>` : item.id === 'vibeedit' ? `
+        <div class="feature-app-preview-grid feature-app-preview-grid-live">
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/vibeedit-workspace.svg" alt="VibeEdit video editor workspace with preview monitor, timeline and creator presets" loading="lazy" decoding="async">
+            <figcaption><strong>01 · VibeEdit editor</strong><span>Preview, trim timeline, titles and export</span></figcaption>
+          </figure>
+          <div class="feature-app-preview-slot">
+            <span class="feature-app-preview-index">02 / STARTER PRESETS</span>
+            <span class="feature-app-preview-plus" aria-hidden="true">▶</span>
+            <strong>Cinematic · Reel · Product</strong>
+            <small>Three editable layouts to start a video</small>
+          </div>
+          <div class="feature-app-preview-slot">
+            <span class="feature-app-preview-index">03 / EXPORT</span>
+            <span class="feature-app-preview-plus" aria-hidden="true">↗</span>
+            <strong>Browser WebM export</strong>
+            <small>One trimmed clip with a title and colour look</small>
           </div>
         </div>` : `
         <div class="feature-app-preview-grid">
@@ -2269,12 +2287,12 @@ function showFeatures() {
           <span>02 / INFORMATION</span>
           <h4>About ${escapeHTML(item.name)}</h4>
           <p>${escapeHTML(item.detail)}</p>
-          <small>${item.id === 'artora' ? 'Artora is GeneArt’s Photoshop-inspired image, UI and creator design workspace. It includes Image, UI Design and YouTube Thumbnail modes; original free creative, UI/UX and YouTube templates; a UI component palette; a Signature Studio for drawn or typed signatures; and a decorative Tick Library with Blue, CCO, Golden, Creator, Official, Partner, Premium and other badge styles. Its full image-editing engine, background remover, advanced layers, effects and production export will be developed in stages.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
+          <small>${item.id === 'artora' ? 'Artora is GeneArt’s Photoshop-inspired image, UI and creator design workspace. It includes Image, UI Design and YouTube Thumbnail modes; original free creative, UI/UX and YouTube templates; a UI component palette; a Signature Studio for drawn or typed signatures; and a decorative Tick Library with Blue, CCO, Golden, Creator, Official, Partner, Premium and other badge styles. Its full image-editing engine, background remover, advanced layers, effects and production export will be developed in stages.' : item.id === 'vibeedit' ? 'VibeEdit is a browser-based starter editor. It supports one video clip, trim in/out points, landscape/portrait/square canvas presets, editable title and subtitle overlays, three creator templates, simple colour looks, preview volume and WebM export where the browser supports MediaRecorder and video capture. It is not yet a multi-track editor and does not include AI generation, transitions or advanced audio mixing.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
         </div>
         <div class="feature-app-actions">
-          ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'artora' ? '<button class="feature-app-use" type="button" data-launch-artora>Open Editor <span aria-hidden="true">↗</span></button>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
+          ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'artora' ? '<button class="feature-app-use" type="button" data-launch-artora>Open Editor <span aria-hidden="true">↗</span></button>' : item.id === 'vibeedit' ? '<a class="feature-app-use" href="vibeedit/index.html">Open VibeEdit <span aria-hidden="true">↗</span></a>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
           ${item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Download App <span aria-hidden="true">↓</span></button>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download App <span aria-hidden="true">↓</span></button>'}
-          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'artora' ? 'Open Artora’s professional image editor workspace preview.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
+          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'artora' ? 'Open Artora’s image and design workspace.' : item.id === 'vibeedit' ? 'Open the new single-clip editor template. Import your own video to try it.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
         </div>
       </section>
     </section>`;
@@ -2317,9 +2335,11 @@ function showFeatures() {
     });
     if (detailHost) detailHost.innerHTML = renderFeatureDetail(selected);
     const footerNote = $('#featureAppFooterNote', $('#modalContent'));
-    if (footerNote) footerNote.textContent = selected.id === 'background-remover'
-      ? 'ARTORA / EDITOR WORKSPACE PREVIEW'
-      : 'REAL TOOL PREVIEWS WILL BE ADDED AS EACH APP IS BUILT';
+    if (footerNote) footerNote.textContent = selected.id === 'vibeedit'
+      ? 'VIBEEDIT / EDITOR TEMPLATE READY'
+      : selected.id === 'artora'
+        ? 'ARTORA / EDITOR WORKSPACE PREVIEW'
+        : 'REAL TOOL PREVIEWS WILL BE ADDED AS EACH APP IS BUILT';
   };
 
   tabButtons.forEach(button => {
