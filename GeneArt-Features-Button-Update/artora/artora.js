@@ -2017,19 +2017,21 @@ function drawSelectionOutline(ctx2, outline) {
 const baseRenderCanvasForSelection=renderCanvas;
 renderCanvas=function(showSelection) {
   baseRenderCanvasForSelection(showSelection);
-  const mask=activeSelectionMask;
-  if(mask) {
-    ctx.save();ctx.globalAlpha=.2;ctx.drawImage(mask,0,0);ctx.restore();
-    drawSelectionOutline(ctx,activeSelectionOutline);
-  }
-  if(selectionPreview) {
-    ctx.save();ctx.fillStyle='#3c9fe8';ctx.globalAlpha=.16;
-    const p=selectionPreview;
-    if(p.mode==='rect')ctx.fillRect(p.bounds.x,p.bounds.y,p.bounds.w,p.bounds.h);
-    else if(p.mode==='ellipse'){ctx.beginPath();ctx.ellipse(p.bounds.x+p.bounds.w/2,p.bounds.y+p.bounds.h/2,p.bounds.w/2,p.bounds.h/2,0,0,Math.PI*2);ctx.fill();}
-    else if(p.points.length>2){ctx.beginPath();ctx.moveTo(p.points[0].x,p.points[0].y);p.points.slice(1).forEach(q=>ctx.lineTo(q.x,q.y));ctx.closePath();ctx.fill();}
-    ctx.globalAlpha=1;drawSelectionOutline(ctx,p.mode==='lasso'?{mode:'lasso',points:p.points}:Object.assign({mode:p.mode},p.bounds));
-    ctx.restore();
+  if(showSelection!==false) {
+    const mask=activeSelectionMask;
+    if(mask) {
+      ctx.save();ctx.globalAlpha=.2;ctx.drawImage(mask,0,0);ctx.restore();
+      drawSelectionOutline(ctx,activeSelectionOutline);
+    }
+    if(selectionPreview) {
+      ctx.save();ctx.fillStyle='#3c9fe8';ctx.globalAlpha=.16;
+      const p=selectionPreview;
+      if(p.mode==='rect')ctx.fillRect(p.bounds.x,p.bounds.y,p.bounds.w,p.bounds.h);
+      else if(p.mode==='ellipse'){ctx.beginPath();ctx.ellipse(p.bounds.x+p.bounds.w/2,p.bounds.y+p.bounds.h/2,p.bounds.w/2,p.bounds.h/2,0,0,Math.PI*2);ctx.fill();}
+      else if(p.points.length>2){ctx.beginPath();ctx.moveTo(p.points[0].x,p.points[0].y);p.points.slice(1).forEach(q=>ctx.lineTo(q.x,q.y));ctx.closePath();ctx.fill();}
+      ctx.globalAlpha=1;drawSelectionOutline(ctx,p.mode==='lasso'?{mode:'lasso',points:p.points}:Object.assign({mode:p.mode},p.bounds));
+      ctx.restore();
+    }
   }
 };
 function beginRegionSelection(mode,point,event) {
