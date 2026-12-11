@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><meta name="description" content="GeneArt VTuber Kit — 2D avatar and stream scene studio."><title>VTuber Kit — GeneArt</title><link rel="stylesheet" href="../feature-studios/studio.css?v=1"></head>
+<body><main class="studio-shell">
+<header class="studio-header"><a class="studio-brand" href="../index.html?home=1#top"><span class="studio-mark">VT</span><span class="studio-brand-copy"><strong>VTuber Kit</strong><small>GENEART CREATOR STUDIO</small></span></a><a class="studio-home" href="../index.html?home=1#top">← GeneArt</a></header>
+<section class="studio-hero"><div class="studio-eyebrow">FEATURE 03 / STREAM SCENE BUILDER</div><h1>Build your creator scene.</h1><p>Compose a 2D avatar overlay, combine it with your camera, choose a stream format, then capture a scene image or record a short WebM clip. This starter works locally in your browser; it does not include facial tracking or a 3D VRM motion engine.</p></section>
+<div class="studio-layout">
+<section class="studio-card studio-stage-card"><div class="studio-stage-head"><strong>LIVE SCENE PREVIEW</strong><span>LOCAL CANVAS / 30 FPS</span></div><div class="studio-stage"><canvas id="vtuberCanvas" width="1280" height="720" aria-label="VTuber stream scene preview"></canvas><video id="cameraFeed" class="studio-hidden" autoplay muted playsinline></video></div><div class="studio-note">The camera stays on this device. Your avatar image and recording are not uploaded to GeneArt.</div></section>
+<aside class="studio-card studio-controls">
+<div class="studio-control-group"><label for="avatarInput">Avatar image <span>PNG / JPG / WEBP</span></label><input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp"><small>Transparent PNG works best for a clean stream overlay.</small></div>
+<div class="studio-actions"><button class="studio-button" id="cameraButton" type="button">Enable camera</button><button class="studio-button secondary" id="stopCameraButton" type="button">Stop camera</button></div>
+<div class="studio-control-group"><label for="creatorName">Creator name</label><input id="creatorName" type="text" maxlength="40" value="Your Creator Name"></div>
+<div class="studio-control-group"><label for="sceneRatio">Scene format</label><select id="sceneRatio"><option value="landscape">Landscape · 16:9</option><option value="portrait">Vertical · 9:16</option><option value="square">Square · 1:1</option></select></div>
+<div class="studio-control-group"><label for="avatarSize">Avatar scale <span id="avatarSizeValue">100%</span></label><input id="avatarSize" type="range" min="35" max="160" value="100"></div>
+<div class="studio-control-group"><label for="sceneBackground">Scene background</label><input id="sceneBackground" type="color" value="#17253e"></div>
+<div class="studio-actions"><button class="studio-button secondary" id="downloadSceneButton" type="button">Download PNG</button><button class="studio-button" id="recordSceneButton" type="button">Record WebM</button></div>
+<div class="studio-status" id="vtuberStatus" role="status" aria-live="polite">Choose an avatar image or enable your camera to start building a scene.</div>
+</aside></div></main><script src="studio.js?v=1" defer></script></body></html>
