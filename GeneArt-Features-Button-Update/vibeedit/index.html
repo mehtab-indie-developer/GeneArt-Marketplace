@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="VibeEdit">
 <title>VibeEdit Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="vibeedit.css?v=14">
+<link rel="stylesheet" href="vibeedit.css?v=15">
 <script src="vibeedit.js?v=14" defer></script>
 </head>
 <body>
@@ -50,7 +50,7 @@
 
 <main class="editor-layout">
  <aside class="panel media-panel" id="mediaPanel">
-  <div class="panel-heading"><div><span class="eyebrow">01 · WORKSPACE</span><h2>Editor tools</h2></div><span class="panel-count" id="mediaCount">00</span></div>
+  <div class="panel-heading"><div><span class="eyebrow">PROJECT</span><h2>Project</h2></div><span class="panel-count" id="mediaCount">00</span></div>
   <nav class="tool-tabs" id="toolTabs" aria-label="Editing tools">
    <button type="button" class="tool-tab active" data-tool-tab="media" aria-pressed="true"><span>▧</span>Media</button>
    <button type="button" class="tool-tab" data-tool-tab="audio" aria-pressed="false"><span>♫</span>Audio</button>
@@ -62,7 +62,7 @@
   <div class="media-actions" hidden><button id="addTitleButton" class="small-action" type="button">＋ Add text</button><button id="addImageOverlayButton" class="small-action" type="button">＋ Add image</button><button id="addColorButton" class="small-action" type="button">＋ Colour card</button></div>
   <input id="imageInput" type="file" accept="image/*" hidden>
   <div class="tool-shelf" id="toolShelf" aria-live="polite"></div>
-  <div class="library-heading" id="libraryHeading"><strong>Project files</strong><span>DRAG TO TIMELINE</span></div>
+  <div class="library-heading" id="libraryHeading"><strong>Media bin</strong><span>DRAG TO TIMELINE</span></div>
   <div class="media-library-tools" id="mediaLibraryTools">
    <label class="media-search"><span>⌕</span><input type="search" id="mediaSearch" placeholder="Search project media…" aria-label="Search project media"></label>
    <select id="mediaSort" aria-label="Sort project media"><option value="recent">Recently added</option><option value="name">Name A–Z</option><option value="type">Media type</option></select>
@@ -73,7 +73,7 @@
 
  <section class="center-workspace">
   <div class="preview-toolbar">
-   <div class="preview-title"><span class="eyebrow">02 · PROGRAM</span><strong>Program monitor</strong><small id="platformHint">Choose a platform format, then build your sequence on the timeline.</small></div>
+   <div class="preview-title"><span class="eyebrow">PROGRAM MONITOR</span><strong>Program monitor</strong><small id="platformHint">Choose a platform format, then build your sequence on the timeline.</small></div>
    <div class="preview-settings">
     <label>FORMAT<select id="aspectRatio"><option value="landscape">16:9</option><option value="portrait">9:16</option><option value="square">1:1</option><option value="classic">4:3</option></select></label>
     <label>PREVIEW<select id="previewQuality"><option value="720">720p</option><option value="540" selected>540p</option><option value="360">360p</option></select></label>
@@ -116,13 +116,13 @@
   </div>
 
   <section class="timeline-panel" id="timelinePanel">
-   <div class="timeline-heading"><div><span class="eyebrow">03 · EDIT</span><strong>Timeline</strong><small>Drag clips to arrange · select a clip to edit</small></div><div class="timeline-actions"><button class="small-action" id="splitButton" type="button" disabled>Split</button><button class="small-action" id="duplicateButton" type="button" disabled>Duplicate</button><button class="small-action danger" id="deleteButton" type="button" disabled>Delete</button><button class="small-action" id="fitTimelineButton" type="button" title="Fit all clips in the timeline">Fit</button><button class="small-action snap-active" id="snapTimelineButton" type="button" aria-pressed="true" title="Toggle timeline snapping">⌁ Snap</button><label class="zoom-control">ZOOM<input id="timelineZoom" type="range" min="2" max="36" value="8"></label></div></div>
+   <div class="timeline-heading"><div><span class="eyebrow">SEQUENCE 01</span><strong>Sequence timeline</strong><small>Drag clips to arrange · select a clip to edit</small></div><div class="timeline-actions"><button class="small-action" id="splitButton" type="button" disabled>Split</button><button class="small-action" id="duplicateButton" type="button" disabled>Duplicate</button><button class="small-action danger" id="deleteButton" type="button" disabled>Delete</button><button class="small-action" id="fitTimelineButton" type="button" title="Fit all clips in the timeline">Fit</button><button class="small-action snap-active" id="snapTimelineButton" type="button" aria-pressed="true" title="Toggle timeline snapping">⌁ Snap</button><label class="zoom-control">ZOOM<input id="timelineZoom" type="range" min="2" max="36" value="8"></label></div></div>
    <div class="timeline-scroll" id="timelineScroll">
     <div class="ruler-row"><div class="track-label ruler-label">TIME</div><div class="ruler" id="ruler"><span>00:00</span></div></div>
-    <div class="track-row"><div class="track-label"><b>V1</b><span>VIDEO</span><button type="button" data-add-track="video" aria-label="Add video">＋</button></div><div class="track-lane" data-track-lane="video"></div></div>
-    <div class="track-row"><div class="track-label"><b>V2</b><span>IMAGE / OVERLAY</span><button type="button" data-add-track="overlay" aria-label="Add overlay">＋</button></div><div class="track-lane" data-track-lane="overlay"></div></div>
+    <div class="track-row"><div class="track-label"><b>V1</b><span>VIDEO 1</span><button type="button" data-add-track="video" aria-label="Add video">＋</button></div><div class="track-lane" data-track-lane="video"></div></div>
+    <div class="track-row"><div class="track-label"><b>V2</b><span>VIDEO 2 / OVERLAY</span><button type="button" data-add-track="overlay" aria-label="Add overlay">＋</button></div><div class="track-lane" data-track-lane="overlay"></div></div>
     <div class="track-row"><div class="track-label"><b>T</b><span>TEXT</span><button type="button" data-add-track="text" aria-label="Add text">＋</button></div><div class="track-lane" data-track-lane="text"></div></div>
-    <div class="track-row"><div class="track-label"><b>A1</b><span>AUDIO</span><button type="button" data-add-track="audio" aria-label="Add audio">＋</button></div><div class="track-lane" data-track-lane="audio"></div></div>
+    <div class="track-row"><div class="track-label"><b>A1</b><span>AUDIO 1</span><button type="button" data-add-track="audio" aria-label="Add audio">＋</button></div><div class="track-lane" data-track-lane="audio"></div></div>
     <div class="timeline-playhead" id="timelinePlayhead"></div>
    </div>
    <div class="timeline-foot"><span id="timelineStatus">4 TRACKS · DRAG MEDIA TO A TRACK</span><span id="timelineDuration">00:00 TOTAL</span></div>
@@ -130,7 +130,7 @@
  </section>
 
  <aside class="panel inspector-panel" id="inspectorPanel">
-  <div class="panel-heading"><div><span class="eyebrow">04 · PROPERTIES</span><h2>Inspector</h2></div><span class="inspector-mark">EDIT</span></div>
+  <div class="panel-heading"><div><span class="eyebrow">EFFECT CONTROLS</span><h2>Properties</h2></div><span class="inspector-mark">EDIT</span></div>
   <div id="inspectorContent"><div class="inspector-empty"><span>◇</span><strong>Select a clip</strong><small>Choose an image, video or text clip to adjust its style and position.</small></div></div>
   <section class="inspector-section project-settings">
    <div class="section-title"><strong>Canvas & background</strong><span>PROJECT</span></div>
