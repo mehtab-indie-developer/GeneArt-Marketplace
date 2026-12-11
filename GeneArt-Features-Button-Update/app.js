@@ -3200,44 +3200,147 @@ function showAppGameAsset(asset) {
 function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
-  if (asset.category === 'Textures & Materials') { showMaterialAsset(asset); return; }
-  if (asset.category === 'VRoid / VRM') { showVRMAsset(asset); return; }
-  if (asset.category === '3D Models' && (asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz')) { show3DModelAsset(asset); return; }
-  if (asset.category === 'Apps & Games') { showAppGameAsset(asset); return; }
-  if (asset.category === 'Audio') { showAudioAsset(asset); return; }
+  if (asset.category === "Textures & Materials") { showMaterialAsset(asset); return; }
+  if (asset.category === "VRoid / VRM") { showVRMAsset(asset); return; }
+  if (asset.category === "3D Models" && (asset.modelViewer === "drive-gltf" || asset.modelViewer === "usdz")) { show3DModelAsset(asset); return; }
+  if (asset.category === "Apps & Games") { showAppGameAsset(asset); return; }
+  if (asset.category === "Audio") { showAudioAsset(asset); return; }
+
   const saved = state.saved.includes(asset.id);
-  const platforms = asset.platforms.map(platformMarkup).join('');
-  const tags = asset.tags.map(tag => `<span class="detail-tag">#${escapeHTML(tag)}</span>`).join('');
-  openModal(`<div class="asset-detail-page">
-    <div class="detail-topline"><span>GENEART / ASSET LIBRARY</span><span>${escapeHTML(asset.category.toUpperCase())}</span></div>
-    <div class="detail-hero-grid">
-      <div class="detail-visual"><img src="${escapeHTML(asset.image)}" alt="${escapeHTML(asset.name)} preview" onerror="this.alt='Preview unavailable';this.style.opacity='.2'"><span class="detail-visual-shine"></span><span class="detail-visual-label">ASSET PREVIEW / 01</span></div>
-      <div class="detail-heading">
-        <div class="detail-category-line">${escapeHTML(asset.category)} <span>·</span> ${escapeHTML(asset.type.toUpperCase())}</div>
-        <h2 id="modalTitle">${escapeHTML(asset.name)}</h2>
-        <div class="detail-price-line"><strong class="free">FREE RESOURCE</strong><span>AVAILABLE TO EVERYONE</span></div>
-        <p class="detail-description">${escapeHTML(asset.description)}</p>
-        <div class="detail-heading-actions"><button class="button button-dark" type="button" data-modal-save="${escapeHTML(asset.id)}">${saved ? '♥ Saved to library' : '♡ Save to library'}</button><span class="detail-live-note"><i></i> PREVIEW AVAILABLE</span></div>
-      </div>
-    </div>
-    <div class="detail-section-heading"><span>01 / SPECIFICATIONS</span><i></i></div>
-    <div class="detail-spec-grid">
-      <div><small>CATEGORY</small><strong>${escapeHTML(asset.category)}</strong></div>
-      <div><small>FILE FORMAT</small><strong>${escapeHTML(asset.format)}</strong></div>
-      <div><small>FILE SIZE</small><strong>${escapeHTML(asset.fileSize)}</strong></div>
-      <div><small>LICENSE</small><div class="ga-license-value"><strong>${escapeHTML(asset.license)}</strong><button class="ga-license-copy" type="button" data-copy-license="${escapeHTML(getAssetAttribution(asset))}" aria-label="Copy license" title="Copy license">COPY</button></div></div>
-      <div><small>RELEASE DATE</small><strong>${escapeHTML(asset.date)}</strong></div>
-    </div>
-    <div class="detail-section-heading"><span>02 / PLATFORMS & COMPATIBILITY</span><i></i></div>
-    <p class="detail-section-note">Example platform tags for this sample listing. Verify exact support and version requirements before publishing.</p>
-    <div class="platform-list">${platforms}</div>
-    <div class="detail-section-heading"><span>03 / TAGS</span><i></i></div>
-    <div class="detail-tags">${tags}</div>
-    <div class="detail-section-heading"><span>04 / DOWNLOAD OPTIONS</span><i></i></div>
-    <div class="detail-download-panel">${downloadMarkup(asset)}</div>
-    ${relatedItemsMarkup(asset)}
-    <div class="detail-bottom-actions"><button class="button button-outline" type="button" data-modal-close>Close asset view</button><span>GENEART / DIGITAL ASSET MARKETPLACE</span></div>
-  </div>`);
+  const platforms = (Array.isArray(asset.platforms) ? asset.platforms : []).map(platformMarkup).join("");
+  const tags = (Array.isArray(asset.tags) ? asset.tags : []).map(tag => '<span class="detail-tag">#' + escapeHTML(tag) + '</span>').join("");
+  const previewCandidates = [
+    asset.image,
+    ...(Array.isArray(asset.previewImages) ? asset.previewImages : []),
+    ...(Array.isArray(asset.screenshots) ? asset.screenshots : []),
+    ...(Array.isArray(asset.gallery) ? asset.gallery : [])
+  ].map(item => typeof item === "string" ? item : (item && (item.src || item.url || item.image)) || "").filter(Boolean);
+  const previewImages = Array.from(new Set(previewCandidates)).slice(0, 8);
+  const firstPreview = previewImages[0] || asset.image || "";
+  const previewCount = String(previewImages.length || 1).padStart(2, "0");
+  const previewThumbs = previewImages.length > 1
+    ? '<div class="ga-asset-gallery" role="group" aria-label="Asset preview images">' +
+      previewImages.map((src,index) => '<button class="ga-asset-gallery-thumb' + (index === 0 ? " is-active" : "") + '" type="button" data-ga-preview-thumb="' + index + '" aria-label="Show preview image ' + (index + 1) + '" aria-pressed="' + (index === 0 ? "true" : "false") + '"><img src="' + escapeHTML(src) + '" alt="" loading="lazy" decoding="async"><span>0' + (index + 1) + '</span></button>').join("") +
+      "</div>"
+    : '<div class="ga-asset-gallery-note"><span>GENEART PREVIEW</span><span>ORIGINAL ASSET IMAGE</span></div>';
+
+  let markup = '<div class="asset-detail-page">';
+  markup += '<div class="detail-topline"><span>GENEART / ASSET LIBRARY</span><span>' + escapeHTML(String(asset.category || "ASSET").toUpperCase()) + '</span></div>';
+  markup += '<div class="detail-hero-grid" id="gaAssetOverview"><div class="ga-asset-preview-column">';
+  markup += '<div class="detail-visual ga-asset-main-preview" data-ga-asset-preview>';
+  markup += '<div class="ga-asset-preview-toolbar"><span><i></i> LIVE ASSET PREVIEW</span><span data-ga-preview-count>01 / ' + previewCount + '</span></div>';
+  markup += '<img data-ga-preview-main src="' + escapeHTML(firstPreview) + '" alt="' + escapeHTML(asset.name) + ' preview" onerror="this.alt=\'Preview unavailable\';this.style.opacity=\'.2\'">';
+  markup += '<span class="detail-visual-shine"></span><span class="detail-visual-label">GENEART / ' + escapeHTML(String(asset.type || "ASSET").toUpperCase()) + '</span>';
+  markup += '<div class="ga-asset-preview-controls"><button type="button" data-ga-preview-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" data-ga-preview-zoom="reset" aria-label="Reset zoom" title="Reset zoom">100%</button><button type="button" data-ga-preview-zoom="in" aria-label="Zoom in" title="Zoom in">＋</button><button type="button" data-ga-preview-fit title="Toggle fit and fill">FIT</button><button type="button" class="ga-asset-expand-button" data-ga-preview-expand>OPEN FULL PREVIEW ↗</button></div>';
+  markup += '</div>' + previewThumbs + '</div>';
+  markup += '<div class="detail-heading"><div class="detail-category-line">' + escapeHTML(asset.category || "Digital asset") + ' <span>·</span> ' + escapeHTML(String(asset.type || "ASSET").toUpperCase()) + '</div>';
+  markup += '<h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><div class="detail-price-line"><strong class="free">FREE RESOURCE</strong><span>AVAILABLE TO EVERYONE</span></div>';
+  markup += '<p class="detail-description">' + escapeHTML(asset.description || "Explore this GeneArt digital resource and its available details.") + '</p>';
+  markup += '<div class="ga-asset-quick-facts"><span><i>✓</i> Preview available</span><span><i>◇</i> ' + escapeHTML(asset.format || "Digital file") + '</span><span><i>↓</i> ' + (Array.isArray(asset.downloads) && asset.downloads.length ? asset.downloads.length + " download options" : "Details and preview") + '</span></div>';
+  markup += '<div class="detail-heading-actions"><button class="button button-dark" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? "♥ Saved to library" : "♡ Save to library") + '</button><button class="ga-asset-share-button" type="button" data-ga-share-asset>SHARE ASSET ↗</button><button class="ga-asset-copy-link" type="button" data-ga-copy-asset-link>COPY LINK</button><span class="detail-live-note"><i></i> PREVIEW AVAILABLE</span></div></div></div>';
+  markup += '<nav class="ga-asset-section-nav" aria-label="Asset details sections"><button type="button" class="is-active" data-ga-detail-jump="gaAssetOverview">Overview</button><button type="button" data-ga-detail-jump="gaAssetSpecs">Specifications</button><button type="button" data-ga-detail-jump="gaAssetCompatibility">Compatibility</button><button type="button" data-ga-detail-jump="gaAssetDownloads">Downloads</button><button type="button" data-ga-detail-jump="gaAssetRelated">Related assets</button></nav>';
+  markup += '<div class="detail-section-heading" id="gaAssetSpecs"><span>01 / SPECIFICATIONS</span><i></i></div><div class="detail-spec-grid">';
+  markup += '<div><small>CATEGORY</small><strong>' + escapeHTML(asset.category || "—") + '</strong></div><div><small>FILE FORMAT</small><strong>' + escapeHTML(asset.format || "Not supplied") + '</strong></div><div><small>FILE SIZE</small><strong>' + escapeHTML(asset.fileSize || "Not supplied") + '</strong></div>';
+  markup += '<div><small>LICENSE</small><div class="ga-license-value"><strong>' + escapeHTML(asset.license || "Not supplied") + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy license" title="Copy license">COPY</button></div></div>';
+  markup += '<div><small>RELEASE DATE</small><strong>' + escapeHTML(asset.date || "Not supplied") + '</strong></div></div>';
+  markup += '<div class="detail-section-heading" id="gaAssetCompatibility"><span>02 / PLATFORMS & COMPATIBILITY</span><i></i></div>';
+  markup += '<p class="detail-section-note">' + (asset.compatibility ? escapeHTML(asset.compatibility) : "Platform tags are provided as listing guidance. Verify exact support and version requirements before publishing.") + '</p><div class="platform-list">' + platforms + '</div>';
+  markup += '<div class="detail-section-heading" id="gaAssetTags"><span>03 / TAGS</span><i></i></div><div class="detail-tags">' + (tags || '<span class="detail-tag">#GeneArt</span>') + '</div>';
+  markup += '<div class="detail-section-heading" id="gaAssetDownloads"><span>04 / DOWNLOAD OPTIONS</span><i></i></div><div class="detail-download-panel">' + downloadMarkup(asset) + '</div>';
+  markup += '<div id="gaAssetRelated">' + relatedItemsMarkup(asset) + '</div><div class="detail-bottom-actions"><button class="button button-outline" type="button" data-modal-close>Close asset view</button><span>GENEART / DIGITAL ASSET MARKETPLACE</span></div>';
+  markup += '<div class="ga-asset-lightbox" data-ga-asset-lightbox hidden role="dialog" aria-modal="true" aria-label="Expanded asset preview"><div class="ga-asset-lightbox-bar"><div><span>GENEART / FULL PREVIEW</span><strong data-ga-lightbox-title>' + escapeHTML(asset.name) + '</strong></div><div class="ga-asset-lightbox-actions"><button type="button" data-ga-preview-zoom="out" aria-label="Zoom out">−</button><button type="button" data-ga-preview-zoom="reset">100%</button><button type="button" data-ga-preview-zoom="in" aria-label="Zoom in">＋</button><button type="button" data-ga-preview-close aria-label="Close preview">×</button></div></div><div class="ga-asset-lightbox-stage"><img data-ga-lightbox-image src="' + escapeHTML(firstPreview) + '" alt="' + escapeHTML(asset.name) + ' full preview"></div><div class="ga-asset-lightbox-footer"><span data-ga-lightbox-count>IMAGE 01 / ' + previewCount + '</span><span>SCROLL TO ZOOM · PRESS ESC TO CLOSE</span></div></div>';
+  markup += '</div>';
+  openModal(markup);
+
+  const page = $("#modalContent .asset-detail-page");
+  if (!page) return;
+  const mainImage = page.querySelector("[data-ga-preview-main]");
+  const lightbox = page.querySelector("[data-ga-asset-lightbox]");
+  const lightboxImage = page.querySelector("[data-ga-lightbox-image]");
+  const zoomButtons = Array.from(page.querySelectorAll("[data-ga-preview-zoom]"));
+  const thumbButtons = Array.from(page.querySelectorAll("[data-ga-preview-thumb]"));
+  let previewIndex = 0;
+  let previewZoom = 1;
+  let previewFill = false;
+
+  const applyPreviewZoom = () => {
+    const transform = "scale(" + previewZoom + ")";
+    [mainImage, lightboxImage].forEach(image => { if (image) image.style.transform = transform; });
+    zoomButtons.forEach(button => { if (button.dataset.gaPreviewZoom === "reset") button.textContent = Math.round(previewZoom * 100) + "%"; });
+  };
+  const showPreview = index => {
+    if (!previewImages.length) return;
+    previewIndex = (index + previewImages.length) % previewImages.length;
+    const src = previewImages[previewIndex];
+    if (mainImage) { mainImage.src = src; mainImage.alt = asset.name + " preview " + (previewIndex + 1); }
+    if (lightboxImage) { lightboxImage.src = src; lightboxImage.alt = asset.name + " full preview " + (previewIndex + 1); }
+    const count = String(previewIndex + 1).padStart(2,"0") + " / " + String(previewImages.length).padStart(2,"0");
+    const output = page.querySelector("[data-ga-preview-count]");
+    const fullCount = page.querySelector("[data-ga-lightbox-count]");
+    if (output) output.textContent = count;
+    if (fullCount) fullCount.textContent = "IMAGE " + count;
+    thumbButtons.forEach((button,i) => { const active = i === previewIndex; button.classList.toggle("is-active",active); button.setAttribute("aria-pressed",String(active)); });
+    previewZoom = 1;
+    applyPreviewZoom();
+  };
+  const openPreview = () => { if (!lightbox) return; showPreview(previewIndex); lightbox.hidden = false; document.body.classList.add("ga-preview-open"); };
+  const closePreview = () => { if (!lightbox) return; lightbox.hidden = true; document.body.classList.remove("ga-preview-open"); };
+
+  page.addEventListener("click", async event => {
+    const thumb = event.target.closest("[data-ga-preview-thumb]");
+    if (thumb) { showPreview(Number(thumb.dataset.gaPreviewThumb) || 0); return; }
+    const zoom = event.target.closest("[data-ga-preview-zoom]");
+    if (zoom) {
+      const action = zoom.dataset.gaPreviewZoom;
+      previewZoom = action === "reset" ? 1 : action === "in" ? Math.min(3,previewZoom + .25) : Math.max(.5,previewZoom - .25);
+      applyPreviewZoom(); return;
+    }
+    if (event.target.closest("[data-ga-preview-fit]")) {
+      previewFill = !previewFill;
+      if (mainImage) mainImage.classList.toggle("is-fill",previewFill);
+      if (lightboxImage) lightboxImage.classList.toggle("is-fill",previewFill);
+      const fitButton = page.querySelector("[data-ga-preview-fit]");
+      if (fitButton) fitButton.textContent = previewFill ? "FILL" : "FIT";
+      previewZoom = 1; applyPreviewZoom(); return;
+    }
+    if (event.target.closest("[data-ga-preview-expand]") || event.target === mainImage) { openPreview(); return; }
+    if (event.target.closest("[data-ga-preview-close]") || event.target.classList.contains("ga-asset-lightbox")) { closePreview(); return; }
+    const jump = event.target.closest("[data-ga-detail-jump]");
+    if (jump) {
+      const target = page.querySelector("#" + jump.dataset.gaDetailJump);
+      if (target) target.scrollIntoView({behavior:"smooth",block:"start"});
+      page.querySelectorAll("[data-ga-detail-jump]").forEach(button => button.classList.toggle("is-active",button === jump));
+      return;
+    }
+    const share = event.target.closest("[data-ga-share-asset]");
+    const copy = event.target.closest("[data-ga-copy-asset-link]");
+    if (share || copy) {
+      const shareUrl = new URL(window.location.href);
+      shareUrl.hash = "asset-" + encodeURIComponent(asset.id);
+      const payload = {title:asset.name,text:asset.description || "View this GeneArt asset.",url:shareUrl.toString()};
+      try {
+        if (share && navigator.share) await navigator.share(payload);
+        else {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareUrl.toString());
+          else {
+            const field = document.createElement("textarea");field.value = shareUrl.toString();field.style.position = "fixed";field.style.opacity = "0";document.body.appendChild(field);field.select();
+            const copied = document.execCommand("copy");field.remove();if (!copied) throw new Error("Clipboard unavailable");
+          }
+          const button = share || copy, oldLabel = button.textContent;
+          button.textContent = "LINK COPIED ✓";
+          window.setTimeout(() => { if (button.isConnected) button.textContent = oldLabel; },1800);
+        }
+      } catch (error) { if (error && error.name !== "AbortError") showToast("Could not share the link. Use Copy Link instead."); }
+    }
+  });
+  page.addEventListener("wheel",event=>{
+    if (!event.target.closest(".ga-asset-lightbox-stage")) return;
+    event.preventDefault();
+    previewZoom = Math.max(.5,Math.min(3,previewZoom + (event.deltaY < 0 ? .1 : -.1)));
+    applyPreviewZoom();
+  },{passive:false});
+  const closeOnEscape = event => { if (event.key === "Escape" && lightbox && !lightbox.hidden) { event.stopPropagation();closePreview(); } };
+  document.addEventListener("keydown",closeOnEscape);
 }
 function showSaved() {
   const savedAssets = ASSETS.filter(asset => state.saved.includes(asset.id));
@@ -4261,6 +4364,12 @@ function initGeneArt() {
   initHeroShowcase();
   renderCategories();
   renderAssets();
+  const deepAssetHash = window.location.hash.match(/^#asset-(.+)$/);
+  if (deepAssetHash) {
+    let deepAssetId = deepAssetHash[1];
+    try { deepAssetId = decodeURIComponent(deepAssetId); } catch (_) {}
+    window.setTimeout(() => showAsset(deepAssetId), 220);
+  }
   const year = $('#currentYear');
   if (year) year.textContent = new Date().getFullYear();
 }
