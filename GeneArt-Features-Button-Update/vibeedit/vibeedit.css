@@ -754,3 +754,5 @@ body{background:var(--app-bg);font-size:12px;letter-spacing:0}
  .statusbar span:last-child{display:none}
  .intro-hero{grid-template-columns:1fr}
 }
+
+@media(max-width:620px){.timeline-scroll{height:100%}}
