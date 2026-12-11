@@ -45,10 +45,12 @@
     <button class="tool-button" type="button" data-tool="image" title="Insert an image"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5L5 19"/></svg><span>Image</span></button>
     <div class="toolbox-divider"></div>
     <div class="tool-settings">
-      <label for="activeColor">Colour</label>
-      <input id="activeColor" type="color" value="#236fce" aria-label="Active drawing colour">
-      <label for="brushSize">Size <b id="brushSizeValue">8 px</b></label>
-      <input id="brushSize" type="range" min="1" max="80" value="8">
+      <label for="activeColor">Brush colour</label>
+      <input id="activeColor" type="color" value="#236fce" aria-label="Brush colour">
+      <label for="brushSize">Brush size <b id="brushSizeValue">8 px</b></label>
+      <input id="brushSize" type="range" min="1" max="120" value="8">
+      <label for="eraserSize">Eraser size <b id="eraserSizeValue">24 px</b></label>
+      <input id="eraserSize" type="range" min="1" max="240" value="24">
     </div>
     <div class="toolbox-tip">Select a tool, then use it directly on the canvas.</div>
   </aside>
@@ -63,7 +65,7 @@
       </div>
     </div>
     <section class="canvas-stage" id="canvasStage" aria-label="Canvas workspace">
-      <div class="canvas-wrap" id="canvasWrap"><canvas id="artboard" width="1200" height="800" aria-label="Artora editable design canvas"></canvas></div>
+      <div class="canvas-wrap" id="canvasWrap"><canvas id="artboard" width="1200" height="800" aria-label="Artora editable design canvas"></canvas><div id="brushCursor" aria-hidden="true"></div><textarea id="textEditor" spellcheck="false" aria-label="Edit text on canvas" hidden></textarea></div>
       <div class="stage-hint" id="stageHint">Choose a tool or open an image to get started.</div>
     </section>
     <footer class="statusbar"><span id="documentDimensions">1200 × 800 px</span><span id="toolStatus">Move tool active</span><span>ARTORA STUDIO</span></footer>
@@ -119,7 +121,23 @@
   </section>
 </div>
 
+<div class="modal-backdrop" id="backgroundModal" hidden>
+  <section class="modal-card background-modal" role="dialog" aria-modal="true" aria-labelledby="backgroundTitle">
+    <header class="modal-header"><div><span class="eyebrow">ARTORA / IMAGE TOOLS</span><h2 id="backgroundTitle">Background remover</h2><p>Remove a flat or fairly uniform background from the selected image layer. This local tool uses colour matching and edge-connected detection; it is not AI subject segmentation.</p></div><button class="modal-close" type="button" data-close-modal="backgroundModal" aria-label="Close">×</button></header>
+    <div class="background-body">
+      <div class="background-target"><strong>Selected image</strong><span id="backgroundTargetName">Choose an image layer first</span></div>
+      <label class="field-label">Colour tolerance <span id="backgroundToleranceValue">48</span><input id="backgroundTolerance" type="range" min="10" max="120" value="48"></label>
+      <div class="sampled-colour-row"><span id="sampledColourChip"></span><span id="sampledColourText">No background colour sampled</span></div>
+      <div class="background-actions">
+        <button class="secondary-button" id="pickBackgroundColour" type="button">Pick colour from image</button>
+        <button class="secondary-button" id="autoRemoveBackground" type="button">Auto-detect corners</button>
+      </div>
+      <button class="primary-button" id="removeSampledBackground" type="button" disabled>Remove sampled background</button>
+      <p class="property-help">Tip: this works best on solid studio, green-screen, white or similarly even backgrounds. If the subject touches the image edge, automatic corner detection may remove part of it. Use Undo to reverse the result.</p>
+    </div>
+  </section>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261211-08-functional-touch"></script>
+<script src="artora.js?v=20261211-09-paintnet-tools"></script>
 </body>
 </html>
