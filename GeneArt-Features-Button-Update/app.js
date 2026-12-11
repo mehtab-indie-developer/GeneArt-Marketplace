@@ -3380,7 +3380,7 @@ function showFeatures() {
             <h4>${item.id === 'artora' ? 'Features available in Artora' : item.id === 'vibeedit' ? 'VibeEdit video editor template' : 'Application screenshots'}</h4>
             <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'Explore the tools and creator workflows that open directly inside the Artora editor. Choose Open Editor to use the workspace; no separate feature download is needed.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? 'PUBLIC EDITOR / 08 FEATURE GROUPS' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : 'PREVIEW IMAGES COMING SOON'}</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? 'PUBLIC EDITOR / 09 FEATURE GROUPS' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
         ${item.id === 'converthub' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
@@ -3396,8 +3396,21 @@ function showFeatures() {
               <h4>Explore what you can use.</h4>
               <p>These are the tools and creative workspaces available from Artora's editor. Open the editor to access them directly—no separate app download for each feature.</p>
             </div>
-            <div class="artora-access-count"><strong>08</strong><span>FEATURE GROUPS</span></div>
+            <div class="artora-access-count"><strong>09</strong><span>FEATURE GROUPS</span></div>
           </header>
+
+        <div class="artora-preview-actions">
+          <a class="artora-gold-cta artora-open-cta" href="artora/index.html" data-launch-artora>
+            <span class="artora-cta-icon" aria-hidden="true">↗</span>
+            <span class="artora-cta-copy"><strong>Open Artora Editor</strong><small>Launch the full editing workspace</small></span>
+            <span class="artora-cta-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="artora-gold-cta artora-download-cta" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/artora-source-download.zip" download="Artora-Source-Package.zip">
+            <span class="artora-cta-icon" aria-hidden="true">↓</span>
+            <span class="artora-cta-copy"><strong>Download Artora ZIP</strong><small>Editor source · templates · setup guide</small></span>
+            <span class="artora-cta-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
 
           <article class="artora-access-card artora-access-card-main">
             <div class="artora-access-card-top">
@@ -3469,18 +3482,7 @@ function showFeatures() {
           </div>
           <div class="artora-access-footer"><span class="artora-access-dot"></span><strong>ONE EDITOR · MULTIPLE CREATIVE TOOLS</strong><span>Open Artora to access the workspaces above.</span></div>
         </section>
-        <div class="artora-preview-actions">
-          <a class="artora-gold-cta artora-open-cta" href="artora/index.html" data-launch-artora>
-            <span class="artora-cta-icon" aria-hidden="true">↗</span>
-            <span class="artora-cta-copy"><strong>Open Artora Editor</strong><small>Launch the full editing workspace</small></span>
-            <span class="artora-cta-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="artora-gold-cta artora-download-cta" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/artora-source-download.zip" download="Artora-Source-Package.zip">
-            <span class="artora-cta-icon" aria-hidden="true">↓</span>
-            <span class="artora-cta-copy"><strong>Download Artora ZIP</strong><small>Editor source · templates · setup guide</small></span>
-            <span class="artora-cta-arrow" aria-hidden="true">↓</span>
-          </a>
-        </div>` : item.id === 'vibeedit' ? `
+` : item.id === 'vibeedit' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
           <figure class="feature-app-preview-shot">
             <img src="assets/features/screenshots/vibeedit-workspace.svg" alt="VibeEdit video editor workspace with preview monitor, timeline and creator presets" loading="lazy" decoding="async">
