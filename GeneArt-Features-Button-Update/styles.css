@@ -7045,3 +7045,17 @@ body.ga-preview-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .ga-asset-gallery-thumb,.ga-asset-main-preview>img[data-ga-preview-main],.ga-asset-lightbox-stage img{transition:none}
 }
+
+.artora-access-available{
+  display:inline-flex;
+  align-items:center;
+  min-height:19px;
+  padding:3px 6px;
+  border:1px solid rgba(146,190,157,.28);
+  border-radius:3px;
+  background:rgba(55,111,72,.12);
+  color:#b6d6bd;
+  font:750 6px Consolas,monospace;
+  letter-spacing:.07em;
+  white-space:nowrap;
+}
