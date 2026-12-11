@@ -229,27 +229,15 @@ const ASSETS = [
     type: 'app',
     price: 'Free',
     image: 'assets/app-demo/novaplay-icon.svg',
-    developer: 'Northstar Pixel Lab',
-    appVersion: '1.2.0',
-    updatedDate: 'December 2026',
-    format: 'Example game listing',
-    fileSize: '84 MB · sample',
-    contentRating: 'Everyone',
-    license: 'Demo example only',
-    description: 'NovaPlay is a fictional adventure game created only to demonstrate the GeneArt app listing design. This sample shows how an app icon, developer details, ratings, screenshots, download action, version information and requirements will appear. It is not a real downloadable game.',
-    shortDescription: 'A fictional adventure game listing used to preview the GeneArt Apps & Games layout.',
-    platforms: [{ name: 'Android', icon: 'A' }, { name: 'Windows', icon: '⊞' }],
+    description: 'Explore the app overview, preview images, supported platforms, technical information and release details. Publishers can add the full app description and official package information here.',
+    shortDescription: 'Explore the app interface, screenshots and available information.',
+    platforms: [{ name: 'Android', icon: 'A' }],
     screenshots: [
       'assets/app-demo/novaplay-screen-01.svg',
       'assets/app-demo/novaplay-screen-02.svg',
       'assets/app-demo/novaplay-screen-03.svg'
     ],
-    rating: 4.7,
-    reviewCount: '1.2K sample reviews',
-    downloadCount: '50K+ sample downloads',
-    systemRequirements: ['Android 9.0 or later (sample)', 'Windows 10 or later (sample)'],
-    releaseNotes: 'Sample update: refreshed level previews and improved menu navigation.',
-    tags: ['adventure', 'exploration', 'fictional sample'],
+    tags: ['Apps & Games', 'Adventure', 'Mobile'],
     downloads: [],
     featured: false,
     date: '2026-12-11'
@@ -3645,7 +3633,7 @@ function showAppGameAsset(asset) {
         escapeHTML(item.platform || item.format || 'Application file') +
         '</small></span><b>↓</b></a>'
       ).join('') + '</div>'
-    : '<p class="ga-play-muted">A verified download link will appear here after the app is approved and published.</p>';
+    : '<p class="ga-play-muted">The official app package will appear here when its publisher adds a download link.</p>';
 
   const screenshotMarkup = screenshots.length
     ? '<section class="ga-play-section ga-play-screenshots"><div class="ga-play-section-heading"><h2>Preview</h2><span>' + screenshots.length + ' screenshots</span></div><div class="ga-play-screenshot-strip">' +
@@ -3679,14 +3667,9 @@ function showAppGameAsset(asset) {
   const privacy = clean(asset.privacyPolicyUrl)
     ? '<a class="ga-play-link" href="' + escapeHTML(asset.privacyPolicyUrl) + '" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a>'
     : '';
-  const demoNotice = asset.id === 'demo-novaplay'
-    ? '<div class="ga-play-demo-note">FICTIONAL DEMO LISTING · Ratings and download figures are examples only.</div>'
-    : '';
-
   openModal(
     '<div class="ga-app-store-page">' +
-      '<header class="ga-play-topbar"><span><b>Google Play–inspired</b> <i>/</i> GENEART APPS &amp; GAMES</span><span>APP DETAILS</span></header>' +
-      demoNotice +
+      '<header class="ga-play-topbar"><span><b>GENEART</b> <i>/</i> APPS &amp; GAMES</span><span>APP DETAILS</span></header>' +
       '<main class="ga-play-page-content">' +
         '<section class="ga-play-app-head">' +
           '<div class="ga-play-icon"><img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' app icon" onerror="this.style.opacity=.15" decoding="async"></div>' +
