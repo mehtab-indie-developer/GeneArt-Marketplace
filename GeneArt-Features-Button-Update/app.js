@@ -84,17 +84,6 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['space', 'abstract', 'art', 'nebula'], featured: true, date: '2026-11-24', downloads: []
   },
   {
-    id: 'waveform-atmosphere', name: 'Waveform Atmosphere', category: 'Audio', type: 'audio', price: 'Free',
-    image: 'assets/audio-previews/ambient-soundscape.svg',
-    description: 'Sample sound-effects and ambience listing. This preview demonstrates how GeneArt will present an audio asset before its real preview and download files are added.',
-    format: 'WAV · MP3 · FLAC (example)', fileSize: 'Demo preview · real files to be added', compatibility: 'General audio applications',
-    audioType: 'Ambient Soundscape', duration: '00:32', sampleRate: '48 kHz · Stereo',
-    subcategories: ['Sound'], downloadFormats: ['WAV', 'MP3', 'FLAC'],
-    creatorName: 'Demo Audio Creator', license: 'Example license — replace on upload',
-    platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Web', icon: '◎' }],
-    tags: ['sound', 'ambience', 'audio', 'soundscape'], featured: false, date: '2026-11-12', downloads: []
-  },
-  {
     id: 'motion-curves', name: 'Motion Design Toolkit', category: 'Animation', type: 'motion', price: 'Free',
     image: 'assets/previews/motion-toolkit.svg',
     description: 'A motion-design toolkit concept for showcasing animation resources, workflow helpers and technical specifications such as frame rate, duration and included project files.',
@@ -156,17 +145,6 @@ const ASSETS = [
     format: 'Project files · PNG sequence (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
     platforms: [{ name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }, { name: 'Blender', icon: 'B' }],
     license: 'Demo listing — license not yet assigned', tags: ['VFX', 'particles', 'glow', 'realtime'], featured: false, date: '2026-11-06', downloads: []
-  },
-  {
-    id: 'music-atmosphere', name: 'Digital Atmosphere — Music', category: 'Audio', type: 'audio', price: 'Free',
-    image: 'assets/audio-previews/cinematic-ambient-music.svg',
-    description: 'Sample music listing. This preview demonstrates the GeneArt music player, metadata, attribution and format selector before the real track and downloads are uploaded.',
-    format: 'WAV · MP3 · FLAC (example)', fileSize: 'Demo preview · real files to be added', compatibility: 'General audio applications',
-    audioType: 'Cinematic Ambient Music', duration: '02:18', sampleRate: '48 kHz · Stereo',
-    subcategories: ['Music'], downloadFormats: ['WAV', 'MP3', 'FLAC'],
-    creatorName: 'Demo Audio Creator', license: 'Example license — replace on upload',
-    platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Web', icon: '◎' }],
-    tags: ['music', 'cinematic', 'ambient', 'soundtrack'], featured: false, date: '2026-11-04', downloads: []
   },
   {
     id: 'toolkit-utility', name: 'Production Workflow Utility', category: 'Tools', type: 'tool', price: 'Free',
@@ -252,7 +230,871 @@ const ASSETS = [
   {id:'bitumen',name:'bitumen',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/bitumen/bitumen_diff_1k.webp',materialMaps:{base:'assets/bitumen/bitumen_diff_1k.webp',roughness:'assets/bitumen/bitumen_arm_1k.webp',metallic:'assets/bitumen/bitumen_arm_1k.webp',ao:'assets/bitumen/bitumen_ao_1k.webp',height:'assets/bitumen/bitumen_disp_1k.webp'},description:'bitumen PBR surface texture. Preview the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab.',format:'PNG',fileSize:'1K and 2K texture files linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=1NgRwNe4LUsa1AIFelQvQiA-PsjMy8feV&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1F7AJI1WWb0xkzEuf7ba1xeiRUn-Yhmts&export=download&confirm=t'}],subcategories:['Bitumen'],tags:['bitumen','asphalt','road','surface','PBR'],featured:true,date:'2026-12-08',downloads:[]},
   {id:'asphalt-floor',name:'asphalt_floor',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/asphalt_floor/asphalt_floor_diff_1k.webp',materialMaps:{base:'assets/asphalt_floor/asphalt_floor_diff_1k.webp',roughness:'assets/asphalt_floor/asphalt_floor_arm_1k.webp',metallic:'assets/asphalt_floor/asphalt_floor_arm_1k.webp',ao:'assets/asphalt_floor/asphalt_floor_ao_1k.webp',height:'assets/asphalt_floor/asphalt_floor_disp_1k.webp'},description:'asphalt_floor PBR floor surface texture. Preview the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab.',format:'PNG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',kind:'file',url:'https://drive.usercontent.google.com/download?id=15KyhuxD1oNoFLC_fw7xO0Ml_e4rM7-Vd&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',kind:'file',url:'https://drive.usercontent.google.com/download?id=1QErk0_nyRm9Og9zr6AMIbMH5fdgvRtyr&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','floor','surface','PBR'],featured:true,date:'2026-12-08',downloads:[]},
 
-]; 
+];
+ 
+// Real UI Audio files uploaded individually to assets/sound-1.
+const UI_AUDIO_MANIFEST = [
+  {
+    "fileName": "click1.ogg",
+    "sizeBytes": 4983,
+    "name": "Button Click 01",
+    "subcategory": "Button Clicks",
+    "audioType": "Button Click",
+    "description": "A short user-interface click sound for button activation, menu selection and general interaction feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "button",
+      "click",
+      "menu",
+      "game ui"
+    ]
+  },
+  {
+    "fileName": "click2.ogg",
+    "sizeBytes": 4656,
+    "name": "Button Click 02",
+    "subcategory": "Button Clicks",
+    "audioType": "Button Click",
+    "description": "A short user-interface click sound for button activation, menu selection and general interaction feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "button",
+      "click",
+      "menu",
+      "game ui"
+    ]
+  },
+  {
+    "fileName": "click3.ogg",
+    "sizeBytes": 4880,
+    "name": "Button Click 03",
+    "subcategory": "Button Clicks",
+    "audioType": "Button Click",
+    "description": "A short user-interface click sound for button activation, menu selection and general interaction feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "button",
+      "click",
+      "menu",
+      "game ui"
+    ]
+  },
+  {
+    "fileName": "click4.ogg",
+    "sizeBytes": 4558,
+    "name": "Button Click 04",
+    "subcategory": "Button Clicks",
+    "audioType": "Button Click",
+    "description": "A short user-interface click sound for button activation, menu selection and general interaction feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "button",
+      "click",
+      "menu",
+      "game ui"
+    ]
+  },
+  {
+    "fileName": "click5.ogg",
+    "sizeBytes": 4532,
+    "name": "Button Click 05",
+    "subcategory": "Button Clicks",
+    "audioType": "Button Click",
+    "description": "A short user-interface click sound for button activation, menu selection and general interaction feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "button",
+      "click",
+      "menu",
+      "game ui"
+    ]
+  },
+  {
+    "fileName": "mouseclick1.ogg",
+    "sizeBytes": 4686,
+    "name": "Mouse Click",
+    "subcategory": "Mouse Actions",
+    "audioType": "Mouse Press",
+    "description": "A short mouse-button press sound for pointer interaction and interface feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "mouse",
+      "click",
+      "press",
+      "pointer"
+    ]
+  },
+  {
+    "fileName": "mouserelease1.ogg",
+    "sizeBytes": 4775,
+    "name": "Mouse Release",
+    "subcategory": "Mouse Actions",
+    "audioType": "Mouse Release",
+    "description": "A short mouse-button release sound for pointer interaction and interface feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "mouse",
+      "release",
+      "pointer"
+    ]
+  },
+  {
+    "fileName": "rollover1.ogg",
+    "sizeBytes": 5932,
+    "name": "Hover Rollover 01",
+    "subcategory": "Hover & Rollover",
+    "audioType": "Hover Sound",
+    "description": "A short hover or rollover sound for menu items, selectable controls and interface focus feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "hover",
+      "rollover",
+      "menu",
+      "focus"
+    ]
+  },
+  {
+    "fileName": "rollover2.ogg",
+    "sizeBytes": 4701,
+    "name": "Hover Rollover 02",
+    "subcategory": "Hover & Rollover",
+    "audioType": "Hover Sound",
+    "description": "A short hover or rollover sound for menu items, selectable controls and interface focus feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "hover",
+      "rollover",
+      "menu",
+      "focus"
+    ]
+  },
+  {
+    "fileName": "rollover3.ogg",
+    "sizeBytes": 4778,
+    "name": "Hover Rollover 03",
+    "subcategory": "Hover & Rollover",
+    "audioType": "Hover Sound",
+    "description": "A short hover or rollover sound for menu items, selectable controls and interface focus feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "hover",
+      "rollover",
+      "menu",
+      "focus"
+    ]
+  },
+  {
+    "fileName": "rollover4.ogg",
+    "sizeBytes": 5188,
+    "name": "Hover Rollover 04",
+    "subcategory": "Hover & Rollover",
+    "audioType": "Hover Sound",
+    "description": "A short hover or rollover sound for menu items, selectable controls and interface focus feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "hover",
+      "rollover",
+      "menu",
+      "focus"
+    ]
+  },
+  {
+    "fileName": "rollover5.ogg",
+    "sizeBytes": 5258,
+    "name": "Hover Rollover 05",
+    "subcategory": "Hover & Rollover",
+    "audioType": "Hover Sound",
+    "description": "A short hover or rollover sound for menu items, selectable controls and interface focus feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "hover",
+      "rollover",
+      "menu",
+      "focus"
+    ]
+  },
+  {
+    "fileName": "rollover6.ogg",
+    "sizeBytes": 5385,
+    "name": "Hover Rollover 06",
+    "subcategory": "Hover & Rollover",
+    "audioType": "Hover Sound",
+    "description": "A short hover or rollover sound for menu items, selectable controls and interface focus feedback.",
+    "tags": [
+      "ui",
+      "interface",
+      "hover",
+      "rollover",
+      "menu",
+      "focus"
+    ]
+  },
+  {
+    "fileName": "switch1.ogg",
+    "sizeBytes": 6104,
+    "name": "Switch Toggle 01",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch2.ogg",
+    "sizeBytes": 6042,
+    "name": "Switch Toggle 02",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch3.ogg",
+    "sizeBytes": 6270,
+    "name": "Switch Toggle 03",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch4.ogg",
+    "sizeBytes": 6477,
+    "name": "Switch Toggle 04",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch5.ogg",
+    "sizeBytes": 6181,
+    "name": "Switch Toggle 05",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch6.ogg",
+    "sizeBytes": 6610,
+    "name": "Switch Toggle 06",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch7.ogg",
+    "sizeBytes": 5707,
+    "name": "Switch Toggle 07",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch8.ogg",
+    "sizeBytes": 6253,
+    "name": "Switch Toggle 08",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch9.ogg",
+    "sizeBytes": 6009,
+    "name": "Switch Toggle 09",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch10.ogg",
+    "sizeBytes": 6456,
+    "name": "Switch Toggle 10",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch11.ogg",
+    "sizeBytes": 6248,
+    "name": "Switch Toggle 11",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch12.ogg",
+    "sizeBytes": 4588,
+    "name": "Switch Toggle 12",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch13.ogg",
+    "sizeBytes": 4467,
+    "name": "Switch Toggle 13",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch14.ogg",
+    "sizeBytes": 4522,
+    "name": "Switch Toggle 14",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch15.ogg",
+    "sizeBytes": 6325,
+    "name": "Switch Toggle 15",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch16.ogg",
+    "sizeBytes": 6991,
+    "name": "Switch Toggle 16",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch17.ogg",
+    "sizeBytes": 6686,
+    "name": "Switch Toggle 17",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch18.ogg",
+    "sizeBytes": 7633,
+    "name": "Switch Toggle 18",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch19.ogg",
+    "sizeBytes": 7177,
+    "name": "Switch Toggle 19",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch20.ogg",
+    "sizeBytes": 6965,
+    "name": "Switch Toggle 20",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch21.ogg",
+    "sizeBytes": 7453,
+    "name": "Switch Toggle 21",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch22.ogg",
+    "sizeBytes": 7116,
+    "name": "Switch Toggle 22",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch23.ogg",
+    "sizeBytes": 7177,
+    "name": "Switch Toggle 23",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch24.ogg",
+    "sizeBytes": 6340,
+    "name": "Switch Toggle 24",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch25.ogg",
+    "sizeBytes": 7130,
+    "name": "Switch Toggle 25",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch26.ogg",
+    "sizeBytes": 6031,
+    "name": "Switch Toggle 26",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch27.ogg",
+    "sizeBytes": 6445,
+    "name": "Switch Toggle 27",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch28.ogg",
+    "sizeBytes": 5916,
+    "name": "Switch Toggle 28",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch29.ogg",
+    "sizeBytes": 6769,
+    "name": "Switch Toggle 29",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch30.ogg",
+    "sizeBytes": 7151,
+    "name": "Switch Toggle 30",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch31.ogg",
+    "sizeBytes": 8180,
+    "name": "Switch Toggle 31",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch32.ogg",
+    "sizeBytes": 7868,
+    "name": "Switch Toggle 32",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch33.ogg",
+    "sizeBytes": 8530,
+    "name": "Switch Toggle 33",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch34.ogg",
+    "sizeBytes": 7910,
+    "name": "Switch Toggle 34",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch35.ogg",
+    "sizeBytes": 6935,
+    "name": "Switch Toggle 35",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch36.ogg",
+    "sizeBytes": 6616,
+    "name": "Switch Toggle 36",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch37.ogg",
+    "sizeBytes": 6822,
+    "name": "Switch Toggle 37",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  },
+  {
+    "fileName": "switch38.ogg",
+    "sizeBytes": 7303,
+    "name": "Switch Toggle 38",
+    "subcategory": "Switches & Toggles",
+    "audioType": "Switch / Toggle",
+    "description": "A short switch or toggle sound for changing interface settings, options and on/off controls.",
+    "tags": [
+      "ui",
+      "interface",
+      "switch",
+      "toggle",
+      "on",
+      "off"
+    ]
+  }
+];
+function formatGeneArtAudioFileSize(bytes) {
+  const size = Number(bytes) || 0;
+  return size < 1024 ? size + ' B' : (size / 1024).toFixed(1) + ' KB';
+}
+function formatGeneArtAudioDuration(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return 'Not available';
+  if (seconds < 10) return seconds.toFixed(1) + ' sec';
+  const minutes = Math.floor(seconds / 60);
+  const remainder = Math.floor(seconds % 60);
+  return minutes + ':' + String(remainder).padStart(2, '0');
+}
+const UI_AUDIO_ASSETS = UI_AUDIO_MANIFEST.map(file => ({
+  id: 'ui-audio-' + file.fileName.replace(/\.ogg$/i, ''),
+  name: file.name,
+  category: 'Audio',
+  type: 'audio',
+  price: 'Free',
+  image: 'assets/audio-previews/ambient-soundscape.svg',
+  audioFile: 'assets/sound-1/' + file.fileName,
+  audioFilename: file.fileName,
+  sizeBytes: file.sizeBytes,
+  description: file.description,
+  format: 'OGG Vorbis (.ogg)',
+  fileSize: formatGeneArtAudioFileSize(file.sizeBytes),
+  compatibility: 'Web browsers and game engines supporting OGG Vorbis',
+  audioType: file.audioType,
+  duration: 'Read from the audio file',
+  sampleRate: 'Original OGG Vorbis encoding',
+  subcategories: [file.subcategory],
+  downloadFormats: ['OGG'],
+  creatorName: 'Kenney Vleugels (Kenney.nl)',
+  creatorUrl: 'https://kenney.nl',
+  creatorOrigin: 'human',
+  license: 'CC0 1.0 Universal',
+  platforms: [{ name: 'Web', icon: '◎' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }],
+  tags: file.tags,
+  featured: false,
+  date: '2026-12-11',
+  downloads: []
+}));
+for (let audioIndex = ASSETS.length - 1; audioIndex >= 0; audioIndex--) {
+  if (ASSETS[audioIndex] && ASSETS[audioIndex].category === 'Audio') ASSETS.splice(audioIndex, 1);
+}
+ASSETS.push(...UI_AUDIO_ASSETS);
+ 
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -689,6 +1531,28 @@ function bootGeneArtModelCardPreviews(root) {
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const isAudioAsset = asset.category === 'Audio';
+  if (isAudioAsset && asset.audioFile) {
+    return '<article class="asset-card asset-card-audio ga-audio-track-card">' +
+      '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
+        '<div class="asset-preview asset-preview-audio">' +
+          '<img class="asset-audio-cover" src="' + escapeHTML(asset.image) + '" alt="" loading="lazy">' +
+          '<span class="asset-kind">UI AUDIO</span>' +
+          '<span class="asset-hover-hint" aria-hidden="true">OPEN DETAILS <b>↗</b></span>' +
+        '</div>' +
+        '<div class="asset-body">' +
+          '<span class="asset-category">AUDIO / ' + escapeHTML(asset.subcategories[0]) + '</span>' +
+          '<h3 title="' + escapeHTML(asset.name) + '">' + escapeHTML(asset.name) + '</h3>' +
+          '<p class="ga-audio-card-description">' + escapeHTML(asset.description) + '</p>' +
+        '</div>' +
+      '</a>' +
+      '<div class="ga-audio-inline-player">' +
+        '<audio controls preload="none" src="' + escapeHTML(asset.audioFile) + '" aria-label="Listen to ' + escapeHTML(asset.name) + '"></audio>' +
+        '<small>LISTEN TO THIS SOUND</small>' +
+      '</div>' +
+      '<div class="ga-audio-card-footer"><span>' + escapeHTML(asset.fileSize) + ' · OGG</span><span>CC0</span></div>' +
+      '<button class="asset-save ' + (saved ? 'is-saved' : '') + '" type="button" data-save="' + escapeHTML(asset.id) + '" aria-label="' + (saved ? 'Remove from' : 'Save to') + ' saved assets" aria-pressed="' + saved + '">' + (saved ? '♥' : '♡') + '</button>' +
+    '</article>';
+  }
   const showsCreatorOrigin = asset.category === '3D Models' || isAudioAsset;
   const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
   const previewContent = asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
@@ -804,15 +1668,123 @@ function renderMaterialSubcategoryFilters() {
 
   host.hidden = false;
   host.innerHTML = `
-    <div class="mat-subcat-filter-intro">
-      <span>${config.eyebrow}</span>
-      <strong>${config.title}</strong>
+    <div class="mat-subcat-filter-heading">
+      <div class="mat-subcat-filter-intro">
+        <span>${config.eyebrow}</span>
+        <strong>${config.title}</strong>
+      </div>
+      ${state.category === 'Audio' ? '<button class="ga-audio-zip-button" type="button" data-download-ui-audio data-default-label="↓ DOWNLOAD COMPLETE UI AUDIO (.ZIP)"><span>↓ DOWNLOAD COMPLETE UI AUDIO</span><small>51 individual sounds · ZIP generated on click</small></button>' : ''}
     </div>
     <div class="mat-subcat-filter-options" role="group" aria-label="${config.groupLabel}">
       ${renderChip('all', config.allLabel)}
       ${subcategories.map(name => renderChip(name, name)).join('')}
     </div>`;
 }
+
+let geneArtAudioZipLibraryPromise = null;
+function loadGeneArtJSZip() {
+  if (window.JSZip) return Promise.resolve(window.JSZip);
+  if (geneArtAudioZipLibraryPromise) return geneArtAudioZipLibraryPromise;
+  geneArtAudioZipLibraryPromise = new Promise((resolve, reject) => {
+    const sources = [
+      'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+      'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'
+    ];
+    let sourceIndex = 0;
+    const tryNextSource = () => {
+      if (sourceIndex >= sources.length) {
+        geneArtAudioZipLibraryPromise = null;
+        reject(new Error('The ZIP library could not be loaded. Please check your connection and try again.'));
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = sources[sourceIndex++];
+      script.async = true;
+      script.onload = () => window.JSZip ? resolve(window.JSZip) : tryNextSource();
+      script.onerror = () => tryNextSource();
+      document.head.appendChild(script);
+    };
+    tryNextSource();
+  });
+  return geneArtAudioZipLibraryPromise;
+}
+async function downloadGeneArtUIAudioZip(button) {
+  if (!button || button.disabled) return;
+  const originalLabel = button.dataset.defaultLabel || button.textContent.trim() || '↓ DOWNLOAD COMPLETE UI AUDIO (.ZIP)';
+  button.disabled = true;
+  button.textContent = 'PREPARING AUDIO ZIP…';
+  try {
+    const JSZipConstructor = await loadGeneArtJSZip();
+    const zip = new JSZipConstructor();
+    const collection = zip.folder('GeneArt-UI-Audio');
+    const audioFolder = collection.folder('Audio');
+    const batchSize = 6;
+    let completed = 0;
+    for (let index = 0; index < UI_AUDIO_ASSETS.length; index += batchSize) {
+      const batch = UI_AUDIO_ASSETS.slice(index, index + batchSize);
+      const downloaded = await Promise.all(batch.map(async asset => {
+        const response = await fetch(new URL(asset.audioFile, document.baseURI).href);
+        if (!response.ok) throw new Error('Could not retrieve ' + asset.audioFilename + ' (HTTP ' + response.status + ').');
+        return { asset, blob: await response.blob() };
+      }));
+      downloaded.forEach(item => {
+        audioFolder.file(item.asset.audioFilename, item.blob);
+        completed++;
+      });
+      button.textContent = 'ADDING SOUNDS ' + completed + '/' + UI_AUDIO_ASSETS.length;
+    }
+    const csvCell = value => '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+    const csvRows = [
+      ['Filename','Title','Main category','Subcategory','Audio type','Description','Duration','Format','File size','Creator','License','Tags'],
+      ...UI_AUDIO_ASSETS.map(asset => [
+        asset.audioFilename, asset.name, asset.category, asset.subcategories[0], asset.audioType,
+        asset.description, 'Read by the browser player', asset.format, asset.fileSize,
+        asset.creatorName, asset.license, asset.tags.join(', ')
+      ])
+    ];
+    collection.file('GeneArt-Audio-Details.csv', csvRows.map(row => row.map(csvCell).join(',')).join('\r\n'));
+    collection.file('README.txt',
+      'GENEART — UI AUDIO COLLECTION\n' +
+      'Files included: ' + UI_AUDIO_ASSETS.length + ' individual OGG sound effects.\n' +
+      'Main category: Audio\n' +
+      'Subcategories: Button Clicks, Mouse Actions, Hover & Rollover, Switches & Toggles.\n' +
+      'Creator: Kenney Vleugels (Kenney.nl).\n' +
+      'License: Creative Commons Zero (CC0 1.0 Universal).\n' +
+      'Original source: https://kenney.nl/assets/ui-audio\n' +
+      'The CSV contains the title, description, category, technical format and tags for every file.\n'
+    );
+    collection.file('LICENSE.txt',
+      'UI SFX Set\n\n' +
+      'by Kenney Vleugels (Kenney.nl)\n\n' +
+      'License (Creative Commons Zero, CC0)\n' +
+      'http://creativecommons.org/publicdomain/zero/1.0/\n\n' +
+      'You may use these assets in personal and commercial projects.\n' +
+      'Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.\n\n' +
+      'Original asset page: https://kenney.nl/assets/ui-audio\n'
+    );
+    button.textContent = 'BUILDING ZIP…';
+    const archive = await zip.generateAsync(
+      { type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 5 } },
+      metadata => { button.textContent = 'BUILDING ZIP ' + Math.round(metadata.percent) + '%'; }
+    );
+    const downloadUrl = URL.createObjectURL(archive);
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = 'GeneArt-UI-Audio-CC0.zip';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
+    showToast('GeneArt UI Audio ZIP is ready — ' + UI_AUDIO_ASSETS.length + ' sounds.');
+  } catch (error) {
+    console.error('GeneArt could not create the UI Audio ZIP:', error);
+    showToast(error && error.message ? error.message : 'Could not create the audio ZIP. Please try again.');
+  } finally {
+    button.disabled = false;
+    button.textContent = originalLabel;
+  }
+}
+
 function renderAssets() {
   renderMaterialSubcategoryFilters();
   const grid = $('#assetGrid');
@@ -1998,7 +2970,7 @@ function showAudioAsset(asset) {
       '<header class="audio-detail-header">' +
         '<a class="audio-back-link" href="./index.html#top" aria-label="Back to GeneArt home">× <span>BACK TO LIBRARY</span></a>' +
         '<div class="audio-header-title"><span>GENEART / AUDIO LIBRARY</span><strong>' + escapeHTML(subcategory.toUpperCase()) + ' COLLECTION</strong></div>' +
-        '<span class="audio-demo-badge">UI PREVIEW</span>' +
+        '<span class="audio-demo-badge">CC0 · OGG AUDIO</span>' +
       '</header>' +
       '<div class="audio-detail-layout">' +
         '<section class="audio-player-panel" aria-label="Audio player preview">' +
@@ -2016,11 +2988,8 @@ function showAudioAsset(asset) {
           '</div>' +
           '<div class="audio-player-track-line"><div><span>NOW SELECTED</span><strong>' + escapeHTML(asset.name) + '</strong></div><span class="audio-player-duration">' + escapeHTML(asset.duration || '—') + '</span></div>' +
           '<div class="audio-waveform" aria-hidden="true">' + waveBars + '</div>' +
-          '<div class="audio-player-controls">' +
-            '<button type="button" class="audio-play-button" data-audio-demo-play aria-pressed="false"><span class="audio-play-icon" aria-hidden="true">▶</span><span>PLAY PREVIEW</span></button>' +
-            '<span class="audio-player-status" data-audio-player-status>READY TO PREVIEW</span>' +
-          '</div>' +
-          '<p class="audio-player-note">VISUAL PLAYER PREVIEW · AUDIO FILE WILL BE CONNECTED WHEN UPLOADED</p>' +
+          '<audio class="ga-audio-detail-player" data-audio-detail-player controls preload="metadata" src="' + escapeHTML(asset.audioFile || '') + '" aria-label="Listen to ' + escapeHTML(asset.name) + '">Your browser does not support the audio player.</audio>' +
+          '<p class="audio-player-note" data-audio-player-status>REAL AUDIO PREVIEW · OGG VORBIS</p>' +
         '</section>' +
         '<section class="audio-information-panel">' +
           '<div class="audio-info-kicker"><span>' + escapeHTML(subcategory.toUpperCase()) + '</span><i></i><span>' + escapeHTML(asset.audioType || 'Audio Asset') + '</span></div>' +
@@ -2030,7 +2999,7 @@ function showAudioAsset(asset) {
           '<div class="audio-metadata-grid">' +
             '<div><small>SUBCATEGORY</small><strong>' + escapeHTML(subcategory) + '</strong></div>' +
             '<div><small>TYPE</small><strong>' + escapeHTML(asset.audioType || 'Not specified') + '</strong></div>' +
-            '<div><small>DURATION</small><strong>' + escapeHTML(asset.duration || 'Not supplied') + '</strong></div>' +
+            '<div><small>DURATION</small><strong data-audio-duration>Loading audio metadata…</strong></div>' +
             '<div><small>QUALITY</small><strong>' + escapeHTML(asset.sampleRate || 'Not supplied') + '</strong></div>' +
             '<div><small>FILE FORMATS</small><strong>' + escapeHTML(asset.format || formats.join(' · ')) + '</strong></div>' +
             '<div><small>CREATION ORIGIN</small>' + creatorOriginBadgeMarkup(asset) + '</div>' +
@@ -2044,10 +3013,8 @@ function showAudioAsset(asset) {
             '</div>' +
           '</div>' +
           '<div class="audio-download-panel">' +
-            '<div class="audio-download-heading"><span>DOWNLOAD OPTIONS</span><small>CHOOSE YOUR FORMAT</small></div>' +
-            '<div class="audio-download-controls"><select data-audio-demo-format aria-label="Choose audio download format">' + formatOptions + '</select>' +
-              '<button type="button" data-audio-demo-download disabled>↓ DOWNLOAD</button></div>' +
-            '<small class="audio-download-note">Sample interface only — download links will activate when the audio files are uploaded.</small>' +
+            '<div class="audio-download-heading"><span>DOWNLOAD COLLECTION</span><small>ALL UI AUDIO FILES</small></div>' +
+            '<button class="ga-audio-zip-button ga-audio-zip-button-modal" type="button" data-download-ui-audio data-default-label="↓ DOWNLOAD ALL 51 SOUNDS (.ZIP)"><span>↓ DOWNLOAD ALL 51 SOUNDS</span><small>Creates one ZIP with all individual OGG files and details</small></button>' +
           '</div>' +
           '<div class="audio-save-row"><button type="button" class="audio-save-button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED TO LIBRARY' : '♡ SAVE TO LIBRARY') + '</button><span>GENEART / DIGITAL AUDIO ASSET</span></div>' +
         '</section>' +
@@ -2062,6 +3029,18 @@ function showAudioAsset(asset) {
   bindAssetOpeners($('#modalContent'));
   const page = $('.audio-detail-page');
   if (!page) return;
+  const detailPlayer = page.querySelector('[data-audio-detail-player]');
+  const durationOutput = page.querySelector('[data-audio-duration]');
+  const playerStatus = page.querySelector('[data-audio-player-status]');
+  if (detailPlayer) {
+    detailPlayer.addEventListener('loadedmetadata', () => {
+      if (durationOutput) durationOutput.textContent = formatGeneArtAudioDuration(detailPlayer.duration);
+      if (playerStatus) playerStatus.textContent = 'READY TO PLAY · REAL AUDIO';
+    }, { once: true });
+    detailPlayer.addEventListener('error', () => {
+      if (playerStatus) playerStatus.textContent = 'AUDIO FILE COULD NOT BE LOADED';
+    });
+  }
 
   page.addEventListener('click', event => {
     const backLink = event.target.closest('.audio-back-link');
@@ -2071,16 +3050,7 @@ function showAudioAsset(asset) {
       closeModal();
       return;
     }
-    const playButton = event.target.closest('[data-audio-demo-play]');
-    if (playButton) {
-      const playing = page.classList.toggle('is-playing');
-      playButton.setAttribute('aria-pressed', String(playing));
-      playButton.querySelector('.audio-play-icon').textContent = playing ? 'Ⅱ' : '▶';
-      playButton.querySelector('span:last-child').textContent = playing ? 'PAUSE PREVIEW' : 'PLAY PREVIEW';
-      const status = page.querySelector('[data-audio-player-status]');
-      if (status) status.textContent = playing ? 'VISUAL DEMO · PLAYING STATE' : 'READY TO PREVIEW';
-      return;
-    }
+    // Native HTML audio controls handle playback for this individual OGG file.
   });
 }
 
@@ -2757,6 +3727,13 @@ function initHeroShowcase() {
 }
 
 function initEvents() {
+  document.addEventListener('click', event => {
+    const zipButton = event.target.closest?.('[data-download-ui-audio]');
+    if (!zipButton) return;
+    event.preventDefault();
+    downloadGeneArtUIAudioZip(zipButton);
+  }, true);
+
   const pageRefreshButton = document.getElementById('pageRefreshButton');
   if (pageRefreshButton) {
     pageRefreshButton.addEventListener('click', () => window.location.reload());
