@@ -1,4 +1,5 @@
 name: GeneArt browser smoke tests
+# Regression gate for homepage interactions, editor startup and image workflows.
 
 on:
   push:
