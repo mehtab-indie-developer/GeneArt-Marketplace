@@ -241,9 +241,9 @@
 
     <nav class="bg-workspace-bar" aria-label="Background remover workspace">
       <div class="bg-workspace-tabs">
-        <button type="button" class="active" data-bg-tab="refine"><span>01</span> Refine Subject</button>
-        <button type="button" data-bg-tab="background"><span>02</span> Background</button>
-        <button type="button" data-bg-tab="export"><span>03</span> Export</button>
+        <button type="button" class="active" data-bg-tab="refine" aria-label="Step 1: Refine subject"><span>01</span><strong>Refine subject</strong><small>Edges & mask</small></button>
+        <button type="button" data-bg-tab="background" aria-label="Step 2: Choose background"><span>02</span><strong>Background</strong><small>Colour & images</small></button>
+        <button type="button" data-bg-tab="export" aria-label="Step 3: Export result"><span>03</span><strong>Export</strong><small>PNG & JPEG</small></button>
       </div>
       <div class="bg-workspace-status"><i></i><span id="bgStatusText">READY · WAITING FOR IMAGE</span></div>
     </nav>
@@ -253,24 +253,24 @@
         <div class="bg-rail-section">
           <span class="bg-rail-heading">SOURCE</span>
           <button type="button" class="bg-rail-tool active" id="bgRailOpen" title="Open source image">
-            <span class="bg-rail-icon">＋</span><b>Open image</b>
+            <span class="bg-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 18v2h16v-2"/></svg></span><b>Open image</b>
           </button>
           <button type="button" class="bg-rail-tool" id="bgRailUseLayer" title="Use selected canvas image">
-            <span class="bg-rail-icon">▧</span><b>Canvas layer</b>
+            <span class="bg-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-3 2 2 3-4 4 5"/></svg></span><b>Canvas layer</b>
           </button>
         </div>
         <div class="bg-rail-divider"></div>
         <div class="bg-rail-section">
           <span class="bg-rail-heading">VIEW</span>
-          <button type="button" class="bg-rail-tool active" data-bg-view="compare"><span class="bg-rail-icon">◫</span><b>Compare</b></button>
-          <button type="button" class="bg-rail-tool" data-bg-view="original"><span class="bg-rail-icon">◧</span><b>Original</b></button>
-          <button type="button" class="bg-rail-tool" data-bg-view="result"><span class="bg-rail-icon">◩</span><b>Cutout</b></button>
+          <button type="button" class="bg-rail-tool active" data-bg-view="compare"><span class="bg-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 6h6v12H4zM14 6h6v12h-6z"/></svg></span><b>Compare</b></button>
+          <button type="button" class="bg-rail-tool" data-bg-view="original"><span class="bg-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15l5-5 4 4 3-3 4 4"/></svg></span><b>Original</b></button>
+          <button type="button" class="bg-rail-tool" data-bg-view="result"><span class="bg-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16" stroke-dasharray="2 3"/></svg></span><b>Cutout</b></button>
         </div>
         <div class="bg-rail-divider"></div>
         <div class="bg-rail-section">
           <span class="bg-rail-heading">MANUAL REFINE</span>
-          <button type="button" class="bg-rail-tool" id="bgBrushErase" title="Erase more background"><span class="bg-rail-icon">⌫</span><b>Erase</b></button>
-          <button type="button" class="bg-rail-tool" id="bgBrushRestore" title="Restore missing subject pixels"><span class="bg-rail-icon">＋</span><b>Restore</b></button>
+          <button type="button" class="bg-rail-tool" id="bgBrushErase" title="Erase more background"><span class="bg-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 14 9-10 7 6-9 10H7zM9 20h11"/></svg></span><b>Erase</b></button>
+          <button type="button" class="bg-rail-tool" id="bgBrushRestore" title="Restore missing subject pixels"><span class="bg-rail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><b>Restore</b></button>
         </div>
         <div class="bg-rail-divider"></div>
         <div class="bg-rail-section bg-zoom-controls">
@@ -299,7 +299,7 @@
         </div>
 
         <div class="background-upload bg-upload-large" id="backgroundDropzone">
-          <div class="bg-upload-icon">↑</div>
+          <div class="bg-upload-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 21V5m-7 7 7-7 7 7M5 22v5h22v-5"/></svg></div>
           <strong>Drop your image to remove its background</strong>
           <span>Product photos, portraits, artwork and other images</span>
           <button class="primary-button" id="bgMainUpload" type="button">Choose image</button>
