@@ -465,3 +465,7 @@ html[data-theme="light"]{--app-bg:#e9eef3;--surface:#fff;--surface-raised:#f6f8f
  .timeline-panel{min-height:230px}
  .start-screen{height:auto;min-height:100dvh;overflow-y:auto}
 }
+
+
+/* Global state visibility: authored component display rules must never override the HTML hidden attribute. */
+[hidden]{display:none!important}
