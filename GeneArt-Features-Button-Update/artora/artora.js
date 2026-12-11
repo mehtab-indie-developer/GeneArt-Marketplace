@@ -843,10 +843,18 @@ setTool=function(name){
  if(brushCursor)brushCursor.style.display='none';
  const settings=$('.tool-settings');
  if(settings){
-  const sizeLabel=settings.querySelector('label[for="brushSize"]');
-  if(sizeLabel)sizeLabel.firstChild.textContent=name==='eraser'?'Eraser size':'Brush size';
-  $('#brushSize').parentElement;
+  const brushLabel=settings.querySelector('label[for="brushSize"]');
+  const eraserLabel=settings.querySelector('label[for="eraserSize"]');
+  const colourLabel=settings.querySelector('label[for="activeColor"]');
+  const eraserMode=name==='eraser';
+  if(brushLabel)brushLabel.style.display=eraserMode?'none':'flex';
+  if($('#brushSize'))$('#brushSize').style.display=eraserMode?'none':'block';
+  if(eraserLabel)eraserLabel.style.display=eraserMode?'flex':'none';
+  if($('#eraserSize'))$('#eraserSize').style.display=eraserMode?'block':'none';
+  if(colourLabel)colourLabel.style.display=eraserMode?'none':'flex';
+  if($('#activeColor'))$('#activeColor').style.display=eraserMode?'none':'block';
  }
+ renderCanvas(true);
 };
 
 addText=function(x,y,initial){
