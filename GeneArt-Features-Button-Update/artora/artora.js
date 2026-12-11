@@ -936,8 +936,8 @@ function pointerDownUpgrade(event) {
     name:isErase?'Eraser stroke':'Brush stroke',
     points:[point],color:activeColor,
     size:isErase?eraserSize:(brushPreset==='pencil'?1:brushSize),
-    opacity:brushOpacity,
-    hardness:brushPreset==='soft'?Math.min(brushHardness,48):brushHardness,
+    opacity:brushPreset==='marker'?Math.min(brushOpacity,.58):brushOpacity,
+    hardness:brushPreset==='soft'?Math.min(brushHardness,48):100,
     brushPreset:brushPreset,
     erase:isErase
   });
