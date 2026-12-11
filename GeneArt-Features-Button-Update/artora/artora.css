@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .canvas-actions span{font:9px ui-monospace,Consolas,monospace;color:#d5dfe8}
 .canvas-stage{position:relative;min-width:0;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:30px;background-color:#0f151c;background-image:radial-gradient(#293541 0.7px,transparent 0.7px);background-size:18px 18px}
 .canvas-wrap{position:relative;flex:0 0 auto;box-shadow:0 18px 60px #0009,0 0 0 1px #ffffff20;line-height:0}
-#artboard{display:block;max-width:none;touch-action:none;background:#fff;cursor:crosshair}
+#artboard{display:block;max-width:none;touch-action:none;background:transparent;cursor:crosshair}
 .stage-hint{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);padding:6px 10px;border:1px solid #2e3c49;border-radius:5px;background:#141d26;color:#7f91a3;font-size:9px;white-space:nowrap;pointer-events:none;opacity:.9}
 .statusbar{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#151c24;border-top:1px solid #293541;color:#7f91a3;font:8px ui-monospace,Consolas,monospace;letter-spacing:.04em}
 .inspector{min-height:0;display:grid;grid-template-rows:45px minmax(0,1fr);background:#171e26;border-left:1px solid var(--line);overflow:hidden}
@@ -229,4 +229,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .background-actions{flex-direction:column}
  .background-actions button{width:100%}
  #textEditor{font-size:16px!important}
+}
+
+/* Final canvas polish */
+.canvas-wrap{background-color:#f1f3f5;background-image:linear-gradient(45deg,#dfe3e7 25%,transparent 25%),linear-gradient(-45deg,#dfe3e7 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dfe3e7 75%),linear-gradient(-45deg,transparent 75%,#dfe3e7 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0}
+#textEditor{resize:none}
+.background-modal{width:min(640px,100%)}
+.background-body .primary-button:disabled{opacity:.45;cursor:not-allowed}
+#brushSize,#eraserSize{accent-color:#4da8eb}
+.tool-settings input[type=color]{cursor:pointer}
+#brushCursor{pointer-events:none}
+@media(max-width:600px){
+ .tool-settings{gap:5px}
+ .tool-settings label{line-height:1.2}
+ .background-modal .modal-header p{font-size:9px}
 }
