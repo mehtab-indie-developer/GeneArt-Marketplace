@@ -5233,3 +5233,66 @@ html[data-site-theme="poison"]{background:#26320b!important}
   .modal-panel.audio-viewer-panel .audio-attribution-row strong{font-size:10px}
   .modal-panel.audio-viewer-panel .audio-detail-footer{font-size:7px;flex-wrap:wrap}
 }
+
+
+/* VRM listing — model data conditions of use */
+.modal-panel.ga-model-modal-panel .ga-vrm-conditions-section{
+  margin:0 0 10px;
+  padding:14px;
+  border:1px solid #39414b;
+  border-radius:8px;
+  background:linear-gradient(145deg,#252b33,#20252c);
+}
+.modal-panel.ga-model-modal-panel .ga-vrm-conditions-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+}
+.modal-panel.ga-model-modal-panel .ga-vrm-condition-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+  padding:9px 10px;
+  border:1px solid #39434e;
+  border-radius:6px;
+  background:#1b2128;
+}
+.modal-panel.ga-model-modal-panel .ga-vrm-condition-item small{
+  color:#c4cdd6;
+  font-size:10px;
+  line-height:1.35;
+}
+.modal-panel.ga-model-modal-panel .ga-vrm-condition-value{
+  flex:0 0 auto;
+  color:#d7e0e9;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+.modal-panel.ga-model-modal-panel .ga-vrm-condition-value.is-allowed{
+  color:#79dfb0;
+}
+.modal-panel.ga-model-modal-panel .ga-vrm-condition-value.is-disallowed{
+  color:#ff9696;
+}
+.modal-panel.ga-model-modal-panel .ga-vrm-condition-value.is-unspecified{
+  color:#b8c1cc;
+}
+.modal-panel.ga-model-modal-panel .ga-vrm-conditions-note{
+  margin:9px 0 0;
+  color:#98a4b1;
+  font-size:9px;
+  line-height:1.45;
+}
+@media(max-width:980px){
+  .modal-panel.ga-model-modal-panel .ga-vrm-conditions-section{
+    grid-column:1/-1;
+  }
+}
+@media(max-width:520px){
+  .modal-panel.ga-model-modal-panel .ga-vrm-conditions-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
