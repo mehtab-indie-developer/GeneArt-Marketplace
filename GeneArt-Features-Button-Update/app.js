@@ -1767,7 +1767,7 @@ function showAudioPack(assets, selectedId) {
           '</div>' +
           '<div class="audio-download-panel">' +
             '<div class="audio-download-heading"><span>DOWNLOAD THE COMPLETE PACK</span><small>ALL UI AUDIO FILES</small></div>' +
-            '<button class="ga-audio-zip-button ga-audio-zip-button-modal" type="button" data-download-ui-audio data-default-label="↓ DOWNLOAD ALL ' + UI_AUDIO_ASSETS.length + ' SOUNDS (.ZIP)"><span>↓ DOWNLOAD ALL ' + UI_AUDIO_ASSETS.length + ' SOUNDS</span><small>Creates one ZIP with every individual OGG file and its details</small></button>' +
+            '<button class="ga-audio-zip-button ga-audio-zip-button-modal" type="button" data-download-ui-audio data-default-label="↓ DOWNLOAD ALL ' + getGeneArtShortAudioAssets().length + ' SOUNDS (.ZIP)"><span>↓ DOWNLOAD ALL ' + getGeneArtShortAudioAssets().length + ' SOUNDS</span><small>Creates one ZIP with every short OGG file and its details</small></button>' +
           '</div>' +
           '<div class="audio-save-row"><button type="button" class="audio-save-button" data-audio-pack-save>♡ SAVE SELECTED SOUND</button><span>GENEART / DIGITAL AUDIO PACK</span></div>' +
         '</section>' +
