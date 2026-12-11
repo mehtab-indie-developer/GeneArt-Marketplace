@@ -922,7 +922,7 @@ function pointerDownUpgrade(event) {
  }
  if(activeTool==='shape') {
   checkpoint();
-  const layer=makeLayer('rect',{name:'Rectangle',x:point.x,y:point.y,w:1,h:1,fill:activeColor});
+  const layer=makeLayer('rect',{name:'Rectangle',x:point.x,y:point.y,w:1,h:1,fill:activeColor,shapeStyle:$('#shapeMode').value,color:activeColor,stroke:activeColor,strokeWidth:2});
   doc.layers.push(layer);doc.selected=layer.id;
   pointerAction={kind:'shape',layer:layer,start:point};
   renderCanvas(false);return;
@@ -1306,15 +1306,21 @@ layersPanel.addEventListener('click', function(event) {
 const originalDrawLayerPro = drawLayer;
 drawLayer = function(layer) {
   if (!layer || !layer.visible) return;
+  const custom = layer.type === 'gradient' || layer.type === 'line' || layer.type === 'ellipse' ||
+    (layer.type === 'rect' && layer.shapeStyle) ||
+    (layer.type === 'path' && layer.pressureAware && layer.points && layer.points.length);
+  if (!custom) {
+    originalDrawLayerPro(layer);
+    return;
+  }
   ctx.save();
-  ctx.globalCompositeOperation = layer.blendMode || 'source-over';
+  ctx.globalCompositeOperation = layer.erase ? 'destination-out' : (layer.blendMode || 'source-over');
   ctx.globalAlpha = Math.max(0, Math.min(1, Number(layer.opacity == null ? 1 : layer.opacity)));
   if (layer.type === 'gradient') {
     const gradient = ctx.createLinearGradient(layer.x, layer.y, layer.x + Math.max(1, layer.w), layer.y + Math.max(1, layer.h));
     gradient.addColorStop(0, layer.fromColor || activeColor);
     gradient.addColorStop(1, layer.toColor || secondaryColor);
-    ctx.fillStyle = gradient;
-    ctx.fillRect(layer.x, layer.y, layer.w, layer.h);
+    ctx.fillStyle = gradient; ctx.fillRect(layer.x, layer.y, layer.w, layer.h);
   } else if (layer.type === 'line') {
     ctx.strokeStyle = layer.color || activeColor; ctx.lineWidth = layer.size || brushSize;
     ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(layer.x, layer.y);
@@ -1327,7 +1333,6 @@ drawLayer = function(layer) {
     if (layer.shapeStyle !== 'stroke') { ctx.fillStyle = layer.fill || activeColor; ctx.fillRect(layer.x,layer.y,layer.w,layer.h); }
     if (layer.shapeStyle !== 'fill') { ctx.strokeStyle = layer.stroke || layer.color || activeColor; ctx.lineWidth = layer.strokeWidth || 2; ctx.strokeRect(layer.x,layer.y,layer.w,layer.h); }
   } else if (layer.type === 'path' && layer.pressureAware && layer.points && layer.points.length) {
-    ctx.globalCompositeOperation = layer.erase ? 'destination-out' : (layer.blendMode || 'source-over');
     ctx.strokeStyle = layer.color || activeColor; ctx.fillStyle = layer.color || activeColor;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     if (layer.points.length === 1) {
@@ -1340,8 +1345,6 @@ drawLayer = function(layer) {
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
       }
     }
-  } else {
-    originalDrawLayerPro(layer);
   }
   ctx.restore();
 };
@@ -1872,6 +1875,30 @@ startMode = function(mode) {
   originalStartModePro(mode);
   historyLabels=[];redoLabels=[];renderHistoryPanel();
 };
+
+
+/* Export format selector is connected to real PNG/JPEG/WebP encoders. */
+const oldExportClickHandler = exportPng;
+$('#exportPng').removeEventListener('click', oldExportClickHandler);
+exportPng = function() {
+  renderCanvas(false);
+  const requested = $('#exportFormat').value || 'image/png';
+  const output = document.createElement('canvas');
+  output.width = doc.width; output.height = doc.height;
+  const outCtx = output.getContext('2d');
+  if (requested === 'image/jpeg') { outCtx.fillStyle = '#ffffff'; outCtx.fillRect(0,0,output.width,output.height); }
+  outCtx.drawImage(canvas,0,0);
+  output.toBlob(function(blob) {
+    renderCanvas(true);
+    if (!blob) { say('This browser could not export that format.'); return; }
+    const mime = blob.type || requested;
+    const extension = mime === 'image/jpeg' ? 'jpg' : mime === 'image/webp' ? 'webp' : 'png';
+    const base = (doc.title || 'artora-design').replace(/[^\\w-]+/g,'-').toLowerCase();
+    downloadBlob(blob,base+'.'+extension);
+    say(extension.toUpperCase()+' exported.');
+  },requested, requested === 'image/jpeg' ? 0.92 : undefined);
+};
+$('#exportPng').addEventListener('click',exportPng);
 
 function initialize(){
  try{
