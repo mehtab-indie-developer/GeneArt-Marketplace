@@ -150,12 +150,36 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['VFX', 'particles', 'glow', 'realtime'], featured: false, date: '2026-11-06', downloads: []
   },
   {
-    id: 'toolkit-utility', name: 'Production Workflow Utility', category: 'Tools', type: 'tool', price: 'Free',
-    image: 'assets/previews/motion-toolkit.svg',
-    description: 'A placeholder for production utilities, pipeline helpers and workflow resources. Software listings should clearly show version, operating system, setup information and requirements.',
-    format: 'App package (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
-    platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Web', icon: '◎' }],
-    license: 'Demo listing — license not yet assigned', tags: ['tool', 'utility', 'workflow'], featured: false, date: '2026-11-02', downloads: []
+    id: 'toolkit-utility',
+    name: 'VertexFlow — Blender Workflow Add-on',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Blender Add-on',
+    price: 'Free',
+    image: 'assets/tools-demo/vertexflow-icon.svg',
+    subcategories: ['Blender Add-ons'],
+    shortDescription: 'A sample Blender add-on listing showing how tools, extensions and workflow utilities will appear on GeneArt.',
+    description: 'VertexFlow is a fictional Blender workflow add-on created to demonstrate the GeneArt Tools detail page. This example shows a geometry workspace, a node-based workflow and an export panel. It is a layout demo, not a real add-on package.',
+    toolPreviewImages: [
+      'assets/tools-demo/vertexflow-workspace.svg',
+      'assets/tools-demo/vertexflow-nodes.svg',
+      'assets/tools-demo/vertexflow-export.svg'
+    ],
+    previewVideoUrl: '',
+    appVersion: '1.4.0 · Demo',
+    updatedDate: 'December 2026 · Demo',
+    format: 'ZIP add-on package · example',
+    fileSize: '2.8 MB · sample',
+    compatibility: 'Blender 4.2 or later · sample requirement',
+    platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Linux', icon: 'L' }],
+    license: 'Demo listing · final license to be supplied',
+    systemRequirements: ['Blender 4.2 or later (sample requirement)', '64-bit operating system', 'Internet access is not required for local use (sample detail)'],
+    features: ['Geometry workflow helpers', 'Reusable node-based presets', 'Mesh cleanup and validation tools', 'Export preparation panel'],
+    installationSteps: ['Download the add-on ZIP package.', 'Open Blender Preferences and choose the add-on installation option.', 'Select the ZIP file and enable the add-on.'],
+    tags: ['Blender', 'add-on', 'geometry', 'workflow', '3D tools'],
+    featured: true,
+    date: '2026-12-11',
+    downloads: []
   },
   {
     id: 'indie-game-pack', name: 'Indie Game Starter Pack', category: 'Apps & Games', type: 'tool', price: 'Free',
@@ -1741,6 +1765,13 @@ function renderMaterialSubcategoryFilters() {
       title: 'Choose your audio collection',
       allLabel: 'All Audio',
       groupLabel: 'Filter audio by subcategory'
+    },
+    'Tools': {
+      eyebrow: 'GENEART TOOLS LIBRARY',
+      title: 'Browse tools by type',
+      allLabel: 'All Tools',
+      groupLabel: 'Filter tools by subcategory',
+      subcategories: ['Blender Add-ons', 'Plugins', 'SDKs & APIs', 'Scripts & Utilities', 'Developer Tools', 'Pipeline Tools', 'Game Engine Tools', 'Design & Workflow Tools']
     }
   };
   const config = categoryConfig[state.category];
@@ -1751,9 +1782,10 @@ function renderMaterialSubcategoryFilters() {
   }
 
   const categoryAssets = ASSETS.filter(asset => asset && asset.category === state.category);
-  const subcategories = Array.from(new Set(categoryAssets.flatMap(asset =>
+  const discoveredSubcategories = Array.from(new Set(categoryAssets.flatMap(asset =>
     Array.isArray(asset.subcategories) ? asset.subcategories : []
   ))).sort((a, b) => a.localeCompare(b));
+  const subcategories = Array.isArray(config.subcategories) ? config.subcategories : discoveredSubcategories;
   const countFor = name => name === 'all'
     ? categoryAssets.length
     : categoryAssets.filter(asset => Array.isArray(asset.subcategories) && asset.subcategories.includes(name)).length;
@@ -2071,6 +2103,8 @@ function restoreHomeScroll() {
   window.dispatchEvent(new Event('resize'));
 }
 function closeModal() {
+  window.clearInterval(geneArtToolGalleryTimer);
+  geneArtToolGalleryTimer = null;
   const backdrop = $('#modalBackdrop');
   if (!backdrop) return;
   backdrop.hidden = true;
@@ -3425,6 +3459,172 @@ function showAppGameAsset(asset) {
   bindAssetOpeners($('#modalContent'));
 }
 
+
+function showToolAsset(asset) {
+  const saved = state.saved.includes(asset.id);
+  const clean = value => {
+    const text = String(value ?? '').trim();
+    return !text || /^(not supplied|not specified|unknown|n\/a|none)$/i.test(text) ? '' : text;
+  };
+  const previews = (Array.isArray(asset.toolPreviewImages) ? asset.toolPreviewImages : [])
+    .concat(Array.isArray(asset.previewImages) ? asset.previewImages : [])
+    .concat(asset.image ? [asset.image] : [])
+    .filter(Boolean);
+  const videoUrl = safeDownloadURL(asset.previewVideoUrl || asset.demoVideoUrl);
+  const firstImage = previews[0] || '';
+  const type = clean(asset.toolType) || (Array.isArray(asset.subcategories) ? asset.subcategories[0] : '') || 'Creative Tool';
+  const downloads = (Array.isArray(asset.downloads) ? asset.downloads : [])
+    .map(item => ({ ...item, safeUrl: safeDownloadURL(item && item.url) }))
+    .filter(item => item.safeUrl);
+  const downloadMarkup = downloads.length
+    ? '<div class="ga-tool-download-list">' + downloads.map(item =>
+        '<a class="ga-tool-download-row" href="' + escapeHTML(item.safeUrl) + '" rel="noopener"><span><strong>' +
+        escapeHTML(item.label || item.format || 'Download') + '</strong><small>' +
+        escapeHTML(item.platform || item.format || 'Tool package') +
+        '</small></span><b>↓</b></a>'
+      ).join('') + '</div>'
+    : '<div class="ga-tool-download-empty"><span class="ga-tool-download-icon">↓</span><span><strong>Sample package not attached</strong><small>The real tool file and verified download link will be added when this listing is published.</small></span></div>';
+  const primaryDownload = downloads.length
+    ? '<a class="ga-tool-download-button" href="' + escapeHTML(downloads[0].safeUrl) + '" rel="noopener" download>↓ &nbsp; DOWNLOAD TOOL</a>'
+    : '<button class="ga-tool-download-button is-disabled" type="button" disabled>↓ &nbsp; DOWNLOAD NOT ADDED</button>';
+  const videoMarkup = videoUrl
+    ? '<video class="ga-tool-video" controls autoplay muted loop playsinline poster="' + escapeHTML(firstImage) + '"><source src="' + escapeHTML(videoUrl) + '">Your browser does not support embedded video.</video><span class="ga-tool-preview-mode">HOW IT WORKS · VIDEO</span>'
+    : '<div class="ga-tool-image-stage"><img data-tool-slide-image src="' + escapeHTML(firstImage) + '" alt="' + escapeHTML(asset.name) + ' workflow preview 1" decoding="async">' +
+      (previews.length > 1
+        ? '<button type="button" class="ga-tool-slide-arrow is-prev" data-tool-slide-step="-1" aria-label="Previous preview image">‹</button><button type="button" class="ga-tool-slide-arrow is-next" data-tool-slide-step="1" aria-label="Next preview image">›</button>'
+        : '') +
+      '<span class="ga-tool-preview-mode">HOW IT WORKS · IMAGE WALKTHROUGH</span>' +
+      '<span class="ga-tool-slide-counter" data-tool-slide-counter>01 / ' + String(previews.length).padStart(2, '0') + '</span></div>';
+  const thumbMarkup = !videoUrl && previews.length > 1
+    ? '<div class="ga-tool-preview-thumbs" role="group" aria-label="Tool preview images">' +
+      previews.map((src,index) =>
+        '<button type="button" class="ga-tool-preview-thumb' + (index === 0 ? ' is-active' : '') +
+        '" data-tool-thumb="' + index + '" aria-label="Show preview image ' + (index + 1) +
+        '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '"><img src="' + escapeHTML(src) +
+        '" alt="" loading="lazy" decoding="async"><span>0' + (index + 1) + '</span></button>'
+      ).join('') + '</div>'
+    : '';
+  const infoRows = [
+    ['Tool type', type],
+    ['Version', asset.appVersion || asset.version],
+    ['Updated', asset.updatedDate],
+    ['Package format', asset.format],
+    ['File size', asset.fileSize],
+    ['Compatibility', asset.compatibility],
+    ['License', asset.license]
+  ].filter(([,value]) => clean(value));
+  const infoMarkup = infoRows.map(([label,value]) =>
+    '<div class="ga-tool-info-row"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(value) + '</strong></div>'
+  ).join('');
+  const platforms = (Array.isArray(asset.platforms) ? asset.platforms : []).filter(item => item && clean(item.name));
+  const platformMarkupList = platforms.length
+    ? '<div class="ga-tool-platform-list">' + platforms.map(platformMarkup).join('') + '</div>'
+    : '';
+  const features = (Array.isArray(asset.features) ? asset.features : []).filter(Boolean);
+  const featureMarkup = features.length
+    ? '<ul class="ga-tool-bullet-list">' + features.map(item => '<li>' + escapeHTML(item) + '</li>').join('') + '</ul>'
+    : '<p class="ga-tool-muted">Feature details will be added with the tool listing.</p>';
+  const requirements = (Array.isArray(asset.systemRequirements) ? asset.systemRequirements : []).filter(Boolean);
+  const requirementsMarkup = requirements.length
+    ? '<ul class="ga-tool-bullet-list">' + requirements.map(item => '<li>' + escapeHTML(item) + '</li>').join('') + '</ul>'
+    : '<p class="ga-tool-muted">System requirements will be shown when supplied.</p>';
+  const steps = (Array.isArray(asset.installationSteps) ? asset.installationSteps : []).filter(Boolean);
+  const stepsMarkup = steps.length
+    ? '<ol class="ga-tool-step-list">' + steps.map(item => '<li>' + escapeHTML(item) + '</li>').join('') + '</ol>'
+    : '';
+  const tags = (Array.isArray(asset.tags) ? asset.tags : []).filter(Boolean)
+    .map(item => '<span class="ga-tool-tag">' + escapeHTML(item) + '</span>').join('');
+  const docsUrl = safeDownloadURL(asset.documentationUrl);
+  const docsMarkup = docsUrl
+    ? '<a class="ga-tool-secondary-link" href="' + escapeHTML(docsUrl) + '" target="_blank" rel="noopener noreferrer">OPEN DOCUMENTATION ↗</a>'
+    : '';
+
+  openModal(
+    '<div class="ga-tools-detail-page">' +
+      '<header class="ga-tools-topbar">' +
+        '<button type="button" class="ga-tools-back" data-tool-back>← <span>BACK TO LIBRARY</span></button>' +
+        '<span class="ga-tools-topbar-center">GENEART <i>/</i> TOOLS LIBRARY</span>' +
+        '<span class="ga-tools-topbar-end">FEATURE DETAILS</span>' +
+      '</header>' +
+      '<main class="ga-tools-content">' +
+        '<div class="ga-tools-main-grid">' +
+          '<section class="ga-tools-preview-column">' +
+            '<div class="ga-tools-preview-card">' +
+              '<div class="ga-tools-section-heading"><span><i></i> ' + (videoUrl ? 'VIDEO DEMONSTRATION' : 'VISUAL WALKTHROUGH') + '</span><small>' + (videoUrl ? 'PLAYING PREVIEW' : String(previews.length).padStart(2, '0') + ' IMAGES') + '</small></div>' +
+              '<div class="ga-tools-preview-frame">' + (videoUrl ? videoMarkup : (firstImage ? videoMarkup : '<div class="ga-tool-no-preview">TOOL PREVIEW WILL APPEAR HERE</div>')) + '</div>' +
+              thumbMarkup +
+            '</div>' +
+            '<div class="ga-tools-preview-note"><span>✦</span><p>' + (videoUrl ? 'Watch the tool workflow in the video preview.' : 'No video has been added to this sample, so the image walkthrough is shown instead. A direct MP4 or WebM preview can replace this slideshow later.') + '</p></div>' +
+          '</section>' +
+          '<aside class="ga-tools-product-panel">' +
+            '<div class="ga-tools-product-head">' +
+              '<div class="ga-tools-product-icon"><img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' icon" decoding="async"></div>' +
+              '<div class="ga-tools-product-title"><span>GENEART TOOL LISTING</span><h1 id="modalTitle">' + escapeHTML(asset.name) + '</h1><p>' + escapeHTML(type) + '</p></div>' +
+            '</div>' +
+            '<div class="ga-tools-demo-label">SAMPLE DETAIL PAGE · FICTIONAL TOOL</div>' +
+            '<p class="ga-tools-short-description">' + escapeHTML(asset.shortDescription || asset.description || 'Tool information will be added by the creator.') + '</p>' +
+            '<div class="ga-tools-meta-grid">' +
+              '<div><small>VERSION</small><strong>' + escapeHTML(clean(asset.appVersion || asset.version) || '—') + '</strong></div>' +
+              '<div><small>FILE SIZE</small><strong>' + escapeHTML(clean(asset.fileSize) || '—') + '</strong></div>' +
+            '</div>' +
+            '<div class="ga-tools-primary-actions">' + primaryDownload +
+              '<button type="button" class="ga-tools-save" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button>' +
+            '</div>' +
+            '<div class="ga-tools-info-list">' + infoMarkup + '</div>' +
+            (platformMarkupList ? '<section class="ga-tools-side-section"><h2>SUPPORTED PLATFORMS</h2>' + platformMarkupList + '</section>' : '') +
+            (docsMarkup ? '<div class="ga-tools-docs-link">' + docsMarkup + '</div>' : '') +
+            (tags ? '<div class="ga-tools-tags">' + tags + '</div>' : '') +
+          '</aside>' +
+        '</div>' +
+        '<div class="ga-tools-lower-grid">' +
+          '<section class="ga-tools-info-card"><div class="ga-tools-section-heading"><span>01 / ABOUT THIS TOOL</span><small>OVERVIEW</small></div><p class="ga-tools-body-copy">' + escapeHTML(asset.description || '') + '</p>' +
+            (features.length ? '<h3>WHAT IT INCLUDES</h3>' + featureMarkup : '') +
+          '</section>' +
+          '<section class="ga-tools-info-card"><div class="ga-tools-section-heading"><span>02 / SETUP INFORMATION</span><small>REQUIREMENTS</small></div><h3>SYSTEM REQUIREMENTS</h3>' + requirementsMarkup +
+            (stepsMarkup ? '<h3>INSTALLATION OVERVIEW</h3>' + stepsMarkup : '') +
+          '</section>' +
+        '</div>' +
+        relatedItemsMarkup(asset) +
+        '<footer class="ga-tools-footer"><span>GENEART · TOOLS</span><span>All GeneArt resources are free.</span></footer>' +
+      '</main>' +
+    '</div>'
+  );
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.add('ga-app-store-modal-panel');
+  const root = $('#modalContent');
+  bindAssetOpeners(root);
+  const back = root && root.querySelector('[data-tool-back]');
+  if (back) back.addEventListener('click', closeModal);
+  if (!videoUrl && previews.length > 1 && root) {
+    let current = 0;
+    const setSlide = next => {
+      current = (next + previews.length) % previews.length;
+      const image = root.querySelector('[data-tool-slide-image]');
+      if (image) {
+        image.src = previews[current];
+        image.alt = asset.name + ' workflow preview ' + (current + 1);
+      }
+      const counter = root.querySelector('[data-tool-slide-counter]');
+      if (counter) counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(previews.length).padStart(2, '0');
+      root.querySelectorAll('[data-tool-thumb]').forEach(button => {
+        const active = Number(button.dataset.toolThumb) === current;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    };
+    root.querySelectorAll('[data-tool-slide-step]').forEach(button => {
+      button.addEventListener('click', () => setSlide(current + Number(button.dataset.toolSlideStep)));
+    });
+    root.querySelectorAll('[data-tool-thumb]').forEach(button => {
+      button.addEventListener('click', () => setSlide(Number(button.dataset.toolThumb)));
+    });
+    window.clearInterval(geneArtToolGalleryTimer);
+    geneArtToolGalleryTimer = window.setInterval(() => setSlide(current + 1), 5200);
+  }
+}
+
+let geneArtToolGalleryTimer = null;
+
 function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
@@ -3433,6 +3633,7 @@ function showAsset(id) {
   if (asset.category === "3D Models" && (asset.modelViewer === "drive-gltf" || asset.modelViewer === "usdz")) { show3DModelAsset(asset); return; }
   if (asset.category === "Apps & Games") { showAppGameAsset(asset); return; }
   if (asset.category === "Audio") { showAudioAsset(asset); return; }
+  if (asset.category === "Tools") { showToolAsset(asset); return; }
 
   const saved = state.saved.includes(asset.id);
   const platforms = (Array.isArray(asset.platforms) ? asset.platforms : []).map(platformMarkup).join("");
