@@ -2481,5 +2481,115 @@ setTool=function(name) {
   if(name!=='select')hideStartScreen();
 };
 
+
+/* CLASSIC DOCK LAYOUT: show History and Layers together and wire the left colour wheel. */
+const classicWheelCanvas=$('#colorWheelCanvas');
+const classicWheelContext=classicWheelCanvas.getContext('2d');
+const classicWheelMarker=$('#colorWheelMarker');
+let classicWheelDragging=false;
+
+function classicHueToRgb(p,q,t){
+  if(t<0)t+=1;if(t>1)t-=1;
+  if(t<1/6)return p+(q-p)*6*t;
+  if(t<1/2)return q;
+  if(t<2/3)return p+(q-p)*(2/3-t)*6;
+  return p;
+}
+function classicHslToHex(h,s,l){
+  let r,g,b;
+  if(s===0){r=g=b=l;}
+  else{
+    const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;
+    r=classicHueToRgb(p,q,h+1/3);g=classicHueToRgb(p,q,h);b=classicHueToRgb(p,q,h-1/3);
+  }
+  return '#'+[r,g,b].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');
+}
+function classicHexToHsl(hex){
+  const value=hex.replace('#','');
+  const r=parseInt(value.slice(0,2),16)/255,g=parseInt(value.slice(2,4),16)/255,b=parseInt(value.slice(4,6),16)/255;
+  const max=Math.max(r,g,b),min=Math.min(r,g,b),delta=max-min;
+  let h=0,s=0,l=(max+min)/2;
+  if(delta){
+    s=delta/(1-Math.abs(2*l-1));
+    if(max===r)h=((g-b)/delta)%6;
+    else if(max===g)h=(b-r)/delta+2;
+    else h=(r-g)/delta+4;
+    h/=6;if(h<0)h+=1;
+  }
+  return {h,s,l};
+}
+function drawClassicColorWheel(){
+  const size=classicWheelCanvas.width,center=(size-1)/2,radius=size/2-2;
+  const image=classicWheelContext.createImageData(size,size);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const dx=x-center,dy=y-center,distance=Math.sqrt(dx*dx+dy*dy),offset=(y*size+x)*4;
+    if(distance>radius)continue;
+    let hue=(Math.atan2(dy,dx)/(Math.PI*2)+1)%1;
+    const saturation=Math.min(1,distance/radius);
+    const rgb=classicHslToHex(hue,saturation,.5).match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16));
+    image.data[offset]=rgb[0];image.data[offset+1]=rgb[1];image.data[offset+2]=rgb[2];image.data[offset+3]=255;
+  }
+  classicWheelContext.putImageData(image,0,0);
+}
+function updateClassicWheelMarker(hex){
+  const hsl=classicHexToHsl(hex);
+  const radius=45,x=50+Math.cos(hsl.h*Math.PI*2)*hsl.s*radius,y=50+Math.sin(hsl.h*Math.PI*2)*hsl.s*radius;
+  classicWheelMarker.style.left=x+'%';classicWheelMarker.style.top=y+'%';
+}
+function setClassicPrimaryColor(hex,announce){
+  activeColor=hex;$('#activeColor').value=hex;
+  $('#wheelPrimaryChip').style.background=hex;
+  updateClassicWheelMarker(hex);
+  if(typeof rememberColor==='function')rememberColor(hex);
+  if(announce)say('Primary colour: '+hex.toUpperCase());
+}
+function updateClassicSecondaryChip(){
+  secondaryColor=$('#secondaryColor').value;
+  $('#wheelSecondaryChip').style.background=secondaryColor;
+}
+function pickClassicWheelColor(event){
+  const rect=classicWheelCanvas.getBoundingClientRect();
+  const x=(event.clientX-rect.left)/rect.width*classicWheelCanvas.width-classicWheelCanvas.width/2;
+  const y=(event.clientY-rect.top)/rect.height*classicWheelCanvas.height-classicWheelCanvas.height/2;
+  const radius=classicWheelCanvas.width/2-2,distance=Math.sqrt(x*x+y*y);
+  const sat=Math.min(1,distance/radius),hue=(Math.atan2(y,x)/(Math.PI*2)+1)%1;
+  setClassicPrimaryColor(classicHslToHex(hue,sat,.5),false);
+}
+classicWheelCanvas.addEventListener('pointerdown',event=>{
+  classicWheelDragging=true;
+  classicWheelCanvas.setPointerCapture(event.pointerId);
+  pickClassicWheelColor(event);
+});
+classicWheelCanvas.addEventListener('pointermove',event=>{if(classicWheelDragging)pickClassicWheelColor(event);});
+classicWheelCanvas.addEventListener('pointerup',()=>{classicWheelDragging=false;rememberColor(activeColor);});
+classicWheelCanvas.addEventListener('pointercancel',()=>{classicWheelDragging=false;});
+$('#activeColor').addEventListener('input',event=>{
+  $('#wheelPrimaryChip').style.background=event.target.value;
+  updateClassicWheelMarker(event.target.value);
+});
+$('#secondaryColor').addEventListener('input',updateClassicSecondaryChip);
+$('#wheelQuickSwatches').addEventListener('click',event=>{
+  const swatch=event.target.closest('[data-wheel-color]');
+  if(swatch)setClassicPrimaryColor(swatch.dataset.wheelColor,true);
+});
+drawClassicColorWheel();
+updateClassicWheelMarker(activeColor);
+$('#wheelPrimaryChip').style.background=activeColor;
+updateClassicSecondaryChip();
+
+const setInspectorClassicDocks=setInspector;
+setInspector=function(name){
+  setInspectorClassicDocks(name);
+  if(name==='layers'){
+    historyPanel.hidden=false;
+    layersPanel.hidden=false;
+    props.hidden=true;
+    assetsPanel.hidden=true;
+    colorsPanel.hidden=true;
+    renderHistoryPanel();
+    renderLayers();
+  }
+};
+
 initialize();
 })();
