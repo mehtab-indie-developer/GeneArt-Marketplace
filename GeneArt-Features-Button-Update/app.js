@@ -1142,6 +1142,7 @@ let downloadAnimationTimer = 0;
 let lastFocusedElement = null;
 let audioContext = null;
 let lastScrollSound = 0;
+let lastHoverSound = 0;
 
 function readSaved() {
   try {
@@ -1366,19 +1367,78 @@ function playInterfaceSound(kind = 'click') {
   const context = getAudioContext();
   if (!context) return;
   const now = context.currentTime;
-  const isOpen = kind === 'open';
-  const oscillator = context.createOscillator();
-  const gain = context.createGain();
-  oscillator.type = 'sine';
-  oscillator.frequency.setValueAtTime(isOpen ? 520 : 720, now);
-  oscillator.frequency.exponentialRampToValueAtTime(isOpen ? 760 : 540, now + (isOpen ? 0.16 : 0.075));
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(isOpen ? 0.035 : 0.018, now + 0.012);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + (isOpen ? 0.2 : 0.105));
-  oscillator.connect(gain);
-  gain.connect(context.destination);
-  oscillator.start(now);
-  oscillator.stop(now + (isOpen ? 0.22 : 0.12));
+
+  const addTone = (startFrequency, endFrequency, waveform, peak, duration, delay = 0) => {
+    const oscillator = context.createOscillator();
+    const envelope = context.createGain();
+    const start = now + delay;
+    oscillator.type = waveform;
+    oscillator.frequency.setValueAtTime(startFrequency, start);
+    oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), start + duration * 0.82);
+    envelope.gain.setValueAtTime(0.0001, start);
+    envelope.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), start + Math.min(0.008, duration * 0.2));
+    envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    oscillator.connect(envelope);
+    envelope.connect(context.destination);
+    oscillator.start(start);
+    oscillator.stop(start + duration + 0.012);
+  };
+
+  if (kind === 'hover') {
+    // A quiet, airy confirmation tone: deliberately much softer than a click.
+    addTone(760, 1040, 'sine', 0.006, 0.052);
+    addTone(1180, 1420, 'sine', 0.0022, 0.036, 0.012);
+    return;
+  }
+
+  if (kind === 'open') {
+    // A gentle ascending two-note transition for opening a page or category.
+    addTone(490, 650, 'sine', 0.012, 0.11);
+    addTone(730, 930, 'sine', 0.008, 0.105, 0.045);
+    return;
+  }
+
+  if (kind === 'scroll') {
+    addTone(330, 285, 'sine', 0.0028, 0.045);
+    return;
+  }
+
+  // A refined tactile click: a tiny filtered transient layered with a warm tone.
+  const clickOscillator = context.createOscillator();
+  const clickEnvelope = context.createGain();
+  clickOscillator.type = 'triangle';
+  clickOscillator.frequency.setValueAtTime(980, now);
+  clickOscillator.frequency.exponentialRampToValueAtTime(610, now + 0.062);
+  clickEnvelope.gain.setValueAtTime(0.0001, now);
+  clickEnvelope.gain.exponentialRampToValueAtTime(0.014, now + 0.004);
+  clickEnvelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.078);
+  clickOscillator.connect(clickEnvelope);
+  clickEnvelope.connect(context.destination);
+  clickOscillator.start(now);
+  clickOscillator.stop(now + 0.09);
+
+  addTone(410, 325, 'sine', 0.005, 0.068, 0.002);
+
+  // Very short high-frequency noise gives the button a subtle physical edge.
+  const noiseBuffer = context.createBuffer(1, Math.max(1, Math.floor(context.sampleRate * 0.018)), context.sampleRate);
+  const noiseData = noiseBuffer.getChannelData(0);
+  for (let index = 0; index < noiseData.length; index++) {
+    noiseData[index] = (Math.random() * 2 - 1) * (1 - index / noiseData.length);
+  }
+  const noise = context.createBufferSource();
+  const filter = context.createBiquadFilter();
+  const noiseEnvelope = context.createGain();
+  noise.buffer = noiseBuffer;
+  filter.type = 'highpass';
+  filter.frequency.setValueAtTime(1900, now);
+  noiseEnvelope.gain.setValueAtTime(0.0001, now);
+  noiseEnvelope.gain.exponentialRampToValueAtTime(0.007, now + 0.002);
+  noiseEnvelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.019);
+  noise.connect(filter);
+  filter.connect(noiseEnvelope);
+  noiseEnvelope.connect(context.destination);
+  noise.start(now);
+  noise.stop(now + 0.021);
 }
 function updateSoundButton() {
   const button = $('#soundToggle');
@@ -4643,6 +4703,19 @@ function initSound() {
       showToast(state.soundEnabled ? 'Interface sounds enabled' : 'Interface sounds muted');
     });
   }
+
+  document.addEventListener('pointerover', event => {
+    if (!state.soundEnabled || event.pointerType === 'touch') return;
+    const interactive = event.target.closest('button, a, .asset-card, .category-card, select, [role="button"]');
+    if (!interactive || interactive.matches('#soundToggle, :disabled, [aria-disabled="true"]')) return;
+    if (event.relatedTarget && interactive.contains(event.relatedTarget)) return;
+    if (!audioContext || audioContext.state !== 'running') return;
+
+    const now = performance.now();
+    if (now - lastHoverSound < 85) return;
+    lastHoverSound = now;
+    playInterfaceSound('hover');
+  }, true);
 
   document.addEventListener('click', event => {
     if (!state.soundEnabled || event.target.closest('#soundToggle')) return;
