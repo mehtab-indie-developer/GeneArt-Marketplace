@@ -1561,6 +1561,9 @@ async function runBackgroundAI(file) {
   backgroundRunning = true;
   setBackgroundProgress('Starting AI background removal…','The compact MODNet model loads first; ISNet is used as a general-object fallback. Both cache in your browser.');
   try {
+    const sourceImage = await imageFromBlob(file);
+    $('#bgOriginalDimensions').textContent = sourceImage.naturalWidth+' × '+sourceImage.naturalHeight;
+    $('#backgroundOriginalSizeLabel').textContent = sourceImage.naturalWidth+' × '+sourceImage.naturalHeight+' px';
     const ai = await waitForArtoraAI();
     const blob = await ai.removeBackground(file, status => {
       $('#backgroundProgressTitle').textContent = status;
@@ -1586,14 +1589,27 @@ async function runBackgroundAI(file) {
   }
 }
 function openBackgroundRemover() {
-  $('#backgroundModal').hidden = false;
-  $('#backgroundPreviewGrid').hidden = true;
-  $('#backgroundResultActions').hidden = true;
-  $('#backgroundProgress').hidden = true;
-  $('#backgroundFile').value = '';
+  const layer=getBackgroundLayer();
+  $('#backgroundModal').hidden=false;
+  $('#backgroundProgress').hidden=true;
+  $('#backgroundResultActions').hidden=false;
+  $('#backgroundFile').value='';
+  if(layer){backgroundLayerId=layer.id;$('#backgroundTargetName').textContent=layer.name;}
+  $('#bgUseCurrentLayer').disabled=!layer;
+  if(!backgroundSourceFile){
+    $('#backgroundDropzone').hidden=false;
+    $('#bgEmptyHint').hidden=false;
+    $('#backgroundPreviewGrid').hidden=true;
+    $('#bgHeaderFilename').textContent='NO IMAGE LOADED · UPLOAD TO START';
+    $('#bgCanvasFilename').textContent='Untitled image';
+    $('#bgStatusText').textContent='READY · WAITING FOR IMAGE';
+    $('#bgCanvasStatus').textContent='No image loaded';
+  }
+  selectBackgroundPanel('refine');
 }
 function resetBackgroundLab() {
   revokeBackgroundPreviewUrls();
+  bgPreviewRevision++;
   backgroundSourceFile = null; backgroundBaseBlob = null; backgroundFinalBlob = null;
   $('#backgroundOriginalPreview').removeAttribute('src');
   $('#backgroundResultPreview').removeAttribute('src');
@@ -1613,6 +1629,11 @@ function resetBackgroundLab() {
   $('#bgCanvasFilename').textContent='Untitled image';
   $('#bgStatusText').textContent='READY · WAITING FOR IMAGE';
   $('#bgCanvasStatus').textContent='No image loaded';
+  $('#bgFooterMessage').textContent='Ready · Upload an image to begin';
+  $('#backgroundOriginalSize').textContent='No source image';
+  $('#bgOriginalDimensions').textContent='Original';
+  $('#bgResultDimensions').textContent='PNG · Alpha';
+  setBackgroundView('compare');setBgZoom(1);selectBackgroundPanel('refine');
 }
 $('#chooseBackgroundImage').addEventListener('click', () => $('#backgroundFile').click());
 $('#backgroundStartOver').addEventListener('click', () => { resetBackgroundLab(); $('#backgroundFile').click(); });
@@ -1625,15 +1646,8 @@ $('#retryBackgroundAI').addEventListener('click', () => { if (backgroundSourceFi
 $('#retryFailedBackground').addEventListener('click', () => {
   if (backgroundSourceFile) runBackgroundAI(backgroundSourceFile);
 });
-$('#edgeSoftness').addEventListener('input', () => {
-  $('#edgeSoftnessValue').textContent = $('#edgeSoftness').value;
-  if (backgroundBaseBlob) showProcessedBackground().catch(error => say(error.message || 'Could not soften the edge.'));
-});
 $('#previewBackground').addEventListener('change',updateBackgroundPreviewStyle);
-$('#downloadBackgroundResult').addEventListener('click', () => {
-  if (!backgroundFinalBlob) { say('Remove the background first.'); return; }
-  downloadBlob(backgroundFinalBlob, (backgroundSourceFile && backgroundSourceFile.name ? backgroundSourceFile.name.replace(/\.[^.]+$/,'') : 'artora-cutout') + '-transparent.png');
-});
+$('#downloadBackgroundResult').addEventListener('click',()=>downloadBackgroundExport().catch(error=>say(error.message||'Could not export the image.')));
 $('#editBackgroundResult').addEventListener('click', async () => {
   if (!backgroundFinalBlob) { say('Remove the background first.'); return; }
   try {
@@ -1650,7 +1664,7 @@ $('#editBackgroundResult').addEventListener('click', async () => {
   } catch(error) { say(error.message || 'Could not add this cut-out to the canvas.'); }
 });
 const dropzone = $('#backgroundDropzone');
-dropzone.addEventListener('click', event => { if (event.target.id !== 'chooseBackgroundImage') $('#backgroundFile').click(); });
+dropzone.addEventListener('click', event => { if (!event.target.closest('button')) $('#backgroundFile').click(); });
 dropzone.addEventListener('dragover', event => { event.preventDefault(); dropzone.classList.add('dragover'); });
 dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
 dropzone.addEventListener('drop', event => {
@@ -1820,7 +1834,6 @@ async function useCurrentCanvasImageForBackground(){
 }
 $('#bgUseCurrentLayer').addEventListener('click',useCurrentCanvasImageForBackground);
 $('#bgRailUseLayer').addEventListener('click',useCurrentCanvasImageForBackground);
-$('#bgOpenImageButton').addEventListener('click',()=>$('#backgroundFile').click());
 $('#bgRailOpen').addEventListener('click',()=>$('#backgroundFile').click());
 $('#bgMainUpload').addEventListener('click',()=>$('#backgroundFile').click());
 $('#bgResetWorkspace').addEventListener('click',()=>{
