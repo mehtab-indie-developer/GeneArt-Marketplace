@@ -1,35 +1,47 @@
-# VibeEdit — GeneArt Video Editor Starter
+# VibeEdit — GeneArt Video Editor
 
-VibeEdit is a browser-based single-clip video editing starter inside the GeneArt static website. It uses the browser's native video playback, canvas and MediaRecorder APIs. Source video files are processed locally in the browser and are not uploaded to a GeneArt server.
+VibeEdit is a free, browser-based, offline-ready editing workspace starter. It is built without a paid cloud API or remote media-processing service.
 
-## Start
+## First screen
 
-Open `vibeedit/index.html` from the deployed GeneArt site, or serve the `GeneArt-Features-Button-Update` folder locally:
+When VibeEdit opens, choose **Import from device** to select video, photo and audio files, or choose **Start with a free template**. The included templates are stored in the app code and do not require a template download.
 
-```bash
-python -m http.server 8000
-```
+## Included foundation
 
-Then open `http://localhost:8000/vibeedit/`.
+- Import multiple local video, image and audio assets.
+- Timeline with separate video, overlay, text and audio tracks.
+- Reposition clips by dragging; select, split, duplicate and delete.
+- Trim source in-points, set clip duration and timeline position.
+- Preview playback, scrub/playhead, and multiple clip compositing.
+- Canvas formats: 16:9, 9:16, 1:1 and 4:3.
+- Fit or fill/crop, scale, pan offsets, opacity, brightness, contrast and saturation.
+- Basic green-screen chroma key with selectable key colour and tolerance.
+- Text overlays with title, subtitle, font size, colour, position and outline.
+- Clip speed, fade in/out, per-clip volume and mute controls.
+- Background selection from a solid colour or an imported image/video.
+- Free starting templates: Cinematic Trailer, Social Reel, Product Showcase, Tutorial, Podcast Clip and Travel Diary.
+- Local project metadata and imported media storage via IndexedDB.
+- Installable PWA with a service worker cache for the editor shell.
 
-## Included starter features
+## Long-video note
 
-- Import one local video file supported by the browser.
-- Preview playback and volume control.
-- Set clip in/out trim points and scrub within the selected range.
-- Choose landscape 16:9, portrait 9:16 or square 1:1 output framing.
-- Apply Cinematic Intro, Social Reel and Product Story presets.
-- Edit a title and subtitle overlay and choose top, center or bottom placement.
-- Apply Original, Cinema, Warm or Mono colour looks.
-- Export a WebM video using MediaRecorder and canvas capture where supported by the browser. The source audio track is included when the browser exposes it through video capture.
+The timeline does not impose a 30-minute duration cap. Long source videos can be added and positioned using their metadata and browser-native media playback; the source file is not decoded fully into RAM by the editor code.
 
-## Current limits
+Video export currently uses the browser's MediaRecorder and canvas capture in real time. Where the browser supports the File System Access API, VibeEdit requests a direct-to-file save so encoded chunks can be written progressively. On browsers without that API, export falls back to collecting chunks for a final browser download, which can use significant memory. For 30-minute or larger projects, use a plugged-in desktop/laptop, choose a moderate export size/bitrate, keep the editor tab foregrounded and do not lock the device. A low-memory phone may fail during a long export. Source codecs and MP4/WebM output support depend on the browser/device.
 
-This is a starter editor, not a full professional non-linear editor. It currently supports one video clip and does not include multi-track editing, clip-to-clip transitions, keyframes, advanced audio mixing, AI video generation, stock media, project cloud sync or a server-side render queue. Export format and audio capture depend on browser support. Check that the generated WebM plays correctly in the target device and editing software before publishing it.
+## Offline use
 
-## File layout
+Open VibeEdit online once so the service worker can cache the app shell. After the first successful load, the editor UI can be reopened offline from the same browser/app installation. Imported media and saved project metadata are stored locally in IndexedDB. Browser storage can still be cleared by the user, OS or browser; export important original media and keep backups.
 
-- `index.html` — editor UI.
-- `vibeedit.css` — responsive dark editor layout.
-- `vibeedit.js` — clip preview, trim, templates, overlays and WebM export.
-- `../assets/features/screenshots/vibeedit-workspace.svg` — feature-popup preview image.
+## Current limitations
+
+This is a working editing foundation, not feature parity with a native professional NLE. It does not yet provide full keyframe animation, motion tracking, AI background removal, advanced colour grading/LUT management, multi-camera editing, proxy generation, frame-accurate codec-level cutting, auto captions, collaboration/cloud sync or a guaranteed 4K/H.264 export on every device. The current chroma-key control is a basic colour key, not an AI background selector. Transition, title animation, proxy and advanced audio facilities are planned follow-up engineering.
+
+## Files
+
+- \`index.html\` — first screen and editor UI
+- \`vibeedit.css\` — responsive desktop/tablet/mobile layout
+- \`vibeedit.js\` — local media, timeline, inspector, preview and export
+- \`manifest.webmanifest\` — installable app metadata
+- \`sw.js\` — offline app-shell caching
+- \`icon.svg\` — app icon
