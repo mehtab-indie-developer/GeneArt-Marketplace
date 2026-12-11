@@ -107,8 +107,10 @@ const BASE = 'http://127.0.0.1:8787';
       context.fillRect(0, 0, source.width, source.height);
       return source.toDataURL('image/png');
     });
+    const fileChooserPromise = page.waitForEvent('filechooser');
     await page.locator('#openImage').click();
-    await page.locator('#imageFile').setInputFiles({
+    const fileChooser = await fileChooserPromise;
+    await fileChooser.setFiles({
       name: 'geneart-browser-smoke.png',
       mimeType: 'image/png',
       buffer: Buffer.from(pngDataUrl.split(',')[1], 'base64')
