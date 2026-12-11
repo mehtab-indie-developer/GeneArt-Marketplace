@@ -212,6 +212,7 @@ function drawLayer(l){
   ctx.fillStyle=l.color||'#17283b';ctx.font=(l.weight||'600')+' '+(l.fontSize||32)+'px '+(l.fontFamily||'Arial');
   ctx.textBaseline='top';
   if(l.shadow){ctx.shadowColor='#0009';ctx.shadowBlur=8;ctx.shadowOffsetY=3;}
+  ctx.beginPath();ctx.rect(l.x,l.y,Math.max(10,l.w||700),Math.max(10,l.h||120));ctx.clip();
   drawText(l.text,l.x,l.y,Math.max(30,l.w||700),l.fontSize||32);
  }else if(l.type==='image'){
   const item=loadImage(l.src);
@@ -1092,6 +1093,8 @@ async function removeImageBackground(layer,seeds,tolerance){
   checkpoint();
   imageCache.delete(layer.src);
   layer.src=out;layer.name=layer.name.replace(' (cutout)','')+' (cutout)';
+  const baseBackground=doc.layers.find(function(item){return item.name==='Background'&&item.type==='rect'&&item.locked;});
+  if(baseBackground)baseBackground.visible=false;
   renderAll();scheduleSave();$('#backgroundModal').hidden=true;
   say('Background removed from '+tail.toLocaleString()+' connected pixels. Use Undo to reverse.');
  } catch(error) {
