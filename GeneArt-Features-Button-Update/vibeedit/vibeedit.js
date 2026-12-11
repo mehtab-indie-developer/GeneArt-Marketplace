@@ -98,6 +98,7 @@ async function importFiles(files){
   if(asset.type==='video'&&asset.duration>1800)toast('This source is longer than 30 minutes. It is allowed, but preview/export load depends on device power.');
   else if(asset.type==='video'&&asset.duration>=1500)toast('Long video detected. VibeEdit supports long timelines; use a desktop for heavier exports.');
  }
+ sortMediaItems();
  $('#mediaInput').value='';$('#startMediaInput').value='';
  $('#startScreen').hidden=true;$('#editorApp').hidden=false;
  updateTimeline();drawFrame(state.playhead);renderInspector();scheduleSave();
