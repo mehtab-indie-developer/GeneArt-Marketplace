@@ -2243,8 +2243,8 @@ function showFeatures() {
             <figcaption><div><strong>04 / Creator design tools</strong><span>Signatures · creator badges · font controls</span></div><a href="assets/features/screenshots/artora-creator-studio.svg" download="Artora-Creator-Studio.svg">Download preview ↓</a></figcaption>
           </figure>
           <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/artora-background-remover.svg" alt="Artora background remover showing original image, transparent result and PNG download" loading="lazy" decoding="async">
-            <figcaption><div><strong>05 / Background Remover</strong><span>Upload · transparent preview · PNG export</span></div><a href="assets/features/screenshots/artora-background-remover.svg" download="Artora-Background-Remover.svg">Download preview ↓</a></figcaption>
+            <img src="assets/features/screenshots/artora-background-remover.svg?v=20261212-03-background-remover-preview" alt="Artora background remover showing original image, transparent result and PNG download" loading="lazy" decoding="async">
+            <figcaption><div><strong>05 / Background Remover</strong><span>Upload · transparent preview · PNG export</span></div><a href="assets/features/screenshots/artora-background-remover.svg?v=20261212-03-background-remover-preview" download="Artora-Background-Remover.svg">Download preview ↓</a></figcaption>
           </figure>
         </div>` : item.id === 'vibeedit' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
