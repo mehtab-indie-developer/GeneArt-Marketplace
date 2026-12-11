@@ -267,6 +267,12 @@
           <button type="button" class="bg-rail-tool" data-bg-view="result"><span class="bg-rail-icon">◩</span><b>Cutout</b></button>
         </div>
         <div class="bg-rail-divider"></div>
+        <div class="bg-rail-section">
+          <span class="bg-rail-heading">MANUAL REFINE</span>
+          <button type="button" class="bg-rail-tool" id="bgBrushErase" title="Erase more background"><span class="bg-rail-icon">⌫</span><b>Erase</b></button>
+          <button type="button" class="bg-rail-tool" id="bgBrushRestore" title="Restore missing subject pixels"><span class="bg-rail-icon">＋</span><b>Restore</b></button>
+        </div>
+        <div class="bg-rail-divider"></div>
         <div class="bg-rail-section bg-zoom-controls">
           <span class="bg-rail-heading">CANVAS ZOOM</span>
           <div class="bg-zoom-row">
@@ -319,7 +325,7 @@
           </article>
           <article class="background-preview-card bg-preview-card-result">
             <div class="preview-card-head"><span class="bg-preview-heading"><i class="bg-preview-dot result"></i> BACKGROUND REMOVED</span><span class="transparent-tag">TRANSPARENT / ALPHA</span></div>
-            <div class="background-preview checker-preview"><img id="backgroundResultPreview" alt="Background-removed transparent result"></div>
+            <div class="background-preview checker-preview bg-preview-result"><div class="bg-result-image-wrap" id="bgResultImageWrap"><img id="backgroundResultPreview" alt="Background-removed transparent result"><canvas id="bgManualBrushOverlay" aria-label="Manual erase and restore brush surface" hidden></canvas></div></div>
             <div class="bg-preview-foot"><span>Transparent cutout</span><span id="bgResultDimensions">PNG · Alpha</span></div>
           </article>
         </div>
@@ -355,6 +361,15 @@
             <input id="edgeContrast" type="range" min="-40" max="60" value="0" step="1">
             <div class="bg-range-labels"><span>Softer</span><span>Sharper</span></div>
 
+            <div class="bg-panel-divider"></div>
+            <div class="bg-brush-settings">
+              <div class="bg-brush-heading"><strong>MANUAL EDGE BRUSH</strong><span id="bgBrushModeLabel">ERASE BACKGROUND</span></div>
+              <label class="bg-control-label" for="bgBrushSize"><span>Brush size</span><b id="bgBrushSizeValue">48 px</b></label>
+              <input id="bgBrushSize" type="range" min="8" max="160" value="48" step="1">
+              <div class="bg-range-labels"><span>Small detail</span><span>Large area</span></div>
+              <div class="bg-brush-actions"><button type="button" id="bgBrushUndo">Undo brush</button><button type="button" id="bgBrushReset">Reset brush</button></div>
+              <p class="bg-brush-help">Paint on the cutout: Erase removes unwanted background; Restore brings back missed subject detail.</p>
+            </div>
             <div class="bg-panel-divider"></div>
             <div class="bg-panel-actions">
               <button type="button" id="resetEdgeControls">Reset refinement</button>
