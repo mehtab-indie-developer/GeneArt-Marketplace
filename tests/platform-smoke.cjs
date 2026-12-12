@@ -129,7 +129,7 @@ const BASE = 'http://127.0.0.1:8787';
     assert(startScreenState.hidden, 'Open Editor did not enter the canvas workspace: ' + JSON.stringify(startScreenState));
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
-    assert.equal(await page.locator('#documentDimensions').innerText(), '1200 × 800 px',
+    assert.match(await page.locator('#documentDimensions').innerText(), /^1200 px × 800 px$/,
       'The fresh Artora workspace did not start with its default canvas size');
 
     const workspaceLayout = await page.evaluate(() => {
@@ -164,29 +164,31 @@ const BASE = 'http://127.0.0.1:8787';
         canvasWidth: Math.round(canvas.getBoundingClientRect().width),
         canvasHeight: Math.round(canvas.getBoundingClientRect().height),
         menuWidth: Math.round(menu.getBoundingClientRect().width),
+        toolboxWidth: Math.round(tools.getBoundingClientRect().width),
         toolboxTop: Math.round(tools.getBoundingClientRect().top),
         menuBottom: Math.round(menu.getBoundingClientRect().bottom),
+        historyVisible: !document.querySelector('#historyPanel').hidden,
+        layersVisible: !document.querySelector('#layersPanel').hidden,
+        brushDockHidden: getComputedStyle(document.querySelector('.right-brush-dock')).display === 'none',
         titleBarHeight: Math.round(document.querySelector('.topbar').getBoundingClientRect().height)
       };
     });
     assert.equal(editorGeometry.gridRows, 6,
-      'Artora workspace must allocate six full-width chrome/canvas rows. ' + JSON.stringify(editorGeometry));
+      'Artora workspace must allocate six rows. ' + JSON.stringify(editorGeometry));
     assert(editorGeometry.stageHeight > 500,
       'Artora central canvas workspace was collapsed. ' + JSON.stringify(editorGeometry));
     assert(editorGeometry.canvasWidth > 500 && editorGeometry.canvasHeight > 300,
       'Artora drawing canvas is not visibly sized. ' + JSON.stringify(editorGeometry));
     assert(editorGeometry.menuWidth >= 1300 && editorGeometry.toolboxTop > editorGeometry.menuBottom + 90,
       'Menus and tool settings must span above the left tools and canvas. ' + JSON.stringify(editorGeometry));
+    assert(editorGeometry.toolboxWidth >= 100 && editorGeometry.toolboxWidth <= 110,
+      'Artora two-column tool palette width is incorrect. ' + JSON.stringify(editorGeometry));
+    assert(editorGeometry.historyVisible && editorGeometry.layersVisible,
+      'History and Layers must both be visible in the right dock. ' + JSON.stringify(editorGeometry));
+    assert(editorGeometry.brushDockHidden,
+      'The old Brush Presets dock must not cover History in the screenshot layout. ' + JSON.stringify(editorGeometry));
     assert(editorGeometry.titleBarHeight <= 36,
-      'Artora title bar is taller than the compact desktop reference. ' + JSON.stringify(editorGeometry));
-    assert.equal(editorGeometry.gridRows, 6,
-      'Artora editor must allocate six rows: menus, settings, document, pages, canvas and status bar. ' + JSON.stringify(editorGeometry));
-    assert(editorGeometry.stageHeight > 500,
-      'Artora central canvas workspace was collapsed. ' + JSON.stringify(editorGeometry));
-    assert(editorGeometry.canvasWidth > 500 && editorGeometry.canvasHeight > 300,
-      'Artora drawing canvas is not visibly sized. ' + JSON.stringify(editorGeometry));
-    assert(editorGeometry.titleBarHeight <= 36,
-      'Artora title bar is taller than the compact desktop reference. ' + JSON.stringify(editorGeometry));
+      'Artora title bar is taller than the compact reference. ' + JSON.stringify(editorGeometry));
 
     await page.locator('.tool-button[data-tool="brush"]').click();
     await page.locator('#brushPreset').selectOption('soft');
