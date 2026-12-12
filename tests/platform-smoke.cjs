@@ -213,6 +213,21 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#menuCommandPanel [data-command="canvas-size"]').click();
     await page.locator('#canvasSizeModal:not([hidden])').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#canvasSizeCurrent').innerText(), '1200 × 800 px', 'Canvas Size did not report the current dimensions');
+    await page.locator('[data-canvas-size-mode="percentage"]').click();
+    await page.locator('#canvasSizePercentage').fill('50');
+    assert.equal(await page.locator('#canvasSizeWidth').inputValue(), '600', 'Percentage resize did not preview the new pixel width');
+    assert.equal(await page.locator('#canvasSizeHeight').inputValue(), '400', 'Percentage resize did not preview the new pixel height');
+    await page.locator('[data-canvas-size-mode="absolute"]').click();
+    await page.locator('#canvasSizeResolution').fill('144');
+    assert(Math.abs(Number(await page.locator('#canvasPrintWidth').inputValue()) - 8.33) < .02,
+      'Print width did not update when resolution changed');
+    await page.locator('#canvasPrintUnit').selectOption('cm');
+    assert(Math.abs(Number(await page.locator('#canvasPrintWidth').inputValue()) - 21.17) < .03,
+      'Print width did not convert to centimetres');
+    await page.locator('#canvasPrintUnit').selectOption('inch');
+    await page.locator('#canvasAnchorSelect').selectOption('center');
+    assert(await page.locator('#canvasAnchorGrid [data-canvas-anchor="center"]').evaluate(el => el.classList.contains('selected')),
+      'Anchor dropdown did not synchronize with the 3 × 3 anchor selector');
     await page.locator('#canvasSizeWidth').fill('1280');
     await page.locator('#canvasSizeHeight').fill('900');
     await page.locator('#canvasAnchorGrid [data-canvas-anchor="center"]').click();
@@ -220,6 +235,19 @@ const BASE = 'http://127.0.0.1:8787';
     await page.waitForFunction(() => document.querySelector('#documentDimensions').textContent === '1280 × 900 px');
     assert.equal(await page.locator('#artboard').evaluate(el => el.width), 1280, 'Canvas Size did not update the real canvas width');
     assert.equal(await page.locator('#artboard').evaluate(el => el.height), 900, 'Canvas Size did not update the real canvas height');
+    assert.equal(await page.locator('#documentDimensions').innerText(), '1280 × 900 px', 'Canvas dimensions should stay in pixels by default');
+    await page.locator('#canvasUnitSelect').selectOption('in');
+    assert.match(await page.locator('#documentDimensions').innerText(), /8\.89 × 6\.25 in/,
+      'Toolbar Units did not convert the canvas readout to inches');
+    await page.locator('#canvasUnitSelect').selectOption('px');
+    await page.locator('.studio-menu-buttons [data-menu="utilities"]').click();
+    await page.locator('#menuCommandPanel [data-command="canvas-size"]').click();
+    await page.locator('[data-canvas-size-mode="percentage"]').click();
+    await page.locator('#canvasSizePercentage').fill('50');
+    await page.locator('#applyCanvasSize').click();
+    await page.waitForFunction(() => document.querySelector('#documentDimensions').textContent === '640 × 450 px');
+    assert.deepEqual(await page.locator('#artboard').evaluate(el => ({width:el.width,height:el.height})),
+      {width:640,height:450}, 'Apply percentage did not resize the actual canvas');
 
     // Fill tool mode controls must appear only for Fill and preserve all three behaviours.
     await page.locator('.tool-button[data-tool="fill"]').click();
@@ -269,6 +297,19 @@ const BASE = 'http://127.0.0.1:8787';
       return Array.from(board.getContext('2d').getImageData(32, 24, 1, 1).data);
     });
     assert(importedPixel[0] > 180 && importedPixel[1] < 100 && importedPixel[2] < 100, 'Imported image pixels were not rendered');
+    await page.locator('.studio-menu-buttons [data-menu="adjustments"]').click();
+    await page.locator('#menuCommandPanel [data-command="invert"]').click();
+    await page.waitForFunction(() => {
+      const p = document.querySelector('#artboard').getContext('2d').getImageData(32, 24, 1, 1).data;
+      return p[0] < 80 && p[1] > 150 && p[2] > 150;
+    }, { timeout: 10000 });
+    await page.locator('.inspector-tab[data-inspector="history"]').click();
+    await page.waitForFunction(() => document.querySelector('#historyPanel').innerText.includes('Invert Colors'));
+    const invertedPixel = await page.locator('#artboard').evaluate(el => Array.from(el.getContext('2d').getImageData(32, 24, 1, 1).data));
+    assert(invertedPixel[0] < 80 && invertedPixel[1] > 150 && invertedPixel[2] > 150,
+      'Invert Colors did not alter the imported image pixels');
+    assert.match(await page.locator('#historyPanel').innerText(), /Invert Colors/,
+      'History did not show the readable Invert Colors operation');
 
     // Region selections must show a blue overlay while dragging and after release.
     const selectionBox = await canvas.boundingBox();
