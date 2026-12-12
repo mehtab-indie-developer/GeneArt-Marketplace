@@ -8248,6 +8248,13 @@ body.ga-preview-open{overflow:hidden}
 .ga-art-view-controls button{min-height:36px;padding:8px 12px;border:1px solid rgba(152,242,175,.22);border-radius:7px;background:rgba(19,37,24,.86);color:#c8e9d0;font-size:8px;font-weight:900;letter-spacing:.06em}
 .ga-art-view-controls button:hover{border-color:rgba(103,255,151,.55);color:#fff;background:#1a3824}
 .ga-art-view-controls button.is-primary{background:linear-gradient(110deg,#1e9855,#2abe73);border-color:#52f59b;color:#06150b}
+.ga-art-view-controls button[data-art-panorama-view]{min-width:112px}
+.ga-art-hdr-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ga-art-hdr-downloads[hidden]{display:none!important}
+.ga-art-hdr-downloads a{display:flex;min-height:46px;align-items:center;justify-content:center;padding:9px 10px;border:1px solid rgba(78,245,147,.42);border-radius:8px;background:rgba(30,124,66,.17);color:#d5ffe0;font-size:9px;font-weight:950;text-align:center;text-decoration:none}
+.ga-art-hdr-downloads a:hover{background:rgba(39,158,83,.3);border-color:#65f6a0}
+.ga-art-hdr-downloads a[hidden]{display:none!important}
+@media(max-width:420px){.ga-art-hdr-downloads{grid-template-columns:1fr}.ga-art-view-controls button[data-art-panorama-view]{flex:1}}
 .ga-art-thumb-strip{display:flex;gap:8px;max-width:100%;overflow-x:auto;padding:3px 1px 8px;scrollbar-width:thin;scrollbar-color:#397d52 #101912}
 .ga-art-thumb{position:relative;flex:0 0 104px;width:104px;height:64px;overflow:hidden;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:7px;background:#0a140d;cursor:pointer}
 .ga-art-thumb img{display:block;width:100%;height:100%;object-fit:cover}

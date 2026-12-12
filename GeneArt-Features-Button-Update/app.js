@@ -170,12 +170,12 @@ const ASSETS = [
     name: 'Autumn Field — Morning Sun HDRI',
     category: 'Art', type: 'art', price: 'Free',
     subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'assets/art-library/autumn-field-preview.png',
-    hdrUrl: 'assets/art-library/autumn_field_1k.hdr',
+    image: 'assets/art-library/autumn-field-preview.webp',
+    hdrDownloads: [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/autumn-field_1k.zip","filename":"autumn-field_1k.zip","bytes":1220617},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/autumn-field_2k.zip","filename":"autumn-field_2k.zip","bytes":4951680}],
     panoramaWidth: 1024, panoramaHeight: 512,
     description: 'A human-photographed open grass field in clear morning sun, with long shadows and natural high-contrast lighting.',
-    format: 'Radiance HDR (.hdr) · 3D sphere',
-    fileSize: '1K RGBE · 1.48 MB',
+    format: "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+    fileSize: "1K ZIP · 1.16 MB · 2K ZIP · 4.72 MB",
     compatibility: 'Blender · Unreal Engine · Unity · Three.js', platforms: [],
     license: 'CC0 1.0 — Public Domain',
     creatorName: 'Sergej Majboroda · Poly Haven',
@@ -187,12 +187,12 @@ const ASSETS = [
     name: 'Dark Autumn Forest — Woodland HDRI',
     category: 'Art', type: 'art', price: 'Free',
     subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'assets/art-library/dark-autumn-forest-preview.png',
-    hdrUrl: 'assets/art-library/dark_autumn_forest_1k.hdr',
+    image: 'assets/art-library/dark-autumn-forest-preview.webp',
+    hdrDownloads: [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/dark-autumn-forest_1k.zip","filename":"dark-autumn-forest_1k.zip","bytes":1629429},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/dark-autumn-forest_2k.zip","filename":"dark-autumn-forest_2k.zip","bytes":6448954}],
     panoramaWidth: 1024, panoramaHeight: 512,
     description: 'A natural woodland path beneath tall trees, captured in low warm sunrise and sunset light.',
-    format: 'Radiance HDR (.hdr) · 3D sphere',
-    fileSize: '1K RGBE · 1.81 MB',
+    format: "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+    fileSize: "1K ZIP · 1.55 MB · 2K ZIP · 6.15 MB",
     compatibility: 'Blender · Unreal Engine · Unity · Three.js', platforms: [],
     license: 'CC0 1.0 — Public Domain',
     creatorName: 'Dimitrios Savva · Photography; Greg Zaal · Processing · Poly Haven',
@@ -204,12 +204,12 @@ const ASSETS = [
     name: 'Autumn Hill View — Valley HDRI',
     category: 'Art', type: 'art', price: 'Free',
     subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'assets/art-library/autumn-hill-view-preview.png',
-    hdrUrl: 'assets/art-library/autumn_hill_view_1k.hdr',
+    image: 'assets/art-library/autumn-hill-view-preview.webp',
+    hdrDownloads: [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/autumn-hill-view_1k.zip","filename":"autumn-hill-view_1k.zip","bytes":1285989},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/autumn-hill-view_2k.zip","filename":"autumn-hill-view_2k.zip","bytes":4993962}],
     panoramaWidth: 1024, panoramaHeight: 512,
     description: 'A wide autumn hilltop panorama with warm low sunlight, open valley views and partly cloudy skies.',
-    format: 'Radiance HDR (.hdr) · 3D sphere',
-    fileSize: '1K RGBE · 1.56 MB',
+    format: "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+    fileSize: "1K ZIP · 1.23 MB · 2K ZIP · 4.76 MB",
     compatibility: 'Blender · Unreal Engine · Unity · Three.js', platforms: [],
     license: 'CC0 1.0 — Public Domain',
     creatorName: 'Grzegorz Wronkowski · Poly Haven',
@@ -359,13 +359,13 @@ const ASSETS = [
     "HDR Images"
   ],
   "artViewerMode": "panorama",
-  "image": "assets/art-library/studio-small-09-preview.png",
-  "hdrUrl": "assets/art-library/studio-small-09_1k.hdr",
+  "image": "assets/art-library/studio-small-09-preview.webp",
+  "hdrDownloads": [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/studio-small-09_1k.zip","filename":"studio-small-09_1k.zip","bytes":1179773},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/studio-small-09_2k.zip","filename":"studio-small-09_2k.zip","bytes":4580038}],
   "panoramaWidth": 1024,
   "panoramaHeight": 512,
   "description": "Unclipped, free 16K HDRI: small studio with large octaboxes casting soft directional artificial light on a white infinity cyc; medium contrast, neutral tones.",
-  "format": "Radiance HDR (.hdr) · Interactive 3D sphere",
-  "fileSize": "1K RGBE · 1.54 MB",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.13 MB · 2K ZIP · 4.37 MB",
   "compatibility": "Blender · Unreal Engine · Unity · Three.js",
   "platforms": [],
   "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
@@ -399,13 +399,13 @@ const ASSETS = [
     "HDR Images"
   ],
   "artViewerMode": "panorama",
-  "image": "assets/art-library/brown-photostudio-02-preview.png",
-  "hdrUrl": "assets/art-library/brown-photostudio-02_1k.hdr",
+  "image": "assets/art-library/brown-photostudio-02-preview.webp",
+  "hdrDownloads": [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/brown-photostudio-02_1k.zip","filename":"brown-photostudio-02_1k.zip","bytes":1286055},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/brown-photostudio-02_2k.zip","filename":"brown-photostudio-02_2k.zip","bytes":5125222}],
   "panoramaWidth": 1024,
   "panoramaHeight": 512,
   "description": "Free unclipped 16K HDRI - warm brown indoor studio lit by large window daylight and cool fluorescent fixtures; medium contrast, soft shadows.",
-  "format": "Radiance HDR (.hdr) · Interactive 3D sphere",
-  "fileSize": "1K RGBE · 1.57 MB",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.23 MB · 2K ZIP · 4.89 MB",
   "compatibility": "Blender · Unreal Engine · Unity · Three.js",
   "platforms": [],
   "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
@@ -445,13 +445,13 @@ const ASSETS = [
     "HDR Images"
   ],
   "artViewerMode": "panorama",
-  "image": "assets/art-library/wide-street-01-preview.png",
-  "hdrUrl": "assets/art-library/wide-street-01_1k.hdr",
+  "image": "assets/art-library/wide-street-01-preview.webp",
+  "hdrDownloads": [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/wide-street-01_1k.zip","filename":"wide-street-01_1k.zip","bytes":1080896},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/wide-street-01_2k.zip","filename":"wide-street-01_2k.zip","bytes":4331244}],
   "panoramaWidth": 1024,
   "panoramaHeight": 512,
   "description": "Free, unclipped 16K HDRI of a sunlit wide city avenue at midday - clear sky, strong directional sunlight, high contrast and neutral asphalt tones.",
-  "format": "Radiance HDR (.hdr) · Interactive 3D sphere",
-  "fileSize": "1K RGBE · 1.41 MB",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.03 MB · 2K ZIP · 4.13 MB",
   "compatibility": "Blender · Unreal Engine · Unity · Three.js",
   "platforms": [],
   "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
@@ -486,13 +486,13 @@ const ASSETS = [
     "HDR Images"
   ],
   "artViewerMode": "panorama",
-  "image": "assets/art-library/shanghai-bund-preview.png",
-  "hdrUrl": "assets/art-library/shanghai-bund_1k.hdr",
+  "image": "assets/art-library/shanghai-bund-preview.webp",
+  "hdrDownloads": [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/shanghai-bund_1k.zip","filename":"shanghai-bund_1k.zip","bytes":1342530},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/shanghai-bund_2k.zip","filename":"shanghai-bund_2k.zip","bytes":5301292}],
   "panoramaWidth": 1024,
   "panoramaHeight": 512,
   "description": "Free 16K HDRI (unclipped) capturing Shanghai Bund at night: high-contrast neon skyline, warm promenade lighting, partly cloudy sky and vivid river reflections.",
-  "format": "Radiance HDR (.hdr) · Interactive 3D sphere",
-  "fileSize": "1K RGBE · 1.56 MB",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.28 MB · 2K ZIP · 5.06 MB",
   "compatibility": "Blender · Unreal Engine · Unity · Three.js",
   "platforms": [],
   "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
@@ -532,13 +532,13 @@ const ASSETS = [
     "HDR Images"
   ],
   "artViewerMode": "panorama",
-  "image": "assets/art-library/belfast-sunset-preview.png",
-  "hdrUrl": "assets/art-library/belfast-sunset_1k.hdr",
+  "image": "assets/art-library/belfast-sunset-preview.webp",
+  "hdrDownloads": [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/belfast-sunset_1k.zip","filename":"belfast-sunset_1k.zip","bytes":1258442},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/belfast-sunset_2k.zip","filename":"belfast-sunset_2k.zip","bytes":4883880}],
   "panoramaWidth": 1024,
   "panoramaHeight": 512,
   "description": "Free 24K unclipped HDRI capturing a low-contrast, pastel sunset over dry hilltop grass - soft warm rim light, thin clouds, muted amber hues and a calm, evening mood.",
-  "format": "Radiance HDR (.hdr) · Interactive 3D sphere",
-  "fileSize": "1K RGBE · 1.52 MB",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.20 MB · 2K ZIP · 4.66 MB",
   "compatibility": "Blender · Unreal Engine · Unity · Three.js",
   "platforms": [],
   "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
@@ -576,13 +576,13 @@ const ASSETS = [
     "HDR Images"
   ],
   "artViewerMode": "panorama",
-  "image": "assets/art-library/kloofendal-48d-partly-cloudy-preview.png",
-  "hdrUrl": "assets/art-library/kloofendal-48d-partly-cloudy_1k.hdr",
+  "image": "assets/art-library/kloofendal-48d-partly-cloudy-preview.webp",
+  "hdrDownloads": [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/kloofendal-48d-partly-cloudy_1k.zip","filename":"kloofendal-48d-partly-cloudy_1k.zip","bytes":1384509},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/kloofendal-48d-partly-cloudy_2k.zip","filename":"kloofendal-48d-partly-cloudy_2k.zip","bytes":5395058}],
   "panoramaWidth": 1024,
   "panoramaHeight": 512,
   "description": "Free 16K, unclipped HDRI capturing a high-contrast midday sky with sun, scattered cumulus clouds and warm directional light over grassy, rocky hills.",
-  "format": "Radiance HDR (.hdr) · Interactive 3D sphere",
-  "fileSize": "1K RGBE · 1.56 MB",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.32 MB · 2K ZIP · 5.15 MB",
   "compatibility": "Blender · Unreal Engine · Unity · Three.js",
   "platforms": [],
   "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
@@ -617,13 +617,13 @@ const ASSETS = [
     "HDR Images"
   ],
   "artViewerMode": "panorama",
-  "image": "assets/art-library/satara-night-preview.png",
-  "hdrUrl": "assets/art-library/satara-night_1k.hdr",
+  "image": "assets/art-library/satara-night-preview.webp",
+  "hdrDownloads": [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/satara-night_1k.zip","filename":"satara-night_1k.zip","bytes":1665750},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/satara-night_2k.zip","filename":"satara-night_2k.zip","bytes":6704826}],
   "panoramaWidth": 1024,
   "panoramaHeight": 512,
   "description": "Free 16K unclipped HDRI: clear, starry night with the Milky Way and bright village lamps, high-contrast warm highlights and silhouetted trees and huts.",
-  "format": "Radiance HDR (.hdr) · Interactive 3D sphere",
-  "fileSize": "1K RGBE · 1.79 MB",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.59 MB · 2K ZIP · 6.39 MB",
   "compatibility": "Blender · Unreal Engine · Unity · Three.js",
   "platforms": [],
   "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
@@ -658,13 +658,13 @@ const ASSETS = [
     "HDR Images"
   ],
   "artViewerMode": "panorama",
-  "image": "assets/art-library/sunflowers-preview.png",
-  "hdrUrl": "assets/art-library/sunflowers_1k.hdr",
+  "image": "assets/art-library/sunflowers-preview.webp",
+  "hdrDownloads": [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/sunflowers_1k.zip","filename":"sunflowers_1k.zip","bytes":1432270},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/sunflowers_2k.zip","filename":"sunflowers_2k.zip","bytes":5573221}],
   "panoramaWidth": 1024,
   "panoramaHeight": 512,
   "description": "Free 16K unclipped HDRI: bright midday sun over a sunflower field and asphalt road, partly cloudy sky with crisp, high-contrast natural light and warm tones.",
-  "format": "Radiance HDR (.hdr) · Interactive 3D sphere",
-  "fileSize": "1K RGBE · 1.60 MB",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.37 MB · 2K ZIP · 5.32 MB",
   "compatibility": "Blender · Unreal Engine · Unity · Three.js",
   "platforms": [],
   "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
@@ -700,13 +700,13 @@ const ASSETS = [
     "HDR Images"
   ],
   "artViewerMode": "panorama",
-  "image": "assets/art-library/empty-warehouse-01-preview.png",
-  "hdrUrl": "assets/art-library/empty-warehouse-01_1k.hdr",
+  "image": "assets/art-library/empty-warehouse-01-preview.webp",
+  "hdrDownloads": [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/empty-warehouse-01_1k.zip","filename":"empty-warehouse-01_1k.zip","bytes":1459435},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/empty-warehouse-01_2k.zip","filename":"empty-warehouse-01_2k.zip","bytes":5661197}],
   "panoramaWidth": 1024,
   "panoramaHeight": 512,
   "description": "Free 16K unclipped HDRI of an empty warehouse interior, cool fluorescent ceiling light with a warm side window glow, medium contrast and an industrial mood.",
-  "format": "Radiance HDR (.hdr) · Interactive 3D sphere",
-  "fileSize": "1K RGBE · 1.59 MB",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.39 MB · 2K ZIP · 5.40 MB",
   "compatibility": "Blender · Unreal Engine · Unity · Three.js",
   "platforms": [],
   "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
@@ -740,13 +740,13 @@ const ASSETS = [
     "HDR Images"
   ],
   "artViewerMode": "panorama",
-  "image": "assets/art-library/golden-gate-hills-preview.png",
-  "hdrUrl": "assets/art-library/golden-gate-hills_1k.hdr",
+  "image": "assets/art-library/golden-gate-hills-preview.webp",
+  "hdrDownloads": [{"resolution":"1k","label":"1K HDR · ZIP","url":"assets/art-library/golden-gate-hills_1k.zip","filename":"golden-gate-hills_1k.zip","bytes":1361496},{"resolution":"2k","label":"2K HDR · ZIP","url":"assets/art-library/golden-gate-hills_2k.zip","filename":"golden-gate-hills_2k.zip","bytes":5361341}],
   "panoramaWidth": 1024,
   "panoramaHeight": 512,
   "description": "Free 20K unclipped HDRI. Bright, high-contrast midday sun with a crisp sun‑star and scattered cumulus clouds; warm, directional light over green hilltops, rocky grassland and distant mountains.",
-  "format": "Radiance HDR (.hdr) · Interactive 3D sphere",
-  "fileSize": "1K RGBE · 1.55 MB",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.30 MB · 2K ZIP · 5.11 MB",
   "compatibility": "Blender · Unreal Engine · Unity · Three.js",
   "platforms": [],
   "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
@@ -5318,7 +5318,7 @@ function geneArtDisposePanorama(runtime) {
     runtime.renderer.dispose();runtime.renderer.forceContextLoss();runtime.renderer.domElement.remove();
   }
   runtime.raf=0;runtime.resizeHandler=null;runtime.resizeObserver=null;runtime.cleanupControls=null;
-  runtime.texture=null;runtime.material=null;runtime.geometry=null;runtime.renderer=null;runtime.panoramaAsset=null;
+  runtime.texture=null;runtime.material=null;runtime.geometry=null;runtime.renderer=null;runtime.panoramaAsset=null;runtime.panoramaCamera=null;runtime.panoramaMaterial=null;runtime.setPanoramaView=null;
 }
 function cleanupGeneArtArtRuntime() {
   const runtime=geneArtArtRuntime;
@@ -5375,11 +5375,28 @@ async function geneArtInitArtPanorama(asset,host,runtime) {
     if(!texture)throw new Error('Neither the HDR environment nor its preview image could be loaded.');
     const group=new THREE.Group();
     const sphereGeometry=new THREE.SphereGeometry(1.12,128,96);
-    const sphereMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:isHDR});
+    const sphereMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:isHDR,side:THREE.FrontSide});
     group.add(new THREE.Mesh(sphereGeometry,sphereMaterial));
     scene.add(group);
-    runtime.panoramaGroup=group;runtime.renderer=renderer;runtime.texture=texture;runtime.material=sphereMaterial;runtime.geometry=sphereGeometry;
+    runtime.panoramaGroup=group;runtime.renderer=renderer;runtime.texture=texture;runtime.material=sphereMaterial;runtime.geometry=sphereGeometry;runtime.panoramaCamera=camera;runtime.panoramaMaterial=sphereMaterial;
     let longitude=-18,latitude=-7,dragging=false,lastX=0,lastY=0;
+    const applyPanoramaView=mode=>{
+      const inside=mode==='inside';
+      sphereMaterial.side=inside?THREE.BackSide:THREE.FrontSide;
+      sphereMaterial.needsUpdate=true;
+      camera.fov=inside?78:42;
+      camera.position.set(0,0,inside?0:3.55);
+      camera.updateProjectionMatrix();
+      runtime.panoramaViewMode=inside?'inside':'outside';
+      const detail=host.closest('.ga-art-detail');
+      if(detail){
+        detail.querySelectorAll('[data-art-panorama-view]').forEach(button=>{const active=button.dataset.artPanoramaView===runtime.panoramaViewMode;button.classList.toggle('is-primary',active);button.setAttribute('aria-pressed',String(active));});
+        const label=detail.querySelector('[data-art-stage-label]');
+        if(label)label.textContent=inside?'360° ENVIRONMENT / INSIDE SPHERE':'360° ENVIRONMENT / OUTSIDE SPHERE';
+      }
+    };
+    runtime.setPanoramaView=applyPanoramaView;
+    applyPanoramaView(runtime.panoramaViewMode||'outside');
     const resize=()=>{if(geneArtArtRuntime!==runtime)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
     const down=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;host.classList.add('is-dragging');host.setPointerCapture?.(e.pointerId);};
     const move=e=>{if(!dragging)return;longitude+=(e.clientX-lastX)*.42;latitude=Math.max(-82,Math.min(82,latitude+(e.clientY-lastY)*.42));lastX=e.clientX;lastY=e.clientY;};
@@ -5392,24 +5409,6 @@ async function geneArtInitArtPanorama(asset,host,runtime) {
     resize();
     const animate=()=>{if(geneArtArtRuntime!==runtime)return;if(!dragging)longitude+=.11;group.rotation.y=THREE.MathUtils.degToRad(longitude);group.rotation.x=THREE.MathUtils.degToRad(latitude);renderer.render(scene,camera);runtime.raf=requestAnimationFrame(animate);};
     animate();
-    if(asset.hdrUrl&&!isHDR){
-      (async()=>{
-        try{
-          let RGBELoader;
-          try{({RGBELoader}=await import('three/addons/loaders/RGBELoader.js'));}
-          catch(loaderError){({RGBELoader}=await import('https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/loaders/RGBELoader.js'));}
-          const hdrTexture=await new RGBELoader().loadAsync(geneArtResolveAssetUrl(asset.hdrUrl));
-          if(geneArtArtRuntime!==runtime){hdrTexture.dispose();return;}
-          hdrTexture.mapping=THREE.UVMapping;hdrTexture.colorSpace=THREE.LinearSRGBColorSpace;
-          const previousTexture=sphereMaterial.map;
-          sphereMaterial.map=hdrTexture;sphereMaterial.toneMapped=true;sphereMaterial.needsUpdate=true;
-          runtime.texture=hdrTexture;
-          if(previousTexture)previousTexture.dispose();
-        }catch(hdrError){
-          console.warn('Original HDR failed; keeping the visible panorama preview.',hdrError);
-        }
-      })();
-    }
   }catch(error){
     console.error('GeneArt 3D HDR sphere viewer:',error);
     if(geneArtArtRuntime===runtime)host.innerHTML='<div class="ga-art-viewer-message">The 3D sphere could not start. Check that WebGL is enabled in this browser.</div>';
@@ -5423,7 +5422,7 @@ function showGeneArtArtAsset(asset) {
   const initialIndex=Math.max(0,collection.findIndex(item=>item.id===asset.id));
   const subcategory=(asset.subcategories&&asset.subcategories[0])||'Images';
   const isPainting=subcategory==='Paintings';
-  const runtime={items:collection,index:initialIndex,slideshowTimer:null,renderer:null,texture:null,geometry:null,material:null,raf:0,resizeHandler:null,cleanupControls:null,keyHandler:null,panoramaAsset:null};
+  const runtime={items:collection,index:initialIndex,slideshowTimer:null,renderer:null,texture:null,geometry:null,material:null,raf:0,resizeHandler:null,cleanupControls:null,keyHandler:null,panoramaAsset:null,panoramaViewMode:'outside',setPanoramaView:null};
   geneArtArtRuntime=runtime;
   const thumbMarkup=collection.map((item,index)=>
     '<button class="ga-art-thumb'+(index===initialIndex?' is-active':'')+'" type="button" data-art-select="'+index+'" aria-pressed="'+(index===initialIndex)+'" aria-label="Show '+escapeHTML(item.name)+'"><img src="'+escapeHTML(item.image)+'" alt="" loading="lazy"><span>'+String(index+1).padStart(2,'0')+'</span></button>'
@@ -5438,7 +5437,9 @@ function showGeneArtArtAsset(asset) {
             '<div class="ga-art-panorama" data-art-panorama hidden></div>'+
             '<div class="ga-art-stage-label" data-art-stage-label>'+(subcategory==='HDR Images'?'360° PANORAMA / 3D SPHERE':isPainting?'PAINTING / SLIDESHOW VIEW':'DIGITAL IMAGE / FULL PREVIEW')+'</div>'+
           '</div>'+
-          '<div class="ga-art-view-controls"><button type="button" data-art-step="-1">← PREVIOUS</button>'+
+          '<div class="ga-art-view-controls">'+
+            (subcategory==='HDR Images'?'<button type="button" class="is-primary" data-art-panorama-view="outside" aria-pressed="true">OUTSIDE SPHERE</button><button type="button" data-art-panorama-view="inside" aria-pressed="false">INSIDE SPHERE</button>':'')+
+            '<button type="button" data-art-step="-1">← PREVIOUS</button>'+
             (isPainting?'<button type="button" class="is-primary" data-art-slideshow>▶ START SLIDESHOW</button>':'')+
             '<button type="button" data-art-step="1">NEXT →</button><button type="button" data-art-fullscreen>⛶ FULL SCREEN</button></div>'+
           '<div class="ga-art-thumb-strip" aria-label="Artwork previews">'+thumbMarkup+'</div>'+
@@ -5451,10 +5452,7 @@ function showGeneArtArtAsset(asset) {
             '<div><small>PREVIEW FORMAT</small><strong data-art-format>'+escapeHTML(asset.format||'PNG · JPG · WebP')+'</strong></div>'+
             '<div><small>IMAGE SIZE</small><strong data-art-resolution>'+escapeHTML(asset.panoramaWidth?asset.panoramaWidth+' × '+asset.panoramaHeight:'2048 × 1152 preview')+'</strong></div>'+
             '<div><small>LICENSE</small><strong data-art-license>'+escapeHTML(asset.license||'GeneArt Network Studio')+'</strong></div></div>'+
-          '<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div>'+
-          '<div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div>'+
-          '<a class="ga-art-hdr-download" data-art-hdr-download hidden>↓ DOWNLOAD ORIGINAL HDRI (.HDR)</a>'+
-          '<p class="ga-art-download-note">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>'+
+          (subcategory==='HDR Images'?'<div class="ga-art-download-title">DOWNLOAD ORIGINAL HDR ENVIRONMENT</div><div class="ga-art-hdr-downloads"><a data-art-hdr-download="1k">↓ DOWNLOAD 1K HDR · ZIP</a><a data-art-hdr-download="2k">↓ DOWNLOAD 2K HDR · ZIP</a></div><p class="ga-art-download-note">Each ZIP contains the original 32-bit Radiance HDR file. The interactive preview uses optimized WebP.</p>':'<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div><div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div><p class="ga-art-download-note">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>')+
           '<div class="ga-art-creator"><span>GENEART / CREATOR</span><strong data-art-creator>'+escapeHTML(asset.creatorName||'Creator details pending')+'</strong></div>'+
           '<div class="ga-art-tag-list" data-art-tags>'+ (asset.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('') +'</div>'+
         '</aside>'+
@@ -5476,7 +5474,7 @@ function showGeneArtArtAsset(asset) {
   const creator=root.querySelector('[data-art-creator]');
   const tags=root.querySelector('[data-art-tags]');
   const license=root.querySelector('[data-art-license]');
-  const hdrDownload=root.querySelector('[data-art-hdr-download]');
+  const hdrDownloads=root.querySelector('.ga-art-hdr-downloads');
   const stageLabel=root.querySelector('[data-art-stage-label]');
   const renderSlide=()=>{
     const current=runtime.items[runtime.index];
@@ -5494,12 +5492,20 @@ function showGeneArtArtAsset(asset) {
     }
     title.textContent=current.name;
     description.textContent=current.description||'';
-    format.textContent=current.hdrUrl?'32-bit Radiance HDR · 3D sphere':'WebP · PNG export · ConvertHub';
+    format.textContent=current.hdrDownloads?'WebP 360° panorama · original 1K / 2K HDR ZIP':'WebP · PNG export · ConvertHub';
     resolution.textContent=(current.panoramaWidth||current.imageWidth)?(current.panoramaWidth||current.imageWidth)+' × '+(current.panoramaHeight||current.imageHeight):'Image dimensions unavailable';
     creator.textContent=current.creatorName||'ZGene Network Studio';
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
     if(license)license.textContent=current.license||'GeneArt Network Studio';
-    if(hdrDownload){hdrDownload.hidden=!current.hdrUrl;if(current.hdrUrl){hdrDownload.href=geneArtResolveAssetUrl(current.hdrUrl);hdrDownload.download=(current.id||'geneart-environment')+'.hdr';}}
+    if(hdrDownloads){
+      const options=current.hdrDownloads||[];
+      ['1k','2k'].forEach(resolution=>{
+        const link=hdrDownloads.querySelector('[data-art-hdr-download="'+resolution+'"]');
+        const option=options.find(item=>item.resolution===resolution);
+        if(link){link.hidden=!option;if(option){link.href=geneArtResolveAssetUrl(option.url);link.download=option.filename||('geneart-hdri-'+resolution+'.zip');}}
+      });
+      hdrDownloads.hidden=options.length!==2;
+    }
     const stage=root.querySelector('[data-art-stage]');
     if(stage)stage.classList.toggle('is-painting-frame',current.artViewerMode==='slideshow');
     stageLabel.textContent=hdr?'360° PANORAMA / 3D SPHERE':current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
@@ -5549,6 +5555,8 @@ function showGeneArtArtAsset(asset) {
     finally{button.disabled=false;}
   };
   root.addEventListener('click',async event=>{
+    const panoramaMode=event.target.closest('[data-art-panorama-view]');
+    if(panoramaMode){runtime.setPanoramaView?.(panoramaMode.dataset.artPanoramaView);return;}
     const stepButton=event.target.closest('[data-art-step]');
     if(stepButton){step(Number(stepButton.dataset.artStep)||0);return;}
     const selectButton=event.target.closest('[data-art-select]');
