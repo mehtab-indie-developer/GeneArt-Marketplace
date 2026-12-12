@@ -53,6 +53,8 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#modalBackdrop:not([hidden])').waitFor({ state: 'visible' });
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible' });
+    const featureCopy = await page.locator('#modalContent').innerText();
+    assert(!/Animato/i.test(featureCopy), 'Animato branding is still visible in GeneArt features');
     await launch.click();
     await page.waitForURL(url => /\/artora\/(?:index\.html)?\/?$/.test(url.pathname), { timeout: 15000 });
 
@@ -192,7 +194,7 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#quickBackgroundCutout').click();
     await page.waitForFunction(() => {
       const result = document.querySelector('#backgroundResultPreview');
-      return !document.querySelector('#backgroundProgress').hidden &&
+      return document.querySelector('#backgroundProgress').hidden &&
         !document.querySelector('#backgroundPreviewGrid').hidden &&
         result && result.complete && result.naturalWidth === 80 &&
         document.querySelector('#bgResultDimensions').textContent.includes('KB');
