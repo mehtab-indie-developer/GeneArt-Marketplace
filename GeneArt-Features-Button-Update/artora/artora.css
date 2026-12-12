@@ -4718,7 +4718,7 @@ html,body{
 
   /* Colours is a floating lower-left docker, not squeezed into the icon rail. */
   .toolbox .right-colour-dock{
-    position:fixed!important;z-index:80!important;left:8px!important;bottom:62px!important;
+    position:fixed!important;z-index:40!important;left:110px!important;bottom:62px!important;
     width:300px!important;height:330px!important;max-height:calc(100dvh - 500px)!important;
     min-height:270px!important;overflow:auto!important;padding:10px 11px!important;
     display:block!important;grid-column:auto!important;margin:0!important;
@@ -4865,4 +4865,11 @@ html,body{
   #layersPanel[hidden]{display:block!important}
   #historyPanel{grid-column:1!important;grid-row:1!important}
   #layersPanel{grid-column:1!important;grid-row:3!important}
+}
+
+
+/* Keep the colour docker fully outside the hit area of the two-column tool rail. */
+@media(min-width:1181px){
+  .toolbox{position:relative!important;z-index:60!important}
+  .toolbox .right-colour-dock{left:110px!important;z-index:40!important;pointer-events:auto!important}
 }
