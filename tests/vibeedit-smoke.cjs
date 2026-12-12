@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const BASE = 'http://127.0.0.1:8787';
-const APP = BASE + '/GeneArt-Features-Button-Update/vibeedit/';
+const APP = BASE + '/vibeedit/';
 const SVG = (fill) => Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 160 100"><rect width="160" height="100" rx="12" fill="' + fill + '"/><circle cx="80" cy="50" r="24" fill="#ffffff" fill-opacity=".65"/></svg>');
 
 (async () => {
