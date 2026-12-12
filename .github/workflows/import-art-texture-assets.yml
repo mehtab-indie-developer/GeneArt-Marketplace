@@ -1,0 +1,230 @@
+name: Import Art and PBR Texture Assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-art-texture-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-art-texture-import
+  cancel-in-progress: false
+
+jobs:
+  import-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Download verified public-domain art and CC0 PBR materials
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { execFileSync } = require('node:child_process');
+
+          const root = 'GeneArt-Features-Button-Update';
+          const artDir = path.join(root, 'assets', 'arts');
+          const materialRoot = path.join(root, 'assets', 'materials');
+          const headers = { 'User-Agent': 'GeneArtMarketplace/1.0 (CC0 asset importer)' };
+
+          async function getJson(url) {
+            const response = await fetch(url, { headers });
+            if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
+            return response.json();
+          }
+
+          async function saveUrl(url, destination, minBytes = 5000) {
+            const response = await fetch(url, { headers });
+            if (!response.ok) throw new Error('Download failed (' + response.status + '): ' + url);
+            const bytes = Buffer.from(await response.arrayBuffer());
+            if (bytes.length < minBytes) throw new Error('Downloaded file is unexpectedly small (' + bytes.length + ' bytes): ' + url);
+            fs.mkdirSync(path.dirname(destination), { recursive: true });
+            fs.writeFileSync(destination, bytes);
+            return bytes.length;
+          }
+
+          async function importMetArt() {
+            const works = [
+              { objectId:45434, file:'met-great-wave.jpg', id:'art-met-great-wave', name:'The Great Wave off Kanagawa', subcategory:'Images', artist:'Katsushika Hokusai', description:'A landmark Japanese ukiyo-e woodblock print from the Metropolitan Museum of Art Open Access collection.', tags:['ukiyo-e','Japanese art','woodblock print','ocean','wave','Hokusai'] },
+              { objectId:436532, file:'met-van-gogh-self-portrait.jpg', id:'art-met-van-gogh-self-portrait', name:'Self-Portrait with a Straw Hat', subcategory:'Images', artist:'Vincent van Gogh', description:'A post-impressionist self-portrait from the Metropolitan Museum of Art Open Access collection.', tags:['portrait','post-impressionism','Van Gogh','fine art','painting'] },
+              { objectId:436535, file:'met-wheat-field-with-cypresses.jpg', id:'art-met-wheat-field-cypresses', name:'Wheat Field with Cypresses', subcategory:'Paintings', artist:'Vincent van Gogh', description:'A vibrant landscape painting by Vincent van Gogh, supplied through The Met Open Access collection.', tags:['landscape','post-impressionism','Van Gogh','cypresses','wheat field'] },
+              { objectId:435809, file:'met-the-harvesters.jpg', id:'art-met-harvesters', name:'The Harvesters', subcategory:'Paintings', artist:'Pieter Bruegel the Elder', description:'A celebrated Renaissance landscape depicting harvest season, from The Met Open Access collection.', tags:['Renaissance','landscape','harvest','Bruegel','painting'] }
+            ];
+            for (const work of works) {
+              const record = await getJson('https://collectionapi.metmuseum.org/public/collection/v1/objects/' + work.objectId);
+              if (record.isPublicDomain !== true || !record.primaryImage) throw new Error('Met Open Access validation failed for object ' + work.objectId);
+              work.bytes = await saveUrl(record.primaryImage, path.join(artDir, work.file), 10000);
+              work.imagePath = 'assets/arts/' + work.file;
+              work.metUrl = 'https://www.metmuseum.org/art/collection/search/' + work.objectId;
+              console.log('Imported public-domain artwork:', work.name, work.bytes, 'bytes');
+            }
+            return works;
+          }
+
+          function findImageUrl(group, aliases, assetId) {
+            const key = Object.keys(group || {}).find(k => aliases.includes(k.toLowerCase()));
+            if (!key) throw new Error('Missing map "' + aliases.join('/') + '" for ' + assetId + '. Available maps: ' + Object.keys(group || {}).join(', '));
+            const formats = group[key];
+            if (!formats || !formats.png) throw new Error('No PNG format for ' + assetId + ' map ' + key);
+            const item = formats.png;
+            const url = typeof item === 'string' ? item : item.url;
+            if (!url) throw new Error('Missing PNG URL for ' + assetId + ' map ' + key);
+            return url;
+          }
+
+          async function importPolyHaven() {
+            const allAssets = await getJson('https://api.polyhaven.com/assets');
+            const materials = [
+              { id:'brick_floor', slug:'brick-floor', name:'Brick Floor', subcategory:'Brick', creator:'Rob Tuytel', tags:['brick','floor','masonry','paving'] },
+              { id:'concrete_floor_02', slug:'concrete-floor-02', name:'Concrete Floor 02', subcategory:'Concrete', creator:'eye-candy.xyz', tags:['concrete','floor','industrial','cement'] },
+              { id:'stone_tiles', slug:'stone-tiles', name:'Stone Tiles', subcategory:'Stone', creator:'Christopher Melani', tags:['stone','tiles','masonry','floor'] },
+              { id:'wooden_planks', slug:'wooden-planks', name:'Wooden Planks', subcategory:'Wood', creator:'Charlotte Baglioni & Dario Barresi', tags:['wood','planks','timber','floor'] },
+              { id:'metal_plate', slug:'metal-plate', name:'Metal Plate', subcategory:'Metal', creator:'Rob Tuytel', tags:['metal','steel','plate','industrial'] },
+              { id:'wood_chips', slug:'wood-chips', name:'Wood Chips', subcategory:'Ground', creator:'eye-candy.xyz', tags:['wood chips','mulch','ground','organic'] }
+            ];
+            for (const material of materials) {
+              const metadata = allAssets[material.id];
+              if (!metadata) throw new Error('Poly Haven asset not found: ' + material.id);
+              const fileInfo = await getJson('https://api.polyhaven.com/files/' + material.id);
+              const qualityKey = Object.keys(fileInfo).find(k => k.toLowerCase() === '1k');
+              if (!qualityKey) throw new Error('No 1K maps for ' + material.id + '. Available resolutions: ' + Object.keys(fileInfo).join(', '));
+              const group = fileInfo[qualityKey];
+              const folder = path.join(materialRoot, material.slug);
+              fs.mkdirSync(folder, { recursive: true });
+              const maps = [
+                { key:'diffuse', aliases:['diffuse','diff'], suffix:'diff' },
+                { key:'nor_gl', aliases:['nor_gl','normal','normal_gl'], suffix:'nor_gl' },
+                { key:'arm', aliases:['arm'], suffix:'arm' },
+                { key:'ao', aliases:['ao','ambient_occlusion'], suffix:'ao' },
+                { key:'displacement', aliases:['displacement','disp','height'], suffix:'disp' }
+              ];
+              for (const map of maps) {
+                const url = findImageUrl(group, map.aliases, material.id);
+                const filename = material.id + '_' + map.suffix + '_1k.png';
+                const bytes = await saveUrl(url, path.join(folder, filename), 1000);
+                material[map.key + 'Path'] = 'assets/materials/' + material.slug + '/' + filename;
+                console.log('Imported', material.id, map.suffix, bytes, 'bytes');
+              }
+              const previewUrl = metadata.thumbnail_url || metadata.thumbnail || null;
+              if (previewUrl) {
+                await saveUrl(previewUrl, path.join(folder, 'preview.webp'), 500);
+                material.previewPath = 'assets/materials/' + material.slug + '/preview.webp';
+              } else {
+                material.previewPath = material.basePath;
+              }
+              const readme = [
+                material.name,
+                'Source: https://polyhaven.com/a/' + material.id,
+                'License: CC0 1.0 Universal (public domain dedication)',
+                'Creator: ' + material.creator,
+                'Includes 1K diffuse, OpenGL normal, packed ARM, AO and displacement maps.',
+                'Downloaded and hosted locally by GeneArt Marketplace.'
+              ].join('\n') + '\n';
+              fs.writeFileSync(path.join(folder, 'SOURCE.txt'), readme);
+              const zipPath = path.join(folder, material.id + '_1k.zip');
+              const mapFiles = maps.map(map => path.join(folder, material.id + '_' + map.suffix + '_1k.png'));
+              execFileSync('zip', ['-q', '-j', zipPath, ...mapFiles]);
+              material.zipPath = 'assets/materials/' + material.slug + '/' + material.id + '_1k.zip';
+              console.log('Packed local PBR bundle:', zipPath, fs.statSync(zipPath).size, 'bytes');
+            }
+            return materials;
+          }
+
+          function artEntry(work) {
+            const viewer = work.subcategory === 'Paintings' ? 'slideshow' : 'image';
+            const entry = {
+              id:work.id, name:work.name, category:'Art', type:'art', price:'Free',
+              subcategories:[work.subcategory], artViewerMode:viewer, image:work.imagePath,
+              description:work.description, format:'JPEG · Public-domain museum image',
+              fileSize:'Met Open Access original image · ' + (work.bytes / 1048576).toFixed(2) + ' MB',
+              compatibility:'Windows · macOS · Web', platforms:[],
+              license:'CC0 1.0 Public Domain · The Metropolitan Museum of Art Open Access',
+              creatorName:work.artist, creatorUrl:work.metUrl,
+              tags:work.tags.concat(['The Met','Open Access','CC0']),
+              featured:true, date:'2026-12-12', downloads:[]
+            };
+            return '  ' + JSON.stringify(entry, null, 2) + ',';
+          }
+
+          function textureEntry(material) {
+            const entry = {
+              id:'polyhaven-' + material.slug, name:material.name,
+              category:'Textures & Materials', type:'3d', price:'Free',
+              image:material.previewPath,
+              materialMaps:{
+                base:material.basePath, normal:material.nor_glPath,
+                roughness:material.armPath, metallic:material.armPath,
+                ao:material.aoPath, height:material.displacementPath
+              },
+              description:'CC0 1K physically based ' + material.name.toLowerCase() + ' material from Poly Haven. Includes local diffuse, OpenGL normal, packed ARM, ambient occlusion and displacement maps for real-time material workflows.',
+              format:'PNG · 1K PBR texture maps', fileSize:'Five local 1K maps · downloadable ZIP bundle',
+              compatibility:'Blender · Unreal Engine · Unity · Three.js',
+              platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],
+              license:'CC0 1.0 Universal · Poly Haven',
+              creatorName:material.creator + ' · Poly Haven',
+              creatorUrl:'https://polyhaven.com/a/' + material.id,
+              resolutions:[{label:'1K PBR ZIP',size:'1024 × 1024 maps',kind:'file',url:material.zipPath}],
+              subcategories:[material.subcategory], tags:material.tags.concat(['PBR','CC0','Poly Haven']),
+              featured:true, date:'2026-12-12', downloads:[]
+            };
+            return '  ' + JSON.stringify(entry, null, 2) + ',';
+          }
+
+          (async () => {
+            const art = await importMetArt();
+            const textures = await importPolyHaven();
+            const appPath = path.join(root, 'app.js');
+            let app = fs.readFileSync(appPath, 'utf8');
+            const artAnchor = "  {\n    id: 'motion-curves',";
+            if (!app.includes(artAnchor)) throw new Error('Could not locate Art catalogue insertion point');
+            const newArt = art.filter(item => !app.includes("id: '" + item.id + "'") && !app.includes('id: "' + item.id + '"'));
+            if (newArt.length) app = app.replace(artAnchor, newArt.map(artEntry).join('\n') + '\n' + artAnchor);
+            const textureAnchor = "  {id:'clean-asphalt'";
+            if (!app.includes(textureAnchor)) throw new Error('Could not locate texture catalogue insertion point');
+            const newTextures = textures.filter(item => !app.includes("id:'polyhaven-" + item.slug + "'") && !app.includes('id: "polyhaven-' + item.slug + '"'));
+            if (newTextures.length) app = app.replace(textureAnchor, newTextures.map(textureEntry).join('\n') + '\n' + textureAnchor);
+            fs.writeFileSync(appPath, app);
+            const indexPath = path.join(root, 'index.html');
+            let html = fs.readFileSync(indexPath, 'utf8');
+            html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-art-texture-library-20261212-04');
+            fs.writeFileSync(indexPath, html);
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+      - name: Validate assets and JavaScript
+        run: |
+          node --check GeneArt-Features-Button-Update/app.js
+          test "$(find GeneArt-Features-Button-Update/assets/materials -name '*_1k.zip' | wc -l)" -eq 6
+          test "$(find GeneArt-Features-Button-Update/assets/arts -name 'met-*.jpg' | wc -l)" -eq 4
+          echo "New art and PBR texture assets:"
+          find GeneArt-Features-Button-Update/assets/materials -type f -printf '%p %s bytes\n' | sort
+          find GeneArt-Features-Button-Update/assets/arts -name 'met-*.jpg' -printf '%p %s bytes\n' | sort
+
+      - name: Commit imported assets and catalogue entries
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/arts/met-*.jpg GeneArt-Features-Button-Update/assets/materials
+          git commit -m "Add CC0 art and diverse local PBR texture categories" || echo "No content changes to commit"
+          git push origin main
+
+      - name: Deploy storefront to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.jsonc
