@@ -61,6 +61,32 @@
     <div class="toolbox-divider"></div>
     <div class="toolbox-tip">Select a tool, then use it directly on the canvas.</div>
 
+    <div class="toolbox-divider colour-tools-divider"></div>
+    <section class="right-colour-dock" aria-label="Colour selector">
+      <div class="right-dock-section-heading"><strong>Advanced Colour Selector</strong><span>FOREGROUND / BACKGROUND</span></div>
+      <section class="color-wheel-dock" aria-label="Colour wheel">
+      <div class="color-wheel-heading"><strong>Colours</strong><span>Primary / Secondary</span></div>
+      <div class="color-wheel-stage">
+        <canvas id="colorWheelCanvas" width="144" height="144" aria-label="Choose a colour from the hue wheel"></canvas>
+        <div class="color-wheel-marker" id="colorWheelMarker"></div>
+      </div>
+      <div class="color-wheel-current">
+        <span class="current-primary"><i id="wheelPrimaryChip"></i><b>Primary</b></span>
+        <span class="current-secondary"><i id="wheelSecondaryChip"></i><b>Secondary</b></span>
+      </div>
+      <div class="color-wheel-swatches" id="wheelQuickSwatches">
+        <button type="button" data-wheel-color="#000000" style="--swatch:#000000" title="Black"></button>
+        <button type="button" data-wheel-color="#ffffff" style="--swatch:#ffffff" title="White"></button>
+        <button type="button" data-wheel-color="#e53935" style="--swatch:#e53935" title="Red"></button>
+        <button type="button" data-wheel-color="#ffb300" style="--swatch:#ffb300" title="Orange"></button>
+        <button type="button" data-wheel-color="#43a047" style="--swatch:#43a047" title="Green"></button>
+        <button type="button" data-wheel-color="#1e88e5" style="--swatch:#1e88e5" title="Blue"></button>
+        <button type="button" data-wheel-color="#8e24aa" style="--swatch:#8e24aa" title="Purple"></button>
+        <button type="button" data-wheel-color="#795548" style="--swatch:#795548" title="Brown"></button>
+      </div>
+    </section>
+    </section>
+
   </aside>
 
   <main class="editor">
@@ -73,6 +99,7 @@
         <button type="button" data-menu="adjustments">Adjustments</button>
         <button type="button" data-menu="effects">Effects</button>
         <button type="button" data-menu="view">View</button>
+        <button type="button" data-menu="utilities">Utilities</button>
         <button type="button" data-menu="window">Window</button>
         <button type="button" data-menu="help">Help</button>
       </div>
@@ -110,6 +137,10 @@
         </div>
         <div class="tool-setting-group" data-option-group="tolerance">
           <label for="toolTolerance">Tolerance <b id="toolToleranceValue">36</b></label><input id="toolTolerance" type="range" min="1" max="120" value="36">
+        </div>
+        <div class="tool-setting-group" data-option-group="fillMode" hidden>
+          <label for="fillMode">Fill style</label>
+          <select id="fillMode"><option value="primary">Solid colour</option><option value="secondary">Secondary colour</option><option value="transparent">Clear area</option></select>
         </div>
         <div class="tool-setting-group" data-option-group="shape">
           <label for="shapeMode">Shape style</label><select id="shapeMode"><option value="fill">Filled</option><option value="stroke">Outline</option><option value="both">Fill + outline</option></select>
@@ -179,30 +210,6 @@
     <section class="right-tool-options-dock" aria-label="Tool options">
       <div class="right-dock-title"><strong>Tool Options</strong><span id="rightDockToolName">Move / Select</span></div>
       <p id="rightDockToolHint">Choose a tool to see its active settings in the upper options bar.</p>
-    </section>
-    <section class="right-colour-dock" aria-label="Colour selector">
-      <div class="right-dock-section-heading"><strong>Advanced Colour Selector</strong><span>FOREGROUND / BACKGROUND</span></div>
-      <section class="color-wheel-dock" aria-label="Colour wheel">
-      <div class="color-wheel-heading"><strong>Colours</strong><span>Primary / Secondary</span></div>
-      <div class="color-wheel-stage">
-        <canvas id="colorWheelCanvas" width="144" height="144" aria-label="Choose a colour from the hue wheel"></canvas>
-        <div class="color-wheel-marker" id="colorWheelMarker"></div>
-      </div>
-      <div class="color-wheel-current">
-        <span class="current-primary"><i id="wheelPrimaryChip"></i><b>Primary</b></span>
-        <span class="current-secondary"><i id="wheelSecondaryChip"></i><b>Secondary</b></span>
-      </div>
-      <div class="color-wheel-swatches" id="wheelQuickSwatches">
-        <button type="button" data-wheel-color="#000000" style="--swatch:#000000" title="Black"></button>
-        <button type="button" data-wheel-color="#ffffff" style="--swatch:#ffffff" title="White"></button>
-        <button type="button" data-wheel-color="#e53935" style="--swatch:#e53935" title="Red"></button>
-        <button type="button" data-wheel-color="#ffb300" style="--swatch:#ffb300" title="Orange"></button>
-        <button type="button" data-wheel-color="#43a047" style="--swatch:#43a047" title="Green"></button>
-        <button type="button" data-wheel-color="#1e88e5" style="--swatch:#1e88e5" title="Blue"></button>
-        <button type="button" data-wheel-color="#8e24aa" style="--swatch:#8e24aa" title="Purple"></button>
-        <button type="button" data-wheel-color="#795548" style="--swatch:#795548" title="Brown"></button>
-      </div>
-    </section>
     </section>
     <section class="right-brush-dock" aria-label="Brush presets">
       <div class="right-dock-section-heading"><strong>Brush Presets</strong><span>SELECT A BRUSH</span></div>
@@ -510,6 +517,23 @@
       <button id="pickBackgroundColour" type="button"></button><button id="autoRemoveBackground" type="button"></button><button id="removeSampledBackground" type="button"></button>
       
     </div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="canvasSizeModal" hidden>
+  <section class="modal-card canvas-size-modal" role="dialog" aria-modal="true" aria-labelledby="canvasSizeTitle">
+    <header class="modal-header"><div><span class="eyebrow">ARTORA / IMAGE</span><h2 id="canvasSizeTitle">Canvas Size</h2><p>Change canvas boundaries without stretching your artwork.</p></div><button class="modal-close" type="button" data-close-modal="canvasSizeModal" aria-label="Close">×</button></header>
+    <div class="canvas-size-body">
+      <div class="canvas-size-current"><span>Current canvas</span><strong id="canvasSizeCurrent">1200 × 800 px</strong></div>
+      <div class="canvas-size-mode" role="group" aria-label="Canvas size mode"><button type="button" class="selected" data-canvas-size-mode="absolute" aria-pressed="true">Absolute size</button><button type="button" data-canvas-size-mode="relative" aria-pressed="false">Add to canvas</button></div>
+      <div class="canvas-size-fields"><label class="field-label" for="canvasSizeWidth">Width <span>pixels</span><input id="canvasSizeWidth" type="number" min="1" max="6000" step="1" value="1200"></label><label class="field-label" for="canvasSizeHeight">Height <span>pixels</span><input id="canvasSizeHeight" type="number" min="1" max="6000" step="1" value="800"></label></div>
+      <label class="canvas-size-check"><input type="checkbox" id="canvasSizeKeepRatio"> Keep current aspect ratio</label>
+      <div class="canvas-size-lower">
+        <div class="canvas-anchor-panel"><strong>Anchor</strong><p>Choose which point of your artwork stays in place.</p><div class="canvas-anchor-grid" id="canvasAnchorGrid" role="group" aria-label="Canvas resize anchor"><button type="button" data-canvas-anchor="top-left" class="selected" aria-pressed="true" title="top left"><i></i></button><button type="button" data-canvas-anchor="top-center" class="" aria-pressed="false" title="top center"><i></i></button><button type="button" data-canvas-anchor="top-right" class="" aria-pressed="false" title="top right"><i></i></button><button type="button" data-canvas-anchor="middle-left" class="" aria-pressed="false" title="middle left"><i></i></button><button type="button" data-canvas-anchor="center" class="" aria-pressed="false" title="center"><i></i></button><button type="button" data-canvas-anchor="middle-right" class="" aria-pressed="false" title="middle right"><i></i></button><button type="button" data-canvas-anchor="bottom-left" class="" aria-pressed="false" title="bottom left"><i></i></button><button type="button" data-canvas-anchor="bottom-center" class="" aria-pressed="false" title="bottom center"><i></i></button><button type="button" data-canvas-anchor="bottom-right" class="" aria-pressed="false" title="bottom right"><i></i></button></div><small id="canvasAnchorLabel">Top left anchor</small></div>
+        <div class="canvas-size-extension"><label class="field-label" for="canvasSizeFill">New canvas area<select id="canvasSizeFill"><option value="document">Extend background layer</option><option value="transparent">Transparent</option><option value="white">White</option><option value="primary">Primary colour</option></select></label><p>Existing layers remain separate and editable. Artwork is not scaled.</p></div>
+      </div>
+    </div>
+    <footer class="modal-footer-actions"><button class="secondary-button" type="button" data-close-modal="canvasSizeModal">Cancel</button><button class="primary-button" type="button" id="applyCanvasSize">Apply canvas size</button></footer>
   </section>
 </div>
 
