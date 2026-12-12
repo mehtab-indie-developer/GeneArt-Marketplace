@@ -365,10 +365,15 @@ const GLTF_BIN = (() => {
     assert.equal(await page.locator('#licenseModelName').inputValue(), 'geneart-smoke-cube', 'License model name did not default to the imported asset name');
     await page.locator('#licenseModelName').fill('GeneArt Smoke Cube');
     await page.locator('#licenseOriginalCreator').fill('Original Model Author');
-    await page.locator('#licenseCloneCreditName').fill('GeneArt Studio');
+    const fixedCreditField = page.locator('#licenseCloneCreditName');
+    assert.equal(await fixedCreditField.isReadonly(), true, 'The fixed ZGene Network Studio credit must not be editable');
+    assert.equal(await fixedCreditField.inputValue(), '3D Clone / by ZGene Network Studio', 'The fixed creator credit has the wrong wording');
+    await fixedCreditField.evaluate(el => { el.value = 'User altered credit'; });
+    await page.locator('#copyLicenseCredit').click();
+    assert.equal(await fixedCreditField.inputValue(), '3D Clone / by ZGene Network Studio', 'The fixed creator credit was not restored before preview/export');
     await page.locator('#licenseSourceReference').fill('https://example.com/original-model');
     const creditPreview = await page.locator('#licenseCreditPreview').innerText();
-    assert(creditPreview.includes('GeneArt Smoke Cube') && creditPreview.includes('Original Model Author') && creditPreview.includes('GeneArt Studio'), 'Required attribution line did not update from licence fields');
+    assert(creditPreview.includes('GeneArt Smoke Cube') && creditPreview.includes('Original Model Author') && creditPreview.includes('3D Clone / by ZGene Network Studio'), 'Required attribution line did not use the permanent studio credit');
     const licenseDownloadPromise = page.waitForEvent('download');
     await page.locator('#downloadCloneLicense').click();
     const licenseDownload = await licenseDownloadPromise;
@@ -378,7 +383,7 @@ const GLTF_BIN = (() => {
     await licenseDownload.saveAs(licensePath);
     const licenseText = fs.readFileSync(licensePath, 'utf8');
     assert(licenseText.toUpperCase().includes('GENEART CLONE ATTRIBUTION LICENSE 1.0') && licenseText.includes('REQUIRED CREDIT'), 'Downloaded licence is missing its terms or required credit section');
-    assert(licenseText.includes('Original Model Author') && licenseText.includes('GeneArt Smoke Cube'), 'Downloaded licence did not preserve model and creator names');
+    assert(licenseText.includes('Original Model Author') && licenseText.includes('GeneArt Smoke Cube') && licenseText.includes('3D Clone / by ZGene Network Studio'), 'Downloaded licence did not preserve source/model details and the permanent studio credit');
     await page.locator('[data-extra-page="guide"] [data-page="studio"]').click();
     // Reset view button and all three export download routes.
     await page.locator('#resetBtn').click();
@@ -397,7 +402,7 @@ const GLTF_BIN = (() => {
     const glbJson = JSON.parse(glbBytes.toString('utf8', 20, 20 + glbJsonLength).trim());
     const glbMetadata = JSON.stringify(glbJson);
     assert(glbMetadata.includes('GeneArt Clone Attribution License 1.0') && glbMetadata.includes('GeneArt Smoke Cube'), 'GLB did not embed the custom attribution licence metadata');
-    assert(glbMetadata.includes('Original Model Author') && glbMetadata.includes('GeneArt Studio'), 'GLB did not embed required source and clone credits');
+    assert(glbMetadata.includes('Original Model Author') && glbMetadata.includes('3D Clone / by ZGene Network Studio'), 'GLB did not embed the permanent source and clone credits');
 
     await page.locator('.studio-nav [data-page="exports"]').click();
     await page.locator('#queueFormat').selectOption('obj');
@@ -409,7 +414,7 @@ const GLTF_BIN = (() => {
     await download.saveAs(objPath);
     const objText = fs.readFileSync(objPath, 'utf8');
     assert(objText.includes('GeneArt Clone Attribution License 1.0') && objText.includes('REQUIRED CREDIT:'), 'OBJ did not include attribution comments');
-    assert(objText.includes('GeneArt Smoke Cube') && objText.includes('Original Model Author'), 'OBJ comments did not include the selected model and source creator credits');
+    assert(objText.includes('GeneArt Smoke Cube') && objText.includes('Original Model Author') && objText.includes('3D Clone / by ZGene Network Studio'), 'OBJ comments did not include model/source details and the permanent studio credit');
 
     await page.locator('[data-extra-page="exports"] [data-page="studio"]').click();
     assert.equal(await page.locator('#studioHome').isVisible(), true, 'Export queue Back to studio button did not navigate back');
