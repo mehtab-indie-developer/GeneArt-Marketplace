@@ -328,3 +328,7 @@ body.gtv-modal-open{overflow:hidden}
 .gtv-top-avatar .gtv-top-person-icon{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gtv-top-avatar.has-profile-avatar{background:#f8f2e7;border-color:#dfd3ba}
 .gtv-top-avatar:focus-visible{outline:2px solid var(--gold-dark);outline-offset:3px}
+
+.gtv-preview-external-link{display:inline-flex;align-items:center;justify-content:center;min-height:43px;margin:18px 0;padding:0 20px;border:1px solid #b88a36;border-radius:24px;background:linear-gradient(135deg,#f3dfad,#c49a50);color:#463316;font-size:12px;font-weight:900;text-decoration:none;box-shadow:0 4px 12px rgba(137,99,33,.13)}
+.gtv-preview-external-link:hover{background:linear-gradient(135deg,#f8e8bf,#d0a65a)}
+.gtv-preview-external-link[hidden],.gtv-preview-player[hidden]{display:none!important}
