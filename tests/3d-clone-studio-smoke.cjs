@@ -26,6 +26,16 @@ const OBJ = [
     await page.waitForFunction(() => window.__GENEART_STUDIO_READY__ === true, null, { timeout: 60000 });
     await page.locator('#refView canvas').waitFor({ state: 'visible' });
     await page.locator('#cloneView canvas').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#studioHome').isVisible(), true, 'Studio did not open by default');
+    assert.equal(await page.locator('.rightbar').isVisible(), true, 'Live inspector is hidden on initial Studio view');
+    assert.equal(await page.locator('#generateBtn').isDisabled(), true, 'Exact clone should stay disabled until a reference is imported');
+    assert.equal(await page.locator('#variationBtn').isDisabled(), true, 'Variation should stay disabled until a reference is imported');
+    assert.equal(await page.locator('#baseColor').isDisabled(), true, 'Material editing should stay disabled until a clone exists');
+    const desktopLayout = await page.evaluate(() => ({ inspector: getComputedStyle(document.querySelector('.rightbar')).position, viewportHeight: document.querySelector('#refView').getBoundingClientRect().height, inspectorLeft: document.querySelector('.rightbar').getBoundingClientRect().left }));
+    assert.equal(desktopLayout.inspector, 'sticky', 'Desktop inspector is not fixed beside the 3D viewport');
+    assert(desktopLayout.viewportHeight <= 370, '3D viewport is too tall to keep controls visible with it');
+    assert(desktopLayout.inspectorLeft > document.querySelector('#cloneView').getBoundingClientRect().right - 40, 'Inspector is not alongside the 3D viewport');
+    assert.equal(await page.locator('.bottomgrid .panel').count(), 1, 'Duplicate material sliders still appear below the viewer');
 
     // Header theme and help actions.
     const originalTheme = await page.locator('html').getAttribute('data-theme');
@@ -72,6 +82,8 @@ const OBJ = [
     await chooser.setFiles({ name: 'geneart-smoke-cube.obj', mimeType: 'text/plain', buffer: Buffer.from(OBJ) });
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasReference === true, null, { timeout: 15000 });
     assert((await page.locator('#refInfo').innerText()).includes('geneart-smoke-cube.obj'), 'Reference import did not update the UI');
+    assert.equal(await page.locator('#generateBtn').isEnabled(), true, 'Exact clone did not unlock after a reference was imported');
+    assert.equal(await page.locator('#variationBtn').isEnabled(), true, 'Variation did not unlock after a reference was imported');
     await page.locator('#analyzeBtn').click();
     const topology = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.topology);
     assert.equal(topology.meshCount, 1, 'Topology study did not count the imported mesh');
@@ -116,6 +128,9 @@ const OBJ = [
     assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.independentGeometry), true, 'Clone geometry was not deeply copied from the source');
     assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.exactMatch), true, 'Exact clone failed its vertex, index, attribute and transform comparison');
     assert((await page.locator('#cloneInfo').innerText()).includes('exact match'), 'Exact clone did not update the UI status');
+    assert.equal(await page.locator('#baseColor').isEnabled(), true, 'Material inspector stayed locked after exact cloning');
+    assert((await page.locator('#inspectorStatus').innerText()).includes('Live editing'), 'Inspector did not report live editing state');
+    assert.equal(await page.locator('.rightbar').isVisible(), true, 'Inspector disappeared when the model was ready');
     await page.locator('#showVertices').check();
     await page.locator('#showWireframe').check();
     let overlays = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.overlayCounts);
@@ -147,8 +162,8 @@ const OBJ = [
     material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
     assert.equal(material.roughness, 0.18, 'Plastic preset did not apply');
     await page.locator('#preset').selectOption('standard');
-    await page.locator('#rough').evaluate(el => { el.value = '42'; el.dispatchEvent(new Event('input', { bubbles: true })); });
-    assert.equal(await page.locator('#roughSide').inputValue(), '42', 'Surface finish roughness control did not stay in sync');
+    await page.locator('#roughSide').evaluate(el => { el.value = '42'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    assert.equal(await page.locator('#roughValue').innerText(), '0.42', 'Visible inspector roughness control did not update');
     await page.locator('#roughSide').evaluate(el => { el.value = '31'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.locator('#metalSide').evaluate(el => { el.value = '47'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
@@ -169,6 +184,8 @@ const OBJ = [
     await page.locator('#width').evaluate(el => { el.value = '120'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.locator('#height').evaluate(el => { el.value = '90'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.locator('#depth').evaluate(el => { el.value = '110'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    let liveScale = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.scale);
+    assert(Math.abs(liveScale[0] / liveScale[1] - (120 / 90)) < 0.01, 'Shape sliders do not update the clone live');
     await page.locator('#applyShape').click();
     let scale = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.scale);
     assert(Math.abs(scale[0] / scale[1] - (120 / 90)) < 0.01, 'Shape width/height values were not applied');
@@ -228,7 +245,7 @@ const OBJ = [
     await page.screenshot({ path: 'test-results/3d-clone-studio-desktop.png', fullPage: true });
 
     assert.equal(pageErrors.length, 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('PASS: 3D Studio navigation, themes, reference import, topology counts and edge audit, vertex-coordinate CSV, deep exact geometry clone, independent mesh buffers, exact-match verification, vertex/wireframe overlays, procedural variation, material/shape controls, reset, re-import cleanup, GLB/OBJ/STL exports, and responsive previews.');
+    console.log('PASS: 3D Studio navigation, visible desktop inspector, no-model action states, responsive live inspector layout, theme/help, reference import, topology and vertex CSV, scanning exact clone, live material/shape controls, exports, variations, reset and mobile navigation.');
   } finally {
     await browser.close();
   }
