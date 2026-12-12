@@ -78,11 +78,13 @@ const GLTF_BIN = (() => {
     lighting = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.lighting);
     assert.equal(lighting.preset, 'studio', 'Reset lighting did not restore the studio preset');
 
-    // Header theme and help actions.
-    const originalTheme = await page.locator('html').getAttribute('data-theme');
-    await page.locator('#themeToggle').click();
-    assert.notEqual(await page.locator('html').getAttribute('data-theme'), originalTheme, 'Theme toggle did not switch');
-    await page.locator('#themeToggle').click();
+    // Four selectable interface themes and help actions.
+    for (const theme of ['dark', 'light', 'skyblue', 'yellow']) {
+      await page.locator('[data-theme-choice="' + theme + '"]').click();
+      assert.equal(await page.locator('html').getAttribute('data-theme'), theme, 'Theme selection failed: ' + theme);
+      assert.equal(await page.locator('[data-theme-choice="' + theme + '"]').getAttribute('aria-pressed'), 'true', 'Active theme indicator is missing: ' + theme);
+    }
+    await page.locator('[data-theme-choice="dark"]').click();
     await page.locator('#helpBtn').click();
     assert.equal(await page.locator('[data-extra-page="guide"]').isVisible(), true, 'Help button did not open the visual guide');
 
@@ -92,7 +94,12 @@ const GLTF_BIN = (() => {
       const visiblePage = route === 'studio'
         ? await page.locator('#studioHome').isVisible()
         : await page.locator('[data-extra-page="' + route + '"]').isVisible();
-      assert.equal(visiblePage, true, 'Sidebar navigation failed: ' + route);
+      assert.equal(visiblePage, true, 'Top navigation failed: ' + route);
+      if (route !== 'studio') {
+        const navBottom = await page.locator('.studio-nav').evaluate(el => el.getBoundingClientRect().bottom);
+        const headingTop = await page.locator('[data-extra-page="' + route + '"] .extra-heading').evaluate(el => el.getBoundingClientRect().top);
+        assert(headingTop >= navBottom && headingTop - navBottom <= 22, 'Excess blank space above ' + route + ' page: ' + (headingTop - navBottom) + 'px');
+      }
     }
     assert.equal(await page.locator('.studio-nav .nav[data-page="guide"]').isVisible(), true, 'Top navigation does not contain the Visual Guide route');
     await page.locator('.studio-nav .nav[data-page="guide"]').click();
@@ -170,11 +177,14 @@ const GLTF_BIN = (() => {
     assert.equal(await page.locator('#scanHud').isVisible(), true, 'Reference scan HUD did not appear during exact cloning');
     assert.equal(await page.locator('#generateBtn').isDisabled(), true, 'Exact-clone action was not locked during scanning');
     await page.waitForTimeout(1100);
-    const scanDuring = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress, beamVisible: window.__GENEART_STUDIO_TEST__.scanBeamVisible, ringVisible: window.__GENEART_STUDIO_TEST__.scanRingVisible, particleCount: window.__GENEART_STUDIO_TEST__.scanParticleCount, hudVisible: window.__GENEART_STUDIO_TEST__.scanHudVisible, labVisible: !document.querySelector('#scanLabOverlay').hidden, vertexTelemetry: document.querySelector('#scanVertexCount').textContent, faceTelemetry: document.querySelector('#scanFaceCount').textContent, meshTelemetry: document.querySelector('#scanMeshCount').textContent }));
+    const scanDuring = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress, beamVisible: window.__GENEART_STUDIO_TEST__.scanBeamVisible, ringVisible: window.__GENEART_STUDIO_TEST__.scanRingVisible, gyroRingCount: window.__GENEART_STUDIO_TEST__.scanGyroRingCount, viewportScannerActive: document.querySelector('#refView').classList.contains('is-scanning'), orbitAnimation: getComputedStyle(document.querySelector('#refView .orbit-a')).animationName, particleCount: window.__GENEART_STUDIO_TEST__.scanParticleCount, hudVisible: window.__GENEART_STUDIO_TEST__.scanHudVisible, labVisible: !document.querySelector('#scanLabOverlay').hidden, vertexTelemetry: document.querySelector('#scanVertexCount').textContent, faceTelemetry: document.querySelector('#scanFaceCount').textContent, meshTelemetry: document.querySelector('#scanMeshCount').textContent }));
     await page.screenshot({ path: 'test-results/3d-clone-studio-scan.png' });
     assert.equal(scanDuring.beamVisible, true, 'A visible 3D scan beam was not created');
     assert(scanDuring.ringVisible, 'The animated LIDAR scan ring did not appear');
     assert(scanDuring.particleCount >= 1000, 'The volumetric surface particle cloud was not generated');
+    assert.equal(scanDuring.gyroRingCount, 3, 'The 3D scan gyroscope did not create its three rotating arcs');
+    assert.equal(scanDuring.viewportScannerActive, true, 'The viewport did not switch into its active scanning state');
+    assert.equal(scanDuring.orbitAnimation, 'viewportOrbit', 'The sci-fi viewport rotation animation is missing');
     assert.equal(scanDuring.hudVisible, true, 'Scan progress HUD was not visible');
     assert.equal(scanDuring.labVisible, true, 'Cinematic floating scan-lab interface was not visible');
     assert.notEqual(scanDuring.meshTelemetry, '0', 'Live mesh-cluster telemetry did not update');
@@ -183,11 +193,13 @@ const GLTF_BIN = (() => {
     assert.equal(scanDuring.active, true, 'Reference scan animation did not enter its active state');
     assert(scanDuring.progress > 0 && scanDuring.progress < 1, 'Reference scan progress did not animate while cloning');
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasClone === true, null, { timeout: 15000 });
-    const scanComplete = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress, beamVisible: window.__GENEART_STUDIO_TEST__.scanBeamVisible, ringVisible: window.__GENEART_STUDIO_TEST__.scanRingVisible, particleCount: window.__GENEART_STUDIO_TEST__.scanParticleCount, hudVisible: window.__GENEART_STUDIO_TEST__.scanHudVisible, labVisible: !document.querySelector('#scanLabOverlay').hidden }));
+    const scanComplete = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress, beamVisible: window.__GENEART_STUDIO_TEST__.scanBeamVisible, ringVisible: window.__GENEART_STUDIO_TEST__.scanRingVisible, gyroRingCount: window.__GENEART_STUDIO_TEST__.scanGyroRingCount, viewportScannerActive: document.querySelector('#refView').classList.contains('is-scanning'), particleCount: window.__GENEART_STUDIO_TEST__.scanParticleCount, hudVisible: window.__GENEART_STUDIO_TEST__.scanHudVisible, labVisible: !document.querySelector('#scanLabOverlay').hidden }));
     assert.equal(scanComplete.active, false, 'Scan state remained active after cloning');
     assert.equal(scanComplete.progress, 1, 'Reference scan did not finish at 100 percent');
     assert.equal(scanComplete.beamVisible, false, 'Scan beam remained after scanning');
     assert.equal(scanComplete.ringVisible, false, 'Temporary LIDAR scan ring was not cleaned up');
+    assert.equal(scanComplete.gyroRingCount, 0, 'Temporary LIDAR gyroscope was not cleaned up');
+    assert.equal(scanComplete.viewportScannerActive, false, 'Viewport scanner active state was not cleared after cloning');
     assert.equal(scanComplete.particleCount, 0, 'Temporary surface particles were not cleaned up');
     assert.equal(scanComplete.hudVisible, false, 'Scan HUD did not clear after clone completion');
     assert.equal(scanComplete.labVisible, false, 'Floating scan-lab interface did not clear after clone completion');
