@@ -732,73 +732,142 @@ async function playPlayback(){
 }
 function pausePlayback(){state.playing=false;cancelAnimationFrame(state.raf);syncMedia(state.playhead,false);$('#playButton').textContent='▶';}
 function renderInspector(){
- const host=$('#inspectorContent'),c=selectedClip();
- if(c?.track==='text')state.inspectorTab='text';else if(c?.track==='audio'||assetById(c?.assetId)?.type==='audio')state.inspectorTab='audio';else if(c&&state.inspectorTab!=='adjust')state.inspectorTab='video';
+ const host=$('#inspectorContent'),clip=selectedClip();
+ const selectedAsset=assetById(clip?.assetId);
+ if(clip?.track==='text')state.inspectorTab='text';
+ else if(clip?.track==='audio'||selectedAsset?.type==='audio')state.inspectorTab='audio';
+ else if(clip?.track==='particle')state.inspectorTab='adjust';
+ else if(clip&&state.inspectorTab!=='adjust')state.inspectorTab='video';
  $$('[data-inspector-tab]').forEach(button=>button.classList.toggle('active',button.dataset.inspectorTab===(state.inspectorTab||'video')));
- if(!c){host.innerHTML='<div class="inspector-empty"><span>◇</span><strong>Select a clip</strong><small>Choose a video, image, audio or text layer to edit every setting.</small></div>';updatePreviewSelection();return;}
- const asset=assetById(c.assetId),isText=c.track==='text',isAudio=c.track==='audio'||asset?.type==='audio';
+ if(!clip){host.innerHTML='<div class="inspector-empty"><span>◇</span><strong>Select a clip</strong><small>Choose a video, image, audio, text or particle layer to edit its properties.</small></div>';updatePreviewSelection();return;}
+ const asset=selectedAsset,isText=clip.track==='text',isAudio=clip.track==='audio'||asset?.type==='audio',isParticle=clip.track==='particle';
  const opt=(value,label,current)=>'<option value="'+value+'" '+(current===value?'selected':'')+'>'+label+'</option>';
  const range=(label,key,value,min,max,step)=>'<label class="field-label">'+label+'<input data-prop="'+key+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"><output>'+value+'</output></label>';
  const number=(label,key,value,min,max,step)=>'<label class="field-label">'+label+'<input data-prop="'+key+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>';
  const select=(label,key,options)=>'<label class="field-label">'+label+'<select data-prop="'+key+'">'+options+'</select></label>';
  const color=(label,key,value)=>'<label class="field-label">'+label+'<input data-prop="'+key+'" type="color" value="'+(value||'#ffffff')+'"></label>';
  const check=(key,label,value)=>'<label class="inline-toggle"><input data-prop="'+key+'" type="checkbox" '+(value?'checked':'')+'> '+label+'</label>';
- const fieldSelect=(label,key,values,current)=>select(label,key,values.map(v=>opt(v[0],v[1],current)).join(''));
- const timing=commonClipFields(c);
- if(isText){
-  const fonts=['Arial','Inter','Georgia','Trebuchet MS','Impact','Courier New','Verdana','Tahoma','Times New Roman','Palatino Linotype','Comic Sans MS','Franklin Gothic Medium','Gill Sans','Lucida Console','Brush Script MT','system-ui','serif','sans-serif','monospace'];
-  const animations=[['none','None'],['fade','Fade'],['slide-up','Slide up'],['slide-down','Slide down'],['slide-left','Slide left'],['zoom','Zoom'],['bounce','Bounce'],['rotate','Rotate'],['typewriter','Typewriter'],['glow','Glow pulse']];
-  const textures=[['none','Solid'],['gradient','Gradient'],['metallic','Metallic']];
-  const effects=[['shadow','Soft shadow'],['outline','Outline'],['glow','Glow'],['panel','Text panel'],['none','Clean']];
-  host.innerHTML='<section class="inspector-section"><div class="section-title"><strong>Text content</strong><span>TYPE</span></div>'+
-   '<label class="field-label">Main text<textarea data-prop="text">'+txt(c.text||'')+'</textarea></label><label class="field-label">Subtitle<textarea data-prop="subtitle">'+txt(c.subtitle||'')+'</textarea></label>'+
-   fieldSelect('Font family','fontFamily',fonts.map(f=>[f,f]),c.fontFamily||'Arial')+
-   '<div class="field-grid">'+number('Font size','fontSize',c.fontSize||72,8,260,1)+fieldSelect('Alignment','textAlign',[['left','Left'],['center','Centre'],['right','Right']],c.textAlign||'center')+'</div>'+
-   '<div class="field-grid">'+color('Fill colour','textColor',c.textColor||'#ffffff')+color('Subtitle colour','subtitleColor',c.subtitleColor||'#e2e2e2')+'</div>'+
-   '<div class="field-grid">'+check('bold','Bold',c.bold!==false)+check('italic','Italic',c.italic)+check('underline','Underline',c.underline)+'</div>'+
-   '<div class="field-grid">'+color('Stroke colour','strokeColor',c.strokeColor||'#000000')+range('Stroke width','strokeWidth',c.strokeWidth??(c.outline?3:0),0,24,1)+'</div>'+
-   '<div class="field-grid">'+color('Highlight colour','highlightColor',c.highlightColor||'#ffe16a')+range('Highlight opacity','highlightOpacity',c.highlightOpacity||0,0,100,1)+'</div>'+
-   '<div class="field-grid">'+color('Text background','textBackground',c.textBackground||'#080d14')+range('Background opacity','backgroundOpacity',c.backgroundOpacity||0,0,100,1)+'</div>'+
-   fieldSelect('Texture','texture',textures,c.texture||'none')+
-   '<div class="field-grid">'+color('Shadow colour','shadowColor',c.shadowColor||'#000000')+range('Shadow blur','shadowBlur',c.shadowBlur??14,0,80,1)+range('Shadow offset','shadowOffset',c.shadowOffset??3,0,40,1)+'</div>'+
-   '<div class="field-grid">'+range('3D depth','depth',c.depth||0,0,20,1)+range('Letter spacing','letterSpacing',c.letterSpacing||0,-5,30,1)+'</div>'+
-   '<div class="field-grid">'+range('Bend','bend',c.bend||0,-100,100,1)+range('Perspective','perspective',c.perspective||0,-80,80,1)+'</div>'+
-   '<div class="field-grid">'+range('Position X','textX',c.textX??50,0,100,1)+range('Position Y','textY',c.textY??50,0,100,1)+'</div>'+
-   range('Opacity','opacity',c.opacity??1,0,1,.01)+fieldSelect('Animation','animation',animations,c.animation||'none')+
-   range('Animation duration','animationDuration',c.animationDuration??1,.1,5,.1)+fieldSelect('Legacy effect','textEffect',effects,c.textEffect||'shadow')+
+ const fieldSelect=(label,key,values,current)=>select(label,key,values.map(value=>opt(value[0],value[1],current)).join(''));
+ const timing=commonClipFields(clip);
+ if(isParticle){
+  const current=PARTICLE_PRESETS.find(item=>item.key===clip.particlePreset)||PARTICLE_PRESETS[0];
+  host.innerHTML='<section class="inspector-section"><div class="section-title"><strong>Particle system</strong><span>LIVE FX</span></div>'+
+   '<div class="particle-current"><span>'+current.name+'</span><b>FREE</b></div>'+
+   fieldSelect('Particle preset','particlePreset',PARTICLE_PRESETS.map(item=>[item.key,item.name]),clip.particlePreset)+
+   range('Particle count','particleCount',clip.particleCount??58,4,220,1)+
+   range('Speed','particleSpeed',clip.particleSpeed??1,.05,4,.05)+
+   range('Particle size','particleSize',clip.particleSize??1,.2,4,.05)+
+   range('Spread','particleSpread',clip.particleSpread??1,.1,2,.05)+
+   range('Opacity','particleOpacity',clip.particleOpacity??.88,0,1,.01)+
+   color('Particle colour','particleColor',clip.particleColor||current.color)+
+   fieldSelect('Direction','particleDirection',[['down','Down'],['up','Up'],['left','Left'],['right','Right']],clip.particleDirection||'down')+
+   fieldSelect('Blend mode','particleBlend',[['screen','Screen / glow'],['lighter','Additive'],['source-over','Normal']],clip.particleBlend||'screen')+
+   range('Glow intensity','particleGlow',clip.particleGlow??55,0,100,1)+
+   range('Wind','particleWind',clip.particleWind||0,-100,100,1)+
    '</section>'+timing;
+ }else if(isText){
+  const fonts=['Arial','Inter','Georgia','Trebuchet MS','Impact','Courier New','Verdana','Tahoma','Times New Roman','Palatino Linotype','Comic Sans MS','Franklin Gothic Medium','Gill Sans','Lucida Console','Brush Script MT','system-ui','serif','sans-serif','monospace'];
+  const tab=state.textInspectorPanel||'animation';
+  const tabButton=(key,label)=>'<button type="button" data-text-panel="'+key+'" class="'+(tab===key?'active':'')+'">'+label+'</button>';
+  const animationCards=[['fade','Fade'],['slide-up','Slide'],['zoom','Zoom'],['bounce','Bounce'],['rotate','Rotate'],['typewriter','Typewriter'],['glow','Glow'],['shake','Shake']];
+  host.innerHTML='<nav class="text-inspector-tabs">'+tabButton('text','Text')+tabButton('style','Style')+tabButton('animation','Animation')+tabButton('settings','Settings')+'</nav>'+
+   '<section class="text-inspector-panel" data-text-panel-content="text" '+(tab==='text'?'':'hidden')+'>'+
+    '<div class="section-title"><strong>Text content</strong><span>EDIT WORDS</span></div>'+
+    '<label class="field-label">Main text<textarea data-prop="text">'+txt(clip.text||'')+'</textarea></label>'+
+    '<label class="field-label">Subtitle<textarea data-prop="subtitle">'+txt(clip.subtitle||'')+'</textarea></label>'+
+    fieldSelect('Font family','fontFamily',fonts.map(font=>[font,font]),clip.fontFamily||'Arial')+
+    '<div class="field-grid">'+number('Font size','fontSize',clip.fontSize||72,8,260,1)+
+    fieldSelect('Alignment','textAlign',[['left','Left'],['center','Centre'],['right','Right']],clip.textAlign||'center')+'</div>'+
+   '</section>'+
+   '<section class="text-inspector-panel" data-text-panel-content="style" '+(tab==='style'?'':'hidden')+'>'+
+    '<div class="section-title"><strong>Text appearance</strong><span>STYLE</span></div>'+
+    '<div class="field-grid">'+color('Fill colour','textColor',clip.textColor||'#ffffff')+color('Subtitle colour','subtitleColor',clip.subtitleColor||'#e2e2e2')+'</div>'+
+    '<div class="field-grid">'+check('bold','Bold',clip.bold!==false)+check('italic','Italic',clip.italic)+check('underline','Underline',clip.underline)+'</div>'+
+    fieldSelect('Texture','texture',[['none','Solid'],['gradient','Gradient'],['metallic','Metallic']],clip.texture||'none')+
+    '<div class="field-grid">'+color('Stroke colour','strokeColor',clip.strokeColor||'#000000')+range('Stroke width','strokeWidth',clip.strokeWidth??(clip.outline?3:0),0,24,1)+'</div>'+
+    '<div class="field-grid">'+color('Highlight colour','highlightColor',clip.highlightColor||'#ffe16a')+range('Highlight opacity','highlightOpacity',clip.highlightOpacity||0,0,100,1)+'</div>'+
+    '<div class="field-grid">'+color('Text background','textBackground',clip.textBackground||'#080d14')+range('Background opacity','backgroundOpacity',clip.backgroundOpacity||0,0,100,1)+'</div>'+
+    '<div class="field-grid">'+color('Shadow colour','shadowColor',clip.shadowColor||'#000000')+range('Shadow blur','shadowBlur',clip.shadowBlur??14,0,80,1)+range('Shadow offset','shadowOffset',clip.shadowOffset??3,0,40,1)+'</div>'+
+    '<div class="field-grid">'+range('3D depth','depth',clip.depth||0,0,20,1)+range('Letter spacing','letterSpacing',clip.letterSpacing||0,-5,30,1)+'</div>'+
+    '<div class="field-grid">'+range('Bend','bend',clip.bend||0,-100,100,1)+range('Perspective','perspective',clip.perspective||0,-80,80,1)+'</div>'+
+    fieldSelect('Text effect','textEffect',[['shadow','Soft shadow'],['outline','Outline'],['glow','Glow'],['panel','Text panel'],['none','Clean']],clip.textEffect||'shadow')+
+   '</section>'+
+   '<section class="text-inspector-panel" data-text-panel-content="animation" '+(tab==='animation'?'':'hidden')+'>'+
+    '<div class="section-title"><strong>Animation presets</strong><span>8 INCLUDED · FREE</span></div>'+
+    '<div class="text-animation-grid">'+animationCards.map(item=>'<button type="button" class="text-animation-card '+((clip.animation||'none')===item[0]?'active':'')+'" data-animation-preset="'+item[0]+'"><span>A</span><b>'+item[1]+'</b></button>').join('')+'</div>'+
+    '<div class="field-grid">'+range('Duration','animationDuration',clip.animationDuration??1,.1,5,.1)+
+    fieldSelect('Easing','animationEasing',[['linear','Linear'],['ease-in','Ease In'],['ease-out','Ease Out'],['ease-in-out','Ease In Out'],['ease-back','Back / Overshoot']],clip.animationEasing||'ease-out')+'</div>'+
+    '<button type="button" class="wide-action" data-text-preview-animation>▶ Preview animation</button>'+
+   '</section>'+
+   '<section class="text-inspector-panel" data-text-panel-content="settings" '+(tab==='settings'?'':'hidden')+'>'+
+    '<div class="section-title"><strong>Placement & timing</strong><span>POSITION</span></div>'+
+    '<div class="field-grid">'+range('Position X','textX',clip.textX??50,0,100,1)+range('Position Y','textY',clip.textY??50,0,100,1)+'</div>'+
+    range('Opacity','opacity',clip.opacity??1,0,1,.01)+
+    '<div class="field-grid">'+range('Fade in','fadeIn',clip.fadeIn||0,0,3,.05)+range('Fade out','fadeOut',clip.fadeOut||0,0,3,.05)+'</div>'+
+   '</section>'+timing;
+  host.querySelectorAll('[data-text-panel]').forEach(button=>button.addEventListener('click',()=>{
+   state.textInspectorPanel=button.dataset.textPanel;renderInspector();
+  }));
+  host.querySelectorAll('[data-animation-preset]').forEach(button=>button.addEventListener('click',()=>{
+   clip.animation=button.dataset.animationPreset;state.playhead=clip.start;pausePlayback();renderInspector();drawFrame(state.playhead);scheduleSave();
+  }));
+  host.querySelector('[data-text-preview-animation]')?.addEventListener('click',()=>{
+   state.playhead=clip.start;drawFrame(state.playhead);playPlayback();
+  });
  }else if(isAudio){
   host.innerHTML='<section class="inspector-section"><div class="section-title"><strong>Audio clip</strong><span>SOURCE TRIM</span></div>'+
    '<div class="audio-trim-visual"><span>◖</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>◗</span></div>'+
-   number('Trim source in (s)','inPoint',c.inPoint||0,0,Math.max(0,asset?.duration||99999),.05)+number('Clip duration (s)','duration',c.duration,.05,Math.max(.05,(asset?.duration||99999)-(c.inPoint||0)),.05)+
-   range('Volume','volume',c.volume??1,0,2,.01)+check('muted','Mute this clip',c.muted)+
-   range('Fade in (s)','fadeIn',c.fadeIn||0,0,Math.min(10,c.duration/2),.05)+range('Fade out (s)','fadeOut',c.fadeOut||0,0,Math.min(10,c.duration/2),.05)+
-   number('Playback speed','speed',c.speed||1,.25,3,.05)+'</section>'+timing;
+   number('Trim source in (s)','inPoint',clip.inPoint||0,0,Math.max(0,asset?.duration||99999),.05)+
+   number('Clip duration (s)','duration',clip.duration,.05,Math.max(.05,(asset?.duration||99999)-(clip.inPoint||0)),.05)+
+   range('Volume','volume',clip.volume??1,0,2,.01)+check('muted','Mute this clip',clip.muted)+
+   range('Fade in (s)','fadeIn',clip.fadeIn||0,0,Math.min(10,clip.duration/2),.05)+
+   range('Fade out (s)','fadeOut',clip.fadeOut||0,0,Math.min(10,clip.duration/2),.05)+
+   number('Playback speed','speed',clip.speed||1,.25,3,.05)+'</section>'+timing;
  }else{
-  const filters=Array.from({length:69},(_,i)=>opt('ft'+(i+1),'FT'+String(i+1).padStart(2,'0'),c.visualEffect||'none')).join('');
+  const filters=Array.from({length:69},(_,index)=>opt('ft'+(index+1),'FT'+String(index+1).padStart(2,'0'),clip.visualEffect||'none')).join('');
   host.innerHTML='<section class="inspector-section"><div class="section-title"><strong>Crop & transform</strong><span>FRAME</span></div>'+
-   fieldSelect('Image fitting','fit',[['contain','Fit entire image'],['cover','Fill frame · crop']],c.fit||'contain')+
-   '<div class="field-grid">'+range('Scale / zoom','scale',c.scale||1,.1,5,.01)+range('Opacity','opacity',c.opacity??1,0,1,.01)+'</div>'+
-   '<div class="field-grid">'+range('Position X','positionX',c.positionX??50,0,100,1)+range('Position Y','positionY',c.positionY??50,0,100,1)+'</div>'+
-   '<div class="field-grid">'+range('Crop offset X','offsetX',c.offsetX||0,-.5,.5,.005)+range('Crop offset Y','offsetY',c.offsetY||0,-.5,.5,.005)+'</div>'+
-   '<div class="field-grid">'+range('Rotation','rotation',c.rotation||0,-180,180,1)+check('flipX','Flip left / right',c.flipX)+check('flipY','Flip top / bottom',c.flipY)+'</div>'+
+   fieldSelect('Image fitting','fit',[['contain','Fit entire image'],['cover','Fill frame · crop']],clip.fit||'contain')+
+   '<div class="field-grid">'+range('Scale / zoom','scale',clip.scale||1,.1,5,.01)+range('Opacity','opacity',clip.opacity??1,0,1,.01)+'</div>'+
+   '<div class="field-grid">'+range('Position X','positionX',clip.positionX??50,0,100,1)+range('Position Y','positionY',clip.positionY??50,0,100,1)+'</div>'+
+   '<div class="field-grid">'+range('Crop offset X','offsetX',clip.offsetX||0,-.5,.5,.005)+range('Crop offset Y','offsetY',clip.offsetY||0,-.5,.5,.005)+'</div>'+
+   '<div class="field-grid">'+range('Rotation','rotation',clip.rotation||0,-180,180,1)+check('flipX','Flip left / right',clip.flipX)+check('flipY','Flip top / bottom',clip.flipY)+'</div>'+
    '<button type="button" class="wide-action" data-clip-action="reset-transform">Reset transform</button></section>'+
    '<section class="inspector-section"><div class="section-title"><strong>Adjust</strong><span>IMAGE GRADE</span></div>'+
-   range('Exposure (stops)','exposure',c.exposure||0,-3,3,.05)+range('Contrast','contrast',c.contrast??100,0,200,1)+range('Saturation','saturation',c.saturation??100,0,200,1)+
-   range('Warmth','warmth',c.warmth||0,-100,100,1)+range('Fade','fade',c.fade||0,0,100,1)+range('Vignette','vignette',c.vignette||0,0,100,1)+
-   range('Shadows','shadows',c.shadows||0,-100,100,1)+range('Highlights','highlights',c.highlights||0,-100,100,1)+'</section>'+
-   '<section class="inspector-section"><div class="section-title"><strong>Filters · FT1–FT69</strong><span>LOOKS</span></div>'+
-   select('Filter preset','visualEffect',opt('none','Original',c.visualEffect||'none')+filters)+range('Filter strength','filterIntensity',c.filterIntensity??100,0,100,1)+'</section>'+
+   range('Exposure','exposure',clip.exposure||0,-3,3,.05)+
+   range('Contrast','contrast',clip.contrast??100,0,200,1)+
+   range('Saturation','saturation',clip.saturation??100,0,200,1)+
+   range('Warmth','warmth',clip.warmth||0,-100,100,1)+
+   range('Fade','fade',clip.fade||0,0,100,1)+
+   range('Vignette','vignette',clip.vignette||0,0,100,1)+
+   range('Shadows','shadows',clip.shadows||0,-100,100,1)+
+   range('Highlights','highlights',clip.highlights||0,-100,100,1)+'</section>'+
+   '<section class="inspector-section"><div class="section-title"><strong>Filters · FT1–FT69</strong><span>69 FREE LOOKS</span></div>'+
+   select('Filter preset','visualEffect',opt('none','Original',clip.visualEffect||'none')+filters)+
+   range('Filter strength','filterIntensity',clip.filterIntensity??100,0,100,1)+'</section>'+
+   '<section class="inspector-section"><div class="section-title"><strong>Clip transition</strong><span>INCOMING</span></div>'+
+   fieldSelect('Transition','transitionIn',[['none','None'],['crossfade','Crossfade'],['wipe','Wipe'],['zoom','Zoom'],['slide-left','Slide left'],['slide-right','Slide right'],['slide-up','Slide up'],['slide-down','Slide down'],['spin','Spin'],['blur','Blur'],['flash','Flash'],['radial','Radial'],['flip','Flip'],['glitch','Glitch']],clip.transitionIn||'none')+
+   range('Transition duration','transitionDuration',clip.transitionDuration||.65,.1,1.5,.05)+
+   '</section>'+
    '<section class="inspector-section"><div class="section-title"><strong>Chroma key</strong><span>GREEN SCREEN</span></div>'+
-   check('keying','Enable colour key',c.keying)+color('Key colour','keyColor',c.keyColor||'#00ff00')+range('Key tolerance','keyTolerance',c.keyTolerance||80,10,220,1)+'</section>'+timing;
+   check('keying','Enable colour key',clip.keying)+color('Key colour','keyColor',clip.keyColor||'#00ff00')+
+   range('Key tolerance','keyTolerance',clip.keyTolerance||80,10,220,1)+'</section>'+timing;
  }
  host.querySelectorAll('[data-prop]').forEach(input=>{
-  const update=()=>{const key=input.dataset.prop;c[key]=input.type==='checkbox'?input.checked:input.type==='number'||input.type==='range'?Number(input.value):input.value;const out=input.parentElement?.querySelector('output');if(out)out.textContent=input.value;drawFrame(state.playhead);scheduleSave();};
+  const update=()=>{
+   const key=input.dataset.prop;
+   clip[key]=input.type==='checkbox'?input.checked:input.type==='number'||input.type==='range'?Number(input.value):input.value;
+   const output=input.parentElement?.querySelector('output');if(output)output.textContent=input.value;
+   if(isParticle&&key==='particlePreset'){const preset=PARTICLE_PRESETS.find(item=>item.key===clip.particlePreset);if(preset)clip.particleColor=preset.color;}
+   drawFrame(state.playhead);scheduleSave();
+  };
   input.addEventListener('input',()=>{update();if(['start','duration','inPoint','speed'].includes(input.dataset.prop))updateTimeline();});
-  input.addEventListener('change',()=>{update();updateTimeline();});
+  input.addEventListener('change',()=>{update();updateTimeline();if(isParticle&&input.dataset.prop==='particlePreset')renderInspector();});
  });
  host.querySelectorAll('[data-clip-action]').forEach(button=>button.addEventListener('click',()=>{
-  if(button.dataset.clipAction==='reset-transform'){Object.assign(c,{fit:asset?.type==='image'?'contain':'cover',scale:1,offsetX:0,offsetY:0,positionX:50,positionY:50,rotation:0,flipX:false,flipY:false});renderInspector();drawFrame(state.playhead);scheduleSave();}
+  if(button.dataset.clipAction==='reset-transform'){
+   Object.assign(clip,{fit:asset?.type==='image'?'contain':'cover',scale:1,offsetX:0,offsetY:0,positionX:50,positionY:50,rotation:0,flipX:false,flipY:false});
+   renderInspector();drawFrame(state.playhead);scheduleSave();
+  }
  }));
  updatePreviewSelection();
 }
