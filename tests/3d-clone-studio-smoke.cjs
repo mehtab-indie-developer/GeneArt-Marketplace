@@ -375,14 +375,29 @@ const GLTF_BIN = (() => {
     let downloadPromise = page.waitForEvent('download');
     await page.locator('#exportTop').click();
     let download = await downloadPromise;
-    assert.equal(download.suggestedFilename(), 'geneart-smoke-cube-exact-clone.glb', 'Top export did not download exact-clone GLB');
+    assert.equal(download.suggestedFilename(), 'geneart-smoke-cube-exact-clone.glb', 'Top export did not use the model name for exact-clone GLB');
+    fs.mkdirSync('test-results', { recursive: true });
+    const glbPath = 'test-results/geneart-smoke-cube-exact-clone.glb';
+    await download.saveAs(glbPath);
+    const glbBytes = fs.readFileSync(glbPath);
+    assert.equal(glbBytes.readUInt32LE(0), 0x46546c67, 'Export is not a valid GLB container');
+    const glbJsonLength = glbBytes.readUInt32LE(12);
+    const glbJson = JSON.parse(glbBytes.toString('utf8', 20, 20 + glbJsonLength).trim());
+    const glbMetadata = JSON.stringify(glbJson);
+    assert(glbMetadata.includes('GeneArt Clone Attribution License 1.0') && glbMetadata.includes('GeneArt Smoke Cube'), 'GLB did not embed the custom attribution licence metadata');
+    assert(glbMetadata.includes('Original Model Author') && glbMetadata.includes('GeneArt Studio'), 'GLB did not embed required source and clone credits');
 
     await page.locator('.studio-nav [data-page="exports"]').click();
     await page.locator('#queueFormat').selectOption('obj');
     downloadPromise = page.waitForEvent('download');
     await page.locator('#queueExportBtn').click();
     download = await downloadPromise;
-    assert.equal(download.suggestedFilename(), 'geneart-smoke-cube-exact-clone.obj', 'Export queue did not download exact-clone OBJ');
+    assert.equal(download.suggestedFilename(), 'geneart-smoke-cube-exact-clone.obj', 'Export queue did not use the model name for exact-clone OBJ');
+    const objPath = 'test-results/geneart-smoke-cube-exact-clone.obj';
+    await download.saveAs(objPath);
+    const objText = fs.readFileSync(objPath, 'utf8');
+    assert(objText.includes('GeneArt Clone Attribution License 1.0') && objText.includes('REQUIRED CREDIT:'), 'OBJ did not include attribution comments');
+    assert(objText.includes('GeneArt Smoke Cube') && objText.includes('Original Model Author'), 'OBJ comments did not include the selected model and source creator credits');
 
     await page.locator('[data-extra-page="exports"] [data-page="studio"]').click();
     assert.equal(await page.locator('#studioHome').isVisible(), true, 'Export queue Back to studio button did not navigate back');
