@@ -2143,6 +2143,7 @@ function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const isAudioAsset = asset.category === 'Audio';
   const isArtAsset = asset.category === 'Art';
+  const isArtPainting = isArtAsset && asset.artViewerMode === 'slideshow';
   if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
   const showsCreatorOrigin = asset.category === '3D Models' || isAudioAsset;
   const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
@@ -4303,8 +4304,8 @@ function showGeneArtArtAsset(asset) {
             '<div><small>IMAGE SIZE</small><strong data-art-resolution>'+escapeHTML(asset.panoramaWidth?asset.panoramaWidth+' × '+asset.panoramaHeight:'2048 × 1152 preview')+'</strong></div>'+
             '<div><small>LICENSE</small><strong>Demo sample — terms pending</strong></div></div>'+
           '<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div>'+
-          '<div class="ga-art-download-grid"><button type="button" data-art-download="png">↓ PNG</button><button type="button" data-art-download="jpg">↓ JPG</button><button type="button" data-art-download="webp">↓ WEBP</button></div>'+
-          '<p class="ga-art-download-note">The sample preview is converted in your browser to the selected format. Final creator files and licenses will be shown when uploaded.</p>'+
+          '<div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div>'+
+          '<p class="ga-art-download-note">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>'+
           '<div class="ga-art-creator"><span>GENEART / CREATOR</span><strong data-art-creator>'+escapeHTML(asset.creatorName||'Creator details pending')+'</strong></div>'+
           '<div class="ga-art-tag-list" data-art-tags>'+ (asset.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('') +'</div>'+
         '</aside>'+
@@ -4346,7 +4347,9 @@ function showGeneArtArtAsset(asset) {
     resolution.textContent=current.panoramaWidth?current.panoramaWidth+' × '+current.panoramaHeight:'2048 × 1152 preview';
     creator.textContent=current.creatorName||'Creator details pending';
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
-    stageLabel.textContent=hdr?'360° PANORAMA / 3D SPHERE':current.artViewerMode==='slideshow'?'PAINTING / SLIDESHOW VIEW':'DIGITAL IMAGE / FULL PREVIEW';
+    const stage=root.querySelector('[data-art-stage]');
+    if(stage)stage.classList.toggle('is-painting-frame',current.artViewerMode==='slideshow');
+    stageLabel.textContent=hdr?'360° PANORAMA / 3D SPHERE':current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
     root.querySelectorAll('[data-art-select]').forEach((button,index)=>{
       const active=index===runtime.index;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));
     });
@@ -4404,6 +4407,17 @@ function showGeneArtArtAsset(asset) {
     }
     const downloadButton=event.target.closest('[data-art-download]');
     if(downloadButton){await downloadArtAsset(runtime.items[runtime.index],downloadButton);return;}
+    if(event.target.closest('[data-art-convert]')){
+      const current=runtime.items[runtime.index];
+      try{
+        const converterUrl=new URL('converthub/tools/image.html',window.location.href);
+        const sourceUrl=new URL(current.image,window.location.href);
+        converterUrl.searchParams.set('source',sourceUrl.href);
+        converterUrl.searchParams.set('filename',(current.id||'geneart-artwork')+'.'+(sourceUrl.pathname.split('.').pop()||'svg'));
+        window.location.href=converterUrl.href;
+      }catch(error){showToast('Could not open ConvertHub for this artwork.');}
+      return;
+    }
   });
   renderSlide();
   const keyHandler=event=>{
