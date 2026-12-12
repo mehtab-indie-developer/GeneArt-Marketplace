@@ -585,7 +585,7 @@ function pausePlayback(){state.playing=false;cancelAnimationFrame(state.raf);syn
 function renderInspector(){
  const host=$('#inspectorContent'),c=selectedClip();
  if(c?.track==='text')state.inspectorTab='text';else if(c?.track==='audio'||assetById(c?.assetId)?.type==='audio')state.inspectorTab='audio';else if(c&&state.inspectorTab!=='adjust')state.inspectorTab='video';
- $$$('[data-inspector-tab]').forEach(button=>button.classList.toggle('active',button.dataset.inspectorTab===(state.inspectorTab||'video')));
+ $$('[data-inspector-tab]').forEach(button=>button.classList.toggle('active',button.dataset.inspectorTab===(state.inspectorTab||'video')));
  if(!c){host.innerHTML='<div class="inspector-empty"><span>◇</span><strong>Select a clip</strong><small>Choose a video, image, audio or text layer to edit every setting.</small></div>';updatePreviewSelection();return;}
  const asset=assetById(c.assetId),isText=c.track==='text',isAudio=c.track==='audio'||asset?.type==='audio';
  const opt=(value,label,current)=>'<option value="'+value+'" '+(current===value?'selected':'')+'>'+label+'</option>';
