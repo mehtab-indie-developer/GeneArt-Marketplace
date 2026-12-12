@@ -144,19 +144,38 @@ const BASE = 'http://127.0.0.1:8787';
     const retiredToolLabel = String.fromCharCode(65, 110, 105, 109, 97, 116, 111);
     assert(!featureCopy.toLowerCase().includes(retiredToolLabel.toLowerCase()), 'A retired tool label is still visible in GeneArt features');
     const launchHref = await launch.getAttribute('href');
-    assert.equal(launchHref, '/artora/?launch=1',
-      'Artora Open Editor must use the direct editor route: ' + launchHref);
+    assert.equal(launchHref, '/artora/',
+      'Artora Open Editor must open the full-screen splash route first: ' + launchHref);
     const editorLaunchStartedAt = Date.now();
     await launch.click();
+    await page.waitForURL(url =>
+      url.pathname.endsWith('/artora/welcome') || url.pathname.endsWith('/artora/welcome.html'),
+      { timeout: 10000 });
+    await page.locator('#artoraSplash').waitFor({ state: 'visible', timeout: 10000 });
+    const splashDetails = await page.evaluate(() => ({
+      logo: document.querySelector('.splash-logo')?.getAttribute('src') || '',
+      artwork: document.querySelector('#splashArtwork')?.getAttribute('src') || '',
+      studioCredit: document.querySelector('.splash-studio-credit')?.textContent?.trim() || '',
+      height: Math.round(document.querySelector('#artoraSplash')?.getBoundingClientRect().height || 0),
+      viewportHeight: window.innerHeight
+    }));
+    assert.match(splashDetails.logo, /assets\/features\/cards\/artora\.svg/,
+      'Opening screen is not using the original Artora logo: ' + JSON.stringify(splashDetails));
+    assert.match(splashDetails.artwork, /assets\/artora-showcase\.webp/,
+      'Full-screen splash artwork is missing: ' + JSON.stringify(splashDetails));
+    assert.equal(splashDetails.studioCredit, 'Made ZGene Network Studio',
+      'ZGene Network Studio credit is missing from the opening screen');
+    assert(splashDetails.height >= splashDetails.viewportHeight - 2,
+      'Artora opening screen is not full-screen: ' + JSON.stringify(splashDetails));
     await page.waitForURL(url =>
       (url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html')) &&
       url.searchParams.get('launch') === '1',
       { timeout: 15000 });
     assert.equal(await page.locator('#artoraSplash').count(), 0,
-      'Open Editor unexpectedly routed through the splash page');
+      'Artora splash screen did not hand off to the editor');
     const editorLaunchDuration = Date.now() - editorLaunchStartedAt;
-    assert(editorLaunchDuration < 10000,
-      'Artora editor did not open directly and promptly: ' + editorLaunchDuration + 'ms');
+    assert(editorLaunchDuration >= 4500 && editorLaunchDuration < 12000,
+      'Artora splash-to-editor transition timing is unexpected: ' + editorLaunchDuration + 'ms');
     const startScreenState = await page.evaluate(() => ({
       present: !!document.querySelector('#startScreen'),
       search: location.search,
