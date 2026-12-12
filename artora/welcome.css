@@ -183,3 +183,21 @@ body{
 .splash-install-button.is-installed{border-color:#b6d8ca;background:#effaf4;color:#347653}
 @media(max-width:700px){.splash-legal-row{gap:5px 12px;font-size:7px}.splash-install-button{min-height:25px}}
 @media(max-height:620px){.splash-legal-row{font-size:7px;gap:5px 10px}}
+
+
+/* Direct launch control: keep the automatic countdown as a fallback, not a blocker. */
+.splash-open-editor-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:39px;margin-top:12px;padding:0 19px;border:1px solid #b4d4e4;
+  border-radius:999px;background:linear-gradient(110deg,#fff,#e8f4fb 55%,#f0edff);
+  color:#286b8e;font:850 10px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.06em;
+  box-shadow:0 5px 16px rgba(43,111,144,.10),inset 0 1px #fff;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.splash-open-editor-button span{font-size:15px;line-height:1}
+.splash-open-editor-button:hover{
+  transform:translateY(-1px);border-color:#85b9d2;
+  box-shadow:0 8px 22px rgba(43,111,144,.16),inset 0 1px #fff;
+}
+.splash-open-editor-button:focus-visible{outline:3px solid rgba(75,150,199,.35);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.splash-open-editor-button{transition:none}}

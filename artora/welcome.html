@@ -7,13 +7,13 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="Artora is preparing your creative workspace.">
 <title>Opening Artora — GeneArt</title>
-<link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-rounded-glass-03" type="image/svg+xml">
+<link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" type="image/svg+xml">
 <link rel="stylesheet" href="welcome.css?v=20261212-splash-offline-01">
 </head>
 <body>
 <main class="artora-splash" id="artoraSplash" aria-label="Artora startup screen">
   <header class="splash-brand">
-    <img class="splash-logo" src="../assets/features/cards/artora.svg?v=20261212-rounded-glass-03" alt="Artora logo">
+    <img class="splash-logo" src="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" alt="Artora logo">
     <span><strong>ARTORA</strong><small>CREATIVE STUDIO · BY GENEART</small></span>
   </header>
 
@@ -27,6 +27,7 @@
       <span class="splash-eyebrow"><i></i> YOUR CREATIVE SPACE IS OPENING</span>
       <h1>Loading Artora<span class="loading-ellipsis" aria-hidden="true">...</span></h1>
       <p>Preparing your canvas and creative tools.</p>
+      <button class="splash-open-editor-button" id="openEditorNow" type="button">Open editor now <span aria-hidden="true">↗</span></button>
     </div>
   </section>
 
@@ -44,7 +45,7 @@
 <script>
 (function () {
   'use strict';
-  var duration=10000,startedAt=Date.now(),redirected=false,deferredInstallPrompt=null;
+  var duration=10000,startedAt=Date.now(),redirected=false,deferredInstallPrompt=null,timer=null;
   var countdown=document.getElementById('loadingCountdown');
   var footerCountdown=document.getElementById('loadingFooterCountdown');
   var progress=document.getElementById('loadingProgress');
@@ -96,6 +97,7 @@
   function openEditor(offlineReady){
     if(redirected)return;
     redirected=true;
+    if(timer)window.clearInterval(timer);
     status.textContent=offlineReady?'Your offline-ready canvas is prepared':'Your creative workspace is ready';
     offlineFooter.textContent=offlineReady?'OFFLINE WORKSPACE READY':'OPENING EDITOR';
     countdown.textContent='0';
@@ -106,7 +108,9 @@
     window.setTimeout(function(){window.location.replace('./?launch=1');},350);
   }
 
-  var timer=window.setInterval(function(){
+  document.getElementById('openEditorNow').addEventListener('click',function(){openEditor(false);});
+
+  timer=window.setInterval(function(){
     var elapsed=Math.min(duration,Date.now()-startedAt);
     var remaining=Math.max(0,Math.ceil((duration-elapsed)/1000));
     var percent=Math.min(92,elapsed/duration*92);

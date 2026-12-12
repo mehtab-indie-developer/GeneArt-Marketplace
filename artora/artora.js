@@ -72,7 +72,7 @@ function makeLayer(type,extra) {
 }
 function newDocument(mode) {
  const dimensions={image:[1200,800,'Untitled image'],ui:[1440,900,'Untitled interface'],youtube:[1280,720,'YouTube thumbnail']}[mode];
- doc={mode:mode,width:dimensions[0],height:dimensions[1],title:dimensions[2],selected:null,layers:[]};
+ doc={mode:mode,width:dimensions[0],height:dimensions[1],resolution:72,title:dimensions[2],selected:null,layers:[]};
  doc.layers.push(makeLayer('rect',{name:'Background',x:0,y:0,w:doc.width,h:doc.height,fill:mode==='youtube'?'#152b42':'#ffffff',locked:true}));
  if(mode==='youtube'){
   doc.layers.push(makeLayer('text',{name:'Thumbnail headline',x:65,y:220,w:1000,h:120,text:'YOUR VIDEO TITLE',fontSize:78,color:'#ffffff',weight:'900',shadow:true}));
@@ -2519,7 +2519,9 @@ async function applyImageAdjustment(action) {
       }
       tctx.putImageData(im,0,0);
     }
-    const old=layer.src;checkpoint('Apply '+action.replace(/-/g,' '));
+    const old=layer.src;
+     const adjustmentHistoryNames={blackwhite:'Black and White',invert:'Invert Colors',sepia:'Sepia','auto-levels':'Auto Levels',brightness:'Brightness',darken:'Darken',contrast:'Contrast',saturate:'Saturation',desaturate:'Desaturate',warm:'Warm Tone',cool:'Cool Tone',posterize:'Posterize',blur:'Blur',sharpen:'Sharpen',emboss:'Emboss',edge:'Edge Detect',noise:'Add Noise',pixelate:'Pixelate',vignette:'Vignette'};
+     checkpoint(adjustmentHistoryNames[action]||('Apply '+action.replace(/-/g,' ')));
     layer.src=temp.toDataURL('image/png');imageCache.delete(old);
     drawAll();scheduleSave();say(action.replace(/-/g,' ')+' applied to selected image.');
   }catch(error){say(error.message||'The adjustment could not be applied.');}
@@ -2578,7 +2580,7 @@ function runStudioCommand(command) {
 const menuDefinitions={
   image:[['TRANSFORM','rotate-cw','Rotate 90° clockwise'],['','rotate-ccw','Rotate 90° counter-clockwise'],['','flip-h','Flip horizontal'],['','flip-v','Flip vertical'],['CANVAS','canvas-size','Canvas size & document properties']],
   layers:[['LAYER','new-layer','Add empty layer'],['','duplicate','Duplicate selected layer'],['','delete','Delete selected layer'],['','flatten','Flatten visible artwork'],['PANEL','layers-panel','Open Layers panel']],
-  adjustments:[['TONE','auto-levels','Auto Levels'],['','brightness','Brightness +'],['','darken','Brightness −'],['','contrast','Contrast +'],['','saturate','Saturation +'],['','desaturate','Saturation −'],['COLOUR','blackwhite','Black & White'],['','sepia','Sepia'],['','invert','Invert colours'],['','warm','Warm tone'],['','cool','Cool tone'],['','posterize','Posterize']],
+  adjustments:[['TONE','auto-levels','Auto Levels'],['','brightness','Brightness +'],['','darken','Brightness −'],['','contrast','Contrast +'],['','saturate','Saturation +'],['','desaturate','Saturation −'],['COLOUR','blackwhite','Black and White'],['','sepia','Sepia'],['','invert','Invert Colors'],['','warm','Warm tone'],['','cool','Cool tone'],['','posterize','Posterize']],
   effects:[['BLUR & DETAIL','blur','Gaussian-style blur'],['','sharpen','Sharpen'],['ARTISTIC','emboss','Emboss'],['','edge','Edge detect'],['','noise','Add noise'],['','pixelate','Pixelate / mosaic'],['','vignette','Vignette']],
   view:[['ZOOM','fit','Fit canvas'],['','zoom-in','Zoom in'],['','zoom-out','Zoom out'],['','zoom-100','Reset zoom'],['PANELS','history-panel','History'],['','colors-panel','Colours']]
 };
@@ -3858,28 +3860,78 @@ window.addEventListener('resize',function(){
   if(window.innerWidth>=1181&&layersPanel.hidden)setInspector('layers');
 });
 
-/* Canvas Size: absolute and relative dimensions, anchored artwork and background extension. */
+/* Canvas Size: absolute, percentage and relative resize with print resolution and anchor controls. */
 let canvasSizeMode='absolute';
 let canvasSizeAnchor='top-left';
+let canvasSizeResolutionPpi=72;
 const canvasAnchorOffsets={
   'top-left':[0,0],'top-center':[.5,0],'top-right':[1,0],
   'middle-left':[0,.5],'center':[.5,.5],'middle-right':[1,.5],
   'bottom-left':[0,1],'bottom-center':[.5,1],'bottom-right':[1,1]
 };
+function canvasResolutionFactor(unit){return unit==='cm'?2.54:unit==='mm'?25.4:1;}
+function canvasPrintFactor(unit){return unit==='cm'?2.54:unit==='mm'?25.4:1;}
+function canvasFormatNumber(value,decimals){
+  const rounded=Number(value);if(!Number.isFinite(rounded))return '0';
+  return String(Number(rounded.toFixed(decimals==null?2:decimals)));
+}
+function canvasEstimatedMegabytes(width,height){
+  const mb=Math.max(0,width*height*4/1048576);
+  return mb>=1?mb.toFixed(2)+' MB':Math.max(1,Math.round(mb*1024))+' KB';
+}
+function getCanvasResolutionPpi(){
+  const entered=Number($('#canvasSizeResolution').value);
+  const value=entered*canvasResolutionFactor($('#canvasResolutionUnit').value);
+  return Number.isFinite(value)&&value>0?value:canvasSizeResolutionPpi||72;
+}
+function syncCanvasResolutionField(){
+  $('#canvasSizeResolution').value=canvasFormatNumber(canvasSizeResolutionPpi/canvasResolutionFactor($('#canvasResolutionUnit').value),2);
+}
+function updateCanvasPrintFields(width,height){
+  const ppi=getCanvasResolutionPpi(),factor=canvasPrintFactor($('#canvasPrintUnit').value);
+  $('#canvasPrintWidth').value=canvasFormatNumber((width/ppi)*factor,2);
+  $('#canvasPrintHeight').value=canvasFormatNumber((height/ppi)*factor,2);
+}
+function getCanvasSizePreview(){
+  if(!doc)return {width:1,height:1};
+  const width=Number($('#canvasSizeWidth').value),height=Number($('#canvasSizeHeight').value);
+  if(canvasSizeMode==='percentage'){
+    const percent=Number($('#canvasSizePercentage').value);
+    return {width:Math.round(doc.width*percent/100),height:Math.round(doc.height*percent/100)};
+  }
+  if(canvasSizeMode==='relative')return {width:doc.width+width,height:doc.height+height};
+  return {width:Math.round(width),height:Math.round(height)};
+}
+function updateCanvasSizePreview(){
+  if(!doc)return;
+  const preview=getCanvasSizePreview();
+  if(canvasSizeMode==='percentage'){
+    $('#canvasSizeWidth').value=String(preview.width);
+    $('#canvasSizeHeight').value=String(preview.height);
+  }
+  $('#canvasSizeEstimate').textContent=canvasEstimatedMegabytes(Math.max(0,preview.width),Math.max(0,preview.height));
+  updateCanvasPrintFields(Math.max(0,preview.width),Math.max(0,preview.height));
+}
 function setCanvasSizeMode(mode){
-  canvasSizeMode=mode==='relative'?'relative':'absolute';
+  canvasSizeMode=['absolute','percentage','relative'].includes(mode)?mode:'absolute';
   $('[data-canvas-size-mode]').forEach(button=>{
     const active=button.dataset.canvasSizeMode===canvasSizeMode;
     button.classList.toggle('selected',active);button.setAttribute('aria-pressed',active?'true':'false');
   });
-  const width=$('#canvasSizeWidth'),height=$('#canvasSizeHeight');
-  if(canvasSizeMode==='relative'){
+  const width=$('#canvasSizeWidth'),height=$('#canvasSizeHeight'),ratio=$('#canvasSizeKeepRatio');
+  $('#canvasSizePercentageRow').hidden=canvasSizeMode!=='percentage';
+  width.readOnly=canvasSizeMode==='percentage';height.readOnly=canvasSizeMode==='percentage';
+  $('#canvasPrintWidth').disabled=canvasSizeMode!=='absolute';$('#canvasPrintHeight').disabled=canvasSizeMode!=='absolute';
+  if(canvasSizeMode==='percentage'){
+    $('#canvasSizePercentage').value='100';width.min='1';height.min='1';ratio.checked=true;ratio.disabled=true;
+  }else if(canvasSizeMode==='relative'){
     width.value='0';height.value='0';width.min='-6000';height.min='-6000';
-    width.placeholder='Add / remove';height.placeholder='Add / remove';
+    width.placeholder='Add / remove';height.placeholder='Add / remove';ratio.disabled=false;
   }else{
     width.value=String(doc.width);height.value=String(doc.height);width.min='1';height.min='1';
-    width.placeholder='Width';height.placeholder='Height';
+    width.placeholder='Width';height.placeholder='Height';ratio.disabled=false;
   }
+  updateCanvasSizePreview();
 }
 function setCanvasSizeAnchor(anchor){
   if(!canvasAnchorOffsets[anchor])return;
@@ -3888,35 +3940,70 @@ function setCanvasSizeAnchor(anchor){
     const active=button.dataset.canvasAnchor===anchor;
     button.classList.toggle('selected',active);button.setAttribute('aria-pressed',active?'true':'false');
   });
-  $('#canvasAnchorLabel').textContent=anchor.replace(/-/g,' ')+' anchor';
+  $('#canvasAnchorSelect').value=anchor;$('#canvasAnchorLabel').textContent=anchor.replace(/-/g,' ')+' anchor';
 }
 function openCanvasSize(){
   if(!doc)return;
-  setCanvasSizeMode('absolute');setCanvasSizeAnchor('top-left');
-  $('#canvasSizeKeepRatio').checked=false;$('#canvasSizeFill').value='document';
+  doc.resolution=Math.max(1,Number(doc.resolution)||72);canvasSizeResolutionPpi=doc.resolution;
   $('#canvasSizeCurrent').textContent=doc.width+' × '+doc.height+' px';
-  $('#canvasSizeModal').hidden=false;
+  $('#canvasSizeFill').value='document';$('#canvasSizeKeepRatio').checked=false;$('#canvasSizeKeepRatio').disabled=false;
+  $('#canvasResolutionUnit').value='inch';syncCanvasResolutionField();$('#canvasPrintUnit').value='inch';
+  setCanvasSizeMode('absolute');setCanvasSizeAnchor('top-left');$('#canvasSizeModal').hidden=false;
 }
 $('[data-canvas-size-mode]').forEach(button=>button.addEventListener('click',()=>setCanvasSizeMode(button.dataset.canvasSizeMode)));
 $('#canvasAnchorGrid').addEventListener('click',event=>{
-  const button=event.target.closest('[data-canvas-anchor]');
-  if(button)setCanvasSizeAnchor(button.dataset.canvasAnchor);
+  const button=event.target.closest('[data-canvas-anchor]');if(button)setCanvasSizeAnchor(button.dataset.canvasAnchor);
 });
-(function(){
-  const width=$('#canvasSizeWidth'),height=$('#canvasSizeHeight');
-  width.addEventListener('input',function(){
-    if($('#canvasSizeKeepRatio').checked)height.value=String(Math.round(Number(this.value)/(doc.width/Math.max(1,doc.height))));
-  });
-  height.addEventListener('input',function(){
-    if($('#canvasSizeKeepRatio').checked)width.value=String(Math.round(Number(this.value)*(doc.width/Math.max(1,doc.height))));
-  });
-})();
+$('#canvasAnchorSelect').addEventListener('change',event=>setCanvasSizeAnchor(event.target.value));
+$('#canvasSizePercentage').addEventListener('input',updateCanvasSizePreview);
+$('#canvasSizeWidth').addEventListener('input',function(){
+  if(canvasSizeMode==='percentage')return;
+  if($('#canvasSizeKeepRatio').checked&&doc)$('#canvasSizeHeight').value=String(Math.round(Number(this.value)/(doc.width/Math.max(1,doc.height))));
+  updateCanvasSizePreview();
+});
+$('#canvasSizeHeight').addEventListener('input',function(){
+  if(canvasSizeMode==='percentage')return;
+  if($('#canvasSizeKeepRatio').checked&&doc)$('#canvasSizeWidth').value=String(Math.round(Number(this.value)*(doc.width/Math.max(1,doc.height))));
+  updateCanvasSizePreview();
+});
+$('#canvasSizeKeepRatio').addEventListener('change',updateCanvasSizePreview);
+$('#canvasResolutionUnit').addEventListener('change',function(){
+  canvasSizeResolutionPpi=getCanvasResolutionPpi();syncCanvasResolutionField();updateCanvasSizePreview();
+});
+$('#canvasSizeResolution').addEventListener('input',function(){
+  const candidate=getCanvasResolutionPpi();if(Number.isFinite(candidate)&&candidate>0)canvasSizeResolutionPpi=candidate;
+  updateCanvasSizePreview();
+});
+$('#canvasPrintUnit').addEventListener('change',updateCanvasSizePreview);
+function updateCanvasPixelsFromPrint(changed){
+  if(!doc||canvasSizeMode!=='absolute')return;
+  const ppi=getCanvasResolutionPpi(),factor=canvasPrintFactor($('#canvasPrintUnit').value);
+  const physical=Number((changed==='width'?$('#canvasPrintWidth'):$('#canvasPrintHeight')).value);
+  if(!Number.isFinite(physical)||physical<=0)return;
+  const pixels=Math.round((physical/factor)*ppi);
+  if(changed==='width'){
+    $('#canvasSizeWidth').value=String(pixels);
+    if($('#canvasSizeKeepRatio').checked)$('#canvasSizeHeight').value=String(Math.round(pixels/(doc.width/Math.max(1,doc.height))));
+  }else{
+    $('#canvasSizeHeight').value=String(pixels);
+    if($('#canvasSizeKeepRatio').checked)$('#canvasSizeWidth').value=String(Math.round(pixels*(doc.width/Math.max(1,doc.height))));
+  }
+  updateCanvasSizePreview();
+}
+$('#canvasPrintWidth').addEventListener('input',()=>updateCanvasPixelsFromPrint('width'));
+$('#canvasPrintHeight').addEventListener('input',()=>updateCanvasPixelsFromPrint('height'));
 $('#applyCanvasSize').addEventListener('click',function(){
   if(!doc)return;
   const oldWidth=doc.width,oldHeight=doc.height;
   let nextWidth=Number($('#canvasSizeWidth').value),nextHeight=Number($('#canvasSizeHeight').value);
+  if(canvasSizeMode==='percentage'){
+    const percent=Number($('#canvasSizePercentage').value);
+    if(!Number.isFinite(percent)||percent<1||percent>1000){say('Enter a percentage between 1 and 1000.');return;}
+    nextWidth=Math.round(oldWidth*percent/100);nextHeight=Math.round(oldHeight*percent/100);
+  }else if(canvasSizeMode==='relative'){nextWidth=oldWidth+nextWidth;nextHeight=oldHeight+nextHeight;}
+  const nextResolution=getCanvasResolutionPpi();
+  if(!Number.isFinite(nextResolution)||nextResolution<1||nextResolution>12000){say('Resolution must be between 1 and 12000 pixels per inch.');return;}
   if(!Number.isFinite(nextWidth)||!Number.isFinite(nextHeight)){say('Enter valid canvas dimensions.');return;}
-  if(canvasSizeMode==='relative'){nextWidth=oldWidth+nextWidth;nextHeight=oldHeight+nextHeight;}
   nextWidth=Math.round(nextWidth);nextHeight=Math.round(nextHeight);
   if(nextWidth<1||nextHeight<1||nextWidth>6000||nextHeight>6000||nextWidth*nextHeight>24000000){
     say('Canvas size must be between 1 and 6000 pixels per side and no more than 24 megapixels.');return;
@@ -3932,19 +4019,12 @@ $('#applyCanvasSize').addEventListener('click',function(){
     if(layer.type==='paint'){
       if(layer.baseRect){layer.baseRect.x=(layer.baseRect.x||0)+dx;layer.baseRect.y=(layer.baseRect.y||0)+dy;}
       (layer.strokes||[]).forEach(stroke=>(stroke.points||[]).forEach(point=>{point.x+=dx;point.y+=dy;}));
-      layer.paintWidth=nextWidth;layer.paintHeight=nextHeight;
-      layer.x=0;layer.y=0;layer.w=nextWidth;layer.h=nextHeight;
-      return;
+      layer.paintWidth=nextWidth;layer.paintHeight=nextHeight;layer.x=0;layer.y=0;layer.w=nextWidth;layer.h=nextHeight;return;
     }
-    if(layer.type==='path'){
-      (layer.points||[]).forEach(point=>{point.x+=dx;point.y+=dy;});
-      return;
-    }
+    if(layer.type==='path'){(layer.points||[]).forEach(point=>{point.x+=dx;point.y+=dy;});return;}
     if(isCanvasBackground&&extension!=='transparent'){
       layer.x=0;layer.y=0;layer.w=nextWidth;layer.h=nextHeight;
-      if(extension==='white')layer.fill='#ffffff';
-      if(extension==='primary')layer.fill=activeColor;
-      return;
+      if(extension==='white')layer.fill='#ffffff';if(extension==='primary')layer.fill=activeColor;return;
     }
     layer.x=(layer.x||0)+dx;layer.y=(layer.y||0)+dy;
   });
@@ -3952,11 +4032,28 @@ $('#applyCanvasSize').addEventListener('click',function(){
     const fill=extension==='white'?'#ffffff':extension==='primary'?activeColor:'#ffffff';
     doc.layers.unshift(makeLayer('rect',{name:'Canvas background',x:0,y:0,w:nextWidth,h:nextHeight,fill,locked:true}));
   }
-  doc.width=nextWidth;doc.height=nextHeight;
-  $('#canvasSizeModal').hidden=true;
-  drawAll();renderPageTabs();scheduleSave();
-  say('Canvas size changed to '+nextWidth+' × '+nextHeight+' px. Artwork was not stretched.');
+  doc.width=nextWidth;doc.height=nextHeight;doc.resolution=nextResolution;
+  $('#canvasSizeModal').hidden=true;drawAll();renderPageTabs();scheduleSave();
+  say('Canvas size changed to '+nextWidth+' × '+nextHeight+' px at '+canvasFormatNumber(nextResolution,2)+' ppi. Artwork was not stretched.');
 });
+let canvasDisplayUnit='px';
+function formatCanvasDisplayUnit(pixels){
+  const ppi=Math.max(1,Number(doc&&doc.resolution)||72),unit=canvasDisplayUnit;
+  if(unit==='px')return canvasFormatNumber(pixels,0)+' px';
+  const inches=pixels/ppi,value=unit==='cm'?inches*2.54:unit==='mm'?inches*25.4:inches;
+  return canvasFormatNumber(value,2)+' '+unit;
+}
+function updateCanvasUnitReadout(){
+  if(!doc||!$('#documentDimensions'))return;
+  $('#documentDimensions').textContent=formatCanvasDisplayUnit(doc.width)+' × '+formatCanvasDisplayUnit(doc.height);
+}
+const updateMetaBeforeCanvasUnits=updateMeta;
+updateMeta=function(){updateMetaBeforeCanvasUnits();updateCanvasUnitReadout();};
+$('#canvasUnitSelect').addEventListener('change',function(){
+  canvasDisplayUnit=this.value;updateCanvasUnitReadout();
+  say('Canvas units set to '+({px:'pixels',in:'inches',cm:'centimetres',mm:'millimetres'}[canvasDisplayUnit]||'pixels')+'.');
+});
+updateCanvasUnitReadout();
 
 /* Recreate the supplied tool-palette reference with separate editable Artora layers. */
 const artoraToolPosterItems=[

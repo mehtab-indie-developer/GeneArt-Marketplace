@@ -21,7 +21,7 @@
   ],
   "icons": [
     {
-      "src": "../assets/features/cards/artora.svg",
+      "src": "../assets/features/cards/artora.svg?v=20261212-neon-brand-05",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

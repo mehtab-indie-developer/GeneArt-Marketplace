@@ -7,13 +7,13 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
 <title>Artora Studio — GeneArt</title>
-<link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-rounded-glass-03" type="image/svg+xml">
+<link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" type="image/svg+xml">
 <link rel="stylesheet" href="artora.css?v=20261212-light-viewport-04">
 </head>
 <body>
 <div class="app-shell">
 <header class="topbar">
-  <a class="brand" href="../index.html" title="Back to GeneArt"><img src="../assets/features/cards/artora.svg?v=20261212-rounded-glass-03" alt=""><span>ARTORA<small>BY GENEART</small></span></a>
+  <a class="brand" href="../index.html" title="Back to GeneArt"><img src="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" alt=""><span>ARTORA<small>BY GENEART</small></span></a>
   <div class="mode-switch" role="group" aria-label="Workspace">
     <button class="mode-button active" data-mode="image" type="button"><span class="mode-dot"></span>Image</button>
     <button class="mode-button" data-mode="ui" type="button"><span class="mode-dot"></span>UI Design</button>
@@ -64,7 +64,23 @@
 
     <div class="toolbox-divider colour-tools-divider"></div>
     <section class="right-colour-dock" aria-label="Colour selector">
-      <div class="right-dock-section-heading"><strong>Advanced Colour Selector</strong><span>FOREGROUND / BACKGROUND</span></div>
+      <div class="right-dock-section-heading"><strong>Colours</strong><span>PRIMARY / SECONDARY</span></div>
+      <div class="classic-colour-controls">
+        <label for="wheelColorTarget">Edit</label>
+        <select id="wheelColorTarget" aria-label="Choose which colour to edit">
+          <option value="primary">Primary colour</option>
+          <option value="secondary">Secondary colour</option>
+        </select>
+        <div class="classic-colour-utility-row">
+          <button type="button" id="swapClassicColors" title="Swap primary and secondary colours (X)">Swap</button>
+          <button type="button" id="resetClassicColors" title="Reset to black and white (D)">Default</button>
+        </div>
+      </div>
+      <div class="classic-hex-row">
+        <label for="classicHexInput">HEX</label>
+        <input id="classicHexInput" type="text" value="#236fce" maxlength="7" spellcheck="false" aria-label="Hex colour value">
+        <button type="button" id="applyClassicHex">Apply</button>
+      </div>
       <section class="color-wheel-dock" aria-label="Colour wheel">
       <div class="color-wheel-heading"><strong>Colours</strong><span>Primary / Secondary</span></div>
       <div class="color-wheel-stage">
@@ -294,7 +310,7 @@
   <section class="background-modal background-studio" role="dialog" aria-modal="true" aria-labelledby="backgroundTitle">
     <header class="bg-studio-header">
       <div class="bg-studio-brand">
-        <img class="bg-brand-mark-image" src="../assets/features/cards/artora.svg?v=20261212-rounded-glass-03" alt="" aria-hidden="true">
+        <img class="bg-brand-mark-image" src="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" alt="" aria-hidden="true">
         <div><strong>ARTORA</strong><small>AI IMAGE LAB</small></div>
       </div>
       <div class="bg-studio-title">

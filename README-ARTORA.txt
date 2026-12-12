@@ -1,39 +1,38 @@
 ARTORA SOURCE PACKAGE
 =====================
 
-A source download for the Artora image and creator-design workspace.
+This package mirrors the current Artora editor in GeneArt-Marketplace main.
 
 CONTENTS
 - artora/index.html — editor interface
-- artora/artora.css — editor styling
-- artora/artora.js — editor interaction and tools
-- artora/artora-ai.js — in-browser background-removal pipeline
-- artora/templates/ — original starter SVG designs
-- assets/features/ — Artora artwork and preview images
+- artora/artora.css — editor styling and responsive workspace
+- artora/artora.js — canvas engine, tools, menus, layers, history, templates and export
+- artora/artora-ai.js — optional browser-based AI background removal
+- artora/welcome.html and welcome.css — startup screen with an immediate Open editor now action and timed fallback
+- artora/sw.js and manifest.webmanifest — installable/offline app shell
+- artora/templates/ — original editable starter SVG designs
+- artora/assets/artora-showcase.webp — Artora welcome artwork
+- assets/features/cards/artora.svg — approved Artora rounded-square app logo
 
 RUN LOCALLY
-1. Extract this ZIP.
+1. Extract the ZIP.
 2. Open a terminal in the extracted folder. It contains the artora/ and assets/ folders.
 3. Run: python -m http.server 8000
 4. Open: http://localhost:8000/artora/index.html
 
-The editor should be served over HTTP rather than opened as a file:// URL.
-AI background removal requires an internet connection the first time so the browser can download the Transformers.js runtime and model files.
+Serve the editor over HTTP/HTTPS rather than opening it as file://.
+AI background removal loads its runtime and model files from their configured online sources on first use. Other browser-based editing tools run locally.
 This is a web application source package, not a native Windows or macOS installer.
 
+EDITOR FUNCTIONS
+- Image, UI Design and YouTube workspaces
+- Move/select, rectangle and ellipse selection, lasso, brush, eraser, pencil, text, shapes, crop, image insert, background remover, line, ellipse, gradient, magic wand, fill, colour picker, clone stamp, recolour and zoom
+- Editable layers, properties, history, undo/redo, pages and local autosave
+- Starter templates, UI components, Signature Studio and Tick & Badge Library
+- PNG, JPEG and WebP image export
+- Artora JSON project save and reopen
+- Canvas resize, print resolution and measurement units
+- Background remover with transparent PNG and composite exports
+- Offline editor shell after the first successful online visit; AI model downloads may still require a connection
 
-BACKGROUND REMOVER STUDIO
-- Full-screen three-column workspace with source and cutout comparison.
-- Subject refinement: edge softness, expand/contract, edge contrast.
-- Manual Erase and Restore brush with brush size, undo and reset.
-- Background preview choices: transparent checker, dark, light, green, solid colour or custom image.
-- Exports: transparent PNG, composited PNG and JPEG, plus Edit in Artora.
-
-
-OFFLINE / INSTALLABLE APP
-- Open Artora once while connected to the internet using its HTTPS address.
-- The welcome screen installs the Artora service worker and caches the editor shell, splash painting, logo and starter templates.
-- In Chrome or Edge, use Install Artora on the welcome screen when the browser offers it, or use the browser menu > Install this site as an app.
-- After a successful first cache, the editor and local editing tools can reopen without an internet connection.
-- AI background removal downloads its runtime and model separately and may still need internet access. Quick Local Cutout remains available offline for plain-colour backgrounds.
-- This ZIP is source code, not a native Windows installer. Serve the Artora folder over localhost; service workers cannot run from file:// URLs.
+The Artora editor and downloadable source package are synchronized from the main branch.
