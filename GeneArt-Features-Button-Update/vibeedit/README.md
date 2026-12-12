@@ -83,3 +83,13 @@ The editing workspace uses a compact header, left tool rail and thumbnail media 
 Template cards open an adjustment step for format, title, subtitle, accent colour, scene length and transition. Applying a template generates three editable visual scene assets, three editable title/caption layers and transition settings. Text layers can be selected by clicking in the monitor and edited by double-clicking the title. Video/image layers can be selected and repositioned directly in the monitor.
 
 The timeline supports selecting, moving, trimming, splitting and duplicating clips. Incoming visual clips support cross dissolve, wipe, zoom and horizontal slide transitions. Visual clip filters include FT1–FT69 plus individual adjustment controls. The export dock synchronises format, resolution, frame-rate and quality with the browser MediaRecorder export pipeline.
+
+
+## VibeEdit creator FX update
+
+- Between adjacent Video/Overlay clips, use the purple `+` to insert an adjustable overlap transition. The incoming clip is shortened/overlapped and its transition type and duration remain editable.
+- Creator sticker library: 132 free entries in YouTube, Creator, Gaming, Social, Emoji, Shapes and Effects categories, plus importing PNG, WebP, JPEG and SVG sticker artwork.
+- Particle FX track: 63 animated particle presets. Each particle clip exposes editable preset, count, speed, size, spread, opacity, colour, direction, blend mode, glow and wind controls.
+- Text inspector is split into Text, Style, Animation and Settings tabs, with eight entry animation presets and easing controls.
+- Quick adjustment dock includes exposure, contrast, saturation, warmth, fade, vignette, shadows and highlights sliders.
+- The uploaded editor screenshot is the app's launch splash; clicking it reveals the existing intro page.
