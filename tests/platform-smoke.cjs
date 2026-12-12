@@ -121,14 +121,35 @@ const BASE = 'http://127.0.0.1:8787';
         gridColumns: getComputedStyle(toolbox).gridTemplateColumns,
         colorWheelInsideTools: !!toolbox.querySelector('.right-colour-dock'),
         historyVisible: !document.querySelector('#historyPanel').hidden,
-        layersVisible: !document.querySelector('#layersPanel').hidden
+        layersVisible: !document.querySelector('#layersPanel').hidden,
+        inspectorTabs: getComputedStyle(document.querySelector('.inspector-tabs')).display,
+        duplicateToolOptions: getComputedStyle(document.querySelector('.right-tool-options-dock')).display,
+        colourControls: !!document.querySelector('#wheelColorTarget') && !!document.querySelector('#classicHexInput')
       };
     });
     assert.equal(workspaceLayout.columns, 3, 'Artora must show the left tools dock, central canvas and right dock');
     assert(workspaceLayout.toolWidth >= 100 && workspaceLayout.toolWidth <= 120, 'Artora two-column tool palette has an unexpected width');
-    assert(workspaceLayout.gridColumns.includes('39px'), 'Artora tools are not arranged in two compact icon columns');
+    assert(workspaceLayout.gridColumns.includes('42px'), 'Artora tools are not arranged in two compact icon columns');
     assert(workspaceLayout.colorWheelInsideTools, 'Colours panel is not docked below the tool palette');
     assert(workspaceLayout.historyVisible && workspaceLayout.layersVisible, 'History and Layers must be visible together in the right dock');
+    assert.equal(workspaceLayout.inspectorTabs, 'none', 'Inspector tabs should not clutter the classic right dock');
+    assert.equal(workspaceLayout.duplicateToolOptions, 'none', 'The top contextual options bar should be the only tool-options area');
+    assert(workspaceLayout.colourControls, 'Primary/secondary and HEX colour controls are missing');
+
+    // The left colour panel edits primary and secondary colours independently.
+    const initialPrimary = await page.locator('#activeColor').inputValue();
+    await page.locator('#wheelColorTarget').selectOption('secondary');
+    await page.locator('#classicHexInput').fill('#8844cc');
+    await page.locator('#applyClassicHex').click();
+    assert.equal(await page.locator('#secondaryColor').inputValue(), '#8844cc', 'HEX Apply did not update the secondary colour');
+    assert.equal(await page.locator('#activeColor').inputValue(), initialPrimary, 'Editing secondary colour changed primary colour');
+    await page.locator('#swapClassicColors').click();
+    assert.equal(await page.locator('#activeColor').inputValue(), '#8844cc', 'Swap did not move secondary colour into primary');
+    assert.equal(await page.locator('#secondaryColor').inputValue(), initialPrimary, 'Swap did not move primary colour into secondary');
+    await page.locator('#resetClassicColors').click();
+    assert.equal(await page.locator('#activeColor').inputValue(), '#000000', 'Default colours did not reset primary to black');
+    assert.equal(await page.locator('#secondaryColor').inputValue(), '#ffffff', 'Default colours did not reset secondary to white');
+
     const viewportTone = await page.locator('#canvasStage').evaluate(el => getComputedStyle(el).backgroundColor);
     assert(!/^(rgb\(\s*[0-8]?\d\s*,\s*[0-8]?\d\s*,\s*[0-8]?\d\s*\))$/.test(viewportTone),
       'The central canvas viewport is still using a dark background: ' + viewportTone);
@@ -163,10 +184,12 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#layersPanel').waitFor({ state: 'visible' });
     assert(!(await page.locator('#historyPanel').evaluate(el => el.hidden)), 'History dock is not visible by default');
     assert(!(await page.locator('#layersPanel').evaluate(el => el.hidden)), 'Layers dock is not visible by default');
-    await page.locator('.inspector-tab[data-inspector="properties"]').click();
+    await page.locator('.studio-menu-buttons [data-menu="window"]').click();
+    await page.locator('#menuCommandPanel [data-command="properties-panel"]').click();
     assert(!(await page.locator('#propertiesPanel').evaluate(el => el.hidden)), 'Properties did not replace the upper dock');
     assert(!(await page.locator('#layersPanel').evaluate(el => el.hidden)), 'Layers disappeared when Properties opened');
-    await page.locator('.inspector-tab[data-inspector="history"]').click();
+    await page.locator('.studio-menu-buttons [data-menu="window"]').click();
+    await page.locator('#menuCommandPanel [data-command="history-panel"]').click();
     assert(!(await page.locator('#historyPanel').evaluate(el => el.hidden)), 'History did not return to the upper dock');
 
     // Return to Brush after cycling through the complete tool strip.
@@ -303,13 +326,30 @@ const BASE = 'http://127.0.0.1:8787';
       return Array.from(board.getContext('2d').getImageData(32, 24, 1, 1).data);
     });
     assert(importedPixel[0] > 180 && importedPixel[1] < 100 && importedPixel[2] < 100, 'Imported image pixels were not rendered');
+
+    const originalLayerCount = Number(await page.locator('#layerCount').innerText());
+    await page.locator('#addEmptyLayer').click();
+    await page.waitForFunction(before => Number(document.querySelector('#layerCount').textContent) === before + 1, originalLayerCount);
+    const selectedLayerLock = page.locator('#layersPanel .layer-item.selected [data-lock]');
+    await selectedLayerLock.click();
+    assert.equal(await selectedLayerLock.getAttribute('aria-pressed'), 'true', 'Layer row did not lock the selected layer');
+    await selectedLayerLock.click();
+    assert.equal(await selectedLayerLock.getAttribute('aria-pressed'), 'false', 'Layer row did not unlock the selected layer');
+    const countBeforeMerge = Number(await page.locator('#layerCount').innerText());
+    await page.locator('.studio-menu-buttons [data-menu="layers"]').click();
+    await page.locator('#menuCommandPanel [data-command="merge-down"]').click();
+    await page.waitForFunction(before => Number(document.querySelector('#layerCount').textContent) === before - 1, countBeforeMerge, { timeout: 15000 });
+    assert.equal(Number(await page.locator('#layerCount').innerText()), countBeforeMerge - 1,
+      'Merge Down did not combine the selected layer with the one below it');
+
     await page.locator('.studio-menu-buttons [data-menu="adjustments"]').click();
     await page.locator('#menuCommandPanel [data-command="invert"]').click();
     await page.waitForFunction(() => {
       const p = document.querySelector('#artboard').getContext('2d').getImageData(32, 24, 1, 1).data;
       return p[0] < 80 && p[1] > 150 && p[2] > 150;
     }, { timeout: 10000 });
-    await page.locator('.inspector-tab[data-inspector="history"]').click();
+    await page.locator('.studio-menu-buttons [data-menu="window"]').click();
+    await page.locator('#menuCommandPanel [data-command="history-panel"]').click();
     await page.waitForFunction(() => document.querySelector('#historyPanel').innerText.includes('Invert Colors'));
     const invertedPixel = await page.locator('#artboard').evaluate(el => Array.from(el.getContext('2d').getImageData(32, 24, 1, 1).data));
     assert(invertedPixel[0] < 80 && invertedPixel[1] > 150 && invertedPixel[2] > 150,
