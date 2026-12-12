@@ -2341,6 +2341,14 @@ function audioHomeFeaturePicks(items) {
   return result;
 }
 
+function vfxCardPreviewMarkup(asset) {
+  const scene = String(asset && asset.vfxScene || 'particles').toLowerCase();
+  return '<div class="ga-vfx-card-art" data-vfx-card-scene="' + escapeHTML(scene) + '" aria-hidden="true">' +
+    '<span class="ga-vfx-card-halo"></span><span class="ga-vfx-card-ring"></span>' +
+    '<span class="ga-vfx-card-core"></span><span class="ga-vfx-card-streak"></span>' +
+    '<span class="ga-vfx-card-sparks"></span><span class="ga-vfx-card-orbit"></span></div>';
+}
+
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const isAudioAsset = asset.category === 'Audio';
