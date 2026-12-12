@@ -107,44 +107,24 @@ const BASE = 'http://127.0.0.1:8787';
     const featureCopy = await page.locator('#modalContent').innerText();
     const retiredToolLabel = String.fromCharCode(65, 110, 105, 109, 97, 116, 111);
     assert(!featureCopy.toLowerCase().includes(retiredToolLabel.toLowerCase()), 'A retired tool label is still visible in GeneArt features');
-    const splashStartedAt = Date.now();
+    const launchHref = await launch.getAttribute('href');
+    assert.equal(launchHref, '/artora/?launch=1',
+      'Artora Open Editor must use the direct editor route: ' + launchHref);
+    const editorLaunchStartedAt = Date.now();
     await launch.click();
-    await page.waitForURL(url => url.pathname.endsWith('/artora/welcome.html') || url.pathname.endsWith('/artora/welcome'),
-      { timeout: 15000 });
-    await page.locator('#artoraSplash').waitFor({ state: 'visible' });
-    assert.match(await page.locator('.splash-message h1').innerText(), /Loading Artora/i,
-      'Artora did not open with a loading splash screen');
-    assert.match(await page.locator('.splash-legal-row').innerText(), /Made by GeneArt/i,
-      'Artora splash is missing the Made by GeneArt credit');
-    assert.match(await page.locator('.splash-legal-row').innerText(), /© 2026 GeneArt\. All rights reserved\./i,
-      'Artora splash is missing the copyright notice');
-    assert(await page.locator('#installArtora').isVisible(),
-      'Artora splash is missing its Install Artora control');
-    assert.equal(await page.locator('#loadingCountdown').innerText(), '5',
-      'The startup splash did not begin with a five-second countdown');
-    const splashLogo = await page.locator('.splash-logo').evaluate(async img => {
-      await img.decode();
-      return { width: img.naturalWidth, height: img.naturalHeight };
-    });
-    assert(splashLogo.width > 100 && splashLogo.height > 100, 'The Artora logo did not load on the startup splash');
-    const showcaseImage = await page.locator('#splashArtwork').evaluate(async img => {
-      await img.decode();
-      return { width: img.naturalWidth, height: img.naturalHeight };
-    });
-    assert.equal(showcaseImage.width, 448, 'The Artora splash painting did not load at the expected image size');
-    assert(showcaseImage.height >= 290, 'The Artora splash painting has an invalid height');
     await page.waitForURL(url =>
-      url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html'),
-      { timeout: 10000 });
-    const splashDuration = Date.now() - splashStartedAt;
-    assert(splashDuration >= 4500 && splashDuration < 8500,
-      'Artora did not automatically open the editor after five seconds: ' + splashDuration + 'ms');
+      (url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html')) &&
+      url.searchParams.get('launch') === '1',
+      { timeout: 15000 });
+    assert.equal(await page.locator('#artoraSplash').count(), 0,
+      'Open Editor unexpectedly routed through the splash page');
+    const editorLaunchDuration = Date.now() - editorLaunchStartedAt;
+    assert(editorLaunchDuration < 10000,
+      'Artora editor did not open directly and promptly: ' + editorLaunchDuration + 'ms');
     const startScreenState = await page.locator('#startScreen').evaluate(el => ({
       hidden: el.hidden,
       display: getComputedStyle(el).display,
       search: location.search,
-      sessionFlag: (() => { try { return sessionStorage.getItem('artoraLaunchAfterSplash'); } catch (_) { return 'unavailable'; } })(),
-      localFlag: (() => { try { return localStorage.getItem('artoraLaunchAfterSplash'); } catch (_) { return 'unavailable'; } })(),
       commandAuditReady: !!window.ARTORA_COMMAND_AUDIT
     }));
     startScreenState.runtimeErrors = errors.slice(0, 12);
