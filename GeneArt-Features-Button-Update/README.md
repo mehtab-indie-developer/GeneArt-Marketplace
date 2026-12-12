@@ -124,8 +124,9 @@ The repository keeps the deployable website inside `GeneArt-Features-Button-Upda
 
 ## GTV — GeneArt Video Theatre
 
-- GTV is a golden-and-white video discovery demo. Creators submit public YouTube links; they do not upload video files to GeneArt.
-- The front end recognises YouTube watch, youtu.be, Shorts and embed URLs, builds a YouTube thumbnail preview, and plays selected videos through YouTube's privacy-enhanced embedded player.
-- New demo submissions are marked pending review and saved in the current browser's local storage. They do not appear in the discovery feed automatically.
-- The page includes real YouTube demonstration entries, search, category filters, a video player dialog, and a local submission-history panel.
-- **Production work still required:** shared database/API, authenticated creator identities, server-side moderation tools, persistent cross-device submission records, and an approval pipeline before creator submissions can be published publicly.
+- GTV's current stage is the main home-page shell, styled in white and gold with a YouTube-inspired layout.
+- The GTV feature tile reuses the existing GTV logo and opens `gtv/index.html`.
+- The top bar contains the GTV brand, search field and a single **Submit video** button.
+- A collapsible left navigation shows Home, Shorts, Create (+), Subscriptions and My profile. These are visual navigation placeholders; their behaviours will be implemented after the product requirements are supplied.
+- The home feed and GeneArt feature preview intentionally contain no sample videos, thumbnails or placeholder video cards.
+- The Submit video control currently displays a "coming in the next stage" notice. The actual submission form, data storage, creator profiles, moderation and public video feed are future work.
