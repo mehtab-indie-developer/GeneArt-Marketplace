@@ -98,6 +98,17 @@ const GLTF_BIN = (() => {
       if (['library', 'guide', 'project'].includes(route)) {
         const navBottom = await page.locator('.studio-nav').evaluate(el => el.getBoundingClientRect().bottom);
         const headingTop = await page.locator('[data-extra-page="' + route + '"] .extra-heading').evaluate(el => el.getBoundingClientRect().top);
+        const flowDebug = await page.evaluate(() => {
+          const get = selector => {
+            const el = document.querySelector(selector);
+            if (!el) return null;
+            const rect = el.getBoundingClientRect();
+            const css = getComputedStyle(el);
+            return { top: rect.top, bottom: rect.bottom, height: rect.height, display: css.display, position: css.position, minHeight: css.minHeight, marginTop: css.marginTop, paddingTop: css.paddingTop, hidden: el.hidden };
+          };
+          return { scrollY: window.scrollY, nav: get('.studio-nav'), layout: get('.layout'), workspace: get('main.workspace'), home: get('#studioHome'), page: get('[data-extra-page="' + document.querySelector('.studio-nav .nav.active')?.dataset.page + '"]'), heading: get('[data-extra-page="' + document.querySelector('.studio-nav .nav.active')?.dataset.page + '"] .extra-heading') };
+        });
+        console.log('SECONDARY PAGE FLOW ' + route + ' ' + JSON.stringify(flowDebug));
         assert(headingTop >= navBottom && headingTop - navBottom <= 22, 'Excess blank space above ' + route + ' page: ' + (headingTop - navBottom) + 'px');
       }
     }
