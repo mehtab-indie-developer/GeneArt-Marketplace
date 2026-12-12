@@ -1,30 +1,135 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
-const layout=$('#gtvLayout');
-const toggle=$('#gtvMenuToggle');
 const toast=$('#gtvToast');
-let toastTimer=0;
-function showNotice(message){
- toast.textContent=message;
- toast.classList.add('visible');
- window.clearTimeout(toastTimer);
- toastTimer=window.setTimeout(()=>toast.classList.remove('visible'),2300);
+const modal=$('#gtvAccountModal');
+const storeKey='gtv_creator_profiles_v1';
+const social={
+ youtube:{name:'YouTube',icon:'▶'},instagram:{name:'Instagram',icon:'◎'},facebook:{name:'Facebook',icon:'f'},x:{name:'X',icon:'𝕏'},
+ tiktok:{name:'TikTok',icon:'♪'},twitch:{name:'Twitch',icon:'▣'},discord:{name:'Discord',icon:'◉'},website:{name:'Website',icon:'◎'}
+};
+let timer=0,latestCode='';
+function notice(message){
+ toast.textContent=message;toast.classList.add('visible');
+ clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('visible'),2500);
 }
+function readProfiles(){
+ try{const value=JSON.parse(localStorage.getItem(storeKey)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}
+ catch(_){return {};}
+}
+function writeProfiles(value){
+ try{localStorage.setItem(storeKey,JSON.stringify(value));return true;}catch(_){return false;}
+}
+function newCode(profiles){
+ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ for(let run=0;run<12;run++){
+  const bytes=new Uint8Array(16);
+  if(crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);
+  else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+  let raw='';for(const byte of bytes)raw+=alphabet[byte%alphabet.length];
+  const code='GTV-'+raw.slice(0,4)+'-'+raw.slice(4,8)+'-'+raw.slice(8,12)+'-'+raw.slice(12,16);
+  if(!profiles[code])return code;
+ }
+ throw new Error('Could not create a G-Code. Please try again.');
+}
+function openView(which){
+ modal.hidden=false;
+ $('#gtvRegistrationView').hidden=which!=='register';
+ $('#gtvRegistrationSuccess').hidden=which!=='success';
+ $('#gtvProfileView').hidden=which!=='profile';
+ document.body.classList.add('gtv-modal-open');
+}
+function closeView(){modal.hidden=true;document.body.classList.remove('gtv-modal-open');}
+function resetForm(){
+ $('#gtvRegistrationForm').reset();
+ $('#gtvSocialLinks').replaceChildren();
+ $('#gtvSocialCount').textContent='0 of 4 selected';
+ $('#gtvFormError').hidden=true;
+ latestCode='';
+}
+function validUrl(value){
+ try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:')?u.href:null;}catch(_){return null;}
+}
+function chosenPlatforms(){return Array.from(document.querySelectorAll('input[name="socialPlatform"]:checked'));}
+function updateSocialFields(){
+ const boxes=chosenPlatforms();
+ if(boxes.length>4){boxes[boxes.length-1].checked=false;notice('Select up to four social platforms only.');}
+ const chosen=chosenPlatforms(),host=$('#gtvSocialLinks');host.replaceChildren();
+ chosen.forEach(box=>{
+  const key=box.value,row=document.createElement('label');row.className='gtv-social-link-row';
+  const title=document.createElement('span');title.textContent=social[key].name;
+  const input=document.createElement('input');input.type='url';input.name='url_'+key;input.required=true;input.placeholder='https://…';input.maxLength=500;
+  input.setAttribute('aria-label',social[key].name+' profile URL');
+  row.append(title,input);host.append(row);
+ });
+ $('#gtvSocialCount').textContent=chosen.length+' of 4 selected';
+}
+function formError(message){const p=$('#gtvFormError');p.textContent=message;p.hidden=!message;}
+function showProfile(rawCode){
+ const code=String(rawCode||'').trim().toUpperCase(),profile=readProfiles()[code];
+ if(!profile){notice('No profile found for that G-Code in this browser.');return;}
+ $('#gtvProfileName').textContent=profile.name||'GTV creator';
+ $('#gtvProfileCode').textContent=profile.gCode||code;
+ $('#gtvProfileBio').textContent=profile.bio||'No bio added.';
+ const host=$('#gtvProfileSocials');host.replaceChildren();
+ (profile.socials||[]).forEach(item=>{
+  const spec=social[item.platform],url=validUrl(item.url);if(!spec||!url)return;
+  const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+  link.textContent=spec.icon;link.title=spec.name;link.setAttribute('aria-label',spec.name);host.append(link);
+ });
+ openView('profile');
+}
+function findProfile(){
+ const code=prompt('Enter your G-Code to open your creator profile:');
+ if(code!==null)showProfile(code);
+}
+
+const toggle=$('#gtvMenuToggle'),layout=$('#gtvLayout');
 toggle.addEventListener('click',()=>{
  const collapsed=layout.classList.toggle('is-collapsed');
  toggle.setAttribute('aria-expanded',String(!collapsed));
 });
-$('#gtvSubmitVideo').addEventListener('click',()=>showNotice('Video submission will be added in the next stage.'));
+$('#gtvSubmitVideo').addEventListener('click',()=>notice('Video submission will be added in the next stage.'));
+$('#gtvCreateAccount').addEventListener('click',()=>{resetForm();openView('register');});
+$('#gtvMyProfile').addEventListener('click',findProfile);
+$('#gtvTopProfile').addEventListener('click',findProfile);
 document.querySelectorAll('[data-gtv-placeholder]').forEach(button=>{
  button.addEventListener('click',()=>{
   const label=button.dataset.gtvPlaceholder;
-  if(label!=='Home')showNotice(label+' will be added in the next stage.');
+  if(label!=='Home')notice(label+' will be added in the next stage.');
   document.querySelectorAll('[data-gtv-placeholder]').forEach(item=>item.removeAttribute('aria-current'));
   button.setAttribute('aria-current','page');
  });
 });
+document.querySelectorAll('input[name="socialPlatform"]').forEach(box=>box.addEventListener('change',updateSocialFields));
+$('#gtvRegistrationForm').addEventListener('submit',event=>{
+ event.preventDefault();formError('');
+ const form=event.currentTarget,data=new FormData(form);
+ const name=String(data.get('name')||'').trim(),email=String(data.get('email')||'').trim().toLowerCase(),bio=String(data.get('bio')||'').trim();
+ if(name.length<2){formError('Enter a creator name with at least 2 characters.');return;}
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){formError('Enter a valid email address.');return;}
+ if(!data.get('confirm')){formError('Please confirm the registration details.');return;}
+ const socials=[];
+ for(const box of chosenPlatforms()){
+  const key=box.value,url=validUrl(String(data.get('url_'+key)||'').trim());
+  if(!url){formError('Enter a valid web address for '+social[key].name+'.');return;}
+  socials.push({platform:key,url:url});
+ }
+ const profiles=readProfiles();
+ if(Object.values(profiles).some(p=>String(p.email||'').toLowerCase()===email)){formError('This email is already registered in this browser.');return;}
+ let code;try{code=newCode(profiles);}catch(err){formError(err.message);return;}
+ const record={gCode:code,name:name,email:email,bio:bio,socials:socials,createdAt:new Date().toISOString(),schemaVersion:1};
+ profiles[code]=record;
+ if(!writeProfiles(profiles)){formError('Browser storage is unavailable. Please enable site storage and try again.');return;}
+ latestCode=code;$('#gtvIssuedCode').textContent=code;openView('success');
+});
+$('#gtvCopyCode').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(latestCode);notice('G-Code copied. Keep it safe.');}
+ catch(_){notice('Copy is unavailable. Please copy the code manually.');}
+});
+$('#gtvFinishRegistration').addEventListener('click',()=>{const code=latestCode;closeView();showProfile(code);});
+modal.addEventListener('click',event=>{if(event.target.matches('[data-gtv-close]'))closeView();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)closeView();});
 $('#gtvSearchForm').addEventListener('submit',event=>{
- event.preventDefault();
- showNotice('GTV search will be connected when the video catalogue is added.');
+ event.preventDefault();notice('GTV search will be connected when the video catalogue is added.');
 });
 })();
