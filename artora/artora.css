@@ -4403,3 +4403,23 @@ html,body{
   border-radius:23%!important;object-fit:contain!important;
   filter:drop-shadow(0 2px 7px rgba(92,105,255,.24))!important;
 }
+
+
+/* Remove the dark central viewport surround: light neutral painting surface. */
+.workspace{background:#e8f0f4!important}
+.canvas-stage{
+  background-color:#eaf2f6!important;
+  background-image:
+    radial-gradient(circle,rgba(116,151,170,.17) .7px,transparent .85px),
+    linear-gradient(145deg,#f0f5f8,#e6eef3)!important;
+  background-size:18px 18px,auto!important;
+  background-position:0 0,center!important;
+}
+.canvas-wrap{
+  box-shadow:0 9px 28px rgba(49,76,94,.16),0 0 0 1px rgba(111,143,161,.35)!important;
+}
+.stage-hint{
+  background:rgba(250,253,255,.96)!important;color:#526d7d!important;
+  border:1px solid #c7d8e1!important;
+  box-shadow:0 4px 14px rgba(65,100,120,.08)!important;
+}
