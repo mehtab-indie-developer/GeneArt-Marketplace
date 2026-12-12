@@ -3007,7 +3007,11 @@ function initialize(){
   drawAll();setInspector(doc.mode==='image'?'layers':'assets');
   setTool('select');$('#stageHint').hidden=doc.layers.length>1;
   renderPageTabs();syncStartScreen();
-  const launchRequested=new URLSearchParams(window.location.search).get('launch')==='1';
+  let launchRequested=new URLSearchParams(window.location.search).get('launch')==='1';
+  try {
+    if (window.sessionStorage.getItem('artoraLaunchAfterSplash')==='1') launchRequested=true;
+    window.sessionStorage.removeItem('artoraLaunchAfterSplash');
+  } catch (storageError) { /* Query-based launch still works when session storage is unavailable. */ }
   if(launchRequested){
     hideStartScreen();
     $('#stageHint').hidden=true;
