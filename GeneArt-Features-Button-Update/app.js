@@ -3643,12 +3643,13 @@ function captureGeneArtHomePosition(trigger) {
   const candidate = trigger && typeof trigger.closest === 'function'
     ? trigger.closest('.asset-card-link, .asset-card, [data-open-asset]')
     : null;
-  geneArtHomeScrollAnchor = candidate && !(backdrop && backdrop.contains(candidate))
-    ? candidate
-    : null;
-  geneArtHomeScrollAnchorTop = geneArtHomeScrollAnchor
-    ? geneArtHomeScrollAnchor.getBoundingClientRect().top
-    : 0;
+  if (candidate && !(backdrop && backdrop.contains(candidate))) {
+    geneArtHomeScrollAnchor = candidate;
+    geneArtHomeScrollAnchorTop = candidate.getBoundingClientRect().top;
+  } else if (!geneArtHomeScrollAnchor || !geneArtHomeScrollAnchor.isConnected) {
+    geneArtHomeScrollAnchor = null;
+    geneArtHomeScrollAnchorTop = 0;
+  }
 }
 function openModal(content) {
   const backdrop = $('#modalBackdrop');
