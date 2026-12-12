@@ -1,0 +1,348 @@
+name: Optimize HDR previews and package 1K/2K downloads
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/process-hdri-optimization.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-hdri-optimization
+  cancel-in-progress: false
+
+jobs:
+  optimize-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install WebP converter
+        run: npm install --no-save sharp
+
+      - name: Convert HDR previews and create original-format HDR ZIPs
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const os = require('node:os');
+          const crypto = require('node:crypto');
+          const { execFileSync } = require('node:child_process');
+          const sharp = require('sharp');
+
+          const root = 'GeneArt-Features-Button-Update';
+          const appPath = path.join(root, 'app.js');
+          const indexPath = path.join(root, 'index.html');
+          const artDir = path.join(root, 'assets', 'art-library');
+          const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'geneart-hdri-'));
+          const items = [
+            { id:'autumn_field', slug:'autumn-field', fileStem:'autumn_field', preview:'autumn-field-preview', entryId:'art-autumn-field-hdri' },
+            { id:'dark_autumn_forest', slug:'dark-autumn-forest', fileStem:'dark_autumn_forest', preview:'dark-autumn-forest-preview', entryId:'art-dark-autumn-forest-hdri' },
+            { id:'autumn_hill_view', slug:'autumn-hill-view', fileStem:'autumn_hill_view', preview:'autumn-hill-view-preview', entryId:'art-autumn-hill-view-hdri' },
+            { id:'studio_small_09', slug:'studio-small-09', fileStem:'studio-small-09', preview:'studio-small-09-preview', entryId:'art-polyhaven-hdri-studio-small-09' },
+            { id:'brown_photostudio_02', slug:'brown-photostudio-02', fileStem:'brown-photostudio-02', preview:'brown-photostudio-02-preview', entryId:'art-polyhaven-hdri-brown-photostudio-02' },
+            { id:'wide_street_01', slug:'wide-street-01', fileStem:'wide-street-01', preview:'wide-street-01-preview', entryId:'art-polyhaven-hdri-wide-street-01' },
+            { id:'shanghai_bund', slug:'shanghai-bund', fileStem:'shanghai-bund', preview:'shanghai-bund-preview', entryId:'art-polyhaven-hdri-shanghai-bund' },
+            { id:'belfast_sunset', slug:'belfast-sunset', fileStem:'belfast-sunset', preview:'belfast-sunset-preview', entryId:'art-polyhaven-hdri-belfast-sunset' },
+            { id:'kloofendal_48d_partly_cloudy', slug:'kloofendal-48d-partly-cloudy', fileStem:'kloofendal-48d-partly-cloudy', preview:'kloofendal-48d-partly-cloudy-preview', entryId:'art-polyhaven-hdri-kloofendal-48d-partly-cloudy' },
+            { id:'satara_night', slug:'satara-night', fileStem:'satara-night', preview:'satara-night-preview', entryId:'art-polyhaven-hdri-satara-night' },
+            { id:'sunflowers', slug:'sunflowers', fileStem:'sunflowers', preview:'sunflowers-preview', entryId:'art-polyhaven-hdri-sunflowers' },
+            { id:'empty_warehouse_01', slug:'empty-warehouse-01', fileStem:'empty-warehouse-01', preview:'empty-warehouse-01-preview', entryId:'art-polyhaven-hdri-empty-warehouse-01' },
+            { id:'golden_gate_hills', slug:'golden-gate-hills', fileStem:'golden-gate-hills', preview:'golden-gate-hills-preview', entryId:'art-polyhaven-hdri-golden-gate-hills' }
+          ];
+
+          const headers = { 'User-Agent':'GeneArt Marketplace HDRI packaging workflow' };
+
+          async function getJson(url) {
+            const response = await fetch(url, {headers});
+            if (!response.ok) throw new Error('HTTP ' + response.status + ': ' + url);
+            return response.json();
+          }
+
+          async function getBuffer(url) {
+            const response = await fetch(url, {headers});
+            if (!response.ok) throw new Error('Download HTTP ' + response.status + ': ' + url);
+            return Buffer.from(await response.arrayBuffer());
+          }
+
+          function verifyHdr(buffer, expectedMd5, label) {
+            const md5 = crypto.createHash('md5').update(buffer).digest('hex');
+            if (expectedMd5 && md5.toLowerCase() !== String(expectedMd5).toLowerCase()) {
+              throw new Error('MD5 mismatch for ' + label + ': ' + md5);
+            }
+            const header = buffer.subarray(0,16).toString('ascii');
+            if (!header.startsWith('#?RADIANCE') && !header.startsWith('#?RGBE')) {
+              throw new Error('Not a Radiance HDR file: ' + label);
+            }
+          }
+
+          async function makeZip(item, resolution, hdrMeta, existingPath) {
+            if (!hdrMeta || !hdrMeta.url || !hdrMeta.md5) {
+              throw new Error('Poly Haven does not provide ' + resolution + ' HDR metadata for ' + item.id);
+            }
+            let buffer;
+            if (existingPath && fs.existsSync(existingPath)) {
+              buffer = fs.readFileSync(existingPath);
+              verifyHdr(buffer,hdrMeta.md5,item.id+' '+resolution+' local HDR');
+            } else {
+              buffer = await getBuffer(hdrMeta.url);
+              verifyHdr(buffer,hdrMeta.md5,item.id+' '+resolution+' download');
+            }
+            const tempHdr=path.join(tempDir,item.slug+'_'+resolution+'.hdr');
+            fs.writeFileSync(tempHdr,buffer);
+            const zipPath=path.join(artDir,item.slug+'_'+resolution+'.zip');
+            if(fs.existsSync(zipPath))fs.unlinkSync(zipPath);
+            execFileSync('zip',['-q','-j',zipPath,tempHdr]);
+            const zipBytes=fs.statSync(zipPath).size;
+            console.log('Packaged original HDR:',item.id,resolution,buffer.length,'bytes → ZIP',zipBytes,'bytes');
+            fs.unlinkSync(tempHdr);
+            return {resolution,label:resolution.toUpperCase()+' HDR · ZIP',url:'assets/art-library/'+item.slug+'_'+resolution+'.zip',filename:item.slug+'_'+resolution+'.zip',bytes:zipBytes};
+          }
+
+          function patchEntry(app,item,downloads,previewWebp) {
+            const patterns=['id: "'+item.entryId+'"',"id: '"+item.entryId+"'",'"id": "'+item.entryId+'"'];
+            const positions=patterns.map(p=>app.indexOf(p)).filter(i=>i>=0);
+            if(positions.length!==1)throw new Error('Expected one catalogue entry for '+item.entryId+', found '+positions.length);
+            const idPos=positions[0], start=app.lastIndexOf('{',idPos), marker='\\n  },';
+            const endMarker=app.indexOf(marker,idPos);
+            if(start<0||endMarker<0)throw new Error('Could not delimit '+item.entryId);
+            const end=endMarker+marker.length;
+            let block=app.slice(start,end);
+            block=block.replace(/(image\\s*:\\s*['"])[^'"]+\\.png(['"])/,'$1'+previewWebp+'$2');
+            block=block.replace(/("image"\\s*:\\s*")[^"]+\\.png(")/,'$1'+previewWebp+'$2');
+            block=block.replace(/^\\s*hdrUrl\\s*:\\s*['"][^'"]+['"],?\\s*\\n/gm,'');
+            block=block.replace(/^\\s*"hdrUrl"\\s*:\\s*"[^"]+",?\\s*\\n/gm,'');
+            const jsonStyle=block.includes('"id":');
+            const indentMatch=block.match(/^([ \\t]*)["']?image["']?\\s*:/m);
+            const indent=indentMatch?indentMatch[1]:'    ';
+            const downloadJson=JSON.stringify(downloads);
+            const key=jsonStyle?'"hdrDownloads"':'hdrDownloads';
+            const field=indent+key+': '+downloadJson+',\\n';
+            if(/"hdrDownloads"\\s*:|\\bhdrDownloads\\s*:/.test(block)){
+              block=block.replace(/^([ \\t]*)(?:"hdrDownloads"|hdrDownloads)\\s*:\\s*.*?,?\\s*$/m,(_m,sp)=>sp+key+': '+downloadJson+',');
+            }else{
+              const imageLine=block.match(/^([ \\t]*["']?image["']?\\s*:\\s*[^\\n]+\\n)/m);
+              if(!imageLine)throw new Error('No image field in '+item.entryId);
+              block=block.replace(imageLine[0],imageLine[0]+field);
+            }
+            const oneK=downloads.find(x=>x.resolution==='1k'),twoK=downloads.find(x=>x.resolution==='2k');
+            const sizeLabel='1K ZIP · '+(oneK.bytes/1048576).toFixed(2)+' MB · 2K ZIP · '+(twoK.bytes/1048576).toFixed(2)+' MB';
+            block=block.replace(/^([ \\t]*)(?:"fileSize"|fileSize)\\s*:\\s*.*$/m,(_m,sp)=>sp+(jsonStyle?'"fileSize": ':'fileSize: ')+JSON.stringify(sizeLabel)+',');
+            const formatLabel='WebP 360° preview · original Radiance HDR in 1K / 2K ZIP';
+            block=block.replace(/^([ \\t]*)(?:"format"|format)\\s*:\\s*.*$/m,(_m,sp)=>sp+(jsonStyle?'"format": ':'format: ')+JSON.stringify(formatLabel)+',');
+            return app.slice(0,start)+block+app.slice(end);
+          }
+
+          (async()=>{
+            fs.mkdirSync(artDir,{recursive:true});
+            let app=fs.readFileSync(appPath,'utf8');
+            let totalPng=0,totalWebp=0,totalHdrZip=0;
+
+            for(const item of items){
+              const apiFiles=await getJson('https://api.polyhaven.com/files/'+item.id);
+              const oneMeta=apiFiles&&apiFiles.hdri&&apiFiles.hdri['1k']&&apiFiles.hdri['1k'].hdr;
+              const twoMeta=apiFiles&&apiFiles.hdri&&apiFiles.hdri['2k']&&apiFiles.hdri['2k'].hdr;
+              const oneKPath=path.join(artDir,item.fileStem+'_1k.hdr');
+              const oneK=await makeZip(item,'1k',oneMeta,oneKPath);
+              const twoK=await makeZip(item,'2k',twoMeta,null);
+              totalHdrZip+=oneK.bytes+twoK.bytes;
+
+              const pngPath=path.join(artDir,item.preview+'.png');
+              const webpPath=path.join(artDir,item.preview+'.webp');
+              if(fs.existsSync(pngPath)){
+                const pngBytes=fs.statSync(pngPath).size;
+                await sharp(pngPath).resize({width:1024,height:512,fit:'fill'}).webp({quality:68,effort:6,smartSubsample:true}).toFile(webpPath);
+                let webpBytes=fs.statSync(webpPath).size;
+                if(webpBytes>=pngBytes){
+                  await sharp(pngPath).resize({width:896,height:448,fit:'fill'}).webp({quality:60,effort:6,smartSubsample:true}).toFile(webpPath);
+                  webpBytes=fs.statSync(webpPath).size;
+                }
+                if(webpBytes>=pngBytes)throw new Error('WebP preview did not reduce size for '+item.preview);
+                const meta=await sharp(webpPath).metadata();
+                if(meta.format!=='webp'||![1024,896].includes(meta.width)||![512,448].includes(meta.height))throw new Error('Invalid WebP preview: '+item.preview);
+                totalPng+=pngBytes;totalWebp+=webpBytes;
+                fs.unlinkSync(pngPath);
+                console.log('Optimized preview:',item.preview,pngBytes,'→',webpBytes,'bytes');
+              }else if(!fs.existsSync(webpPath)){
+                throw new Error('No preview image exists for '+item.preview);
+              }
+
+              app=patchEntry(app,item,[oneK,twoK],'assets/art-library/'+item.preview+'.webp');
+              if(fs.existsSync(oneKPath))fs.unlinkSync(oneKPath);
+            }
+
+            fs.writeFileSync(appPath,app);
+            let html=fs.readFileSync(indexPath,'utf8');
+            if(!/app\\.js\\?[^"'\\s]+/.test(html))throw new Error('Could not find app.js cache key');
+            html=html.replace(/app\\.js\\?[^"'\\s]+/,'app.js?geneart-hdri-inside-outside-webp-20261213-12');
+            fs.writeFileSync(indexPath,html);
+            console.log('HDR preview PNG total:',totalPng,'bytes');
+            console.log('HDR preview WebP total:',totalWebp,'bytes');
+            console.log('HDR ZIP total:',totalHdrZip,'bytes');
+          })().catch(error=>{console.error(error);process.exit(1);});
+          NODE
+
+      - name: Update the shared HDR sphere viewer and download controls
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const appPath='GeneArt-Features-Button-Update/app.js';
+          let s=fs.readFileSync(appPath,'utf8');
+          function swap(oldText,newText,label){
+            const i=s.indexOf(oldText);
+            if(i<0)throw new Error('Could not find app.js section: '+label);
+            if(s.indexOf(oldText,i+oldText.length)>=0)throw new Error('Multiple app.js matches: '+label);
+            s=s.slice(0,i)+newText+s.slice(i+oldText.length);
+          }
+
+          swap(
+            "  runtime.raf=0;runtime.resizeHandler=null;runtime.resizeObserver=null;runtime.cleanupControls=null;\\n  runtime.texture=null;runtime.material=null;runtime.geometry=null;runtime.renderer=null;runtime.panoramaAsset=null;",
+            "  runtime.raf=0;runtime.resizeHandler=null;runtime.resizeObserver=null;runtime.cleanupControls=null;\\n  runtime.texture=null;runtime.material=null;runtime.geometry=null;runtime.renderer=null;runtime.panoramaAsset=null;runtime.panoramaCamera=null;runtime.panoramaMaterial=null;runtime.setPanoramaView=null;",
+            "panorama cleanup"
+          );
+
+          swap(
+            "    const sphereMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:isHDR});",
+            "    const sphereMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:isHDR,side:THREE.FrontSide});",
+            "sphere material"
+          );
+
+          swap(
+            "    runtime.panoramaGroup=group;runtime.renderer=renderer;runtime.texture=texture;runtime.material=sphereMaterial;runtime.geometry=sphereGeometry;\\n    let longitude=-18,latitude=-7,dragging=false,lastX=0,lastY=0;",
+            "    runtime.panoramaGroup=group;runtime.renderer=renderer;runtime.texture=texture;runtime.material=sphereMaterial;runtime.geometry=sphereGeometry;runtime.panoramaCamera=camera;runtime.panoramaMaterial=sphereMaterial;\\n    let longitude=-18,latitude=-7,dragging=false,lastX=0,lastY=0;\\n    const applyPanoramaView=mode=>{\\n      const inside=mode==='inside';\\n      sphereMaterial.side=inside?THREE.BackSide:THREE.FrontSide;\\n      sphereMaterial.needsUpdate=true;\\n      camera.fov=inside?78:42;\\n      camera.position.set(0,0,inside?0:3.55);\\n      camera.updateProjectionMatrix();\\n      runtime.panoramaViewMode=inside?'inside':'outside';\\n      const detail=host.closest('.ga-art-detail');\\n      if(detail){\\n        detail.querySelectorAll('[data-art-panorama-view]').forEach(button=>{const active=button.dataset.artPanoramaView===runtime.panoramaViewMode;button.classList.toggle('is-primary',active);button.setAttribute('aria-pressed',String(active));});\\n        const label=detail.querySelector('[data-art-stage-label]');\\n        if(label)label.textContent=inside?'360° ENVIRONMENT / INSIDE SPHERE':'360° ENVIRONMENT / OUTSIDE SPHERE';\\n      }\\n    };\\n    runtime.setPanoramaView=applyPanoramaView;\\n    applyPanoramaView(runtime.panoramaViewMode||'outside');",
+            "panorama mode handler"
+          );
+
+          const asyncHdrStart="    if(asset.hdrUrl&&!isHDR){\\n";
+          const asyncHdrIndex=s.indexOf(asyncHdrStart);
+          if(asyncHdrIndex<0)throw new Error('Could not locate raw HDR late-load block');
+          const catchMarker="    }\\n  }catch(error){\\n    console.error('GeneArt 3D HDR sphere viewer:',error);";
+          const catchIndex=s.indexOf(catchMarker,asyncHdrIndex);
+          if(catchIndex<0)throw new Error('Could not locate end of raw HDR late-load block');
+          s=s.slice(0,asyncHdrIndex)+s.slice(catchIndex);
+
+          swap(
+            "  const runtime={items:collection,index:initialIndex,slideshowTimer:null,renderer:null,texture:null,geometry:null,material:null,raf:0,resizeHandler:null,cleanupControls:null,keyHandler:null,panoramaAsset:null};",
+            "  const runtime={items:collection,index:initialIndex,slideshowTimer:null,renderer:null,texture:null,geometry:null,material:null,raf:0,resizeHandler:null,cleanupControls:null,keyHandler:null,panoramaAsset:null,panoramaViewMode:'outside',setPanoramaView:null};",
+            "art viewer runtime"
+          );
+
+          const oldControls = "          '<div class=\\"ga-art-view-controls\\"><button type=\\"button\\" data-art-step=\\"-1\\">← PREVIOUS</button>'+";
+          const newControls = "          '<div class=\\"ga-art-view-controls\\">'+\\n            (subcategory==='HDR Images'?'<button type=\\"button\\" class=\\"is-primary\\" data-art-panorama-view=\\"outside\\" aria-pressed=\\"true\\">OUTSIDE SPHERE</button><button type=\\"button\\" data-art-panorama-view=\\"inside\\" aria-pressed=\\"false\\">INSIDE SPHERE</button>':'')+\\n            '<button type=\\"button\\" data-art-step=\\"-1\\">← PREVIOUS</button>'+";
+          swap(oldControls,newControls,"inside/outside buttons");
+
+          const oldDownloads = "          '<div class=\\"ga-art-download-title\\">DOWNLOAD THIS ARTWORK</div>'+\\n          '<div class=\\"ga-art-download-grid\\"><button type=\\"button\\" class=\\"ga-art-download-png\\" data-art-download=\\"png\\">↓ DOWNLOAD PNG</button><button type=\\"button\\" class=\\"ga-art-convert-button\\" data-art-convert>CONVERT OTHER FORMATS ↗</button></div>'+\\n          '<a class=\\"ga-art-hdr-download\\" data-art-hdr-download hidden>↓ DOWNLOAD ORIGINAL HDRI (.HDR)</a>'+\\n          '<p class=\\"ga-art-download-note\\">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>'+";
+          const newDownloads = "          (subcategory==='HDR Images'?'<div class=\\"ga-art-download-title\\">DOWNLOAD ORIGINAL HDR ENVIRONMENT</div><div class=\\"ga-art-hdr-downloads\\"><a data-art-hdr-download=\\"1k\\">↓ DOWNLOAD 1K HDR · ZIP</a><a data-art-hdr-download=\\"2k\\">↓ DOWNLOAD 2K HDR · ZIP</a></div><p class=\\"ga-art-download-note\\">Each ZIP contains the original 32-bit Radiance HDR file. The interactive preview uses optimized WebP.</p>':'<div class=\\"ga-art-download-title\\">DOWNLOAD THIS ARTWORK</div><div class=\\"ga-art-download-grid\\"><button type=\\"button\\" class=\\"ga-art-download-png\\" data-art-download=\\"png\\">↓ DOWNLOAD PNG</button><button type=\\"button\\" class=\\"ga-art-convert-button\\" data-art-convert>CONVERT OTHER FORMATS ↗</button></div><p class=\\"ga-art-download-note\\">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>')+";
+          swap(oldDownloads,newDownloads,"HDR ZIP download UI");
+
+          swap(
+            "  const hdrDownload=root.querySelector('[data-art-hdr-download]');",
+            "  const hdrDownloads=root.querySelector('.ga-art-hdr-downloads');",
+            "HDR download link references"
+          );
+
+          swap(
+            "    if(hdrDownload){hdrDownload.hidden=!current.hdrUrl;if(current.hdrUrl){hdrDownload.href=geneArtResolveAssetUrl(current.hdrUrl);hdrDownload.download=(current.id||'geneart-environment')+'.hdr';}}",
+            "    if(hdrDownloads){\\n      const options=current.hdrDownloads||[];\\n      ['1k','2k'].forEach(resolution=>{\\n        const link=hdrDownloads.querySelector('[data-art-hdr-download=\\"'+resolution+'\\"]');\\n        const option=options.find(item=>item.resolution===resolution);\\n        if(link){link.hidden=!option;if(option){link.href=geneArtResolveAssetUrl(option.url);link.download=option.filename||('geneart-hdri-'+resolution+'.zip');}}\\n      });\\n      hdrDownloads.hidden=options.length!==2;\\n    }",
+            "HDR ZIP link binding"
+          );
+
+          swap(
+            "  root.addEventListener('click',async event=>{\\n    const stepButton=event.target.closest('[data-art-step]');",
+            "  root.addEventListener('click',async event=>{\\n    const panoramaMode=event.target.closest('[data-art-panorama-view]');\\n    if(panoramaMode){runtime.setPanoramaView?.(panoramaMode.dataset.artPanoramaView);return;}\\n    const stepButton=event.target.closest('[data-art-step]');",
+            "HDR mode click handler"
+          );
+
+          swap(
+            "    format.textContent=current.hdrUrl?'32-bit Radiance HDR · 3D sphere':'WebP · PNG export · ConvertHub';",
+            "    format.textContent=current.hdrDownloads?'WebP 360° panorama · original 1K / 2K HDR ZIP':'WebP · PNG export · ConvertHub';",
+            "HDR format label"
+          );
+
+          fs.writeFileSync(appPath,s);
+          NODE
+
+      - name: Add HDR preview and ZIP styles
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p='GeneArt-Features-Button-Update/styles.css';
+          let c=fs.readFileSync(p,'utf8');
+          const anchor='.ga-art-view-controls button.is-primary{background:linear-gradient(110deg,#1e9855,#2abe73);border-color:#52f59b;color:#06150b}\\n';
+          if(!c.includes(anchor))throw new Error('Could not locate Art control styles');
+          const extra=[
+            '.ga-art-view-controls button.is-primary{background:linear-gradient(110deg,#1e9855,#2abe73);border-color:#52f59b;color:#06150b}',
+            '.ga-art-view-controls button[data-art-panorama-view]{min-width:112px}',
+            '.ga-art-hdr-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
+            '.ga-art-hdr-downloads[hidden]{display:none!important}',
+            '.ga-art-hdr-downloads a{display:flex;min-height:46px;align-items:center;justify-content:center;padding:9px 10px;border:1px solid rgba(78,245,147,.42);border-radius:8px;background:rgba(30,124,66,.17);color:#d5ffe0;font-size:9px;font-weight:950;text-align:center;text-decoration:none}',
+            '.ga-art-hdr-downloads a:hover{background:rgba(39,158,83,.3);border-color:#65f6a0}',
+            '.ga-art-hdr-downloads a[hidden]{display:none!important}',
+            '@media(max-width:420px){.ga-art-hdr-downloads{grid-template-columns:1fr}.ga-art-view-controls button[data-art-panorama-view]{flex:1}}',
+            ''
+          ].join('\\n');
+          c=c.replace(anchor,extra);
+          fs.writeFileSync(p,c);
+          NODE
+
+      - name: Validate WebP previews, HDR ZIP archives and JavaScript
+        shell: bash
+        run: |
+          node --check GeneArt-Features-Button-Update/app.js
+          node <<'NODE'
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const sharp=require('sharp');
+          const root='GeneArt-Features-Button-Update/assets/art-library';
+          const slugs=['autumn-field','dark-autumn-forest','autumn-hill-view','studio-small-09','brown-photostudio-02','wide-street-01','shanghai-bund','belfast-sunset','kloofendal-48d-partly-cloudy','satara-night','sunflowers','empty-warehouse-01','golden-gate-hills'];
+          (async()=>{
+            for(const slug of slugs){
+              const image=path.join(root,slug+'-preview.webp');
+              const meta=await sharp(image).metadata();
+              if(meta.format!=='webp'||!meta.width||!meta.height)throw new Error('Invalid WebP preview: '+slug);
+              for(const res of ['1k','2k']){
+                const zip=path.join(root,slug+'_'+res+'.zip');
+                if(!fs.existsSync(zip)||fs.statSync(zip).size<1000)throw new Error('Missing HDR ZIP: '+slug+' '+res);
+              }
+              if(fs.existsSync(path.join(root,slug+'_1k.hdr'))||fs.existsSync(path.join(root,slug+'-preview.png')))throw new Error('Unoptimized original/PNG still present: '+slug);
+            }
+            const app=fs.readFileSync('GeneArt-Features-Button-Update/app.js','utf8');
+            if((app.match(/"hdrDownloads":|hdrDownloads:/g)||[]).length<13)throw new Error('Some HDR entries are missing ZIP download choices');
+            if(!app.includes('data-art-panorama-view="inside"')||!app.includes('data-art-panorama-view="outside"'))throw new Error('Inside/Outside controls missing');
+            console.log('Validated 13 WebP panorama previews and 26 original-HDR ZIP packages.');
+          })().catch(e=>{console.error(e);process.exit(1);});
+          NODE
+
+      - name: Commit optimized HDR library
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/styles.css GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/art-library
+          git commit -m "Optimize HDR previews and add 1K/2K HDR ZIP downloads"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+
+      - name: Deploy storefront to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.173.1"
+          command: deploy --config wrangler.jsonc
