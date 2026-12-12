@@ -76,7 +76,8 @@
 
     <div class="toolbox-divider colour-tools-divider"></div>
     <section class="right-colour-dock" aria-label="Colour selector">
-      <div class="right-dock-section-heading"><strong>Colours</strong><span>PRIMARY / SECONDARY</span></div>
+      <div class="right-dock-section-heading"><strong>Colours</strong><span>PRIMARY / SECONDARY</span><button type="button" id="toggleColourDock" aria-expanded="true" aria-controls="colourDockContents" title="Hide colour selector">Hide</button></div>
+      <div id="colourDockContents" class="colour-dock-contents">
       <div class="classic-colour-controls">
         <label for="wheelColorTarget">Edit</label>
         <select id="wheelColorTarget" aria-label="Choose which colour to edit">
@@ -114,6 +115,7 @@
         <button type="button" data-wheel-color="#795548" style="--swatch:#795548" title="Brown"></button>
       </div>
     </section>
+      </div>
     </section>
 
   </aside>
@@ -213,30 +215,7 @@
     </div>
     <section class="canvas-stage" id="canvasStage" aria-label="Canvas workspace">
       <button type="button" id="exitCanvasFocus" class="exit-canvas-focus" aria-label="Exit canvas focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4"/></svg><span>Exit canvas focus</span></button>
-      <section class="start-screen" id="startScreen" aria-label="Start designing">
-        <div class="start-screen-header">
-          <span class="start-eyebrow">ARTORA STUDIO / IMAGE EDITOR</span>
-          <h1>What would you like to create?</h1>
-          <p>Open an image, start a new canvas, or continue with a design template.</p>
-        </div>
-        <div class="start-action-grid">
-          <button class="start-action-card primary-start-card" id="startUploadImage" type="button">
-            <span class="start-action-icon">↑</span><strong>Open an image</strong><small>Open PNG, JPG, WebP and more as a new page</small>
-          </button>
-          <button class="start-action-card" id="startNewPage" type="button">
-            <span class="start-action-icon">＋</span><strong>New page</strong><small>Create a blank canvas with custom dimensions</small>
-          </button>
-          <button class="start-action-card" id="startOpenProject" type="button">
-            <span class="start-action-icon">▧</span><strong>Open project</strong><small>Continue an Artora project backup</small>
-          </button>
-          <button class="start-action-card" id="startTemplates" type="button">
-            <span class="start-action-icon">▦</span><strong>Templates</strong><small>Start with a ready-made design layout</small>
-          </button>
-        </div>
-        <div class="start-dropzone" id="startDropzone"><span class="dropzone-line"></span><strong>Drag and drop an image anywhere here</strong><span>or click Open an image to browse your computer</span></div>
-        <div class="start-footer"><span><i class="start-ready-dot"></i> Ready to edit</span><span>Files open locally in your browser</span></div>
-      </section>
-      <div class="canvas-wrap" id="canvasWrap"><canvas id="artboard" width="1200" height="800" aria-label="Artora editable design canvas"></canvas><div id="brushCursor" aria-hidden="true"></div><textarea id="textEditor" spellcheck="false" aria-label="Edit text on canvas" hidden></textarea></div>
+      <div class="canvas-wrap" id="canvasWrap"><canvas id="artboard" width="1200" height="800" aria-label="Artora editable design canvas"></canvas><canvas id="selectionOverlay" aria-hidden="true"></canvas><div id="brushCursor" aria-hidden="true"></div><textarea id="textEditor" spellcheck="false" aria-label="Edit text on canvas" hidden></textarea></div>
       <div class="stage-hint" id="stageHint">Choose a tool or open an image to get started.</div>
     </section>
     <footer class="statusbar"><span id="documentDimensions">1200 × 800 px</span><span id="toolStatus">Move tool active</span><span>ARTORA STUDIO</span></footer>
