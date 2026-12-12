@@ -5,12 +5,12 @@ const DB_NAME='geneart-vibeedit-local-v3',DB_VERSION=1;
 const TRACKS=['video','overlay','text','audio'];
 const ASPECTS={landscape:[16,9],portrait:[9,16],square:[1,1],classic:[4,3]};
 const PRESETS={
- cinematic:{name:'Cinematic trailer',ratio:'landscape',background:'#101528',title:'THE NEXT CHAPTER',subtitle:'A STORY WORTH TELLING',style:'cinema'},
- social:{name:'Social reel',ratio:'portrait',background:'#282047',title:'MAKE IT HAPPEN',subtitle:'CREATE · MOVE · INSPIRE',style:'vibrant'},
- product:{name:'Product showcase',ratio:'square',background:'#18333a',title:'MADE TO STAND OUT',subtitle:'DISCOVER THE DETAILS',style:'clean'},
- tutorial:{name:'Tutorial',ratio:'landscape',background:'#12283a',title:'HOW TO GET STARTED',subtitle:'STEP 01 · FOLLOW ALONG',style:'clean'},
- podcast:{name:'Podcast clip',ratio:'portrait',background:'#321e38',title:'THE CREATOR TALK',subtitle:'A CONVERSATION THAT MATTERS',style:'vibrant'},
- travel:{name:'Travel diary',ratio:'landscape',background:'#163d3d',title:'POSTCARDS FROM THE ROAD',subtitle:'MEMORIES IN MOTION',style:'cinema'}
+ cinematic:{name:'Cinematic trailer',ratio:'landscape',background:'#101528',background2:'#40536e',title:'THE NEXT CHAPTER',subtitle:'A STORY WORTH TELLING',end:'THE STORY CONTINUES',style:'cinema'},
+ social:{name:'Social reel',ratio:'portrait',background:'#282047',background2:'#8b467d',title:'MAKE IT HAPPEN',subtitle:'CREATE · MOVE · INSPIRE',end:'MAKE YOUR MOMENT',style:'vibrant'},
+ product:{name:'Product showcase',ratio:'square',background:'#18333a',background2:'#3f887b',title:'MADE TO STAND OUT',subtitle:'DISCOVER THE DETAILS',end:'DESIGNED FOR YOU',style:'clean'},
+ tutorial:{name:'Tutorial',ratio:'landscape',background:'#12283a',background2:'#33718a',title:'HOW TO GET STARTED',subtitle:'STEP 01 · FOLLOW ALONG',end:'NOW IT IS YOUR TURN',style:'clean'},
+ podcast:{name:'Podcast clip',ratio:'portrait',background:'#321e38',background2:'#86536f',title:'THE CREATOR TALK',subtitle:'A CONVERSATION THAT MATTERS',end:'NEW EPISODE',style:'vibrant'},
+ travel:{name:'Travel diary',ratio:'landscape',background:'#163d3d',background2:'#6a9a83',title:'POSTCARDS FROM THE ROAD',subtitle:'MEMORIES IN MOTION',end:'TAKE THE LONG WAY',style:'cinema'}
 };
 const state={projectId:null,projectName:'Untitled project',assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
@@ -377,7 +377,14 @@ function applyKeying(el,clip){
 function drawClip(clip,t){
  if(clip.track==='text'){drawTextClip(clip,t);return;}
  const asset=assetById(clip.assetId);if(!asset)return;
- if(asset.isColor){ctx.fillStyle=asset.color||'#101010';ctx.fillRect(0,0,canvas.width,canvas.height);return;}
+ if(asset.isColor){
+  const first=asset.color||'#101010',second=asset.color2||first;
+  if(second!==first){
+   const gradient=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+   gradient.addColorStop(0,first);gradient.addColorStop(1,second);ctx.fillStyle=gradient;
+  }else ctx.fillStyle=first;
+  ctx.fillRect(0,0,canvas.width,canvas.height);return;
+ }
  if(!isVisual(asset)||!asset.el)return;
  const local=t-clip.start,fadeIn=Number(clip.fadeIn)||0,fadeOut=Number(clip.fadeOut)||0;
  let opacity=clamp(clip.opacity??1,0,1);
@@ -542,13 +549,23 @@ async function createProjectFromRecord(rec){
 }
 function applyTemplate(key){
  const p=PRESETS[key];if(!p)return;
- pausePlayback();state.projectId=uid();state.projectName=p.name;state.ratio=p.ratio;state.backgroundColor=p.background;state.backgroundMode='color';state.backgroundAssetId='';state.clips=[];state.assets=[];state.playhead=0;state.selectedId=null;
- $('#mediaList').innerHTML='<div class="empty-media"><span>▧</span><strong>No media yet</strong><small>Import your footage to replace the starter background.</small></div>';
- $('#mediaCount').textContent='00';$('#projectName').value=p.name;$('#aspectRatio').value=p.ratio;$('#backgroundColor').value=p.background;
- const textClip={...clipDefaultText(p.title,p.subtitle),start:0,duration:8};state.clips.push(textClip);
- const sub={...clipDefaultText(p.subtitle,''),start:8,duration:5,fontSize:34,textColor:'#d9def4',textPosition:'bottom'};state.clips.push(sub);
- setCanvasSize();updateBackgroundUI();updateTimeline();renderInspector();drawFrame(0);
- $('#startScreen').hidden=true;$('#editorApp').hidden=false;$('#templateModal').hidden=true;$('#previewMessage').textContent='FREE TEMPLATE · ADD YOUR OWN MEDIA';showStatus('FREE TEMPLATE LOADED · '+p.name.toUpperCase());setToolTab('media');resetHistory();scheduleSave();
+ pausePlayback();
+ state.assets.forEach(asset=>{if(asset.url)URL.revokeObjectURL(asset.url);});
+ state.projectId=uid();state.projectName=p.name;state.ratio=p.ratio;state.backgroundColor=p.background;state.backgroundMode='color';state.backgroundAssetId='';
+ state.clips=[];state.assets=[];state.playhead=0;state.selectedId=null;
+ $('#mediaList').innerHTML='';$('#mediaCount').textContent='00';
+ $('#projectName').value=p.name;$('#aspectRatio').value=p.ratio;$('#backgroundColor').value=p.background;
+ const bed={id:uid(),name:p.name+' · colour bed',type:'image',size:0,duration:14,color:p.background,color2:p.background2||p.background,isColor:true,url:null,el:null};
+ appendAsset(bed,false);
+ const backgroundClip=clipDefault(bed,'video',0);backgroundClip.duration=14;backgroundClip.fit='cover';backgroundClip.scale=1;
+ const opening={...clipDefaultText(p.title,p.subtitle),start:0,duration:7,fontSize:p.ratio==='portrait'?64:82,textY:47,textEffect:'shadow',fadeIn:.55,fadeOut:.45};
+ const ending={...clipDefaultText(p.end||'YOUR STORY',p.name.toUpperCase()),start:7,duration:7,fontSize:p.ratio==='portrait'?52:64,textY:51,textEffect:'panel',fadeIn:.4,fadeOut:.6,textColor:'#ffffff',subtitleColor:'#dce8ef'};
+ state.clips.push(backgroundClip,opening,ending);state.selectedId=opening.id;
+ setCanvasSize(Number($('#previewQuality').value)||540);updateBackgroundUI();updateTimeline();renderInspector();drawFrame(0);
+ $('#startScreen').hidden=true;$('#editorApp').hidden=false;$('#templateModal').hidden=true;
+ $('#previewMessage').textContent='TEMPLATE READY · REPLACE THE COLOUR BED WITH YOUR FOOTAGE';
+ showStatus('TEMPLATE LOADED · '+p.name.toUpperCase());setToolTab('media');resetHistory();scheduleSave();
+ toast(p.name+' template loaded. Add your footage to the timeline to replace the starter colour bed.');
 }
 function clipDefaultText(text,subtitle){return{id:uid(),assetId:null,track:'text',start:0,duration:8,inPoint:0,volume:1,muted:false,speed:1,opacity:1,text,subtitle,fontSize:70,fontFamily:'Arial',textColor:'#ffffff',subtitleColor:'#e0e5e5',outline:true,bold:true,italic:false,textAlign:'center',textX:50,textY:50,textEffect:'shadow',textPosition:'center',fadeIn:.4,fadeOut:.4};}
 async function openProjects(){
@@ -583,7 +600,13 @@ async function exportVideo(){
  for(const a of state.assets)if(a.type==='video'||a.type==='audio')await ensureAudioGraph(a);
  try{if(state.audioContext&&state.audioContext.state==='suspended')await state.audioContext.resume();}catch(_){}
  const exportLevel=Number($('#exportQuality').value)||720;
- if(exportLevel===2160&&window.matchMedia('(max-width: 700px)').matches&&!confirm('4K export is very demanding on mobile devices. Continue anyway?')){if(writer)await writer.abort();return;}
+ if(exportLevel===2160&&window.matchMedia('(max-width: 700px)').matches&&!confirm('4K export is very demanding on mobile devices. Continue anyway?')){
+  if(writer)await writer.abort();
+  state.exporting=false;state.fileWriter=null;state.recorder=null;
+  $('#exportOverlay').hidden=true;$('#exportButton').disabled=state.clips.length===0;
+  setCanvasSize(Number($('#previewQuality').value)||540);updateTimeline();
+  return;
+ }
  setCanvasSize(exportLevel);
  if(state.audioContext){if(state.audioDestination){try{state.masterGain.disconnect(state.audioDestination);}catch(_){}}state.audioDestination=state.audioContext.createMediaStreamDestination();state.masterGain.connect(state.audioDestination);}
  const fps=clamp(state.fps,24,60),stream=canvas.captureStream(fps);
@@ -680,10 +703,10 @@ function applyPlatformPreset(key){
 function showEditor(){
  const intro=$('#startScreen'),app=$('#editorApp');
  if(intro)intro.hidden=true;
- if(app)app.hidden=false;
- if($('#toolTabs'))setToolTab('media');
- if($('#statusMessage'))showStatus('EDITOR READY · IMPORT MEDIA TO BEGIN');
+ if(app){app.hidden=false;app.style.display='flex';}
  document.body.classList.add('vibeedit-editor-open');
+ try{setToolTab('media');showStatus('EDITOR READY · IMPORT MEDIA TO BEGIN');}
+ catch(error){console.error('[VibeEdit] editor initialization failed',error);showStatus('EDITOR OPENED · INITIALIZATION ERROR — CHECK CONSOLE');}
  requestAnimationFrame(()=>{try{setCanvasSize(Number($('#previewQuality')?.value)||540);updateTimeline();drawFrame(state.playhead||0);}catch(error){console.error('[VibeEdit] editor view refresh failed',error);}});
 }
 function openStartMediaPicker(){
@@ -870,5 +893,10 @@ async function boot(){
  refreshBackgroundOptions();setCanvasSize();updateTimeline();drawFrame(0);
  if(navigator.storage?.estimate){try{const q=await navigator.storage.estimate();if(q.quota)$('#storageStatus').textContent='LOCAL STORAGE · '+formatBytes(q.usage||0)+' USED';}catch(_){}}
 }
-boot().catch(e=>{console.error('[VibeEdit]',e);toast('VibeEdit could not start. Refresh this page and try again.');});
+boot().catch(e=>{
+ console.error('[VibeEdit startup]',e);
+ const status=$('#statusMessage');
+ if(status)status.textContent='STARTUP ERROR · OPEN BROWSER CONSOLE';
+ toast('VibeEdit could not finish loading: '+(e?.message||'unknown error'));
+});
 })();
