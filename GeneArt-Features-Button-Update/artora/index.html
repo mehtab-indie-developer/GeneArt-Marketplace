@@ -10,12 +10,18 @@
 <script>
 (function () {
   try {
-    if (new URLSearchParams(window.location.search).get('launch') === '1') return;
+    var params = new URLSearchParams(window.location.search);
+    // Texture Studio launches Artora with a one-time bitmap and return token.
+    // Never divert that trusted editor hand-off through the splash screen.
+    if (params.get('launch') === '1' || params.has('textureReturnToken')) return;
     var destination = new URL('./welcome', window.location.href);
+    destination.search = window.location.search;
     destination.hash = window.location.hash || '';
     window.location.replace(destination.href);
   } catch (error) {
-    window.location.replace('./welcome');
+    var fallback = new URL('./welcome', window.location.href);
+    fallback.search = window.location.search;
+    window.location.replace(fallback.href);
   }
 })();
 </script>
