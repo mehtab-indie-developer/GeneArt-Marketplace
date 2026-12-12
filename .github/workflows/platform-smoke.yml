@@ -3,7 +3,7 @@ name: GeneArt browser smoke tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, artora-offline-validation]
   workflow_dispatch:
 
 concurrency:
