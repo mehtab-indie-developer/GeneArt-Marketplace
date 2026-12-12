@@ -21,15 +21,19 @@ function writeProfiles(value){
 }
 function newCode(profiles){
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
- for(let run=0;run<12;run++){
-  const bytes=new Uint8Array(16);
-  if(crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);
-  else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
-  let raw='';for(const byte of bytes)raw+=alphabet[byte%alphabet.length];
-  const code='GTV-'+raw.slice(0,4)+'-'+raw.slice(4,8)+'-'+raw.slice(8,12)+'-'+raw.slice(12,16);
-  if(!profiles[code])return code;
+ if(!window.crypto||typeof window.crypto.getRandomValues!=='function'){
+  throw new Error('Secure G-Code generation needs a secure HTTPS connection. Open GTV over HTTPS and try again.');
  }
- throw new Error('Could not create a G-Code. Please try again.');
+ for(let run=0;run<50;run++){
+  const bytes=new Uint8Array(24);
+  window.crypto.getRandomValues(bytes);
+  let raw='';
+  for(const byte of bytes)raw+=alphabet[byte&31];
+  let code='GTV';
+  for(let i=0;i<raw.length;i+=4)code+='-'+raw.slice(i,i+4);
+  if(!Object.prototype.hasOwnProperty.call(profiles,code))return code;
+ }
+ throw new Error('A unique G-Code could not be generated. Please try again.');
 }
 function openView(which){
  modal.hidden=false;
@@ -106,7 +110,9 @@ $('#gtvRegistrationForm').addEventListener('submit',event=>{
  const form=event.currentTarget,data=new FormData(form);
  const name=String(data.get('name')||'').trim(),email=String(data.get('email')||'').trim().toLowerCase(),bio=String(data.get('bio')||'').trim();
  if(name.length<2){formError('Enter a creator name with at least 2 characters.');return;}
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){formError('Enter a valid email address.');return;}
+ const emailField=form.elements.namedItem('email');
+ emailField.value=email;
+ if(!emailField.checkValidity()){formError('Enter a valid email address, for example name@example.com.');emailField.focus();return;}
  if(!data.get('confirm')){formError('Please confirm the registration details.');return;}
  const socials=[];
  for(const box of chosenPlatforms()){
@@ -115,7 +121,6 @@ $('#gtvRegistrationForm').addEventListener('submit',event=>{
   socials.push({platform:key,url:url});
  }
  const profiles=readProfiles();
- if(Object.values(profiles).some(p=>String(p.email||'').toLowerCase()===email)){formError('This email is already registered in this browser.');return;}
  let code;try{code=newCode(profiles);}catch(err){formError(err.message);return;}
  const record={gCode:code,name:name,email:email,bio:bio,socials:socials,createdAt:new Date().toISOString(),schemaVersion:1};
  profiles[code]=record;
