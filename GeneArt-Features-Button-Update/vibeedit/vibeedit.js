@@ -1390,8 +1390,7 @@ function applyPlatformPreset(key){
  $('#platformHint').textContent=p.hint;drawFrame(state.playhead);scheduleSave();
 }
 function revealEditorNow(){
- const intro=$('#startScreen'),loader=$('#editorLoadingScreen'),app=$('#editorApp');
- if(intro)intro.hidden=true;
+ const loader=$('#editorLoadingScreen'),app=$('#editorApp');
  if(loader)loader.hidden=true;
  if(app){app.hidden=false;app.style.display='flex';}
  document.body.classList.remove('vibeedit-intro-open','vibeedit-loading-open');
@@ -1406,7 +1405,7 @@ function showEditor(options={}){
   if(editorLoadingTimer!==null){clearTimeout(editorLoadingTimer);editorLoadingTimer=null;}
   revealEditorNow();return;
  }
- if(loader&&!loader.hidden)return;
+ if(loader&&!loader.hidden&&editorLoadingTimer!==null)return;
  if(intro)intro.hidden=true;
  if(app)app.hidden=true;
  document.body.classList.remove('vibeedit-intro-open','vibeedit-editor-open');
@@ -1614,13 +1613,9 @@ function wireStudioEnhancements(){
 
 function init(){
  $('#editorApp').hidden=true;
- const intro=$('#startScreen'),loader=$('#editorLoadingScreen');
- if(intro){intro.hidden=false;intro.classList.add('intro-ready');document.body.classList.add('vibeedit-intro-open');}
+ const loader=$('#editorLoadingScreen');
+ document.body.classList.remove('vibeedit-intro-open','vibeedit-editor-open');
  if(loader)loader.hidden=true;
- const openEditorButton=$('#startImportButton');
- if(openEditorButton)openEditorButton.addEventListener('click',showEditor);
- wireIntroEffects();
- wireStartScreenActions();
  wireStudioEnhancements();
  $('#undoButton').addEventListener('click',()=>applyHistory(state.historyIndex-1));
  $('#redoButton').addEventListener('click',()=>applyHistory(state.historyIndex+1));
@@ -1688,6 +1683,7 @@ function init(){
   if(e.code==='Space'&&!typing&&!state.exporting){e.preventDefault();playPlayback();}
   if(e.key==='Delete'&&!typing)deleteSelected();
  });
+ showEditor();
 }
 async function boot(){
  init();state.db=await dbOpen();resetHistory();requestPersistentStorage();registerPWA();
