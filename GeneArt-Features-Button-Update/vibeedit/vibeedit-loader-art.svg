@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+<defs>
+ <linearGradient id="night" x1="100" y1="0" x2="1790" y2="1080" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#050913"/><stop offset=".44" stop-color="#0B1020"/><stop offset="1" stop-color="#080914"/>
+ </linearGradient>
+ <radialGradient id="aura" cx="0" cy="0" r="1" gradientTransform="matrix(780 330 -430 1018 1280 490)" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#5B6EF4" stop-opacity=".34"/><stop offset=".48" stop-color="#452D91" stop-opacity=".15"/><stop offset="1" stop-color="#080914" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="cyanAura" cx="0" cy="0" r="1" gradientTransform="matrix(560 240 -270 630 430 765)" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#30D8D0" stop-opacity=".24"/><stop offset="1" stop-color="#30D8D0" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="ribbonA" x1="180" y1="900" x2="1560" y2="115" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#43D8CF"/><stop offset=".22" stop-color="#6B8CFF"/><stop offset=".48" stop-color="#A77BFF"/><stop offset=".72" stop-color="#E9A7C9"/><stop offset="1" stop-color="#F4D3A0"/>
+ </linearGradient>
+ <linearGradient id="ribbonB" x1="330" y1="980" x2="1710" y2="190" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#0E858E"/><stop offset=".3" stop-color="#405CD4"/><stop offset=".62" stop-color="#9361DC"/><stop offset="1" stop-color="#F0A3BB"/>
+ </linearGradient>
+ <linearGradient id="silver" x1="510" y1="120" x2="1510" y2="940" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#E6F7FF" stop-opacity=".7"/><stop offset=".35" stop-color="#92BFFF" stop-opacity=".08"/><stop offset=".68" stop-color="#E8C7FF" stop-opacity=".46"/><stop offset="1" stop-color="#80F1E5" stop-opacity=".2"/>
+ </linearGradient>
+ <linearGradient id="beam" x1="260" y1="800" x2="1680" y2="270" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#43D8CF" stop-opacity="0"/><stop offset=".43" stop-color="#A7B9FF" stop-opacity=".75"/><stop offset=".75" stop-color="#E0B6FF" stop-opacity=".8"/><stop offset="1" stop-color="#F3C49B" stop-opacity="0"/>
+ </linearGradient>
+ <filter id="blur48" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="48"/></filter>
+ <filter id="blur18" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="28"/><feOffset dy="28"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="floor" x1="960" y1="720" x2="960" y2="1080" gradientUnits="userSpaceOnUse"><stop stop-color="#11152A" stop-opacity="0"/><stop offset="1" stop-color="#03050C" stop-opacity=".9"/></linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#night)"/>
+<rect width="1920" height="1080" fill="url(#aura)"/>
+<rect width="1920" height="1080" fill="url(#cyanAura)"/>
+<g opacity=".14" stroke="#A4B8E9">
+ <path d="M0 180H1920M0 360H1920M0 540H1920M0 720H1920M0 900H1920"/>
+ <path d="M160 0V1080M400 0V1080M640 0V1080M880 0V1080M1120 0V1080M1360 0V1080M1600 0V1080M1840 0V1080"/>
+</g>
+<g opacity=".52" filter="url(#blur48)">
+ <ellipse cx="1320" cy="470" rx="490" ry="300" fill="#6D5BFF"/>
+ <ellipse cx="890" cy="760" rx="410" ry="205" fill="#1AB8B8"/>
+ <ellipse cx="1600" cy="850" rx="310" ry="180" fill="#C06BCF"/>
+</g>
+<!-- A single sculptural light ribbon, leaving quiet space for future studio branding. -->
+<g filter="url(#shadow)">
+ <path d="M-110 876C180 820 300 590 440 402C595 193 746 132 915 205C1080 277 1087 518 1240 579C1401 643 1561 505 1695 347C1794 230 1880 159 2024 172" stroke="url(#ribbonB)" stroke-width="104" stroke-linecap="round" opacity=".34"/>
+ <path d="M-130 829C180 780 309 565 455 382C615 181 755 138 912 213C1060 284 1087 501 1243 560C1406 622 1568 479 1702 326C1816 197 1908 144 2040 157" stroke="url(#ribbonA)" stroke-width="54" stroke-linecap="round"/>
+ <path d="M-100 817C188 767 320 554 464 371C621 174 755 150 906 221C1050 289 1091 493 1248 548C1405 603 1574 462 1714 305C1825 181 1910 139 2033 148" stroke="url(#silver)" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+</g>
+<g filter="url(#blur18)" opacity=".9">
+ <path d="M250 950C540 845 680 560 820 420C1005 234 1132 288 1255 455C1390 637 1550 650 1770 390" stroke="url(#beam)" stroke-width="30" stroke-linecap="round"/>
+</g>
+<path d="M-80 970C250 930 480 760 650 542C830 310 966 268 1085 385C1217 516 1245 719 1465 714C1652 710 1780 565 2010 350" stroke="url(#silver)" stroke-width="2" opacity=".56"/>
+<g opacity=".55">
+ <circle cx="1260" cy="540" r="8" fill="#DDFEFF"/><circle cx="1260" cy="540" r="26" stroke="#A1ECF4" stroke-opacity=".5"/>
+ <circle cx="1690" cy="348" r="5" fill="#FFE2F0"/><circle cx="1690" cy="348" r="18" stroke="#E6C3FF" stroke-opacity=".45"/>
+ <circle cx="500" cy="384" r="4" fill="#B6F8F0"/><circle cx="500" cy="384" r="15" stroke="#B6F8F0" stroke-opacity=".35"/>
+</g>
+<g fill="#D9E8FF">
+ <circle cx="240" cy="254" r="2" opacity=".55"/><circle cx="570" cy="158" r="2" opacity=".45"/><circle cx="760" cy="872" r="2" opacity=".55"/>
+ <circle cx="1080" cy="112" r="2" opacity=".55"/><circle cx="1480" cy="180" r="2" opacity=".62"/><circle cx="1810" cy="620" r="2" opacity=".56"/>
+ <circle cx="1010" cy="920" r="1.8" opacity=".5"/><circle cx="1350" cy="840" r="1.8" opacity=".45"/><circle cx="330" cy="710" r="1.8" opacity=".46"/>
+</g>
+<rect y="680" width="1920" height="400" fill="url(#floor)"/>
+<rect width="1920" height="1080" fill="none" stroke="#02040A" stroke-width="100" opacity=".32"/>
+</svg>
