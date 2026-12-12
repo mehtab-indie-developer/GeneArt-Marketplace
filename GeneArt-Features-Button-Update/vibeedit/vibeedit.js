@@ -1454,7 +1454,7 @@ function showEditor(options={}){
   if(image){image.style.animation='none';void image.offsetWidth;image.style.animation='';}
  }
  if(editorLoadingTimer!==null)clearTimeout(editorLoadingTimer);
- editorLoadingTimer=window.setTimeout(()=>{editorLoadingTimer=null;revealEditorNow();},5000);
+ editorLoadingTimer=window.setTimeout(()=>{editorLoadingTimer=null;revealEditorNow();},10000);
 }
 function openStartMediaPicker(){
  const input=$('#startMediaInput');
