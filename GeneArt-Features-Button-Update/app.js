@@ -5122,19 +5122,19 @@ const renderFeatureDetail = item => `
         </div>` : item.id === '3d-clone-studio' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live feature-app-preview-grid-3d" aria-label="3D Clone Studio feature previews">
           <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/3d-clone-studio/01-reference-scan.svg" alt="3D Clone Studio reference import with cyan surface scanning animation and exact clone comparison" loading="lazy" decoding="async" width="1600" height="900">
+            <img src="assets/features/screenshots/3d-clone-studio/reference-scan.svg" alt="3D Clone Studio reference import with cyan surface scanning animation and exact clone comparison" loading="lazy" decoding="async" width="1600" height="900">
             <figcaption><strong>01 · REFERENCE IMPORT & SCAN</strong><span>Multi-format models · linked glTF files · animated surface scan · exact clone</span></figcaption>
           </figure>
           <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/3d-clone-studio/02-topology-vertex-study.svg" alt="Topology study preview with wireframe, vertex points, geometry attributes and vertex coordinate CSV export" loading="lazy" decoding="async" width="1600" height="900">
+            <img src="assets/features/screenshots/3d-clone-studio/topology-study.svg" alt="Topology study preview with wireframe, vertex points, geometry attributes and vertex coordinate CSV export" loading="lazy" decoding="async" width="1600" height="900">
             <figcaption><strong>02 · TOPOLOGY & VERTEX STUDY</strong><span>Inspect mesh points · face connectivity · wireframe · coordinate CSV</span></figcaption>
           </figure>
           <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/3d-clone-studio/03-live-material-shape.svg" alt="Live material inspector with color presets, roughness, metalness and shape controls beside the 3D model" loading="lazy" decoding="async" width="1600" height="900">
+            <img src="assets/features/screenshots/3d-clone-studio/material-inspector.svg" alt="Live material inspector with color presets, roughness, metalness and shape controls beside the 3D model" loading="lazy" decoding="async" width="1600" height="900">
             <figcaption><strong>03 · LIVE MATERIAL & SHAPE</strong><span>Color presets · roughness · metalness · width, height and depth</span></figcaption>
           </figure>
           <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/3d-clone-studio/04-export-formats.svg" alt="Clone verification and export preview showing exact match and GLB OBJ STL and vertex CSV formats" loading="lazy" decoding="async" width="1600" height="900">
+            <img src="assets/features/screenshots/3d-clone-studio/export-formats.svg" alt="Clone verification and export preview showing exact match and GLB OBJ STL and vertex CSV formats" loading="lazy" decoding="async" width="1600" height="900">
             <figcaption><strong>04 · VERIFY & EXPORT</strong><span>Geometry match verification · GLB · OBJ · STL · vertex CSV</span></figcaption>
           </figure>
         </div>` : item.id === 'gtv' ? `
