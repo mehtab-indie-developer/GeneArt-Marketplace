@@ -40,6 +40,67 @@ function notice(message){
  toast.textContent=message;toast.classList.add('visible');
  clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('visible'),2500);
 }
+function renderCreatorMemberCard(card,profile){
+ if(!card||!profile)return;
+ const name=String(profile.name||'GTV creator');
+ const code=String(profile.gCode||'');
+ const date=profile.createdAt?new Date(profile.createdAt):null;
+ const dateLabel=date&&!Number.isNaN(date.getTime())?date.toLocaleDateString(undefined,{month:'short',year:'numeric'}):'GTV MEMBER';
+ card.querySelector('[data-card-code]').textContent=code;
+ card.querySelector('[data-card-name]').textContent=name;
+ card.querySelector('[data-card-date]').textContent=dateLabel;
+ card.setAttribute('aria-label','GTV creator membership card for '+name+', G-Code '+code);
+}
+function roundedRectPath(ctx,x,y,width,height,radius){
+ const r=Math.min(radius,width/2,height/2);
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+width-r,y);ctx.quadraticCurveTo(x+width,y,x+width,y+r);
+ ctx.lineTo(x+width,y+height-r);ctx.quadraticCurveTo(x+width,y+height,x+width-r,y+height);
+ ctx.lineTo(x+r,y+height);ctx.quadraticCurveTo(x,y+height,x,y+height-r);
+ ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+function downloadCreatorCard(code){
+ const profile=readProfiles()[String(code||'').trim().toUpperCase()];
+ if(!profile){notice('Creator profile not found in this browser.');return;}
+ const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=1000;
+ const ctx=canvas.getContext('2d');
+ if(!ctx){notice('Card download is not supported by this browser.');return;}
+ roundedRectPath(ctx,12,12,1576,976,76);
+ const base=ctx.createLinearGradient(0,0,1600,1000);base.addColorStop(0,'#121722');base.addColorStop(.48,'#34313a');base.addColorStop(1,'#10131b');
+ ctx.fillStyle=base;ctx.fill();
+ ctx.save();roundedRectPath(ctx,12,12,1576,976,76);ctx.clip();
+ const side=ctx.createLinearGradient(0,0,230,1000);side.addColorStop(0,'#f1d99c');side.addColorStop(.5,'#bc9147');side.addColorStop(1,'#76501e');ctx.fillStyle=side;ctx.fillRect(12,12,24,976);
+ for(let i=0;i<14;i++){ctx.strokeStyle='rgba(222,190,128,'+(0.035+i*.002)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(1430,780,i*40,Math.PI*1.05,Math.PI*1.75);ctx.stroke();}
+ const sheen=ctx.createLinearGradient(0,0,1500,600);sheen.addColorStop(0,'rgba(255,255,255,.10)');sheen.addColorStop(.38,'rgba(255,255,255,0)');sheen.addColorStop(1,'rgba(255,255,255,.035)');ctx.fillStyle=sheen;ctx.fillRect(12,12,1576,976);
+ ctx.restore();ctx.strokeStyle='#d8b66d';ctx.lineWidth=5;roundedRectPath(ctx,15,15,1570,970,72);ctx.stroke();
+ const gold=ctx.createLinearGradient(0,0,0,100);gold.addColorStop(0,'#f8e5b7');gold.addColorStop(1,'#bd9146');ctx.fillStyle=gold;ctx.beginPath();ctx.arc(145,145,58,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#22232a';ctx.font='bold 68px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('G',145,147);
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#fff4d9';ctx.font='bold 62px Arial,sans-serif';ctx.fillText('GTV',230,135);
+ ctx.fillStyle='#d9c69d';ctx.font='bold 21px Arial,sans-serif';ctx.fillText('GENEART VIDEO THEATRE',235,172);
+ ctx.textAlign='right';ctx.fillStyle='#e7d2a4';ctx.font='bold 22px Arial,sans-serif';ctx.fillText('CREATOR EDITION',1500,126);
+ ctx.fillStyle='rgba(228,204,157,.75)';ctx.font='bold 35px Arial,sans-serif';ctx.fillText(')))',1495,185);ctx.textAlign='left';
+ const chipX=125,chipY=270,chipW=185,chipH=140,chipGrad=ctx.createLinearGradient(chipX,chipY,chipX+chipW,chipY+chipH);
+ chipGrad.addColorStop(0,'#f4e4b5');chipGrad.addColorStop(.5,'#bd9b5b');chipGrad.addColorStop(1,'#f7e7c1');ctx.fillStyle=chipGrad;roundedRectPath(ctx,chipX,chipY,chipW,chipH,22);ctx.fill();
+ ctx.strokeStyle='rgba(95,70,33,.72)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(chipX+92,chipY);ctx.lineTo(chipX+92,chipY+chipH);ctx.moveTo(chipX,chipY+70);ctx.lineTo(chipX+chipW,chipY+70);ctx.moveTo(chipX+48,chipY);ctx.lineTo(chipX+48,chipY+70);ctx.moveTo(chipX+140,chipY+70);ctx.lineTo(chipX+140,chipY+chipH);ctx.stroke();
+ ctx.strokeStyle='rgba(255,244,213,.8)';ctx.lineWidth=3;roundedRectPath(ctx,chipX+12,chipY+12,chipW-24,chipH-24,13);ctx.stroke();
+ ctx.fillStyle='#cdb27c';ctx.font='bold 20px Arial,sans-serif';ctx.fillText('GTV CREATOR MEMBERSHIP',390,290);
+ ctx.fillStyle='#fff8e8';ctx.font='bold 29px Arial,sans-serif';ctx.fillText('G-CODE  /  PRIVATE PROFILE KEY',390,345);
+ ctx.fillStyle='#f3d89d';ctx.font='bold 61px "Courier New",monospace';ctx.fillText(String(profile.gCode||''),390,430,1080);
+ ctx.fillStyle='#d8c69f';ctx.font='bold 21px Arial,sans-serif';ctx.fillText('CARD HOLDER',130,665);
+ ctx.fillStyle='#fff8e9';ctx.font='bold 50px Arial,sans-serif';ctx.fillText(String(profile.name||'GTV creator').slice(0,32),130,730,1050);
+ ctx.fillStyle='#d8c69f';ctx.font='bold 21px Arial,sans-serif';ctx.fillText('MEMBER SINCE',130,815);
+ const joined=profile.createdAt?new Date(profile.createdAt):null;
+ const dateText=joined&&!Number.isNaN(joined.getTime())?joined.toLocaleDateString(undefined,{month:'long',year:'numeric'}):'GTV MEMBER';
+ ctx.fillStyle='#fff8e9';ctx.font='bold 32px Arial,sans-serif';ctx.fillText(dateText,130,865);
+ ctx.textAlign='right';ctx.fillStyle='#f0d69d';ctx.font='bold 82px Georgia,serif';ctx.fillText('GTV',1480,860);
+ ctx.fillStyle='#c8b58b';ctx.font='bold 18px Arial,sans-serif';ctx.fillText('GTV ACCOUNT PROOF  •  KEEP YOUR CODE PRIVATE',1480,914);ctx.textAlign='left';
+ try{
+  const link=document.createElement('a');
+  const safeName=String(profile.name||'creator').normalize('NFKD').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,40)||'creator';
+  link.download='GTV-Creator-Card-'+safeName+'.png';link.href=canvas.toDataURL('image/png');
+  document.body.append(link);link.click();link.remove();notice('Your GTV creator card has been downloaded.');
+ }catch(_){notice('Could not create the card image in this browser.');}
+}
+
 function readProfiles(){
  try{const value=JSON.parse(localStorage.getItem(storeKey)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}
  catch(_){return {};}
@@ -245,6 +306,7 @@ function showProfile(rawCode){
  currentProfileCode=code;
  const avatarHost=$('#gtvProfileAvatar');avatarHost.replaceChildren(makeAvatarFrame(profile.avatar||'avatar-01'));
  $('#gtvProfileName').textContent=profile.name||'GTV creator';
+ renderCreatorMemberCard($('#gtvProfileMemberCard'),profile);
 
  $('#gtvProfileBio').textContent=profile.bio||'No bio added.';
  const joined=profile.createdAt?new Date(profile.createdAt):null;
@@ -551,8 +613,12 @@ $('#gtvRegistrationForm').addEventListener('submit',event=>{
  const record={gCode:code,name:name,email:email,bio:bio,youtubeChannelUrl:youtubeChannelUrl,platforms:collectedPlatforms.links,avatar:selectedAvatar,socials:[],videos:[],createdAt:new Date().toISOString(),schemaVersion:4};
  profiles[code]=record;
  if(!writeProfiles(profiles)){formError('Browser storage is unavailable. Please enable site storage and try again.');return;}
- latestCode=code;rememberActiveCode(code);$('#gtvIssuedCode').textContent=code;openView('success');
+ latestCode=code;rememberActiveCode(code);$('#gtvIssuedCode').textContent=code;
+ renderCreatorMemberCard($('#gtvSuccessMemberCard'),record);
+ openView('success');
 });
+$('#gtvDownloadSuccessCard').addEventListener('click',()=>downloadCreatorCard(latestCode));
+$('#gtvDownloadProfileCard').addEventListener('click',()=>downloadCreatorCard(currentProfileCode));
 $('#gtvCopyCode').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(latestCode);notice('G-Code copied. Keep it safe.');}
  catch(_){notice('Copy is unavailable. Please copy the code manually.');}
