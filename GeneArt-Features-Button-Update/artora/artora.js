@@ -3009,8 +3009,7 @@ function initialize(){
   const launchRequested=new URLSearchParams(window.location.search).get('launch')==='1';
   if(launchRequested){
     hideStartScreen();
-    $('#stageHint').textContent='Canvas ready · Choose a tool or open an image to begin.';
-    $('#stageHint').hidden=false;
+    $('#stageHint').hidden=true;
     setInspector('layers');
   }
   syncRightBrushDock();
