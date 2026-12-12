@@ -349,6 +349,39 @@ body.texture-mode .texture-page-status{margin:0 0 13px;padding:10px 12px;border:
 @media(max-width:720px){.scan-hud{left:10px;top:42px;width:min(270px,calc(100% - 132px));padding:9px 10px}}
 @media(max-width:430px){.scan-hud{width:min(225px,calc(100% - 112px))}}
 
+</style><style id="cloneAttributionGuideStyles">
+.clone-license-panel{margin-top:22px;padding:20px;border:1px solid #51d9d044;border-radius:16px;background:linear-gradient(145deg,#112337,#0c1726 68%,#0b1b27);box-shadow:0 16px 42px #0003}
+.clone-license-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:17px}
+.license-kicker{color:#7af2df;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.clone-license-heading h2{font:600 21px 'Space Grotesk';letter-spacing:-.4px;margin:5px 0}
+.clone-license-heading p{max-width:720px;margin:0;color:#a3b6c8;font-size:11px;line-height:1.6}
+.license-version{border:1px solid #58dccc66;border-radius:7px;padding:7px 9px;color:#9bfff1;font:700 10px 'Space Grotesk';white-space:nowrap}
+.license-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.license-form-grid label{display:grid;gap:6px;color:#b7c8d9;font-size:10px;font-weight:700}
+.license-form-grid label span{display:inline;color:#7f9aaf;font-weight:400}
+.license-form-grid input{min-width:0;width:100%;padding:10px 11px;border:1px solid #31475e;border-radius:8px;background:#091827;color:#eafaff;font:500 12px 'DM Sans'}
+.license-form-grid input:focus{outline:1px solid #5ce2d5;border-color:#5ce2d5}
+.license-credit-preview{margin-top:14px;padding:13px 14px;border:1px solid #51d9d066;border-radius:10px;background:#071922}
+.license-credit-preview>div{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#78e9db;font:700 9px 'Space Grotesk';letter-spacing:1px}
+.license-credit-preview p{margin:10px 0 0;color:#ecfffc;font:500 13px/1.6 'DM Sans';overflow-wrap:anywhere}
+.license-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.license-terms-grid article{padding:12px 13px;border:1px solid #2b4055;border-radius:9px;background:#0b1826}
+.license-terms-grid b{color:#e1f5ff;font:600 11px 'Space Grotesk'}
+.license-terms-grid p{margin:6px 0 0;color:#93a9bd;font-size:10px;line-height:1.65}
+.license-footer{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:14px;padding-top:14px;border-top:1px solid #314359}
+.license-footer strong{font:600 11px 'Space Grotesk';color:#c9f5f1}
+.license-footer p{margin:5px 0 0;max-width:650px;color:#8ea5b9;font-size:10px;line-height:1.6}
+.license-footer .btn{flex:0 0 auto}
+.license-footer .btn:disabled{opacity:.4;cursor:not-allowed}
+.license-disclaimer{margin:12px 0 0;color:#748da2;font-size:9px;line-height:1.6}
+:root[data-theme="light"] .clone-license-panel{background:linear-gradient(145deg,#fff,#f0f8fb);border-color:#a9c9d7}
+:root[data-theme="light"] .clone-license-heading p,:root[data-theme="light"] .license-terms-grid p,:root[data-theme="light"] .license-footer p,:root[data-theme="light"] .license-disclaimer{color:#526a7f}
+:root[data-theme="light"] .license-terms-grid article{background:#f7fbfd;border-color:#d2e0e8}
+:root[data-theme="light"] .license-terms-grid b{color:#193349}
+:root[data-theme="light"] .license-form-grid input{background:#fff;color:#183045;border-color:#cbd9e4}
+:root[data-theme="light"] .license-credit-preview{background:#edf8f8;border-color:#9bcac8}
+:root[data-theme="light"] .license-credit-preview p{color:#173a48}
+@media(max-width:720px){.clone-license-panel{padding:14px}.license-form-grid,.license-terms-grid{grid-template-columns:1fr}.license-footer{align-items:stretch;flex-direction:column}.license-footer .btn{width:100%}.clone-license-heading h2{font-size:18px}}
 </style></head>
 <body><div class="shell">
 <header class="topbar"><div class="brand"><div class="brandmark">G</div><div>3D CLONE STUDIO <small>GENEART / MODEL WORKSPACE</small></div></div><div class="topright"><div class="status"><i class="dot"></i> Local workspace ready</div><button class="btn ghost" id="themeToggle" type="button" aria-label="Switch to light theme">☼ Light mode</button><button class="btn ghost" id="helpBtn" type="button">Help & guide</button><button class="btn primary" id="exportTop">Export model ↗</button></div></header>
@@ -427,8 +460,43 @@ body.texture-mode .texture-page-status{margin:0 0 13px;padding:10px 12px;border:
 <article class="guide-card"><div class="guide-visual"><svg viewBox="0 0 320 150" role="img" aria-label="Procedurally varied 3D model"><defs><linearGradient id="clonePreview" x2="1" y2="1"><stop stop-color="#bdfff7"/><stop offset="1" stop-color="#6276c6"/></linearGradient></defs><path d="M160 12 226 49l-8 54-58 35-64-35-8-54Z" fill="url(#clonePreview)" stroke="#d0fff8" stroke-width="2"/><path d="m160 12 0 126M94 49l66 38 66-38M96 103l64-16 58 16" fill="none" stroke="#ecfffc" opacity=".72"/></svg></div><div><small>02 / GENERATE</small><h3>Create a variation</h3><p>Adjust variation strength and detail preservation, then generate an editable copy of the source geometry.</p></div></article>
 <article class="guide-card"><div class="guide-visual material-visual"><span>MATTE</span><span>METAL</span><span>GLOW</span></div><div><small>03 / REFINE</small><h3>Finish the surface</h3><p>Set a base color, choose a material preset, and adjust roughness, metalness, width, height and depth.</p></div></article>
 <article class="guide-card"><div class="guide-visual export-visual"><div class="file-preview">3D</div><div class="file-types">GLB · OBJ · STL</div></div><div><small>04 / EXPORT</small><h3>Download your model</h3><p>Export the generated model in GLB, OBJ or STL format for use in other 3D applications.</p></div></article>
+
+<article class="guide-card"><div class="guide-visual"><svg viewBox="0 0 320 150" role="img" aria-label="Volumetric particle scan"><g fill="none" stroke="#5beadd" stroke-width="1.2"><ellipse cx="160" cy="76" rx="70" ry="55" stroke-dasharray="3 5"/><ellipse cx="160" cy="76" rx="48" ry="38"/><path d="M90 76h140M160 18v116"/></g><g fill="#9bfff4"><circle cx="133" cy="42" r="2"/><circle cx="181" cy="31" r="2"/><circle cx="207" cy="65" r="2"/><circle cx="116" cy="82" r="2"/><circle cx="153" cy="103" r="2"/><circle cx="190" cy="92" r="2"/><circle cx="163" cy="54" r="2.5"/><circle cx="139" cy="72" r="1.8"/><circle cx="177" cy="76" r="2"/></g><path d="M85 50h150" stroke="#8affec" stroke-width="3" opacity=".6"/><path d="M90 55h140" stroke="#8affec" stroke-width="14" opacity=".08"/></svg></div><div><small>02 / LIDAR SCAN</small><h3>Watch the 3D surface capture</h3><p>The scanner samples real triangle surfaces into a glowing volumetric point cloud. A moving scan plane reveals the model while floating lab panels report vertex, face and mesh counts.</p></div></article>
+<article class="guide-card"><div class="guide-visual"><svg viewBox="0 0 320 150" role="img" aria-label="Exact clone and variation comparison"><g fill="none" stroke="#70eee0" stroke-width="2"><path d="M80 35 120 57v40l-40 22-40-22V57Z"/><path d="M80 35v84M40 57l40 23 40-23"/></g><path d="M160 76h38m-10-10 10 10-10 10" fill="none" stroke="#9bb3ff" stroke-width="3"/><g transform="translate(240 0) skewY(-7)" fill="#8d9eff" stroke="#d7dfff" stroke-width="2"><path d="M0 35 40 57l-6 43-38 20-36-21-4-41Z"/><path d="M0 35v85M-44 58l44 23 40-24" fill="none"/></g></svg></div><div><small>03 / CLONE MODES</small><h3>Choose exact copy or variation</h3><p>Exact clone duplicates the reference geometry and vertex locations. Variation intentionally changes mesh positions. Verify an exact copy before editing shape or proportions.</p></div></article>
+<article class="guide-card"><div class="guide-visual material-visual"><span>UV</span><span>PAINT</span><span>PNG</span></div><div><small>04 / ARTORA EDIT</small><h3>Edit texture maps in Artora</h3><p>On a texture card, choose Edit in Artora. The bitmap opens as an image page in the connected editor. Use its professional brush, eraser, layers, selections and image tools, then press Apply to 3D Studio to replace that clone map.</p></div></article>
+<article class="guide-card"><div class="guide-visual export-visual"><div class="file-preview">✓</div><div class="file-types">GLB · OBJ · STL · CSV</div></div><div><small>05 / VERIFY & EXPORT</small><h3>Check the mesh and export</h3><p>Analyze vertices, faces and edges. Export GLB with embedded GeneArt attribution metadata, OBJ with credit comments, or STL with the downloadable license notice alongside it.</p></div></article>
 </div>
-<div class="extra-footnote">Texture Studio previews the image maps already present in your model and lets you replace the base-colour map or adjust UV tiling. Brush-based UV texture painting is not part of this version.</div>
+
+<section class="clone-license-panel" aria-labelledby="cloneLicenseTitle">
+ <div class="clone-license-heading">
+  <div><span class="license-kicker">GENEART / REQUIRED ATTRIBUTION</span><h2 id="cloneLicenseTitle">Clone Attribution License 1.0</h2><p>Give your clone a publishable name, preserve the source creator's credit and carry GeneArt attribution wherever you share it.</p></div>
+  <span class="license-version">GCAL-1.0</span>
+ </div>
+ <div class="license-form-grid">
+  <label>Model name to publish<input id="licenseModelName" type="text" maxlength="100" placeholder="Enter the model name"></label>
+  <label>Original creator / rights holder<input id="licenseOriginalCreator" type="text" maxlength="120" placeholder="Name shown by the source creator"></label>
+  <label>Cloned by / studio<input id="licenseCloneCreditName" type="text" maxlength="100" value="GeneArt"></label>
+  <label>Original source or licence URL <span>(optional)</span><input id="licenseSourceReference" type="url" maxlength="500" placeholder="https://…"></label>
+ </div>
+ <div class="license-credit-preview">
+  <div><span>REQUIRED CREDIT — COPY THIS WITH YOUR MODEL</span><button class="btn" id="copyLicenseCredit" type="button">Copy credit</button></div>
+  <p id="licenseCreditPreview">“Your model name” — Cloned with GeneArt 3D Clone Studio by GeneArt.</p>
+ </div>
+ <div class="license-terms-grid">
+  <article><b>1. Permission for the clone output</b><p>Where the original model licence and applicable rights allow it, you may use, reproduce, modify and redistribute the GeneArt-generated clone output for personal or commercial projects.</p></article>
+  <article><b>2. Attribution is mandatory</b><p>Whenever you publish, display, sell, distribute or share the clone or a derivative, include the required credit line above in the listing, project credits, description or accompanying documentation.</p></article>
+  <article><b>3. Keep this notice with the file</b><p>Do not remove or conceal the GeneArt attribution metadata in GLB exports. Keep the accompanying GCAL-1.0 notice with OBJ/STL exports and pass it on with redistributed copies.</p></article>
+  <article><b>4. Respect the original model</b><p>This licence does not replace, extend or override the source model's licence. Original creator rights, restrictions, attribution, share-alike and non-commercial terms still apply. You must have permission to clone and use the source asset.</p></article>
+  <article><b>5. No false authorship or endorsement</b><p>Do not claim that you created the original source model, remove its creator credit, or imply that the original creator endorses your clone.</p></article>
+  <article><b>6. No warranty</b><p>The clone output and this attribution notice are provided without warranty. You are responsible for checking source rights and compliance before publishing or selling.</p></article>
+ </div>
+ <div class="license-footer">
+  <div><strong>Export behaviour</strong><p>GLB stores the credit and licence data in model metadata. OBJ carries credit comments in the file. STL cannot reliably store this text, so download the GCAL-1.0 notice and keep it beside the STL.</p></div>
+  <button class="btn primary" id="downloadCloneLicense" type="button" disabled>↓ Download licence & credit (.txt)</button>
+ </div>
+ <p class="license-disclaimer">GCAL-1.0 is a custom GeneArt attribution notice, not a standard open-source licence or legal advice. It only covers the GeneArt clone output to the extent you have rights to create and share that output; the original asset's licence always takes priority.</p>
+</section>
+<div class="extra-footnote">Texture Studio previews the image maps already present in your model and lets you replace the base-colour map or adjust UV tiling. Artora is the connected bitmap editor; brush-based painting directly on the 3D surface is not part of this version.</div>
 </section>
 <section class="extra-page" data-extra-page="project" hidden>
 <div class="extra-heading"><div><div class="eyebrow">PROJECT / SESSION</div><h1>Project settings</h1><p>Name this working session and review its current model state.</p></div><button class="btn" type="button" data-page="studio">← Back to studio</button></div>
