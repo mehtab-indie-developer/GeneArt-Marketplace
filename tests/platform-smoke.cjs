@@ -76,6 +76,13 @@ const BASE = 'http://127.0.0.1:8787';
       'Artora start screen does not fit the available canvas viewport');
     assert(launchLayout.scrollHeight <= launchLayout.clientHeight + 2,
       'Artora desktop start screen should fit without internal vertical scrolling');
+    const iconStyle = await page.locator('.tool-button[data-tool="brush"] svg').evaluate(svg => {
+      const style = getComputedStyle(svg);
+      return { strokeWidth: parseFloat(style.strokeWidth), stroke: style.stroke, opacity: parseFloat(style.opacity) };
+    });
+    assert(iconStyle.strokeWidth >= 2.1, 'Toolbar icons still use thin, hard-to-see strokes: ' + JSON.stringify(iconStyle));
+    assert(iconStyle.opacity >= 1, 'Toolbar icons are partially transparent: ' + JSON.stringify(iconStyle));
+    assert(iconStyle.stroke !== 'none', 'Toolbar icon strokes are missing');
     await page.locator('#startNewPage').click();
     await page.locator('#startScreen').waitFor({ state: 'hidden' });
     const canvas = page.locator('#artboard');
