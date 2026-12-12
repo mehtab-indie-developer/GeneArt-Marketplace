@@ -4634,7 +4634,33 @@ html,body{
   }
   .mode-button{height:21px!important;padding:0 10px!important;font-size:9px!important;border-radius:3px!important}
   .mode-dot{width:5px!important;height:5px!important;margin-right:5px!important}
-  .top-actions{display:none!important}
+  
+  .top-actions{
+    position:fixed!important;top:62px!important;left:10px!important;right:220px!important;
+    height:34px!important;min-height:34px!important;display:flex!important;align-items:center!important;
+    justify-content:flex-start!important;gap:6px!important;margin:0!important;padding:3px 10px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    background:linear-gradient(180deg,#47525c,#303a43)!important;
+    border-bottom:1px solid #1c252d!important;border-top:1px solid #576570!important;
+    z-index:95!important;
+  }
+  .top-actions .top-button,.top-actions .icon-action{
+    flex:0 0 auto!important;height:26px!important;min-width:27px!important;
+    border:1px solid #60707c!important;border-radius:4px!important;
+    background:linear-gradient(#57636e,#3a454e)!important;color:#f0f5f8!important;
+    padding:0 8px!important;font-size:9px!important;
+  }
+  .top-actions .icon-action{width:28px!important;padding:0!important}
+  .top-actions .save-button{background:linear-gradient(#276347,#1e4b36)!important;border-color:#4e9873!important}
+  .top-actions .export-button{background:linear-gradient(#2882bd,#1d6498)!important;border-color:#58a2d1!important}
+  .top-actions .export-format{height:26px!important;flex:0 0 54px!important}
+  .mode-switch{
+    position:fixed!important;top:67px!important;right:12px!important;z-index:96!important;
+    height:24px!important;margin:0!important;padding:1px!important;
+    border-color:#53616d!important;background:#18212a!important;
+  }
+  .mode-button{height:20px!important;padding:0 7px!important;font-size:8px!important}
+
 
   .workspace{
     grid-template-columns:102px minmax(0,1fr) 252px!important;
@@ -4643,7 +4669,7 @@ html,body{
   .editor{
     display:grid!important;
     /* Direct children: menu, tool options, document bar, page tabs, canvas, status. */
-    grid-template-rows:30px 44px 29px 27px minmax(0,1fr) 23px!important;
+    grid-template-rows:30px 34px 44px 29px 27px minmax(0,1fr) 23px!important;
     min-height:0!important;min-width:0!important;background:#252d35!important;
   }
   .studio-menu-bar{height:30px!important;min-height:30px!important;padding:0 8px!important}
@@ -4826,7 +4852,7 @@ html,body{
 
 /* Smaller screens keep the existing responsive panel controls, but still give the canvas a real row. */
 @media(max-width:1180px){
-  .editor{grid-template-rows:30px 44px 29px 27px minmax(0,1fr) 23px!important}
+  .editor{grid-template-rows:30px 34px 44px 29px 27px minmax(0,1fr) 23px!important}
 }
 
 
@@ -4848,13 +4874,13 @@ html,body{
   /* Expose the editor's six existing children as grid items without replacing them. */
   .editor{display:contents!important}
   .studio-menu-bar{grid-column:1/-1!important;grid-row:1!important;width:100%!important}
-  .tool-options-toolbar{grid-column:1/-1!important;grid-row:2!important;width:100%!important}
-  .document-bar{grid-column:1/-1!important;grid-row:3!important;width:100%!important}
-  .page-tabs{grid-column:2!important;grid-row:4!important;width:100%!important}
-  .canvas-stage{grid-column:2!important;grid-row:5!important;width:100%!important;height:100%!important}
-  .statusbar{grid-column:1/-1!important;grid-row:6!important;width:100%!important}
-  .toolbox{grid-column:1!important;grid-row:5!important;width:102px!important;height:100%!important}
-  .inspector{grid-column:3!important;grid-row:5!important;width:252px!important;height:100%!important}
+  .tool-options-toolbar{grid-column:1/-1!important;grid-row:3!important;width:100%!important}
+  .document-bar{grid-column:1/-1!important;grid-row:4!important;width:100%!important}
+  .page-tabs{grid-column:2!important;grid-row:5!important;width:100%!important}
+  .canvas-stage{grid-column:2!important;grid-row:6!important;width:100%!important;height:100%!important}
+  .statusbar{grid-column:1/-1!important;grid-row:7!important;width:100%!important}
+  .toolbox{grid-column:1!important;grid-row:6!important;width:102px!important;height:100%!important}
+  .inspector{grid-column:3!important;grid-row:6!important;width:252px!important;height:100%!important}
 }
 
 
@@ -4871,4 +4897,13 @@ html,body{
 @media(min-width:1181px){
   .toolbox{position:relative!important;z-index:60!important}
   .toolbox .right-colour-dock{left:110px!important;z-index:40!important;pointer-events:auto!important}
+}
+
+
+/* Compact application toolbar is visible and clickable above the brush-options row. */
+@media(min-width:1181px){
+  .topbar{overflow:visible!important}
+  .top-actions .top-divider{background:#788691!important}
+  .top-actions .top-button:hover,.top-actions .icon-action:hover{background:#65737d!important;color:#fff!important}
+  .top-actions button:focus-visible{outline:2px solid #75c5f5!important;outline-offset:-2px!important}
 }
