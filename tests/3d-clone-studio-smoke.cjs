@@ -88,7 +88,7 @@ const OBJ = [
     let csv = '';
     for await (const chunk of csvStream) csv += chunk.toString();
     assert(csv.startsWith('mesh_index,mesh_name,vertex_index,local_x,local_y,local_z,world_x,world_y,world_z'), 'Vertex map CSV header is incorrect');
-    assert(csv.trim().split('\\n').length >= 9, 'Vertex map CSV did not include the source vertex coordinates');
+    assert(csv.trim().split(/\r?\n/).length >= 9, 'Vertex map CSV did not include the source vertex coordinates');
 
     // Model library content and import shortcut.
     await page.locator('.sidebar [data-page="library"]').click();
