@@ -4478,3 +4478,169 @@ html,body{
 .canvas-size-extension .field-label{margin-bottom:8px}
 .canvas-size-extension select{height:32px!important;border:1px solid #c2d2dc!important;border-radius:6px!important;background:#fff!important;color:#2d4b5e!important}
 @media(max-width:620px){.canvas-size-summary,.canvas-size-resolution-grid,.canvas-size-print-fields{grid-template-columns:1fr}.canvas-size-percentage-row{grid-template-columns:1fr}.canvas-size-mode button{font-size:9px!important;padding:0 3px!important}}
+
+
+/* CLASSIC PAINT WORKSPACE — clearer left tool/colour dock and two permanent right dock panels. */
+@media (min-width:1181px){
+  .workspace{
+    grid-template-columns:112px minmax(0,1fr) 278px!important;
+    background:#e8eef2!important;
+  }
+  .toolbox{
+    grid-template-columns:repeat(2,minmax(0,42px))!important;
+    gap:3px 5px!important;
+    padding:8px 6px 12px!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    background:linear-gradient(180deg,#f7fafc 0%,#e9eff3 100%)!important;
+    border-right:1px solid #bdcbd4!important;
+    box-shadow:inset -1px 0 #fff!important;
+  }
+  .toolbox-heading{
+    color:#516b7a!important;font-size:9px!important;letter-spacing:.12em!important;
+    padding:5px 4px 8px!important;border-bottom:1px solid #cbd8df!important;
+  }
+  .toolbox .tool-button{
+    width:42px!important;min-width:42px!important;height:35px!important;min-height:35px!important;
+    border-radius:5px!important;color:#355366!important;
+  }
+  .toolbox .tool-button svg{width:21px!important;height:21px!important;stroke-width:2.1!important}
+  .toolbox .tool-button.active{
+    border-color:#80b4d1!important;
+    background:linear-gradient(#eaf7fd,#cce7f5)!important;
+    color:#105d8c!important;
+    box-shadow:inset 0 1px 2px #fff,0 1px 3px rgba(45,90,115,.15)!important;
+  }
+  .toolbox .right-colour-dock{
+    padding:8px 2px 6px!important;margin-top:5px!important;
+    border-top:1px solid #bdcbd4!important;background:linear-gradient(180deg,#f7fafc,#eaf1f5)!important;
+    border-radius:6px!important;
+  }
+  .right-dock-section-heading{
+    color:#39586b!important;font-size:9px!important;
+  }
+  .right-dock-section-heading span{
+    color:#8096a3!important;font-size:6px!important;
+  }
+  .toolbox .color-wheel-dock{
+    grid-template-rows:auto 78px auto auto!important;gap:4px!important;
+  }
+  .toolbox .color-wheel-stage{width:76px!important;height:76px!important}
+  .toolbox #colorWheelCanvas{width:76px!important;height:76px!important}
+  .toolbox .color-wheel-current span{font-size:7px!important}
+  .toolbox .color-wheel-current i{width:31px!important;height:20px!important}
+  .toolbox .color-wheel-swatches button{height:15px!important}
+
+  /* The right dock mirrors Paint.NET: History above Layers, both visible together. */
+  .inspector{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(150px,.92fr) minmax(190px,1.08fr)!important;
+    gap:0!important;min-width:0!important;min-height:0!important;overflow:hidden!important;
+    padding:0!important;background:#dce5ea!important;
+    border-left:1px solid #b4c2cb!important;
+  }
+  .inspector>.right-tool-options-dock,
+  .inspector>.right-brush-dock,
+  .inspector>.inspector-tabs{display:none!important}
+  .inspector>.inspector-panel{
+    min-height:0!important;min-width:0!important;overflow:auto!important;
+    padding:9px 10px 12px!important;
+    background:linear-gradient(180deg,#f8fafb,#edf2f5)!important;
+    color:#304b5c!important;
+    border:0!important;border-bottom:1px solid #bccbd4!important;
+    box-shadow:inset 0 1px #fff!important;
+  }
+  .inspector>#historyPanel{grid-column:1!important;grid-row:1!important}
+  .inspector>#layersPanel{
+    display:block!important;grid-column:1!important;grid-row:2!important;
+    border-top:1px solid #bac9d2!important;border-bottom:0!important;
+  }
+  .inspector>#layersPanel[hidden]{display:block!important}
+  .inspector>#propertiesPanel,.inspector>#assetsPanel,.inspector>#colorsPanel{
+    grid-column:1!important;grid-row:1!important;
+  }
+  .inspector>#historyPanel[hidden],
+  .inspector>#propertiesPanel[hidden],
+  .inspector>#assetsPanel[hidden],
+  .inspector>#colorsPanel[hidden]{display:none!important}
+  .inspector .panel-title{
+    position:sticky;top:-9px;z-index:2;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin:-9px -10px 8px!important;padding:9px 10px!important;
+    border-bottom:1px solid #c7d5dd!important;
+    background:linear-gradient(#fdfefe,#e8eff3)!important;
+    color:#35566a!important;font-size:10px!important;font-weight:850!important;
+    letter-spacing:.02em!important;
+  }
+  .inspector .panel-actions{
+    position:sticky;top:30px;z-index:1;
+    display:flex!important;flex-wrap:wrap!important;gap:5px!important;
+    margin:0 0 8px!important;padding:5px 0!important;
+    background:#f0f5f7!important;
+  }
+  .inspector .panel-actions button{
+    min-height:26px!important;padding:0 8px!important;
+    border:1px solid #c1d1da!important;border-radius:5px!important;
+    background:linear-gradient(#fff,#edf3f6)!important;color:#3b6075!important;
+    font-size:8px!important;font-weight:750!important;
+  }
+  .inspector .panel-actions button:hover{
+    border-color:#8fbad0!important;background:#e6f4fb!important;color:#155c83!important;
+  }
+  .layer-item{
+    min-height:33px!important;gap:3px!important;
+    background:#fbfdfe!important;border:1px solid #d0dce3!important;
+    border-radius:5px!important;
+  }
+  .layer-item.selected{
+    background:#e0f1f9!important;border-color:#8bbbd3!important;
+  }
+  .layer-visibility,.layer-lock,.layer-order,.layer-delete{
+    width:22px!important;min-width:22px!important;height:24px!important;
+    border:1px solid transparent!important;border-radius:4px!important;
+    background:transparent!important;color:#567487!important;
+  }
+  .layer-visibility:hover,.layer-lock:hover,.layer-order:hover,.layer-delete:hover{
+    border-color:#bdd5e1!important;background:#edf7fb!important;color:#1c638e!important;
+  }
+  .history-entry{
+    min-height:28px!important;margin-bottom:3px!important;
+    background:#fbfdfe!important;border:1px solid #d0dce3!important;
+    border-radius:5px!important;
+  }
+  .history-entry.current,.history-entry:hover{
+    background:#e3f2f9!important;border-color:#8ebbd1!important;
+  }
+  .classic-colour-controls{
+    display:grid;grid-template-columns:1fr;gap:4px;margin:0 0 6px;
+  }
+  .classic-colour-controls>label{
+    color:#617b89;font-size:7px;font-weight:800;letter-spacing:.05em;
+  }
+  .classic-colour-controls select{
+    width:100%;height:24px;min-width:0;padding:0 5px;
+    border:1px solid #bdcbd4;border-radius:4px;background:#fff;color:#35586c;
+    font-size:8px;font-weight:700;
+  }
+  .classic-colour-utility-row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .classic-colour-utility-row button,.classic-hex-row button{
+    min-width:0;height:23px;padding:0 4px;
+    border:1px solid #bfd0da;border-radius:4px;
+    background:linear-gradient(#fff,#eaf1f5);color:#42677c;
+    font-size:7px;font-weight:800;cursor:pointer;
+  }
+  .classic-colour-utility-row button:hover,.classic-hex-row button:hover{
+    border-color:#8fb9ce;background:#eaf6fb;color:#1c668e;
+  }
+  .classic-hex-row{display:grid;grid-template-columns:26px minmax(0,1fr) 35px;gap:3px;align-items:center;margin:0 0 6px}
+  .classic-hex-row label{color:#617b89;font-size:7px;font-weight:900}
+  .classic-hex-row input{
+    width:100%;min-width:0;height:23px;padding:0 5px;
+    border:1px solid #bdcbd4;border-radius:4px;background:#fff;color:#35586c;
+    font:700 8px ui-monospace,Consolas,monospace;text-transform:uppercase;
+  }
+  .classic-colour-utility-row button:focus-visible,.classic-hex-row button:focus-visible,
+  .classic-hex-row input:focus-visible,.classic-colour-controls select:focus-visible{
+    outline:2px solid #75b9da;outline-offset:1px;
+  }
+}
