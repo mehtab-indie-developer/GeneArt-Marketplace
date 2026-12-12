@@ -31,10 +31,10 @@ const OBJ = [
     assert.equal(await page.locator('#generateBtn').isDisabled(), true, 'Exact clone should stay disabled until a reference is imported');
     assert.equal(await page.locator('#variationBtn').isDisabled(), true, 'Variation should stay disabled until a reference is imported');
     assert.equal(await page.locator('#baseColor').isDisabled(), true, 'Material editing should stay disabled until a clone exists');
-    const desktopLayout = await page.evaluate(() => ({ inspector: getComputedStyle(document.querySelector('.rightbar')).position, viewportHeight: document.querySelector('#refView').getBoundingClientRect().height, inspectorLeft: document.querySelector('.rightbar').getBoundingClientRect().left }));
+    const desktopLayout = await page.evaluate(() => ({ inspector: getComputedStyle(document.querySelector('.rightbar')).position, viewportHeight: document.querySelector('#refView').getBoundingClientRect().height, inspectorLeft: document.querySelector('.rightbar').getBoundingClientRect().left, cloneRight: document.querySelector('#cloneView').getBoundingClientRect().right }));
     assert.equal(desktopLayout.inspector, 'sticky', 'Desktop inspector is not fixed beside the 3D viewport');
     assert(desktopLayout.viewportHeight <= 370, '3D viewport is too tall to keep controls visible with it');
-    assert(desktopLayout.inspectorLeft > document.querySelector('#cloneView').getBoundingClientRect().right - 40, 'Inspector is not alongside the 3D viewport');
+    assert(desktopLayout.inspectorLeft > desktopLayout.cloneRight - 40, 'Inspector is not alongside the 3D viewport');
     assert.equal(await page.locator('.bottomgrid .panel').count(), 1, 'Duplicate material sliders still appear below the viewer');
 
     // Header theme and help actions.
