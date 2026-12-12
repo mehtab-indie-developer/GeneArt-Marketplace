@@ -4398,3 +4398,8 @@ html,body{
   .canvas-size-body{padding:12px}
   .canvas-size-modal .modal-footer-actions{padding:10px 12px}
 }
+/* Artora rounded-square app mark: keep its full gradient visible in the editor chrome. */
+.brand img,.bg-brand-mark-image{
+  border-radius:23%!important;object-fit:contain!important;
+  filter:drop-shadow(0 2px 7px rgba(92,105,255,.24))!important;
+}
