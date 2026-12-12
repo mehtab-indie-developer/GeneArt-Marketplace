@@ -72,6 +72,23 @@ const OBJ = [
     await chooser.setFiles({ name: 'geneart-smoke-cube.obj', mimeType: 'text/plain', buffer: Buffer.from(OBJ) });
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasReference === true, null, { timeout: 15000 });
     assert((await page.locator('#refInfo').innerText()).includes('geneart-smoke-cube.obj'), 'Reference import did not update the UI');
+    await page.locator('#analyzeBtn').click();
+    const topology = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.topology);
+    assert.equal(topology.meshCount, 1, 'Topology study did not count the imported mesh');
+    assert.equal(topology.uniquePoints, 8, 'Topology study did not weld the cube seam vertices into 8 point locations');
+    assert.equal(topology.triangles, 12, 'Topology study did not count the cube triangle faces');
+    assert.equal(topology.edges, 18, 'Topology study did not count the cube edges and triangulation diagonals');
+    assert.equal(topology.boundaryEdges, 0, 'Closed cube was incorrectly reported with open edges');
+    assert.equal(topology.nonManifoldEdges, 0, 'Closed cube was incorrectly reported with non-manifold edges');
+    const vertexMapPromise = page.waitForEvent('download');
+    await page.locator('#exportVertexMapBtn').click();
+    const vertexMap = await vertexMapPromise;
+    assert.equal(vertexMap.suggestedFilename(), 'geneart-vertex-map.csv', 'Vertex coordinate map did not download');
+    const csvStream = await vertexMap.createReadStream();
+    let csv = '';
+    for await (const chunk of csvStream) csv += chunk.toString();
+    assert(csv.startsWith('mesh_index,mesh_name,vertex_index,local_x,local_y,local_z,world_x,world_y,world_z'), 'Vertex map CSV header is incorrect');
+    assert(csv.trim().split('\\n').length >= 9, 'Vertex map CSV did not include the source vertex coordinates');
 
     // Model library content and import shortcut.
     await page.locator('.sidebar [data-page="library"]').click();
@@ -83,7 +100,18 @@ const OBJ = [
     await page.locator('.sidebar [data-page="studio"]').click();
     await page.locator('#generateBtn').click();
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasClone === true, null, { timeout: 10000 });
-    assert((await page.locator('#cloneInfo').innerText()).includes('variation ready'), 'Generate variation did not update status');
+    assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.cloneMode), 'exact', 'Primary clone action did not create exact-copy mode');
+    assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.independentGeometry), true, 'Clone geometry was not deeply copied from the source');
+    assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.exactMatch), true, 'Exact clone failed its vertex, index, attribute and transform comparison');
+    assert((await page.locator('#cloneInfo').innerText()).includes('exact match'), 'Exact clone did not update the UI status');
+    await page.locator('#showVertices').check();
+    await page.locator('#showWireframe').check();
+    let overlays = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.overlayCounts);
+    assert(overlays.points > 0 && overlays.lines > 0, 'Vertex and wireframe inspection overlays did not appear');
+    await page.locator('#showVertices').uncheck();
+    await page.locator('#showWireframe').uncheck();
+    await page.locator('#verifyBtn').click();
+    assert((await page.locator('#topologyStatus').innerText()).includes('Exact clone verified'), 'Explicit clone verification failed');
     assert.equal(await page.locator('#exportBtn').isEnabled(), true, 'Inspector export did not unlock');
     assert.equal(await page.locator('#exportTop').isEnabled(), true, 'Top export did not unlock');
     const normalizedScale = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.scale);
@@ -144,14 +172,14 @@ const OBJ = [
     let downloadPromise = page.waitForEvent('download');
     await page.locator('#exportTop').click();
     let download = await downloadPromise;
-    assert.equal(download.suggestedFilename(), 'geneart-variation.glb', 'Top export did not download GLB');
+    assert.equal(download.suggestedFilename(), 'geneart-exact-clone.glb', 'Top export did not download exact-clone GLB');
 
     await page.locator('.sidebar [data-page="exports"]').click();
     await page.locator('#queueFormat').selectOption('obj');
     downloadPromise = page.waitForEvent('download');
     await page.locator('#queueExportBtn').click();
     download = await downloadPromise;
-    assert.equal(download.suggestedFilename(), 'geneart-variation.obj', 'Export queue did not download OBJ');
+    assert.equal(download.suggestedFilename(), 'geneart-exact-clone.obj', 'Export queue did not download exact-clone OBJ');
 
     await page.locator('[data-extra-page="exports"] [data-page="studio"]').click();
     assert.equal(await page.locator('#studioHome').isVisible(), true, 'Export queue Back to studio button did not navigate back');
@@ -159,7 +187,12 @@ const OBJ = [
     downloadPromise = page.waitForEvent('download');
     await page.locator('#exportBtn').click();
     download = await downloadPromise;
-    assert.equal(download.suggestedFilename(), 'geneart-variation.stl', 'Inspector export did not download STL');
+    assert.equal(download.suggestedFilename(), 'geneart-exact-clone.stl', 'Inspector export did not download exact-clone STL');
+
+    // The separate procedural action intentionally changes vertex positions.
+    await page.locator('#variationBtn').click();
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.cloneMode === 'variation', null, { timeout: 10000 });
+    assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.exactMatch), false, 'Procedural variation unexpectedly remained an exact vertex-for-vertex copy');
 
     // Re-importing a reference must remove the previous clone cleanly.
     await page.locator('.sidebar [data-page="library"]').click();
@@ -183,7 +216,7 @@ const OBJ = [
     await page.screenshot({ path: 'test-results/3d-clone-studio-desktop.png', fullPage: true });
 
     assert.equal(pageErrors.length, 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('PASS: 3D Studio themes, help, six navigation routes, project naming, view tabs, OBJ import, library, generation, material and shape controls, reset, re-import cleanup, GLB/OBJ/STL exports, and responsive previews.');
+    console.log('PASS: 3D Studio navigation, themes, reference import, topology counts and edge audit, vertex-coordinate CSV, deep exact geometry clone, independent mesh buffers, exact-match verification, vertex/wireframe overlays, procedural variation, material/shape controls, reset, re-import cleanup, GLB/OBJ/STL exports, and responsive previews.');
   } finally {
     await browser.close();
   }
