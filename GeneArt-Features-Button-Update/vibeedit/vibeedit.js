@@ -822,7 +822,7 @@ async function exportVideo(){
  if(state.audioContext){if(state.audioDestination){try{state.masterGain.disconnect(state.audioDestination);}catch(_){}}state.audioDestination=state.audioContext.createMediaStreamDestination();state.masterGain.connect(state.audioDestination);}
  const fps=clamp(state.fps,24,60),stream=canvas.captureStream(fps);
  if(state.audioDestination)state.audioDestination.stream.getAudioTracks().forEach(track=>stream.addTrack(track));
- const bitrates={720:1800000,1080:3600000,2160:12000000};let recorder;try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrates[exportLevel]||1800000,audioBitsPerSecond:160000});}catch(e){recorder=new MediaRecorder(stream);}
+ const bitrates={720:1800000,1080:3600000,2160:12000000},qualityFactor=({standard:.68,high:1,maximum:1.32})[$('#exportBitrate')?.value||'high']||1;let recorder;try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.round((bitrates[exportLevel]||1800000)*qualityFactor),audioBitsPerSecond:qualityFactor>1?256000:160000});}catch(e){recorder=new MediaRecorder(stream);}
  state.recorder=recorder;const chunks=[];
  recorder.ondataavailable=event=>{
   if(!event.data||!event.data.size)return;
