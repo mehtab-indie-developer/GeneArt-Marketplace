@@ -74,3 +74,12 @@ VibeEdit is a browser-based editing foundation inspired by professional NLE work
 - Audio clip Properties include source in-point, clip duration, speed, volume, mute and fades; timeline trim handles remain available.
 - Quick actions include crop, resize, replace, split, trim, adjustments, filters, audio, text, stickers and effects. Replacing media keeps the clip's timeline placement.
 - Export uses the browser's MediaRecorder support and available codecs; not every browser/device combination supports MP4 or high-resolution output.
+
+
+## VibeEdit reference-layout editor
+
+The editing workspace uses a compact header, left tool rail and thumbnail media browser, large centred program monitor, Video/Audio/Text/Adjust Properties tabs, colour-coded Video/Overlay/Audio/Captions timeline tracks, transition markers and a dedicated export dock. The duplicate workspace strip is hidden to give the monitor more height.
+
+Template cards open an adjustment step for format, title, subtitle, accent colour, scene length and transition. Applying a template generates three editable visual scene assets, three editable title/caption layers and transition settings. Text layers can be selected by clicking in the monitor and edited by double-clicking the title. Video/image layers can be selected and repositioned directly in the monitor.
+
+The timeline supports selecting, moving, trimming, splitting and duplicating clips. Incoming visual clips support cross dissolve, wipe, zoom and horizontal slide transitions. Visual clip filters include FT1–FT69 plus individual adjustment controls. The export dock synchronises format, resolution, frame-rate and quality with the browser MediaRecorder export pipeline.
