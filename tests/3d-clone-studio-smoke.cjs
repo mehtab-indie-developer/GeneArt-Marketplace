@@ -124,6 +124,20 @@ const GLTF_BIN = (() => {
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasReference === true, null, { timeout: 15000 });
     assert((await page.locator('#refInfo').innerText()).includes('geneart-smoke-cube.obj'), 'Reference import did not update the UI');
     assert((await page.locator('#importStatus').innerText()).includes('vertex records'), 'Model import did not report completed mesh analysis');
+    let bounds = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.referenceBounds);
+    assert.equal(bounds.upAxis, 'y', 'OBJ auto orientation should default to Y-up');
+    assert.equal(bounds.grounded, true, 'Imported model was not placed on the ground grid');
+    assert(Math.abs(bounds.min[1]) < 0.001, 'Imported model is floating above or below the ground plane: ' + JSON.stringify(bounds.min));
+    assert.equal(await page.locator('#applyModelOrientationBtn').isEnabled(), true, 'Orientation controls did not unlock after import');
+    await page.locator('#modelUpAxis').selectOption('z');
+    await page.locator('#applyModelOrientationBtn').click();
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.referenceBounds?.upAxis === 'z', null, { timeout: 15000 });
+    bounds = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.referenceBounds);
+    assert.equal(bounds.grounded, true, 'Z-up model was not placed on the ground plane');
+    assert(Math.abs(bounds.min[1]) < 0.001, 'Z-up model is not resting on the grid');
+    await page.locator('#modelUpAxis').selectOption('auto');
+    await page.locator('#applyModelOrientationBtn').click();
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.referenceBounds?.upAxis === 'y', null, { timeout: 15000 });
     assert.equal(await page.locator('#generateBtn').isEnabled(), true, 'Exact clone did not unlock after a reference was imported');
     assert.equal(await page.locator('#variationBtn').isEnabled(), true, 'Variation did not unlock after a reference was imported');
     await page.locator('#analyzeBtn').click();
@@ -217,28 +231,65 @@ const GLTF_BIN = (() => {
     assert(Math.abs(material.roughness - 0.31) < 0.001, 'Roughness slider did not update material');
     assert(Math.abs(material.metalness - 0.47) < 0.001, 'Metalness slider did not update material');
 
-    // Texture-studio swatches and material apply button.
-    await page.locator('.studio-nav [data-page="texture"]').click();
-    assert.equal(await page.locator('#refView').isVisible(), true, 'Texture Studio hid the reference viewport');
-    assert.equal(await page.locator('#cloneView').isVisible(), true, 'Texture Studio hid the clone viewport');
-    assert.equal(await page.locator('.rightbar [data-studio-color]').count(), 4, 'Quick material swatches are missing from the live inspector');
+    // Material swatches remain editable in the standard Studio inspector.
     for (const color of ['#56d9cf','#927be8','#d3a75f','#df6470']) {
       await page.locator('.rightbar [data-studio-color="' + color + '"]').click();
       material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
       assert.equal(material.color, color.slice(1), 'Texture color swatch failed: ' + color);
     }
-    await page.locator('#textureApplyBtn').click();
+
+    // Texture Studio is a dedicated two-panel workspace: clone only on the left, large maps on the right.
+    await page.locator('.studio-nav [data-page="texture"]').click();
+    assert.equal(await page.locator('#refView').isVisible(), false, 'Texture Studio should hide the reference model');
+    assert.equal(await page.locator('#cloneView').isVisible(), true, 'Texture Studio should show the clone model');
+    assert.equal(await page.locator('#cloneView').evaluate(el => el.parentElement.id), 'textureCloneViewport', 'Clone viewport was not moved into the left Texture Studio panel');
+    assert.equal(await page.locator('.rightbar').isVisible(), false, 'Texture Studio should hide the normal Studio inspector');
+    assert.equal(await page.locator('#studioHome').isVisible(), false, 'Texture Studio should hide the standard Studio page');
+    assert.equal(await page.locator('#textureAssetGrid').isVisible(), true, 'Texture gallery is not visible');
     const testTexture = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/t9sAAAAASUVORK5CYII=', 'base64');
     await page.locator('#textureImageFile').setInputFiles({ name: 'geneart-smoke-texture.png', mimeType: 'image/png', buffer: testTexture });
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.textureMapCount === 1, null, { timeout: 10000 });
     material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
     assert.equal(material.hasMap, true, 'Uploaded base-colour image was not applied to the selected clone material');
-    assert.equal(await page.locator('[data-texture-channel="map"]').count(), 1, 'Imported base-colour map is not listed in the map browser');
-    assert.equal(await page.locator('#texturePreviewImage').isVisible(), true, 'Selected texture bitmap is not visible in the preview');
+    assert.equal(await page.locator('#textureAssetGrid .texture-asset-card').count(), 1, 'Texture gallery did not show the imported image map');
+    assert.equal(await page.locator('#textureAssetGrid .texture-asset-preview img').isVisible(), true, 'Large actual texture image preview is not visible');
+    assert.equal(await page.locator('#textureAssetGrid [data-texture-action="import"]').count(), 1, 'Texture card is missing Import');
+    assert.equal(await page.locator('#textureAssetGrid [data-texture-action="delete"]').count(), 1, 'Texture card is missing Delete');
+    assert.equal(await page.locator('#textureAssetGrid [data-texture-action="hub"]').count(), 1, 'Texture card is missing ConvertHub');
+    assert.equal(await page.locator('#textureAssetGrid [data-texture-action="edit"]').count(), 1, 'Texture card is missing Edit');
+
+    // UV editing controls expand under the texture and apply to the live clone.
+    await page.locator('#textureAssetGrid [data-texture-action="edit"]').click();
+    assert.equal(await page.locator('#textureAssetGrid .texture-asset-editor').isVisible(), true, 'Texture Edit panel did not expand');
+    await page.locator('#textureAssetGrid [data-edit-prop="repeatU"]').evaluate(el => { el.value = '3'; });
+    await page.locator('#textureAssetGrid [data-edit-prop="rotation"]').selectOption('90');
+    await page.locator('#textureAssetGrid [data-texture-action="apply-edit"]').click();
+    let textureState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.texture);
+    assert.equal(textureState.repeat, 3, 'Texture Edit did not apply UV repeat to the selected map');
+
+    // ConvertHub opens its image converter with the selected material map supplied as the source image.
+    const converterPopupPromise = page.waitForEvent('popup');
+    await page.locator('#textureAssetGrid [data-texture-action="hub"]').click();
+    const converterPopup = await converterPopupPromise;
+    await converterPopup.waitForURL(url => url.pathname === '/converthub/tools/image.html' && url.searchParams.has('source'), { timeout: 15000 });
+    assert(new URL(converterPopup.url()).searchParams.get('source').startsWith('blob:'), 'ConvertHub did not receive the selected texture bitmap');
+    await converterPopup.close();
+
+    // Delete removes the map from the clone. The empty channel remains importable.
+    await page.locator('#textureAssetGrid [data-texture-action="delete"]').click();
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.textureMapCount === 0, null, { timeout: 10000 });
+    assert.equal(await page.locator('#textureAssetGrid [data-texture-action="delete"]').isDisabled(), true, 'Delete remained enabled for an empty texture slot');
+
+    // The Import action below that exact channel replaces it with a new image.
+    await page.locator('#textureAssetGrid [data-texture-action="import"]').click();
+    await page.locator('#textureImageFile').setInputFiles({ name: 'geneart-smoke-texture-reimport.png', mimeType: 'image/png', buffer: testTexture });
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.textureMapCount === 1, null, { timeout: 10000 });
     await page.locator('#textureRepeat').evaluate(el => { el.value = '2.5'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
-    const textureState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.texture);
+    textureState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.texture);
     assert.equal(textureState.repeat, 2.5, 'UV texture tiling did not update the imported image map');
-    await page.locator('[data-extra-page="texture"] [data-page="studio"]').evaluate(button => button.click());
+    await page.locator('[data-extra-page="texture"] [data-page="studio"]').click();
+    assert.equal(await page.locator('#studioHome').isVisible(), true, 'Back to Studio did not restore the normal viewport workspace');
+    assert.equal(await page.locator('#cloneView').evaluate(el => el.parentElement.id), 'viewGrid', 'Clone viewport was not restored to the Studio compare stage');
 
     // Shape sliders and apply action, including preserve-proportions toggle.
     await page.locator('#width').evaluate(el => { el.value = '120'; el.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -326,7 +377,7 @@ const GLTF_BIN = (() => {
     await page.screenshot({ path: 'test-results/3d-clone-studio-desktop.png', fullPage: true });
 
     assert.equal(pageErrors.length, 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('PASS: 3D Studio top navigation, larger viewports, compressed glTF loaders, reference import, visible scan-beam animation, topology, exact geometry clone, lighting presets, image texture preview/import/UV tiling, live material/shape controls, GLB/OBJ/STL exports and responsive layout.');
+    console.log('PASS: 3D Studio navigation, model ground placement/up-axis controls, scan-beam animation, topology, exact clone, lighting presets, dedicated Texture Studio clone preview, per-map Import/Delete/ConvertHub/Edit actions, UV controls, live material/shape controls, GLB/OBJ/STL exports and responsive layout.');
   } finally {
     await browser.close();
   }
