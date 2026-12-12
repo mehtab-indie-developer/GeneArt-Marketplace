@@ -9,6 +9,22 @@ const BASE = 'http://127.0.0.1:8787';
   const failedRequests = [];
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+    // Keep this regression deterministic: exercise the editor's error recovery and
+    // local cutout without downloading multi-hundred-megabyte AI model files.
+    await page.route('**/artora-ai.js*', route => route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: `
+        window.ArtoraAIError = null;
+        window.ArtoraAI = {
+          lastModel: 'Smoke-test AI',
+          async removeBackground() {
+            throw new Error('Smoke test: remote model unavailable; test the local cutout fallback.');
+          }
+        };
+        window.dispatchEvent(new CustomEvent('artora-ai-ready'));
+      `
+    }));
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {
       if (message.type() === 'error') errors.push('console: ' + message.text());
@@ -41,6 +57,24 @@ const BASE = 'http://127.0.0.1:8787';
     await page.waitForURL(url => /\/artora\/(?:index\.html)?\/?$/.test(url.pathname), { timeout: 15000 });
 
     await page.locator('#startScreen').waitFor({ state: 'visible' });
+    const launchLayout = await page.evaluate(() => {
+      const screen = document.querySelector('#startScreen').getBoundingClientRect();
+      const stage = document.querySelector('#canvasStage').getBoundingClientRect();
+      return {
+        left: screen.left - stage.left,
+        top: screen.top - stage.top,
+        right: stage.right - screen.right,
+        bottom: stage.bottom - screen.bottom,
+        clientHeight: document.querySelector('#startScreen').clientHeight,
+        scrollHeight: document.querySelector('#startScreen').scrollHeight
+      };
+    });
+    assert(launchLayout.left >= -1 && launchLayout.top >= -1 && launchLayout.right >= -1 && launchLayout.bottom >= -1,
+      'Artora start screen does not fit the available canvas viewport');
+    assert(launchLayout.scrollHeight <= launchLayout.clientHeight + 2,
+      'Artora desktop start screen should fit without internal vertical scrolling');
+    const featureCopy = await page.locator('#modalContent').innerText().catch(() => '');
+    assert(!/Animato/i.test(featureCopy), 'Animato branding is still visible in GeneArt features');
     await page.locator('#startNewPage').click();
     await page.locator('#startScreen').waitFor({ state: 'hidden' });
     const canvas = page.locator('#artboard');
@@ -125,9 +159,71 @@ const BASE = 'http://127.0.0.1:8787';
     });
     assert(importedPixel[0] > 180 && importedPixel[1] < 100 && importedPixel[2] < 100, 'Imported image pixels were not rendered');
 
+    // Background Remover must preview the source, offer a local fallback on AI error,
+    // create transparency, and download a real PNG.
+    await page.locator('.tool-button[data-tool="background"]').click();
+    await page.locator('#backgroundModal:not([hidden])').waitFor({ state: 'visible' });
+    const backgroundPngDataUrl = await page.evaluate(() => {
+      const source = document.createElement('canvas');
+      source.width = 80; source.height = 60;
+      const context = source.getContext('2d');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, 80, 60);
+      context.fillStyle = '#e53935';
+      context.fillRect(27, 18, 26, 24);
+      return source.toDataURL('image/png');
+    });
+    const backgroundChooserPromise = page.waitForEvent('filechooser');
+    await page.locator('#bgMainUpload').click();
+    const backgroundChooser = await backgroundChooserPromise;
+    await backgroundChooser.setFiles({
+      name: 'geneart-background-smoke.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(backgroundPngDataUrl.split(',')[1], 'base64')
+    });
+    await page.waitForFunction(() => {
+      const preview = document.querySelector('#backgroundOriginalPreview');
+      return !document.querySelector('#backgroundPreviewGrid').hidden &&
+        preview && preview.complete && preview.naturalWidth === 80;
+    }, { timeout: 10000 });
+    await page.locator('#bgFallbackActions:not([hidden])').waitFor({ state: 'visible', timeout: 10000 });
+    assert(await page.locator('#backgroundProgress').evaluate(el => el.classList.contains('error')),
+      'AI failure did not display its recovery state');
+    await page.locator('#quickBackgroundCutout').click();
+    await page.waitForFunction(() => {
+      const result = document.querySelector('#backgroundResultPreview');
+      return !document.querySelector('#backgroundProgress').hidden &&
+        !document.querySelector('#backgroundPreviewGrid').hidden &&
+        result && result.complete && result.naturalWidth === 80 &&
+        document.querySelector('#bgResultDimensions').textContent.includes('KB');
+    }, { timeout: 15000 }).catch(async error => {
+      const details = await page.locator('#backgroundProgressText').innerText();
+      throw new Error('Quick cutout did not produce a preview: ' + details + ' / ' + error.message);
+    });
+    const cutoutPixels = await page.evaluate(async () => {
+      const img = document.querySelector('#backgroundResultPreview');
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = 80; canvas.height = 60;
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      context.drawImage(img, 0, 0, 80, 60);
+      return {
+        backgroundAlpha: context.getImageData(2, 2, 1, 1).data[3],
+        subjectAlpha: context.getImageData(40, 30, 1, 1).data[3]
+      };
+    });
+    assert.equal(cutoutPixels.backgroundAlpha, 0, 'Quick cutout did not make the plain background transparent');
+    assert(cutoutPixels.subjectAlpha > 230, 'Quick cutout did not preserve the subject');
+    await page.locator('[data-bg-tab="export"]').click();
+    const backgroundDownloadPromise = page.waitForEvent('download');
+    await page.locator('#downloadBackgroundResult').click();
+    const backgroundDownload = await backgroundDownloadPromise;
+    assert.equal(backgroundDownload.suggestedFilename(), 'geneart-background-smoke-transparent.png',
+      'Background Remover did not download the transparent PNG');
+
     assert.equal(errors.length, 0, 'Browser runtime errors: ' + errors.join(' | '));
     assert.equal(failedRequests.length, 0, 'Failed network requests: ' + failedRequests.join(' | '));
-    console.log('PASS: homepage → feature popup → Artora → page creation → tool/panel switching → paint → undo/redo → templates');
+    console.log('PASS: homepage → Artora viewport fit → editor interactions → image import → background preview → local cutout → transparent PNG download');
   } finally {
     await browser.close();
   }
