@@ -847,8 +847,54 @@ function updatePreviewSelection(){
  if(!isText){const a=assetById(c.assetId),d=dimensions(a?.el);if(d){let base=c.fit==='contain'?Math.min(canvas.width/d.w,canvas.height/d.h):Math.max(canvas.width/d.w,canvas.height/d.h);base*=clamp(c.scale||1,.2,5);w=clamp(d.w*base/canvas.width*100,10,100);h=clamp(d.h*base/canvas.height*100,8,100);}else{w=60;h=60;}}
  box.hidden=false;box.style.left=x+'%';box.style.top=y+'%';box.style.width=w+'%';box.style.height=h+'%';box.style.transform='translate(-50%,-50%)';
 }
+function hitTestPreview(event){
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return null;
+ const px=clamp((event.clientX-rect.left)/rect.width,0,1)*canvas.width;
+ const py=clamp((event.clientY-rect.top)/rect.height,0,1)*canvas.height;
+ const active=activeClips(state.playhead);
+ for(const clip of [...active].reverse()){
+  if(clip.track!=='text')continue;
+  const size=clamp(clip.fontSize||64,12,260)*canvas.width/960;
+  ctx.save();ctx.font=(clip.italic?'italic ':'')+(clip.bold===false?'500':'800')+' '+size+'px "'+(clip.fontFamily||'Arial')+'"';
+  const title=String(clip.text||''),subtitle=String(clip.subtitle||'');
+  const textWidth=Math.max(ctx.measureText(title).width,ctx.measureText(subtitle).width*.9)+Math.abs(Number(clip.letterSpacing)||0)*title.length;
+  ctx.restore();
+  const cx=canvas.width*(clip.textX??50)/100,cy=canvas.height*(clip.textY??50)/100;
+  if(Math.abs(px-cx)<=Math.max(textWidth*.58,canvas.width*.08)&&Math.abs(py-cy)<=size*.95)return clip;
+ }
+ for(const clip of [...active].reverse()){
+  if((clip.track==='overlay'||clip.track==='video')&&isVisual(assetById(clip.assetId)))return clip;
+ }
+ return null;
+}
+function beginInlineTextEdit(event){
+ if(state.exporting)return;
+ const hit=hitTestPreview(event);
+ if(!hit||hit.track!=='text')return;
+ if(hit.id!==state.selectedId)selectClip(hit.id);
+ const editor=$('#previewTextEditor'),stageRect=$('#previewStage').getBoundingClientRect();
+ state.inlineEditingId=hit.id;editor.hidden=false;editor.textContent=hit.text||'';
+ editor.style.left=(hit.textX??50)+'%';editor.style.top=(hit.textY??50)+'%';
+ editor.style.color=hit.textColor||'#fff';editor.style.fontFamily='"'+(hit.fontFamily||'Arial')+'"';
+ editor.style.fontSize=Math.max(14,(hit.fontSize||64)*stageRect.width/canvas.width)+'px';
+ editor.style.fontWeight=hit.bold===false?'500':'800';editor.style.fontStyle=hit.italic?'italic':'normal';
+ editor.style.textAlign=hit.textAlign||'center';
+ editor.style.width=Math.min(88,Math.max(35,(String(hit.text||'').length*(hit.fontSize||64)*.62/canvas.width*100)+16))+'%';
+ editor.style.textShadow=hit.textEffect==='glow'?'0 0 18px '+(hit.textColor||'#fff'):'0 2px 10px #000';
+ editor.focus();
+ try{const range=document.createRange();range.selectNodeContents(editor);range.collapse(false);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}catch(_){}
+ editor.oninput=()=>{const clip=state.clips.find(c=>c.id===state.inlineEditingId);if(!clip)return;clip.text=editor.innerText.replace(/\n$/,'');drawFrame(state.playhead);updateTimeline();};
+ editor.onkeydown=e=>{if(e.key==='Escape'||(e.key==='Enter'&&!e.shiftKey)){e.preventDefault();editor.blur();}};
+ editor.onblur=()=>{
+  const clip=state.clips.find(c=>c.id===state.inlineEditingId);
+  if(clip)clip.text=editor.innerText.replace(/\n$/,'');
+  editor.hidden=true;state.inlineEditingId=null;renderInspector();updateTimeline();drawFrame(state.playhead);scheduleSave();
+ };
+}
 function startCanvasDrag(event){
- if(state.exporting||event.button!==0)return;
+ if(state.exporting||event.button!==0||state.inlineEditingId)return;
+ const hit=hitTestPreview(event);if(hit&&hit.id!==state.selectedId)selectClip(hit.id);
  const c=selectedClip();if(!c||state.playhead<c.start||state.playhead>=c.start+c.duration)return;
  if(c.track!=='text'&&!isVisual(assetById(c.assetId)))return;
  const isText=c.track==='text';
@@ -1031,6 +1077,7 @@ function wireStudioEnhancements(){
  $('#timelineScroll').addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault();});
  $('#timelineScroll').addEventListener('drop',e=>{if(e.dataTransfer.files?.length){e.preventDefault();importFiles(e.dataTransfer.files);}});
  canvas.addEventListener('pointerdown',startCanvasDrag);
+ $('#previewStage').addEventListener('dblclick',beginInlineTextEdit);
  window.addEventListener('pointermove',moveCanvasDrag);
  window.addEventListener('pointerup',endCanvasDrag);
  window.addEventListener('pointercancel',endCanvasDrag);
