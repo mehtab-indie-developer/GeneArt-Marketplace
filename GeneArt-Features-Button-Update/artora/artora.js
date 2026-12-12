@@ -2760,24 +2760,42 @@ function drawSelectionOutline(ctx2, outline) {
   ctx2.lineDashOffset=5*scale;ctx2.strokeStyle='#ffffff';ctx2.stroke();
   ctx2.restore();
 }
+const selectionOverlayCanvas=$('#selectionOverlay');
+const selectionOverlayContext=selectionOverlayCanvas?selectionOverlayCanvas.getContext('2d'):null;
 const baseRenderCanvasForSelection=renderCanvas;
 renderCanvas=function(showSelection) {
   baseRenderCanvasForSelection(showSelection);
-  if(showSelection!==false) {
-    const mask=activeSelectionMask;
-    if(mask) {
-      ctx.save();ctx.globalAlpha=.22;ctx.drawImage(activeSelectionTint||mask,0,0);ctx.restore();
-      drawSelectionOutline(ctx,activeSelectionOutline);
+  if(!selectionOverlayCanvas||!selectionOverlayContext||!doc)return;
+  if(selectionOverlayCanvas.width!==doc.width)selectionOverlayCanvas.width=doc.width;
+  if(selectionOverlayCanvas.height!==doc.height)selectionOverlayCanvas.height=doc.height;
+  const overlay=selectionOverlayContext;
+  overlay.clearRect(0,0,doc.width,doc.height);
+  if(showSelection===false)return;
+
+  if(activeSelectionMask) {
+    overlay.save();
+    overlay.globalAlpha=.34;
+    overlay.drawImage(activeSelectionTint||activeSelectionMask,0,0);
+    overlay.restore();
+    drawSelectionOutline(overlay,activeSelectionOutline);
+  }
+  if(selectionPreview) {
+    const p=selectionPreview;
+    overlay.save();
+    overlay.fillStyle='rgba(38,153,232,.30)';
+    overlay.strokeStyle='rgba(45,159,239,.95)';
+    overlay.lineWidth=Math.max(1,doc.width/Math.max(1,canvas.getBoundingClientRect().width)*1.5);
+    if(p.mode==='rect')overlay.fillRect(p.bounds.x,p.bounds.y,p.bounds.w,p.bounds.h);
+    else if(p.mode==='ellipse'){
+      overlay.beginPath();
+      overlay.ellipse(p.bounds.x+p.bounds.w/2,p.bounds.y+p.bounds.h/2,p.bounds.w/2,p.bounds.h/2,0,0,Math.PI*2);
+      overlay.fill();
+    }else if(p.mode==='lasso'&&p.points.length>2){
+      overlay.beginPath();overlay.moveTo(p.points[0].x,p.points[0].y);
+      p.points.slice(1).forEach(q=>overlay.lineTo(q.x,q.y));overlay.closePath();overlay.fill();
     }
-    if(selectionPreview) {
-      ctx.save();ctx.fillStyle='#3c9fe8';ctx.globalAlpha=.16;
-      const p=selectionPreview;
-      if(p.mode==='rect')ctx.fillRect(p.bounds.x,p.bounds.y,p.bounds.w,p.bounds.h);
-      else if(p.mode==='ellipse'){ctx.beginPath();ctx.ellipse(p.bounds.x+p.bounds.w/2,p.bounds.y+p.bounds.h/2,p.bounds.w/2,p.bounds.h/2,0,0,Math.PI*2);ctx.fill();}
-      else if(p.points.length>2){ctx.beginPath();ctx.moveTo(p.points[0].x,p.points[0].y);p.points.slice(1).forEach(q=>ctx.lineTo(q.x,q.y));ctx.closePath();ctx.fill();}
-      ctx.globalAlpha=1;drawSelectionOutline(ctx,p.mode==='lasso'?{mode:'lasso',points:p.points}:Object.assign({mode:p.mode},p.bounds));
-      ctx.restore();
-    }
+    drawSelectionOutline(overlay,p.mode==='lasso'?{mode:'lasso',points:p.points}:Object.assign({mode:p.mode},p.bounds));
+    overlay.restore();
   }
 };
 function beginRegionSelection(mode,point,event) {
@@ -3077,17 +3095,20 @@ function isEmptyStarterPage() {
   return !!(doc&&doc.mode==='image'&&doc.layers.length===1&&doc.layers[0].locked&&doc.layers[0].name==='Background');
 }
 function syncStartScreen() {
-  const start=$('#startScreen'),stageEl=$('#canvasStage');
-  if(!start||!stageEl)return;
-  const show=isEmptyStarterPage();
-  start.hidden=!show;
-  stageEl.classList.toggle('is-welcome',show);
-  $('#stageHint').hidden=show||doc.layers.length>1;
+  // The dedicated "What would you like to create?" start screen was removed.
+  // Always open directly into the normal canvas workspace.
+  const stageEl=$('#canvasStage');
+  if(stageEl)stageEl.classList.remove('is-welcome');
+  const start=$('#startScreen');
+  if(start)start.hidden=true;
+  const hint=$('#stageHint');
+  if(hint)hint.hidden=true;
 }
 function hideStartScreen() {
   const start=$('#startScreen');
   if(start)start.hidden=true;
-  $('#canvasStage').classList.remove('is-welcome');
+  const stageEl=$('#canvasStage');
+  if(stageEl)stageEl.classList.remove('is-welcome');
 }
 const baseScheduleForPages=scheduleSave;
 scheduleSave=function() {
@@ -3204,22 +3225,9 @@ $('#imageFile').addEventListener('change',event=>{
   openAsNewPage=false;event.target.value='';
   if(file)openImageAsNewPage(file);
 },true);
-$('#startUploadImage').addEventListener('click',requestOpenImageAsPage);
-$('#startNewPage').addEventListener('click',createNewPage);
-$('#startOpenProject').addEventListener('click',()=>$('#projectFile').click());
-$('#startTemplates').addEventListener('click',()=>openTemplates());
-const startDropzone=$('#startDropzone');
-startDropzone.addEventListener('click',requestOpenImageAsPage);
-startDropzone.addEventListener('dragover',event=>{event.preventDefault();startDropzone.classList.add('dragover');});
-startDropzone.addEventListener('dragleave',()=>startDropzone.classList.remove('dragover'));
-startDropzone.addEventListener('drop',event=>{
-  event.preventDefault();startDropzone.classList.remove('dragover');
-  const file=event.dataTransfer&&event.dataTransfer.files&&event.dataTransfer.files[0];
-  if(file)openImageAsNewPage(file);
-});
 $('#canvasStage').addEventListener('dragover',event=>event.preventDefault());
 $('#canvasStage').addEventListener('drop',event=>{
-  if(event.target.closest('#startDropzone'))return;
+  if(event.target.closest&&event.target.closest('#startDropzone'))return;
   event.preventDefault();
   const file=event.dataTransfer&&event.dataTransfer.files&&event.dataTransfer.files[0];
   if(file)openImageAsNewPage(file);
@@ -3325,6 +3333,27 @@ drawClassicColorWheel();
 updateClassicWheelMarker(activeColor);
 $('#wheelPrimaryChip').style.background=activeColor;
 updateClassicSecondaryChip();
+
+const colourDock=$('.right-colour-dock');
+const colourDockContents=$('#colourDockContents');
+const colourDockToggle=$('#toggleColourDock');
+function setColourDockCollapsed(collapsed){
+  if(!colourDock||!colourDockToggle||!colourDockContents)return;
+  colourDock.classList.toggle('is-collapsed',!!collapsed);
+  colourDockToggle.setAttribute('aria-expanded',collapsed?'false':'true');
+  colourDockToggle.textContent=collapsed?'Show':'Hide';
+  colourDockToggle.title=collapsed?'Show colour selector':'Hide colour selector';
+}
+if(colourDock&&colourDockToggle&&colourDockContents){
+  let colourDockWasHidden=false;
+  try{colourDockWasHidden=localStorage.getItem('artora-colour-dock-hidden')==='1';}catch(error){}
+  setColourDockCollapsed(colourDockWasHidden);
+  colourDockToggle.addEventListener('click',()=>{
+    const hidden=!colourDock.classList.contains('is-collapsed');
+    setColourDockCollapsed(hidden);
+    try{localStorage.setItem('artora-colour-dock-hidden',hidden?'1':'0');}catch(error){}
+  });
+}
 
 setInspector=function(name){
   const allowed=['properties','layers','assets','history','colors'];
