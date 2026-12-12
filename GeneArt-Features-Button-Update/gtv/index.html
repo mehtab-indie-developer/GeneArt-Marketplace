@@ -7,7 +7,7 @@
 <meta name="description" content="GTV by GeneArt — video discovery platform.">
 <title>GTV — GeneArt Video Theatre</title>
 <link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
-<link rel="stylesheet" href="gtv.css?v=20261212-video-owner-actions-02">
+<link rel="stylesheet" href="gtv.css?v=20261212-channel-registration-03">
 </head>
 <body>
 <header class="gtv-topbar">
@@ -79,6 +79,7 @@
    <form id="gtvRegistrationForm" novalidate>
     <label class="gtv-field"><span>Creator name <b>*</b></span><input name="name" type="text" maxlength="70" autocomplete="name" required placeholder="Your public creator name"></label>
     <label class="gtv-field"><span>Email address <b>*</b></span><input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></label>
+    <label class="gtv-field"><span>YouTube channel link <b>*</b></span><input name="youtubeChannelUrl" type="url" maxlength="500" autocomplete="url" required placeholder="https://www.youtube.com/@YourChannel"><small class="gtv-field-help">This is saved to your creator account and used for Subscribe buttons.</small></label>
     <label class="gtv-field"><span>Bio</span><textarea name="bio" rows="3" maxlength="500" placeholder="Tell viewers about yourself (optional)"></textarea></label>
     <fieldset class="gtv-avatar-fieldset"><legend>Choose your avatar <small>64 circular SVG styles</small></legend>
      <p class="gtv-social-help">Pick a circular illustrated portrait. Some have twinkling effects and every selection has an animated border.</p>
@@ -128,7 +129,7 @@
      </div><div class="gtv-social-count" id="gtvCategoryCount">0 of 3 selected</div></fieldset>
     <label class="gtv-field"><span>Description <b>*</b> <small>Maximum 50 words</small></span><textarea id="gtvVideoDescription" rows="4" maxlength="1200" placeholder="Describe your video in 50 words or fewer"></textarea><span class="gtv-word-count" id="gtvDescriptionCount">0 / 50 words</span></label>
     <label class="gtv-field"><span>YouTube video link <b>*</b></span><input id="gtvVideoUrl" type="url" maxlength="500" required placeholder="https://www.youtube.com/watch?v=…"><small class="gtv-field-help">YouTube video, Shorts, or youtu.be link.</small></label>
-    <label class="gtv-field"><span>Your YouTube channel link <b>*</b></span><input id="gtvChannelUrl" type="url" maxlength="500" required placeholder="https://www.youtube.com/@YourChannel"><small class="gtv-field-help">Viewers can use this to visit your channel and subscribe.</small></label>
+    
     <div class="gtv-preview-action-row"><button class="gtv-secondary-action" id="gtvPreviewVideo" type="button" disabled>▶ Preview 30 seconds</button><span id="gtvPreviewState">Paste a valid YouTube link to enable preview.</span></div>
     <div class="gtv-submit-terms-row" id="gtvSubmitTermsRow" hidden><div class="gtv-terms-status" id="gtvTermsStatus"><span>✓</span> Preview confirmed. Read the terms next.</div><button class="gtv-terms-link" id="gtvOpenTerms" type="button">Read GTV guidelines &amp; terms</button></div>
     <p class="gtv-form-error" id="gtvSubmitError" role="alert" hidden></p>
@@ -161,7 +162,12 @@
    <header class="gtv-profile-header"><a class="gtv-profile-brand" href="index.html"><span class="gtv-profile-brand-mark">G</span><span><strong>GTV</strong><small>CREATOR PROFILE</small></span></a><div class="gtv-profile-header-actions"><button class="gtv-profile-switch" id="gtvSwitchProfile" type="button">Switch profile</button><button class="gtv-profile-delete-account" id="gtvDeleteAccount" type="button">Delete account</button><button class="gtv-profile-close" type="button" data-gtv-close><span aria-hidden="true">×</span> Close profile</button></div></header>
    <main class="gtv-profile-content">
     <section class="gtv-profile-hero" aria-label="Creator information"><div class="gtv-profile-avatar" id="gtvProfileAvatar" aria-hidden="true"></div><div class="gtv-profile-identity"><div class="gtv-modal-kicker">GTV CREATOR</div><h2 id="gtvProfileName"></h2><p class="gtv-profile-bio" id="gtvProfileBio"></p><div class="gtv-profile-socials" id="gtvProfileSocials" aria-label="Social links"></div>
-     <a class="gtv-youtube-subscribe" id="gtvProfileSubscribe" href="#" target="_blank" rel="noopener noreferrer" hidden>Subscribe on YouTube</a></div></section>
+     <a class="gtv-youtube-subscribe" id="gtvProfileSubscribe" href="#" target="_blank" rel="noopener noreferrer" hidden>Subscribe on YouTube</a>
+      <form class="gtv-profile-channel-form" id="gtvProfileChannelForm" hidden>
+       <label class="gtv-field"><span>Add your YouTube channel link</span><input id="gtvProfileChannelUrl" type="url" maxlength="500" placeholder="https://www.youtube.com/@YourChannel" required><small class="gtv-field-help">For older accounts, add the channel link here once.</small></label>
+       <button class="gtv-primary-action" type="submit">Save channel link</button>
+       <p class="gtv-form-error" id="gtvProfileChannelError" role="alert" hidden></p>
+      </form></div></section>
     <section class="gtv-profile-details" aria-label="Creator details">
      <div class="gtv-profile-detail"><span>Creator email</span><strong id="gtvProfileEmail"></strong></div>
      <div class="gtv-profile-detail"><span>Member since</span><strong id="gtvProfileJoined"></strong></div>
@@ -175,6 +181,6 @@
 </section>
 
 <div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
-<script src="gtv.js?v=20261212-video-owner-actions-02" defer></script>
+<script src="gtv.js?v=20261212-channel-registration-03" defer></script>
 </body>
 </html>
