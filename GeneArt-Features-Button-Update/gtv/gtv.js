@@ -109,10 +109,30 @@ function readProfiles(){
 function writeProfiles(value){
  try{localStorage.setItem(storeKey,JSON.stringify(value));return true;}catch(_){return false;}
 }
-function readSubscriptions(){
- try{const value=JSON.parse(localStorage.getItem(subscriptionsKey)||'[]');return Array.isArray(value)?Array.from(new Set(value.map(code=>String(code||'').trim().toUpperCase()).filter(Boolean))):[];}catch(_){return [];}
+function subscriptionsStorageKey(){
+ const owner=getRememberedProfileCode();
+ return owner?subscriptionsKey+'_'+owner:'';
 }
-function writeSubscriptions(codes){try{localStorage.setItem(subscriptionsKey,JSON.stringify(Array.from(new Set(codes))));return true;}catch(_){return false;}}
+function readSubscriptions(){
+ const key=subscriptionsStorageKey();if(!key)return [];
+ try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?Array.from(new Set(value.map(code=>String(code||'').trim().toUpperCase()).filter(Boolean))):[];}catch(_){return [];}
+}
+function writeSubscriptions(codes){
+ const key=subscriptionsStorageKey();if(!key)return false;
+ try{localStorage.setItem(key,JSON.stringify(Array.from(new Set(codes))));return true;}catch(_){return false;}
+}
+function removeCreatorFromAllSubscriptions(code){
+ const target=String(code||'').trim().toUpperCase(),prefix=subscriptionsKey+'_';
+ try{
+  Object.keys(localStorage).filter(key=>key.startsWith(prefix)).forEach(key=>{
+   if(key===prefix+target){localStorage.removeItem(key);return;}
+   try{
+    const value=JSON.parse(localStorage.getItem(key)||'[]');
+    if(Array.isArray(value))localStorage.setItem(key,JSON.stringify(value.filter(item=>String(item||'').trim().toUpperCase()!==target)));
+   }catch(_){}
+  });
+ }catch(_){}
+}
 function isSubscribed(code){return readSubscriptions().includes(String(code||'').trim().toUpperCase());}
 function updateSubscriptionButton(button,code){
  if(!button)return;
@@ -125,7 +145,8 @@ function updateSubscriptionButton(button,code){
 function setCreatorSubscription(code,subscribe){
  const target=String(code||'').trim().toUpperCase();if(!target)return;
  const ownCode=getRememberedProfileCode();
- if(subscribe&&ownCode&&target===ownCode){notice('You cannot subscribe to your own creator profile.');return;}
+ if(!ownCode){notice('Open your GTV creator profile before managing subscriptions.');return;}
+ if(subscribe&&target===ownCode){notice('You cannot subscribe to your own creator profile.');return;}
  const codes=readSubscriptions(),next=subscribe?Array.from(new Set([...codes,target])):codes.filter(item=>item!==target);
  if(!writeSubscriptions(next)){notice('Could not save your subscriptions in this browser.');return;}
  updateSubscriptionButton($('#gtvProfileGtvSubscribe'),target);
@@ -160,9 +181,9 @@ function renderSubscriptions(){
  const profiles=readProfiles(),codes=readSubscriptions(),visible=codes.filter(code=>profiles[code]&&typeof profiles[code]==='object');
  host.replaceChildren();visible.forEach(code=>host.append(createSubscriptionCard(code,profiles[code])));
  host.hidden=visible.length===0;empty.hidden=visible.length>0;
- const unavailable=codes.length>0&&!visible.length;
- empty.querySelector('h2').textContent=unavailable?'Subscribed profiles are unavailable':'No subscriptions yet';
- empty.querySelector('p').textContent=unavailable?'The saved creator profiles are not available in this browser. Subscriptions are stored locally on this device.':'Subscribe to creators from video cards or their profiles. They will appear here.';
+ const unavailable=codes.length>0&&!visible.length,hasOwner=Boolean(getRememberedProfileCode());
+ empty.querySelector('h2').textContent=!hasOwner?'Open your creator profile':unavailable?'Subscribed profiles are unavailable':'No subscriptions yet';
+ empty.querySelector('p').textContent=!hasOwner?'Open your GTV creator profile first. Your subscriptions are saved separately for each GTV account.':unavailable?'The saved creator profiles are not available in this browser.':'Subscribe to creators from video cards or their profiles. They will appear here.';
 }
 function showSubscriptions(){
  setActiveMainNav('subscriptions');
@@ -296,7 +317,7 @@ function renderCreatorPlatformLinks(profile){
 }
 
 
-function renderCreatorVideos(profile){
+function renderCreatorVideos(profile,isOwner){
  const all=Array.isArray(profile.videos)?profile.videos:[];
  const uploaded=all.filter(video=>video&&typeof video==='object');
  $('#gtvProfileVideoCount').textContent=uploaded.length+' '+(uploaded.length===1?'video':'videos');
@@ -331,9 +352,9 @@ function renderCreatorVideos(profile){
   if(videoUrl){const watch=document.createElement('a');watch.className='gtv-video-watch-link';watch.href=videoUrl;watch.target='_blank';watch.rel='noopener noreferrer';watch.textContent='Watch on YouTube';actions.append(watch);}
   const channelUrl=validYouTubeChannelUrl(video.channelUrl||profile.youtubeChannelUrl||'');
   if(channelUrl){const subscribe=document.createElement('a');subscribe.className='gtv-video-subscribe-link';subscribe.href=channelUrl;subscribe.target='_blank';subscribe.rel='noopener noreferrer';subscribe.textContent='Subscribe';subscribe.setAttribute('aria-label','Visit '+(profile.name||'creator')+' YouTube channel to subscribe');actions.append(subscribe);}
-  const remove=document.createElement('button');remove.type='button';remove.className='gtv-video-delete-button';remove.textContent='Delete from GTV';
-  remove.addEventListener('click',()=>deleteCreatorVideo(video.id||'',index,String(video.title||'this upload')));
-  actions.append(remove);card.append(actions);host.append(card);
+  if(isOwner){const remove=document.createElement('button');remove.type='button';remove.className='gtv-video-delete-button';remove.textContent='Delete from GTV';
+   remove.addEventListener('click',()=>deleteCreatorVideo(video.id||'',index,String(video.title||'this upload')));actions.append(remove);}
+  card.append(actions);host.append(card);
  });
 }
 function deleteCreatorVideo(videoId,fallbackIndex,title){
@@ -356,7 +377,7 @@ function deleteCreatorAccount(){
  const profiles=readProfiles();
  if(!Object.prototype.hasOwnProperty.call(profiles,code)){notice('Creator account was not found.');return;}
  delete profiles[code];
- writeSubscriptions(readSubscriptions().filter(item=>item!==code));
+ removeCreatorFromAllSubscriptions(code);
  if(!writeProfiles(profiles)){notice('Could not delete this account from browser storage.');return;}
  try{if(getRememberedProfileCode()===code)localStorage.removeItem(activeCodeKey);}catch(_){}
  currentProfileCode='';activeSubmitCode='';
@@ -367,6 +388,11 @@ function showProfile(rawCode){
  const code=String(rawCode||'').trim().toUpperCase(),profile=readProfiles()[code];
  if(!profile){notice('No profile found for that G-Code in this browser.');return;}
  currentProfileCode=code;
+ const isOwnProfile=code===getRememberedProfileCode();
+ $('#gtvSwitchProfile').hidden=!isOwnProfile;
+ $('#gtvDeleteAccount').hidden=!isOwnProfile;
+ $('#gtvEditPlatforms').hidden=!isOwnProfile;
+ $('#gtvProfileEmailDetail').hidden=!isOwnProfile;
  const avatarHost=$('#gtvProfileAvatar');avatarHost.replaceChildren(makeAvatarFrame(profile.avatar||'avatar-01'));
  $('#gtvProfileName').textContent=profile.name||'GTV creator';
  renderCreatorMemberCard($('#gtvProfileMemberCard'),profile);
@@ -375,17 +401,17 @@ function showProfile(rawCode){
  const joined=profile.createdAt?new Date(profile.createdAt):null;
  $('#gtvProfileJoined').textContent=joined&&!Number.isNaN(joined.getTime())?joined.toLocaleDateString(undefined,{year:'numeric',month:'long'}):'Not available';
  $('#gtvProfileEmail').textContent=profile.email||'Not added';
- renderCreatorVideos(profile);
+ renderCreatorVideos(profile,isOwnProfile);
  const profileChannel=validYouTubeChannelUrl(profile.youtubeChannelUrl||(Array.isArray(profile.videos)?(profile.videos.find(v=>v&&v.channelUrl)||{}).channelUrl:'')||'');
  const gtvSubscribeButton=$('#gtvProfileGtvSubscribe');
- gtvSubscribeButton.hidden=code===getRememberedProfileCode();
+ gtvSubscribeButton.hidden=isOwnProfile;
  updateSubscriptionButton(gtvSubscribeButton,code);
- $('#gtvProfileMemberCardSection').hidden=!getRememberedProfileCode()||code!==getRememberedProfileCode();
+ $('#gtvProfileMemberCardSection').hidden=!isOwnProfile;
  const subscribeButton=$('#gtvProfileSubscribe');
  subscribeButton.hidden=!profileChannel;
  if(profileChannel)subscribeButton.href=profileChannel;
  const channelForm=$('#gtvProfileChannelForm');
- channelForm.hidden=Boolean(profileChannel);
+ channelForm.hidden=Boolean(profileChannel)||!isOwnProfile;
  $('#gtvProfileChannelUrl').value=profile.youtubeChannelUrl||'';
  $('#gtvProfileChannelError').hidden=true;
  const platformForm=$('#gtvProfilePlatformsForm');
