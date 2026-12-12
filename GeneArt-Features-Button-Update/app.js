@@ -2163,7 +2163,7 @@ function filteredAssets() {
   let list = ASSETS.filter(asset => {
     const searchable = `${asset.name} ${asset.category} ${asset.description} ${asset.tags.join(' ')} ${asset.platforms.map(platform => platform.name).join(' ')}`.toLowerCase();
     const matchesSearch = !state.search || searchable.includes(state.search.toLowerCase());
-    const matchesCategory = state.category === 'all' ? (asset.category !== 'Audio' || Boolean(state.search)) : asset.category === state.category;
+    const matchesCategory = state.category === 'all' || asset.category === state.category;
     // UI Audio subcategories are intentionally combined in one shared sound-pack detail page.
     const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Art';
     const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
@@ -2459,7 +2459,11 @@ function renderAssets() {
     });
     const homepageAssets = Array.from(categoryPicks.values());
     displayedCount = homepageAssets.length;
-    grid.innerHTML = homepageAssets.map(assetCard).join('');
+    grid.innerHTML = homepageAssets.map(asset =>
+      asset.category === 'Audio'
+        ? (getGeneArtShortAudioAssets().length ? audioPackCardMarkup(getGeneArtShortAudioAssets()) : assetCard(asset))
+        : assetCard(asset)
+    ).join('');
   } else {
     displayedCount = list.length;
     grid.innerHTML = list.map(assetCard).join('');
