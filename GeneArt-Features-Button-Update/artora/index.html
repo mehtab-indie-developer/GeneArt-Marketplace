@@ -75,48 +75,6 @@
     <div class="toolbox-tip">Select a tool, then use it directly on the canvas.</div>
 
     <div class="toolbox-divider colour-tools-divider"></div>
-    <section class="right-colour-dock" aria-label="Colour selector">
-      <div class="right-dock-section-heading"><strong>Colours</strong><span>PRIMARY / SECONDARY</span><button type="button" id="toggleColourDock" aria-expanded="true" aria-controls="colourDockContents" title="Hide colour selector">Hide</button></div>
-      <div id="colourDockContents" class="colour-dock-contents">
-      <div class="classic-colour-controls">
-        <label for="wheelColorTarget">Edit</label>
-        <select id="wheelColorTarget" aria-label="Choose which colour to edit">
-          <option value="primary">Primary colour</option>
-          <option value="secondary">Secondary colour</option>
-        </select>
-        <div class="classic-colour-utility-row">
-          <button type="button" id="swapClassicColors" title="Swap primary and secondary colours (X)">Swap</button>
-          <button type="button" id="resetClassicColors" title="Reset to black and white (D)">Default</button>
-        </div>
-      </div>
-      <div class="classic-hex-row">
-        <label for="classicHexInput">HEX</label>
-        <input id="classicHexInput" type="text" value="#236fce" maxlength="7" spellcheck="false" aria-label="Hex colour value">
-        <button type="button" id="applyClassicHex">Apply</button>
-      </div>
-      <section class="color-wheel-dock" aria-label="Colour wheel">
-      <div class="color-wheel-heading"><strong>Colours</strong><span>Primary / Secondary</span></div>
-      <div class="color-wheel-stage">
-        <canvas id="colorWheelCanvas" width="144" height="144" aria-label="Choose a colour from the hue wheel"></canvas>
-        <div class="color-wheel-marker" id="colorWheelMarker"></div>
-      </div>
-      <div class="color-wheel-current">
-        <span class="current-primary"><i id="wheelPrimaryChip"></i><b>Primary</b></span>
-        <span class="current-secondary"><i id="wheelSecondaryChip"></i><b>Secondary</b></span>
-      </div>
-      <div class="color-wheel-swatches" id="wheelQuickSwatches">
-        <button type="button" data-wheel-color="#000000" style="--swatch:#000000" title="Black"></button>
-        <button type="button" data-wheel-color="#ffffff" style="--swatch:#ffffff" title="White"></button>
-        <button type="button" data-wheel-color="#e53935" style="--swatch:#e53935" title="Red"></button>
-        <button type="button" data-wheel-color="#ffb300" style="--swatch:#ffb300" title="Orange"></button>
-        <button type="button" data-wheel-color="#43a047" style="--swatch:#43a047" title="Green"></button>
-        <button type="button" data-wheel-color="#1e88e5" style="--swatch:#1e88e5" title="Blue"></button>
-        <button type="button" data-wheel-color="#8e24aa" style="--swatch:#8e24aa" title="Purple"></button>
-        <button type="button" data-wheel-color="#795548" style="--swatch:#795548" title="Brown"></button>
-      </div>
-    </section>
-      </div>
-    </section>
 
   </aside>
 
@@ -251,6 +209,48 @@
       <button class="inspector-tab" type="button" data-inspector="colors">Colors</button>
     </div>
     <section class="inspector-panel" id="propertiesPanel"></section>
+    <section class="right-colour-dock" aria-label="Colour selector">
+      <div class="right-dock-section-heading"><strong>Colours</strong><span>PRIMARY / SECONDARY</span><button type="button" id="toggleColourDock" aria-expanded="true" aria-controls="colourDockContents" title="Hide colour selector">Hide</button></div>
+      <div id="colourDockContents" class="colour-dock-contents">
+      <div class="classic-colour-controls">
+        <label for="wheelColorTarget">Edit</label>
+        <select id="wheelColorTarget" aria-label="Choose which colour to edit">
+          <option value="primary">Primary colour</option>
+          <option value="secondary">Secondary colour</option>
+        </select>
+        <div class="classic-colour-utility-row">
+          <button type="button" id="swapClassicColors" title="Swap primary and secondary colours (X)">Swap</button>
+          <button type="button" id="resetClassicColors" title="Reset to black and white (D)">Default</button>
+        </div>
+      </div>
+      <div class="classic-hex-row">
+        <label for="classicHexInput">HEX</label>
+        <input id="classicHexInput" type="text" value="#236fce" maxlength="7" spellcheck="false" aria-label="Hex colour value">
+        <button type="button" id="applyClassicHex">Apply</button>
+      </div>
+      <section class="color-wheel-dock" aria-label="Colour wheel">
+      <div class="color-wheel-heading"><strong>Colours</strong><span>Primary / Secondary</span></div>
+      <div class="color-wheel-stage">
+        <canvas id="colorWheelCanvas" width="144" height="144" aria-label="Choose a colour from the hue wheel"></canvas>
+        <div class="color-wheel-marker" id="colorWheelMarker"></div>
+      </div>
+      <div class="color-wheel-current">
+        <span class="current-primary"><i id="wheelPrimaryChip"></i><b>Primary</b></span>
+        <span class="current-secondary"><i id="wheelSecondaryChip"></i><b>Secondary</b></span>
+      </div>
+      <div class="color-wheel-swatches" id="wheelQuickSwatches">
+        <button type="button" data-wheel-color="#000000" style="--swatch:#000000" title="Black"></button>
+        <button type="button" data-wheel-color="#ffffff" style="--swatch:#ffffff" title="White"></button>
+        <button type="button" data-wheel-color="#e53935" style="--swatch:#e53935" title="Red"></button>
+        <button type="button" data-wheel-color="#ffb300" style="--swatch:#ffb300" title="Orange"></button>
+        <button type="button" data-wheel-color="#43a047" style="--swatch:#43a047" title="Green"></button>
+        <button type="button" data-wheel-color="#1e88e5" style="--swatch:#1e88e5" title="Blue"></button>
+        <button type="button" data-wheel-color="#8e24aa" style="--swatch:#8e24aa" title="Purple"></button>
+        <button type="button" data-wheel-color="#795548" style="--swatch:#795548" title="Brown"></button>
+      </div>
+    </section>
+      </div>
+    </section>
     <section class="inspector-panel" id="layersPanel" hidden></section>
     <section class="inspector-panel assets-panel" id="assetsPanel" hidden></section>
     <section class="inspector-panel" id="historyPanel" hidden></section>
