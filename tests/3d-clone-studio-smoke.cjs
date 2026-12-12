@@ -1,0 +1,172 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const URL = 'http://127.0.0.1:8787/3d-clone-studio/?test=1';
+const OBJ = [
+  'o GeneArtSmokeCube',
+  'v -1 -1 -1','v 1 -1 -1','v 1 1 -1','v -1 1 -1',
+  'v -1 -1 1','v 1 -1 1','v 1 1 1','v -1 1 1',
+  'f 1 2 3 4','f 5 8 7 6','f 1 5 6 2','f 2 6 7 3',
+  'f 3 7 8 4','f 5 1 4 8',''
+].join('\n');
+
+(async () => {
+  fs.mkdirSync('test-results', { recursive: true });
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--no-sandbox','--enable-webgl','--use-gl=swiftshader','--ignore-gpu-blocklist']
+  });
+  const pageErrors = [];
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, acceptDownloads: true });
+    page.on('pageerror', error => pageErrors.push(error.message));
+    const response = await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    assert(response && response.ok(), '3D Clone Studio page did not load');
+    await page.waitForFunction(() => window.__GENEART_STUDIO_READY__ === true, null, { timeout: 60000 });
+    await page.locator('#refView canvas').waitFor({ state: 'visible' });
+    await page.locator('#cloneView canvas').waitFor({ state: 'visible' });
+
+    // Header theme and help actions.
+    const originalTheme = await page.locator('html').getAttribute('data-theme');
+    await page.locator('#themeToggle').click();
+    assert.notEqual(await page.locator('html').getAttribute('data-theme'), originalTheme, 'Theme toggle did not switch');
+    await page.locator('#themeToggle').click();
+    await page.locator('#helpBtn').click();
+    assert.equal(await page.locator('[data-extra-page="guide"]').isVisible(), true, 'Help button did not open the visual guide');
+
+    // Every sidebar route and the project-card shortcut.
+    for (const route of ['library','texture','exports','guide','project','studio']) {
+      await page.locator('.sidebar [data-page="' + route + '"]').click();
+      const visiblePage = route === 'studio'
+        ? await page.locator('#studioHome').isVisible()
+        : await page.locator('[data-extra-page="' + route + '"]').isVisible();
+      assert.equal(visiblePage, true, 'Sidebar navigation failed: ' + route);
+    }
+    await page.locator('.side-card [data-page="guide"]').click();
+    assert.equal(await page.locator('[data-extra-page="guide"]').isVisible(), true, 'How it works button did not open the guide');
+
+    // Save a project name.
+    await page.locator('.sidebar [data-page="project"]').click();
+    await page.locator('#projectName').fill('Browser Smoke Project');
+    await page.locator('#saveProjectBtn').click();
+    assert.equal(await page.locator('#projectNavName').innerText(), 'Browser Smoke Project', 'Project name was not saved');
+    await page.locator('.sidebar [data-page="studio"]').click();
+
+    // Reference / clone / compare viewport tabs.
+    await page.locator('[data-tab="reference"]').click();
+    assert.equal(await page.locator('#cloneView').isVisible(), false, 'Reference focus did not isolate reference');
+    await page.locator('[data-tab="clone"]').click();
+    assert.equal(await page.locator('#refView').isVisible(), false, 'Clone focus did not isolate clone');
+    await page.locator('[data-tab="compare"]').click();
+    assert.equal(await page.locator('#refView').isVisible(), true, 'Compare mode did not restore reference');
+    assert.equal(await page.locator('#cloneView').isVisible(), true, 'Compare mode did not restore clone');
+
+    // Browse button opens the native picker and imports a real OBJ mesh.
+    const chooserPromise = page.waitForEvent('filechooser');
+    await page.locator('#uploadBtn').click();
+    const chooser = await chooserPromise;
+    await chooser.setFiles({ name: 'geneart-smoke-cube.obj', mimeType: 'text/plain', buffer: Buffer.from(OBJ) });
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasReference === true, null, { timeout: 15000 });
+    assert((await page.locator('#refInfo').innerText()).includes('geneart-smoke-cube.obj'), 'Reference import did not update the UI');
+
+    // Model library content and import shortcut.
+    await page.locator('.sidebar [data-page="library"]').click();
+    assert((await page.locator('#librarySource').innerText()).includes('geneart-smoke-cube.obj'), 'Library did not list the imported file');
+    assert.equal(await page.locator('#librarySourceState').innerText(), 'Reference ready', 'Library reference state is wrong');
+    await page.locator('#libraryImportBtn').waitFor({ state: 'visible' });
+
+    // Generate and verify the second viewport is populated.
+    await page.locator('.sidebar [data-page="studio"]').click();
+    await page.locator('#generateBtn').click();
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasClone === true, null, { timeout: 10000 });
+    assert((await page.locator('#cloneInfo').innerText()).includes('variation ready'), 'Generate variation did not update status');
+    assert.equal(await page.locator('#exportBtn').isEnabled(), true, 'Inspector export did not unlock');
+    assert.equal(await page.locator('#exportTop').isEnabled(), true, 'Top export did not unlock');
+
+    // Variation controls, material presets and inspector sliders.
+    await page.locator('#strength').fill('30');
+    assert.equal(await page.locator('#strengthOut').innerText(), '30%', 'Variation strength did not respond');
+    await page.locator('#detail').fill('68');
+    assert.equal(await page.locator('#detailOut').innerText(), '68%', 'Detail preservation did not respond');
+    await page.locator('#baseColor').evaluate(el => { el.value = '#dd5533'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.locator('#preset').selectOption('metal');
+    let material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
+    assert.equal(material.color, 'dd5533', 'Base color was not applied to the clone');
+    assert.equal(material.metalness, 0.85, 'Metal preset did not apply');
+    await page.locator('#preset').selectOption('standard');
+    await page.locator('#roughSide').evaluate(el => { el.value = '31'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.locator('#metalSide').evaluate(el => { el.value = '47'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
+    assert(Math.abs(material.roughness - 0.31) < 0.001, 'Roughness slider did not update material');
+    assert(Math.abs(material.metalness - 0.47) < 0.001, 'Metalness slider did not update material');
+
+    // Texture-studio swatches and material apply button.
+    await page.locator('.sidebar [data-page="texture"]').click();
+    await page.locator('[data-studio-color="#56d9cf"]').click();
+    material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
+    assert.equal(material.color, '56d9cf', 'Texture color swatch did not affect clone');
+    await page.locator('#textureApplyBtn').click();
+    await page.locator('[data-page="studio"]').last().click();
+
+    // Shape sliders and apply action, including preserve-proportions toggle.
+    await page.locator('#width').fill('120');
+    await page.locator('#height').fill('90');
+    await page.locator('#depth').fill('110');
+    await page.locator('#applyShape').click();
+    let scale = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.scale);
+    assert(Math.abs(scale[0] / scale[1] - (120 / 90)) < 0.01, 'Shape width/height values were not applied');
+    await page.locator('#proportions').check();
+    await page.locator('#applyShape').click();
+    scale = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.scale);
+    assert(Math.abs(scale[0] - scale[1]) < 0.001 && Math.abs(scale[1] - scale[2]) < 0.001, 'Preserve proportions did not use uniform scale');
+
+    // Reset view button and all three export download routes.
+    await page.locator('#resetBtn').click();
+    assert((await page.locator('#toast').innerText()).includes('Views reset'), 'Reset view button did not respond');
+    await page.locator('#exportFormat').selectOption('glb');
+    let downloadPromise = page.waitForEvent('download');
+    await page.locator('#exportTop').click();
+    let download = await downloadPromise;
+    assert.equal(download.suggestedFilename(), 'geneart-variation.glb', 'Top export did not download GLB');
+
+    await page.locator('.sidebar [data-page="exports"]').click();
+    await page.locator('#queueFormat').selectOption('obj');
+    downloadPromise = page.waitForEvent('download');
+    await page.locator('#queueExportBtn').click();
+    download = await downloadPromise;
+    assert.equal(download.suggestedFilename(), 'geneart-variation.obj', 'Export queue did not download OBJ');
+
+    await page.locator('.sidebar [data-page="studio"]').click();
+    await page.locator('#exportFormat').selectOption('stl');
+    downloadPromise = page.waitForEvent('download');
+    await page.locator('#exportBtn').click();
+    download = await downloadPromise;
+    assert.equal(download.suggestedFilename(), 'geneart-variation.stl', 'Inspector export did not download STL');
+
+    // Re-importing a reference must remove the previous clone cleanly.
+    await page.locator('.sidebar [data-page="library"]').click();
+    const chooser2Promise = page.waitForEvent('filechooser');
+    await page.locator('#libraryImportBtn').click();
+    const chooser2 = await chooser2Promise;
+    await chooser2.setFiles({ name: 'geneart-second-reference.obj', mimeType: 'text/plain', buffer: Buffer.from(OBJ) });
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasReference === true && window.__GENEART_STUDIO_TEST__?.hasClone === false, null, { timeout: 15000 });
+    assert.equal(await page.locator('#exportBtn').isEnabled(), false, 'Re-import did not clear the previous generated variation');
+
+    // Responsive check and screenshots for this CI run.
+    await page.locator('.sidebar [data-page="studio"]').click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#generateBtn').waitFor({ state: 'visible' });
+    await page.screenshot({ path: 'test-results/3d-clone-studio-mobile.png', fullPage: true });
+    await page.setViewportSize({ width: 1440, height: 960 });
+    await page.screenshot({ path: 'test-results/3d-clone-studio-desktop.png', fullPage: true });
+
+    assert.equal(pageErrors.length, 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
+    console.log('PASS: 3D Studio themes, help, six navigation routes, project naming, view tabs, OBJ import, library, generation, material and shape controls, reset, re-import cleanup, GLB/OBJ/STL exports, and responsive previews.');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
