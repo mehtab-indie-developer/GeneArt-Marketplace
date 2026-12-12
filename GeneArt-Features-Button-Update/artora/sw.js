@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='artora-offline-shell-v16';
+const CACHE_NAME='artora-offline-shell-v17';
 const APP_SHELL=[
  './welcome.html','./welcome.css','./index.html','./artora.css','./artora.js',
  './artora-ai.js','./manifest.webmanifest','./assets/artora-showcase.webp',
@@ -33,22 +33,31 @@ self.addEventListener('fetch',event=>{
  const scopePath=new URL(self.registration.scope).pathname;
  const logoPath=new URL('../assets/features/cards/artora.svg',self.registration.scope).pathname;
  if(!url.pathname.startsWith(scopePath)&&url.pathname!==logoPath)return;
+
  event.respondWith((async function(){
   const cache=await caches.open(CACHE_NAME);
-  const cached=await cache.match(request,{ignoreSearch:true});
-  if(cached)return cached;
+  const isNavigation=request.mode==='navigate';
+
+  // Always ask the live site first. A cached HTML shell must not trap users
+  // on an old launcher/editor after a deployment.
   try{
    const response=await fetch(request);
-   if(response&&response.ok)await cache.put(request,response.clone());
+   if(response&&response.ok){
+    await cache.put(request,response.clone());
+   }
    return response;
   }catch(error){
-   if(request.mode==='navigate'){
+   // Offline fallback: use the saved app shell for navigation, or an exact
+   // / query-insensitive cached asset for previously opened editor resources.
+   if(isNavigation){
     const fallback=(url.pathname.endsWith('/welcome.html')||url.pathname.endsWith('/welcome'))
      ?new URL('./welcome.html',self.registration.scope).href
      :new URL('./index.html',self.registration.scope).href;
     const shell=await cache.match(fallback);
     if(shell)return shell;
    }
+   const cached=await cache.match(request)||await cache.match(request,{ignoreSearch:true});
+   if(cached)return cached;
    return new Response('This Artora file is not cached yet. Open Artora once while connected so it can be saved for offline use.',{
     status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}
    });
