@@ -82,6 +82,12 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#artoraSplash').waitFor({ state: 'visible' });
     assert.match(await page.locator('.splash-message h1').innerText(), /Loading Artora/i,
       'Artora did not open with a loading splash screen');
+    assert.match(await page.locator('.splash-legal-row').innerText(), /Made by GeneArt/i,
+      'Artora splash is missing the Made by GeneArt credit');
+    assert.match(await page.locator('.splash-legal-row').innerText(), /© 2026 GeneArt\. All rights reserved\./i,
+      'Artora splash is missing the copyright notice');
+    assert(await page.locator('#installArtora').isVisible(),
+      'Artora splash is missing its Install Artora control');
     assert.equal(await page.locator('#loadingCountdown').innerText(), '10',
       'The startup splash did not begin with a ten-second countdown');
     const splashLogo = await page.locator('.splash-logo').evaluate(async img => {
@@ -437,6 +443,37 @@ const BASE = 'http://127.0.0.1:8787';
     const backgroundDownload = await backgroundDownloadPromise;
     assert.equal(backgroundDownload.suggestedFilename(), 'geneart-background-smoke-transparent.png',
       'Background Remover did not download the transparent PNG');
+
+    // The initial online visit should cache the app shell; the next session opens offline.
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        await new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
+      }
+    });
+    await page.context().setOffline(true);
+    await page.goto(BASE + '/artora/welcome.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#artoraSplash').waitFor({ state: 'visible', timeout: 10000 });
+    const offlineArtwork = await page.locator('#splashArtwork').evaluate(async img => {
+      await img.decode();
+      return { width: img.naturalWidth, height: img.naturalHeight };
+    });
+    assert.equal(offlineArtwork.width, 448, 'The splash painting was not available offline');
+    await page.waitForURL(url =>
+      url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html'),
+      { timeout: 18000 });
+    await page.locator('#artboard').waitFor({ state: 'visible', timeout: 10000 });
+    const offlineEditor = await page.evaluate(() => ({
+      controlled: !!navigator.serviceWorker.controller,
+      brushAvailable: !!document.querySelector('.tool-button[data-tool="brush"]'),
+      canvasAvailable: !!document.querySelector('#artboard')
+    }));
+    assert(offlineEditor.controlled && offlineEditor.brushAvailable && offlineEditor.canvasAvailable,
+      'Artora did not reopen from its app cache offline: ' + JSON.stringify(offlineEditor));
+    await page.locator('.tool-button[data-tool="brush"]').click();
+    assert(await page.locator('.tool-button[data-tool="brush"]').evaluate(el => el.classList.contains('active')),
+      'Brush tool did not respond after offline relaunch');
+    await page.context().setOffline(false);
 
     assert.equal(errors.length, 0, 'Browser runtime errors: ' + errors.join(' | '));
     assert.equal(failedRequests.length, 0, 'Failed network requests: ' + failedRequests.join(' | '));
