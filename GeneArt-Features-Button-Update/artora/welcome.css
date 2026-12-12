@@ -290,3 +290,55 @@ body{
   .splash-brand{top:10px!important}
   .splash-loading{bottom:8px!important}
 }
+
+
+/* ZGene Network Studio credit: anchored to the bottom-right of the full-screen opening artwork. */
+.splash-loading{
+  left:clamp(18px,3vw,42px)!important;
+  right:auto!important;
+  width:min(620px,calc(100vw - 320px))!important;
+  max-width:620px!important;
+  margin:0!important;
+}
+.splash-legal-row{
+  position:absolute!important;
+  z-index:6!important;
+  right:clamp(18px,3vw,42px)!important;
+  bottom:clamp(18px,2.4vh,26px)!important;
+  left:auto!important;
+  width:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  padding:0!important;
+  margin:0!important;
+}
+.splash-studio-credit{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:36px!important;
+  padding:0 14px!important;
+  border:1px solid rgba(226,240,249,.25)!important;
+  border-radius:999px!important;
+  background:rgba(8,17,27,.58)!important;
+  color:rgba(255,255,255,.94)!important;
+  backdrop-filter:blur(14px)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.18)!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:.08em!important;
+  white-space:nowrap!important;
+}
+.splash-legal-row .splash-install-button[hidden]{display:none!important}
+@media(max-width:700px){
+  .splash-loading{
+    left:14px!important;right:14px!important;bottom:58px!important;
+    width:auto!important;max-width:none!important;
+  }
+  .splash-legal-row{right:14px!important;bottom:12px!important}
+  .splash-studio-credit{min-height:32px!important;padding:0 11px!important;font-size:8px!important}
+}
+@media(max-height:620px){
+  .splash-loading{bottom:48px!important}
+  .splash-legal-row{bottom:8px!important}
+}
