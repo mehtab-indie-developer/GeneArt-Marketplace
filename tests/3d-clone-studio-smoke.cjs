@@ -172,7 +172,7 @@ const OBJ = [
     await page.locator('#generateBtn').waitFor({ state: 'visible' });
     assert.equal(await page.locator('.sidebar').isVisible(), true, 'Mobile workspace navigation is hidden');
     assert.equal(await page.locator('.sidebar > .nav[data-page="library"]').isVisible(), true, 'Mobile library navigation is not visible');
-    const mobileColumns = await page.locator('#viewGrid').evaluate(el => getComputedStyle(el).gridTemplateColumns.trim().split(/\\s+/).length);
+    const mobileColumns = await page.locator('#viewGrid').evaluate(el => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
     assert.equal(mobileColumns, 1, 'Mobile compare view should stack the two 3D viewports');
     await page.screenshot({ path: 'test-results/3d-clone-studio-mobile.png', fullPage: true });
     await page.setViewportSize({ width: 1440, height: 960 });
