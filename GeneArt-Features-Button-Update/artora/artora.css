@@ -4607,3 +4607,224 @@ html,body{
     background:#4a5a67!important;border-color:#8ba3b2!important;
   }
 }
+
+
+/* ARTORA CLASSIC PAINT WORKSPACE — six real editor rows and dock positions. */
+@media (min-width:1181px){
+  .app-shell{
+    grid-template-rows:32px minmax(0,1fr)!important;
+    min-height:0!important;
+  }
+  .topbar{
+    height:32px!important;min-height:32px!important;padding:0 12px!important;
+    gap:10px!important;background:linear-gradient(#202832,#151c24)!important;
+    border-bottom:1px solid #0c1116!important;
+  }
+  .brand{min-width:0!important;gap:7px!important}
+  .brand img{width:21px!important;height:21px!important}
+  .brand span{font-size:11px!important;letter-spacing:.08em!important}
+  .brand small{display:none!important}
+  .brand span:after{
+    content:" — CREATIVE STUDIO";color:#9aabb8;font-size:9px;font-weight:600;letter-spacing:.06em;
+  }
+  .mode-switch{
+    margin-left:auto!important;height:25px!important;padding:1px!important;
+    gap:2px!important;border:1px solid #384651!important;border-radius:5px!important;
+    background:#111820!important;
+  }
+  .mode-button{height:21px!important;padding:0 10px!important;font-size:9px!important;border-radius:3px!important}
+  .mode-dot{width:5px!important;height:5px!important;margin-right:5px!important}
+  .top-actions{display:none!important}
+
+  .workspace{
+    grid-template-columns:102px minmax(0,1fr) 252px!important;
+    min-height:0!important;background:#252d35!important;
+  }
+  .editor{
+    display:grid!important;
+    /* Direct children: menu, tool options, document bar, page tabs, canvas, status. */
+    grid-template-rows:30px 44px 29px 27px minmax(0,1fr) 23px!important;
+    min-height:0!important;min-width:0!important;background:#252d35!important;
+  }
+  .studio-menu-bar{height:30px!important;min-height:30px!important;padding:0 8px!important}
+  .tool-options-toolbar{
+    min-height:44px!important;height:44px!important;max-height:44px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;padding:4px 8px!important;
+    gap:8px!important;flex-wrap:nowrap!important;
+  }
+  .tool-settings{flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;gap:9px!important}
+  .tool-settings .tool-setting-group{min-width:54px!important;max-width:112px!important}
+  .tool-settings .tool-setting-group label{font-size:8px!important;white-space:nowrap!important}
+  .tool-settings input[type=range]{width:68px!important}
+  .tool-settings select{max-width:112px!important}
+  .document-bar{height:29px!important;min-height:29px!important;padding:0 9px!important}
+  .page-tabs{height:27px!important;min-height:27px!important;padding:1px 7px 0!important}
+  .page-tab{height:25px!important}
+  .canvas-stage{
+    min-height:0!important;min-width:0!important;overflow:auto!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    padding:22px!important;background-color:#303840!important;
+    background-image:
+      linear-gradient(45deg,#3a434b 25%,transparent 25%),
+      linear-gradient(-45deg,#3a434b 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#3a434b 75%),
+      linear-gradient(-45deg,transparent 75%,#3a434b 75%)!important;
+    background-size:18px 18px!important;
+    background-position:0 0,0 9px,9px -9px,-9px 0!important;
+  }
+  .canvas-wrap{
+    display:block!important;flex:0 0 auto!important;
+    background:#fff!important;line-height:0!important;
+    box-shadow:0 10px 30px rgba(0,0,0,.38),0 0 0 1px #7a8790!important;
+  }
+  #artboard{display:block!important;background:#fff!important}
+  .statusbar{height:23px!important;min-height:23px!important}
+
+  .toolbox{
+    display:grid!important;grid-template-columns:repeat(2,39px)!important;
+    grid-auto-rows:34px!important;justify-content:center!important;align-content:start!important;
+    align-items:center!important;justify-items:center!important;gap:3px 5px!important;
+    width:102px!important;min-width:102px!important;max-width:102px!important;
+    padding:8px 5px!important;overflow:visible!important;
+    background:linear-gradient(180deg,#353e47,#2c343c)!important;
+    border-right:1px solid #1b232a!important;
+  }
+  .toolbox-heading,.toolbox-divider,.toolbox-tip,.colour-tools-divider{
+    grid-column:1/-1!important;
+  }
+  .toolbox-heading{
+    height:20px!important;padding:3px 2px 5px!important;margin:0!important;
+    text-align:left!important;color:#d1d9df!important;font-size:8px!important;
+    border-bottom:1px solid #5a6670!important;
+  }
+  .toolbox .tool-button{
+    width:39px!important;min-width:39px!important;max-width:39px!important;
+    height:33px!important;min-height:33px!important;max-height:33px!important;
+    padding:0!important;display:grid!important;place-items:center!important;
+    border:1px solid transparent!important;border-radius:4px!important;
+    background:transparent!important;color:#d6dfe5!important;
+  }
+  .toolbox .tool-button svg{width:20px!important;height:20px!important;stroke-width:1.9!important}
+  .toolbox .tool-button span{
+    position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;
+    clip:rect(0,0,0,0)!important;white-space:nowrap!important;
+  }
+  .toolbox .tool-button.active{
+    background:linear-gradient(#d5eafa,#a4c9e2)!important;
+    border-color:#7eafd0!important;color:#173d56!important;
+  }
+  .toolbox .toolbox-divider{height:1px!important;margin:3px 0!important;background:#5b6872!important}
+  .toolbox .toolbox-tip,.toolbox .colour-tools-divider{display:none!important}
+
+  /* Colours is a floating lower-left docker, not squeezed into the icon rail. */
+  .toolbox .right-colour-dock{
+    position:fixed!important;z-index:80!important;left:8px!important;bottom:62px!important;
+    width:300px!important;height:330px!important;max-height:calc(100dvh - 500px)!important;
+    min-height:270px!important;overflow:auto!important;padding:10px 11px!important;
+    display:block!important;grid-column:auto!important;margin:0!important;
+    border:1px solid #111820!important;border-radius:8px!important;
+    background:linear-gradient(180deg,#29323b,#202830)!important;
+    box-shadow:0 8px 25px rgba(0,0,0,.38)!important;
+  }
+  .toolbox .right-dock-section-heading{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    margin:0 0 8px!important;color:#f0f4f7!important;font-size:11px!important;
+  }
+  .toolbox .right-dock-section-heading span{color:#a8bac7!important;font-size:7px!important}
+  .toolbox .classic-colour-controls{
+    display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
+    gap:5px 8px!important;align-items:center!important;margin-bottom:7px!important;
+  }
+  .toolbox .classic-colour-controls>label{color:#cbd6de!important;font-size:9px!important}
+  .toolbox .classic-colour-controls select{
+    height:27px!important;min-width:0!important;background:#151d25!important;
+    border:1px solid #60707d!important;border-radius:4px!important;color:#f1f5f8!important;
+  }
+  .toolbox .classic-colour-utility-row{grid-column:1/-1!important;display:flex!important;gap:5px!important}
+  .toolbox .classic-colour-utility-row button,.toolbox .classic-hex-row button{
+    height:23px!important;padding:0 8px!important;border:1px solid #667681!important;
+    border-radius:4px!important;background:#37434d!important;color:#eef3f6!important;font-size:8px!important;
+  }
+  .toolbox .classic-hex-row{
+    display:grid!important;grid-template-columns:30px minmax(0,1fr) auto!important;
+    gap:5px!important;align-items:center!important;margin-bottom:7px!important;
+  }
+  .toolbox .classic-hex-row label{color:#b9c7d1!important;font-size:8px!important}
+  .toolbox .classic-hex-row input{
+    height:23px!important;min-width:0!important;background:#151d25!important;
+    color:#edf3f7!important;border:1px solid #53636f!important;border-radius:4px!important;
+  }
+  .toolbox .color-wheel-dock{
+    width:100%!important;height:auto!important;display:grid!important;
+    grid-template-columns:154px minmax(0,1fr)!important;
+    grid-template-rows:150px auto!important;align-items:center!important;
+    justify-items:center!important;gap:6px 9px!important;padding:0!important;
+    border:0!important;background:transparent!important;box-shadow:none!important;
+  }
+  .toolbox .color-wheel-heading{display:none!important}
+  .toolbox .color-wheel-stage{
+    grid-column:1!important;grid-row:1/3!important;width:146px!important;height:146px!important;
+  }
+  .toolbox #colorWheelCanvas{width:146px!important;height:146px!important}
+  .toolbox .color-wheel-current{
+    grid-column:2!important;grid-row:1!important;width:100%!important;
+    display:flex!important;flex-direction:column!important;justify-content:center!important;gap:9px!important;
+  }
+  .toolbox .color-wheel-current span{display:flex!important;align-items:center!important;gap:6px!important;color:#e5edf2!important;font-size:8px!important}
+  .toolbox .color-wheel-current i{width:27px!important;height:22px!important;border:1px solid #8898a4!important;border-radius:3px!important}
+  .toolbox .color-wheel-swatches{
+    grid-column:2!important;grid-row:2!important;width:100%!important;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;
+  }
+  .toolbox .color-wheel-swatches button{height:17px!important;border:1px solid #7b8b96!important;border-radius:3px!important}
+
+  /* Keep History in the upper-right and Layers at the lower-right, as in the supplied reference. */
+  .inspector{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:300px minmax(0,1fr) 270px!important;
+    width:252px!important;min-width:252px!important;max-width:252px!important;
+    min-height:0!important;overflow:hidden!important;
+    background:#242c34!important;border-left:1px solid #171e25!important;
+  }
+  .right-tool-options-dock,.right-brush-dock,.inspector-tabs{display:none!important}
+  .inspector-panel{
+    grid-column:1!important;grid-row:1!important;min-height:0!important;overflow:auto!important;
+    padding:10px 9px!important;background:#252e37!important;color:#e8eef3!important;
+    border:1px solid #111820!important;border-radius:7px!important;margin:8px 7px 0!important;
+    box-shadow:0 4px 13px rgba(0,0,0,.22)!important;
+  }
+  #historyPanel,#propertiesPanel,#assetsPanel,#colorsPanel{grid-row:1!important}
+  #layersPanel{
+    grid-column:1!important;grid-row:3!important;align-self:stretch!important;
+    min-height:0!important;overflow:auto!important;display:block!important;
+    margin:0 7px 8px!important;padding:10px 9px!important;
+    background:#252e37!important;color:#e8eef3!important;
+    border:1px solid #111820!important;border-radius:7px!important;
+    box-shadow:0 4px 13px rgba(0,0,0,.22)!important;
+  }
+  #layersPanel[hidden]{display:block!important}
+  #historyPanel .panel-title,#propertiesPanel .panel-title,#assetsPanel .panel-title,#colorsPanel .panel-title,
+  #layersPanel .panel-title{
+    color:#f0f5f8!important;font-size:13px!important;
+    border-bottom:1px solid #46535e!important;padding-bottom:8px!important;
+  }
+  #historyPanel .history-entry,#layersPanel .layer-item{
+    min-height:34px!important;background:#313b45!important;
+    border-color:#4b5964!important;color:#e4ebf0!important;border-radius:4px!important;
+  }
+  #historyPanel .history-entry.current,#historyPanel .history-entry:hover,
+  #layersPanel .layer-item.selected{
+    background:#12558b!important;border-color:#3e9bd5!important;color:#fff!important;
+  }
+  #layersPanel .layer-name{color:#f0f5f8!important}
+  #layersPanel .layer-kind,#historyPanel .property-help{color:#b5c4ce!important}
+  #layersPanel .layer-visibility,#layersPanel .layer-order,#layersPanel .layer-delete,
+  #historyPanel .panel-actions button,#layersPanel .panel-actions button{
+    background:#394651!important;border:1px solid #63727e!important;color:#f0f5f8!important;
+  }
+}
+
+/* Smaller screens keep the existing responsive panel controls, but still give the canvas a real row. */
+@media(max-width:1180px){
+  .editor{grid-template-rows:30px 44px 29px 27px minmax(0,1fr) 23px!important}
+}
