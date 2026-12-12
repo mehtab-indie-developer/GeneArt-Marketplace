@@ -334,12 +334,56 @@ const ASSETS = [
     downloads: []
   },
   {
-    id: 'vfx-particles', name: 'Prism Particle Effects', category: 'VFX', type: 'motion', price: 'Free',
-    image: 'assets/previews/vfx-prism.svg',
-    description: 'A visual-effects concept focused on particle systems, glowing accents and realtime visual experiments. A detailed listing can specify simulation settings, plugins and engine versions.',
-    format: 'Project files · PNG sequence (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
-    platforms: [{ name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }, { name: 'Blender', icon: 'B' }],
-    license: 'Demo listing — license not yet assigned', tags: ['VFX', 'particles', 'glow', 'realtime'], featured: false, date: '2026-11-06', downloads: []
+    id: 'vfx-particles', name: 'Prism Particle Burst', category: 'VFX', type: 'vfx', price: 'Free',
+    image: 'assets/previews/vfx-prism.svg', vfxScene: 'particles', subcategories: ['Particles', 'Energy'],
+    vfxType: 'Particle System · Energy Burst', vfxPipeline: 'Particle field · Bloom · Radial shockwave',
+    vfxQuality: 'Realtime interactive browser preview',
+    description: 'A cinematic energy burst built from orbiting particles, luminous filaments, a radiant core and an expanding shockwave. Adjust the environment, lighting, bloom, lightning and playback speed in the live viewport.',
+    format: 'Interactive Canvas VFX preview · procedural simulation', fileSize: 'Browser demo only · no source project attached',
+    compatibility: 'Workflow showcase for Unreal Engine 5, Unity URP/HDRP and Blender. Native project files are not included.',
+    platforms: [{ name: 'Unreal Engine 5', icon: 'U' }, { name: 'Unity URP / HDRP', icon: '◈' }, { name: 'Blender', icon: 'B' }, { name: 'Godot', icon: 'G' }],
+    license: 'ZGene Network Studio — showcase demo only; no source-file redistribution rights are granted.',
+    creatorName: 'ZGene Network Studio', tags: ['VFX', 'particles', 'energy', 'shockwave', 'bloom', 'realtime'],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
+    id: 'vfx-arcstorm-lightning', name: 'Arcstorm Lightning Rift', category: 'VFX', type: 'vfx', price: 'Free',
+    image: 'assets/previews/vfx-prism.svg', vfxScene: 'lightning', subcategories: ['Lightning', 'Storms'],
+    vfxType: 'Electricity · Lightning Simulation', vfxPipeline: 'Branching bolts · plasma arcs · atmospheric flash',
+    vfxQuality: 'Realtime interactive browser preview',
+    description: 'An electric rift with branching lightning, plasma arcs and reactive storm lighting. Change the scene environment and lightning intensity to explore different cinematic looks.',
+    format: 'Interactive Canvas VFX preview · procedural simulation', fileSize: 'Browser demo only · no source project attached',
+    compatibility: 'Workflow showcase for Unreal Engine 5 Niagara, Unity VFX Graph and Blender. Native project files are not included.',
+    platforms: [{ name: 'Unreal Engine 5 Niagara', icon: 'U' }, { name: 'Unity VFX Graph', icon: '◈' }, { name: 'Blender', icon: 'B' }],
+    license: 'ZGene Network Studio — showcase demo only; no source-file redistribution rights are granted.',
+    creatorName: 'ZGene Network Studio', tags: ['VFX', 'lightning', 'electricity', 'storm', 'plasma', 'realtime'],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
+    id: 'vfx-nebula-portal', name: 'Nebula Gate Portal', category: 'VFX', type: 'vfx', price: 'Free',
+    image: 'assets/previews/vfx-prism.svg', vfxScene: 'portal', subcategories: ['Portals', 'Energy'],
+    vfxType: 'Portal · Dimensional Energy', vfxPipeline: 'Layered energy rings · volumetric glow · orbital sparks',
+    vfxQuality: 'Realtime interactive browser preview',
+    description: 'A dimensional gateway surrounded by layered energy rings, orbital sparks and atmospheric volumetric light. Switch environments and light rigs directly in the viewport.',
+    format: 'Interactive Canvas VFX preview · procedural simulation', fileSize: 'Browser demo only · no source project attached',
+    compatibility: 'Workflow showcase for Unreal Engine 5, Unity URP/HDRP and Blender. Native project files are not included.',
+    platforms: [{ name: 'Unreal Engine 5', icon: 'U' }, { name: 'Unity URP / HDRP', icon: '◈' }, { name: 'Blender', icon: 'B' }],
+    license: 'ZGene Network Studio — showcase demo only; no source-file redistribution rights are granted.',
+    creatorName: 'ZGene Network Studio', tags: ['VFX', 'portal', 'energy', 'nebula', 'magic', 'realtime'],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
+    id: 'vfx-emberfall-cascade', name: 'Emberfall Cascade', category: 'VFX', type: 'vfx', price: 'Free',
+    image: 'assets/previews/vfx-prism.svg', vfxScene: 'embers', subcategories: ['Fire', 'Atmosphere'],
+    vfxType: 'Fire · Embers · Atmospheric Particles', vfxPipeline: 'Rising embers · heat glow · volumetric haze',
+    vfxQuality: 'Realtime interactive browser preview',
+    description: 'A dramatic ember cascade with rising sparks, hot-core lighting and a smoky atmospheric backdrop. Use the preview controls to shift the environment and lighting mood.',
+    format: 'Interactive Canvas VFX preview · procedural simulation', fileSize: 'Browser demo only · no source project attached',
+    compatibility: 'Workflow showcase for Unreal Engine 5 Niagara, Unity VFX Graph and Blender. Native project files are not included.',
+    platforms: [{ name: 'Unreal Engine 5 Niagara', icon: 'U' }, { name: 'Unity VFX Graph', icon: '◈' }, { name: 'Blender', icon: 'B' }],
+    license: 'ZGene Network Studio — showcase demo only; no source-file redistribution rights are granted.',
+    creatorName: 'ZGene Network Studio', tags: ['VFX', 'fire', 'embers', 'sparks', 'atmosphere', 'realtime'],
+    featured: false, date: '2026-12-12', downloads: []
   },
   {
     id: 'toolkit-utility',
@@ -1443,6 +1487,7 @@ function relatedItemsMarkup(asset) {
   const is3DModel = category === '3D Models';
   const isTexture = category === 'Textures & Materials';
   const isAnimation = category === 'Animation';
+  const isVfx = category === 'VFX';
   // Recommendations are category-specific: never mix different asset categories.
   const related = ASSETS.filter(item =>
     item && item.id !== asset.id && item.category === category
@@ -1465,6 +1510,7 @@ function relatedItemsMarkup(asset) {
     return '<button class="mat-related-card ga-related-card" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.name) + '">' +
       '<span class="mat-related-preview">' + (isAudio
         ? audioArtworkMarkup(item)
+        : isVfx ? vfxCardPreviewMarkup(item)
         : '<img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2">') + '</span>' +
       '<span class="mat-related-copy"><strong>' + escapeHTML(item.name) + '</strong><small>' + escapeHTML(subcategory) + (origin ? ' · ' + origin : '') + '</small>' +
       '<em>' + openLabel + '</em></span></button>';
@@ -2301,9 +2347,11 @@ function assetCard(asset) {
   if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
   const showsCreatorOrigin = asset.category === '3D Models' || isAudioAsset;
   const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
-  const previewContent = asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
-    ? modelCardPreviewMarkup(asset)
-    : '<img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" onerror="this.style.opacity=.18;this.alt=\'Preview unavailable\'">';
+  const previewContent = asset.category === 'VFX'
+    ? vfxCardPreviewMarkup(asset)
+    : asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
+      ? modelCardPreviewMarkup(asset)
+      : '<img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" onerror="this.style.opacity=.18;this.alt=\'Preview unavailable\'">';
   return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + '">' +
     '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
       '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + '">' +
@@ -2327,7 +2375,7 @@ function filteredAssets() {
     const matchesSearch = !state.search || searchable.includes(state.search.toLowerCase());
     const matchesCategory = state.category === 'all' || asset.category === state.category;
     // UI Audio subcategories are intentionally combined in one shared sound-pack detail page.
-    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Art';
+    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Art' || state.category === 'VFX';
     const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
     const matchesType = state.type === 'all' || asset.type === state.type;
     const matchesQuick = state.quickFilter === 'all' ||
@@ -2402,6 +2450,13 @@ function renderMaterialSubcategoryFilters() {
       allLabel: 'All Art',
       groupLabel: 'Filter art by subcategory',
       subcategories: ['Images', 'Paintings', 'HDR Images']
+    },
+    'VFX': {
+      eyebrow: 'GENEART VFX LIBRARY',
+      title: 'Explore effects by simulation type',
+      allLabel: 'All VFX',
+      groupLabel: 'Filter VFX by effect family',
+      subcategories: ['Particles', 'Lightning', 'Portals', 'Energy', 'Fire', 'Atmosphere', 'Storms']
     }
   };
   // Do not split Button Clicks, Mouse Actions, Hover & Rollover, or Switches into separate Audio collections.
@@ -2648,7 +2703,7 @@ function renderAssets() {
     } else {
       results.textContent = displayedCount + ' ' + (displayedCount === 1 ? 'asset' : 'assets') + ' · ' +
         (state.category === 'all' ? 'all categories' : state.category) +
-        ((state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio' || state.category === 'Art') && state.subcategory !== 'all' ? ' · ' + state.subcategory : '');
+        ((state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Audio' || state.category === 'Art' || state.category === 'VFX') && state.subcategory !== 'all' ? ' · ' + state.subcategory : '');
     }
   }
   const count = $('#savedCount');
@@ -2688,7 +2743,7 @@ function openModal(content) {
   if (!backdrop || !contentHost || !panel) return;
   lastFocusedElement = document.activeElement;
   backdrop.classList.remove('ga-fullscreen-detail-open');
-  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel');
+  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel','ga-vfx-modal-panel');
   contentHost.innerHTML = content;
   decorateGeneArtOpenDownloadActions(contentHost);
   panel.scrollTop = 0;
@@ -2721,7 +2776,7 @@ function restoreHomeScroll() {
   html.style.height = '';
   html.style.touchAction = '';
   if (panel) {
-    panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel');
+    panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel','ga-vfx-modal-panel');
     panel.style.removeProperty('position');
     panel.style.removeProperty('overflow');
     panel.style.removeProperty('max-height');
@@ -2742,6 +2797,7 @@ function restoreHomeScroll() {
 }
 function closeModal() {
   cleanupGeneArtArtRuntime();
+  cleanupGeneArtVFXRuntime();
   $('#modalBackdrop')?.classList.remove('ga-art-fullscreen-backdrop');
   window.clearInterval(geneArtToolGalleryTimer);
   geneArtToolGalleryTimer = null;
@@ -2758,7 +2814,7 @@ function closeModal() {
   });
   const panel = $('.modal-panel');
   if (panel) {
-    panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel', 'ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel');
+    panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel', 'ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel','ga-vfx-modal-panel');
     panel.removeAttribute('style');
   }
   const contentHost = $('#modalContent');
@@ -4642,6 +4698,7 @@ function showAsset(id) {
     return;
   }
   if (asset.category === "Tools") { showToolAsset(asset); return; }
+  if (asset.category === "VFX") { showGeneArtVFXAsset(asset); return; }
   if (asset.category === "Art") { showGeneArtArtAsset(asset); return; }
   if (asset.category === "Animation") { showAnimationAsset(asset); return; }
 
