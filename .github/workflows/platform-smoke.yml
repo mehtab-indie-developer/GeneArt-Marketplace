@@ -44,6 +44,18 @@ jobs:
           cat /tmp/geneart-wrangler.log
           exit 1
 
+      # Run the isolated Artora launcher first, before unrelated feature-preview checks.
+      - name: Test Artora startup and editor in Chromium
+        run: node tests/artora-launch-smoke.cjs
+
+      - name: Upload Artora launch preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artora-launch-preview
+          path: test-results/artora-launch-smoke.png
+          if-no-files-found: ignore
+
       # Run the GeneArt homepage + Artora regression suite before optional studios,
       # so an unrelated editor failure cannot skip Artora's own coverage.
       - name: Test homepage, Artora launch, tools and downloads in Chromium
