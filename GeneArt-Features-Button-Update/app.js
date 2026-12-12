@@ -2442,6 +2442,7 @@ function renderAssets() {
 
   grid.classList.toggle('ga-audio-home-groups', isAudioLanding);
   grid.classList.toggle('ga-audio-selected-view', isAudioPage && !isAudioLanding);
+  grid.classList.toggle('ga-art-library-grid', state.category === 'Art');
 
   if (isAudioPage) {
     const shortSounds = list.filter(asset => asset.category === 'Audio' && !isGeneArtLongAudio(asset));
@@ -4490,7 +4491,7 @@ function showGeneArtArtAsset(asset) {
     }
     title.textContent=current.name;
     description.textContent=current.description||'';
-    format.textContent=current.hdrUrl?'32-bit HDR environment':'PNG · JPG · WebP export';
+    format.textContent=current.hdrUrl?'32-bit HDR environment':current.artViewerMode==='panorama'?'360° panorama demo · PNG / JPG / WebP':'PNG · JPG · WebP export';
     resolution.textContent=current.panoramaWidth?current.panoramaWidth+' × '+current.panoramaHeight:'2048 × 1152 preview';
     creator.textContent=current.creatorName||'Creator details pending';
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
