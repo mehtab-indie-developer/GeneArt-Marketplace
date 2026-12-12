@@ -156,8 +156,8 @@ const BASE = 'http://127.0.0.1:8787';
     assert(workspaceLayout.colorWheelInsideTools, 'Colours panel is not docked below the tool palette');
     assert(workspaceLayout.historyVisible && workspaceLayout.layersVisible, 'History and Layers must be visible together in the right dock');
     const viewportTone = await page.locator('#canvasStage').evaluate(el => getComputedStyle(el).backgroundColor);
-    assert(!/^(rgb\(\s*[0-8]?\d\s*,\s*[0-8]?\d\s*,\s*[0-8]?\d\s*\))$/.test(viewportTone),
-      'The central canvas viewport is still using a dark background: ' + viewportTone);
+    assert.equal(viewportTone, 'rgb(48, 56, 64)',
+      'The central canvas surround does not match the dark Artora painting workspace: ' + viewportTone);
 
     await page.locator('.tool-button[data-tool="brush"]').click();
     await page.locator('#brushPreset').selectOption('soft');
