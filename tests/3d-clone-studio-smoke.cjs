@@ -282,11 +282,26 @@ const GLTF_BIN = (() => {
     assert.equal(await page.locator('#textureAssetGrid [data-texture-action="import"]').count(), 1, 'Texture card is missing Import');
     assert.equal(await page.locator('#textureAssetGrid [data-texture-action="delete"]').count(), 1, 'Texture card is missing Delete');
     assert.equal(await page.locator('#textureAssetGrid [data-texture-action="hub"]').count(), 1, 'Texture card is missing ConvertHub');
-    assert.equal(await page.locator('#textureAssetGrid [data-texture-action="edit"]').count(), 1, 'Texture card is missing Edit');
+    assert.equal(await page.locator('#textureAssetGrid [data-texture-action="uv"]').count(), 1, 'Texture card is missing UV Adjust');
+    assert.equal(await page.locator('#textureAssetGrid [data-texture-action="edit"]').count(), 1, 'Texture card is missing Edit in Artora');
 
-    // UV editing controls expand under the texture and apply to the live clone.
+    // Edit in Artora opens the selected bitmap as an image page in the connected editor.
+    const artoraPopupPromise = page.waitForEvent('popup');
     await page.locator('#textureAssetGrid [data-texture-action="edit"]').click();
-    assert.equal(await page.locator('#textureAssetGrid .texture-asset-editor').isVisible(), true, 'Texture Edit panel did not expand');
+    const artoraPopup = await artoraPopupPromise;
+    await artoraPopup.waitForURL(url => url.pathname.startsWith('/artora/') && url.searchParams.has('textureSource') && url.searchParams.has('textureReturnToken'), { timeout: 15000 });
+    assert(artoraPopup.url().includes('textureSource=blob%3A'), 'Artora did not receive the actual material texture bitmap');
+    await artoraPopup.waitForFunction(() => document.querySelector('#documentDimensions')?.textContent === '1 × 1 px', null, { timeout: 15000 });
+    assert.equal(await artoraPopup.locator('#sendTextureBack').isVisible(), true, 'Artora did not show its Apply to 3D Studio return action');
+    await artoraPopup.locator('#sendTextureBack').click();
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.texture?.name === 'geneart-smoke-texture-artora-edited.png', null, { timeout: 15000 });
+    textureState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.texture);
+    assert.equal(textureState.hasMap, true, 'Artora-edited bitmap was not returned to the clone material');
+    await artoraPopup.close();
+
+    // UV editing remains available separately from professional bitmap editing in Artora.
+    await page.locator('#textureAssetGrid [data-texture-action="uv"]').click();
+    assert.equal(await page.locator('#textureAssetGrid .texture-asset-editor').isVisible(), true, 'UV Adjust panel did not expand');
     await page.locator('#textureAssetGrid [data-edit-prop="repeatU"]').evaluate(el => { el.value = '3'; });
     await page.locator('#textureAssetGrid [data-edit-prop="rotation"]').selectOption('90');
     await page.locator('#textureAssetGrid [data-texture-action="apply-edit"]').click();
@@ -299,7 +314,7 @@ const GLTF_BIN = (() => {
     const converterPopup = await converterPopupPromise;
     await converterPopup.waitForURL(url => url.pathname.startsWith('/converthub/tools/image') && url.searchParams.has('source'), { timeout: 15000 });
     assert(converterPopup.url().includes('source=blob%3A'), 'ConvertHub did not receive the selected texture bitmap');
-    await converterPopup.waitForFunction(() => document.querySelector('#fileSummary')?.textContent.includes('geneart-smoke-texture.png'), null, { timeout: 15000 });
+    await converterPopup.waitForFunction(() => document.querySelector('#fileSummary')?.textContent.includes('geneart-smoke-texture-artora-edited.png'), null, { timeout: 15000 });
     await converterPopup.close();
 
     // Delete removes the map from the clone. The empty channel remains importable.
