@@ -2150,7 +2150,7 @@ function assetCard(asset) {
   const previewContent = asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
     ? modelCardPreviewMarkup(asset)
     : '<img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" onerror="this.style.opacity=.18;this.alt=\'Preview unavailable\'">';
-  return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + '">' +
+  return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + '">' +
     '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
       '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + '">' +
         previewContent + textureBadgeMarkup(asset) +
