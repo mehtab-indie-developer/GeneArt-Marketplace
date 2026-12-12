@@ -167,6 +167,52 @@ const BASE = 'http://127.0.0.1:8787';
     });
     assert(importedPixel[0] > 180 && importedPixel[1] < 100 && importedPixel[2] < 100, 'Imported image pixels were not rendered');
 
+    // Region selections must show a blue overlay while dragging and after release.
+    const selectionBox = await canvas.boundingBox();
+    const toCanvasPoint = (x, y) => ({
+      x: selectionBox.x + (x / 64) * selectionBox.width,
+      y: selectionBox.y + (y / 48) * selectionBox.height
+    });
+    const pixelAt = (x, y) => page.evaluate(({ x, y }) => {
+      const board = document.querySelector('#artboard');
+      return Array.from(board.getContext('2d').getImageData(x, y, 1, 1).data);
+    }, { x, y });
+    await page.locator('.tool-button[data-tool="select-rect"]').click();
+    let start = toCanvasPoint(8, 6), end = toCanvasPoint(56, 42);
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(end.x, end.y, { steps: 5 });
+    const rectanglePreview = await pixelAt(32, 24);
+    assert.notDeepEqual(rectanglePreview, importedPixel, 'Rectangle selection preview was invisible while dragging');
+    await page.mouse.up();
+    const rectangleSelected = await pixelAt(32, 24);
+    assert.notDeepEqual(rectangleSelected, importedPixel, 'Rectangle selection overlay disappeared after release');
+
+    await page.locator('.tool-button[data-tool="select-ellipse"]').click();
+    start = toCanvasPoint(6, 4); end = toCanvasPoint(58, 44);
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(end.x, end.y, { steps: 5 });
+    const ellipsePreview = await pixelAt(32, 24);
+    assert.notDeepEqual(ellipsePreview, importedPixel, 'Ellipse selection preview was invisible while dragging');
+    await page.mouse.up();
+    const ellipseSelected = await pixelAt(32, 24);
+    assert.notDeepEqual(ellipseSelected, importedPixel, 'Ellipse selection overlay disappeared after release');
+
+    await page.locator('.tool-button[data-tool="lasso"]').click();
+    const lassoPoints = [[10, 8], [54, 8], [32, 42], [10, 8]].map(([x, y]) => toCanvasPoint(x, y));
+    await page.mouse.move(lassoPoints[0].x, lassoPoints[0].y);
+    await page.mouse.down();
+    for (const point of lassoPoints.slice(1)) await page.mouse.move(point.x, point.y, { steps: 3 });
+    const lassoPreview = await pixelAt(32, 20);
+    assert.notDeepEqual(lassoPreview, importedPixel, 'Lasso selection preview was invisible while drawing');
+    await page.mouse.up();
+    const lassoSelected = await pixelAt(32, 20);
+    assert.notDeepEqual(lassoSelected, importedPixel, 'Lasso selection overlay disappeared after release');
+    await page.locator('#clearSelection').click();
+    const deselectedPixel = await pixelAt(32, 20);
+    assert.deepEqual(deselectedPixel, importedPixel, 'Deselect did not remove the selection overlay');
+
     // Background Remover must preview the source, offer a local fallback on AI error,
     // create transparency, and download a real PNG.
     await page.locator('.tool-button[data-tool="background"]').click();
