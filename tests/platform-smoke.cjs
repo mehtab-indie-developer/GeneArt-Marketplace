@@ -212,6 +212,9 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#clearSelection').click();
     const deselectedPixel = await pixelAt(32, 20);
     assert.deepEqual(deselectedPixel, importedPixel, 'Deselect did not remove the selection overlay');
+    await page.locator('.tool-button[data-tool="select"]').click();
+    const moveBoundsPixel = await pixelAt(32, 0);
+    assert.notDeepEqual(moveBoundsPixel, importedPixel, 'Move tool did not show the selected layer boundary');
 
     // Background Remover must preview the source, offer a local fallback on AI error,
     // create transparency, and download a real PNG.
