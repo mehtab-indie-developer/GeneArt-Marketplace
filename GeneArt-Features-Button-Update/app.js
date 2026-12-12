@@ -5536,7 +5536,7 @@ function initEvents() {
     const launchArtora = event.target.closest?.('[data-launch-artora]');
     if (launchArtora) {
       event.preventDefault();
-      window.location.href = 'artora/index.html';
+      window.location.href = 'artora/welcome.html';
       return;
     }
     const installConvertHub = event.target.closest?.('[data-launch-converthub-install]');

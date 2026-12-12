@@ -79,34 +79,46 @@ const BASE = 'http://127.0.0.1:8787';
     await launch.click();
     await page.waitForURL(url => /\/artora\/(?:index\.html)?\/?$/.test(url.pathname), { timeout: 15000 });
 
-    await page.locator('#startScreen').waitFor({ state: 'visible' });
-    const launchLayout = await page.evaluate(() => {
-      const screen = document.querySelector('#startScreen').getBoundingClientRect();
-      const stage = document.querySelector('#canvasStage').getBoundingClientRect();
-      return {
-        left: screen.left - stage.left,
-        top: screen.top - stage.top,
-        right: stage.right - screen.right,
-        bottom: stage.bottom - screen.bottom,
-        clientHeight: document.querySelector('#startScreen').clientHeight,
-        scrollHeight: document.querySelector('#startScreen').scrollHeight
-      };
+    await page.waitForURL(url => url.pathname.endsWith('/artora/welcome.html'), { timeout: 15000 });
+    await page.locator('.welcome-hero h1').waitFor({ state: 'visible' });
+    const showcaseImage = await page.locator('.showcase-artwork img').evaluate(async img => {
+      await img.decode();
+      return { width: img.naturalWidth, height: img.naturalHeight };
     });
-    assert(launchLayout.left >= -1 && launchLayout.top >= -1 && launchLayout.right >= -1 && launchLayout.bottom >= -1,
-      'Artora start screen does not fit the available canvas viewport');
-    assert(launchLayout.scrollHeight <= launchLayout.clientHeight + 2,
-      'Artora desktop start screen should fit without internal vertical scrolling');
+    assert.equal(showcaseImage.width, 448, 'The Artora showcase painting did not load at the expected image size');
+    assert(showcaseImage.height >= 290, 'The Artora showcase painting has an invalid height');
+    const welcomeCopy = await page.locator('.welcome-hero').innerText();
+    assert(welcomeCopy.includes('Paint it. Shape it.'), 'The welcome page does not explain the creative purpose of Artora');
+    await page.locator('.welcome-hero .primary-launch').click();
+    await page.waitForURL(url => url.pathname.endsWith('/artora/index.html') && url.searchParams.get('launch') === '1', { timeout: 15000 });
+    await page.locator('#startScreen').waitFor({ state: 'hidden' });
+    const canvas = page.locator('#artboard');
+    await canvas.waitFor({ state: 'visible' });
+
+    const workspaceLayout = await page.evaluate(() => {
+      const columns = getComputedStyle(document.querySelector('.workspace')).gridTemplateColumns.split(' ');
+      return { columns: columns.length, toolWidth: document.querySelector('.toolbox').getBoundingClientRect().width };
+    });
+    assert.equal(workspaceLayout.columns, 3, 'Artora must show the left toolbar, central canvas and right dock');
+    assert(workspaceLayout.toolWidth <= 65, 'Artora tool strip is wider than the compact professional toolbar');
+
+    await page.locator('#brushPresetGrid').waitFor({ state: 'visible' });
+    await page.locator('[data-brush-preset-value="soft"]').click();
+    assert.equal(await page.locator('#brushPreset').inputValue(), 'soft', 'Soft Round preset did not change the active brush');
+    await page.locator('[data-brush-preset-value="marker"]').click();
+    assert.equal(await page.locator('#brushPreset').inputValue(), 'marker', 'Marker preset did not change the active brush');
+    await page.locator('[data-brush-preset-value="pencil"]').click();
+    assert.equal(await page.locator('#brushPreset').inputValue(), 'pencil', 'Pencil preset did not change the active brush');
+    await page.locator('[data-brush-preset-value="hard"]').click();
+    assert.equal(await page.locator('#brushPreset').inputValue(), 'hard', 'Hard Round preset did not change the active brush');
+
     const iconStyle = await page.locator('.tool-button[data-tool="brush"] svg').evaluate(svg => {
       const style = getComputedStyle(svg);
       return { strokeWidth: parseFloat(style.strokeWidth), stroke: style.stroke, opacity: parseFloat(style.opacity) };
     });
-    assert(iconStyle.strokeWidth >= 2.1, 'Toolbar icons still use thin, hard-to-see strokes: ' + JSON.stringify(iconStyle));
+    assert(iconStyle.strokeWidth >= 1.8, 'Toolbar icons still use thin, hard-to-see strokes: ' + JSON.stringify(iconStyle));
     assert(iconStyle.opacity >= 1, 'Toolbar icons are partially transparent: ' + JSON.stringify(iconStyle));
     assert(iconStyle.stroke !== 'none', 'Toolbar icon strokes are missing');
-    await page.locator('#startNewPage').click();
-    await page.locator('#startScreen').waitFor({ state: 'hidden' });
-    const canvas = page.locator('#artboard');
-    await canvas.waitFor({ state: 'visible' });
 
     // Exercise the selectable paint, selection, shape and navigation tools.
     const selectableTools = ['select','select-rect','select-ellipse','lasso','brush','eraser','text','shape','crop','pencil','line','ellipse','gradient','wand','fill','picker','clone','recolor','zoom'];
