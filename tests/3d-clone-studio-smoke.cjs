@@ -11,6 +11,29 @@ const OBJ = [
   'f 3 7 8 4','f 5 1 4 8',''
 ].join('\n');
 
+const GLTF_TRIANGLE = {
+  asset: { version: '2.0' },
+  scene: 0,
+  scenes: [{ nodes: [0] }],
+  nodes: [{ mesh: 0 }],
+  meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1 }] }],
+  buffers: [{ uri: 'scene.bin', byteLength: 42 }],
+  bufferViews: [
+    { buffer: 0, byteOffset: 0, byteLength: 36, target: 34962 },
+    { buffer: 0, byteOffset: 36, byteLength: 6, target: 34963 }
+  ],
+  accessors: [
+    { bufferView: 0, componentType: 5126, count: 3, type: 'VEC3', min: [0, 0, 0], max: [1, 1, 0] },
+    { bufferView: 1, componentType: 5123, count: 3, type: 'SCALAR', min: [0], max: [2] }
+  ]
+};
+const GLTF_BIN = (() => {
+  const buffer = Buffer.alloc(42);
+  [[0,0,0],[1,0,0],[0,1,0]].forEach((v, i) => v.forEach((n, axis) => buffer.writeFloatLE(n, i * 12 + axis * 4)));
+  [0,1,2].forEach((n, i) => buffer.writeUInt16LE(n, 36 + i * 2));
+  return buffer;
+})();
+
 (async () => {
   fs.mkdirSync('test-results', { recursive: true });
   const browser = await chromium.launch({
@@ -241,6 +264,31 @@ const OBJ = [
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasReference === true && window.__GENEART_STUDIO_TEST__?.hasClone === false, null, { timeout: 15000 });
     assert.equal(await page.locator('#exportBtn').isEnabled(), false, 'Re-import did not clear the previous generated variation');
 
+    // A .gltf with a missing scene.bin should show a useful message and preserve the loaded reference.
+    const gltfText = Buffer.from(JSON.stringify(GLTF_TRIANGLE));
+    const missingBinChooserPromise = page.waitForEvent('filechooser');
+    await page.locator('#uploadBtn').click();
+    const missingBinChooser = await missingBinChooserPromise;
+    await missingBinChooser.setFiles({ name: 'linked-scene.gltf', mimeType: 'model/gltf+json', buffer: gltfText });
+    await page.waitForFunction(() => document.querySelector('#toast')?.textContent.includes('Missing linked file "scene.bin"'), null, { timeout: 10000 });
+    assert((await page.locator('#refInfo').innerText()).includes('geneart-second-reference.obj'), 'A missing glTF companion file replaced the previous reference');
+
+    // Selecting the .gltf and its external scene.bin together must load the real geometry.
+    assert.equal(await page.locator('#modelFile').getAttribute('multiple'), '', 'Model picker does not allow multiple companion files');
+    assert.equal(await page.locator('#modelFolder').getAttribute('webkitdirectory'), '', 'Folder import picker is missing');
+    const linkedGltfChooserPromise = page.waitForEvent('filechooser');
+    await page.locator('#uploadBtn').click();
+    const linkedGltfChooser = await linkedGltfChooserPromise;
+    await linkedGltfChooser.setFiles([
+      { name: 'linked-scene.gltf', mimeType: 'model/gltf+json', buffer: gltfText },
+      { name: 'scene.bin', mimeType: 'application/octet-stream', buffer: GLTF_BIN }
+    ]);
+    await page.waitForFunction(() => document.querySelector('#refInfo')?.textContent.includes('linked-scene.gltf') && window.__GENEART_STUDIO_TEST__?.topology?.vertices === 3, null, { timeout: 15000 });
+    const linkedTopology = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.topology);
+    assert.equal(linkedTopology.meshCount, 1, 'glTF with companion scene.bin did not create a mesh');
+    assert.equal(linkedTopology.vertices, 3, 'glTF scene.bin vertex data was not read');
+    assert.equal(linkedTopology.triangles, 1, 'glTF scene.bin triangle indices were not read');
+
     // Responsive check and screenshots for this CI run.
     await page.locator('.sidebar [data-page="studio"]').click();
     await page.setViewportSize({ width: 390, height: 844 });
@@ -254,7 +302,7 @@ const OBJ = [
     await page.screenshot({ path: 'test-results/3d-clone-studio-desktop.png', fullPage: true });
 
     assert.equal(pageErrors.length, 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('PASS: 3D Studio navigation, visible desktop inspector, no-model action states, responsive live inspector layout, theme/help, reference import, topology and vertex CSV, scanning exact clone, live material/shape controls, exports, variations, reset and mobile navigation.');
+    console.log('PASS: 3D Studio navigation, visible inspector, reference import, glTF + external scene.bin and missing-file handling, topology and vertex CSV, scanning exact clone, live material/shape controls, exports, variations, reset and mobile navigation.');
   } finally {
     await browser.close();
   }
