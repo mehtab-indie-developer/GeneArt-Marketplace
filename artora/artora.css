@@ -3946,3 +3946,10 @@ html,body{
 @media(max-width:640px){
   .bg-processing-state{top:43px;width:calc(100% - 16px);padding:12px}
 }
+
+.bg-fallback-tolerance{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  color:#627f90;font-size:9px;font-weight:750;
+}
+.bg-fallback-tolerance b{color:#2d7fa7;font-variant-numeric:tabular-nums}
+.bg-fallback-actions input[type=range]{width:100%;margin:0;accent-color:#419fca;cursor:pointer}
