@@ -230,6 +230,7 @@ function openSubmitForm(code){
  $('#gtvSubmitCreatorName').textContent=profile.name||'GTV creator';
  $('#gtvSubmitCreatorEmail').textContent=profile.email||'';
  $('#gtvSubmitForm').reset();
+ $('#gtvChannelUrl').value=profile.youtubeChannelUrl||'';
  $('#gtvDescriptionCount').textContent='0 / 50 words';
  $('#gtvDescriptionCount').classList.remove('is-over');
  $('#gtvCategoryCount').textContent='0 of 3 selected';
