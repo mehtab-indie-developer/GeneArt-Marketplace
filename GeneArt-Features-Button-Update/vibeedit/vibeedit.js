@@ -75,6 +75,17 @@ function appendAsset(asset,autoAdd=true){
  row.innerHTML='<div class="media-thumb">'+icon+'</div><div class="media-meta"><strong title="'+txt(asset.name)+'">'+txt(asset.name)+'</strong><small>'+asset.type.toUpperCase()+' · '+formatBytes(asset.size)+(asset.duration?' · '+fmt(asset.duration):'')+'</small></div><div class="media-buttons"><button type="button" data-media-add="'+asset.id+'">＋ Timeline</button><button type="button" data-media-bg="'+asset.id+'">Background</button></div>';
  const thumb=row.querySelector('.media-thumb');if(asset.type==='image'&&asset.url){thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+asset.url+'")';}
  const list=$('#mediaList');if(list.querySelector('.empty-media'))list.innerHTML='';list.appendChild(row);
+ row.addEventListener('click',event=>{
+  if(event.target.closest('button'))return;
+  state.selectedAssetId=asset.id;
+  $$('.media-item').forEach(item=>item.classList.toggle('selected',item===row));
+  row.setAttribute('aria-selected','true');
+ });
+ row.addEventListener('dblclick',event=>{if(event.target.closest('button'))return;addAssetToTimeline(asset);});
+ if(asset.type==='video'&&asset.el){
+  const makeThumb=()=>{try{if(asset.el.readyState<2)return;const thumbCanvas=document.createElement('canvas');thumbCanvas.width=320;thumbCanvas.height=180;thumbCanvas.getContext('2d').drawImage(asset.el,0,0,320,180);thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+thumbCanvas.toDataURL('image/jpeg',.72)+'")';}catch(error){console.debug('[VibeEdit] video thumbnail unavailable',error);}};
+  if(asset.el.readyState>=2)makeThumb();else asset.el.addEventListener('loadeddata',makeThumb,{once:true});
+ }
  $('#mediaCount').textContent=String(state.assets.length).padStart(2,'0');
  refreshBackgroundOptions();
  if(autoAdd)addAssetToTimeline(asset);
@@ -344,7 +355,12 @@ function updateTimeline(){
  $('#duplicateButton').disabled=!selectedClip();$('#deleteButton').disabled=!selectedClip();
  $('#playButton').disabled=state.clips.length===0;$('#stopButton').disabled=state.clips.length===0;$('#exportButton').disabled=state.clips.length===0||state.exporting;
 }
-function selectClip(id){state.selectedId=id;updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();}
+function selectClip(id){
+ const clip=state.clips.find(item=>item.id===id);if(!clip)return;
+ state.selectedId=id;
+ if(state.playhead<clip.start||state.playhead>=clip.start+clip.duration)state.playhead=Math.min(clip.start+Math.min(.03,clip.duration*.1),Math.max(clip.start,clip.start+clip.duration-.01));
+ syncMedia(state.playhead,false);updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();
+}
 function startDrag(event,clip,node){
  if(event.button!==undefined&&event.button!==0)return;
  const handle=event.target.closest('[data-trim-edge]'),mode=handle?handle.dataset.trimEdge:'move';
