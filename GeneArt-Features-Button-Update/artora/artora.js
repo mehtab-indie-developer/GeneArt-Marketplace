@@ -712,25 +712,30 @@ let brushCursor = $('#brushCursor');
 let textEditor = $('#textEditor');
 
 drawSelection = function(layer) {
- if (activeTool !== 'select') return;
- const b = getBounds(layer);
- const r = canvas.getBoundingClientRect();
- const handleSize = 8 * (doc.width / r.width);
+ const b=getBounds(layer);
+ if(activeTool!=='select')return;
+ const r=canvas.getBoundingClientRect();
+ const scale=doc.width/Math.max(1,r.width);
+ const handleSize=9*scale;
  ctx.save();
- ctx.strokeStyle = '#526879';
- ctx.lineWidth = 1.3 * (doc.width / r.width);
- ctx.setLineDash([5 * (doc.width / r.width), 4 * (doc.width / r.width)]);
+ ctx.setLineDash([]);
+ ctx.strokeStyle='rgba(35,145,208,.42)';
+ ctx.lineWidth=4*scale;
+ ctx.strokeRect(b.x,b.y,b.w,b.h);
+ ctx.strokeStyle='#167fb4';
+ ctx.lineWidth=1.5*scale;
+ ctx.setLineDash([6*scale,3*scale]);
  ctx.strokeRect(b.x,b.y,b.w,b.h);
  ctx.setLineDash([]);
- const points = [
-  [b.x,b.y], [b.x+b.w/2,b.y], [b.x+b.w,b.y],
-  [b.x+b.w,b.y+b.h/2], [b.x+b.w,b.y+b.h],
-  [b.x+b.w/2,b.y+b.h], [b.x,b.y+b.h], [b.x,b.y+b.h/2]
+ const points=[
+  [b.x,b.y],[b.x+b.w/2,b.y],[b.x+b.w,b.y],
+  [b.x+b.w,b.y+b.h/2],[b.x+b.w,b.y+b.h],
+  [b.x+b.w/2,b.y+b.h],[b.x,b.y+b.h],[b.x,b.y+b.h/2]
  ];
  points.forEach(function(p){
-  ctx.fillStyle = '#f5f8fb';
-  ctx.strokeStyle = '#344a5b';
-  ctx.lineWidth = 1.2 * (doc.width / r.width);
+  ctx.fillStyle='#ffffff';
+  ctx.strokeStyle='#087bb5';
+  ctx.lineWidth=1.5*scale;
   ctx.beginPath();
   ctx.rect(p[0]-handleSize/2,p[1]-handleSize/2,handleSize,handleSize);
   ctx.fill();ctx.stroke();
