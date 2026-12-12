@@ -3845,7 +3845,7 @@ setInspector=function(name){
     const panelMap={properties:props,assets:assetsPanel,history:historyPanel,colors:colorsPanel};
     Object.keys(panelMap).forEach(key=>{if(panelMap[key])panelMap[key].hidden=key!==upper;});
     layersPanel.hidden=false;
-    $('.inspector-tab').forEach(button=>{
+    $$('.inspector-tab').forEach(button=>{
       const selected=button.dataset.inspector===upper;
       button.classList.toggle('active',selected);
       button.setAttribute('aria-selected',selected?'true':'false');
@@ -3918,7 +3918,7 @@ function updateCanvasSizePreview(){
 }
 function setCanvasSizeMode(mode){
   canvasSizeMode=['absolute','percentage','relative'].includes(mode)?mode:'absolute';
-  $('[data-canvas-size-mode]').forEach(button=>{
+  $$('[data-canvas-size-mode]').forEach(button=>{
     const active=button.dataset.canvasSizeMode===canvasSizeMode;
     button.classList.toggle('selected',active);button.setAttribute('aria-pressed',active?'true':'false');
   });
@@ -3940,7 +3940,7 @@ function setCanvasSizeMode(mode){
 function setCanvasSizeAnchor(anchor){
   if(!canvasAnchorOffsets[anchor])return;
   canvasSizeAnchor=anchor;
-  $('[data-canvas-anchor]').forEach(button=>{
+  $$('[data-canvas-anchor]').forEach(button=>{
     const active=button.dataset.canvasAnchor===anchor;
     button.classList.toggle('selected',active);button.setAttribute('aria-pressed',active?'true':'false');
   });
@@ -3954,7 +3954,7 @@ function openCanvasSize(){
   $('#canvasResolutionUnit').value='inch';syncCanvasResolutionField();$('#canvasPrintUnit').value='inch';
   setCanvasSizeMode('absolute');setCanvasSizeAnchor('top-left');$('#canvasSizeModal').hidden=false;
 }
-$('[data-canvas-size-mode]').forEach(button=>button.addEventListener('click',()=>setCanvasSizeMode(button.dataset.canvasSizeMode)));
+$$('[data-canvas-size-mode]').forEach(button=>button.addEventListener('click',()=>setCanvasSizeMode(button.dataset.canvasSizeMode)));
 $('#canvasAnchorGrid').addEventListener('click',event=>{
   const button=event.target.closest('[data-canvas-anchor]');if(button)setCanvasSizeAnchor(button.dataset.canvasAnchor);
 });
@@ -4115,7 +4115,7 @@ function createArtoraToolsArtwork(){
   poster.layers.push(makeLayer('component',{name:'Artora creator badge',component:'badge',x:865,y:1330,w:240,h:44,text:'ARTORA ORIGINAL',fill:'#e4f2fa',textColor:'#176d9d',opacity:1}));
   poster.selected=logo.id;doc=poster;
   ensureModePages('image');pagesByMode.image.push(clone(doc));activePageIndexes.image=pagesByMode.image.length-1;
-  $('.mode-button').forEach(button=>button.classList.toggle('active',button.dataset.mode==='image'));
+  $$('.mode-button').forEach(button=>button.classList.toggle('active',button.dataset.mode==='image'));
   undoStack=[];redoStack=[];historyLabels=[];redoLabels=[];cropRect=null;zoom=1;
   activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
   drawAll();renderPageTabs();setInspector('layers');setTool('select');syncStartScreen();hideStartScreen();scheduleSave();
