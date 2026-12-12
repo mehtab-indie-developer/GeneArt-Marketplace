@@ -267,7 +267,7 @@ const GLTF_BIN = (() => {
     // A .gltf with a missing scene.bin should show a useful message and preserve the loaded reference.
     const gltfText = Buffer.from(JSON.stringify(GLTF_TRIANGLE));
     const missingBinChooserPromise = page.waitForEvent('filechooser');
-    await page.locator('#uploadBtn').click();
+    await page.locator('#libraryImportBtn').click();
     const missingBinChooser = await missingBinChooserPromise;
     await missingBinChooser.setFiles({ name: 'linked-scene.gltf', mimeType: 'model/gltf+json', buffer: gltfText });
     await page.waitForFunction(() => document.querySelector('#toast')?.textContent.includes('Missing linked file "scene.bin"'), null, { timeout: 10000 });
@@ -277,7 +277,7 @@ const GLTF_BIN = (() => {
     assert.equal(await page.locator('#modelFile').getAttribute('multiple'), '', 'Model picker does not allow multiple companion files');
     assert.equal(await page.locator('#modelFolder').getAttribute('webkitdirectory'), '', 'Folder import picker is missing');
     const linkedGltfChooserPromise = page.waitForEvent('filechooser');
-    await page.locator('#uploadBtn').click();
+    await page.locator('#libraryImportBtn').click();
     const linkedGltfChooser = await linkedGltfChooserPromise;
     await linkedGltfChooser.setFiles([
       { name: 'linked-scene.gltf', mimeType: 'model/gltf+json', buffer: gltfText },
