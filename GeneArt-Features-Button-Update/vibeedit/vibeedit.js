@@ -12,7 +12,7 @@ const PRESETS={
  podcast:{name:'Podcast clip',ratio:'portrait',background:'#321e38',background2:'#86536f',title:'THE CREATOR TALK',subtitle:'A CONVERSATION THAT MATTERS',end:'NEW EPISODE',style:'vibrant'},
  travel:{name:'Travel diary',ratio:'landscape',background:'#163d3d',background2:'#6a9a83',title:'POSTCARDS FROM THE ROAD',subtitle:'MEMORIES IN MOTION',end:'TAKE THE LONG WAY',style:'cinema'}
 };
-const state={projectId:null,projectName:'Untitled project',assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
+const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const tempCanvas=document.createElement('canvas'),tempCtx=tempCanvas.getContext('2d',{willReadFrequently:true});
 function uid(){return 'vibe-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
@@ -563,6 +563,7 @@ async function playPlayback(){
 function pausePlayback(){state.playing=false;cancelAnimationFrame(state.raf);syncMedia(state.playhead,false);$('#playButton').textContent='▶';}
 function renderInspector(){
  const host=$('#inspectorContent'),c=selectedClip();
+ $$('[data-inspector-tab]').forEach(button=>button.classList.toggle('active',button.dataset.inspectorTab===(state.inspectorTab||'video')));
  if(!c){host.innerHTML='<div class="inspector-empty"><span>◇</span><strong>Select a clip</strong><small>Choose a video, image, audio or text layer to edit every setting.</small></div>';updatePreviewSelection();return;}
  const asset=assetById(c.assetId),isText=c.track==='text',isAudio=c.track==='audio'||asset?.type==='audio';
  const opt=(value,label,current)=>'<option value="'+value+'" '+(current===value?'selected':'')+'>'+label+'</option>';
@@ -702,7 +703,8 @@ async function createTemplateSceneAsset(key,index,accent){
 }
 function chooseTemplate(key){
  const p=PRESETS[key];if(!p)return;
- state.templateDraft=key;
+ showEditor();state.templateDraft=key;
+ $$('[data-template]').forEach(button=>button.classList.toggle('selected',button.dataset.template===key));
  $('#templateSetupName').textContent=p.name+' · Adjust';
  $('#templateFormat').value=p.ratio;
  $('#templateTitle').value=p.title;
@@ -736,11 +738,11 @@ async function applyTemplate(key,config={}){
  state.projectId=uid();state.projectName=p.name;state.ratio=settings.ratio;state.backgroundColor=p.background;state.backgroundMode='color';state.backgroundAssetId='';
  state.clips=[];state.assets=[];state.playhead=0;state.selectedId=null;
  $('#mediaList').innerHTML='';$('#mediaCount').textContent='00';
- $('#projectName').value=p.name;$('#aspectRatio').value=p.ratio;$('#backgroundColor').value=p.background;
+ $('#projectName').value=p.name;$('#aspectRatio').value=settings.ratio;$('#backgroundColor').value=p.background;
  try{
   const scenes=await Promise.all([0,1,2].map(index=>createTemplateSceneAsset(key,index,settings.accent)));
   const clipLength=settings.sceneLength,overlap=Math.min(.65,clipLength*.16),starts=[0,clipLength-overlap,(clipLength-overlap)*2];
-  const transitionMap={crossfade:'crossfade',wipe:'wipe',zoom:'zoom', 'slide-left':'slide-left'};
+  const transitionMap={crossfade:'crossfade',wipe:'wipe',zoom:'zoom','slide-left':'slide-left','slide-right':'slide-right'};
   scenes.forEach((asset,index)=>{
    const clip=clipDefault(asset,'video',starts[index]);clip.duration=clipLength;clip.fit='cover';clip.scale=1;
    clip.transitionIn=index===0?'none':(transitionMap[settings.transition]||'crossfade');clip.transitionDuration=overlap;
@@ -1019,7 +1021,7 @@ function wireStudioEnhancements(){
  $('#workspaceExportButton')?.addEventListener('click',()=>$('#exportButton').click());
  $('#inspectorTabs')?.addEventListener('click',event=>{
   const button=event.target.closest('[data-inspector-tab]');if(!button)return;
-  const tab=button.dataset.inspectorTab;$$('[data-inspector-tab]').forEach(b=>b.classList.toggle('active',b===button));
+  const tab=button.dataset.inspectorTab;state.inspectorTab=tab;$('[data-inspector-tab]').forEach(b=>b.classList.toggle('active',b===button));
   if(tab==='video'){let c=selectedClip();if(!c||!isVisual(assetById(c.assetId)))c=[...activeClips(state.playhead)].reverse().find(x=>isVisual(assetById(x.assetId)));if(c)selectClip(c.id);setToolTab('media');}
   else if(tab==='audio'){let c=selectedClip();if(!c||!(c.track==='audio'||assetById(c.assetId)?.type==='audio'))c=[...state.clips].reverse().find(x=>x.track==='audio');if(c)selectClip(c.id);else setToolTab('audio');}
   else if(tab==='text'){let c=selectedClip();if(!c||c.track!=='text')c=[...state.clips].reverse().find(x=>x.track==='text');if(c)selectClip(c.id);else addTextClip();}
