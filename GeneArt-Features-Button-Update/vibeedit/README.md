@@ -88,7 +88,7 @@ The timeline supports selecting, moving, trimming, splitting and duplicating cli
 ## VibeEdit creator FX update
 
 - Between adjacent Video/Overlay clips, use the purple `+` to insert an adjustable overlap transition. The incoming clip is shortened/overlapped and its transition type and duration remain editable.
-- Creator sticker library: 132 free entries in YouTube, Creator, Gaming, Social, Emoji, Shapes and Effects categories, plus importing PNG, WebP, JPEG and SVG sticker artwork.
+- Creator sticker library: 256 free entries in 12 categories: YouTube, Subscriber Milestones, Channel Badges, Creator, Streaming, Shorts & Reels, Gaming, Social, Emojis, Reactions, Shapes & Arrows, and Sound & Effects, plus importing PNG, WebP, JPEG and SVG sticker artwork.
 - Particle FX track: 63 animated particle presets. Each particle clip exposes editable preset, count, speed, size, spread, opacity, colour, direction, blend mode, glow and wind controls.
 - Text inspector is split into Text, Style, Animation and Settings tabs, with eight entry animation presets and easing controls.
 - Quick adjustment dock includes exposure, contrast, saturation, warmth, fade, vignette, shadows and highlights sliders.
