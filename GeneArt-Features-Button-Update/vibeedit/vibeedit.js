@@ -213,7 +213,7 @@ function renderToolShelf(tab=state.toolTab){
  if(tab==='text')host.insertAdjacentHTML('beforeend','<div class="tool-shelf-tip">Advanced typography controls are available in Properties after selecting a title.</div>');
 }
 function setRailActive(key){
- $('[data-rail-tool]').forEach(button=>{const active=button.dataset.railTool===key;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
+ $$('[data-rail-tool]').forEach(button=>{const active=button.dataset.railTool===key;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
 }
 function setToolTab(tab){
  if(!['media','audio','text','effects','transitions'].includes(tab))tab='media';
