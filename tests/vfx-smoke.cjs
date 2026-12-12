@@ -19,6 +19,9 @@ const BASE = 'http://127.0.0.1:8788';
     const cards = page.locator('#assetGrid .asset-card');
     await page.waitForFunction(() => document.querySelectorAll('#assetGrid .asset-card').length === 4, null, { timeout: 10000 });
     assert.equal(await cards.count(), 4, 'The VFX category should contain four showcase assets.');
+    await page.locator('#assetGrid').scrollIntoViewIfNeeded();
+    const homeScrollBeforeOpen = await page.evaluate(() => window.scrollY);
+    assert(homeScrollBeforeOpen > 0, 'The scroll regression test must open the VFX viewer from a non-zero homepage position.');
 
     await page.locator('#assetGrid [data-open-asset="vfx-particles"]').click();
     await page.locator('.ga-vfx-detail-page').waitFor({ state: 'visible' });
@@ -46,7 +49,7 @@ const BASE = 'http://127.0.0.1:8788';
     const pngDownloadPromise = page.waitForEvent('download');
     await page.locator('[data-vfx-action="download"]').click();
     const pngDownload = await pngDownloadPromise;
-    assert.match(pngDownload.suggestedFilename(), /-preview\\.png$/i, 'VFX preview download did not produce a PNG file.');
+    assert.match(pngDownload.suggestedFilename(), /-preview\.png$/i, 'VFX preview download did not produce a PNG file.');
 
     await page.locator('[data-vfx-environment]').selectOption('storm');
     assert.equal(await page.locator('[data-vfx-stage]').getAttribute('data-environment'), 'storm',
@@ -84,12 +87,11 @@ const BASE = 'http://127.0.0.1:8788';
     await page.waitForFunction(async () => (await navigator.clipboard.readText()) === 'ZGene Network Studio',
       null, { timeout: 5000 });
 
-    const homeScrollBeforeClose = await page.evaluate(() => window.scrollY);
     await page.locator('.ga-vfx-close').click();
     await page.locator('.ga-vfx-detail-page').waitFor({ state: 'detached' });
     await page.waitForTimeout(80);
     const homeScrollAfterClose = await page.evaluate(() => window.scrollY);
-    assert(Math.abs(homeScrollAfterClose - homeScrollBeforeClose) < 3,
+    assert(Math.abs(homeScrollAfterClose - homeScrollBeforeOpen) < 3,
       'Returning home did not preserve the previous homepage scroll position.');
 
     await page.locator('#assetGrid [data-open-asset="vfx-arcstorm-lightning"]').click();
