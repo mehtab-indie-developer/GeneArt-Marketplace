@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 9,
-  "description": "GTV creator registry schema. Creator records store unique G-Code, creator details, YouTube channel, optional platform account URLs and video submissions. A premium ATM-style GTV creator membership card is rendered after successful registration and remains available from the creator profile as a downloadable PNG. It displays creator name, G-Code and member-since date. The G-Code currently functions as the profile lookup credential in the browser-only prototype; the card must be kept private and is not a government identity document. Creator and video data remain in local browser storage until a central backend is connected.",
+  "schemaVersion": 10,
+  "description": "GTV creator registry schema. Creator records include details, external platform account URLs, and video submissions. The local Home feed reads only explicitly approved videos (status approved or approved=true), while pending submissions remain on creator profiles. Category chips cover all supported submission categories; format filters show all videos, regular videos, or Shorts. The Shorts side navigation applies the Shorts format filter, and Home resets filters. Search filters approved local entries by title, description, creator name, and category. This prototype stores profiles and videos in browser localStorage; cross-device shared discovery and a real moderation workflow require a central backend.",
   "profiles": {}
 }
