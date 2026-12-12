@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   browser-smoke:
@@ -49,6 +49,24 @@ jobs:
 
       - name: Test 3D Clone Studio controls and exports
         run: node tests/3d-clone-studio-smoke.cjs
+
+      - name: Commit actual Artora workspace screenshots
+        if: success()
+        run: |
+          mkdir -p GeneArt-Features-Button-Update/assets/features/screenshots/real
+          for name in artora-image-workspace artora-background-remover artora-template-library artora-ui-template-library artora-youtube-template-library artora-template-on-canvas artora-ui-design-workspace artora-youtube-workspace artora-signature-studio artora-tick-library; do
+            test -s "test-results/$name.png"
+            cp "test-results/$name.png" "GeneArt-Features-Button-Update/assets/features/screenshots/real/$name.png"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/assets/features/screenshots/real/
+          if git diff --cached --quiet; then
+            echo "Artora screenshots are already up to date."
+          else
+            git commit -m "Add real Artora workspace preview screenshots"
+            git push origin HEAD:$GITHUB_REF_NAME
+          fi
 
       - name: Upload 3D Clone Studio browser previews
         if: always()
