@@ -49,6 +49,9 @@ const BASE = 'http://127.0.0.1:8787';
       const canvas = document.querySelector('#artboard');
       const start = document.querySelector('#startScreen');
       const workspace = document.querySelector('.workspace');
+      const dock = document.querySelector('.right-colour-dock');
+      const dockRect = dock?.getBoundingClientRect();
+      const stageRect = stage?.getBoundingClientRect();
       return {
         path: location.pathname,
         query: location.search,
@@ -56,6 +59,8 @@ const BASE = 'http://127.0.0.1:8787';
         startScreenPresent: !!start,
         selectionOverlayPresent: !!document.querySelector('#selectionOverlay'),
         colourDockTogglePresent: !!document.querySelector('#toggleColourDock'),
+        colourDockInRightSidebar: !!dock?.closest('.inspector'),
+        colourDockOutsideCanvas: !!dockRect && !!stageRect && dockRect.left >= stageRect.right - 1,
         canvasVisible: !!canvas && canvas.getBoundingClientRect().width > 100 && canvas.getBoundingClientRect().height > 100,
         canvasPixels: { width: canvas?.width, height: canvas?.height },
         stageHeight: Math.round(stage?.getBoundingClientRect().height || 0),
@@ -71,6 +76,8 @@ const BASE = 'http://127.0.0.1:8787';
     assert(!state.startScreenPresent, 'The removed Artora start screen is still present: ' + JSON.stringify(state));
     assert(state.selectionOverlayPresent, 'Artora selection overlay canvas is missing: ' + JSON.stringify(state));
     assert(state.colourDockTogglePresent, 'Artora colour dock is missing its Hide/Show control: ' + JSON.stringify(state));
+    assert(state.colourDockInRightSidebar, 'Artora colour dock is not in the right inspector: ' + JSON.stringify(state));
+    assert(state.colourDockOutsideCanvas, 'Artora colour dock is overlapping the central canvas: ' + JSON.stringify(state));
     assert(state.canvasVisible, 'Artora canvas is missing or collapsed: ' + JSON.stringify(state));
     assert(state.stageHeight > 300, 'Artora canvas stage is too short: ' + JSON.stringify(state));
     assert(state.brushPresent && state.undoPresent, 'Artora core toolbar controls are missing: ' + JSON.stringify(state));
