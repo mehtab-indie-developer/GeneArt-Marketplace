@@ -3370,10 +3370,21 @@ $('#textFontFamilyLabel').hidden=true;
 setInspector=function(name){
  const panels={properties:props,layers:layersPanel,assets:assetsPanel,history:historyPanel,colors:colorsPanel};
  $$('.inspector-tab').forEach(button=>button.classList.toggle('active',button.dataset.inspector===name));
- Object.keys(panels).forEach(key=>{if(panels[key])panels[key].hidden=key!==name;});
- if(name==='layers')renderLayers();
- if(name==='history')renderHistoryPanel();
- if(name==='colors'&&typeof renderColorsPanel==='function')renderColorsPanel();
+ if(window.matchMedia('(min-width:1181px)').matches){
+  // Desktop Paint.NET-style dock: History stays above Layers at the same time.
+  if(props)props.hidden=true;
+  if(assetsPanel)assetsPanel.hidden=true;
+  if(colorsPanel)colorsPanel.hidden=true;
+  if(historyPanel)historyPanel.hidden=false;
+  if(layersPanel)layersPanel.hidden=false;
+  renderLayers();
+  renderHistoryPanel();
+ }else{
+  Object.keys(panels).forEach(key=>{if(panels[key])panels[key].hidden=key!==name;});
+  if(name==='layers')renderLayers();
+  if(name==='history')renderHistoryPanel();
+  if(name==='colors'&&typeof renderColorsPanel==='function')renderColorsPanel();
+ }
  document.body.classList.remove('mobile-inspector-open');
 };
 fitCanvas=function(){
