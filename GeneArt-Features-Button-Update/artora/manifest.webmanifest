@@ -4,7 +4,7 @@
   "short_name": "Artora",
   "description": "Artora image editor, UI design and YouTube creator workspace.",
   "lang": "en",
-  "start_url": "./welcome.html",
+  "start_url": "./welcome",
   "scope": "./",
   "display": "standalone",
   "display_override": [
