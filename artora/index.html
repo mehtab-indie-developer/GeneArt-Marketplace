@@ -7,7 +7,7 @@
 <meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
 <title>Artora Studio — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-artora-logo-02" type="image/svg+xml">
-<link rel="stylesheet" href="artora.css?v=20261212-diagnostic-02">
+<link rel="stylesheet" href="artora.css?v=20261212-painter-docks-02">
 </head>
 <body>
 <div class="app-shell">
@@ -60,27 +60,7 @@
     <button class="tool-button" type="button" data-tool="zoom" title="Click to zoom in"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M10.5 7v7M7 10.5h7"/></svg><span>Zoom</span></button>
     <div class="toolbox-divider"></div>
     <div class="toolbox-tip">Select a tool, then use it directly on the canvas.</div>
-    <section class="color-wheel-dock" aria-label="Colour wheel">
-      <div class="color-wheel-heading"><strong>Colours</strong><span>Primary / Secondary</span></div>
-      <div class="color-wheel-stage">
-        <canvas id="colorWheelCanvas" width="144" height="144" aria-label="Choose a colour from the hue wheel"></canvas>
-        <div class="color-wheel-marker" id="colorWheelMarker"></div>
-      </div>
-      <div class="color-wheel-current">
-        <span class="current-primary"><i id="wheelPrimaryChip"></i><b>Primary</b></span>
-        <span class="current-secondary"><i id="wheelSecondaryChip"></i><b>Secondary</b></span>
-      </div>
-      <div class="color-wheel-swatches" id="wheelQuickSwatches">
-        <button type="button" data-wheel-color="#000000" style="--swatch:#000000" title="Black"></button>
-        <button type="button" data-wheel-color="#ffffff" style="--swatch:#ffffff" title="White"></button>
-        <button type="button" data-wheel-color="#e53935" style="--swatch:#e53935" title="Red"></button>
-        <button type="button" data-wheel-color="#ffb300" style="--swatch:#ffb300" title="Orange"></button>
-        <button type="button" data-wheel-color="#43a047" style="--swatch:#43a047" title="Green"></button>
-        <button type="button" data-wheel-color="#1e88e5" style="--swatch:#1e88e5" title="Blue"></button>
-        <button type="button" data-wheel-color="#8e24aa" style="--swatch:#8e24aa" title="Purple"></button>
-        <button type="button" data-wheel-color="#795548" style="--swatch:#795548" title="Brown"></button>
-      </div>
-    </section>
+
   </aside>
 
   <main class="editor">
@@ -114,7 +94,7 @@
         </div>
         <div class="tool-setting-group" data-option-group="preset">
           <label for="brushPreset">Brush preset</label>
-          <select id="brushPreset"><option value="hard">Hard round</option><option value="soft">Soft round</option><option value="marker">Marker</option></select>
+          <select id="brushPreset"><option value="hard">Hard round</option><option value="soft">Soft round</option><option value="marker">Marker</option><option value="pencil">Pencil</option></select>
         </div>
         <div class="tool-setting-group" data-option-group="brushSize">
           <label for="brushSize">Size <b id="brushSizeValue">8 px</b></label><input id="brushSize" type="range" min="1" max="180" value="8">
@@ -196,6 +176,51 @@
   </main>
 
   <aside class="inspector">
+    <section class="right-tool-options-dock" aria-label="Tool options">
+      <div class="right-dock-title"><strong>Tool Options</strong><span id="rightDockToolName">Move / Select</span></div>
+      <p id="rightDockToolHint">Choose a tool to see its active settings in the upper options bar.</p>
+    </section>
+    <section class="right-colour-dock" aria-label="Colour selector">
+      <div class="right-dock-section-heading"><strong>Advanced Colour Selector</strong><span>FOREGROUND / BACKGROUND</span></div>
+      <section class="color-wheel-dock" aria-label="Colour wheel">
+      <div class="color-wheel-heading"><strong>Colours</strong><span>Primary / Secondary</span></div>
+      <div class="color-wheel-stage">
+        <canvas id="colorWheelCanvas" width="144" height="144" aria-label="Choose a colour from the hue wheel"></canvas>
+        <div class="color-wheel-marker" id="colorWheelMarker"></div>
+      </div>
+      <div class="color-wheel-current">
+        <span class="current-primary"><i id="wheelPrimaryChip"></i><b>Primary</b></span>
+        <span class="current-secondary"><i id="wheelSecondaryChip"></i><b>Secondary</b></span>
+      </div>
+      <div class="color-wheel-swatches" id="wheelQuickSwatches">
+        <button type="button" data-wheel-color="#000000" style="--swatch:#000000" title="Black"></button>
+        <button type="button" data-wheel-color="#ffffff" style="--swatch:#ffffff" title="White"></button>
+        <button type="button" data-wheel-color="#e53935" style="--swatch:#e53935" title="Red"></button>
+        <button type="button" data-wheel-color="#ffb300" style="--swatch:#ffb300" title="Orange"></button>
+        <button type="button" data-wheel-color="#43a047" style="--swatch:#43a047" title="Green"></button>
+        <button type="button" data-wheel-color="#1e88e5" style="--swatch:#1e88e5" title="Blue"></button>
+        <button type="button" data-wheel-color="#8e24aa" style="--swatch:#8e24aa" title="Purple"></button>
+        <button type="button" data-wheel-color="#795548" style="--swatch:#795548" title="Brown"></button>
+      </div>
+    </section>
+    </section>
+    <section class="right-brush-dock" aria-label="Brush presets">
+      <div class="right-dock-section-heading"><strong>Brush Presets</strong><span>SELECT A BRUSH</span></div>
+      <div class="brush-preset-grid" id="brushPresetGrid">
+        <button class="brush-preset-card active" type="button" data-brush-preset-value="hard" aria-pressed="true">
+          <span class="brush-preset-swatch hard-round"><i></i></span><span><strong>Hard round</strong><small>Clean edges</small></span>
+        </button>
+        <button class="brush-preset-card" type="button" data-brush-preset-value="soft" aria-pressed="false">
+          <span class="brush-preset-swatch soft-round"><i></i></span><span><strong>Soft round</strong><small>Airbrush feel</small></span>
+        </button>
+        <button class="brush-preset-card" type="button" data-brush-preset-value="marker" aria-pressed="false">
+          <span class="brush-preset-swatch marker-stroke"><i></i></span><span><strong>Marker</strong><small>Translucent stroke</small></span>
+        </button>
+        <button class="brush-preset-card" type="button" data-brush-preset-value="pencil" aria-pressed="false">
+          <span class="brush-preset-swatch pencil-stroke"><i></i></span><span><strong>Pencil</strong><small>Fine sketch line</small></span>
+        </button>
+      </div>
+    </section>
     <div class="inspector-tabs">
       <button class="inspector-tab active" type="button" data-inspector="properties">Properties</button>
       <button class="inspector-tab" type="button" data-inspector="layers">Layers <span id="layerCount">1</span></button>
@@ -489,7 +514,7 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261212-diagnostic-02"></script>
+<script src="artora.js?v=20261212-welcome-docks-02"></script>
 <script>
 (function () {
   var aiModule = document.getElementById('artoraAiModule');
