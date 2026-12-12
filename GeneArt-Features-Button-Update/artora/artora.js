@@ -3010,10 +3010,14 @@ function initialize(){
   setTool('select');$('#stageHint').hidden=doc.layers.length>1;
   renderPageTabs();syncStartScreen();
   let launchRequested=new URLSearchParams(window.location.search).get('launch')==='1';
+  // The launch flag is mirrored to localStorage by the splash as a fallback for
+  // browsers or hosting redirects that do not preserve session state or query strings.
   try {
     if (window.sessionStorage.getItem('artoraLaunchAfterSplash')==='1') launchRequested=true;
+    if (window.localStorage.getItem('artoraLaunchAfterSplash')==='1') launchRequested=true;
     window.sessionStorage.removeItem('artoraLaunchAfterSplash');
-  } catch (storageError) { /* Query-based launch still works when session storage is unavailable. */ }
+    window.localStorage.removeItem('artoraLaunchAfterSplash');
+  } catch (storageError) { /* Query-based launch still works when browser storage is unavailable. */ }
   if(launchRequested){
     hideStartScreen();
     $('#stageHint').hidden=true;

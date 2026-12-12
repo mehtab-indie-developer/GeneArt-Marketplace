@@ -119,7 +119,14 @@ const BASE = 'http://127.0.0.1:8787';
     const splashDuration = Date.now() - splashStartedAt;
     assert(splashDuration < 3000,
       'Open editor now did not bypass the startup countdown: ' + splashDuration + 'ms');
-    await page.locator('#startScreen').waitFor({ state: 'hidden' });
+    const startScreenState = await page.locator('#startScreen').evaluate(el => ({
+      hidden: el.hidden,
+      display: getComputedStyle(el).display,
+      search: location.search,
+      sessionFlag: (() => { try { return sessionStorage.getItem('artoraLaunchAfterSplash'); } catch (_) { return 'unavailable'; } })(),
+      localFlag: (() => { try { return localStorage.getItem('artoraLaunchAfterSplash'); } catch (_) { return 'unavailable'; } })()
+    }));
+    assert(startScreenState.hidden, 'Open Editor did not enter the canvas workspace: ' + JSON.stringify(startScreenState));
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
 
