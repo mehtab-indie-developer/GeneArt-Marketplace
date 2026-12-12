@@ -1197,3 +1197,25 @@ html[data-theme="light"] .timeline-clip.track-video,html[data-theme="light"] .ti
 .timeline-clip.track-audio{color:#fff}
 .preview-stage{isolation:isolate}
 .preview-stage canvas{image-rendering:auto}
+
+
+/* VibeEdit 24 — reclaim monitor height and keep the screenshot's compact header */
+.workspace-bar{display:none!important}
+.editor-layout{
+ grid-template-rows:34px 34px minmax(190px,1fr) 38px 34px minmax(220px,28vh)!important;
+}
+.preview-toolbar{height:34px;min-height:34px}
+.platform-strip{min-height:34px;height:34px;padding-top:2px;padding-bottom:2px}
+.preview-stage-wrap{min-height:190px}
+.transport-bar{height:38px;min-height:38px}
+.edit-tool-strip{height:34px;min-height:34px}
+.edit-tool-strip button{height:29px;min-height:29px}
+.timeline-panel{min-height:220px}
+@media(max-width:1050px){
+ .workspace-bar{display:none!important}
+ .editor-layout{display:flex;flex-direction:column;overflow:visible}
+ .preview-toolbar,.platform-strip,.preview-stage-wrap,.transport-bar,.edit-tool-strip,.timeline-panel,.export-dock{width:100%}
+ .preview-toolbar{height:auto;min-height:40px}
+ .platform-strip{height:auto;min-height:36px}
+ .preview-stage-wrap{min-height:280px;height:48vw;max-height:62vh}
+}
