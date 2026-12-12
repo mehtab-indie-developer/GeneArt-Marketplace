@@ -15,15 +15,21 @@ const OBJ = [
   fs.mkdirSync('test-results', { recursive: true });
   const browser = await chromium.launch({
     headless: true,
-    args: ['--no-sandbox','--enable-webgl','--use-gl=swiftshader','--ignore-gpu-blocklist']
+    args: ['--no-sandbox','--enable-webgl','--use-gl=swiftshader','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']
   });
   const pageErrors = [];
+  const consoleErrors = [];
+  const failedRequests = [];
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, acceptDownloads: true });
     page.on('pageerror', error => pageErrors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+    page.on('requestfailed', request => failedRequests.push(request.url() + ' :: ' + (request.failure()?.errorText || 'request failed')));
     const response = await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
     assert(response && response.ok(), '3D Clone Studio page did not load');
-    await page.waitForFunction(() => window.__GENEART_STUDIO_READY__ === true, null, { timeout: 60000 });
+    await page.waitForFunction(() => window.__GENEART_STUDIO_READY__ === true, null, { timeout: 30000 }).catch(error => {
+      throw new Error('3D Studio module did not initialise: ' + error.message + '\\nPage errors: ' + pageErrors.join(' | ') + '\\nConsole errors: ' + consoleErrors.join(' | ') + '\\nFailed requests: ' + failedRequests.join(' | '));
+    });
     await page.locator('#refView canvas').waitFor({ state: 'visible' });
     await page.locator('#cloneView canvas').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#studioHome').isVisible(), true, 'Studio did not open by default');
