@@ -178,8 +178,11 @@ const OBJ = [
 
     // Texture-studio swatches and material apply button.
     await page.locator('.sidebar [data-page="texture"]').click();
+    assert.equal(await page.locator('#refView').isVisible(), true, 'Texture Studio hid the reference viewport');
+    assert.equal(await page.locator('#cloneView').isVisible(), true, 'Texture Studio hid the clone viewport');
+    assert.equal(await page.locator('.rightbar [data-studio-color]').count(), 4, 'Quick material swatches are missing from the live inspector');
     for (const color of ['#56d9cf','#927be8','#d3a75f','#df6470']) {
-      await page.locator('[data-studio-color="' + color + '"]').click();
+      await page.locator('.rightbar [data-studio-color="' + color + '"]').click();
       material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
       assert.equal(material.color, color.slice(1), 'Texture color swatch failed: ' + color);
     }
