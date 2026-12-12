@@ -1,3 +1,4 @@
+// Validation branch: exercise clear background-removal diagnostics and recovery on an isolated ref.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 
