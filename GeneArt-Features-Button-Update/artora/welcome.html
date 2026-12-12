@@ -57,6 +57,7 @@
     if (elapsed >= duration) {
       window.clearInterval(timer);
       status.textContent = 'Your canvas is ready';
+      try { window.sessionStorage.setItem('artoraLaunchAfterSplash','1'); } catch (storageError) { /* The launch query below remains as a fallback. */ }
       window.location.replace('index.html?launch=1');
     }
   }, 40);
