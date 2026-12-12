@@ -95,6 +95,7 @@ const GLTF_BIN = (() => {
       assert.equal(visiblePage, true, 'Sidebar navigation failed: ' + route);
     }
     assert.equal(await page.locator('.studio-nav .nav[data-page="guide"]').isVisible(), true, 'Top navigation does not contain the Visual Guide route');
+    await page.locator('.studio-nav .nav[data-page="guide"]').click();
     await page.locator('[data-extra-page="guide"] [data-page="studio"]').click();
     assert.equal(await page.locator('#studioHome').isVisible(), true, 'Guide page Open studio button did not navigate back');
 
