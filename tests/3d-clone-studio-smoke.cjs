@@ -45,13 +45,16 @@ const OBJ = [
     }
     await page.locator('.side-card [data-page="guide"]').click();
     assert.equal(await page.locator('[data-extra-page="guide"]').isVisible(), true, 'How it works button did not open the guide');
+    await page.locator('[data-extra-page="guide"] [data-page="studio"]').click();
+    assert.equal(await page.locator('#studioHome').isVisible(), true, 'Guide page Open studio button did not navigate back');
 
     // Save a project name.
     await page.locator('.sidebar [data-page="project"]').click();
     await page.locator('#projectName').fill('Browser Smoke Project');
     await page.locator('#saveProjectBtn').click();
     assert.equal(await page.locator('#projectNavName').innerText(), 'Browser Smoke Project', 'Project name was not saved');
-    await page.locator('.sidebar [data-page="studio"]').click();
+    await page.locator('[data-extra-page="project"] [data-page="studio"]').click();
+    assert.equal(await page.locator('#studioHome').isVisible(), true, 'Project page Back to studio button did not navigate back');
 
     // Reference / clone / compare viewport tabs.
     await page.locator('[data-tab="reference"]').click();
@@ -150,7 +153,8 @@ const OBJ = [
     download = await downloadPromise;
     assert.equal(download.suggestedFilename(), 'geneart-variation.obj', 'Export queue did not download OBJ');
 
-    await page.locator('.sidebar [data-page="studio"]').click();
+    await page.locator('[data-extra-page="exports"] [data-page="studio"]').click();
+    assert.equal(await page.locator('#studioHome').isVisible(), true, 'Export queue Back to studio button did not navigate back');
     await page.locator('#exportFormat').selectOption('stl');
     downloadPromise = page.waitForEvent('download');
     await page.locator('#exportBtn').click();
