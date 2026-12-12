@@ -227,6 +227,28 @@ const ASSETS = [
     featured: true, date: '2026-12-12', downloads: []
   },
   {
+    id: 'art-ticknock-04-hdri',
+    name: 'Ticknock 04 — Autumn Moorland HDRI',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['HDR Images'], artViewerMode: 'panorama',
+    image: 'https://cdn.polyhaven.com/asset_img/primary/ticknock_04.png',
+    panoramaImage: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/ticknock_04.jpg',
+    hdrUrl: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/ticknock_04_2k.hdr',
+    hdrDownloadUrl: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/ticknock_04_4k.hdr',
+    exrDownloadUrl: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/4k/ticknock_04_4k.exr',
+    panoramaWidth: 2048, panoramaHeight: 1024,
+    description: 'A real photographic 360° environment of a bracken-covered hilltop and rural hiking paths beneath a partly cloudy sky. Captured by Savva Zakharov, with cool soft daylight, natural low-contrast lighting and subtle shadows. Rotate and zoom the environment in GeneArt’s interactive 3D sphere.',
+    format: 'Radiance HDR (.hdr) · OpenEXR (.exr) · PNG / JPG / WebP panorama exports · 3D sphere',
+    fileSize: '2K HDR preview · 6.5 MB | 4K HDR · 25.9 MB | 4K EXR · 85.8 MB | 8K tonemapped JPG · 25.5 MB',
+    compatibility: 'Blender · Unreal Engine · Unity · Three.js',
+    platforms: [],
+    license: 'CC0 1.0 Universal — Poly Haven',
+    creatorName: 'Savva Zakharov · Poly Haven',
+    creatorUrl: 'https://polyhaven.com/a/ticknock_04',
+    tags: ['HDRI', 'photographic', 'moorland', 'bracken', 'hiking trail', 'natural daylight', 'equirectangular', 'environment'],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
     id: 'motion-curves',
     name: 'Stride — Character Animation Pack',
     category: 'Animation',
@@ -4401,9 +4423,9 @@ function showGeneArtArtAsset(asset) {
             '<div><small>IMAGE SIZE</small><strong data-art-resolution>'+escapeHTML(asset.panoramaWidth?asset.panoramaWidth+' × '+asset.panoramaHeight:'2048 × 1152 preview')+'</strong></div>'+
             '<div><small>LICENSE</small><strong data-art-license>'+escapeHTML(asset.license||'GeneArt Network Studio')+'</strong></div></div>'+
           '<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div>'+
-          '<div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div>'+
-          '<a class="ga-art-hdr-download" data-art-hdr-download hidden>↓ DOWNLOAD ORIGINAL HDRI (.HDR)</a>'+
-          '<p class="ga-art-download-note">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>'+
+          '<div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" data-art-download="jpg">↓ DOWNLOAD JPG</button><button type="button" data-art-download="webp">↓ DOWNLOAD WEBP</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div>'+
+          '<div class="ga-art-download-source-grid"><a class="ga-art-download-link" data-art-hdr-download hidden target="_blank" rel="noopener noreferrer">↓ ORIGINAL HDR (.HDR)</a><a class="ga-art-download-link" data-art-exr-download hidden target="_blank" rel="noopener noreferrer">↓ OPENEXR (.EXR)</a></div>'+
+          '<p class="ga-art-download-note">Export the full panorama as PNG, JPG or WebP, or open it in ConvertHub. Photographic HDR environments also include their original HDR and OpenEXR source files.</p>'+
           '<div class="ga-art-creator"><span>GENEART / CREATOR</span><strong data-art-creator>'+escapeHTML(asset.creatorName||'Creator details pending')+'</strong></div>'+
           '<div class="ga-art-tag-list" data-art-tags>'+ (asset.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('') +'</div>'+
         '</aside>'+
@@ -4426,6 +4448,7 @@ function showGeneArtArtAsset(asset) {
   const tags=root.querySelector('[data-art-tags]');
   const license=root.querySelector('[data-art-license]');
   const hdrDownload=root.querySelector('[data-art-hdr-download]');
+  const exrDownload=root.querySelector('[data-art-exr-download]');
   const stageLabel=root.querySelector('[data-art-stage-label]');
   const renderSlide=()=>{
     const current=runtime.items[runtime.index];
@@ -4448,7 +4471,10 @@ function showGeneArtArtAsset(asset) {
     creator.textContent=current.creatorName||'ZGene Network Studio';
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
     if(license)license.textContent=current.license||'GeneArt Network Studio';
-    if(hdrDownload){hdrDownload.hidden=!current.hdrUrl;if(current.hdrUrl){hdrDownload.href=current.hdrUrl;hdrDownload.download=(current.id||'geneart-environment')+'.hdr';}}
+    const hdrFileUrl=current.hdrDownloadUrl||current.hdrUrl;
+    if(hdrDownload){hdrDownload.hidden=!hdrFileUrl;if(hdrFileUrl){hdrDownload.href=hdrFileUrl;hdrDownload.download=(current.id||'geneart-environment')+'.hdr';}}
+    const exrFileUrl=current.exrDownloadUrl||current.exrUrl;
+    if(exrDownload){exrDownload.hidden=!exrFileUrl;if(exrFileUrl){exrDownload.href=exrFileUrl;exrDownload.download=(current.id||'geneart-environment')+'.exr';}}
     const stage=root.querySelector('[data-art-stage]');
     if(stage)stage.classList.toggle('is-painting-frame',current.artViewerMode==='slideshow');
     stageLabel.textContent=hdr?'360° PANORAMA / 3D SPHERE':current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
@@ -4476,7 +4502,7 @@ function showGeneArtArtAsset(asset) {
     try{
       let width=Number(current.panoramaWidth||current.imageWidth)||0,height=Number(current.panoramaHeight||current.imageHeight)||0;
       const canvas=document.createElement('canvas');
-      if(current.hdrUrl&&runtime.renderer){
+      if(current.hdrUrl&&runtime.renderer&&!current.panoramaImage){
         width=runtime.renderer.domElement.width;height=runtime.renderer.domElement.height;
         canvas.width=width;canvas.height=height;
         canvas.getContext('2d').drawImage(runtime.renderer.domElement,0,0);
@@ -4515,7 +4541,7 @@ function showGeneArtArtAsset(asset) {
       const current=runtime.items[runtime.index];
       try{
         const converterUrl=new URL('converthub/tools/image.html',window.location.href);
-        const sourceUrl=new URL(current.image,window.location.href);
+        const sourceUrl=new URL(current.panoramaImage||current.image,window.location.href);
         converterUrl.searchParams.set('source',sourceUrl.href);
         converterUrl.searchParams.set('filename',(current.id||'geneart-artwork')+'.'+(sourceUrl.pathname.split('.').pop()||'svg'));
         window.location.href=converterUrl.href;
