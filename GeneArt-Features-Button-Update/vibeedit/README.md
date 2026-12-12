@@ -61,3 +61,16 @@ VibeEdit is a browser-based editing foundation inspired by professional NLE work
 - `manifest.webmanifest` — installable app metadata
 - `sw.js` — offline app-shell caching
 - `icon.svg` — app icon
+
+
+## VibeEdit professional editing workspace
+
+- Full-width NLE layout with a left tool rail, project media bin, program monitor, Properties inspector and multitrack timeline; black and white editor themes.
+- Frame ratios: 4:5, 9:16, 16:9, 1:1, 3:4, 2:3 and 3:2; YouTube, Shorts, Instagram Reels, Instagram portrait posts, TikTok and square feed presets.
+- Image/video transform controls include fit/fill crop, scale, position, offsets, rotation and horizontal/vertical flip. Still images default to Fit so the whole image remains visible until Fill/Crop is selected.
+- Background source supports a solid colour, imported photo/video, or blurred photo with fit, zoom and blur-strength controls.
+- Text layers include selectable system fonts, size, bold/italic/underline, fill, gradient/metallic fill, stroke, highlight, background, shadow, 3D depth, position, spacing, bend, perspective, opacity and entry animations.
+- Visual filters FT1–FT69, plus exposure, contrast, saturation, warmth, fade, vignette, shadows and highlights.
+- Audio clip Properties include source in-point, clip duration, speed, volume, mute and fades; timeline trim handles remain available.
+- Quick actions include crop, resize, replace, split, trim, adjustments, filters, audio, text, stickers and effects. Replacing media keeps the clip's timeline placement.
+- Export uses the browser's MediaRecorder support and available codecs; not every browser/device combination supports MP4 or high-resolution output.
