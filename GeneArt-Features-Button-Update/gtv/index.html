@@ -26,7 +26,7 @@
   </form>
   <div class="gtv-top-actions">
     <button class="gtv-submit-top" id="gtvSubmitVideo" type="button">Submit video</button>
-    <span class="gtv-top-avatar" aria-label="My profile">G</span>
+    <button class="gtv-top-avatar" id="gtvTopProfile" type="button" aria-label="My profile">G</button>
   </div>
 </header>
 <div class="gtv-layout" id="gtvLayout">
@@ -40,8 +40,11 @@
     <div class="gtv-side-divider"></div>
     <div class="gtv-side-caption">YOU</div>
     <nav class="gtv-nav-group" aria-label="Your account">
-      <button class="gtv-nav-item" type="button" data-gtv-placeholder="My profile"><span class="gtv-nav-icon" aria-hidden="true">◉</span><span class="gtv-nav-label">My profile</span></button>
+      <button class="gtv-nav-item" id="gtvMyProfile" type="button"><span class="gtv-nav-icon" aria-hidden="true">◉</span><span class="gtv-nav-label">My profile</span></button>
     </nav>
+    <div class="gtv-side-divider"></div>
+    <div class="gtv-side-caption">CREATOR</div>
+    <nav class="gtv-nav-group" aria-label="Creator account"><button class="gtv-nav-item gtv-create-account-link" id="gtvCreateAccount" type="button"><span class="gtv-nav-icon" aria-hidden="true">＋</span><span class="gtv-nav-label">Create account</span></button></nav>
     <div class="gtv-side-divider"></div>
     <div class="gtv-side-caption">GENEART VIDEO</div>
     <nav class="gtv-nav-group" aria-label="GTV links">
@@ -64,6 +67,55 @@
     </section>
   </main>
 </div>
+
+<section class="gtv-modal" id="gtvAccountModal" hidden aria-labelledby="gtvAccountTitle" aria-modal="true" role="dialog">
+ <div class="gtv-modal-backdrop" data-gtv-close></div>
+ <div class="gtv-modal-panel">
+  <button class="gtv-modal-close" type="button" data-gtv-close aria-label="Close">×</button>
+  <div id="gtvRegistrationView">
+   <div class="gtv-modal-kicker">GENEART VIDEO THEATRE</div>
+   <h2 id="gtvAccountTitle">Create your creator account</h2>
+   <p class="gtv-modal-intro">Enter your details and receive a unique G-Code for your GTV profile.</p>
+   <form id="gtvRegistrationForm" novalidate>
+    <label class="gtv-field"><span>Creator name <b>*</b></span><input name="name" type="text" maxlength="70" autocomplete="name" required placeholder="Your public creator name"></label>
+    <label class="gtv-field"><span>Email address <b>*</b></span><input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></label>
+    <label class="gtv-field"><span>Bio</span><textarea name="bio" rows="3" maxlength="500" placeholder="Tell viewers about yourself (optional)"></textarea></label>
+    <fieldset class="gtv-social-fieldset"><legend>Social profiles <small>Choose up to 4</small></legend>
+     <p class="gtv-social-help">Tick the platforms you use and add your profile URL. Only social icons will appear on your profile.</p>
+     <div class="gtv-social-options">
+      <label><input type="checkbox" name="socialPlatform" value="youtube"><b>▶</b>YouTube</label>
+      <label><input type="checkbox" name="socialPlatform" value="instagram"><b>◎</b>Instagram</label>
+      <label><input type="checkbox" name="socialPlatform" value="facebook"><b>f</b>Facebook</label>
+      <label><input type="checkbox" name="socialPlatform" value="x"><b>𝕏</b>X</label>
+      <label><input type="checkbox" name="socialPlatform" value="tiktok"><b>♪</b>TikTok</label>
+      <label><input type="checkbox" name="socialPlatform" value="twitch"><b>▣</b>Twitch</label>
+      <label><input type="checkbox" name="socialPlatform" value="discord"><b>◉</b>Discord</label>
+      <label><input type="checkbox" name="socialPlatform" value="website"><b>◎</b>Website</label>
+     </div>
+     <div id="gtvSocialLinks" class="gtv-social-links"></div><div class="gtv-social-count" id="gtvSocialCount">0 of 4 selected</div>
+    </fieldset>
+    <label class="gtv-consent"><input type="checkbox" name="confirm" required><span>I confirm these are my details and agree to create a GTV creator profile.</span></label>
+    <p class="gtv-form-error" id="gtvFormError" role="alert" hidden></p>
+    <button class="gtv-primary-action" type="submit">Create account &amp; get G-Code</button>
+   </form>
+   <p class="gtv-code-warning">Keep your G-Code safe. This version has no email recovery or password reset.</p>
+  </div>
+  <div id="gtvRegistrationSuccess" hidden>
+   <div class="gtv-modal-kicker">REGISTRATION COMPLETE</div><h2>Your creator account is ready</h2>
+   <p class="gtv-modal-intro">Save this unique G-Code. You need it to open your profile.</p>
+   <div class="gtv-code-card"><span>Your G-Code</span><strong id="gtvIssuedCode"></strong><button id="gtvCopyCode" type="button">Copy</button></div>
+   <p class="gtv-code-warning">Lost G-Code means you cannot open this account in this version.</p>
+   <button class="gtv-primary-action" id="gtvFinishRegistration" type="button">Done</button>
+  </div>
+  <div id="gtvProfileView" hidden>
+   <div class="gtv-modal-kicker">GTV CREATOR PROFILE</div><h2 id="gtvProfileName"></h2>
+   <p class="gtv-profile-code" id="gtvProfileCode"></p><p class="gtv-profile-bio" id="gtvProfileBio"></p>
+   <div class="gtv-profile-socials" id="gtvProfileSocials"></div><p class="gtv-profile-email" id="gtvProfileEmail"></p>
+   <button class="gtv-primary-action" type="button" data-gtv-close>Close profile</button>
+  </div>
+ </div>
+</section>
+
 <div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
 <script src="gtv.js?v=20261212-main-shell-02" defer></script>
 </body>
