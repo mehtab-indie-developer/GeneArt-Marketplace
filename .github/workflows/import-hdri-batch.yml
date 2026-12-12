@@ -30,28 +30,24 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Download 10 verified Poly Haven CC0 HDRIs and add catalogue entries
+      - name: Install WebP encoder
+        run: npm install --prefix "$RUNNER_TEMP/geneart-hdri-tools" sharp@0.34.5
+
+      - name: Download verified Poly Haven CC0 HDRIs and add catalogue entries
+        id: import
         shell: bash
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const path = require('node:path');
           const crypto = require('node:crypto');
+          const { execFileSync } = require('node:child_process');
+          const sharp = require(path.join(process.env.RUNNER_TEMP, 'geneart-hdri-tools', 'node_modules', 'sharp'));
 
           const root = 'GeneArt-Features-Button-Update';
           const artDir = path.join(root, 'assets', 'art-library');
-          const entries = [
-            { id:'studio_small_09', slug:'studio-small-09', tags:['studio','indoor','softbox','product lighting'] },
-            { id:'brown_photostudio_02', slug:'brown-photostudio-02', tags:['studio','interior','warm light','photography'] },
-            { id:'wide_street_01', slug:'wide-street-01', tags:['city','street','urban','midday','sunlight'] },
-            { id:'shanghai_bund', slug:'shanghai-bund', tags:['city','night','neon','skyline','river'] },
-            { id:'belfast_sunset', slug:'belfast-sunset', tags:['sunset','hills','grassland','evening','sky'] },
-            { id:'kloofendal_48d_partly_cloudy', slug:'kloofendal-48d-partly-cloudy', tags:['sky','clouds','hills','midday','outdoor'] },
-            { id:'satara_night', slug:'satara-night', tags:['night','stars','milky way','village','outdoor'] },
-            { id:'sunflowers', slug:'sunflowers', tags:['sunflowers','field','summer','midday','outdoor'] },
-            { id:'empty_warehouse_01', slug:'empty-warehouse-01', tags:['warehouse','industrial','interior','fluorescent','window light'] },
-            { id:'golden_gate_hills', slug:'golden-gate-hills', tags:['hills','grassland','mountains','midday','partly cloudy'] }
-          ];
+          const entries = []; // Add the next daily batch here; changing this file starts the import.
+
 
           async function getJson(url) {
             const response = await fetch(url, { headers:{'User-Agent':'GeneArt Marketplace HDRI importer'} });
@@ -87,13 +83,13 @@ jobs:
               price:'Free',
               subcategories:['HDR Images'],
               artViewerMode:'panorama',
-              image:'assets/art-library/' + item.slug + '-preview.png',
-              hdrUrl:'assets/art-library/' + item.slug + '_1k.hdr',
+              image:'assets/art-library/' + item.slug + '-preview.webp',
+              hdrDownloads:item.hdrDownloads,
               panoramaWidth:item.previewWidth,
               panoramaHeight:item.previewHeight,
               description:item.info.description || ('A real-world panoramic lighting environment from Poly Haven: ' + item.info.name + '.'),
-              format:'Radiance HDR (.hdr) · Interactive 3D sphere',
-              fileSize:'1K RGBE · ' + bytesLabel(item.hdrBytes),
+              format:'WebP 360° preview · original Radiance HDR in 1K / 2K ZIP',
+              fileSize:'1K ZIP · ' + bytesLabel(item.hdrDownloads[0].bytes) + ' · 2K ZIP · ' + bytesLabel(item.hdrDownloads[1].bytes),
               compatibility:'Blender · Unreal Engine · Unity · Three.js',
               platforms:[],
               license:'CC0 1.0 Universal — Public Domain · Poly Haven',
@@ -108,6 +104,11 @@ jobs:
           }
 
           (async () => {
+            if (!entries.length) {
+              console.log('No HDRI batch specified; nothing to import.');
+              return;
+            }
+
             fs.mkdirSync(artDir, {recursive:true});
             let app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
             const anchor = "  {\n    id: 'motion-curves',";
@@ -124,40 +125,69 @@ jobs:
               if (!info || !info.name || !info.authors) throw new Error('Incomplete Poly Haven metadata for ' + item.id);
 
               const files = await getJson('https://api.polyhaven.com/files/' + item.id);
-              const hdrFile = files && files.hdri && files.hdri['1k'] && files.hdri['1k'].hdr;
-              if (!hdrFile || !hdrFile.url || !hdrFile.md5) throw new Error('Missing 1K Radiance HDR download metadata for ' + item.id);
+              const hdrDownloads = [];
+              for (const resolution of ['1k','2k']) {
+                const hdrFile = files && files.hdri && files.hdri[resolution] && files.hdri[resolution].hdr;
+                if (!hdrFile || !hdrFile.url || !hdrFile.md5) throw new Error('Missing ' + resolution + ' Radiance HDR metadata for ' + item.id);
 
-              const hdrBuffer = await download(hdrFile.url);
-              const md5 = crypto.createHash('md5').update(hdrBuffer).digest('hex');
-              if (md5.toLowerCase() !== String(hdrFile.md5).toLowerCase()) {
-                throw new Error('MD5 verification failed for ' + item.id + ': ' + md5);
-              }
-              const hdrHeader = hdrBuffer.subarray(0, 16).toString('ascii');
-              if (!hdrHeader.startsWith('#?RADIANCE') && !hdrHeader.startsWith('#?RGBE')) {
-                throw new Error('Downloaded file is not a Radiance HDR: ' + item.id);
+                const hdrBuffer = await download(hdrFile.url);
+                const md5 = crypto.createHash('md5').update(hdrBuffer).digest('hex');
+                if (md5.toLowerCase() !== String(hdrFile.md5).toLowerCase()) {
+                  throw new Error('MD5 verification failed for ' + item.id + ' ' + resolution + ': ' + md5);
+                }
+                const hdrHeader = hdrBuffer.subarray(0, 16).toString('ascii');
+                if (!hdrHeader.startsWith('#?RADIANCE') && !hdrHeader.startsWith('#?RGBE')) {
+                  throw new Error('Downloaded file is not a Radiance HDR: ' + item.id + ' ' + resolution);
+                }
+
+                const hdrName = item.slug + '_' + resolution + '.hdr';
+                const hdrTempPath = path.join(process.env.RUNNER_TEMP, hdrName);
+                const zipName = item.slug + '_' + resolution + '.zip';
+                const zipPath = path.join(artDir, zipName);
+                fs.writeFileSync(hdrTempPath, hdrBuffer);
+                execFileSync('zip', ['-q', '-j', zipPath, hdrTempPath]);
+                fs.rmSync(hdrTempPath, {force:true});
+                hdrDownloads.push({
+                  resolution,
+                  label:resolution.toUpperCase() + ' HDR · ZIP',
+                  url:'assets/art-library/' + zipName,
+                  filename:zipName,
+                  bytes:fs.statSync(zipPath).size
+                });
               }
 
               const previewUrl = 'https://cdn.polyhaven.com/asset_img/primary/' + item.id + '.png?height=512&quality=95';
-              const previewBuffer = await download(previewUrl);
-              if (previewBuffer.length < 10000 || previewBuffer.readUInt32BE(0) !== 0x89504e47) {
-                throw new Error('Invalid panorama preview PNG for ' + item.id);
-              }
-              const previewWidth = previewBuffer.readUInt32BE(16);
-              const previewHeight = previewBuffer.readUInt32BE(20);
-              if (!previewWidth || !previewHeight || Math.abs(previewWidth / previewHeight - 2) > 0.04) {
-                throw new Error('Expected a 2:1 equirectangular preview for ' + item.id + ', got ' + previewWidth + 'x' + previewHeight);
+              const previewPng = await download(previewUrl);
+              const previewMeta = await sharp(previewPng).metadata();
+              if (previewMeta.format !== 'png' || !previewMeta.width || !previewMeta.height ||
+                  Math.abs(previewMeta.width / previewMeta.height - 2) > 0.04) {
+                throw new Error('Expected a valid 2:1 panorama PNG before WebP conversion for ' + item.id);
               }
 
-              const hdrName = item.slug + '_1k.hdr';
-              const previewName = item.slug + '-preview.png';
-              fs.writeFileSync(path.join(artDir, hdrName), hdrBuffer);
-              fs.writeFileSync(path.join(artDir, previewName), previewBuffer);
+              const previewWebp = await sharp(previewPng)
+                .resize({width:1200,height:600,fit:'inside',withoutEnlargement:true})
+                .webp({quality:70,effort:6,smartSubsample:true})
+                .toBuffer();
+              const webpMeta = await sharp(previewWebp).metadata();
+              if (webpMeta.format !== 'webp' || previewWebp.length < 1000) {
+                throw new Error('WebP panorama conversion failed for ' + item.id);
+              }
+
+              const previewName = item.slug + '-preview.webp';
+              fs.writeFileSync(path.join(artDir, previewName), previewWebp);
+              const oldPng = path.join(artDir, item.slug + '-preview.png');
+              if (fs.existsSync(oldPng)) fs.rmSync(oldPng);
+
               item.info = info;
-              item.hdrBytes = hdrBuffer.length;
-              item.previewWidth = previewWidth;
-              item.previewHeight = previewHeight;
+              item.hdrDownloads = hdrDownloads;
+              item.previewWidth = webpMeta.width;
+              item.previewHeight = webpMeta.height;
               completed.push(item);
-              console.log('Verified HDRI:', info.name, '| ' + bytesLabel(hdrBuffer.length), '| ' + previewWidth + 'x' + previewHeight, '| CC0 | ' + authorsText(info.authors));
+              console.log('Imported:', info.name,
+                '| WebP preview:', webpMeta.width + 'x' + webpMeta.height, bytesLabel(previewWebp.length),
+                '| 1K ZIP:', bytesLabel(hdrDownloads[0].bytes),
+                '| 2K ZIP:', bytesLabel(hdrDownloads[1].bytes),
+                '| CC0 | ' + authorsText(info.authors));
             }
 
             app = app.replace(anchor, completed.map(entryCode).join('\n') + '\n' + anchor);
@@ -165,24 +195,37 @@ jobs:
 
             const indexPath = path.join(root, 'index.html');
             let html = fs.readFileSync(indexPath, 'utf8');
-            if (!/app\.js\?[^"'\s]+/.test(html)) throw new Error('Could not find app.js cache key');
-            html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-hdri-batch-20261213-10');
+            if (!/app\.js\?[^"']+/.test(html)) throw new Error('Could not find app.js cache key');
+            html = html.replace(/app\.js\?[^"']+/, 'app.js?geneart-hdri-webp-batch-20261213-14');
             fs.writeFileSync(indexPath, html);
+
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,
+              'imported=true\nslugs=' + completed.map(item => item.slug).join(',') + '\n');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
 
-      - name: Validate catalogue and HDR files
+      - name: Validate catalogue, WebP previews and ZIP downloads
+        if: steps.import.outputs.imported == 'true'
+        env:
+          IMPORTED_SLUGS: ${{ steps.import.outputs.slugs }}
         shell: bash
         run: |
           node --check GeneArt-Features-Button-Update/app.js
-          for slug in studio-small-09 brown-photostudio-02 wide-street-01 shanghai-bund belfast-sunset kloofendal-48d-partly-cloudy satara-night sunflowers empty-warehouse-01 golden-gate-hills; do
-            test -s "GeneArt-Features-Button-Update/assets/art-library/$slug"_1k.hdr
-            test -s "GeneArt-Features-Button-Update/assets/art-library/$slug-preview.png"
+          IFS=',' read -ra slugs <<< "$IMPORTED_SLUGS"
+          for slug in "${slugs[@]}"; do
+            test -s "GeneArt-Features-Button-Update/assets/art-library/$slug-preview.webp"
+            test -s "GeneArt-Features-Button-Update/assets/art-library/${slug}_1k.zip"
+            test -s "GeneArt-Features-Button-Update/assets/art-library/${slug}_2k.zip"
             grep -q "art-polyhaven-hdri-$slug" GeneArt-Features-Button-Update/app.js
+            if [ -e "GeneArt-Features-Button-Update/assets/art-library/$slug-preview.png" ]; then
+              echo "Unoptimized PNG preview remains for $slug"
+              exit 1
+            fi
           done
-          echo "Validated 10 local HDR files and 10 panorama previews."
+          echo "Validated ${#slugs[@]} optimized WebP previews and original 1K/2K HDR ZIPs."
 
       - name: Commit imported HDRIs
+        if: steps.import.outputs.imported == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -193,6 +236,7 @@ jobs:
           git push origin HEAD:main
 
       - name: Deploy storefront to Cloudflare
+        if: steps.import.outputs.imported == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
