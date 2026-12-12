@@ -7,7 +7,8 @@ try {
 } catch (error) {
   window.ArtoraAIError = 'Could not load the AI runtime from jsDelivr. Check your internet connection, ad blocker, or firewall.';
   window.dispatchEvent(new CustomEvent('artora-ai-error', { detail: { message: window.ArtoraAIError } }));
-  throw error;
+  // The editor listens for this event and offers a local quick-cutout fallback.
+  // Do not rethrow: an unhandled module rejection would break otherwise usable editor tools.
 }
 
 env.allowLocalModels = false;
