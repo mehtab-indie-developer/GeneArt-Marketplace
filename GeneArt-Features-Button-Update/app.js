@@ -231,7 +231,7 @@ const ASSETS = [
     name: 'Ticknock 04 — Autumn Moorland HDRI',
     category: 'Art', type: 'art', price: 'Free',
     subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'https://cdn.polyhaven.com/asset_img/primary/ticknock_04.png',
+    image: 'https://cdn.polyhaven.com/asset_img/thumbs/ticknock_04.png?format=png',
     panoramaImage: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/ticknock_04.jpg',
     hdrUrl: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/ticknock_04_2k.hdr',
     hdrDownloadUrl: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/ticknock_04_4k.hdr',
