@@ -7,7 +7,7 @@
 <meta name="description" content="GTV by GeneArt — video discovery platform.">
 <title>GTV — GeneArt Video Theatre</title>
 <link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
-<link rel="stylesheet" href="gtv.css?v=20261213-member-card-05">
+<link rel="stylesheet" href="gtv.css?v=20261213-feed-filters-create-06">
 </head>
 <body>
 <header class="gtv-topbar">
@@ -25,16 +25,16 @@
     <button class="gtv-search-button" type="submit" aria-label="Search">⌕</button>
   </form>
   <div class="gtv-top-actions">
-    <button class="gtv-submit-top" id="gtvSubmitVideo" type="button">Submit video</button>
+    <button class="gtv-submit-top" id="gtvSubmitVideo" type="button">Create</button>
     <button class="gtv-top-avatar" id="gtvTopProfile" type="button" aria-label="My profile">G</button>
   </div>
 </header>
 <div class="gtv-layout" id="gtvLayout">
   <aside class="gtv-sidebar" id="gtvSidebar">
     <nav class="gtv-nav-group" aria-label="Main navigation">
-      <button class="gtv-nav-item" type="button" data-gtv-placeholder="Home" aria-current="page"><span class="gtv-nav-icon" aria-hidden="true">⌂</span><span class="gtv-nav-label">Home</span></button>
-      <button class="gtv-nav-item" type="button" data-gtv-placeholder="Shorts"><span class="gtv-nav-icon" aria-hidden="true">▣</span><span class="gtv-nav-label">Shorts</span></button>
-      <button class="gtv-nav-item" type="button" data-gtv-placeholder="Create"><span class="gtv-nav-icon" aria-hidden="true">＋</span><span class="gtv-nav-label">Create</span></button>
+      <button class="gtv-nav-item" type="button" data-gtv-action="home" aria-current="page"><span class="gtv-nav-icon" aria-hidden="true">⌂</span><span class="gtv-nav-label">Home</span></button>
+      <button class="gtv-nav-item" type="button" data-gtv-action="shorts"><span class="gtv-nav-icon" aria-hidden="true">▣</span><span class="gtv-nav-label">Shorts</span></button>
+      <button class="gtv-nav-item" type="button" data-gtv-action="create"><span class="gtv-nav-icon" aria-hidden="true">＋</span><span class="gtv-nav-label">Create</span></button>
       <button class="gtv-nav-item" type="button" data-gtv-placeholder="Subscriptions"><span class="gtv-nav-icon" aria-hidden="true">▤</span><span class="gtv-nav-label">Subscriptions</span></button>
     </nav>
     <div class="gtv-side-divider"></div>
@@ -54,16 +54,37 @@
 
   <main class="gtv-main">
     <div class="gtv-feed-toolbar" aria-label="Video feed filters">
-      <span class="gtv-chip active">All</span>
-      <span class="gtv-chip">Gaming</span>
-      <span class="gtv-chip">Music</span>
-      <span class="gtv-chip">Entertainment</span>
-      <span class="gtv-chip">Education</span>
+      <div class="gtv-feed-filter-group" aria-label="Filter by category">
+       <button class="gtv-chip active" type="button" data-feed-category="all" aria-pressed="true">All</button>
+       <button class="gtv-chip" type="button" data-feed-category="Film & Animation" aria-pressed="false">Film &amp; Animation</button>
+       <button class="gtv-chip" type="button" data-feed-category="Autos & Vehicles" aria-pressed="false">Autos &amp; Vehicles</button>
+       <button class="gtv-chip" type="button" data-feed-category="Music" aria-pressed="false">Music</button>
+       <button class="gtv-chip" type="button" data-feed-category="Pets & Animals" aria-pressed="false">Pets &amp; Animals</button>
+       <button class="gtv-chip" type="button" data-feed-category="Sports" aria-pressed="false">Sports</button>
+       <button class="gtv-chip" type="button" data-feed-category="Travel & Events" aria-pressed="false">Travel &amp; Events</button>
+       <button class="gtv-chip" type="button" data-feed-category="Gaming" aria-pressed="false">Gaming</button>
+       <button class="gtv-chip" type="button" data-feed-category="People & Blogs" aria-pressed="false">People &amp; Blogs</button>
+       <button class="gtv-chip" type="button" data-feed-category="Comedy" aria-pressed="false">Comedy</button>
+       <button class="gtv-chip" type="button" data-feed-category="Entertainment" aria-pressed="false">Entertainment</button>
+       <button class="gtv-chip" type="button" data-feed-category="News & Politics" aria-pressed="false">News &amp; Politics</button>
+       <button class="gtv-chip" type="button" data-feed-category="Howto & Style" aria-pressed="false">Howto &amp; Style</button>
+       <button class="gtv-chip" type="button" data-feed-category="Education" aria-pressed="false">Education</button>
+       <button class="gtv-chip" type="button" data-feed-category="Science & Technology" aria-pressed="false">Science &amp; Technology</button>
+       <button class="gtv-chip" type="button" data-feed-category="Nonprofits & Activism" aria-pressed="false">Nonprofits &amp; Activism</button>
+      </div>
+      <span class="gtv-feed-filter-divider" aria-hidden="true"></span>
+      <div class="gtv-feed-filter-group" aria-label="Filter by format">
+       <button class="gtv-chip gtv-format-chip active" type="button" data-feed-type="all" aria-pressed="true">All formats</button>
+       <button class="gtv-chip gtv-format-chip" type="button" data-feed-type="video" aria-pressed="false">Videos</button>
+       <button class="gtv-chip gtv-format-chip" type="button" data-feed-type="short" aria-pressed="false">Shorts</button>
+      </div>
     </div>
-    <section class="gtv-empty-state" aria-labelledby="gtvWelcomeTitle">
+    <p class="gtv-feed-status" id="gtvFeedStatus" aria-live="polite">Showing approved creator videos only.</p>
+    <section class="gtv-feed-grid" id="gtvFeedGrid" aria-label="GTV videos" aria-live="polite" hidden></section>
+    <section class="gtv-empty-state" id="gtvFeedEmpty" aria-labelledby="gtvWelcomeTitle">
       <div class="gtv-empty-mark" aria-hidden="true">▶</div>
-      <h1 id="gtvWelcomeTitle">Welcome to GTV</h1>
-      <p>Your video discovery feed will appear here. GTV is getting ready for creator submissions.</p>
+      <h1 id="gtvWelcomeTitle">No approved videos yet</h1>
+      <p id="gtvFeedEmptyMessage">Approved creator submissions will appear here. Pending submissions stay on creator profiles until approved.</p>
     </section>
   </main>
 </div>
@@ -239,6 +260,6 @@
 </section>
 
 <div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
-<script src="gtv.js?v=20261213-member-card-05" defer></script>
+<script src="gtv.js?v=20261213-feed-filters-create-06" defer></script>
 </body>
 </html>
