@@ -848,6 +848,21 @@ function wireIntroEffects(){
 }
 function wireStudioEnhancements(){
  const setTheme=theme=>{document.documentElement.dataset.theme=theme;$('#themeToggleButton').textContent=theme==='light'?'◐ Black':'☼ White';$('#themeToggleButton').setAttribute('aria-label',theme==='light'?'Switch to black theme':'Switch to white theme');};
+ $('#toolRail')?.addEventListener('click',event=>{
+  const button=event.target.closest('[data-rail-tool]');if(!button)return;
+  const tool=button.dataset.railTool;
+  if(tool==='media')setToolTab('media');
+  else if(tool==='templates')$('#openTemplateBrowserButton').click();
+  else if(tool==='text'){setToolTab('text');addTextClip();}
+  else if(tool==='elements')$('#imageInput').click();
+  else if(tool==='stickers')addStickerClip('★');
+  else if(tool==='filter')setToolTab('effects');
+  else if(tool==='audio')setToolTab('audio');
+  else if(tool==='transitions')setToolTab('transitions');
+  else if(tool==='effects')setToolTab('effects');
+  else if(tool==='adjust')setWorkspaceTab('color');
+  else if(tool==='export')$('#exportButton').click();
+ });
  $('#toolTabs').addEventListener('click',event=>{const button=event.target.closest('[data-tool-tab]');if(button)setToolTab(button.dataset.toolTab);});
  $('#workspaceBar')?.addEventListener('click',event=>{
   const button=event.target.closest('[data-workspace-tab]');if(button)setWorkspaceTab(button.dataset.workspaceTab);
