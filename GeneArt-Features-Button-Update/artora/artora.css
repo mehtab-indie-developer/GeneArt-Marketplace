@@ -4856,3 +4856,13 @@ html,body{
   .toolbox{grid-column:1!important;grid-row:5!important;width:102px!important;height:100%!important}
   .inspector{grid-column:3!important;grid-row:5!important;width:252px!important;height:100%!important}
 }
+
+
+/* Desktop dock: show History and Layers together, remove the extra brush-preset panel. */
+@media(min-width:1181px){
+  .right-tool-options-dock,.right-brush-dock,.inspector-tabs{display:none!important}
+  #historyPanel[hidden]{display:block!important}
+  #layersPanel[hidden]{display:block!important}
+  #historyPanel{grid-column:1!important;grid-row:1!important}
+  #layersPanel{grid-column:1!important;grid-row:3!important}
+}
