@@ -579,7 +579,8 @@ async function playPlayback(){
 function pausePlayback(){state.playing=false;cancelAnimationFrame(state.raf);syncMedia(state.playhead,false);$('#playButton').textContent='▶';}
 function renderInspector(){
  const host=$('#inspectorContent'),c=selectedClip();
- $$('[data-inspector-tab]').forEach(button=>button.classList.toggle('active',button.dataset.inspectorTab===(state.inspectorTab||'video')));
+ if(c?.track==='text')state.inspectorTab='text';else if(c?.track==='audio'||assetById(c?.assetId)?.type==='audio')state.inspectorTab='audio';else if(c&&state.inspectorTab!=='adjust')state.inspectorTab='video';
+ $$$('[data-inspector-tab]').forEach(button=>button.classList.toggle('active',button.dataset.inspectorTab===(state.inspectorTab||'video')));
  if(!c){host.innerHTML='<div class="inspector-empty"><span>◇</span><strong>Select a clip</strong><small>Choose a video, image, audio or text layer to edit every setting.</small></div>';updatePreviewSelection();return;}
  const asset=assetById(c.assetId),isText=c.track==='text',isAudio=c.track==='audio'||asset?.type==='audio';
  const opt=(value,label,current)=>'<option value="'+value+'" '+(current===value?'selected':'')+'>'+label+'</option>';
@@ -1037,7 +1038,7 @@ function wireStudioEnhancements(){
  $('#workspaceExportButton')?.addEventListener('click',()=>$('#exportButton').click());
  $('#inspectorTabs')?.addEventListener('click',event=>{
   const button=event.target.closest('[data-inspector-tab]');if(!button)return;
-  const tab=button.dataset.inspectorTab;state.inspectorTab=tab;$('[data-inspector-tab]').forEach(b=>b.classList.toggle('active',b===button));
+  const tab=button.dataset.inspectorTab;state.inspectorTab=tab;$$('[data-inspector-tab]').forEach(b=>b.classList.toggle('active',b===button));
   if(tab==='video'){let c=selectedClip();if(!c||!isVisual(assetById(c.assetId)))c=[...activeClips(state.playhead)].reverse().find(x=>isVisual(assetById(x.assetId)));if(c)selectClip(c.id);setToolTab('media');}
   else if(tab==='audio'){let c=selectedClip();if(!c||!(c.track==='audio'||assetById(c.assetId)?.type==='audio'))c=[...state.clips].reverse().find(x=>x.track==='audio');if(c)selectClip(c.id);else setToolTab('audio');}
   else if(tab==='text'){let c=selectedClip();if(!c||c.track!=='text')c=[...state.clips].reverse().find(x=>x.track==='text');if(c)selectClip(c.id);else addTextClip();}
