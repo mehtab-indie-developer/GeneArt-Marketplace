@@ -1,5 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+fs.mkdirSync('test-results', { recursive: true });
 
 const BASE = 'http://127.0.0.1:8787';
 
@@ -137,8 +139,27 @@ const BASE = 'http://127.0.0.1:8787';
 
     await page.locator('#templatesAction').click();
     await page.locator('#templatesModal:not([hidden])').waitFor({ state: 'visible' });
+    await page.screenshot({ path: 'test-results/artora-template-library.png' });
+    await page.locator('#templateFilters [data-filter="UI"]').click();
+    await page.screenshot({ path: 'test-results/artora-ui-template-library.png' });
+    await page.locator('#templateFilters [data-filter="YouTube"]').click();
+    await page.screenshot({ path: 'test-results/artora-youtube-template-library.png' });
+    await page.locator('#templateFilters [data-filter="All"]').click();
     await page.locator('#templateGrid [data-use-template]').first().click();
     await page.locator('#templatesModal').waitFor({ state: 'hidden' });
+    await page.screenshot({ path: 'test-results/artora-template-on-canvas.png' });
+
+    await page.locator('#signatureAction').click();
+    await page.locator('#signatureModal:not([hidden])').waitFor({ state: 'visible' });
+    await page.screenshot({ path: 'test-results/artora-signature-studio.png' });
+    await page.locator('[data-close-modal="signatureModal"]').click();
+    await page.locator('#signatureModal').waitFor({ state: 'hidden' });
+
+    await page.locator('#ticksAction').click();
+    await page.locator('#ticksModal:not([hidden])').waitFor({ state: 'visible' });
+    await page.screenshot({ path: 'test-results/artora-tick-library.png' });
+    await page.locator('[data-close-modal="ticksModal"]').click();
+    await page.locator('#ticksModal').waitFor({ state: 'hidden' });
 
     // Upload a real PNG through the Open Image button and confirm its pixels arrive.
     const pngDataUrl = await page.evaluate(() => {
@@ -214,18 +235,70 @@ const BASE = 'http://127.0.0.1:8787';
     assert.deepEqual(deselectedPixel, importedPixel, 'Deselect did not remove the selection overlay');
     await page.locator('.tool-button[data-tool="select"]').click();
 
+    // Capture actual mode workspaces from the running editor, not static artwork.
+    const editorialDataUrl = await page.evaluate(() => {
+      const source = document.createElement('canvas');
+      source.width = 1200; source.height = 800;
+      const context = source.getContext('2d');
+      const sky = context.createLinearGradient(0, 0, 0, 800);
+      sky.addColorStop(0, '#eaf4f7'); sky.addColorStop(.62, '#d8e5e8'); sky.addColorStop(1, '#f3e4d0');
+      context.fillStyle = sky; context.fillRect(0, 0, 1200, 800);
+      context.fillStyle = '#f1c887'; context.beginPath(); context.arc(930, 205, 102, 0, Math.PI * 2); context.fill();
+      context.fillStyle = '#a7c0bf'; context.beginPath(); context.moveTo(0, 565); context.bezierCurveTo(180, 340, 340, 490, 500, 410); context.bezierCurveTo(710, 300, 870, 550, 1200, 360); context.lineTo(1200, 800); context.lineTo(0, 800); context.closePath(); context.fill();
+      context.fillStyle = '#678b89'; context.beginPath(); context.moveTo(0, 655); context.bezierCurveTo(240, 505, 410, 690, 620, 590); context.bezierCurveTo(850, 480, 1000, 640, 1200, 540); context.lineTo(1200, 800); context.lineTo(0, 800); context.closePath(); context.fill();
+      context.fillStyle = '#294c59'; context.fillRect(72, 76, 620, 8);
+      context.fillStyle = '#25485a'; context.font = '800 76px Arial'; context.fillText('CREATE WITHOUT LIMITS', 72, 196);
+      context.fillStyle = '#456978'; context.font = '500 30px Arial'; context.fillText('A canvas for ideas, images and stories.', 76, 248);
+      context.fillStyle = '#ffffff'; context.font = '700 20px Arial'; context.fillText('ARTORA CREATIVE STUDIO  /  01', 76, 730);
+      return source.toDataURL('image/png');
+    });
+    const editorialChooserPromise = page.waitForEvent('filechooser');
+    await page.locator('#openImage').click();
+    const editorialChooser = await editorialChooserPromise;
+    await editorialChooser.setFiles({
+      name: 'artora-feature-preview.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(editorialDataUrl.split(',')[1], 'base64')
+    });
+    await page.waitForFunction(() => {
+      const board = document.querySelector('#artboard');
+      return board && board.width === 1200 && board.height === 800;
+    }, { timeout: 15000 });
+    await page.screenshot({ path: 'test-results/artora-image-workspace.png' });
+
+    await page.locator('.mode-button[data-mode="ui"]').click();
+    await page.waitForFunction(() => document.querySelector('#documentDimensions').textContent.includes('1440'));
+    await page.screenshot({ path: 'test-results/artora-ui-design-workspace.png' });
+
+    await page.locator('.mode-button[data-mode="youtube"]').click();
+    await page.waitForFunction(() => document.querySelector('#documentDimensions').textContent.includes('1280'));
+    await page.screenshot({ path: 'test-results/artora-youtube-workspace.png' });
+    await page.locator('.mode-button[data-mode="image"]').click();
+    await page.waitForFunction(() => document.querySelector('#documentDimensions').textContent.includes('1200'));
+
     // Background Remover must preview the source, offer a local fallback on AI error,
     // create transparency, and download a real PNG.
     await page.locator('.tool-button[data-tool="background"]').click();
     await page.locator('#backgroundModal:not([hidden])').waitFor({ state: 'visible' });
     const backgroundPngDataUrl = await page.evaluate(() => {
       const source = document.createElement('canvas');
-      source.width = 80; source.height = 60;
+      source.width = 480; source.height = 360;
       const context = source.getContext('2d');
-      context.fillStyle = '#ffffff';
-      context.fillRect(0, 0, 80, 60);
-      context.fillStyle = '#e53935';
-      context.fillRect(27, 18, 26, 24);
+      context.fillStyle = '#f1f4f6';
+      context.fillRect(0, 0, 480, 360);
+      context.fillStyle = '#25485a';
+      context.fillRect(204, 54, 72, 52);
+      context.fillStyle = '#d9ac59';
+      context.fillRect(194, 46, 92, 18);
+      context.fillStyle = '#237fa2';
+      context.beginPath(); context.roundRect(168, 98, 144, 226, 34); context.fill();
+      context.fillStyle = '#e9f4f5';
+      context.beginPath(); context.roundRect(184, 160, 112, 100, 16); context.fill();
+      context.fillStyle = '#25485a';
+      context.font = '700 25px Arial'; context.textAlign = 'center';
+      context.fillText('ARTORA', 240, 207);
+      context.fillStyle = '#5ba2b5';
+      context.fillRect(205, 224, 70, 8);
       return source.toDataURL('image/png');
     });
     const backgroundChooserPromise = page.waitForEvent('filechooser');
@@ -239,7 +312,7 @@ const BASE = 'http://127.0.0.1:8787';
     await page.waitForFunction(() => {
       const preview = document.querySelector('#backgroundOriginalPreview');
       return !document.querySelector('#backgroundPreviewGrid').hidden &&
-        preview && preview.complete && preview.naturalWidth === 80;
+        preview && preview.complete && preview.naturalWidth === 480;
     }, { timeout: 10000 });
     await page.locator('#bgFallbackActions:not([hidden])').waitFor({ state: 'visible', timeout: 10000 });
     assert(await page.locator('#backgroundProgress').evaluate(el => el.classList.contains('error')),
@@ -267,7 +340,7 @@ const BASE = 'http://127.0.0.1:8787';
       const result = document.querySelector('#backgroundResultPreview');
       return document.querySelector('#backgroundProgress').hidden &&
         !document.querySelector('#backgroundPreviewGrid').hidden &&
-        result && result.complete && result.naturalWidth === 80 &&
+        result && result.complete && result.naturalWidth === 480 &&
         document.querySelector('#bgResultDimensions').textContent.includes('KB');
     }, { timeout: 15000 }).catch(async error => {
       const details = await page.locator('#backgroundProgressText').innerText();
@@ -277,16 +350,17 @@ const BASE = 'http://127.0.0.1:8787';
       const img = document.querySelector('#backgroundResultPreview');
       await img.decode();
       const canvas = document.createElement('canvas');
-      canvas.width = 80; canvas.height = 60;
+      canvas.width = 480; canvas.height = 360;
       const context = canvas.getContext('2d', { willReadFrequently: true });
-      context.drawImage(img, 0, 0, 80, 60);
+      context.drawImage(img, 0, 0, 480, 360);
       return {
         backgroundAlpha: context.getImageData(2, 2, 1, 1).data[3],
-        subjectAlpha: context.getImageData(40, 30, 1, 1).data[3]
+        subjectAlpha: context.getImageData(240, 180, 1, 1).data[3]
       };
     });
     assert.equal(cutoutPixels.backgroundAlpha, 0, 'Quick cutout did not make the plain background transparent');
     assert(cutoutPixels.subjectAlpha > 230, 'Quick cutout did not preserve the subject');
+    await page.screenshot({ path: 'test-results/artora-background-remover.png' });
     await page.locator('[data-bg-tab="export"]').click();
     const backgroundDownloadPromise = page.waitForEvent('download');
     await page.locator('#downloadBackgroundResult').click();
