@@ -1496,10 +1496,12 @@ function relatedItemsMarkup(asset) {
     : is3DModel ? 'More 3D Models'
     : isTexture ? 'More textures & materials'
     : isAnimation ? 'More animation packs'
+    : isVfx ? 'More visual effects'
     : 'More ' + category;
   const openLabel = isAudio ? 'OPEN AUDIO TRACK ↗'
     : is3DModel ? 'OPEN 3D MODEL ↗'
     : isTexture ? 'OPEN MATERIAL LAB ↗'
+    : isVfx ? 'OPEN VFX PREVIEW ↗'
     : 'OPEN ' + category.toUpperCase() + ' ASSET ↗';
   const empty = 'More ' + category + ' assets will appear here as creators add them.';
   const cards = related.map(item => {
