@@ -440,7 +440,13 @@ function drawClip(clip,t){
  }
  const exposure=Math.pow(2,clamp(clip.exposure??0,-3,3)),brightness=clamp(Number(clip.brightness??100)*exposure,0,300),contrast=clamp(Number(clip.contrast??100),0,200),saturation=clamp(Number(clip.saturation??100),0,200),warmth=Number(clip.warmth)||0;
  ctx.save();ctx.globalAlpha=opacity;
- ctx.filter='brightness('+brightness+'%) contrast('+(clip.contrast||100)+'%) saturate('+(clip.saturation||100)+'%) '+(effects[clip.visualEffect]||custom)+' '+(warmth>=0?'sepia('+(warmth*.003)+')':'hue-rotate('+(warmth*.6)+'deg) saturate(1.04)');
+ const transition=clip.transitionIn||'none',transitionDuration=Math.max(.05,Number(clip.transitionDuration)||.65),transitionProgress=clamp(local/transitionDuration,0,1);
+ if(transition==='crossfade')ctx.globalAlpha*=transitionProgress;
+ else if(transition==='zoom'){const z=.78+.22*transitionProgress;ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(z,z);ctx.translate(-canvas.width/2,-canvas.height/2);}
+ else if(transition==='slide-left')ctx.translate((1-transitionProgress)*canvas.width,0);
+ else if(transition==='slide-right')ctx.translate(-(1-transitionProgress)*canvas.width,0);
+ else if(transition==='wipe'){ctx.beginPath();ctx.rect(0,0,canvas.width*transitionProgress,canvas.height);ctx.clip();}
+ ctx.filter='brightness('+brightness+'%) contrast('+contrast+'%) saturate('+saturation+'%) '+(effects[clip.visualEffect]||custom)+' '+(warmth>=0?'sepia('+(warmth*.003)+')':'hue-rotate('+(warmth*.6)+'deg) saturate(1.04)');
  if(asset.type==='video'&&asset.el.readyState>=2){if(clip.keying)applyKeying(asset.el,clip);else drawSource(asset.el,clip.fit||'contain',clip.scale||1,clip.offsetX||0,clip.offsetY||0,clip.positionX??50,clip.positionY??50,clip);}
  else if(asset.type==='image'&&asset.el.complete){if(clip.keying)applyKeying(asset.el,clip);else drawSource(asset.el,clip.fit||'contain',clip.scale||1,clip.offsetX||0,clip.offsetY||0,clip.positionX??50,clip.positionY??50,clip);}
  ctx.filter='none';
