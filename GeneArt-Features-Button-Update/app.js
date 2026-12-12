@@ -20,11 +20,6 @@ const CATEGORIES = [
   { name: 'VFX', image: 'assets/categories/vfx.webp', mark: 'FX' },
   { name: 'Animation', image: 'assets/categories/animation.webp', mark: 'AM' },
   { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' },
-{
-  name: 'Art Gallery',
-  image: 'assets/categories/18+ Neon Art Gallery Showcase.webp',
-  mark: 'AR'
-},
 ];
 
 const FEATURE_ITEMS = [
@@ -4896,7 +4891,7 @@ function initHeroShowcase() {
   };
 
   const categorySlides = CATEGORIES
-    .filter(category => !category.restricted && category.name !== 'Art Gallery')
+    .filter(category => !category.restricted)
     .map(category => {
       const copy = categoryCopy[category.name] || {
         headline: 'Explore the', emphasis: category.name + ' collection.',
