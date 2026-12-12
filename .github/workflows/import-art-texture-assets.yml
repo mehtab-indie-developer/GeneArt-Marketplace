@@ -75,12 +75,15 @@ jobs:
             return works;
           }
 
-          function findImageUrl(group, aliases, assetId) {
-            const key = Object.keys(group || {}).find(k => aliases.includes(k.toLowerCase()));
-            if (!key) throw new Error('Missing map "' + aliases.join('/') + '" for ' + assetId + '. Available maps: ' + Object.keys(group || {}).join(', '));
-            const formats = group[key];
-            if (!formats || !formats.png) throw new Error('No PNG format for ' + assetId + ' map ' + key);
-            const item = formats.png;
+          function findImageUrl(fileInfo, aliases, assetId) {
+            const key = Object.keys(fileInfo || {}).find(k => aliases.includes(k.toLowerCase()));
+            if (!key) throw new Error('Missing map "' + aliases.join('/') + '" for ' + assetId + '. Available maps: ' + Object.keys(fileInfo || {}).join(', '));
+            let formats = fileInfo[key];
+            const qualityKey = Object.keys(formats || {}).find(k => k.toLowerCase() === '1k');
+            if (qualityKey) formats = formats[qualityKey];
+            const pngKey = Object.keys(formats || {}).find(k => k.toLowerCase() === 'png');
+            if (!pngKey) throw new Error('No PNG 1K format for ' + assetId + ' map ' + key + '. Available entries: ' + Object.keys(formats || {}).join(', '));
+            const item = formats[pngKey];
             const url = typeof item === 'string' ? item : item.url;
             if (!url) throw new Error('Missing PNG URL for ' + assetId + ' map ' + key);
             return url;
@@ -100,9 +103,6 @@ jobs:
               const metadata = allAssets[material.id];
               if (!metadata) throw new Error('Poly Haven asset not found: ' + material.id);
               const fileInfo = await getJson('https://api.polyhaven.com/files/' + material.id);
-              const qualityKey = Object.keys(fileInfo).find(k => k.toLowerCase() === '1k');
-              if (!qualityKey) throw new Error('No 1K maps for ' + material.id + '. Available resolutions: ' + Object.keys(fileInfo).join(', '));
-              const group = fileInfo[qualityKey];
               const folder = path.join(materialRoot, material.slug);
               fs.mkdirSync(folder, { recursive: true });
               const maps = [
@@ -113,7 +113,7 @@ jobs:
                 { key:'displacement', aliases:['displacement','disp','height'], suffix:'disp' }
               ];
               for (const map of maps) {
-                const url = findImageUrl(group, map.aliases, material.id);
+                const url = findImageUrl(fileInfo, map.aliases, material.id);
                 const filename = material.id + '_' + map.suffix + '_1k.png';
                 const bytes = await saveUrl(url, path.join(folder, filename), 1000);
                 material[map.key + 'Path'] = 'assets/materials/' + material.slug + '/' + filename;
