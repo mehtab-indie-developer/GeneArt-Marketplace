@@ -677,7 +677,7 @@ async function textureToBlob(texture){const image=texture?.image||texture?.sourc
 async function openTextureInConverterHub(entry,channel){const texture=entry?.material?.[channel];if(!texture)return;const tab=window.open('/converthub/tools/image.html','_blank');if(!tab){toast('Allow pop-ups to open ConvertHub from Texture Studio');return}try{const blob=await textureToBlob(texture),source=URL.createObjectURL(blob);customTextureUrls.push(source);const target=new URL('/converthub/tools/image.html',window.location.origin);target.searchParams.set('source',source);const stem=(texture.name||entry.node.name||'geneart-texture').replace(/[\\/:*?\"<>|]+/g,'_').slice(0,100).replace(/\.[^.]+$/,'')||'geneart-texture';target.searchParams.set('filename',stem+'.png');tab.location.replace(target.href);toast('Opened this texture in ConvertHub Image tools')}catch(error){console.error(error);tab.location.replace('/converthub/tools/image.html');toast('Opened ConvertHub, but could not attach this bitmap: '+error.message)}}
 async function openTextureInArtora(entry,channel){
  const texture=entry?.material?.[channel];if(!texture)return;
- const tab=window.open('/artora/?launch=1','_blank');
+ const tab=window.open('about:blank','_blank');
  if(!tab){toast('Allow pop-ups to open Artora from Texture Studio');return}
  const token=window.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
  const stem=(texture.name||entry.node.name||'geneart-texture').replace(/[\\/:*?"<>|]+/g,'_').slice(0,90).replace(/\.[^.]+$/,'')||'geneart-texture';
