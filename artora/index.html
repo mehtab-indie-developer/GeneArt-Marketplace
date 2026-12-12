@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff7fb">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
 <title>Artora Studio — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-rounded-glass-03" type="image/svg+xml">
@@ -94,11 +95,11 @@
       <div class="studio-menu-buttons">
         <button type="button" data-menu="file">File</button>
         <button type="button" data-menu="edit">Edit</button>
+        <button type="button" data-menu="view">View</button>
         <button type="button" data-menu="image">Image</button>
         <button type="button" data-menu="layers">Layers</button>
         <button type="button" data-menu="adjustments">Adjustments</button>
         <button type="button" data-menu="effects">Effects</button>
-        <button type="button" data-menu="view">View</button>
         <button type="button" data-menu="utilities">Utilities</button>
         <button type="button" data-menu="window">Window</button>
         <button type="button" data-menu="help">Help</button>
@@ -156,6 +157,13 @@
             <option value="Impact">Impact</option>
           </select>
         </div>
+      </div>
+      <div class="tool-setting-group canvas-unit-setting">
+        <label for="canvasUnitSelect">Units</label>
+        <select id="canvasUnitSelect" aria-label="Canvas measurement units">
+          <option value="px" selected>Pixels</option><option value="in">Inches</option>
+          <option value="cm">Centimetres</option><option value="mm">Millimetres</option>
+        </select>
       </div>
       <span class="tool-options-spacer"></span>
       <button type="button" class="toolbar-utility-button" id="toggleFullscreen" title="Enter full screen" aria-label="Enter full screen">
@@ -522,18 +530,80 @@
 
 <div class="modal-backdrop" id="canvasSizeModal" hidden>
   <section class="modal-card canvas-size-modal" role="dialog" aria-modal="true" aria-labelledby="canvasSizeTitle">
-    <header class="modal-header"><div><span class="eyebrow">ARTORA / IMAGE</span><h2 id="canvasSizeTitle">Canvas Size</h2><p>Change canvas boundaries without stretching your artwork.</p></div><button class="modal-close" type="button" data-close-modal="canvasSizeModal" aria-label="Close">×</button></header>
+    <header class="modal-header">
+      <div><span class="eyebrow">ARTORA / IMAGE</span><h2 id="canvasSizeTitle">Canvas Size</h2><p>Resize the canvas, set print resolution and choose where your artwork stays anchored.</p></div>
+      <button class="modal-close" type="button" data-close-modal="canvasSizeModal" aria-label="Close">×</button>
+    </header>
     <div class="canvas-size-body">
-      <div class="canvas-size-current"><span>Current canvas</span><strong id="canvasSizeCurrent">1200 × 800 px</strong></div>
-      <div class="canvas-size-mode" role="group" aria-label="Canvas size mode"><button type="button" class="selected" data-canvas-size-mode="absolute" aria-pressed="true">Absolute size</button><button type="button" data-canvas-size-mode="relative" aria-pressed="false">Add to canvas</button></div>
-      <div class="canvas-size-fields"><label class="field-label" for="canvasSizeWidth">Width <span>pixels</span><input id="canvasSizeWidth" type="number" min="1" max="6000" step="1" value="1200"></label><label class="field-label" for="canvasSizeHeight">Height <span>pixels</span><input id="canvasSizeHeight" type="number" min="1" max="6000" step="1" value="800"></label></div>
-      <label class="canvas-size-check"><input type="checkbox" id="canvasSizeKeepRatio"> Keep current aspect ratio</label>
+      <div class="canvas-size-summary">
+        <div class="canvas-size-current"><span>Current canvas</span><strong id="canvasSizeCurrent">1200 × 800 px</strong></div>
+        <div class="canvas-size-estimate"><span>Estimated new size · RGBA</span><strong id="canvasSizeEstimate">3.66 MB</strong></div>
+      </div>
+      <div class="canvas-size-mode" role="group" aria-label="Canvas resize mode">
+        <button type="button" class="selected" data-canvas-size-mode="absolute" aria-pressed="true">By absolute size</button>
+        <button type="button" data-canvas-size-mode="percentage" aria-pressed="false">By percentage</button>
+        <button type="button" data-canvas-size-mode="relative" aria-pressed="false">Add to canvas</button>
+      </div>
+      <div class="canvas-size-percentage-row" id="canvasSizePercentageRow" hidden>
+        <label class="field-label" for="canvasSizePercentage">Resize canvas by percentage
+          <span class="canvas-input-suffix"><input id="canvasSizePercentage" type="number" min="1" max="1000" step="1" value="100"><b>%</b></span>
+        </label>
+        <small>Both dimensions change together, keeping the current canvas proportions.</small>
+      </div>
+      <div class="canvas-size-section-heading"><strong>Pixel size</strong><span>DOCUMENT DIMENSIONS</span></div>
+      <div class="canvas-size-fields">
+        <label class="field-label" for="canvasSizeWidth">Width <span>pixels</span><input id="canvasSizeWidth" type="number" min="1" max="6000" step="1" value="1200"></label>
+        <label class="field-label" for="canvasSizeHeight">Height <span>pixels</span><input id="canvasSizeHeight" type="number" min="1" max="6000" step="1" value="800"></label>
+      </div>
+      <label class="canvas-size-check"><input type="checkbox" id="canvasSizeKeepRatio"> Maintain aspect ratio</label>
+      <section class="canvas-size-print-section" aria-label="Resolution and print size">
+        <div class="canvas-size-section-heading"><strong>Print size &amp; resolution</strong><span>PHYSICAL DIMENSIONS</span></div>
+        <div class="canvas-size-resolution-grid">
+          <label class="field-label" for="canvasSizeResolution">Resolution
+            <span class="canvas-input-suffix"><input id="canvasSizeResolution" type="number" min="1" max="12000" step="1" value="72"><select id="canvasResolutionUnit" aria-label="Resolution units"><option value="inch">pixels / inch</option><option value="cm">pixels / cm</option><option value="mm">pixels / mm</option></select></span>
+          </label>
+          <div class="canvas-size-print-fields">
+            <label class="field-label" for="canvasPrintWidth">Print width<input id="canvasPrintWidth" type="number" min="0.01" max="10000" step="0.01" value="16.67"></label>
+            <label class="field-label" for="canvasPrintHeight">Print height<input id="canvasPrintHeight" type="number" min="0.01" max="10000" step="0.01" value="11.11"></label>
+            <label class="field-label canvas-print-unit-label" for="canvasPrintUnit">Units<select id="canvasPrintUnit"><option value="inch">Inches</option><option value="cm">Centimetres</option><option value="mm">Millimetres</option></select></label>
+          </div>
+        </div>
+        <p class="canvas-size-print-note">Print dimensions are calculated from pixel dimensions and resolution. Changing print dimensions updates pixel size.</p>
+      </section>
       <div class="canvas-size-lower">
-        <div class="canvas-anchor-panel"><strong>Anchor</strong><p>Choose which point of your artwork stays in place.</p><div class="canvas-anchor-grid" id="canvasAnchorGrid" role="group" aria-label="Canvas resize anchor"><button type="button" data-canvas-anchor="top-left" class="selected" aria-pressed="true" title="top left"><i></i></button><button type="button" data-canvas-anchor="top-center" class="" aria-pressed="false" title="top center"><i></i></button><button type="button" data-canvas-anchor="top-right" class="" aria-pressed="false" title="top right"><i></i></button><button type="button" data-canvas-anchor="middle-left" class="" aria-pressed="false" title="middle left"><i></i></button><button type="button" data-canvas-anchor="center" class="" aria-pressed="false" title="center"><i></i></button><button type="button" data-canvas-anchor="middle-right" class="" aria-pressed="false" title="middle right"><i></i></button><button type="button" data-canvas-anchor="bottom-left" class="" aria-pressed="false" title="bottom left"><i></i></button><button type="button" data-canvas-anchor="bottom-center" class="" aria-pressed="false" title="bottom center"><i></i></button><button type="button" data-canvas-anchor="bottom-right" class="" aria-pressed="false" title="bottom right"><i></i></button></div><small id="canvasAnchorLabel">Top left anchor</small></div>
-        <div class="canvas-size-extension"><label class="field-label" for="canvasSizeFill">New canvas area<select id="canvasSizeFill"><option value="document">Extend background layer</option><option value="transparent">Transparent</option><option value="white">White</option><option value="primary">Primary colour</option></select></label><p>Existing layers remain separate and editable. Artwork is not scaled.</p></div>
+        <div class="canvas-anchor-panel">
+          <div class="canvas-anchor-heading"><strong>Anchor</strong><select id="canvasAnchorSelect" aria-label="Artwork anchor">
+            <option value="top-left">Top left</option><option value="top-center">Top centre</option><option value="top-right">Top right</option>
+            <option value="middle-left">Middle left</option><option value="center">Centre</option><option value="middle-right">Middle right</option>
+            <option value="bottom-left">Bottom left</option><option value="bottom-center">Bottom centre</option><option value="bottom-right">Bottom right</option>
+          </select></div>
+          <p>Choose which point of your artwork stays in place when the canvas changes.</p>
+          <div class="canvas-anchor-grid" id="canvasAnchorGrid" role="group" aria-label="Canvas resize anchor">
+            <button type="button" data-canvas-anchor="top-left" class="selected" aria-pressed="true" title="Top left"><i></i></button>
+            <button type="button" data-canvas-anchor="top-center" aria-pressed="false" title="Top centre"><i></i></button>
+            <button type="button" data-canvas-anchor="top-right" aria-pressed="false" title="Top right"><i></i></button>
+            <button type="button" data-canvas-anchor="middle-left" aria-pressed="false" title="Middle left"><i></i></button>
+            <button type="button" data-canvas-anchor="center" aria-pressed="false" title="Centre"><i></i></button>
+            <button type="button" data-canvas-anchor="middle-right" aria-pressed="false" title="Middle right"><i></i></button>
+            <button type="button" data-canvas-anchor="bottom-left" aria-pressed="false" title="Bottom left"><i></i></button>
+            <button type="button" data-canvas-anchor="bottom-center" aria-pressed="false" title="Bottom centre"><i></i></button>
+            <button type="button" data-canvas-anchor="bottom-right" aria-pressed="false" title="Bottom right"><i></i></button>
+          </div>
+          <small id="canvasAnchorLabel">Top left anchor</small>
+        </div>
+        <div class="canvas-size-extension">
+          <label class="field-label" for="canvasSizeFill">New canvas area<select id="canvasSizeFill">
+            <option value="document">Extend background layer</option><option value="transparent">Transparent</option>
+            <option value="white">White</option><option value="primary">Primary colour</option>
+          </select></label>
+          <p>Existing layers stay separate and editable. Artwork is not stretched when changing canvas boundaries.</p>
+        </div>
       </div>
     </div>
-    <footer class="modal-footer-actions"><button class="secondary-button" type="button" data-close-modal="canvasSizeModal">Cancel</button><button class="primary-button" type="button" id="applyCanvasSize">Apply canvas size</button></footer>
+    <footer class="modal-footer-actions">
+      <button class="secondary-button" type="button" data-close-modal="canvasSizeModal">Cancel</button>
+      <button class="primary-button" type="button" id="applyCanvasSize">Apply canvas size</button>
+    </footer>
   </section>
 </div>
 
@@ -548,6 +618,14 @@
     window.ArtoraAIError = message;
     window.dispatchEvent(new CustomEvent('artora-ai-error', { detail: { message: message } }));
   }, { once: true });
+})();
+</script>
+<script>
+(function(){
+ if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
+ window.addEventListener('load',function(){
+   navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});
+ });
 })();
 </script>
 <script id="artoraAiModule" type="module" src="artora-ai.js?v=20261212-diagnostic-02"></script>
