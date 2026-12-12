@@ -4349,6 +4349,12 @@ artoraImplementedCommands.add('lock-selected');
 artoraImplementedCommands.add('print-image');
 artoraImplementedCommands.add('canvas-focus');
 artoraImplementedCommands.add('full-screen');
+const artoraMenuCommandIdsClassic=Object.values(menuDefinitions).flat().map(row=>row[1]);
+window.ARTORA_COMMAND_AUDIT={
+  total:artoraMenuCommandIdsClassic.length,
+  checked:artoraMenuCommandIdsClassic.filter(command=>artoraImplementedCommands.has(command)).length,
+  incomplete:artoraMenuCommandIdsClassic.filter(command=>!artoraImplementedCommands.has(command))
+};
 
 syncToolOptions(activeTool);
 syncFullscreenButton();
