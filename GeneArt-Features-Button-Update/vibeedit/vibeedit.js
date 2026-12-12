@@ -269,16 +269,49 @@ async function replaceSelectedMedia(files){
  updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();toast('Media replaced without moving the timeline clip.');
 }
 
+function particlePreviewShape(shape,x,y,r,color,rotation){
+ const safeColor=txt(color);
+ const rotate=' transform="rotate('+rotation+' '+x+' '+y+')"';
+ const starPoints=Array.from({length:10},(_,i)=>{const angle=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.48:r*1.15;return (x+Math.cos(angle)*rr).toFixed(1)+','+(y+Math.sin(angle)*rr).toFixed(1);}).join(' ');
+ if(['confetti','pixel','coin'].includes(shape))return '<rect x="'+(x-r*.8)+'" y="'+(y-r*.55)+'" width="'+(r*1.6)+'" height="'+(r*1.1)+'" rx="'+(shape==='coin'?r*.5:1)+'" fill="'+safeColor+'"'+rotate+'/>';
+ if(shape==='star'||shape==='burst')return '<polygon points="'+starPoints+'" fill="'+safeColor+'"'+rotate+'/>';
+ if(shape==='bolt')return '<path d="M '+(x+r*.15)+' '+(y-r*1.25)+' L '+(x-r*.72)+' '+(y+r*.08)+' L '+x+' '+(y+r*.08)+' L '+(x-r*.18)+' '+(y+r*1.25)+' L '+(x+r*.8)+' '+(y-r*.12)+' L '+(x+r*.12)+' '+(y-r*.12)+' Z" fill="'+safeColor+'"'+rotate+'/>';
+ if(shape==='heart')return '<text x="'+x+'" y="'+(y+r*.55)+'" text-anchor="middle" font-size="'+(r*2.35)+'" fill="'+safeColor+'"'+rotate+'>♥</text>';
+ if(shape==='note')return '<text x="'+x+'" y="'+(y+r*.55)+'" text-anchor="middle" font-size="'+(r*2.2)+'" fill="'+safeColor+'"'+rotate+'>♫</text>';
+ if(shape==='snowflake'||shape==='cross'){
+  let lines='';for(let i=0;i<6;i++){const ang=i*Math.PI/3,dx=Math.cos(ang)*r*1.2,dy=Math.sin(ang)*r*1.2;lines+='<path d="M '+(x-dx)+' '+(y-dy)+' L '+(x+dx)+' '+(y+dy)+'" stroke="'+safeColor+'" stroke-width="1.8" stroke-linecap="round"/>';}
+  return '<g'+rotate+'>'+lines+'</g>';
+ }
+ if(shape==='leaf'||shape==='petal')return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(r*1.35)+'" ry="'+(r*.58)+'" fill="'+safeColor+'"'+rotate+'/>';
+ if(shape==='ring'||shape==='portal')return '<g'+rotate+'><circle cx="'+x+'" cy="'+y+'" r="'+(r*1.15)+'" fill="none" stroke="'+safeColor+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.38)+'" fill="'+safeColor+'"/></g>';
+ if(shape==='meteor')return '<g'+rotate+'><path d="M '+(x-r*3)+' '+(y-r*1.15)+' L '+x+' '+y+'" stroke="'+safeColor+'" stroke-width="2" stroke-linecap="round" opacity=".75"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.55)+'" fill="'+safeColor+'"/></g>';
+ if(shape==='triangle')return '<polygon points="'+x+','+(y-r*1.2)+' '+(x+r*1.1)+','+(y+r)+' '+(x-r*1.1)+','+(y+r)+'" fill="none" stroke="'+safeColor+'" stroke-width="2"'+rotate+'/>';
+ if(shape==='flash')return '<polygon points="'+starPoints+'" fill="'+safeColor+'" opacity=".9"'+rotate+'/>';
+ if(shape==='rain')return '<path d="M '+x+' '+(y-r*1.3)+' L '+(x-r*.45)+' '+(y+r*1.3)+'" stroke="'+safeColor+'" stroke-width="2" stroke-linecap="round"/>';
+ if(shape==='ribbon')return '<path d="M '+(x-r*1.7)+' '+y+' Q '+x+' '+(y-r*1.4)+' '+(x+r*1.7)+' '+(y+r*.55)+'" fill="none" stroke="'+safeColor+'" stroke-width="2.6" stroke-linecap="round"/>';
+ if(shape==='bubble')return '<circle cx="'+x+'" cy="'+y+'" r="'+(r*1.05)+'" fill="'+safeColor+'" fill-opacity=".12" stroke="'+safeColor+'" stroke-width="1.8"/><circle cx="'+(x-r*.3)+'" cy="'+(y-r*.35)+'" r="'+(r*.2)+'" fill="#fff" opacity=".8"/>';
+ if(shape==='smoke')return '<g fill="'+safeColor+'" opacity=".28"><circle cx="'+(x-r*.45)+'" cy="'+(y+r*.15)+'" r="'+(r*.9)+'"/><circle cx="'+(x+r*.35)+'" cy="'+(y-r*.25)+'" r="'+(r*1.2)+'"/><circle cx="'+(x+r*.8)+'" cy="'+(y+r*.3)+'" r="'+(r*.72)+'"/></g>';
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r*.85)+'" fill="'+safeColor+'"/>';
+}
+function particlePreviewSvg(item,index){
+ const bgId='pbg-'+String(item.key).replace(/[^a-z0-9]/gi,'');
+ const color=item.color||'#a88cff';
+ const positions=[[14,17],[39,12],[67,18],[96,13],[111,35],[82,49],[53,43],[24,48],[7,34],[103,57],[60,7],[43,57]];
+ const marks=positions.map((point,i)=>{
+  const x=point[0],y=point[1],radius=3.4+((i*7+index)%4)*.9;
+  const shape=particlePreviewShape(item.shape,x,y,radius,color,(i*31+index*17)%360);
+  return '<g class="particle-preview-sprite" style="animation-delay:-'+((i%5)*.24)+'s">'+shape+'</g>';
+ }).join('');
+ return '<svg viewBox="0 0 120 66" role="img" aria-label="'+txt(item.name)+' particle effect preview"><defs><linearGradient id="'+bgId+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121a2b"/><stop offset="1" stop-color="#282142"/></linearGradient></defs><rect x=".5" y=".5" width="119" height="65" rx="6" fill="url(#'+bgId+')" stroke="#71829a" stroke-opacity=".3"/><circle cx="60" cy="33" r="25" fill="'+txt(color)+'" opacity=".07"/>'+marks+'</svg>';
+}
 function renderParticleLibrary(category=state.particleCategory||'All'){
  const host=$('#particleLibrary');if(!host)return;
  const categories=['All',...new Set(PARTICLE_PRESETS.map(item=>item.category||'Creator'))];
  state.particleCategory=categories.includes(category)?category:'All';
  const items=state.particleCategory==='All'?PARTICLE_PRESETS:PARTICLE_PRESETS.filter(item=>item.category===state.particleCategory);
- const tabs=categories.map(name=>'<button type="button" class="particle-category-button '+(name===state.particleCategory?'active':'')+'" data-particle-category="'+name+'">'+name+'</button>').join('');
- const cards=items.map(item=>'<button type="button" class="particle-preset-card" data-particle-preset="'+item.key+'" title="Add '+item.name+' as an editable particle layer"><i style="--particle-color:'+item.color+'">✦</i><b>'+item.name+'</b><small>FREE</small></button>').join('');
- host.innerHTML='<div class="section-title"><strong>Particle system</strong><span>'+PARTICLE_PRESETS.length+' FREE FX</span></div>'+
- '<p>Add particles as an editable FX timeline layer. Adjust count, speed, size, colour, direction, wind, glow and blend in Properties.</p>'+
- '<nav class="particle-category-tabs">'+tabs+'</nav><div class="particle-preset-grid">'+cards+'</div>';
+ const tabs=categories.map(name=>'<button type="button" class="particle-category-button '+(name===state.particleCategory?'active':'')+'" data-particle-category="'+txt(name)+'">'+txt(name)+'</button>').join('');
+ const cards=items.map((item,index)=>'<button type="button" class="particle-preset-card" data-particle-preset="'+txt(item.key)+'" title="Add '+txt(item.name)+' as an editable particle layer" aria-label="Add '+txt(item.name)+' particle effect"><span class="particle-preview">'+particlePreviewSvg(item,index)+'</span><span class="particle-preset-copy"><b>'+txt(item.name)+'</b><small>'+txt(item.category||'Creator')+' · FREE</small></span></button>').join('');
+ host.innerHTML='<div class="particle-library-head"><div><span class="eyebrow">CREATOR FX LIBRARY</span><strong>Particle effects</strong><small>Preview each effect, choose one, then adjust it in Properties.</small></div><span class="particle-total">'+items.length+' / '+PARTICLE_PRESETS.length+'</span></div><nav class="particle-category-tabs" aria-label="Particle categories">'+tabs+'</nav><div class="particle-preset-grid">'+cards+'</div>';
 }
 function renderStickerLibrary(category=state.stickerCategory||'YouTube'){
  state.stickerCategory=STICKER_CATALOG[category]?category:'YouTube';
@@ -512,27 +545,31 @@ function snapTimelineTime(value,excludeId){
 function renderToolShelf(tab=state.toolTab){
  const host=$('#toolShelf');if(!host)return;
  const content={
-  media:'<div class="tool-shelf-head"><span class="eyebrow">MEDIA WORKSPACE</span><strong>Build your media library</strong><small>Import footage, images and graphics, then drag them to the track you need.</small></div><div class="tool-shelf-grid"><button type="button" class="tool-card" data-tool-action="import"><span>＋</span><strong>Import media</strong><small>Video · image · audio</small></button><button type="button" class="tool-card" data-tool-action="image"><span>▧</span><strong>Image overlay</strong><small>Add a logo or graphic</small></button><button type="button" class="tool-card" data-tool-action="colour"><span>◩</span><strong>Colour card</strong><small>Create a background clip</small></button><button type="button" class="tool-card" data-tool-action="template"><span>▦</span><strong>Templates</strong><small>Start with a layout</small></button></div>',
-  audio:'<div class="tool-shelf-head"><span class="eyebrow">AUDIO WORKSPACE</span><strong>Music, voice and sound</strong><small>Import audio files, then place them on A1. Select an audio clip to adjust volume, speed and fades.</small></div><div class="tool-shelf-grid"><button type="button" class="tool-card" data-tool-action="audio"><span>♫</span><strong>Import audio</strong><small>MP3 · WAV · M4A · OGG</small></button><button type="button" class="tool-card" data-tool-action="voice"><span>◉</span><strong>Voice / SFX</strong><small>Import a voiceover or effect</small></button></div><div class="tool-shelf-tip">Tip: Use clip volume in the Inspector and add fades for smoother audio entrances and exits.</div>',
-  text:'<div class="tool-shelf-head"><span class="eyebrow">TITLES & GRAPHICS</span><strong>Choose a text layout</strong><small>Each preset adds an editable text clip. Select it to change words, font, colour and position.</small></div><div class="tool-shelf-grid"><button type="button" class="tool-card" data-text-preset="title"><span>T</span><strong>Main title</strong><small>Large centred headline</small></button><button type="button" class="tool-card" data-text-preset="subtitle"><span>≡</span><strong>Subtitle</strong><small>Supporting message</small></button><button type="button" class="tool-card" data-text-preset="lower"><span>▰</span><strong>Lower third</strong><small>Name and role layout</small></button><button type="button" class="tool-card" data-text-preset="quote"><span>“</span><strong>Quote card</strong><small>Expressive statement</small></button><button type="button" class="tool-card" data-text-preset="chapter"><span>01</span><strong>Chapter title</strong><small>Section divider</small></button><button type="button" class="tool-card" data-text-preset="caption"><span>CC</span><strong>Caption line</strong><small>Short on-screen text</small></button></div>',
-  effects:'<div class="tool-shelf-head"><span class="eyebrow">LOOKS & COLOUR</span><strong>Apply a visual treatment</strong><small>Choose a look for the selected visual clip. Fine-tune brightness, contrast and saturation in the Inspector.</small></div><div class="tool-look-grid"><button type="button" data-look-preset="original"><i class="look-swatch look-original"></i><b>Original</b></button><button type="button" data-look-preset="cinematic"><i class="look-swatch look-cinematic"></i><b>Cinematic</b></button><button type="button" data-look-preset="monochrome"><i class="look-swatch look-mono"></i><b>B&amp;W</b></button><button type="button" data-look-preset="warm"><i class="look-swatch look-warm"></i><b>Warm</b></button><button type="button" data-look-preset="cool"><i class="look-swatch look-cool"></i><b>Cool</b></button><button type="button" data-look-preset="vintage"><i class="look-swatch look-vintage"></i><b>Vintage</b></button><button type="button" data-look-preset="dream"><i class="look-swatch look-dream"></i><b>Soft dream</b></button><button type="button" data-look-preset="vivid"><i class="look-swatch look-vivid"></i><b>Vivid</b></button><button type="button" data-look-preset="noir"><i class="look-swatch look-noir"></i><b>Noir</b></button></div><div class="tool-shelf-tip">Looks are non-destructive clip settings. Choose Original to remove the preset.</div>',
-  transitions:'<div class="tool-shelf-head"><span class="eyebrow">CLIP TRANSITIONS · FREE</span><strong>20 animations between your images</strong><small>Every pair of consecutive image/video clips has a + button on the timeline. Click it to add or change the transition.</small></div><div class="tool-transition-grid">'+[['crossfade','Crossfade','◐'],['dissolve','Dissolve','▧'],['wipe-left','Wipe left','◧'],['wipe-right','Wipe right','◨'],['wipe-up','Wipe up','⬆'],['wipe-down','Wipe down','⬇'],['zoom-in','Zoom in','⌕'],['zoom-out','Zoom out','⊙'],['slide-left','Slide left','←'],['slide-right','Slide right','→'],['slide-up','Slide up','↑'],['slide-down','Slide down','↓'],['spin','Spin','⟳'],['flip','Flip','▱'],['blur','Blur','◌'],['flash','Flash','✦'],['glitch','Glitch','⌁'],['circle','Circle reveal','◎'],['iris','Iris reveal','◉'],['diagonal','Diagonal wipe','⟋']].map(item=>'<button type="button" data-transition-preset="'+item[0]+'"><span>'+item[2]+'</span><b>'+item[1]+'</b><small>FREE</small></button>').join('')+'</div><div class="transition-target-status">'+(state.transitionTargetId?'Incoming clip selected · choose a transition above.':'Use the + marker between clips to choose its transition.')+'</div>'
+  media:'<div class="tool-shelf-head"><span class="eyebrow">MEDIA WORKSPACE</span><strong>Project media</strong><small>Import footage, images and graphics, then drag them onto the timeline.</small></div><div class="tool-shelf-grid"><button type="button" class="tool-card" data-tool-action="import"><span>＋</span><strong>Import media</strong><small>Video · image · audio</small></button><button type="button" class="tool-card" data-tool-action="image"><span>▧</span><strong>Image overlay</strong><small>Add a logo or graphic</small></button><button type="button" class="tool-card" data-tool-action="colour"><span>◩</span><strong>Colour card</strong><small>Create a background clip</small></button></div>',
+  audio:'<div class="tool-shelf-head"><span class="eyebrow">AUDIO WORKSPACE</span><strong>Audio tools</strong><small>Import sound, select an audio clip, then trim its source range or adjust fades in Properties.</small></div><div class="tool-shelf-grid"><button type="button" class="tool-card" data-tool-action="audio"><span>♫</span><strong>Import audio</strong><small>MP3 · WAV · M4A · OGG</small></button><button type="button" class="tool-card" data-tool-action="voice"><span>◉</span><strong>Voice / SFX</strong><small>Import voiceover or effect</small></button></div><div class="audio-left-actions"><button type="button" data-audio-dock="trim"><span>✂</span><b>Trim audio</b><small>Set source in and clip length</small></button><button type="button" data-audio-dock="crop"><span>◫</span><b>Crop audio</b><small>Keep only the selected range</small></button><button type="button" data-audio-dock="fade"><span>◒</span><b>Audio fades</b><small>Adjust fade in and fade out</small></button></div><div class="tool-shelf-tip">Select an audio clip to show its trim and fade controls in Properties.</div>',
+  text:'<div class="tool-shelf-head"><span class="eyebrow">TITLES & GRAPHICS</span><strong>Text presets</strong><small>Choose a layout to add an editable text clip. Select it to adjust all typography and animation settings.</small></div><div class="tool-shelf-grid"><button type="button" class="tool-card" data-text-preset="title"><span>T</span><strong>Main title</strong><small>Large centred headline</small></button><button type="button" class="tool-card" data-text-preset="subtitle"><span>≡</span><strong>Subtitle</strong><small>Supporting message</small></button><button type="button" class="tool-card" data-text-preset="lower"><span>▰</span><strong>Lower third</strong><small>Name and role layout</small></button><button type="button" class="tool-card" data-text-preset="quote"><span>“</span><strong>Quote card</strong><small>Expressive statement</small></button><button type="button" class="tool-card" data-text-preset="chapter"><span>01</span><strong>Chapter title</strong><small>Section divider</small></button><button type="button" class="tool-card" data-text-preset="caption"><span>CC</span><strong>Caption line</strong><small>Short on-screen text</small></button></div>',
+  effects:'<div class="tool-shelf-head"><span class="eyebrow">FILTERS & LOOKS</span><strong>Visual effects</strong><small>Choose a filter FT01–FT69 or apply a colour look. Adjust intensity in Properties.</small></div><div class="tool-look-grid"><button type="button" data-look-preset="original"><i class="look-swatch look-original"></i><b>Original</b></button><button type="button" data-look-preset="cinematic"><i class="look-swatch look-cinematic"></i><b>Cinematic</b></button><button type="button" data-look-preset="monochrome"><i class="look-swatch look-mono"></i><b>B&amp;W</b></button><button type="button" data-look-preset="warm"><i class="look-swatch look-warm"></i><b>Warm</b></button><button type="button" data-look-preset="cool"><i class="look-swatch look-cool"></i><b>Cool</b></button><button type="button" data-look-preset="vintage"><i class="look-swatch look-vintage"></i><b>Vintage</b></button><button type="button" data-look-preset="dream"><i class="look-swatch look-dream"></i><b>Soft dream</b></button><button type="button" data-look-preset="vivid"><i class="look-swatch look-vivid"></i><b>Vivid</b></button><button type="button" data-look-preset="noir"><i class="look-swatch look-noir"></i><b>Noir</b></button></div>',
+  particles:'<div class="particle-library" id="particleLibrary"></div>',
+  adjust:'<div class="tool-shelf-head"><span class="eyebrow">IMAGE & VIDEO CONTROLS</span><strong>Adjust selected clip</strong><small>Choose a video or image on the timeline, then tune each value. Changes update the preview immediately.</small></div><div class="left-adjust-grid"><label>Exposure <output>0</output><input type="range" min="-3" max="3" step=".05" value="0" data-bottom-adjust="exposure"></label><label>Contrast <output>100</output><input type="range" min="0" max="200" step="1" value="100" data-bottom-adjust="contrast"></label><label>Saturation <output>100</output><input type="range" min="0" max="200" step="1" value="100" data-bottom-adjust="saturation"></label><label>Warmth <output>0</output><input type="range" min="-100" max="100" step="1" value="0" data-bottom-adjust="warmth"></label><label>Fade <output>0</output><input type="range" min="0" max="100" step="1" value="0" data-bottom-adjust="fade"></label><label>Vignette <output>0</output><input type="range" min="0" max="100" step="1" value="0" data-bottom-adjust="vignette"></label><label>Shadows <output>0</output><input type="range" min="-100" max="100" step="1" value="0" data-bottom-adjust="shadows"></label><label>Highlights <output>0</output><input type="range" min="-100" max="100" step="1" value="0" data-bottom-adjust="highlights"></label></div><button type="button" class="tool-shelf-reset" data-reset-adjust>Reset adjustments</button>',
+  transitions:'<div class="tool-shelf-head"><span class="eyebrow">CLIP TRANSITIONS · FREE</span><strong>20 animations between your images</strong><small>Use the + marker between two image or video clips on the timeline to choose or change the transition.</small></div><div class="tool-transition-grid">'+[['crossfade','Crossfade','◐'],['dissolve','Dissolve','▧'],['wipe-left','Wipe left','◧'],['wipe-right','Wipe right','◨'],['wipe-up','Wipe up','⬆'],['wipe-down','Wipe down','⬇'],['zoom-in','Zoom in','⌕'],['zoom-out','Zoom out','⊙'],['slide-left','Slide left','←'],['slide-right','Slide right','→'],['slide-up','Slide up','↑'],['slide-down','Slide down','↓'],['spin','Spin','⟳'],['flip','Flip','▱'],['blur','Blur','◌'],['flash','Flash','✦'],['glitch','Glitch','⌁'],['circle','Circle reveal','◎'],['iris','Iris reveal','◉'],['diagonal','Diagonal wipe','⟋']].map(item=>'<button type="button" data-transition-preset="'+item[0]+'"><span>'+item[2]+'</span><b>'+item[1]+'</b><small>FREE</small></button>').join('')+'</div><div class="transition-target-status">'+(state.transitionTargetId?'Incoming clip selected · choose a transition above.':'Use the + marker between clips to choose its transition.')+'</div>',
+  stickers:'<div class="tool-shelf-head"><span class="eyebrow">CREATOR GRAPHICS</span><strong>Sticker library</strong><small>YouTube, creator, gaming, social and emoji stickers. Import your own artwork too.</small></div>'
  };
+ if(tab==='stickers'){renderStickerLibrary();return;}
  host.innerHTML=content[tab]||content.media;
  if(tab==='effects'){
-  const cards=Array.from({length:69},(_,i)=>{const n=i+1,h=(n*37)%360;return '<button type="button" class="filter-preset-card" data-filter-preset="'+n+'" title="Apply filter FT'+String(n).padStart(2,'0')+'"><i style="--filter-hue:'+h+'deg"></i><b>FT'+String(n).padStart(2,'0')+'</b></button>';}).join('');
+  const cards=Array.from({length:69},(_,i)=>{const n=i+1,h=(n*37)%360;return '<button type="button" class="filter-preset-card" data-filter-preset="'+n+'" title="Apply filter FT'+String(n).padStart(2,'0')+'"><i class="filter-thumb-live filter-thumb-live-'+n+'" style="--filter-hue:'+h+'deg"></i><b>FT'+String(n).padStart(2,'0')+'</b></button>';}).join('');
   host.insertAdjacentHTML('beforeend','<div class="filter-browser"><div class="section-title"><strong>Filter library</strong><span>69 PRESETS</span></div><div class="filter-preset-grid">'+cards+'</div></div>');
-  host.insertAdjacentHTML('beforeend','<div class="particle-library" id="particleLibrary"></div>');
-  renderParticleLibrary();
  }
+ if(tab==='particles')renderParticleLibrary();
+ if(tab==='adjust'){syncBottomAdjustControls();const clip=selectedClip();if(!clip||!isVisual(assetById(clip.assetId)))$('#toolShelf').insertAdjacentHTML('beforeend','<div class="tool-shelf-tip" id="adjustClipHint">Select a video or image clip on the timeline to enable these controls.</div>');}
  if(tab==='text')host.insertAdjacentHTML('beforeend','<div class="tool-shelf-tip">Advanced typography controls are available in Properties after selecting a title.</div>');
 }
 function setRailActive(key){
  $$('[data-rail-tool]').forEach(button=>{const active=button.dataset.railTool===key;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
 }
 function setToolTab(tab){
- if(!['media','audio','text','effects','transitions'].includes(tab))tab='media';
- state.toolTab=tab;const panel=$('#mediaPanel');if(panel)panel.dataset.tool=tab;setRailActive(({media:'media',audio:'audio',text:'text',effects:'filter',transitions:'transitions'})[tab]||'media');
+ if(!['media','audio','text','effects','transitions','particles','adjust','stickers'].includes(tab))tab='media';
+ state.toolTab=tab;const panel=$('#mediaPanel');if(panel)panel.dataset.tool=tab;setRailActive(({media:'media',audio:'audio',text:'text',effects:'filter',transitions:'transitions',particles:'particles',adjust:'adjust',stickers:'stickers'})[tab]||'media');
  $$('.tool-tab').forEach(button=>{const active=button.dataset.toolTab===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
  const libraryMode=tab==='media'||tab==='audio';
  $('#uploadCard').hidden=!libraryMode;$('#libraryHeading').hidden=!libraryMode;$('#mediaList').hidden=!libraryMode;$('#mediaPanelNote').hidden=!libraryMode;$('#mediaLibraryTools').hidden=!libraryMode;
@@ -547,7 +584,8 @@ function setToolTab(tab){
  }
  filterMediaItems();
  renderToolShelf(tab);
- const workspace={media:'edit',effects:'color',audio:'audio',text:'titles',transitions:'transitions'}[tab]||'edit';
+ const titles={media:['PROJECT','Media'],audio:['AUDIO','Audio tools'],text:['TITLES','Text & typography'],effects:['FILTERS','Filters & looks'],transitions:['TRANSITIONS','Transitions'],particles:['PARTICLE FX','Particle library'],adjust:['ADJUST','Adjustments'],stickers:['CREATOR FX','Stickers']};const title=titles[tab]||titles.media;if($('#mediaPanelEyebrow'))$('#mediaPanelEyebrow').textContent=title[0];if($('#mediaPanelTitle'))$('#mediaPanelTitle').textContent=title[1];
+ const workspace={media:'edit',effects:'color',audio:'audio',text:'titles',transitions:'transitions',particles:'color',adjust:'color',stickers:'titles'}[tab]||'edit';
  $$('[data-workspace-tab]').forEach(button=>{
   const active=button.dataset.workspaceTab===workspace;
   button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
@@ -1468,15 +1506,15 @@ function wireStudioEnhancements(){
   setRailActive(tool);
   if(tool==='media')setToolTab('media');
   else if(tool==='templates')$('#openTemplateBrowserButton').click();
-  else if(tool==='text'){setToolTab('text');addTextClip();}
-  else if(tool==='elements')$('#imageInput').click();
-  else if(tool==='stickers'){setToolTab('text');renderStickerLibrary();}
-  else if(tool==='particles'){setToolTab('effects');toast('Choose a free particle preset in the Effects library.');}
+  else if(tool==='text')setToolTab('text');
+  else if(tool==='elements')setToolTab('media');
+  else if(tool==='stickers')setToolTab('stickers');
+  else if(tool==='particles')setToolTab('particles');
   else if(tool==='filter')setToolTab('effects');
   else if(tool==='audio')setToolTab('audio');
   else if(tool==='transitions')setToolTab('transitions');
   else if(tool==='effects')setToolTab('effects');
-  else if(tool==='adjust')setWorkspaceTab('color');
+  else if(tool==='adjust')setToolTab('adjust');
   else if(tool==='export')$('#exportButton').click();
  });
  $('#toolTabs').addEventListener('click',event=>{const button=event.target.closest('[data-tool-tab]');if(button)setToolTab(button.dataset.toolTab);});
@@ -1506,7 +1544,7 @@ function wireStudioEnhancements(){
  $('#mediaSearch')?.addEventListener('input',filterMediaItems);
  $('#mediaSort')?.addEventListener('change',sortMediaItems);
  $('#toolShelf').addEventListener('click',event=>{
-  const action=event.target.closest('[data-tool-action]'),textPreset=event.target.closest('[data-text-preset]'),look=event.target.closest('[data-look-preset]'),transition=event.target.closest('[data-transition-preset]'),filter=event.target.closest('[data-filter-preset]'),sticker=event.target.closest('[data-sticker]'),particle=event.target.closest('[data-particle-preset]'),category=event.target.closest('[data-sticker-category]'),particleCategory=event.target.closest('[data-particle-category]'),importStickers=event.target.closest('[data-import-stickers]');
+  const action=event.target.closest('[data-tool-action]'),textPreset=event.target.closest('[data-text-preset]'),look=event.target.closest('[data-look-preset]'),transition=event.target.closest('[data-transition-preset]'),filter=event.target.closest('[data-filter-preset]'),sticker=event.target.closest('[data-sticker]'),particle=event.target.closest('[data-particle-preset]'),category=event.target.closest('[data-sticker-category]'),particleCategory=event.target.closest('[data-particle-category]'),importStickers=event.target.closest('[data-import-stickers]'),audioAction=event.target.closest('[data-audio-dock]'),resetAdjust=event.target.closest('[data-reset-adjust]');
   if(action){
    const type=action.dataset.toolAction;
    if(type==='import'){$('#mediaInput').accept='video/*,image/*,audio/*';$('#mediaInput').click();}
@@ -1516,10 +1554,22 @@ function wireStudioEnhancements(){
    if(type==='template')$('#openTemplateBrowserButton').click();
   }
   if(textPreset)addTextPreset(textPreset.dataset.textPreset);
+  if(audioAction){let clip=selectedClip();if(!clip||!(clip.track==='audio'||assetById(clip.assetId)?.type==='audio'))clip=[...state.clips].reverse().find(item=>item.track==='audio');if(clip){state.inspectorTab='audio';selectClip(clip.id);renderInspector();toast(audioAction.dataset.audioDock==='fade'?'Adjust Fade in and Fade out in Properties.':'Use Source in and Clip duration in Properties to set the audio range.');}else{setToolTab('audio');toast('Import or select an audio clip first.');}}
+  if(resetAdjust){const clip=selectedClip();if(clip&&isVisual(assetById(clip.assetId))){Object.assign(clip,{exposure:0,contrast:100,saturation:100,warmth:0,fade:0,vignette:0,shadows:0,highlights:0});renderToolShelf('adjust');drawFrame(state.playhead);scheduleSave();toast('Clip adjustments reset.');}else toast('Select a video or image clip first.');}
   if(look)applyLookPreset(look.dataset.lookPreset);
   if(transition)applyTransitionPreset(transition.dataset.transitionPreset);if(filter)applyFilterPreset(Number(filter.dataset.filterPreset));if(sticker)addStickerClip(sticker.dataset.sticker);if(particle)addParticleEffect(particle.dataset.particlePreset);if(category)renderStickerLibrary(category.dataset.stickerCategory);if(particleCategory)renderParticleLibrary(particleCategory.dataset.particleCategory);if(importStickers)$('#stickerInput').click();
  });
  $('#toolShelf').addEventListener('change',event=>{if(event.target.id==='stickerInput'){importStickerFiles(event.target.files);event.target.value='';}});
+ $('#toolShelf').addEventListener('input',event=>{
+  const input=event.target.closest('[data-bottom-adjust]');if(!input)return;
+  let clip=selectedClip();
+  if(!clip||!isVisual(assetById(clip.assetId)))clip=[...activeClips(state.playhead)].reverse().find(item=>isVisual(assetById(item.assetId)));
+  if(!clip){const hint=$('#adjustClipHint');if(hint)hint.textContent='Select a video or image clip on the timeline to enable these controls.';return;}
+  state.selectedId=clip.id;
+  const key=input.dataset.bottomAdjust;clip[key]=Number(input.value);
+  const output=input.parentElement?.querySelector('output');if(output)output.textContent=input.value;
+  drawFrame(state.playhead);scheduleSave();
+ });
  setToolTab('media');
  let savedTheme='dark';try{savedTheme=localStorage.getItem('vibeedit-theme')||'dark';}catch(_){}
  setTheme(savedTheme);
