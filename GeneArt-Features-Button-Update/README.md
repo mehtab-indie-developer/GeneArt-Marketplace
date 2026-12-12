@@ -127,6 +127,10 @@ The repository keeps the deployable website inside `GeneArt-Features-Button-Upda
 - GTV's current stage is the main home-page shell, styled in white and gold with a YouTube-inspired layout.
 - The GTV feature tile reuses the existing GTV logo and opens `gtv/index.html`.
 - The top bar contains the GTV brand, search field and a single **Submit video** button.
-- A collapsible left navigation shows Home, Shorts, Create (+), Subscriptions and My profile. These are visual navigation placeholders; their behaviours will be implemented after the product requirements are supplied.
+- A collapsible left navigation shows Home, Shorts, Create (+), Subscriptions, My profile and Create account.
+- Creator registration collects a creator name, email, optional bio and up to four social profile URLs. Profile pages show clickable social icons rather than URL text.
+- Each registration receives a random G-Code. My profile asks for that code and loads the matching profile from the common profile object.
+- Creator records are keyed by G-Code and follow the schema in gtv/data/creators.json.
+- Current registration data is saved in the visitor's browser local storage. It is not yet a shared multi-device database and is not automatically written into Git. Clearing browser storage can remove saved records; a server-side database/API is required before launch. These are visual navigation placeholders; their behaviours will be implemented after the product requirements are supplied.
 - The home feed and GeneArt feature preview intentionally contain no sample videos, thumbnails or placeholder video cards.
 - The Submit video control currently displays a "coming in the next stage" notice. The actual submission form, data storage, creator profiles, moderation and public video feed are future work.
