@@ -77,20 +77,31 @@ const BASE = 'http://127.0.0.1:8787';
     const retiredToolLabel = String.fromCharCode(65, 110, 105, 109, 97, 116, 111);
     assert(!featureCopy.toLowerCase().includes(retiredToolLabel.toLowerCase()), 'A retired tool label is still visible in GeneArt features');
     await launch.click();
-    await page.waitForURL(url => /\/artora\/(?:index\.html)?\/?$/.test(url.pathname), { timeout: 15000 });
-
-    await page.waitForURL(url => url.pathname.endsWith('/artora/welcome') || url.pathname.endsWith('/artora/welcome.html'), { timeout: 15000 });
-    await page.locator('.welcome-hero h1').waitFor({ state: 'visible' });
-    const showcaseImage = await page.locator('.showcase-artwork img').evaluate(async img => {
+    await page.waitForURL(url => url.pathname.endsWith('/artora/welcome.html') || url.pathname.endsWith('/artora/welcome'),
+      { timeout: 15000 });
+    await page.locator('#artoraSplash').waitFor({ state: 'visible' });
+    assert.match(await page.locator('.splash-message h1').innerText(), /Loading Artora/i,
+      'Artora did not open with a loading splash screen');
+    assert.equal(await page.locator('#loadingCountdown').innerText(), '10',
+      'The startup splash did not begin with a ten-second countdown');
+    const splashLogo = await page.locator('.splash-logo').evaluate(async img => {
       await img.decode();
       return { width: img.naturalWidth, height: img.naturalHeight };
     });
-    assert.equal(showcaseImage.width, 448, 'The Artora showcase painting did not load at the expected image size');
-    assert(showcaseImage.height >= 290, 'The Artora showcase painting has an invalid height');
-    const welcomeCopy = await page.locator('.welcome-hero').innerText();
-    assert(welcomeCopy.includes('Paint it. Shape it.'), 'The welcome page does not explain the creative purpose of Artora');
-    await page.locator('.welcome-hero .primary-launch').click();
-    await page.waitForURL(url => (url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html')) && url.searchParams.get('launch') === '1', { timeout: 15000 });
+    assert(splashLogo.width > 100 && splashLogo.height > 100, 'The Artora logo did not load on the startup splash');
+    const showcaseImage = await page.locator('#splashArtwork').evaluate(async img => {
+      await img.decode();
+      return { width: img.naturalWidth, height: img.naturalHeight };
+    });
+    assert.equal(showcaseImage.width, 448, 'The Artora splash painting did not load at the expected image size');
+    assert(showcaseImage.height >= 290, 'The Artora splash painting has an invalid height');
+    const splashStartedAt = Date.now();
+    await page.waitForURL(url =>
+      (url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html')) &&
+      url.searchParams.get('launch') === '1', { timeout: 15000 });
+    const splashDuration = Date.now() - splashStartedAt;
+    assert(splashDuration >= 8500 && splashDuration <= 14500,
+      'Artora did not automatically open after approximately 10 seconds: ' + splashDuration + 'ms');
     await page.locator('#startScreen').waitFor({ state: 'hidden' });
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
@@ -112,6 +123,9 @@ const BASE = 'http://127.0.0.1:8787';
     assert(workspaceLayout.gridColumns.includes('39px'), 'Artora tools are not arranged in two compact icon columns');
     assert(workspaceLayout.colorWheelInsideTools, 'Colours panel is not docked below the tool palette');
     assert(workspaceLayout.historyVisible && workspaceLayout.layersVisible, 'History and Layers must be visible together in the right dock');
+    const viewportTone = await page.locator('#canvasStage').evaluate(el => getComputedStyle(el).backgroundColor);
+    assert(!/^(rgb\(\s*[0-8]?\d\s*,\s*[0-8]?\d\s*,\s*[0-8]?\d\s*\))$/.test(viewportTone),
+      'The central canvas viewport is still using a dark background: ' + viewportTone);
 
     await page.locator('.tool-button[data-tool="brush"]').click();
     await page.locator('#brushPreset').selectOption('soft');
