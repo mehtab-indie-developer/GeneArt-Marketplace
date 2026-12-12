@@ -71,8 +71,16 @@ const BASE = 'http://127.0.0.1:8787';
     assert(artoraLogoSize.width >= 100 && artoraLogoSize.height >= 100 &&
       Math.abs(artoraLogoSize.width - artoraLogoSize.height) <= 2,
       'The redesigned Artora square logo did not load in the feature popup: ' + JSON.stringify(artoraLogoSize));
+    const sourceDownload = page.locator('#modalContent [data-download-artora]');
+    await sourceDownload.waitFor({ state: 'visible' });
+    const sourceHref = await sourceDownload.getAttribute('href');
+    assert(sourceHref && sourceHref.endsWith('/archive/refs/heads/artora-source-download.zip'),
+      'Artora source download does not point to its packaged source branch');
+    assert.equal(await sourceDownload.getAttribute('download'), 'Artora-Source-Package.zip',
+      'Artora source download is missing its package filename');
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible' });
+    assert.match(await launch.innerText(), /Open Editor/i, 'Artora launch button is not clearly labelled Open Editor');
     const featureCopy = await page.locator('#modalContent').innerText();
     const retiredToolLabel = String.fromCharCode(65, 110, 105, 109, 97, 116, 111);
     assert(!featureCopy.toLowerCase().includes(retiredToolLabel.toLowerCase()), 'A retired tool label is still visible in GeneArt features');
@@ -101,13 +109,16 @@ const BASE = 'http://127.0.0.1:8787';
     });
     assert.equal(showcaseImage.width, 448, 'The Artora splash painting did not load at the expected image size');
     assert(showcaseImage.height >= 290, 'The Artora splash painting has an invalid height');
+    const directLaunch = page.locator('#openEditorNow');
+    await directLaunch.waitFor({ state: 'visible' });
     const splashStartedAt = Date.now();
+    await directLaunch.click();
     await page.waitForURL(url =>
       url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html'),
-      { timeout: 15000 });
+      { timeout: 5000 });
     const splashDuration = Date.now() - splashStartedAt;
-    assert(splashDuration >= 8500 && splashDuration <= 14500,
-      'Artora did not automatically open after approximately 10 seconds: ' + splashDuration + 'ms');
+    assert(splashDuration < 3000,
+      'Open editor now did not bypass the startup countdown: ' + splashDuration + 'ms');
     await page.locator('#startScreen').waitFor({ state: 'hidden' });
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
@@ -202,6 +213,34 @@ const BASE = 'http://127.0.0.1:8787';
       return Array.from(p);
     });
     assert.deepEqual(redone, painted, 'Redo did not restore the painted pixel');
+
+    // Test each real export encoder and the complete project backup/reopen path.
+    for (const option of [
+      { format: 'image/png', extension: '.png' },
+      { format: 'image/jpeg', extension: '.jpg' },
+      { format: 'image/webp', extension: '.webp' }
+    ]) {
+      await page.locator('#exportFormat').selectOption(option.format);
+      const exportPromise = page.waitForEvent('download');
+      await page.locator('#exportPng').click();
+      const exported = await exportPromise;
+      assert(exported.suggestedFilename().endsWith(option.extension),
+        'Artora failed to download ' + option.format + ' export: ' + exported.suggestedFilename());
+    }
+
+    const projectDownloadPromise = page.waitForEvent('download');
+    await page.locator('#saveProject').click();
+    const projectBackup = await projectDownloadPromise;
+    assert(projectBackup.suggestedFilename().endsWith('.artora.json'),
+      'Save Project did not download an Artora project backup');
+    const projectBackupPath = await projectBackup.path();
+    assert(projectBackupPath, 'The Artora project backup file was not created');
+    const projectChooserPromise = page.waitForEvent('filechooser');
+    await page.locator('#openProject').click();
+    const projectChooser = await projectChooserPromise;
+    await projectChooser.setFiles(projectBackupPath);
+    await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Artora project opened.'),
+      { timeout: 10000 });
 
     await page.locator('#templatesAction').click();
     await page.locator('#templatesModal:not([hidden])').waitFor({ state: 'visible' });
