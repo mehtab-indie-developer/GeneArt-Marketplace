@@ -672,6 +672,7 @@ async function runReferenceScan(){
  reference.updateMatrixWorld(true);
  const box=new THREE.Box3().setFromObject(reference),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
  const height=Math.max(size.y,.001),top=box.max.y+height*.025,bottom=box.min.y-height*.025;
+ const scanTheme=document.documentElement.dataset.theme||'dark',scanPalettes={dark:{low:new THREE.Color('#1b70d2'),high:new THREE.Color('#1ce0c5'),highlight:new THREE.Color('#e0ffff'),accent:0x62f3e5,secondary:0x428edb,plane:new THREE.Color('#48eadf'),bright:0x9dffff},light:{low:new THREE.Color('#1475bb'),high:new THREE.Color('#00aa9a'),highlight:new THREE.Color('#f0ffff'),accent:0x087fbd,secondary:0x00a79d,plane:new THREE.Color('#26a8bd'),bright:0x73d9e8},skyblue:{low:new THREE.Color('#2476ff'),high:new THREE.Color('#35caff'),highlight:new THREE.Color('#e2f8ff'),accent:0x70e1ff,secondary:0x3aa9ff,plane:new THREE.Color('#37baff'),bright:0x9be8ff},yellow:{low:new THREE.Color('#d88b22'),high:new THREE.Color('#ffcf42'),highlight:new THREE.Color('#fff5c8'),accent:0xffe16a,secondary:0xffad3d,plane:new THREE.Color('#ffc94f'),bright:0xfff1a4}},scanPalette=scanPalettes[scanTheme]||scanPalettes.dark;
  const band=Math.max(height*.065,.035),records=[];let totalTriangles=0,totalVertices=0;
  reference.traverse(mesh=>{
   if(!mesh.isMesh||!mesh.geometry?.attributes?.position)return;
