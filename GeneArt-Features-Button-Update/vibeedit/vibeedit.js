@@ -598,6 +598,15 @@ function renderInspector(){
  }));
  updatePreviewSelection();
 }
+function commonClipFields(c){
+ return '<section class="inspector-section"><div class="section-title"><strong>Timing & trim</strong><span>CLIP</span></div>'+
+ '<div class="field-grid"><label class="field-label">Timeline start (s)<input data-prop="start" type="number" min="0" step=".05" value="'+Number(c.start||0).toFixed(2)+'"></label>'+
+ '<label class="field-label">Clip duration (s)<input data-prop="duration" type="number" min=".05" step=".05" value="'+Number(c.duration||1).toFixed(2)+'"></label>'+
+ '<label class="field-label">Source in (s)<input data-prop="inPoint" type="number" min="0" step=".05" value="'+Number(c.inPoint||0).toFixed(2)+'"></label>'+
+ '<label class="field-label">Speed<input data-prop="speed" type="number" min=".25" max="3" step=".05" value="'+Number(c.speed||1).toFixed(2)+'"></label></div>'+
+ '<div class="field-grid"><label class="field-label">Fade in (s)<input data-prop="fadeIn" type="number" min="0" step=".05" value="'+Number(c.fadeIn||0).toFixed(2)+'"></label>'+
+ '<label class="field-label">Fade out (s)<input data-prop="fadeOut" type="number" min="0" step=".05" value="'+Number(c.fadeOut||0).toFixed(2)+'"></label></div></section>';
+}
 function refreshBackgroundOptions(){
  const select=$('#backgroundAsset');if(!select)return;
  const current=state.backgroundAssetId;select.innerHTML='<option value="">Choose imported photo/video</option>'+state.assets.filter(isVisual).map(a=>'<option value="'+a.id+'">'+txt(a.name)+'</option>').join('');
