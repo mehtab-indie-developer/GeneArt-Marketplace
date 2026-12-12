@@ -8973,3 +8973,44 @@ body.ga-preview-open{overflow:hidden}
   .ga-animation-reference-card,.ga-animation-reference-back-button{transition:none!important}
   .ga-animation-reference-card:hover,.ga-animation-reference-back-button:hover{transform:none}
 }
+
+
+/* Animation preview is image-only: no embedded video or 3D rig viewport. */
+.ga-animation-preview-heading>span{color:#466653}
+.ga-animation-image-stage{
+  position:relative;width:100%;height:clamp(340px,48vh,680px);min-height:clamp(340px,48vh,680px);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  border-radius:12px;background:#edf6ef
+}
+.ga-animation-image-stage>img{
+  display:block;width:100%;height:100%;min-height:0;max-height:100%;
+  object-fit:contain;object-position:center;background:#edf6ef
+}
+.ga-animation-image-counter{position:absolute;right:12px;bottom:12px;z-index:2}
+.ga-animation-empty-preview{
+  width:100%;min-height:340px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:9px;padding:25px;
+  box-sizing:border-box;color:#2e8050;background:#edf6ef;text-align:center
+}
+.ga-animation-empty-preview>span{font-size:30px}
+.ga-animation-empty-preview strong{font-size:10px;font-weight:950;letter-spacing:.14em}
+.ga-animation-empty-preview small{max-width:340px;color:#718a78;font-size:10px;line-height:1.6}
+.ga-animation-thumbnails{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(100px,1fr);
+  gap:9px;overflow-x:auto;padding-top:11px;scrollbar-width:none
+}
+.ga-animation-thumbnails::-webkit-scrollbar{display:none;width:0;height:0}
+.ga-animation-thumbnails button{
+  position:relative;min-width:0;padding:0;overflow:hidden;
+  border:2px solid transparent;border-radius:9px;background:#f1f8f3;opacity:.72;cursor:pointer
+}
+.ga-animation-thumbnails button.is-active{border-color:#31a764;opacity:1}
+.ga-animation-thumbnails img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ga-animation-thumbnails button span{
+  position:absolute;right:5px;bottom:4px;padding:3px 5px;border-radius:4px;
+  background:rgba(255,255,255,.9);color:#246c40;font-size:8px;font-weight:800
+}
+@media(max-width:650px){
+  .ga-animation-image-stage{height:clamp(230px,42vh,390px);min-height:clamp(230px,42vh,390px)}
+  .ga-animation-empty-preview{min-height:230px}
+}
