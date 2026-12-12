@@ -124,7 +124,10 @@ const BASE = 'http://127.0.0.1:8787';
       display: getComputedStyle(el).display,
       search: location.search,
       sessionFlag: (() => { try { return sessionStorage.getItem('artoraLaunchAfterSplash'); } catch (_) { return 'unavailable'; } })(),
-      localFlag: (() => { try { return localStorage.getItem('artoraLaunchAfterSplash'); } catch (_) { return 'unavailable'; } })()
+      localFlag: (() => { try { return localStorage.getItem('artoraLaunchAfterSplash'); } catch (_) { return 'unavailable'; } })(),
+      commandAuditReady: !!window.ARTORA_COMMAND_AUDIT,
+      runtimeErrors: errors.slice(0, 12),
+      failedRequests: failedRequests.slice(0, 12)
     }));
     assert(startScreenState.hidden, 'Open Editor did not enter the canvas workspace: ' + JSON.stringify(startScreenState));
     const canvas = page.locator('#artboard');
