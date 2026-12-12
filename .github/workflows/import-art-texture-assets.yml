@@ -192,12 +192,23 @@ jobs:
             let app = fs.readFileSync(appPath, 'utf8');
             const artAnchor = "  {\n    id: 'motion-curves',";
             if (!app.includes(artAnchor)) throw new Error('Could not locate Art catalogue insertion point');
-            const newArt = art.filter(item => !app.includes("id: '" + item.id + "'") && !app.includes('id: "' + item.id + '"'));
+            const newArt = art.filter(item => !app.includes("id: '" + item.id + "'") && !app.includes('id: "' + item.id + '"') && !app.includes('"id": "' + item.id + '"'));
             if (newArt.length) app = app.replace(artAnchor, newArt.map(artEntry).join('\n') + '\n' + artAnchor);
             const textureAnchor = "  {id:'clean-asphalt'";
             if (!app.includes(textureAnchor)) throw new Error('Could not locate texture catalogue insertion point');
-            const newTextures = textures.filter(item => !app.includes("id:'polyhaven-" + item.slug + "'") && !app.includes('id: "polyhaven-' + item.slug + '"'));
+            const newTextures = textures.filter(item => !app.includes("id:'polyhaven-" + item.slug + "'") && !app.includes('id: "polyhaven-' + item.slug + '"') && !app.includes('"id": "polyhaven-' + item.slug + '"'));
             if (newTextures.length) app = app.replace(textureAnchor, newTextures.map(textureEntry).join('\n') + '\n' + textureAnchor);
+            for (const material of textures) {
+              const entryStart = app.indexOf('"id": "polyhaven-' + material.slug + '"');
+              const mapStart = entryStart >= 0 ? app.indexOf('"materialMaps": {', entryStart) : -1;
+              const normalPos = mapStart >= 0 ? app.indexOf('"normal":', mapStart) : -1;
+              if (normalPos < 0) throw new Error('Could not locate material map block for ' + material.id);
+              const baseLineStart = app.lastIndexOf('\n', normalPos) + 1;
+              const mapBlockBeforeNormal = app.slice(mapStart, normalPos);
+              if (!mapBlockBeforeNormal.includes('"base":')) {
+                app = app.slice(0, baseLineStart) + '    "base": ' + JSON.stringify(material.basePath) + ',\n' + app.slice(baseLineStart);
+              }
+            }
             fs.writeFileSync(appPath, app);
             const indexPath = path.join(root, 'index.html');
             let html = fs.readFileSync(indexPath, 'utf8');
