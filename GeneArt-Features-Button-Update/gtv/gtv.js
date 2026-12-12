@@ -3,6 +3,7 @@ const $=s=>document.querySelector(s);
 const toast=$('#gtvToast');
 const modal=$('#gtvAccountModal');
 const storeKey='gtv_creator_profiles_v1';
+const activeCodeKey='gtv_active_creator_code_v1';
 const social={
  youtube:{name:'YouTube',icon:'▶'},instagram:{name:'Instagram',icon:'◎'},facebook:{name:'Facebook',icon:'f'},x:{name:'X',icon:'𝕏'},
  tiktok:{name:'TikTok',icon:'♪'},twitch:{name:'Twitch',icon:'▣'},discord:{name:'Discord',icon:'◉'},website:{name:'Website',icon:'◎'}
@@ -34,6 +35,25 @@ function readProfiles(){
 }
 function writeProfiles(value){
  try{localStorage.setItem(storeKey,JSON.stringify(value));return true;}catch(_){return false;}
+}
+function rememberActiveCode(code){
+ try{sessionStorage.setItem(activeCodeKey,String(code||'').trim().toUpperCase());return true;}
+ catch(_){return false;}
+}
+function getRememberedProfileCode(){
+ try{
+  const code=String(sessionStorage.getItem(activeCodeKey)||'').trim().toUpperCase();
+  if(code&&Object.prototype.hasOwnProperty.call(readProfiles(),code))return code;
+  if(code)sessionStorage.removeItem(activeCodeKey);
+ }catch(_){}
+ return '';
+}
+function switchProfile(){
+ try{sessionStorage.removeItem(activeCodeKey);}catch(_){}
+ openView('lookup');
+ $('#gtvLookupCode').value='';
+ $('#gtvLookupError').hidden=true;
+ requestAnimationFrame(()=>$('#gtvLookupCode').focus());
 }
 function newCode(profiles){
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -115,10 +135,9 @@ function showProfile(rawCode){
  openView('profile');
 }
 function findProfile(){
- openView('lookup');
- $('#gtvLookupCode').value='';
- $('#gtvLookupError').hidden=true;
- requestAnimationFrame(()=>$('#gtvLookupCode').focus());
+ const rememberedCode=getRememberedProfileCode();
+ if(rememberedCode){showProfile(rememberedCode);return;}
+ switchProfile();
 }
 
 buildAvatarPicker();
@@ -130,6 +149,7 @@ toggle.addEventListener('click',()=>{
 $('#gtvSubmitVideo').addEventListener('click',()=>notice('Video submission will be added in the next stage.'));
 $('#gtvCreateAccount').addEventListener('click',()=>{resetForm();openView('register');});
 $('#gtvMyProfile').addEventListener('click',findProfile);
+$('#gtvSwitchProfile').addEventListener('click',switchProfile);
 $('#gtvTopProfile').addEventListener('click',findProfile);
 document.querySelectorAll('[data-gtv-placeholder]').forEach(button=>{
  button.addEventListener('click',()=>{
@@ -146,6 +166,7 @@ $('#gtvLookupForm').addEventListener('submit',event=>{
  const profile=readProfiles()[code];
  if(!profile){const error=$('#gtvLookupError');error.textContent='We could not find that G-Code in this browser. Check the code and try again.';error.hidden=false;return;}
  $('#gtvLookupError').hidden=true;
+ rememberActiveCode(code);
  showProfile(code);
 });
 $('#gtvRegistrationForm').addEventListener('submit',event=>{
@@ -168,7 +189,7 @@ $('#gtvRegistrationForm').addEventListener('submit',event=>{
  const record={gCode:code,name:name,email:email,bio:bio,avatar:selectedAvatar,socials:socials,videos:[],createdAt:new Date().toISOString(),schemaVersion:2};
  profiles[code]=record;
  if(!writeProfiles(profiles)){formError('Browser storage is unavailable. Please enable site storage and try again.');return;}
- latestCode=code;$('#gtvIssuedCode').textContent=code;openView('success');
+ latestCode=code;rememberActiveCode(code);$('#gtvIssuedCode').textContent=code;openView('success');
 });
 $('#gtvCopyCode').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(latestCode);notice('G-Code copied. Keep it safe.');}
