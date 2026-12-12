@@ -813,3 +813,116 @@ body{background:var(--app-bg);font-size:12px}
 @media(max-height:720px) and (min-width:1051px){.editor-layout{grid-template-rows:36px 38px minmax(140px,1fr) 36px 210px}.timeline-panel{padding:5px 8px 4px}.track-row{height:41px;min-height:41px}}
 [hidden]{display:none!important}
 /* End VibeEdit 17 */
+
+
+/* VibeEdit 19 — full-viewport NLE layout, real crop controls and binary themes */
+.app-shell#editorApp{width:100%;height:100dvh;min-height:0;max-height:100dvh;overflow:hidden}
+.editor-layout{
+ grid-template-columns:minmax(230px,260px) minmax(420px,1fr) minmax(270px,305px);
+ grid-template-rows:40px 42px minmax(180px,1fr) 38px 40px clamp(210px,27vh,290px);
+}
+.media-panel{grid-column:1;grid-row:1/6}
+.inspector-panel{grid-column:3;grid-row:1/6}
+.preview-toolbar{grid-column:2;grid-row:1}
+.platform-strip{grid-column:2;grid-row:2;overflow-x:auto;flex-wrap:nowrap}
+.preview-stage-wrap{grid-column:2;grid-row:3;display:grid;place-items:center;min-height:180px}
+.preview-stage{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:var(--canvas-ratio,16 / 9);flex:none}
+.preview-stage canvas{display:block;width:100%;height:100%;object-fit:contain}
+.transport-bar{grid-column:2;grid-row:4}
+.edit-tool-strip{
+ grid-column:2;grid-row:5;min-width:0;min-height:0;height:40px;
+ display:flex;align-items:center;gap:3px;padding:3px 7px;overflow-x:auto;
+ background:#1c232b;border-bottom:1px solid #10151a;scrollbar-width:thin
+}
+.edit-tool-strip button{
+ flex:0 0 auto;min-height:29px;height:29px;padding:3px 8px;
+ display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;
+ border-radius:4px;background:transparent;color:#bac5ce;font-size:9px;font-weight:680;white-space:nowrap;cursor:pointer
+}
+.edit-tool-strip button span{font-size:13px;color:#88d6cc}
+.edit-tool-strip button:hover,.edit-tool-strip button:focus-visible{background:#2e3b44;border-color:#4e626b;color:#fff;outline:none}
+.timeline-panel{grid-column:1/-1;grid-row:6;min-height:210px}
+.crop-ratio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:7px 0 12px}
+.crop-ratio-button{
+ min-width:0;min-height:52px;padding:5px 3px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:4px;border:1px solid #3b4854;
+ border-radius:4px;background:#252f38;color:#aebac4;cursor:pointer
+}
+.crop-ratio-button b{font-size:8px;font-weight:750}
+.crop-ratio-button:hover,.crop-ratio-button.active{border-color:#6fc9be;background:#2d4145;color:#e5f5f3}
+.ratio-icon{display:block;border:1.5px solid currentColor;border-radius:2px;width:20px;height:13px}
+.ratio-icon.ratio-45{width:11px;height:14px}.ratio-icon.ratio-916{width:9px;height:17px}
+.ratio-icon.ratio-169{width:20px;height:11px}.ratio-icon.ratio-11{width:14px;height:14px}
+.ratio-icon.ratio-34{width:11px;height:15px}.ratio-icon.ratio-23{width:10px;height:16px}.ratio-icon.ratio-32{width:18px;height:12px}
+.filter-browser{margin-top:12px;padding-top:9px;border-top:1px solid #36434e}
+.filter-preset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-height:265px;overflow:auto;padding:2px 2px 8px}
+.filter-preset-card{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:center;padding:4px;border:1px solid #3e4a55;border-radius:4px;background:#252f38;color:#c8d1d9;cursor:pointer}
+.filter-preset-card i{display:block;width:100%;height:31px;border-radius:2px;background:linear-gradient(135deg,hsl(var(--filter-hue) 72% 58%),#151d29 72%);filter:hue-rotate(var(--filter-hue))}
+.filter-preset-card b{font-size:8px}
+.filter-preset-card:hover{border-color:#81d4cb;color:#fff}
+.audio-trim-visual{height:40px;display:flex;align-items:center;gap:7px;padding:5px 8px;margin:7px 0;background:#162e29;border:1px solid #276a54;border-radius:4px;color:#72d3ae}
+.audio-trim-visual div{display:flex;align-items:center;justify-content:space-between;gap:3px;height:25px;flex:1}
+.audio-trim-visual i{display:block;width:5px;height:calc(6px + (var(--n,1)*1px));border-radius:4px;background:#52bd96}
+.audio-trim-visual i:nth-child(3n){height:19px}.audio-trim-visual i:nth-child(4n){height:12px}.audio-trim-visual i:nth-child(5n){height:23px}
+.field-label output{float:right;color:var(--muted);font-size:8px;font-variant-numeric:tabular-nums}
+.field-label input[type=range]{accent-color:var(--accent)}
+.inspector-panel .field-grid{align-items:start}
+.inspector-panel .field-label{min-width:0}
+.inspector-panel .field-label input[type=range]{width:100%;min-width:0}
+.inspector-panel .inline-toggle{display:flex;align-items:center;gap:6px;min-height:28px}
+.inspector-panel .inline-toggle input{accent-color:var(--accent)}
+@media(max-width:1350px) and (min-width:1051px){
+ .editor-layout{grid-template-columns:205px minmax(340px,1fr) 245px;grid-template-rows:38px 38px minmax(170px,1fr) 36px 38px 220px}
+ .edit-tool-strip button{padding:3px 6px;font-size:8px}
+ .crop-ratio-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-height:760px) and (min-width:1051px){
+ .editor-layout{grid-template-rows:34px 36px minmax(150px,1fr) 34px 34px 190px}
+ .edit-tool-strip{height:34px;padding:2px 5px}
+ .edit-tool-strip button{height:27px;min-height:27px}
+ .timeline-panel{min-height:190px}
+}
+@media(max-width:1050px){
+ .editor-layout{display:flex;flex-direction:column;overflow:visible}
+ .media-panel,.inspector-panel{grid-column:auto;grid-row:auto}
+ .preview-toolbar,.platform-strip,.preview-stage-wrap,.transport-bar,.edit-tool-strip,.timeline-panel{grid-column:auto;grid-row:auto;width:100%}
+ .preview-stage-wrap{display:grid;place-items:center;min-height:300px;height:48vw;max-height:62vh}
+ .preview-stage{max-width:100%;max-height:100%}
+ .edit-tool-strip{height:auto;min-height:40px;flex-wrap:nowrap}
+ .timeline-panel{min-height:280px;height:300px}
+}
+@media(max-width:620px){
+ .edit-tool-strip{position:sticky;top:42px;z-index:15}
+ .edit-tool-strip button{min-height:31px}
+ .preview-stage-wrap{min-height:190px;height:58vw}
+ .crop-ratio-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* Strict monochrome modes: the toggle changes the complete editor, not isolated controls. */
+html[data-theme="dark"],html[data-theme="dark"] body{background:#000!important;color:#f4f4f4!important}
+html[data-theme="dark"] .app-shell#editorApp{background:#000!important;color:#f4f4f4!important}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .workspace-bar,html[data-theme="dark"] .media-panel,html[data-theme="dark"] .inspector-panel,html[data-theme="dark"] .preview-toolbar,html[data-theme="dark"] .transport-bar,html[data-theme="dark"] .timeline-panel,html[data-theme="dark"] .edit-tool-strip,html[data-theme="dark"] .statusbar{background:#080808!important;color:#f5f5f5!important;border-color:#292929!important}
+html[data-theme="dark"] .platform-strip,html[data-theme="dark"] .track-label,html[data-theme="dark"] .ruler-row{background:#111!important;color:#f5f5f5!important}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .tool-card,html[data-theme="dark"] .media-item,html[data-theme="dark"] .crop-ratio-button,html[data-theme="dark"] .filter-preset-card,html[data-theme="dark"] .field-label input,html[data-theme="dark"] .field-label select,html[data-theme="dark"] .field-label textarea,html[data-theme="dark"] .media-search,html[data-theme="dark"] .media-library-tools select{background:#141414!important;color:#f5f5f5!important;border-color:#363636!important}
+html[data-theme="dark"] .button,html[data-theme="dark"] .small-action,html[data-theme="dark"] .wide-action,html[data-theme="dark"] .transport-button,html[data-theme="dark"] .workspace-tab{background:#151515!important;color:#f5f5f5!important;border-color:#3b3b3b!important}
+html[data-theme="dark"] .workspace-tab.active,html[data-theme="dark"] .crop-ratio-button.active{background:#242424!important;border-color:#fff!important;color:#fff!important}
+html[data-theme="dark"] .button-primary{background:#f1f1f1!important;color:#080808!important;border-color:#f1f1f1!important}
+html[data-theme="dark"] .edit-tool-strip button{color:#eee!important}
+html[data-theme="dark"] .edit-tool-strip button:hover{background:#242424!important}
+html[data-theme="light"],html[data-theme="light"] body{background:#fff!important;color:#111!important}
+html[data-theme="light"] .app-shell#editorApp{background:#fff!important;color:#111!important}
+html[data-theme="light"] .topbar,html[data-theme="light"] .workspace-bar,html[data-theme="light"] .media-panel,html[data-theme="light"] .inspector-panel,html[data-theme="light"] .preview-toolbar,html[data-theme="light"] .transport-bar,html[data-theme="light"] .timeline-panel,html[data-theme="light"] .edit-tool-strip,html[data-theme="light"] .statusbar{background:#fff!important;color:#111!important;border-color:#d7d7d7!important}
+html[data-theme="light"] .platform-strip,html[data-theme="light"] .track-label,html[data-theme="light"] .ruler-row{background:#f3f3f3!important;color:#111!important}
+html[data-theme="light"] .panel,html[data-theme="light"] .tool-card,html[data-theme="light"] .media-item,html[data-theme="light"] .crop-ratio-button,html[data-theme="light"] .filter-preset-card,html[data-theme="light"] .field-label input,html[data-theme="light"] .field-label select,html[data-theme="light"] .field-label textarea,html[data-theme="light"] .media-search,html[data-theme="light"] .media-library-tools select{background:#fff!important;color:#111!important;border-color:#d4d4d4!important}
+html[data-theme="light"] .button,html[data-theme="light"] .small-action,html[data-theme="light"] .wide-action,html[data-theme="light"] .transport-button,html[data-theme="light"] .workspace-tab{background:#f5f5f5!important;color:#111!important;border-color:#d7d7d7!important}
+html[data-theme="light"] .workspace-tab.active,html[data-theme="light"] .crop-ratio-button.active{background:#e9e9e9!important;border-color:#111!important;color:#111!important}
+html[data-theme="light"] .button-primary{background:#111!important;color:#fff!important;border-color:#111!important}
+html[data-theme="light"] .eyebrow,html[data-theme="light"] .panel-note,html[data-theme="light"] .panel-note p,html[data-theme="light"] .tool-shelf-head small,html[data-theme="light"] .media-meta small,html[data-theme="light"] .preview-title small,html[data-theme="light"] .section-title span,html[data-theme="light"] .field-label,html[data-theme="light"] .statusbar{color:#555!important}
+html[data-theme="light"] .edit-tool-strip button{color:#111!important}
+html[data-theme="light"] .edit-tool-strip button:hover{background:#eee!important}
+html[data-theme="light"] .timeline-scroll{background:#f9f9f9!important;border-color:#ccc!important}
+html[data-theme="light"] .ruler,html[data-theme="light"] .track-lane{background-color:#fafafa!important;border-color:#ddd!important}
+html[data-theme="light"] .track-row{border-color:#ddd!important}
+html[data-theme="light"] .upload-card{background:#fafafa!important;border-color:#999!important}
+html[data-theme="light"] .preview-stage-wrap{background:#e8e8e8!important;background-image:radial-gradient(#c8c8c8 .7px,transparent .7px)!important}
+[hidden]{display:none!important}
+/* End VibeEdit 19 */
