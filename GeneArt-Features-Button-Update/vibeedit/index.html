@@ -165,6 +165,9 @@
     <button type="button" data-bg-color="#d9c4a6"><i class="swatch swatch-warm"></i>Warm</button>
    </div>
    <label class="field-label">Background media<select id="backgroundAsset"><option value="">Choose imported photo/video</option></select></label>
+   <label class="field-label">Photo fit<select id="backgroundFit"><option value="cover">Fill canvas</option><option value="contain">Fit entire photo</option></select></label>
+   <label class="field-label">Photo zoom<input id="backgroundScale" type="range" min=".5" max="3" step=".05" value="1"></label>
+   <label class="field-label">Blur strength<input id="backgroundBlur" type="range" min="0" max="60" step="1" value="24"></label>
    <label class="field-label">Frame rate<select id="frameRate"><option value="24">24 fps · Film</option><option value="25">25 fps</option><option value="30" selected>30 fps · Standard</option><option value="60">60 fps · Smooth</option></select></label>
    <button class="wide-action" id="saveProjectFileButton" type="button">Download project recipe ↓</button>
   </section>
