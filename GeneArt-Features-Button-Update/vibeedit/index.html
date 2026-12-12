@@ -13,7 +13,7 @@
 <link rel="icon" type="image/webp" href="../assets/features/cards/vibeedit.webp">
 <link rel="apple-touch-icon" href="../assets/features/cards/vibeedit.webp">
 <link rel="preload" as="image" href="vibeedit-loader-art.svg" fetchpriority="high">
-<link rel="stylesheet" href="vibeedit.css?v=30">
+<link rel="stylesheet" href="vibeedit.css?v=31">
 <script src="vibeedit.js?v=34" defer></script>
 </head>
 <body>
@@ -242,14 +242,18 @@
 <section class="editor-loading-screen" id="editorLoadingScreen" hidden aria-label="VibeEdit loading screen">
  <img class="editor-loading-art" src="./vibeedit-loader-art.svg" alt="" aria-hidden="true">
  <div class="editor-loading-top">
-  <img src="../assets/features/cards/vibeedit.webp" alt="VibeEdit">
+  <img src="../assets/features/cards/vibeedit.webp" alt="VibeEdit application logo">
   <span>Powered by ZGene Network Studio</span>
  </div>
  <div class="editor-loading-center">
-  <span class="geneart-logo-orbit" aria-hidden="true"></span>
-  <img src="../assets/branding/geneart-logo.webp" alt="GeneArt">
+  <div class="geneart-loader-emblem" aria-label="GeneArt">
+   <span class="geneart-loader-orbit geneart-loader-orbit-a" aria-hidden="true"></span>
+   <span class="geneart-loader-orbit geneart-loader-orbit-b" aria-hidden="true"></span>
+   <div class="geneart-loader-seal"><img src="../assets/branding/geneart-logo.webp" alt="GeneArt"></div>
+  </div>
   <p>Preparing editor for you<span class="loader-ellipsis" aria-hidden="true">…</span></p>
  </div>
+ <div class="editor-loading-progress" aria-hidden="true"><span></span></div>
 </section>
 
 <div class="export-overlay" id="exportOverlay" hidden>
