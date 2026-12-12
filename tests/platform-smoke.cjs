@@ -103,7 +103,24 @@ const BASE = 'http://127.0.0.1:8787';
     assert(splashDuration >= 8500 && splashDuration <= 14500,
       'Artora did not automatically open after approximately 10 seconds: ' + splashDuration + 'ms');
     const startScreen = page.locator('#startScreen');
-    if (await startScreen.isVisible()) await page.locator('#startNewPage').click();
+    if (await startScreen.isVisible()) {
+      await page.locator('#startNewPage').click();
+      if (await startScreen.isVisible()) await page.locator('#newDocument').click();
+    }
+    const startState = await page.evaluate(() => ({
+      hidden: document.querySelector('#startScreen').hidden,
+      display: getComputedStyle(document.querySelector('#startScreen')).display,
+      title: document.querySelector('#documentTitle')?.textContent,
+      dimensions: document.querySelector('#documentDimensions')?.textContent,
+      pageTabs: document.querySelectorAll('#pageTabList [data-page-index]').length,
+      pageButtons: {
+        start: !!document.querySelector('#startNewPage'),
+        top: !!document.querySelector('#newDocument')
+      }
+    }));
+    assert(startState.hidden,
+      'Artora New Page did not close the start screen. State: ' + JSON.stringify(startState) +
+      ' | Browser errors: ' + errors.join(' || '));
     await startScreen.waitFor({ state: 'hidden' });
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
