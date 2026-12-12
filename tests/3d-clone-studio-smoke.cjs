@@ -262,6 +262,7 @@ const GLTF_BIN = (() => {
     assert(textureSpacing.headerHeight <= 56, 'Header still reserves excess vertical space: ' + JSON.stringify(textureSpacing));
     assert(textureSpacing.navHeight <= 45, 'Section navigation is too tall: ' + JSON.stringify(textureSpacing));
     assert.equal(textureSpacing.sectionPosition, 'fixed', 'Texture Studio is not isolated from the hidden Studio page: ' + JSON.stringify(textureSpacing));
+    assert(textureSpacing.sectionTop >= 96 && textureSpacing.sectionTop <= 98, 'Texture Studio panel is not pinned directly below the header and navigation: ' + JSON.stringify(textureSpacing));
     assert.equal(textureSpacing.homeDisplay, 'none', 'The normal Studio page is still occupying layout space: ' + JSON.stringify(textureSpacing));
     assert(textureSpacing.contentGap >= 0 && textureSpacing.contentGap <= 12, 'Excess gap remains above the Texture Studio content: ' + JSON.stringify(textureSpacing));
     const testTexture = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/t9sAAAAASUVORK5CYII=', 'base64');
