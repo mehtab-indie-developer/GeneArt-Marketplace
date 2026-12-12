@@ -117,7 +117,8 @@
   <div class="preview-stage-wrap" id="previewStageWrap">
    <div class="preview-stage ratio-landscape" id="previewStage">
     <canvas id="previewCanvas" width="960" height="540"></canvas>
-    <div class="preview-selection" id="previewSelection" hidden><i></i><i></i><i></i><i></i><span>DRAG TO POSITION</span></div>
+    <div class="preview-selection" id="previewSelection" hidden><i></i><i></i><i></i><i></i><span>DRAG TO POSITION · DOUBLE-CLICK TO TYPE</span></div>
+    <div class="preview-text-editor" id="previewTextEditor" contenteditable="true" role="textbox" aria-label="Edit title directly in the preview" spellcheck="false" hidden></div>
     <div class="preview-empty" id="previewEmpty"><span>＋</span><strong>Your edit starts here</strong><small>Import media or open a template to begin.</small></div>
    </div>
   </div>
@@ -147,16 +148,30 @@
     <div class="ruler-row"><div class="track-label ruler-label">TIME</div><div class="ruler" id="ruler"><span>00:00</span></div></div>
     <div class="track-row"><div class="track-label"><b>V1</b><span>VIDEO 1</span><button type="button" data-add-track="video" aria-label="Add video">＋</button></div><div class="track-lane" data-track-lane="video"></div></div>
     <div class="track-row"><div class="track-label"><b>V2</b><span>VIDEO 2 / OVERLAY</span><button type="button" data-add-track="overlay" aria-label="Add overlay">＋</button></div><div class="track-lane" data-track-lane="overlay"></div></div>
-    <div class="track-row"><div class="track-label"><b>T</b><span>TEXT</span><button type="button" data-add-track="text" aria-label="Add text">＋</button></div><div class="track-lane" data-track-lane="text"></div></div>
-    <div class="track-row"><div class="track-label"><b>A1</b><span>AUDIO 1</span><button type="button" data-add-track="audio" aria-label="Add audio">＋</button></div><div class="track-lane" data-track-lane="audio"></div></div>
+    <div class="track-row"><div class="track-label"><b>A1</b><span>AUDIO</span><button type="button" data-add-track="audio" aria-label="Add audio">＋</button></div><div class="track-lane" data-track-lane="audio"></div></div>
+    <div class="track-row"><div class="track-label"><b>CC</b><span>CAPTIONS / TEXT</span><button type="button" data-add-track="text" aria-label="Add caption or text">＋</button></div><div class="track-lane" data-track-lane="text"></div></div>
     <div class="timeline-playhead" id="timelinePlayhead"></div>
    </div>
    <div class="timeline-foot"><span id="timelineStatus">4 TRACKS · DRAG MEDIA TO A TRACK</span><span id="timelineDuration">00:00 TOTAL</span></div>
   </section>
+  <aside class="export-dock" id="exportDock">
+   <div class="export-dock-heading"><strong>Export</strong><span>FINAL OUTPUT</span></div>
+   <label class="export-field">Format<select id="dockExportFormat"><option value="auto">Auto · Recommended</option><option value="webm">WebM</option><option value="mp4">MP4</option></select></label>
+   <label class="export-field">Resolution<select id="dockExportQuality"><option value="720">720p HD</option><option value="1080" selected>1080p Full HD</option><option value="2160">4K UHD</option></select></label>
+   <label class="export-field">Frame rate<select id="dockFrameRate"><option value="24">24 fps</option><option value="25">25 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></label>
+   <label class="export-field">Quality<select id="exportBitrate"><option value="standard">Standard</option><option value="high" selected>High</option><option value="maximum">Maximum</option></select></label>
+   <button type="button" id="dockExportButton" class="export-dock-button"><span>⇧</span> Export video</button>
+  </aside>
  </section>
 
  <aside class="panel inspector-panel" id="inspectorPanel">
   <div class="panel-heading"><div><span class="eyebrow">EFFECT CONTROLS</span><h2>Properties</h2></div><span class="inspector-mark">EDIT</span></div>
+  <nav class="inspector-tabs" id="inspectorTabs" aria-label="Inspector categories">
+   <button type="button" data-inspector-tab="video" class="active"><span>▣</span> Video</button>
+   <button type="button" data-inspector-tab="audio"><span>♫</span> Audio</button>
+   <button type="button" data-inspector-tab="text"><span>T</span> Text</button>
+   <button type="button" data-inspector-tab="adjust"><span>☷</span> Adjust</button>
+  </nav>
   <div id="inspectorContent"><div class="inspector-empty"><span>◇</span><strong>Select a clip</strong><small>Choose an image, video or text clip to adjust its style and position.</small></div></div>
   <section class="inspector-section project-settings" id="projectSettings">
    <div class="section-title"><strong>Canvas & background</strong><span>PROJECT</span></div>
@@ -201,6 +216,18 @@
    <button type="button" class="big-template podcast-art" data-template="podcast"><b>05</b><strong>PODCAST CLIP</strong><small>Shorts / TikTok · 9:16</small></button>
    <button type="button" class="big-template travel-art" data-template="travel"><b>06</b><strong>TRAVEL DIARY</strong><small>YouTube · 16:9 · memories</small></button>
   </div>
+  <section class="template-setup" id="templateSetup" hidden>
+   <div class="template-setup-heading"><div><span class="eyebrow">CUSTOMISE YOUR STARTER</span><h3 id="templateSetupName">Template settings</h3><p>Change the title, frame and timing before creating your edit.</p></div><button type="button" class="close-button" id="closeTemplateSetup" aria-label="Close template settings">×</button></div>
+   <div class="template-setup-grid">
+    <label class="field-label">Canvas format<select id="templateFormat"><option value="landscape">YouTube · 16:9</option><option value="portrait">Shorts / Reels · 9:16</option><option value="ratio45">Instagram · 4:5</option><option value="square">Square · 1:1</option></select></label>
+    <label class="field-label">Scene length<input id="templateSceneLength" type="range" min="3" max="10" step=".5" value="4.5"></label>
+    <label class="field-label">Main title<input id="templateTitle" type="text" maxlength="64"></label>
+    <label class="field-label">Subtitle<input id="templateSubtitle" type="text" maxlength="90"></label>
+    <label class="field-label">Accent colour<input id="templateAccent" type="color" value="#8f68ec"></label>
+    <label class="field-label">Transition<select id="templateTransition"><option value="crossfade">Cross dissolve</option><option value="wipe">Wipe</option><option value="zoom">Zoom</option><option value="slide-left">Slide left</option></select></label>
+   </div>
+   <div class="template-setup-actions"><button type="button" class="button" id="templatePreviewButton">Preview style</button><button type="button" class="button button-primary" id="applyTemplateButton">Create editable sequence ↗</button></div>
+  </section>
  </div>
 </section>
 
