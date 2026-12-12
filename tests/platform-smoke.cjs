@@ -157,15 +157,14 @@ const BASE = 'http://127.0.0.1:8787';
     const editorLaunchDuration = Date.now() - editorLaunchStartedAt;
     assert(editorLaunchDuration < 10000,
       'Artora editor did not open directly and promptly: ' + editorLaunchDuration + 'ms');
-    const startScreenState = await page.locator('#startScreen').evaluate(el => ({
-      hidden: el.hidden,
-      display: getComputedStyle(el).display,
+    const startScreenState = await page.evaluate(() => ({
+      present: !!document.querySelector('#startScreen'),
       search: location.search,
       commandAuditReady: !!window.ARTORA_COMMAND_AUDIT
     }));
     startScreenState.runtimeErrors = errors.slice(0, 12);
     startScreenState.failedRequests = failedRequests.slice(0, 12);
-    assert(startScreenState.hidden, 'Open Editor did not enter the canvas workspace: ' + JSON.stringify(startScreenState));
+    assert(!startScreenState.present, 'The removed Artora start screen is still present: ' + JSON.stringify(startScreenState));
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
     assert.match(await page.locator('#documentDimensions').innerText(), /^1200 px × 800 px$/,
