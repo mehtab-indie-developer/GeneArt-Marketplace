@@ -5018,23 +5018,19 @@ const renderFeatureDetail = item => `
   </div>
 </section>
 ` : item.id === 'vibeedit' ? `
-        <div class="feature-app-preview-grid feature-app-preview-grid-live">
-          <figure class="feature-app-preview-shot">
-            <img src="assets/features/screenshots/vibeedit-workspace.svg" alt="VibeEdit video editor workspace with preview monitor, timeline and creator presets" loading="lazy" decoding="async">
-            <figcaption><strong>01 · VibeEdit editor</strong><span>Preview, trim timeline, titles and export</span></figcaption>
+        <div class="feature-app-preview-grid feature-app-preview-grid-live vibeedit-feature-gallery">
+          <figure class="feature-app-preview-shot vibeedit-preview-card">
+            <img src="assets/features/screenshots/vibeedit-workspace-v2.svg" alt="VibeEdit video editing workspace showing media bin, large program monitor, editable timeline tracks and properties inspector" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption><strong>01 · EDITOR WORKSPACE</strong><span>Import media · Preview · Multi-track timeline · Properties</span></figcaption>
           </figure>
-          <div class="feature-app-preview-slot">
-            <span class="feature-app-preview-index">02 / STARTER PRESETS</span>
-            <span class="feature-app-preview-plus" aria-hidden="true">▶</span>
-            <strong>Cinematic · Reel · Product</strong>
-            <small>Three editable layouts to start a video</small>
-          </div>
-          <div class="feature-app-preview-slot">
-            <span class="feature-app-preview-index">03 / EXPORT</span>
-            <span class="feature-app-preview-plus" aria-hidden="true">↗</span>
-            <strong>Browser WebM export</strong>
-            <small>One trimmed clip with a title and colour look</small>
-          </div>
+          <figure class="feature-app-preview-shot vibeedit-preview-card">
+            <img src="assets/features/screenshots/vibeedit-crop-colour.svg" alt="VibeEdit crop and colour tools with seven aspect ratios, a visible crop frame, image background choices, filters and adjustment sliders" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption><strong>02 · CROP &amp; COLOUR</strong><span>7 crop ratios · Platform formats · Filters · Adjustable colour</span></figcaption>
+          </figure>
+          <figure class="feature-app-preview-shot vibeedit-preview-card">
+            <img src="assets/features/screenshots/vibeedit-creator-tools.svg" alt="VibeEdit creator tools showing animated text styles, creator stickers, emoji graphics, particle effects, audio trimming and transitions" loading="lazy" decoding="async" width="1200" height="675">
+            <figcaption><strong>03 · CREATOR TOOLKIT</strong><span>Animated text · Stickers · Particle FX · Audio · Transitions</span></figcaption>
+          </figure>
         </div>` : item.id === '3d-clone-studio' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
           <div class="feature-app-preview-slot"><span class="feature-app-preview-index">01 / REFERENCE</span><span class="feature-app-preview-plus" aria-hidden="true">◇</span><strong>Multi-format 3D import</strong><small>Load a supported model and inspect it in 3D</small></div>
