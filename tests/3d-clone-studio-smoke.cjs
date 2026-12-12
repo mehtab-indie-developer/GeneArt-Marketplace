@@ -63,7 +63,7 @@ const GLTF_BIN = (() => {
     assert.equal(await page.locator('#variationBtn').isDisabled(), true, 'Variation should stay disabled until a reference is imported');
     assert.equal(await page.locator('#baseColor').isDisabled(), true, 'Material editing should stay disabled until a clone exists');
     const desktopLayout = await page.evaluate(() => ({ inspector: getComputedStyle(document.querySelector('.rightbar')).position, viewportHeight: document.querySelector('#refView').getBoundingClientRect().height, inspectorLeft: document.querySelector('.rightbar').getBoundingClientRect().left, inspectorRight: document.querySelector('.rightbar').getBoundingClientRect().right, cloneRight: document.querySelector('#cloneView').getBoundingClientRect().right, windowWidth: window.innerWidth }));
-    assert.equal(desktopLayout.inspector, 'sticky', 'Desktop inspector is not pinned beside the 3D viewport');
+    assert.equal(desktopLayout.inspector, 'fixed', 'Desktop inspector is not pinned beside the 3D viewport');
     assert(desktopLayout.viewportHeight >= 450, '3D viewport did not grow to the requested size');
     assert(desktopLayout.inspectorLeft >= desktopLayout.cloneRight - 40 && desktopLayout.inspectorRight > desktopLayout.windowWidth - 4, 'Inspector is not alongside the 3D viewport: ' + JSON.stringify(desktopLayout));
     assert.equal(await page.locator('.bottomgrid .panel').count(), 1, 'Duplicate material sliders still appear below the viewer');
