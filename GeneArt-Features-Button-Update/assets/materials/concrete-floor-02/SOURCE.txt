@@ -1,0 +1,6 @@
+Concrete Floor 02
+Source: https://polyhaven.com/a/concrete_floor_02
+License: CC0 1.0 Universal (public domain dedication)
+Creator: eye-candy.xyz
+Includes 1K diffuse, OpenGL normal, packed ARM, AO and displacement maps.
+Downloaded and hosted locally by GeneArt Marketplace.

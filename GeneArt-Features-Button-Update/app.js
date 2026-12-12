@@ -262,6 +262,139 @@ const ASSETS = [
     featured: true, date: '2026-12-12', downloads: []
   },
   {
+  "id": "art-met-great-wave",
+  "name": "The Great Wave off Kanagawa",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "Images"
+  ],
+  "artViewerMode": "image",
+  "image": "assets/arts/met-great-wave.jpg",
+  "description": "A landmark Japanese ukiyo-e woodblock print from the Metropolitan Museum of Art Open Access collection.",
+  "format": "JPEG · Public-domain museum image",
+  "fileSize": "Met Open Access original image · 2.23 MB",
+  "compatibility": "Windows · macOS · Web",
+  "platforms": [],
+  "license": "CC0 1.0 Public Domain · The Metropolitan Museum of Art Open Access",
+  "creatorName": "Katsushika Hokusai",
+  "creatorUrl": "https://www.metmuseum.org/art/collection/search/45434",
+  "tags": [
+    "ukiyo-e",
+    "Japanese art",
+    "woodblock print",
+    "ocean",
+    "wave",
+    "Hokusai",
+    "The Met",
+    "Open Access",
+    "CC0"
+  ],
+  "featured": true,
+  "date": "2026-12-12",
+  "downloads": []
+},
+  {
+  "id": "art-met-van-gogh-self-portrait",
+  "name": "Self-Portrait with a Straw Hat",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "Images"
+  ],
+  "artViewerMode": "image",
+  "image": "assets/arts/met-van-gogh-self-portrait.jpg",
+  "description": "A post-impressionist self-portrait from the Metropolitan Museum of Art Open Access collection.",
+  "format": "JPEG · Public-domain museum image",
+  "fileSize": "Met Open Access original image · 3.05 MB",
+  "compatibility": "Windows · macOS · Web",
+  "platforms": [],
+  "license": "CC0 1.0 Public Domain · The Metropolitan Museum of Art Open Access",
+  "creatorName": "Vincent van Gogh",
+  "creatorUrl": "https://www.metmuseum.org/art/collection/search/436532",
+  "tags": [
+    "portrait",
+    "post-impressionism",
+    "Van Gogh",
+    "fine art",
+    "painting",
+    "The Met",
+    "Open Access",
+    "CC0"
+  ],
+  "featured": true,
+  "date": "2026-12-12",
+  "downloads": []
+},
+  {
+  "id": "art-met-wheat-field-cypresses",
+  "name": "Wheat Field with Cypresses",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "Paintings"
+  ],
+  "artViewerMode": "slideshow",
+  "image": "assets/arts/met-wheat-field-with-cypresses.jpg",
+  "description": "A vibrant landscape painting by Vincent van Gogh, supplied through The Met Open Access collection.",
+  "format": "JPEG · Public-domain museum image",
+  "fileSize": "Met Open Access original image · 7.91 MB",
+  "compatibility": "Windows · macOS · Web",
+  "platforms": [],
+  "license": "CC0 1.0 Public Domain · The Metropolitan Museum of Art Open Access",
+  "creatorName": "Vincent van Gogh",
+  "creatorUrl": "https://www.metmuseum.org/art/collection/search/436535",
+  "tags": [
+    "landscape",
+    "post-impressionism",
+    "Van Gogh",
+    "cypresses",
+    "wheat field",
+    "The Met",
+    "Open Access",
+    "CC0"
+  ],
+  "featured": true,
+  "date": "2026-12-12",
+  "downloads": []
+},
+  {
+  "id": "art-met-harvesters",
+  "name": "The Harvesters",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "Paintings"
+  ],
+  "artViewerMode": "slideshow",
+  "image": "assets/arts/met-the-harvesters.jpg",
+  "description": "A celebrated Renaissance landscape depicting harvest season, from The Met Open Access collection.",
+  "format": "JPEG · Public-domain museum image",
+  "fileSize": "Met Open Access original image · 2.89 MB",
+  "compatibility": "Windows · macOS · Web",
+  "platforms": [],
+  "license": "CC0 1.0 Public Domain · The Metropolitan Museum of Art Open Access",
+  "creatorName": "Pieter Bruegel the Elder",
+  "creatorUrl": "https://www.metmuseum.org/art/collection/search/435809",
+  "tags": [
+    "Renaissance",
+    "landscape",
+    "harvest",
+    "Bruegel",
+    "painting",
+    "The Met",
+    "Open Access",
+    "CC0"
+  ],
+  "featured": true,
+  "date": "2026-12-12",
+  "downloads": []
+},
+  {
     id: 'motion-curves',
     name: 'Stride — Character Animation Pack',
     category: 'Animation',
@@ -482,6 +615,366 @@ const ASSETS = [
   ,
   ,
   ,
+  {
+  "id": "polyhaven-brick-floor",
+  "name": "Brick Floor",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/brick-floor/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/brick-floor/brick_floor_diff_1k.png",
+    "normal": "assets/materials/brick-floor/brick_floor_nor_gl_1k.png",
+    "roughness": "assets/materials/brick-floor/brick_floor_arm_1k.png",
+    "metallic": "assets/materials/brick-floor/brick_floor_arm_1k.png",
+    "ao": "assets/materials/brick-floor/brick_floor_ao_1k.png",
+    "height": "assets/materials/brick-floor/brick_floor_disp_1k.png"
+  },
+  "description": "CC0 1K physically based brick floor material from Poly Haven. Includes local diffuse, OpenGL normal, packed ARM, ambient occlusion and displacement maps for real-time material workflows.",
+  "format": "PNG · 1K PBR texture maps",
+  "fileSize": "Five local 1K maps · downloadable ZIP bundle",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/brick_floor",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/brick-floor/brick_floor_1k.zip"
+    }
+  ],
+  "subcategories": [
+    "Brick"
+  ],
+  "tags": [
+    "brick",
+    "floor",
+    "masonry",
+    "paving",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": true,
+  "date": "2026-12-12",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-concrete-floor-02",
+  "name": "Concrete Floor 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/concrete-floor-02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/concrete-floor-02/concrete_floor_02_diff_1k.png",
+    "normal": "assets/materials/concrete-floor-02/concrete_floor_02_nor_gl_1k.png",
+    "roughness": "assets/materials/concrete-floor-02/concrete_floor_02_arm_1k.png",
+    "metallic": "assets/materials/concrete-floor-02/concrete_floor_02_arm_1k.png",
+    "ao": "assets/materials/concrete-floor-02/concrete_floor_02_ao_1k.png",
+    "height": "assets/materials/concrete-floor-02/concrete_floor_02_disp_1k.png"
+  },
+  "description": "CC0 1K physically based concrete floor 02 material from Poly Haven. Includes local diffuse, OpenGL normal, packed ARM, ambient occlusion and displacement maps for real-time material workflows.",
+  "format": "PNG · 1K PBR texture maps",
+  "fileSize": "Five local 1K maps · downloadable ZIP bundle",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "eye-candy.xyz · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/concrete_floor_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/concrete-floor-02/concrete_floor_02_1k.zip"
+    }
+  ],
+  "subcategories": [
+    "Concrete"
+  ],
+  "tags": [
+    "concrete",
+    "floor",
+    "industrial",
+    "cement",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": true,
+  "date": "2026-12-12",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-stone-tiles",
+  "name": "Stone Tiles",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/stone-tiles/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/stone-tiles/stone_tiles_diff_1k.png",
+    "normal": "assets/materials/stone-tiles/stone_tiles_nor_gl_1k.png",
+    "roughness": "assets/materials/stone-tiles/stone_tiles_arm_1k.png",
+    "metallic": "assets/materials/stone-tiles/stone_tiles_arm_1k.png",
+    "ao": "assets/materials/stone-tiles/stone_tiles_ao_1k.png",
+    "height": "assets/materials/stone-tiles/stone_tiles_disp_1k.png"
+  },
+  "description": "CC0 1K physically based stone tiles material from Poly Haven. Includes local diffuse, OpenGL normal, packed ARM, ambient occlusion and displacement maps for real-time material workflows.",
+  "format": "PNG · 1K PBR texture maps",
+  "fileSize": "Five local 1K maps · downloadable ZIP bundle",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Christopher Melani · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/stone_tiles",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/stone-tiles/stone_tiles_1k.zip"
+    }
+  ],
+  "subcategories": [
+    "Stone"
+  ],
+  "tags": [
+    "stone",
+    "tiles",
+    "masonry",
+    "floor",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": true,
+  "date": "2026-12-12",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-wooden-planks",
+  "name": "Wooden Planks",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/wooden-planks/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/wooden-planks/wooden_planks_diff_1k.png",
+    "normal": "assets/materials/wooden-planks/wooden_planks_nor_gl_1k.png",
+    "roughness": "assets/materials/wooden-planks/wooden_planks_arm_1k.png",
+    "metallic": "assets/materials/wooden-planks/wooden_planks_arm_1k.png",
+    "ao": "assets/materials/wooden-planks/wooden_planks_ao_1k.png",
+    "height": "assets/materials/wooden-planks/wooden_planks_disp_1k.png"
+  },
+  "description": "CC0 1K physically based wooden planks material from Poly Haven. Includes local diffuse, OpenGL normal, packed ARM, ambient occlusion and displacement maps for real-time material workflows.",
+  "format": "PNG · 1K PBR texture maps",
+  "fileSize": "Five local 1K maps · downloadable ZIP bundle",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni & Dario Barresi · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/wooden_planks",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/wooden-planks/wooden_planks_1k.zip"
+    }
+  ],
+  "subcategories": [
+    "Wood"
+  ],
+  "tags": [
+    "wood",
+    "planks",
+    "timber",
+    "floor",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": true,
+  "date": "2026-12-12",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-plate",
+  "name": "Metal Plate",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/metal-plate/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/metal-plate/metal_plate_diff_1k.png",
+    "normal": "assets/materials/metal-plate/metal_plate_nor_gl_1k.png",
+    "roughness": "assets/materials/metal-plate/metal_plate_arm_1k.png",
+    "metallic": "assets/materials/metal-plate/metal_plate_arm_1k.png",
+    "ao": "assets/materials/metal-plate/metal_plate_ao_1k.png",
+    "height": "assets/materials/metal-plate/metal_plate_disp_1k.png"
+  },
+  "description": "CC0 1K physically based metal plate material from Poly Haven. Includes local diffuse, OpenGL normal, packed ARM, ambient occlusion and displacement maps for real-time material workflows.",
+  "format": "PNG · 1K PBR texture maps",
+  "fileSize": "Five local 1K maps · downloadable ZIP bundle",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/metal_plate",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/metal-plate/metal_plate_1k.zip"
+    }
+  ],
+  "subcategories": [
+    "Metal"
+  ],
+  "tags": [
+    "metal",
+    "steel",
+    "plate",
+    "industrial",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": true,
+  "date": "2026-12-12",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-wood-chips",
+  "name": "Wood Chips",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/wood-chips/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/wood-chips/wood_chips_diff_1k.png",
+    "normal": "assets/materials/wood-chips/wood_chips_nor_gl_1k.png",
+    "roughness": "assets/materials/wood-chips/wood_chips_arm_1k.png",
+    "metallic": "assets/materials/wood-chips/wood_chips_arm_1k.png",
+    "ao": "assets/materials/wood-chips/wood_chips_ao_1k.png",
+    "height": "assets/materials/wood-chips/wood_chips_disp_1k.png"
+  },
+  "description": "CC0 1K physically based wood chips material from Poly Haven. Includes local diffuse, OpenGL normal, packed ARM, ambient occlusion and displacement maps for real-time material workflows.",
+  "format": "PNG · 1K PBR texture maps",
+  "fileSize": "Five local 1K maps · downloadable ZIP bundle",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "eye-candy.xyz · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/wood_chips",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/wood-chips/wood_chips_1k.zip"
+    }
+  ],
+  "subcategories": [
+    "Ground"
+  ],
+  "tags": [
+    "wood chips",
+    "mulch",
+    "ground",
+    "organic",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": true,
+  "date": "2026-12-12",
+  "downloads": []
+},
   {id:'clean-asphalt',name:'Clean Asphalt',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_diff_1k.webp',materialMaps:{base:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_diff_1k.webp',roughness:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_arm_1k.webp',metallic:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_arm_1k.webp',ao:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_ao_1k.webp',height:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_disp_1k.webp'},description:'Clean Asphalt PBR surface material. Inspect the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab preview.',format:'PNG / JPG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0 1.0 Universal',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=1ZluEdhGr9JTFFou5Vimb_q4r0BbvP9zA&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1-PEfBgrUoQRS1-Hwh5HH9MoAkhr4c4Bn&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','road','concrete','PBR'],featured:true,date:'2026-12-07',downloads:[]},
   {id:'asphalt-02',name:'Asphalt_02',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/asphalt_02_1k/asphalt_02_diff_1k.webp',materialMaps:{base:'assets/asphalt_02_1k/asphalt_02_diff_1k.webp',roughness:'assets/asphalt_02_1k/asphalt_02_arm_1k.webp',metallic:'assets/asphalt_02_1k/asphalt_02_arm_1k.webp',ao:'assets/asphalt_02_1k/asphalt_02_ao_1k.webp',height:'assets/asphalt_02_1k/asphalt_02_disp_1k.webp'},description:'Asphalt_02 PBR surface material. Inspect the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab preview.',format:'PNG / JPG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0 1.0 Universal',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=12S5C-pyFPP81_IIQD0P76ggVzE6iUS6R&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1MCw3uA6UiRDTrBLScPytYaegc__7u1mv&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','road','surface','PBR'],featured:false,date:'2026-12-08',downloads:[]},
   {id:'asphalt-06',name:'asphalt_06',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/asphalt_06/asphalt_06_diff_1k.webp',materialMaps:{base:'assets/asphalt_06/asphalt_06_diff_1k.webp',roughness:'assets/asphalt_06/asphalt_06_arm_1k.webp',metallic:'assets/asphalt_06/asphalt_06_arm_1k.webp',ao:'assets/asphalt_06/asphalt_06_ao_1k.webp',height:'assets/asphalt_06/asphalt_06_disp_1k.webp'},description:'asphalt_06 PBR surface material. Inspect the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab preview.',format:'PNG / JPG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0 1.0 Universal',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=1f3QWt1NKrBmc-J9IIlLL9gtTmybCrOj2&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1RxocjZDDOUr4kRaE8xoWxU01EYIQ-IeO&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','road','surface','PBR'],featured:false,date:'2026-12-08',downloads:[]},

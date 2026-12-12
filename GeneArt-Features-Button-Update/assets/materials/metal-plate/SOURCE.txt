@@ -1,0 +1,6 @@
+Metal Plate
+Source: https://polyhaven.com/a/metal_plate
+License: CC0 1.0 Universal (public domain dedication)
+Creator: Rob Tuytel
+Includes 1K diffuse, OpenGL normal, packed ARM, AO and displacement maps.
+Downloaded and hosted locally by GeneArt Marketplace.

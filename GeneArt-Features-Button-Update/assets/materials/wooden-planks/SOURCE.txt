@@ -1,0 +1,6 @@
+Wooden Planks
+Source: https://polyhaven.com/a/wooden_planks
+License: CC0 1.0 Universal (public domain dedication)
+Creator: Charlotte Baglioni & Dario Barresi
+Includes 1K diffuse, OpenGL normal, packed ARM, AO and displacement maps.
+Downloaded and hosted locally by GeneArt Marketplace.

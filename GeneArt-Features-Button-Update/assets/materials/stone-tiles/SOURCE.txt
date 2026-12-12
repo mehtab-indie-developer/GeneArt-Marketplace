@@ -1,0 +1,6 @@
+Stone Tiles
+Source: https://polyhaven.com/a/stone_tiles
+License: CC0 1.0 Universal (public domain dedication)
+Creator: Christopher Melani
+Includes 1K diffuse, OpenGL normal, packed ARM, AO and displacement maps.
+Downloaded and hosted locally by GeneArt Marketplace.
