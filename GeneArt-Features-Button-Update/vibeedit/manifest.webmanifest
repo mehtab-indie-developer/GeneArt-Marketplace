@@ -11,7 +11,7 @@
   "theme_color": "#050505",
   "icons": [
     {
-      "src": "../assets/branding/geneart-logo.webp",
+      "src": "../assets/features/cards/vibeedit.webp",
       "sizes": "any",
       "type": "image/webp",
       "purpose": "any"
