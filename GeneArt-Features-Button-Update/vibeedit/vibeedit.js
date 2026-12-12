@@ -73,7 +73,12 @@ function appendAsset(asset,autoAdd=true){
  const row=document.createElement('div');row.className='media-item';row.dataset.order=String(state.assets.length-1);row.dataset.assetId=asset.id;row.dataset.mediaType=asset.type;row.hidden=state.toolTab==='audio'&&asset.type!=='audio';row.draggable=true;
  const icon=asset.type==='video'?'▶':asset.type==='audio'?'♫':'▧';
  row.innerHTML='<div class="media-thumb">'+icon+'</div><div class="media-meta"><strong title="'+txt(asset.name)+'">'+txt(asset.name)+'</strong><small>'+asset.type.toUpperCase()+' · '+formatBytes(asset.size)+(asset.duration?' · '+fmt(asset.duration):'')+'</small></div><div class="media-buttons"><button type="button" data-media-add="'+asset.id+'">＋ Timeline</button><button type="button" data-media-bg="'+asset.id+'">Background</button></div>';
- const thumb=row.querySelector('.media-thumb');if(asset.type==='image'&&asset.url){thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+asset.url+'")';}
+ const thumb=row.querySelector('.media-thumb');
+ if(asset.type==='image'&&asset.url){thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+asset.url+'")';}
+ if(asset.type==='video'&&asset.el){
+  const renderVideoThumbnail=()=>{try{if(asset.el.readyState<2)return;const preview=document.createElement('canvas');preview.width=320;preview.height=180;preview.getContext('2d').drawImage(asset.el,0,0,320,180);asset.thumbnail=preview.toDataURL('image/jpeg',.72);thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+asset.thumbnail+'")';updateTimeline();}catch(error){console.debug('[VibeEdit] timeline preview unavailable',error);}};
+  if(asset.el.readyState>=2)renderVideoThumbnail();else asset.el.addEventListener('loadeddata',renderVideoThumbnail,{once:true});
+ }
  const list=$('#mediaList');if(list.querySelector('.empty-media'))list.innerHTML='';list.appendChild(row);
  row.addEventListener('click',event=>{
   if(event.target.closest('button'))return;
@@ -335,7 +340,7 @@ function updateTimeline(){
   node.style.left=(clip.start*px)+'px';node.style.width=Math.max(18,clip.duration*px-2)+'px';
   const asset=assetById(clip.assetId);
   const name=clip.track==='text'?clip.text:(asset?asset.name:'Clip');
-  node.innerHTML='<strong>'+txt(name)+'</strong><small>'+fmt(clip.duration)+'</small>';node.title='Click to select · Drag centre to move · Drag edges to trim · '+name;if(asset?.type==='image'&&asset.url)node.style.backgroundImage='linear-gradient(90deg,#10152166,#10152135),url("'+asset.url+'")';if(clip.track==='audio')node.classList.add('timeline-audio-clip');if(clip.transitionIn&&clip.transitionIn!=='none')node.dataset.hasTransition='true';addTimelineTrimHandles(node);
+  node.innerHTML='<strong>'+txt(name)+'</strong><small>'+fmt(clip.duration)+'</small>';node.title='Click to select · Drag centre to move · Drag edges to trim · '+name;if(asset?.thumbnail)node.style.backgroundImage='linear-gradient(90deg,#10152166,#10152135),url("'+asset.thumbnail+'")';else if(asset?.type==='image'&&asset.url)node.style.backgroundImage='linear-gradient(90deg,#10152166,#10152135),url("'+asset.url+'")';if(clip.track==='audio')node.classList.add('timeline-audio-clip');if(clip.transitionIn&&clip.transitionIn!=='none')node.dataset.hasTransition='true';addTimelineTrimHandles(node);
   node.addEventListener('click',()=>selectClip(clip.id));
   node.addEventListener('pointerdown',event=>startDrag(event,clip,node));
   lane.appendChild(node);
