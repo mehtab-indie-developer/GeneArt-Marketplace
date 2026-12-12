@@ -74,139 +74,97 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['UI', 'HUD', 'interface', 'game'], featured: true, date: '2026-11-16', downloads: []
   },
   {
-    id: 'nebula-artwork', name: 'Nebula — Abstract Artwork', category: 'Art', type: 'art', price: 'Free', subcategories: ['Images'],
-    image: 'assets/previews/nebula-art.svg',
-    description: 'A space-inspired abstract artwork preview. Image listings can provide resolution, color profile, file type, license and a full-size preview for visitors.',
-    format: 'PNG · JPG (example)', fileSize: 'Preview only', compatibility: 'Windows · macOS · Web',
-    platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Web', icon: '◎' }],
-    license: 'Demo listing — license not yet assigned', tags: ['space', 'abstract', 'art', 'nebula'], featured: true, date: '2026-11-24', downloads: []
+    id: 'nebula-artwork', name: 'Celestial Bloom', category: 'Art', type: 'art', price: 'Free', subcategories: ['Images'],
+    artViewerMode: 'image', image: 'assets/art-library/celestial-bloom.svg',
+    description: 'An original cosmic flower composition with luminous petals, orbital arcs and deep nebula colour.',
+    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1920 × 1080 vector artwork',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
+    tags: ['cosmic', 'abstract', 'space', 'nebula', 'flower', 'digital art'], featured: true, date: '2026-12-12', downloads: []
   },
 
   {
-    id: 'art-moonlit-citadel',
-    name: 'Moonlit Citadel',
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Images'], artViewerMode: 'image',
-    image: 'assets/art-demo/moonlit-citadel.svg',
-    description: 'A moonlit alpine lake with distant mountain peaks, an illuminated lakeside house and a reflective night sky.',
-    format: 'SVG preview · PNG · JPG · WebP export',
-    fileSize: 'Scalable demo preview · exports generated in browser',
-    compatibility: 'Windows · macOS · Web',
-    platforms: [],
-    license: 'GeneArt demo artwork — sample only; publication license not assigned',
-    creatorName: 'GeneArt Demo Collection',
-    tags: ['fantasy', 'nature', 'mountains', 'moon', 'landscape', 'night'],
+    id: 'art-moonlit-citadel', name: 'Aurora Citadel', category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Images'], artViewerMode: 'image', image: 'assets/art-library/aurora-citadel.svg',
+    description: 'A moonlit citadel beneath flowing aurora ribbons, set between high mountain silhouettes and a still reflective lake.',
+    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1920 × 1080 vector artwork',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
+    tags: ['fantasy', 'castle', 'aurora', 'moon', 'mountains', 'night landscape'],
     featured: true, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-neon-afterglow',
-    name: 'Neon Afterglow',
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Images'], artViewerMode: 'image',
-    image: 'assets/art-demo/neon-afterglow.svg',
-    description: 'A futuristic city skyline with bright neon lights, layered architecture and a dramatic twilight atmosphere.',
-    format: 'SVG preview · PNG · JPG · WebP export',
-    fileSize: 'Scalable demo preview · exports generated in browser',
+    id: 'art-neon-afterglow', name: 'Neon Meridian', category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Images'], artViewerMode: 'image', image: 'assets/art-library/neon-meridian.svg',
+    description: 'A rain-lit futuristic metropolis with layered towers, luminous architecture and a vivid electric avenue.',
+    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1920 × 1080 vector artwork',
     compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt demo artwork — sample only; publication license not assigned',
-    creatorName: 'GeneArt Demo Collection',
-    tags: ['city', 'sci-fi', 'neon', 'night', 'architecture', 'space'],
+    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
+    tags: ['sci-fi', 'cyberpunk', 'city', 'neon', 'architecture', 'night'],
     featured: true, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-emerald-path',
-    name: 'The Emerald Path',
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Images'], artViewerMode: 'image',
-    image: 'assets/art-demo/emerald-path.svg',
-    description: 'A quiet forest path surrounded by deep green woodland, layered hills and soft morning light.',
-    format: 'SVG preview · PNG · JPG · WebP export',
-    fileSize: 'Scalable demo preview · exports generated in browser',
+    id: 'art-emerald-path', name: 'Whispering Canopy', category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Images'], artViewerMode: 'image', image: 'assets/art-library/whispering-canopy.svg',
+    description: 'A deep green woodland scene with shafts of morning light, layered canopy and a winding stream.',
+    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1920 × 1080 vector artwork',
     compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt demo artwork — sample only; publication license not assigned',
-    creatorName: 'GeneArt Demo Collection',
-    tags: ['nature', 'forest', 'green', 'landscape', 'trees'],
+    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
+    tags: ['forest', 'nature', 'woodland', 'green', 'stream', 'landscape'],
     featured: false, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-golden-valley',
-    name: 'Gold of the Valley',
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Paintings'], artViewerMode: 'slideshow',
-    image: 'assets/art-demo/golden-valley-painting.svg',
-    description: 'A warm landscape painting study with golden light, layered mountains and expressive brush-stroke details.',
-    format: 'SVG preview · PNG · JPG · WebP export',
-    fileSize: 'Scalable demo painting · exports generated in browser',
+    id: 'art-golden-valley', name: 'Golden Passage', category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow', image: 'assets/art-library/golden-passage-painting.svg',
+    description: 'An original oil-painting-style landscape study with amber light, layered ridgelines and expressive brushwork.',
+    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1600 × 1200 painting artwork',
     compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt demo artwork — sample only; publication license not assigned',
-    creatorName: 'GeneArt Demo Collection',
-    tags: ['painting', 'oil painting', 'nature', 'landscape', 'golden', 'fine art'],
+    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
+    tags: ['painting', 'oil painting', 'golden', 'valley', 'mountains', 'fine art'],
     featured: true, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-stillness-blue',
-    name: 'Stillness in Blue',
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Paintings'], artViewerMode: 'slideshow',
-    image: 'assets/art-demo/stillness-blue-painting.svg',
-    description: 'A cool-toned fine-art landscape study exploring soft atmospheric light, distant mountains and layered blue colour.',
-    format: 'SVG preview · PNG · JPG · WebP export',
-    fileSize: 'Scalable demo painting · exports generated in browser',
+    id: 'art-stillness-blue', name: 'Blue Hour — Stillwater', category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow', image: 'assets/art-library/blue-hour-lake-painting.svg',
+    description: 'A cool-toned mountain lake painting with soft dawn light, layered peaks and textured water reflections.',
+    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1600 × 1200 painting artwork',
     compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt demo artwork — sample only; publication license not assigned',
-    creatorName: 'GeneArt Demo Collection',
-    tags: ['painting', 'abstract', 'blue', 'fine art', 'mountains'],
+    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
+    tags: ['painting', 'blue hour', 'lake', 'mountains', 'fine art', 'water'],
     featured: false, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-sakura-rain',
-    name: 'Garden After Rain',
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Paintings'], artViewerMode: 'slideshow',
-    image: 'assets/art-demo/sakura-rain-painting.svg',
-    description: 'A gentle garden painting with flowering trees, soft reflections and a calm evening palette.',
-    format: 'SVG preview · PNG · JPG · WebP export',
-    fileSize: 'Scalable demo painting · exports generated in browser',
+    id: 'art-sakura-rain', name: 'Sakura Courtyard', category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow', image: 'assets/art-library/sakura-courtyard-painting.svg',
+    description: 'A tranquil Japanese-inspired garden painting with flowering branches, still water and soft rain-light reflections.',
+    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1600 × 1200 painting artwork',
     compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt demo artwork — sample only; publication license not assigned',
-    creatorName: 'GeneArt Demo Collection',
-    tags: ['painting', 'garden', 'nature', 'sakura', 'flowers', 'fine art'],
+    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
+    tags: ['painting', 'sakura', 'japanese garden', 'flowers', 'pond', 'fine art'],
     featured: false, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-alpine-dawn-hdr',
-    name: 'Alpine Dawn — 360° Environment',
-    category: 'Art', type: 'art', price: 'Free',
+    id: 'art-alpine-dawn-hdr', name: 'Alpine Dawn — Radiance HDRI', category: 'Art', type: 'art', price: 'Free',
     subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'assets/art-demo/alpine-dawn-360.svg',
-    panoramaImage: 'assets/art-demo/alpine-dawn-360.svg',
-    panoramaWidth: 4096, panoramaHeight: 2048,
-    description: 'A wide equirectangular alpine environment preview displayed inside an interactive 3D sphere. Drag to rotate and scroll to zoom.',
-    format: '360° panorama preview · PNG · JPG · WebP export',
-    fileSize: '4096 × 2048 demo panorama',
-    compatibility: 'Three.js WebGL viewer · HDR workflow preview',
-    platforms: [],
-    license: 'GeneArt demo panorama — sample only; not a true 32-bit HDR source',
-    creatorName: 'GeneArt Demo Collection',
-    tags: ['hdr', 'hdri', '360', 'panorama', 'environment', 'alpine', 'mountains'],
+    image: 'assets/art-library/alpine-dawn-preview.svg', panoramaImage: 'assets/art-library/alpine-dawn-preview.svg',
+    hdrUrl: 'assets/art-library/alpine-dawn-environment.hdr', panoramaWidth: 1024, panoramaHeight: 512,
+    description: 'A dawn mountain environment supplied as a 32-bit Radiance HDR panorama. Preview it as a rotatable 3D globe or download the original HDRI.',
+    format: '32-bit Radiance HDR (.hdr) · 3D sphere preview', fileSize: '1024 × 512 · 32-bit Radiance RGBE',
+    compatibility: 'Blender · Unreal Engine · Unity · Three.js', platforms: [],
+    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
+    tags: ['hdr', 'hdri', 'radiance', '360', 'environment', 'alpine', 'mountains', 'dawn'],
     featured: true, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-desert-dusk-hdr',
-    name: 'Desert Dusk — 360° Environment',
-    category: 'Art', type: 'art', price: 'Free',
+    id: 'art-desert-dusk-hdr', name: 'Desert Dusk — Radiance HDRI', category: 'Art', type: 'art', price: 'Free',
     subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'assets/art-demo/desert-dusk-360.svg',
-    panoramaImage: 'assets/art-demo/desert-dusk-360.svg',
-    panoramaWidth: 4096, panoramaHeight: 2048,
-    description: 'A wide panoramic desert environment preview with a twilight sky and layered dunes, mapped onto a 3D sphere for 360° viewing.',
-    format: '360° panorama preview · PNG · JPG · WebP export',
-    fileSize: '4096 × 2048 demo panorama',
-    compatibility: 'Three.js WebGL viewer · HDR workflow preview',
-    platforms: [],
-    license: 'GeneArt demo panorama — sample only; not a true 32-bit HDR source',
-    creatorName: 'GeneArt Demo Collection',
-    tags: ['hdr', 'hdri', '360', 'panorama', 'environment', 'desert', 'dusk'],
+    image: 'assets/art-library/desert-dusk-preview.svg', panoramaImage: 'assets/art-library/desert-dusk-preview.svg',
+    hdrUrl: 'assets/art-library/desert-dusk-environment.hdr', panoramaWidth: 1024, panoramaHeight: 512,
+    description: 'A warm desert sunset environment supplied as a 32-bit Radiance HDR panorama. Rotate the textured 3D sphere or download the original HDRI.',
+    format: '32-bit Radiance HDR (.hdr) · 3D sphere preview', fileSize: '1024 × 512 · 32-bit Radiance RGBE',
+    compatibility: 'Blender · Unreal Engine · Unity · Three.js', platforms: [],
+    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
+    tags: ['hdr', 'hdri', 'radiance', '360', 'environment', 'desert', 'dusk', 'sunset'],
     featured: false, date: '2026-12-12', downloads: []
   },
   {
@@ -4245,18 +4203,25 @@ function geneArtDisposePanorama(runtime) {
   if (!runtime) return;
   if (runtime.raf) cancelAnimationFrame(runtime.raf);
   if (runtime.resizeHandler) window.removeEventListener('resize',runtime.resizeHandler);
+  if (runtime.resizeObserver) runtime.resizeObserver.disconnect();
   if (runtime.cleanupControls) runtime.cleanupControls();
-  if (runtime.texture) runtime.texture.dispose();
-  if (runtime.material) runtime.material.dispose();
-  if (runtime.geometry) runtime.geometry.dispose();
-  if (runtime.renderer) {
-    runtime.renderer.dispose();
-    runtime.renderer.forceContextLoss();
-    runtime.renderer.domElement.remove();
+  if (runtime.panoramaGroup) {
+    runtime.panoramaGroup.traverse(node => {
+      if (node.geometry) node.geometry.dispose();
+      const materials=Array.isArray(node.material)?node.material:(node.material?[node.material]:[]);
+      materials.forEach(material=>material.dispose());
+    });
+    runtime.panoramaGroup=null;
+  } else {
+    if (runtime.material) runtime.material.dispose();
+    if (runtime.geometry) runtime.geometry.dispose();
   }
-  runtime.raf=0;runtime.resizeHandler=null;runtime.cleanupControls=null;
-  runtime.texture=null;runtime.material=null;runtime.geometry=null;runtime.renderer=null;
-  runtime.panoramaAsset=null;
+  if (runtime.texture) runtime.texture.dispose();
+  if (runtime.renderer) {
+    runtime.renderer.dispose();runtime.renderer.forceContextLoss();runtime.renderer.domElement.remove();
+  }
+  runtime.raf=0;runtime.resizeHandler=null;runtime.resizeObserver=null;runtime.cleanupControls=null;
+  runtime.texture=null;runtime.material=null;runtime.geometry=null;runtime.renderer=null;runtime.panoramaAsset=null;
 }
 function cleanupGeneArtArtRuntime() {
   const runtime=geneArtArtRuntime;
@@ -4273,79 +4238,71 @@ function geneArtArtCollection(asset) {
 }
 async function geneArtInitArtPanorama(asset,host,runtime) {
   host.innerHTML='';
-  host.setAttribute('aria-label','Interactive 360 degree panorama. Drag to rotate and scroll to zoom.');
+  host.setAttribute('aria-label','Rotatable three-dimensional HDR environment sphere. Drag to rotate and scroll to zoom.');
   let THREE;
-  try { THREE=await import('three'); }
-  catch(error) {
-    if(geneArtArtRuntime===runtime)host.innerHTML='<div class="ga-art-viewer-message">The 3D viewer could not load. Check your internet connection and try again.</div>';
+  try {
+    try { THREE=await import('three'); }
+    catch(firstImportError) { THREE=await import('https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js'); }
+  } catch(error) {
+    if(geneArtArtRuntime===runtime)host.innerHTML='<div class="ga-art-viewer-message">The 3D sphere could not load. Check your internet connection and enable WebGL.</div>';
     return;
   }
   if(geneArtArtRuntime!==runtime||host.hidden)return;
   try {
-    const scene=new THREE.Scene();
-    const camera=new THREE.PerspectiveCamera(76,1,.1,1500);
-    camera.position.set(0,0,.1);
+    const scene=new THREE.Scene();scene.background=new THREE.Color(0x07140f);
+    const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,0,3.55);
     const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
-    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
     host.appendChild(renderer.domElement);
-    let texture=null,geometry=null,material=null;
-    if(asset.hdrUrl) {
-      const {RGBELoader}=await import('three/addons/loaders/RGBELoader.js');
-      if(geneArtArtRuntime!==runtime){renderer.dispose();return;}
-      texture=await new RGBELoader().loadAsync(asset.hdrUrl);
-      if(geneArtArtRuntime!==runtime){texture.dispose();renderer.dispose();return;}
-      texture.mapping=THREE.EquirectangularReflectionMapping;
-      scene.background=texture;
-    } else {
-      geometry=new THREE.SphereGeometry(500,96,64);
-      geometry.scale(-1,1,1);
-      texture=new THREE.TextureLoader().load(asset.panoramaImage||asset.image,loaded=>{
-        loaded.colorSpace=THREE.SRGBColorSpace;loaded.needsUpdate=true;
-      });
-      material=new THREE.MeshBasicMaterial({map:texture});
-      scene.add(new THREE.Mesh(geometry,material));
+    let texture=null,isHDR=false;
+    if(asset.hdrUrl){
+      try{
+        let RGBELoader;
+        try{({RGBELoader}=await import('three/addons/loaders/RGBELoader.js'));}
+        catch(loaderError){({RGBELoader}=await import('https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/loaders/RGBELoader.js'));}
+        if(geneArtArtRuntime!==runtime){renderer.dispose();return;}
+        texture=await new RGBELoader().loadAsync(asset.hdrUrl);
+        if(geneArtArtRuntime!==runtime){texture.dispose();renderer.dispose();return;}
+        texture.mapping=THREE.UVMapping;texture.colorSpace=THREE.LinearSRGBColorSpace;isHDR=true;
+      }catch(hdrError){console.warn('HDR source failed; using the panorama preview.',hdrError);}
     }
-    runtime.renderer=renderer;runtime.texture=texture;runtime.geometry=geometry;runtime.material=material;
-    let longitude=0,latitude=0,dragging=false,lastX=0,lastY=0;
-    const resize=()=>{
-      if(geneArtArtRuntime!==runtime)return;
-      const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);
-      renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
-    };
-    const pointerDown=event=>{dragging=true;lastX=event.clientX;lastY=event.clientY;host.classList.add('is-dragging');host.setPointerCapture?.(event.pointerId);};
-    const pointerMove=event=>{
-      if(!dragging)return;
-      longitude-=(event.clientX-lastX)*.12;
-      latitude=Math.max(-82,Math.min(82,latitude+(event.clientY-lastY)*.12));
-      lastX=event.clientX;lastY=event.clientY;
-    };
-    const pointerUp=()=>{dragging=false;host.classList.remove('is-dragging');};
-    const wheel=event=>{event.preventDefault();camera.fov=Math.max(38,Math.min(88,camera.fov+event.deltaY*.035));camera.updateProjectionMatrix();};
-    host.addEventListener('pointerdown',pointerDown);
-    host.addEventListener('pointermove',pointerMove);
-    host.addEventListener('pointerup',pointerUp);
-    host.addEventListener('pointercancel',pointerUp);
-    host.addEventListener('wheel',wheel,{passive:false});
-    runtime.cleanupControls=()=>{
-      host.removeEventListener('pointerdown',pointerDown);host.removeEventListener('pointermove',pointerMove);
-      host.removeEventListener('pointerup',pointerUp);host.removeEventListener('pointercancel',pointerUp);
-      host.removeEventListener('wheel',wheel);
-    };
-    runtime.resizeHandler=resize;window.addEventListener('resize',resize);resize();
-    const animate=()=>{
-      if(geneArtArtRuntime!==runtime)return;
-      if(!dragging)longitude+=.012;
-      camera.rotation.order='YXZ';
-      camera.rotation.y=THREE.MathUtils.degToRad(longitude);
-      camera.rotation.x=THREE.MathUtils.degToRad(latitude);
-      renderer.render(scene,camera);
-      runtime.raf=requestAnimationFrame(animate);
-    };
+    if(!texture){
+      texture=await new THREE.TextureLoader().loadAsync(asset.panoramaImage||asset.image);
+      texture.colorSpace=THREE.SRGBColorSpace;
+      if(geneArtArtRuntime!==runtime){texture.dispose();renderer.dispose();return;}
+    }
+    const group=new THREE.Group();
+    const sphereGeometry=new THREE.SphereGeometry(1.12,128,96);
+    const sphereMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:isHDR});
+    group.add(new THREE.Mesh(sphereGeometry,sphereMaterial));
+    const wireGeometry=new THREE.SphereGeometry(1.132,48,32);
+    const wireMaterial=new THREE.MeshBasicMaterial({color:0x7fffd0,wireframe:true,transparent:true,opacity:.075,depthWrite:false});
+    group.add(new THREE.Mesh(wireGeometry,wireMaterial));
+    const orbitGeometry=new THREE.TorusGeometry(1.34,.008,8,160);
+    const orbitMaterial=new THREE.MeshBasicMaterial({color:0x57e6be,transparent:true,opacity:.52});
+    const orbit=new THREE.Mesh(orbitGeometry,orbitMaterial);orbit.rotation.x=1.13;orbit.rotation.y=.24;group.add(orbit);
+    const orbit2Geometry=new THREE.TorusGeometry(1.39,.004,6,160);
+    const orbit2Material=new THREE.MeshBasicMaterial({color:0x4d9eff,transparent:true,opacity:.38});
+    const orbit2=new THREE.Mesh(orbit2Geometry,orbit2Material);orbit2.rotation.x=-.72;orbit2.rotation.y=.48;group.add(orbit2);
+    scene.add(group);runtime.panoramaGroup=group;runtime.renderer=renderer;runtime.texture=texture;
+    let longitude=-18,latitude=-7,dragging=false,lastX=0,lastY=0;
+    const resize=()=>{if(geneArtArtRuntime!==runtime)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+    const down=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;host.classList.add('is-dragging');host.setPointerCapture?.(e.pointerId);};
+    const move=e=>{if(!dragging)return;longitude+=(e.clientX-lastX)*.42;latitude=Math.max(-82,Math.min(82,latitude+(e.clientY-lastY)*.42));lastX=e.clientX;lastY=e.clientY;};
+    const up=()=>{dragging=false;host.classList.remove('is-dragging');};
+    const wheel=e=>{e.preventDefault();camera.position.z=Math.max(2.05,Math.min(5.6,camera.position.z+e.deltaY*.0022));};
+    host.addEventListener('pointerdown',down);host.addEventListener('pointermove',move);host.addEventListener('pointerup',up);host.addEventListener('pointercancel',up);host.addEventListener('lostpointercapture',up);host.addEventListener('wheel',wheel,{passive:false});
+    runtime.cleanupControls=()=>{host.removeEventListener('pointerdown',down);host.removeEventListener('pointermove',move);host.removeEventListener('pointerup',up);host.removeEventListener('pointercancel',up);host.removeEventListener('lostpointercapture',up);host.removeEventListener('wheel',wheel);};
+    runtime.resizeHandler=resize;window.addEventListener('resize',resize,{passive:true});
+    if('ResizeObserver'in window){runtime.resizeObserver=new ResizeObserver(resize);runtime.resizeObserver.observe(host);}
+    resize();
+    const animate=()=>{if(geneArtArtRuntime!==runtime)return;if(!dragging)longitude+=.11;group.rotation.y=THREE.MathUtils.degToRad(longitude);group.rotation.x=THREE.MathUtils.degToRad(latitude);renderer.render(scene,camera);runtime.raf=requestAnimationFrame(animate);};
     animate();
-  } catch(error) {
-    console.error('GeneArt Art panorama viewer:',error);
-    if(geneArtArtRuntime===runtime)host.innerHTML='<div class="ga-art-viewer-message">The 3D view is unavailable. Check that WebGL is enabled in this browser.</div>';
+  }catch(error){
+    console.error('GeneArt 3D HDR sphere viewer:',error);
+    if(geneArtArtRuntime===runtime)host.innerHTML='<div class="ga-art-viewer-message">The 3D sphere could not start. Check that WebGL is enabled in this browser.</div>';
+    if(runtime.renderer){runtime.renderer.dispose();runtime.renderer.domElement.remove();runtime.renderer=null;}
   }
 }
 function showGeneArtArtAsset(asset) {
@@ -4362,7 +4319,7 @@ function showGeneArtArtAsset(asset) {
   ).join('');
   const markup =
     '<div class="ga-art-detail">'+
-      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-demo-tag">SAMPLE PREVIEW</span></header>'+
+      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-original-tag">ZGENE NETWORK STUDIO / ORIGINAL ART</span></header>'+
       '<div class="ga-art-detail-grid">'+
         '<section class="ga-art-visual-column">'+
           '<div class="ga-art-main-stage" data-art-stage>'+
@@ -4382,9 +4339,10 @@ function showGeneArtArtAsset(asset) {
           '<div class="ga-art-specs"><div><small>COLLECTION</small><strong>Art / '+escapeHTML(subcategory)+'</strong></div>'+
             '<div><small>PREVIEW FORMAT</small><strong data-art-format>'+escapeHTML(asset.format||'PNG · JPG · WebP')+'</strong></div>'+
             '<div><small>IMAGE SIZE</small><strong data-art-resolution>'+escapeHTML(asset.panoramaWidth?asset.panoramaWidth+' × '+asset.panoramaHeight:'2048 × 1152 preview')+'</strong></div>'+
-            '<div><small>LICENSE</small><strong>Demo sample — terms pending</strong></div></div>'+
+            '<div><small>LICENSE</small><strong data-art-license>'+escapeHTML(asset.license||'GeneArt Network Studio')+'</strong></div></div>'+
           '<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div>'+
           '<div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div>'+
+          '<a class="ga-art-hdr-download" data-art-hdr-download hidden>↓ DOWNLOAD ORIGINAL HDRI (.HDR)</a>'+
           '<p class="ga-art-download-note">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>'+
           '<div class="ga-art-creator"><span>GENEART / CREATOR</span><strong data-art-creator>'+escapeHTML(asset.creatorName||'Creator details pending')+'</strong></div>'+
           '<div class="ga-art-tag-list" data-art-tags>'+ (asset.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('') +'</div>'+
@@ -4406,6 +4364,8 @@ function showGeneArtArtAsset(asset) {
   const resolution=root.querySelector('[data-art-resolution]');
   const creator=root.querySelector('[data-art-creator]');
   const tags=root.querySelector('[data-art-tags]');
+  const license=root.querySelector('[data-art-license]');
+  const hdrDownload=root.querySelector('[data-art-hdr-download]');
   const stageLabel=root.querySelector('[data-art-stage-label]');
   const renderSlide=()=>{
     const current=runtime.items[runtime.index];
@@ -4423,10 +4383,12 @@ function showGeneArtArtAsset(asset) {
     }
     title.textContent=current.name;
     description.textContent=current.description||'';
-    format.textContent=current.hdrUrl?'32-bit HDR environment':current.artViewerMode==='panorama'?'360° panorama demo · PNG / JPG / WebP':'PNG · JPG · WebP export';
+    format.textContent=current.hdrUrl?'32-bit Radiance HDR · 3D sphere':current.artViewerMode==='panorama'?'360° panorama · PNG / JPG / WebP':'SVG · PNG export · ConvertHub';
     resolution.textContent=current.panoramaWidth?current.panoramaWidth+' × '+current.panoramaHeight:'2048 × 1152 preview';
-    creator.textContent=current.creatorName||'Creator details pending';
+    creator.textContent=current.creatorName||'ZGene Network Studio';
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
+    if(license)license.textContent=current.license||'GeneArt Network Studio';
+    if(hdrDownload){hdrDownload.hidden=!current.hdrUrl;if(current.hdrUrl){hdrDownload.href=current.hdrUrl;hdrDownload.download=(current.id||'geneart-environment')+'.hdr';}}
     const stage=root.querySelector('[data-art-stage]');
     if(stage)stage.classList.toggle('is-painting-frame',current.artViewerMode==='slideshow');
     stageLabel.textContent=hdr?'360° PANORAMA / 3D SPHERE':current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';

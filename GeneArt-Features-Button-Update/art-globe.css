@@ -1,0 +1,9 @@
+/* Original Art gallery: visible 3D HDR globe and source-file action */
+.ga-art-original-tag{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:8px 11px;border:1px solid rgba(91,238,190,.3);border-radius:7px;background:linear-gradient(110deg,rgba(20,110,75,.22),rgba(24,76,135,.22));color:#b8ffe0;font-size:8px;font-weight:950;letter-spacing:.1em}
+.ga-art-panorama{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 48%,rgba(32,110,95,.35),transparent 38%),radial-gradient(ellipse at 50% 58%,rgba(38,104,188,.2),transparent 58%),linear-gradient(145deg,#07120e,#071725 65%,#060f18)!important;cursor:grab;touch-action:none;user-select:none}
+.ga-art-panorama.is-dragging{cursor:grabbing}
+.ga-art-panorama canvas{display:block;width:100%!important;height:100%!important;outline:none;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}
+.ga-art-hdr-download{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin-top:9px;padding:10px 14px;border:1px solid rgba(79,211,255,.42);border-radius:8px;background:linear-gradient(110deg,rgba(17,85,104,.46),rgba(17,55,107,.5));color:#bdefff;text-decoration:none;font-size:9px;font-weight:950;letter-spacing:.08em;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.ga-art-hdr-download:hover{transform:translateY(-2px);border-color:#68eaff;box-shadow:0 8px 24px rgba(30,190,245,.18)}
+.ga-art-hdr-download[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.ga-art-hdr-download{transition:none}}
