@@ -27,7 +27,7 @@ const FEATURE_ITEMS = [
   { id: 'converthub', name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
   { id: 'vtuber-kit', name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
   { id: 'vibeedit', name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
-  { id: 'gtv', name: 'GTV', detail: 'Video Sharing & Discovery', image: 'assets/features/cards/gtv.webp', number: '05' },
+  { id: 'gtv', name: 'GTV', detail: 'Video Entertainment', image: 'assets/features/cards/gtv.webp', number: '05' },
   { id: '3d-clone-studio', name: '3D Clone Studio', detail: '3D Model Cloning & Texture Studio', image: 'assets/features/cards/3d-clone-studio.svg', number: '06' }
 ];
 
@@ -210,21 +210,20 @@ const ASSETS = [
     featured: true, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-moorland-360-environment',
-    name: 'Autumn Moorland — 360° Environment',
+    id: 'art-alpine-dawn-hdr',
+    name: 'Alpine Dawn — Radiance HDRI',
     category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['360° Environments'], artViewerMode: 'panorama',
-    image: 'assets/arts/moorland-360-panorama.webp',
-    panoramaImage: 'assets/arts/moorland-360-panorama.webp',
-    panoramaWidth: 1774, panoramaHeight: 887,
-    description: 'A naturalistic 360° moorland panorama with a winding footpath, bracken-covered slopes, layered hills and softly lit evening clouds. Made for GeneArt as an AI-assisted environment artwork. Drag to rotate the textured sphere and scroll to zoom.',
-    format: 'Equirectangular 360° panorama · WebP source · PNG / JPG / WebP exports · 3D sphere',
-    fileSize: '1774 × 887 px · WebP',
-    compatibility: 'Blender · Unreal Engine · Unity · Three.js',
-    platforms: [],
-    license: 'GeneArt original · ZGene Network Studio',
+    subcategories: ['HDR Images'], artViewerMode: 'panorama',
+    image: 'assets/art-library/hdr-globe-preview.webp',
+    hdrUrl: 'assets/art-library/alpine-dawn-environment.hdr',
+    panoramaWidth: 1024, panoramaHeight: 512,
+    description: 'A 32-bit Radiance equirectangular environment displayed on GeneArt’s interactive 3D globe. Drag to rotate, scroll to zoom, or download the original HDR file.',
+    format: '32-bit Radiance HDR (.hdr) · 3D sphere',
+    fileSize: '1024 × 512 · RGBE',
+    compatibility: 'Blender · Unreal Engine · Unity · Three.js', platforms: [],
+    license: 'ZGene Network Studio — usage terms to be published',
     creatorName: 'ZGene Network Studio',
-    tags: ['360 panorama', 'environment art', 'moorland', 'landscape', 'bracken', 'evening light', 'equirectangular'],
+    tags: ['hdr', 'hdri', 'radiance', 'environment', '360', 'alpine', 'dawn', '3d'],
     featured: true, date: '2026-12-12', downloads: []
   },
   {
@@ -4299,7 +4298,7 @@ function geneArtArtCollection(asset) {
 }
 async function geneArtInitArtPanorama(asset,host,runtime) {
   host.innerHTML='';
-  host.setAttribute('aria-label','Rotatable three-dimensional environment panorama sphere. Drag to rotate and scroll to zoom.');
+  host.setAttribute('aria-label','Rotatable three-dimensional HDR environment sphere. Drag to rotate and scroll to zoom.');
   let THREE;
   try {
     try { THREE=await import('three'); }
@@ -4337,6 +4336,15 @@ async function geneArtInitArtPanorama(asset,host,runtime) {
     const sphereGeometry=new THREE.SphereGeometry(1.12,128,96);
     const sphereMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:isHDR});
     group.add(new THREE.Mesh(sphereGeometry,sphereMaterial));
+    const wireGeometry=new THREE.SphereGeometry(1.132,48,32);
+    const wireMaterial=new THREE.MeshBasicMaterial({color:0x7fffd0,wireframe:true,transparent:true,opacity:.075,depthWrite:false});
+    group.add(new THREE.Mesh(wireGeometry,wireMaterial));
+    const orbitGeometry=new THREE.TorusGeometry(1.34,.008,8,160);
+    const orbitMaterial=new THREE.MeshBasicMaterial({color:0x57e6be,transparent:true,opacity:.52});
+    const orbit=new THREE.Mesh(orbitGeometry,orbitMaterial);orbit.rotation.x=1.13;orbit.rotation.y=.24;group.add(orbit);
+    const orbit2Geometry=new THREE.TorusGeometry(1.39,.004,6,160);
+    const orbit2Material=new THREE.MeshBasicMaterial({color:0x4d9eff,transparent:true,opacity:.38});
+    const orbit2=new THREE.Mesh(orbit2Geometry,orbit2Material);orbit2.rotation.x=-.72;orbit2.rotation.y=.48;group.add(orbit2);
     scene.add(group);runtime.panoramaGroup=group;runtime.renderer=renderer;runtime.texture=texture;
     let longitude=-18,latitude=-7,dragging=false,lastX=0,lastY=0;
     const resize=()=>{if(geneArtArtRuntime!==runtime)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
@@ -4371,19 +4379,19 @@ function showGeneArtArtAsset(asset) {
   ).join('');
   const markup =
     '<div class="ga-art-detail">'+
-      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-original-tag">'+(asset.artViewerMode==='panorama'?'ZGENE NETWORK STUDIO / 360 ENVIRONMENT':'ZGENE NETWORK STUDIO / LIBRARY ART')+'</span></header>'+
+      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-original-tag">'+(subcategory==='HDR Images'?'ZGENE NETWORK STUDIO / HDR ENVIRONMENT':'ZGENE NETWORK STUDIO / LIBRARY ART')+'</span></header>'+
       '<div class="ga-art-detail-grid">'+
         '<section class="ga-art-visual-column">'+
           '<div class="ga-art-main-stage" data-art-stage>'+
             '<img data-art-main-preview src="'+escapeHTML(asset.image)+'" alt="'+escapeHTML(asset.name)+' preview">'+
             '<div class="ga-art-panorama" data-art-panorama hidden></div>'+
-            '<div class="ga-art-stage-label" data-art-stage-label>'+(asset.artViewerMode==='panorama'?'360° PANORAMA / 3D SPHERE':isPainting?'PAINTING / SLIDESHOW VIEW':'DIGITAL IMAGE / FULL PREVIEW')+'</div>'+
+            '<div class="ga-art-stage-label" data-art-stage-label>'+(subcategory==='HDR Images'?'360° PANORAMA / 3D SPHERE':isPainting?'PAINTING / SLIDESHOW VIEW':'DIGITAL IMAGE / FULL PREVIEW')+'</div>'+
           '</div>'+
           '<div class="ga-art-view-controls"><button type="button" data-art-step="-1">← PREVIOUS</button>'+
             (isPainting?'<button type="button" class="is-primary" data-art-slideshow>▶ START SLIDESHOW</button>':'')+
             '<button type="button" data-art-step="1">NEXT →</button><button type="button" data-art-fullscreen>⛶ FULL SCREEN</button></div>'+
           '<div class="ga-art-thumb-strip" aria-label="Artwork previews">'+thumbMarkup+'</div>'+
-          (asset.artViewerMode==='panorama'?'<div class="ga-art-panorama-hint">DRAG TO ROTATE · SCROLL TO ZOOM · AUTO ROTATION</div>':'')+
+          (subcategory==='HDR Images'?'<div class="ga-art-panorama-hint">DRAG TO ROTATE · SCROLL TO ZOOM · AUTO ROTATION</div>':'')+
         '</section>'+
         '<aside class="ga-art-info-panel">'+
           '<span class="ga-art-eyebrow" data-art-subcategory>'+escapeHTML(subcategory.toUpperCase())+'</span>'+
@@ -4393,9 +4401,9 @@ function showGeneArtArtAsset(asset) {
             '<div><small>IMAGE SIZE</small><strong data-art-resolution>'+escapeHTML(asset.panoramaWidth?asset.panoramaWidth+' × '+asset.panoramaHeight:'2048 × 1152 preview')+'</strong></div>'+
             '<div><small>LICENSE</small><strong data-art-license>'+escapeHTML(asset.license||'GeneArt Network Studio')+'</strong></div></div>'+
           '<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div>'+
-          '<div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" data-art-download="jpg">↓ DOWNLOAD JPG</button><button type="button" data-art-download="webp">↓ DOWNLOAD WEBP</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div>'+
-          '<div class="ga-art-download-source-grid"><a class="ga-art-download-link" data-art-hdr-download hidden target="_blank" rel="noopener noreferrer">↓ ORIGINAL HDR (.HDR)</a><a class="ga-art-download-link" data-art-exr-download hidden target="_blank" rel="noopener noreferrer">↓ OPENEXR (.EXR)</a></div>'+
-          '<p class="ga-art-download-note">Export the complete panorama as PNG, JPG or WebP, or open it in ConvertHub for other image formats.</p>'+
+          '<div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div>'+
+          '<a class="ga-art-hdr-download" data-art-hdr-download hidden>↓ DOWNLOAD ORIGINAL HDRI (.HDR)</a>'+
+          '<p class="ga-art-download-note">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>'+
           '<div class="ga-art-creator"><span>GENEART / CREATOR</span><strong data-art-creator>'+escapeHTML(asset.creatorName||'Creator details pending')+'</strong></div>'+
           '<div class="ga-art-tag-list" data-art-tags>'+ (asset.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('') +'</div>'+
         '</aside>'+
@@ -4418,7 +4426,6 @@ function showGeneArtArtAsset(asset) {
   const tags=root.querySelector('[data-art-tags]');
   const license=root.querySelector('[data-art-license]');
   const hdrDownload=root.querySelector('[data-art-hdr-download]');
-  const exrDownload=root.querySelector('[data-art-exr-download]');
   const stageLabel=root.querySelector('[data-art-stage-label]');
   const renderSlide=()=>{
     const current=runtime.items[runtime.index];
@@ -4436,11 +4443,12 @@ function showGeneArtArtAsset(asset) {
     }
     title.textContent=current.name;
     description.textContent=current.description||'';
-    format.textContent=current.format||'WebP · PNG export · ConvertHub';
+    format.textContent=current.hdrUrl?'32-bit Radiance HDR · 3D sphere':'WebP · PNG export · ConvertHub';
     resolution.textContent=(current.panoramaWidth||current.imageWidth)?(current.panoramaWidth||current.imageWidth)+' × '+(current.panoramaHeight||current.imageHeight):'Image dimensions unavailable';
     creator.textContent=current.creatorName||'ZGene Network Studio';
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
     if(license)license.textContent=current.license||'GeneArt Network Studio';
+    if(hdrDownload){hdrDownload.hidden=!current.hdrUrl;if(current.hdrUrl){hdrDownload.href=current.hdrUrl;hdrDownload.download=(current.id||'geneart-environment')+'.hdr';}}
     const stage=root.querySelector('[data-art-stage]');
     if(stage)stage.classList.toggle('is-painting-frame',current.artViewerMode==='slideshow');
     stageLabel.textContent=hdr?'360° PANORAMA / 3D SPHERE':current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
@@ -4468,7 +4476,7 @@ function showGeneArtArtAsset(asset) {
     try{
       let width=Number(current.panoramaWidth||current.imageWidth)||0,height=Number(current.panoramaHeight||current.imageHeight)||0;
       const canvas=document.createElement('canvas');
-      if(current.hdrUrl&&runtime.renderer&&!current.panoramaImage){
+      if(current.hdrUrl&&runtime.renderer){
         width=runtime.renderer.domElement.width;height=runtime.renderer.domElement.height;
         canvas.width=width;canvas.height=height;
         canvas.getContext('2d').drawImage(runtime.renderer.domElement,0,0);
@@ -4507,7 +4515,7 @@ function showGeneArtArtAsset(asset) {
       const current=runtime.items[runtime.index];
       try{
         const converterUrl=new URL('converthub/tools/image.html',window.location.href);
-        const sourceUrl=new URL(current.panoramaImage||current.image,window.location.href);
+        const sourceUrl=new URL(current.image,window.location.href);
         converterUrl.searchParams.set('source',sourceUrl.href);
         converterUrl.searchParams.set('filename',(current.id||'geneart-artwork')+'.'+(sourceUrl.pathname.split('.').pop()||'svg'));
         window.location.href=converterUrl.href;
@@ -4898,7 +4906,6 @@ function showFeatures() {
  artora:['Image editing and retouching tools','Brush, eraser, lasso and selection tools','Layers, history and canvas controls','Text and typography controls','UI design and component layouts','YouTube thumbnail workspace','Starter templates and creator assets','Signature and decorative badge studio','Background remover workflow','PNG, JPEG and WebP export'],
  converthub:['Image Converter — PNG, JPG, WebP, AVIF and resize','Audio Converter — WAV and MP3','Video Converter — local video to WebM','PDF Tools — images to PDF, merge, split and PNG','Document Converter — TXT, HTML, Markdown and DOCX','Data Converter — CSV, JSON, XML, YAML and TSV','Archive Tools — ZIP, extract and GZIP','3D Model Converter — GLB, OBJ, STL and PLY','2D to 3D — image relief, raised text and STL','Vector & Technical — SVG, GeoJSON, KML and CSV'],
  vibeedit:['Local video, image and audio import','Video, overlay, title and audio timeline tracks','Trim, move, split, duplicate and delete clips','Preview monitor with 16:9, 9:16, 1:1 and 4:3 formats','Text titles, subtitles, font and placement controls','Image crop, fit, scale, position and opacity','Nine visual looks, brightness, contrast and saturation','Basic green-screen colour key','Clip speed, volume, mute and audio fades','Offline-ready local projects and undo / redo','WebM or MP4 export when the browser supports it'],
- gtv:['Submit public YouTube video links without uploading video files','Preview the YouTube thumbnail from the submitted link','Pending-review status for new submissions','Discover approved videos in thumbnail cards','Search and filter the video catalogue','Play videos with the official YouTube embedded player','Open the original video on YouTube','Creator name, title, category and description records'],
  '3d-clone-studio':['Import GLB, GLTF, FBX, OBJ, STL, PLY, 3DS, DAE, VRM and USDZ references','Inspect the reference in an interactive 3D viewer','Generate a separate editable geometry variant','Adjust width, height, depth and shape variation','Apply base color, roughness, metalness and glow','Apply and adjust image textures across clone surfaces','Choose all surfaces or a specific mesh','Export the new variant as GLB, OBJ or STL']
 };
 function renderFeatureCapabilities(item) {
@@ -4923,17 +4930,17 @@ const renderFeatureDetail = item => `
           <h3>${escapeHTML(item.name)}</h3>
           <p>${escapeHTML(item.detail)}</p>
         </div>
-        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'OPEN IN EDITOR' : item.id === 'vibeedit' ? 'BROWSER EDITOR READY' : item.id === '3d-clone-studio' ? 'BROWSER STUDIO READY' : item.id === 'gtv' ? 'VIDEO SHARING DEMO READY' : 'NOT CONNECTED YET'}</span>
+        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'OPEN IN EDITOR' : item.id === 'vibeedit' ? 'BROWSER EDITOR READY' : item.id === '3d-clone-studio' ? 'BROWSER STUDIO READY' : 'NOT CONNECTED YET'}</span>
       </header>
 
       <section class="feature-app-preview-section" aria-label="Application workflow previews">
         <div class="feature-app-section-heading">
           <div>
             <span>01 / TOOL PREVIEWS</span>
-            <h4>${item.id === 'artora' ? 'Real screenshots from Artora' : item.id === 'vibeedit' ? 'VibeEdit video editing studio' : item.id === '3d-clone-studio' ? 'A complete reference-to-variant workflow' : item.id === 'gtv' ? 'GTV video discovery and link sharing' : 'Application screenshots'}</h4>
-            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'These images were captured directly from the running Artora editor. They show the actual image, UI design, YouTube, template and creator-tool workspaces.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : item.id === '3d-clone-studio' ? 'Upload a supported 3D reference, inspect it, generate an independent geometry variant, customize the clone in Texture Studio, then export the result. The current browser prototype uses mesh variation rather than a trained generative-AI reconstruction model.' : item.id === 'gtv' ? 'A live front-end demonstration of the GTV creator link form, YouTube thumbnail discovery cards and embedded player. Sample videos are real YouTube links; test submissions stay pending and local to this browser.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
+            <h4>${item.id === 'artora' ? 'Real screenshots from Artora' : item.id === 'vibeedit' ? 'VibeEdit video editing studio' : item.id === '3d-clone-studio' ? 'A complete reference-to-variant workflow' : 'Application screenshots'}</h4>
+            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'These images were captured directly from the running Artora editor. They show the actual image, UI design, YouTube, template and creator-tool workspaces.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : item.id === '3d-clone-studio' ? 'Upload a supported 3D reference, inspect it, generate an independent geometry variant, customize the clone in Texture Studio, then export the result. The current browser prototype uses mesh variation rather than a trained generative-AI reconstruction model.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? '10 REAL WORKSPACE CAPTURES' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : item.id === '3d-clone-studio' ? '3D VIEWER / TEXTURE EDITOR / EXPORT' : item.id === 'gtv' ? 'YOUTUBE LINKS / REVIEW / VIDEO DISCOVERY' : 'PREVIEW IMAGES COMING SOON'}</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? '10 REAL WORKSPACE CAPTURES' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : item.id === '3d-clone-studio' ? '3D VIEWER / TEXTURE EDITOR / EXPORT' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
         ${item.id === 'converthub' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
@@ -4987,32 +4994,28 @@ const renderFeatureDetail = item => `
   </div>
 </section>
 ` : item.id === 'vibeedit' ? `
-        <div class="feature-app-preview-grid feature-app-preview-grid-live vibeedit-feature-gallery">
-          <figure class="feature-app-preview-shot vibeedit-preview-card">
-            <img src="assets/features/screenshots/vibeedit-workspace-v2.svg" alt="VibeEdit video editing workspace showing media bin, large program monitor, editable timeline tracks and properties inspector" loading="lazy" decoding="async" width="1200" height="675">
-            <figcaption><strong>01 · EDITOR WORKSPACE</strong><span>Import media · Preview · Multi-track timeline · Properties</span></figcaption>
+        <div class="feature-app-preview-grid feature-app-preview-grid-live">
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/vibeedit-workspace.svg" alt="VibeEdit video editor workspace with preview monitor, timeline and creator presets" loading="lazy" decoding="async">
+            <figcaption><strong>01 · VibeEdit editor</strong><span>Preview, trim timeline, titles and export</span></figcaption>
           </figure>
-          <figure class="feature-app-preview-shot vibeedit-preview-card">
-            <img src="assets/features/screenshots/vibeedit-crop-colour.svg" alt="VibeEdit crop and colour tools with seven aspect ratios, a visible crop frame, image background choices, filters and adjustment sliders" loading="lazy" decoding="async" width="1200" height="675">
-            <figcaption><strong>02 · CROP &amp; COLOUR</strong><span>7 crop ratios · Platform formats · Filters · Adjustable colour</span></figcaption>
-          </figure>
-          <figure class="feature-app-preview-shot vibeedit-preview-card">
-            <img src="assets/features/screenshots/vibeedit-creator-tools.svg" alt="VibeEdit creator tools showing animated text styles, creator stickers, emoji graphics, particle effects, audio trimming and transitions" loading="lazy" decoding="async" width="1200" height="675">
-            <figcaption><strong>03 · CREATOR TOOLKIT</strong><span>Animated text · Stickers · Particle FX · Audio · Transitions</span></figcaption>
-          </figure>
+          <div class="feature-app-preview-slot">
+            <span class="feature-app-preview-index">02 / STARTER PRESETS</span>
+            <span class="feature-app-preview-plus" aria-hidden="true">▶</span>
+            <strong>Cinematic · Reel · Product</strong>
+            <small>Three editable layouts to start a video</small>
+          </div>
+          <div class="feature-app-preview-slot">
+            <span class="feature-app-preview-index">03 / EXPORT</span>
+            <span class="feature-app-preview-plus" aria-hidden="true">↗</span>
+            <strong>Browser WebM export</strong>
+            <small>One trimmed clip with a title and colour look</small>
+          </div>
         </div>` : item.id === '3d-clone-studio' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
           <div class="feature-app-preview-slot"><span class="feature-app-preview-index">01 / REFERENCE</span><span class="feature-app-preview-plus" aria-hidden="true">◇</span><strong>Multi-format 3D import</strong><small>Load a supported model and inspect it in 3D</small></div>
           <div class="feature-app-preview-slot"><span class="feature-app-preview-index">02 / NEW GEOMETRY</span><span class="feature-app-preview-plus" aria-hidden="true">✦</span><strong>Independent clone variant</strong><small>Adjust proportions and shape variation</small></div>
           <div class="feature-app-preview-slot"><span class="feature-app-preview-index">03 / TEXTURE STUDIO</span><span class="feature-app-preview-plus" aria-hidden="true">◈</span><strong>Material customization</strong><small>Color, image texture, roughness, metalness and glow</small></div>
-        </div>` : item.id === 'gtv' ? `
-        <div class="feature-app-preview-grid feature-app-preview-grid-live gtv-feature-preview-grid">
-          <figure class="feature-app-preview-shot">
-            <img src="https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg" alt="Real YouTube thumbnail for Me at the zoo" loading="lazy" decoding="async">
-            <figcaption><strong>01 · Video discovery</strong><span>Real YouTube thumbnail cards</span></figcaption>
-          </figure>
-          <div class="feature-app-preview-slot"><span class="feature-app-preview-index">02 / CREATOR SUBMISSION</span><span class="feature-app-preview-plus" aria-hidden="true">↗</span><strong>Paste a YouTube link</strong><small>Send title and creator details for review</small></div>
-          <div class="feature-app-preview-slot"><span class="feature-app-preview-index">03 / MODERATION</span><span class="feature-app-preview-plus" aria-hidden="true">✓</span><strong>Review before publishing</strong><small>Approved links appear in GTV discovery</small></div>
         </div>` : `
         <div class="feature-app-preview-grid">
           <div class="feature-app-preview-slot">
@@ -5042,13 +5045,13 @@ const renderFeatureDetail = item => `
           <span>03 / INFORMATION</span>
           <h4>About ${escapeHTML(item.name)}</h4>
           <p>${escapeHTML(item.detail)}</p>
-          <small>${item.id === 'artora' ? 'Artora is GeneArt’s full-screen image and creator-design workspace. Its editor interface includes Move, rectangular and elliptical selection, Lasso, Brush, Eraser, Pencil, Line, Ellipse, Gradient, Magic Wand, Fill, Colour Picker, Clone Stamp, Recolour, Crop, Text, Image Insert and Zoom tools. The workspace provides page tabs, Layers, History, colour controls, font family/size/weight/style settings, image-adjustment and effects menus, and PNG/JPEG/WebP export controls. Separate modes provide UI Design and YouTube thumbnail workspaces. Creator features include original starter templates, a UI component palette, drawn or typed Signature Studio, and a decorative Tick & Badge Library. The Background Remover workflow includes upload, original/result preview, edge-softness adjustment, transparent PNG download and Edit in Artora.' : item.id === 'vibeedit' ? 'VibeEdit is a free, offline-ready editing foundation with separate video, overlay, text and audio tracks; local media import; six built-in starter templates; landscape, portrait, square and 4:3 formats; crop/fit, scale and position controls; colour adjustments; a basic green-screen key; text titles; clip speed, fades, volume and mute; local project storage; and browser video export. The timeline does not impose a 30-minute cap. Long exports are rendered in real time and depend on device memory, codecs and browser file-writing support. Advanced keyframe animation, motion tracking, AI background removal, auto captions, professional colour grading, collaboration and guaranteed cross-device 4K export are not implemented yet.' : item.id === '3d-clone-studio' ? '3D Clone Studio is a browser-based reference and material workspace. It imports common formats including GLB, GLTF, FBX, OBJ, STL, PLY, 3DS, DAE, VRM and USDZ, displays the reference, creates a separate mesh and geometry variant, and provides proportion controls, per-surface or all-surface material editing, image-texture adjustments and GLB/OBJ/STL export. The current version performs local geometry variation and material editing; it is not yet a trained AI system that reconstructs unseen geometry or invents an entirely new character from prompts. Image-texture placement works best on models with UV maps.' : item.id === 'gtv' ? 'GTV is a video discovery and sharing platform. Creators submit YouTube watch links rather than uploading video files. GTV displays YouTube-provided thumbnails and plays approved videos through the YouTube embedded player. Submissions must be checked for availability, embedding permission, creator rights and platform policy before publication. This is a front-end demo: submissions are saved in this browser only. A secure shared database, authenticated moderator review and central creator records are still required before public launch.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
+          <small>${item.id === 'artora' ? 'Artora is GeneArt’s full-screen image and creator-design workspace. Its editor interface includes Move, rectangular and elliptical selection, Lasso, Brush, Eraser, Pencil, Line, Ellipse, Gradient, Magic Wand, Fill, Colour Picker, Clone Stamp, Recolour, Crop, Text, Image Insert and Zoom tools. The workspace provides page tabs, Layers, History, colour controls, font family/size/weight/style settings, image-adjustment and effects menus, and PNG/JPEG/WebP export controls. Separate modes provide UI Design and YouTube thumbnail workspaces. Creator features include original starter templates, a UI component palette, drawn or typed Signature Studio, and a decorative Tick & Badge Library. The Background Remover workflow includes upload, original/result preview, edge-softness adjustment, transparent PNG download and Edit in Artora.' : item.id === 'vibeedit' ? 'VibeEdit is a free, offline-ready editing foundation with separate video, overlay, text and audio tracks; local media import; six built-in starter templates; landscape, portrait, square and 4:3 formats; crop/fit, scale and position controls; colour adjustments; a basic green-screen key; text titles; clip speed, fades, volume and mute; local project storage; and browser video export. The timeline does not impose a 30-minute cap. Long exports are rendered in real time and depend on device memory, codecs and browser file-writing support. Advanced keyframe animation, motion tracking, AI background removal, auto captions, professional colour grading, collaboration and guaranteed cross-device 4K export are not implemented yet.' : item.id === '3d-clone-studio' ? '3D Clone Studio is a browser-based reference and material workspace. It imports common formats including GLB, GLTF, FBX, OBJ, STL, PLY, 3DS, DAE, VRM and USDZ, displays the reference, creates a separate mesh and geometry variant, and provides proportion controls, per-surface or all-surface material editing, image-texture adjustments and GLB/OBJ/STL export. The current version performs local geometry variation and material editing; it is not yet a trained AI system that reconstructs unseen geometry or invents an entirely new character from prompts. Image-texture placement works best on models with UV maps.' : 'Further information will be added from the actual application as it is developed. No unbuilt tools or capabilities are shown here.'}</small>
         </div>
 
         <div class="feature-app-actions">
-          ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'artora' ? '<a class="feature-app-use" href="artora/welcome" data-launch-artora>Open Editor <span aria-hidden="true">↗</span></a>' : item.id === 'vibeedit' ? '<a class="feature-app-use" href="vibeedit/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open VibeEdit video editor in a new tab">Open VibeEdit <span aria-hidden="true">↗</span></a>' : item.id === '3d-clone-studio' ? '<a class="feature-app-use" href="3d-clone-studio/index.html">Open 3D Clone Studio <span aria-hidden="true">↗</span></a>' : item.id === 'gtv' ? '<a class="feature-app-use" href="gtv/index.html">Open GTV <span aria-hidden="true">↗</span></a>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
-          ${item.id === 'artora' ? '<a class="feature-app-download" data-download-artora href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/artora-source-download.zip" download="Artora-Source-Package.zip" rel="noopener">Download Source ZIP <span aria-hidden="true">↓</span></a>' : item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Install ConvertHub <span aria-hidden="true">↓</span></button>' : item.id === 'vibeedit' ? '<a class="feature-app-download" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/vibeedit-download.zip" download="VibeEdit-Source-Package.zip">Download VibeEdit ZIP <span aria-hidden="true">↓</span></a>' : item.id === '3d-clone-studio' ? '<a class="feature-app-download" href="3d-clone-studio/index.html#exportGlb">Open model export controls <span aria-hidden="true">↗</span></a>' : item.id === 'gtv' ? '<a class="feature-app-download" href="gtv/index.html#submission-policy">View submission policy <span aria-hidden="true">↗</span></a>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download unavailable <span aria-hidden="true">·</span></button>'}
-          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'artora' ? 'Download the Artora source package with editor files, 15 SVG starter templates and preview artwork. Requires a local web server; this is not a Windows installer.' : item.id === 'vibeedit' ? 'Open the browser editor, or download the complete VibeEdit source package. The ZIP is source code, not a Windows installer.' : item.id === '3d-clone-studio' ? 'Import your reference, generate an independently editable mesh variant, tune the clone materials and export the result from the workspace.' : item.id === 'gtv' ? 'GTV plays original YouTube videos by embed. This demo stores test submissions on this device only; shared publishing and moderator accounts are not connected yet.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
+          ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'artora' ? '<a class="feature-app-use" href="artora/welcome.html" data-launch-artora>Open Editor <span aria-hidden="true">↗</span></a>' : item.id === 'vibeedit' ? '<a class="feature-app-use" href="vibeedit/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open VibeEdit video editor in a new tab">Open VibeEdit <span aria-hidden="true">↗</span></a>' : item.id === '3d-clone-studio' ? '<a class="feature-app-use" href="3d-clone-studio/index.html">Open 3D Clone Studio <span aria-hidden="true">↗</span></a>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
+          ${item.id === 'artora' ? '<a class="feature-app-download" data-download-artora href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/artora-source-download.zip" download="Artora-Source-Package.zip" rel="noopener">Download Source ZIP <span aria-hidden="true">↓</span></a>' : item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Install ConvertHub <span aria-hidden="true">↓</span></button>' : item.id === 'vibeedit' ? '<a class="feature-app-download" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/vibeedit-download.zip" download="VibeEdit-Source-Package.zip">Download VibeEdit ZIP <span aria-hidden="true">↓</span></a>' : item.id === '3d-clone-studio' ? '<a class="feature-app-download" href="3d-clone-studio/index.html#exportGlb">Open model export controls <span aria-hidden="true">↗</span></a>' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download unavailable <span aria-hidden="true">·</span></button>'}
+          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'artora' ? 'Download the Artora source package with editor files, 15 SVG starter templates and preview artwork. Requires a local web server; this is not a Windows installer.' : item.id === 'vibeedit' ? 'Open the browser editor, or download the complete VibeEdit source package. The ZIP is source code, not a Windows installer.' : item.id === '3d-clone-studio' ? 'Import your reference, generate an independently editable mesh variant, tune the clone materials and export the result from the workspace.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
         </div>
       </section>
     </section>`;
@@ -5103,9 +5106,7 @@ const renderFeatureDetail = item => `
             ? 'CONVERTHUB / LIVE WORKSPACE PREVIEW'
             : selected.id === '3d-clone-studio'
               ? '3D CLONE STUDIO / BROWSER WORKSPACE READY'
-              : selected.id === 'gtv'
-                ? 'GTV / YOUTUBE LINK SUBMISSION + DISCOVERY DEMO'
-                : 'FEATURE PREVIEW';
+              : 'FEATURE PREVIEW';
     } catch (error) {
       const host = detailHost || $('#modalContent');
       if (host) {
@@ -5468,7 +5469,7 @@ function initHeroShowcase() {
     'converthub': { headline: 'Move between', emphasis: 'file formats.', detail: 'File Conversion' },
     'vtuber-kit': { headline: 'Create. Stream.', emphasis: 'Share.', detail: 'Create · Stream · Share' },
     'vibeedit': { headline: 'Shape your', emphasis: 'video story.', detail: 'Video Editing' },
-    'gtv': { headline: 'Discover videos', emphasis: 'from creators.', detail: 'Video Sharing & Discovery' },
+    'gtv': { headline: 'Explore video', emphasis: 'entertainment.', detail: 'Video Entertainment' },
     '3d-clone-studio': { headline: 'Explore 3D', emphasis: 'model workflows.', detail: '3D Model Cloning & Texture Studio' }
   };
 
