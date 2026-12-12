@@ -32,28 +32,16 @@ const BASE = 'http://127.0.0.1:8787';
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible', timeout: 10000 });
     const launchHref = await launch.getAttribute('href');
-    assert(launchHref && /artora\/welcome(?:\.html)?$/.test(launchHref),
-      'GeneArt Open Editor points to the wrong Artora startup route: ' + launchHref);
+    assert(launchHref === '/artora/?launch=1',
+      'GeneArt Open Editor must point directly to the editor route: ' + launchHref);
 
     const startedAt = Date.now();
     await launch.click();
     await page.waitForURL(url =>
-      /\/artora\/welcome(?:\.html)?$/.test(url.pathname),
+      (url.pathname === '/artora/' || url.pathname === '/artora' || url.pathname === '/artora/index.html') &&
+      url.searchParams.get('launch') === '1',
       { timeout: 15000 });
-    await page.locator('#artoraSplash').waitFor({ state: 'visible', timeout: 10000 });
-    assert.equal(await page.locator('#loadingCountdown').innerText(), '5',
-      'Artora splash did not begin at five seconds');
-
-    const splashImage = await page.locator('#splashArtwork').evaluate(async img => {
-      await img.decode();
-      return { src: img.currentSrc, width: img.naturalWidth, height: img.naturalHeight };
-    });
-    assert(splashImage.width > 100 && splashImage.height > 100,
-      'Artora splash artwork failed to load: ' + JSON.stringify(splashImage));
-
-    await page.waitForURL(url =>
-      url.pathname === '/artora/' || url.pathname === '/artora' || url.pathname === '/artora/index.html',
-      { timeout: 12000 });
+    await page.locator('#artboard').waitFor({ state: 'visible', timeout: 10000 });
     await page.locator('#artboard').waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForFunction(() => {
       const start = document.querySelector('#startScreen');
@@ -87,12 +75,12 @@ const BASE = 'http://127.0.0.1:8787';
     assert(state.stageHeight > 300, 'Artora canvas stage is too short: ' + JSON.stringify(state));
     assert(state.brushPresent && state.undoPresent, 'Artora core toolbar controls are missing: ' + JSON.stringify(state));
     assert(state.cssLoaded, 'Artora stylesheet was not loaded');
-    assert(total >= 4500 && total < 12000, 'Artora did not switch from splash to editor after five seconds: ' + total + 'ms');
+    assert(total < 10000, 'Artora direct launch took too long: ' + total + 'ms');
     assert.equal(errors.length, 0, 'Artora browser errors: ' + errors.join(' | '));
     assert.equal(failedRequests.length, 0, 'Artora failed requests: ' + failedRequests.join(' | '));
 
     await page.screenshot({ path: 'test-results/artora-launch-smoke.png', fullPage: true });
-    console.log('PASS Artora launch:', JSON.stringify({ totalMs: total, splashImage, state }));
+    console.log('PASS Artora direct launch:', JSON.stringify({ totalMs: total, state }));
   } finally {
     await browser.close();
   }
