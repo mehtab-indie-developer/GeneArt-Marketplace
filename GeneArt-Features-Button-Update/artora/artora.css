@@ -4907,3 +4907,41 @@ html,body{
   .top-actions .top-button:hover,.top-actions .icon-action:hover{background:#65737d!important;color:#fff!important}
   .top-actions button:focus-visible{outline:2px solid #75c5f5!important;outline-offset:-2px!important}
 }
+
+
+/* ARTORA INTERACTION FIXES: non-blocking selection feedback and collapsible colour dock. */
+#selectionOverlay{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  pointer-events:none!important;
+  z-index:3!important;
+}
+#artboard{position:relative!important;z-index:1!important}
+#brushCursor{z-index:4!important;pointer-events:none!important}
+.right-colour-dock .right-dock-section-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;
+}
+.right-colour-dock .right-dock-section-heading button{
+  flex:0 0 auto!important;min-width:38px!important;height:23px!important;
+  padding:0 8px!important;border:1px solid #617687!important;border-radius:4px!important;
+  background:linear-gradient(180deg,#435363,#2d3945)!important;
+  color:#eaf5fb!important;font:700 8px/1 "Segoe UI",Arial,sans-serif!important;
+  cursor:pointer!important;
+}
+.right-colour-dock .right-dock-section-heading button:hover{
+  border-color:#68b8eb!important;background:#245b7c!important;color:#fff!important;
+}
+.right-colour-dock .right-dock-section-heading button:focus-visible{
+  outline:2px solid #65bdf5!important;outline-offset:2px!important;
+}
+.right-colour-dock.is-collapsed{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:hidden!important;padding-bottom:9px!important;
+}
+.right-colour-dock.is-collapsed .colour-dock-contents{display:none!important}
