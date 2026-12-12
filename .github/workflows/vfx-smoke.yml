@@ -1,0 +1,53 @@
+name: GeneArt VFX browser demo checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: geneart-vfx-browser-\${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  vfx-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install VFX browser test tools
+        run: |
+          npm install --no-save wrangler playwright
+          npx playwright install --with-deps chromium
+      - name: Start GeneArt Worker locally
+        run: |
+          npx wrangler dev --local --ip 127.0.0.1 --port 8788 > /tmp/geneart-vfx-wrangler.log 2>&1 &
+          echo $! > /tmp/geneart-vfx-wrangler.pid
+          for i in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:8788/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/geneart-vfx-wrangler.log
+          exit 1
+      - name: Test VFX viewport, controls, creator and related effects
+        run: node tests/vfx-smoke.cjs
+      - name: Upload VFX browser preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geneart-vfx-browser-preview
+          path: test-results/vfx-browser-preview.png
+          if-no-files-found: ignore
+      - name: Print Worker logs on failure
+        if: failure()
+        run: cat /tmp/geneart-vfx-wrangler.log
