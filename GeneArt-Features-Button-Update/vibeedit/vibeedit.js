@@ -376,6 +376,7 @@ function setCanvasSize(target){
  stage.classList.remove('ratio-landscape','ratio-portrait','ratio-square','ratio-classic','ratio-ratio45','ratio-ratio34','ratio-ratio23','ratio-ratio32');
  stage.classList.add('ratio-'+state.ratio);stage.style.aspectRatio=ratio[0]+' / '+ratio[1];
  stage.style.setProperty('--canvas-ratio',ratio[0]+' / '+ratio[1]);
+ $('[data-crop-ratio]').forEach(button=>button.classList.toggle('active',button.dataset.cropRatio===state.ratio));
 }
 function dimensions(el){
  return el?(el.videoWidth&&el.videoHeight?{w:el.videoWidth,h:el.videoHeight}:el.naturalWidth&&el.naturalHeight?{w:el.naturalWidth,h:el.naturalHeight}:null):null;
@@ -462,12 +463,12 @@ function drawTextClip(c,t=state.playhead){
  ctx.save();ctx.globalAlpha=opacity;ctx.translate(x+animX,y+animY);ctx.rotate(animRotation);ctx.transform(1,0,(Number(c.perspective)||0)/160,1,0,0);ctx.scale(animScale,animScale);
  ctx.font=italic+weight+' '+size+'px "'+family+'"';ctx.textAlign='left';ctx.textBaseline='middle';
  const spacing=clamp(c.letterSpacing||0,-5,30)*W/960,widths=[...title].map(ch=>ctx.measureText(ch).width+spacing),textWidth=Math.max(0,widths.reduce((a,b)=>a+b,0)-spacing),left=-textWidth/2,top=-size*.52,pad=size*.2;
- const bgOpacity=clamp(c.backgroundOpacity||0,0,100)/100;
+ const bgOpacity=clamp(c.backgroundOpacity??(c.textEffect==='panel'?60:0),0,100)/100;
  if(bgOpacity){ctx.globalAlpha=opacity*bgOpacity;ctx.fillStyle=c.textBackground||'#080d14';if(ctx.roundRect){ctx.beginPath();ctx.roundRect(left-pad,top-pad,textWidth+pad*2,size*1.55,pad*.35);ctx.fill();}else ctx.fillRect(left-pad,top-pad,textWidth+pad*2,size*1.55);ctx.globalAlpha=opacity;}
  const hi=clamp(c.highlightOpacity||0,0,100)/100;
  if(hi){ctx.globalAlpha=opacity*hi;ctx.fillStyle=c.highlightColor||'#ffe16a';ctx.fillRect(left-pad*.45,top+size*.53,textWidth+pad*.9,size*.16);ctx.globalAlpha=opacity;}
- ctx.shadowColor=c.shadowColor||'#000b';ctx.shadowBlur=clamp(c.shadowBlur??14,0,80)*W/960;ctx.shadowOffsetY=clamp(c.shadowOffset??3,0,40)*W/960;
- const strokeWidth=clamp(c.strokeWidth??(c.outline?3:0),0,24)*W/960,depth=clamp(c.depth||0,0,20)*W/960;
+ ctx.shadowColor=c.textEffect==='glow'?(c.textColor||'#fff'):(c.shadowColor||'#000b');ctx.shadowBlur=c.textEffect==='glow'?size*.34:clamp(c.shadowBlur??14,0,80)*W/960;ctx.shadowOffsetY=clamp(c.shadowOffset??3,0,40)*W/960;
+ const strokeWidth=clamp(c.strokeWidth??(c.outline?3:0),0,24)*W/960||(c.textEffect==='outline'?Math.max(2,size*.055):0),depth=clamp(c.depth||0,0,20)*W/960;
  if(depth){for(let d=depth;d>0;d-=Math.max(1,depth/5)){ctx.fillStyle='rgba(0,0,0,.45)';drawStyledGlyphs(title,left+d,d*.45,spacing,Number(c.bend)||0,false);}}
  if(strokeWidth){ctx.lineWidth=strokeWidth;ctx.strokeStyle=c.strokeColor||'#000';ctx.lineJoin='round';drawStyledGlyphs(title,left,0,spacing,Number(c.bend)||0,true);}
  let fill=c.textColor||'#fff';
