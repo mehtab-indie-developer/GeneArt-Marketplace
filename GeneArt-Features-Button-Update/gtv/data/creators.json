@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 10,
-  "description": "GTV creator registry schema. Creator records include details, external platform account URLs, and video submissions. The local Home feed reads only explicitly approved videos (status approved or approved=true), while pending submissions remain on creator profiles. Category chips cover all supported submission categories; format filters show all videos, regular videos, or Shorts. The Shorts side navigation applies the Shorts format filter, and Home resets filters. Search filters approved local entries by title, description, creator name, and category. This prototype stores profiles and videos in browser localStorage; cross-device shared discovery and a real moderation workflow require a central backend.",
+  "schemaVersion": 11,
+  "description": "GTV creator registry schema. Creator records include connected platform account URLs and submissions by external video link. The Create form lists only YouTube and other platforms linked to the selected creator account, validates the URL against the selected platform, and saves the platform, video URL, and creator account URL. YouTube links use an embedded preview; other platform links open on their hosting site for manual checking. Only approved videos appear publicly. This prototype stores profiles and subscriptions in browser localStorage; cross-device discovery and moderation require a central backend.",
   "profiles": {}
 }
