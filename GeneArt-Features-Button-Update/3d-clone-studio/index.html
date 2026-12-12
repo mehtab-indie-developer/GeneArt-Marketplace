@@ -685,7 +685,7 @@ async function openTextureInArtora(entry,channel){
  artoraTextureWindow=tab;artoraTextureReturn={token,key:entry.key,channel,outputName};
  try{
   const blob=await textureToBlob(texture),source=URL.createObjectURL(blob);customTextureUrls.push(source);
-  const target=new URL('/artora/',window.location.origin);
+  const target=new URL('/artora/index.html',window.location.origin);
   target.searchParams.set('launch','1');target.searchParams.set('textureSource',source);
   target.searchParams.set('textureName',stem+'.png');target.searchParams.set('textureReturnToken',token);
   tab.location.replace(target.href);
