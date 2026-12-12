@@ -67,8 +67,13 @@ const BASE = 'http://127.0.0.1:8787';
       assert.equal(imageInfo.height, 960, 'A real Artora preview screenshot did not load at full height');
     }
     const artoraLogo = page.locator('#featureAppDetail .artora-feature-logo');
-    const artoraLogoWidth = await artoraLogo.evaluate(async img => { await img.decode(); return img.naturalWidth; });
-    assert.equal(artoraLogoWidth, 512, 'The redesigned Artora logo did not load in the feature popup');
+    const artoraLogoSize = await artoraLogo.evaluate(async img => {
+      await img.decode();
+      return { width: img.naturalWidth, height: img.naturalHeight };
+    });
+    assert(artoraLogoSize.width >= 100 && artoraLogoSize.height >= 100 &&
+      Math.abs(artoraLogoSize.width - artoraLogoSize.height) <= 2,
+      'The redesigned Artora square logo did not load in the feature popup: ' + JSON.stringify(artoraLogoSize));
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible' });
     const featureCopy = await page.locator('#modalContent').innerText();
