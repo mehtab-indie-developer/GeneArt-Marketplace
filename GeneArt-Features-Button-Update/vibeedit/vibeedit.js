@@ -866,7 +866,10 @@ function wireStudioEnhancements(){
   else if(tool==='templates')$('#openTemplateBrowserButton').click();
   else if(tool==='text'){setToolTab('text');addTextClip();}
   else if(tool==='elements')$('#imageInput').click();
-  else if(tool==='stickers')addStickerClip('★');
+  else if(tool==='stickers'){
+   setToolTab('text');
+   $('#toolShelf').insertAdjacentHTML('beforeend','<div class="sticker-picker"><div class="tool-shelf-head"><span class="eyebrow">STICKER LIBRARY</span><strong>Choose a sticker</strong><small>Add it as an editable, animated timeline layer.</small></div><div class="sticker-picker-grid">'+['★','✦','♥','🔥','⚡','👑','✨','🎬','🌙','☀','🎧','💎'].map((item,index)=>'<button type="button" data-sticker="'+item+'" aria-label="Add sticker '+(index+1)+'">'+item+'</button>').join('')+'</div></div>');
+  }
   else if(tool==='filter')setToolTab('effects');
   else if(tool==='audio')setToolTab('audio');
   else if(tool==='transitions')setToolTab('transitions');
