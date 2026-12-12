@@ -353,14 +353,39 @@ function applyLookPreset(key){
  Object.assign(clip,settings);updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();toast('Applied '+key.toUpperCase()+' look.');
 }
 function applyTransitionPreset(key){
- const presets={crossfade:{type:'crossfade',duration:.65,label:'Cross dissolve'},soft:{type:'crossfade',duration:.8,label:'Cross dissolve'},quick:{type:'crossfade',duration:.22,label:'Quick dissolve'},wipe:{type:'wipe',duration:.7,label:'Wipe'},zoom:{type:'zoom',duration:.7,label:'Zoom in'},'slide-left':{type:'slide-left',duration:.65,label:'Slide left'},'slide-right':{type:'slide-right',duration:.65,label:'Slide right'},fadein:{type:'crossfade',duration:.8,label:'Fade in'},fadeout:{type:'crossfade',duration:.8,label:'Fade out'},smooth:{type:'crossfade',duration:.45,label:'Smooth dissolve'},none:{type:'none',duration:0,label:'Instant cut'}};
- const preset=presets[key],clip=selectedClip();
+ const presets={
+  crossfade:{type:'crossfade',duration:.65,label:'Crossfade'},wipe:{type:'wipe',duration:.7,label:'Wipe'},
+  zoom:{type:'zoom',duration:.7,label:'Zoom'},'slide-left':{type:'slide-left',duration:.65,label:'Slide left'},
+  'slide-right':{type:'slide-right',duration:.65,label:'Slide right'},'slide-up':{type:'slide-up',duration:.65,label:'Slide up'},
+  'slide-down':{type:'slide-down',duration:.65,label:'Slide down'},spin:{type:'spin',duration:.8,label:'Spin'},
+  blur:{type:'blur',duration:.7,label:'Blur'},flash:{type:'flash',duration:.45,label:'Flash'},
+  radial:{type:'radial',duration:.7,label:'Radial reveal'},flip:{type:'flip',duration:.7,label:'Flip'},
+  glitch:{type:'glitch',duration:.55,label:'Glitch'},quick:{type:'crossfade',duration:.22,label:'Quick dissolve'},
+  soft:{type:'crossfade',duration:.8,label:'Soft dissolve'},none:{type:'none',duration:0,label:'Remove transition'}
+ };
+ const preset=presets[key];
+ const clip=state.transitionTargetId?state.clips.find(item=>item.id===state.transitionTargetId):selectedClip();
  if(!preset)return;
- if(!clip){toast('Select the incoming clip on V1 or V2 first.');return;}
- if(!['video','overlay'].includes(clip.track)){toast('Transitions apply to video and overlay clips.');return;}
- clip.transitionIn=preset.type;clip.transitionDuration=preset.duration;
- if(key==='fadeout')clip.fadeOut=preset.duration;
- renderInspector();updateTimeline();drawFrame(state.playhead);scheduleSave();toast(preset.label+' attached to the incoming clip.');
+ if(!clip){toast('Click the + between two video or image clips first.');return;}
+ if(!['video','overlay'].includes(clip.track)){toast('Transitions apply between image and video clips.');return;}
+ const originalStart=clip.transitionBaseStart??clip.start;
+ const previous=state.clips.filter(item=>item.id!==clip.id&&item.track===clip.track&&isVisual(assetById(item.assetId))&&(item.transitionBaseStart??item.start)<originalStart)
+  .sort((a,b)=>(a.start+a.duration)-(b.start+b.duration)).at(-1);
+ if(key==='none'){
+  if(clip.transitionBaseStart!==undefined)clip.start=clip.transitionBaseStart;
+  clip.transitionBaseStart=undefined;clip.transitionIn='none';clip.transitionDuration=0;
+ }else{
+  if(!previous){toast('Add another image or video before this clip on the same track.');return;}
+  if(clip.transitionBaseStart===undefined)clip.transitionBaseStart=clip.start;
+  const requested=clamp(preset.duration,.12,Math.min(1.5,clip.duration*.45,previous.duration*.45));
+  const newStart=Math.max(previous.start+.08,originalStart-requested);
+  clip.start=newStart;clip.transitionIn=preset.type;clip.transitionDuration=Math.max(.08,originalStart-newStart);
+  clip.transitionEasing='ease-out';
+ }
+ state.transitionTargetId=null;state.selectedId=clip.id;
+ state.playhead=clip.start;
+ updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();
+ toast(preset.label+(key==='none'?' removed.':' inserted between clips.'));
 }
 function snapTimelineTime(value,excludeId){
  if(!state.snap)return value;
@@ -376,12 +401,14 @@ function renderToolShelf(tab=state.toolTab){
   audio:'<div class="tool-shelf-head"><span class="eyebrow">AUDIO WORKSPACE</span><strong>Music, voice and sound</strong><small>Import audio files, then place them on A1. Select an audio clip to adjust volume, speed and fades.</small></div><div class="tool-shelf-grid"><button type="button" class="tool-card" data-tool-action="audio"><span>♫</span><strong>Import audio</strong><small>MP3 · WAV · M4A · OGG</small></button><button type="button" class="tool-card" data-tool-action="voice"><span>◉</span><strong>Voice / SFX</strong><small>Import a voiceover or effect</small></button></div><div class="tool-shelf-tip">Tip: Use clip volume in the Inspector and add fades for smoother audio entrances and exits.</div>',
   text:'<div class="tool-shelf-head"><span class="eyebrow">TITLES & GRAPHICS</span><strong>Choose a text layout</strong><small>Each preset adds an editable text clip. Select it to change words, font, colour and position.</small></div><div class="tool-shelf-grid"><button type="button" class="tool-card" data-text-preset="title"><span>T</span><strong>Main title</strong><small>Large centred headline</small></button><button type="button" class="tool-card" data-text-preset="subtitle"><span>≡</span><strong>Subtitle</strong><small>Supporting message</small></button><button type="button" class="tool-card" data-text-preset="lower"><span>▰</span><strong>Lower third</strong><small>Name and role layout</small></button><button type="button" class="tool-card" data-text-preset="quote"><span>“</span><strong>Quote card</strong><small>Expressive statement</small></button><button type="button" class="tool-card" data-text-preset="chapter"><span>01</span><strong>Chapter title</strong><small>Section divider</small></button><button type="button" class="tool-card" data-text-preset="caption"><span>CC</span><strong>Caption line</strong><small>Short on-screen text</small></button></div>',
   effects:'<div class="tool-shelf-head"><span class="eyebrow">LOOKS & COLOUR</span><strong>Apply a visual treatment</strong><small>Choose a look for the selected visual clip. Fine-tune brightness, contrast and saturation in the Inspector.</small></div><div class="tool-look-grid"><button type="button" data-look-preset="original"><i class="look-swatch look-original"></i><b>Original</b></button><button type="button" data-look-preset="cinematic"><i class="look-swatch look-cinematic"></i><b>Cinematic</b></button><button type="button" data-look-preset="monochrome"><i class="look-swatch look-mono"></i><b>B&amp;W</b></button><button type="button" data-look-preset="warm"><i class="look-swatch look-warm"></i><b>Warm</b></button><button type="button" data-look-preset="cool"><i class="look-swatch look-cool"></i><b>Cool</b></button><button type="button" data-look-preset="vintage"><i class="look-swatch look-vintage"></i><b>Vintage</b></button><button type="button" data-look-preset="dream"><i class="look-swatch look-dream"></i><b>Soft dream</b></button><button type="button" data-look-preset="vivid"><i class="look-swatch look-vivid"></i><b>Vivid</b></button><button type="button" data-look-preset="noir"><i class="look-swatch look-noir"></i><b>Noir</b></button></div><div class="tool-shelf-tip">Looks are non-destructive clip settings. Choose Original to remove the preset.</div>',
-  transitions:'<div class="tool-shelf-head"><span class="eyebrow">CLIP TRANSITIONS</span><strong>Animate between scenes</strong><small>Select the incoming clip on V1 or V2, then choose a transition. A diamond marker appears at the cut.</small></div><div class="tool-transition-grid"><button type="button" data-transition-preset="soft"><span>◐</span><b>Soft fade</b><small>0.8s in / out</small></button><button type="button" data-transition-preset="quick"><span>◒</span><b>Quick fade</b><small>0.22s in / out</small></button><button type="button" data-transition-preset="fadein"><span>◓</span><b>Fade in</b><small>0.8s entrance</small></button><button type="button" data-transition-preset="fadeout"><span>◑</span><b>Fade out</b><small>0.8s exit</small></button><button type="button" data-transition-preset="smooth"><span>◔</span><b>Smooth fade</b><small>0.45s in / out</small></button><button type="button" data-transition-preset="none"><span>—</span><b>Remove fade</b><small>Instant cut</small></button></div><div class="tool-shelf-tip">Select a video, image, audio or text clip on the timeline before applying a fade.</div>'
+  transitions:'<div class="tool-shelf-head"><span class="eyebrow">CLIP TRANSITIONS · FREE</span><strong>Choose the animation at the + marker</strong><small>Click the + between two clips. VibeEdit overlaps the incoming scene automatically.</small></div><div class="tool-transition-grid">'+[['crossfade','Crossfade','◐'],['wipe','Wipe','◧'],['zoom','Zoom','⌕'],['slide-left','Slide left','←'],['slide-right','Slide right','→'],['slide-up','Slide up','↑'],['slide-down','Slide down','↓'],['spin','Spin','⟳'],['blur','Blur','◌'],['flash','Flash','✦'],['radial','Radial','◎'],['flip','Flip','▱'],['glitch','Glitch','⌁'],['quick','Quick fade','◒'],['none','Remove','×']].map(item=>'<button type="button" data-transition-preset="'+item[0]+'"><span>'+item[2]+'</span><b>'+item[1]+'</b><small>FREE</small></button>').join('')+'</div><div class="transition-target-status">'+(state.transitionTargetId?'Incoming clip selected · choose a transition above.':'Use the + marker between clips to choose its transition.')+'</div>'
  };
  host.innerHTML=content[tab]||content.media;
  if(tab==='effects'){
   const cards=Array.from({length:69},(_,i)=>{const n=i+1,h=(n*37)%360;return '<button type="button" class="filter-preset-card" data-filter-preset="'+n+'" title="Apply filter FT'+String(n).padStart(2,'0')+'"><i style="--filter-hue:'+h+'deg"></i><b>FT'+String(n).padStart(2,'0')+'</b></button>';}).join('');
   host.insertAdjacentHTML('beforeend','<div class="filter-browser"><div class="section-title"><strong>Filter library</strong><span>69 PRESETS</span></div><div class="filter-preset-grid">'+cards+'</div></div>');
+  const particleCards=PARTICLE_PRESETS.map(item=>'<button type="button" class="particle-preset-card" data-particle-preset="'+item.key+'"><i style="--particle-color:'+item.color+'">✦</i><b>'+item.name+'</b><small>FREE PARTICLE FX</small></button>').join('');
+  host.insertAdjacentHTML('beforeend','<div class="particle-library"><div class="section-title"><strong>Particle system</strong><span>20 FREE FX</span></div><p>Add particles as an editable FX timeline layer. Adjust count, speed, size, colour and blend in Properties.</p><div class="particle-preset-grid">'+particleCards+'</div></div>');
  }
  if(tab==='text')host.insertAdjacentHTML('beforeend','<div class="tool-shelf-tip">Advanced typography controls are available in Properties after selecting a title.</div>');
 }
