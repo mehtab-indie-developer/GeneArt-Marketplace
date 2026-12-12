@@ -21,9 +21,11 @@ const BASE = 'http://127.0.0.1:8788';
     assert.equal(await cards.count(), 4, 'The VFX category should contain four showcase assets.');
     await page.locator('#assetGrid').scrollIntoViewIfNeeded();
     const homeScrollBeforeOpen = await page.evaluate(() => window.scrollY);
+    const particleCard = page.locator('#assetGrid [data-open-asset="vfx-particles"]');
+    const particleCardTopBeforeOpen = await particleCard.evaluate(el => el.getBoundingClientRect().top);
     assert(homeScrollBeforeOpen > 0, 'The scroll regression test must open the VFX viewer from a non-zero homepage position.');
 
-    await page.locator('#assetGrid [data-open-asset="vfx-particles"]').click();
+    await particleCard.click();
     await page.locator('.ga-vfx-detail-page').waitFor({ state: 'visible' });
     const canvas = page.locator('[data-vfx-canvas]');
     await canvas.waitFor({ state: 'visible' });
@@ -95,8 +97,11 @@ const BASE = 'http://127.0.0.1:8788';
     await page.locator('.ga-vfx-detail-page').waitFor({ state: 'detached' });
     await page.waitForTimeout(80);
     const homeScrollAfterClose = await page.evaluate(() => window.scrollY);
+    const particleCardTopAfterClose = await particleCard.evaluate(el => el.getBoundingClientRect().top);
     assert(Math.abs(homeScrollAfterClose - homeScrollBeforeOpen) < 3,
       'Returning home did not preserve the previous homepage scroll position.');
+    assert(Math.abs(particleCardTopAfterClose - particleCardTopBeforeOpen) < 3,
+      'Returning home did not preserve the clicked VFX card position in the viewport.');
 
     for (const [assetId, environment] of [
       ['vfx-arcstorm-lightning', 'frozen'],
