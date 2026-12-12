@@ -1,0 +1,201 @@
+name: Add 10 CC0 HDRI Environments
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-hdri-batch.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-hdri-batch
+  cancel-in-progress: false
+
+jobs:
+  import-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Download 10 verified Poly Haven CC0 HDRIs and add catalogue entries
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const crypto = require('node:crypto');
+
+          const root = 'GeneArt-Features-Button-Update';
+          const artDir = path.join(root, 'assets', 'art-library');
+          const entries = [
+            { id:'studio_small_09', slug:'studio-small-09', tags:['studio','indoor','softbox','product lighting'] },
+            { id:'brown_photostudio_02', slug:'brown-photostudio-02', tags:['studio','interior','warm light','photography'] },
+            { id:'wide_street_01', slug:'wide-street-01', tags:['city','street','urban','midday','sunlight'] },
+            { id:'shanghai_bund', slug:'shanghai-bund', tags:['city','night','neon','skyline','river'] },
+            { id:'belfast_sunset', slug:'belfast-sunset', tags:['sunset','hills','grassland','evening','sky'] },
+            { id:'kloofendal_48d_partly_cloudy', slug:'kloofendal-48d-partly-cloudy', tags:['sky','clouds','hills','midday','outdoor'] },
+            { id:'satara_night', slug:'satara-night', tags:['night','stars','milky way','village','outdoor'] },
+            { id:'sunflowers', slug:'sunflowers', tags:['sunflowers','field','summer','midday','outdoor'] },
+            { id:'empty_warehouse_01', slug:'empty-warehouse-01', tags:['warehouse','industrial','interior','fluorescent','window light'] },
+            { id:'golden_gate_hills', slug:'golden-gate-hills', tags:['hills','grassland','mountains','midday','partly cloudy'] }
+          ];
+
+          async function getJson(url) {
+            const response = await fetch(url, { headers:{'User-Agent':'GeneArt Marketplace HDRI importer'} });
+            if (!response.ok) throw new Error('HTTP ' + response.status + ' while requesting ' + url);
+            return response.json();
+          }
+
+          async function download(url) {
+            const response = await fetch(url, { headers:{'User-Agent':'GeneArt Marketplace HDRI importer'} });
+            if (!response.ok) throw new Error('Download HTTP ' + response.status + ': ' + url);
+            return Buffer.from(await response.arrayBuffer());
+          }
+
+          function bytesLabel(bytes) {
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+          }
+
+          function authorsText(authors) {
+            if (!authors || typeof authors !== 'object') return 'Poly Haven Contributors';
+            const values = Object.entries(authors).map(([name, role]) => {
+              const roleText = Array.isArray(role) ? role.join(', ') : String(role || '');
+              return roleText && roleText !== 'All' ? name + ' · ' + roleText : name;
+            });
+            return values.length ? values.join('; ') + ' · Poly Haven' : 'Poly Haven Contributors';
+          }
+
+          function entryCode(item) {
+            const obj = {
+              id:'art-polyhaven-hdri-' + item.slug,
+              name:item.info.name,
+              category:'Art',
+              type:'art',
+              price:'Free',
+              subcategories:['HDR Images'],
+              artViewerMode:'panorama',
+              image:'assets/art-library/' + item.slug + '-preview.png',
+              hdrUrl:'assets/art-library/' + item.slug + '_1k.hdr',
+              panoramaWidth:item.previewWidth,
+              panoramaHeight:item.previewHeight,
+              description:item.info.description || ('A real-world panoramic lighting environment from Poly Haven: ' + item.info.name + '.'),
+              format:'Radiance HDR (.hdr) · Interactive 3D sphere',
+              fileSize:'1K RGBE · ' + bytesLabel(item.hdrBytes),
+              compatibility:'Blender · Unreal Engine · Unity · Three.js',
+              platforms:[],
+              license:'CC0 1.0 Universal — Public Domain · Poly Haven',
+              creatorName:authorsText(item.info.authors),
+              creatorUrl:'https://polyhaven.com/a/' + item.id,
+              tags:Array.from(new Set(['hdr','hdri','environment','panorama'].concat(item.tags, item.info.tags || []))).slice(0,24),
+              featured:true,
+              date:'2026-12-13',
+              downloads:[]
+            };
+            return '  ' + JSON.stringify(obj, null, 2) + ',';
+          }
+
+          (async () => {
+            fs.mkdirSync(artDir, {recursive:true});
+            let app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+            const anchor = "  {\n    id: 'motion-curves',";
+            if (!app.includes(anchor)) throw new Error('Could not find Art catalogue insertion point before motion-curves.');
+
+            const completed = [];
+            for (const item of entries) {
+              const listingId = 'art-polyhaven-hdri-' + item.slug;
+              if (app.includes("id: '" + listingId + "'") || app.includes('"id": "' + listingId + '"')) {
+                throw new Error('Duplicate HDRI listing already exists: ' + listingId);
+              }
+
+              const info = await getJson('https://api.polyhaven.com/info/' + item.id);
+              if (!info || !info.name || !info.authors) throw new Error('Incomplete Poly Haven metadata for ' + item.id);
+
+              const files = await getJson('https://api.polyhaven.com/files/' + item.id);
+              const hdrFile = files && files.hdri && files.hdri['1k'] && files.hdri['1k'].hdr;
+              if (!hdrFile || !hdrFile.url || !hdrFile.md5) throw new Error('Missing 1K Radiance HDR download metadata for ' + item.id);
+
+              const hdrBuffer = await download(hdrFile.url);
+              const md5 = crypto.createHash('md5').update(hdrBuffer).digest('hex');
+              if (md5.toLowerCase() !== String(hdrFile.md5).toLowerCase()) {
+                throw new Error('MD5 verification failed for ' + item.id + ': ' + md5);
+              }
+              const hdrHeader = hdrBuffer.subarray(0, 16).toString('ascii');
+              if (!hdrHeader.startsWith('#?RADIANCE') && !hdrHeader.startsWith('#?RGBE')) {
+                throw new Error('Downloaded file is not a Radiance HDR: ' + item.id);
+              }
+
+              const previewUrl = 'https://cdn.polyhaven.com/asset_img/primary/' + item.id + '.png?height=512&quality=95';
+              const previewBuffer = await download(previewUrl);
+              if (previewBuffer.length < 10000 || previewBuffer.readUInt32BE(0) !== 0x89504e47) {
+                throw new Error('Invalid panorama preview PNG for ' + item.id);
+              }
+              const previewWidth = previewBuffer.readUInt32BE(16);
+              const previewHeight = previewBuffer.readUInt32BE(20);
+              if (!previewWidth || !previewHeight || Math.abs(previewWidth / previewHeight - 2) > 0.04) {
+                throw new Error('Expected a 2:1 equirectangular preview for ' + item.id + ', got ' + previewWidth + 'x' + previewHeight);
+              }
+
+              const hdrName = item.slug + '_1k.hdr';
+              const previewName = item.slug + '-preview.png';
+              fs.writeFileSync(path.join(artDir, hdrName), hdrBuffer);
+              fs.writeFileSync(path.join(artDir, previewName), previewBuffer);
+              item.info = info;
+              item.hdrBytes = hdrBuffer.length;
+              item.previewWidth = previewWidth;
+              item.previewHeight = previewHeight;
+              completed.push(item);
+              console.log('Verified HDRI:', info.name, '| ' + bytesLabel(hdrBuffer.length), '| ' + previewWidth + 'x' + previewHeight, '| CC0 | ' + authorsText(info.authors));
+            }
+
+            app = app.replace(anchor, completed.map(entryCode).join('\n') + '\n' + anchor);
+            fs.writeFileSync(path.join(root, 'app.js'), app);
+
+            const indexPath = path.join(root, 'index.html');
+            let html = fs.readFileSync(indexPath, 'utf8');
+            if (!/app\.js\?[^"'\s]+/.test(html)) throw new Error('Could not find app.js cache key');
+            html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-hdri-batch-20261213-10');
+            fs.writeFileSync(indexPath, html);
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+      - name: Validate catalogue and HDR files
+        shell: bash
+        run: |
+          node --check GeneArt-Features-Button-Update/app.js
+          for slug in studio-small-09 brown-photostudio-02 wide-street-01 shanghai-bund belfast-sunset kloofendal-48d-partly-cloudy satara-night sunflowers empty-warehouse-01 golden-gate-hills; do
+            test -s "GeneArt-Features-Button-Update/assets/art-library/$slug"_1k.hdr
+            test -s "GeneArt-Features-Button-Update/assets/art-library/$slug-preview.png"
+            grep -q "art-polyhaven-hdri-$slug" GeneArt-Features-Button-Update/app.js
+          done
+          echo "Validated 10 local HDR files and 10 panorama previews."
+
+      - name: Commit imported HDRIs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/art-library
+          git commit -m "Add 10 local CC0 HDRI environments"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+
+      - name: Deploy storefront to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.173.1"
+          command: deploy --config wrangler.jsonc
