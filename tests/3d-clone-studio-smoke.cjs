@@ -295,7 +295,7 @@ const GLTF_BIN = (() => {
     assert.equal(await artoraPopup.locator('#sendTextureBack').isVisible(), true, 'Artora did not show its Apply to 3D Studio return action');
     await artoraPopup.locator('#sendTextureBack').click();
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.texture?.name === 'geneart-smoke-texture-artora-edited.png', null, { timeout: 15000 });
-    textureState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.texture);
+    let textureState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.texture);
     assert.equal(textureState.hasMap, true, 'Artora-edited bitmap was not returned to the clone material');
     await artoraPopup.close();
 
@@ -305,8 +305,8 @@ const GLTF_BIN = (() => {
     await page.locator('#textureAssetGrid [data-edit-prop="repeatU"]').evaluate(el => { el.value = '3'; });
     await page.locator('#textureAssetGrid [data-edit-prop="rotation"]').selectOption('90');
     await page.locator('#textureAssetGrid [data-texture-action="apply-edit"]').click();
-    let textureState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.texture);
-    assert.equal(textureState.repeat, 3, 'Texture Edit did not apply UV repeat to the selected map');
+    textureState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.texture);
+    assert.equal(textureState.repeat, 3, 'Texture UV Adjust did not apply UV repeat to the selected map');
 
     // ConvertHub opens its image converter with the selected material map supplied as the source image.
     const converterPopupPromise = page.waitForEvent('popup');
@@ -347,6 +347,27 @@ const GLTF_BIN = (() => {
     scale = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.scale);
     assert(Math.abs(scale[0] - scale[1]) < 0.001 && Math.abs(scale[1] - scale[2]) < 0.001, 'Preserve proportions did not use uniform scale');
 
+    // Visual guide includes the attribution licence and a generated credit notice.
+    await page.locator('.studio-nav [data-page="guide"]').click();
+    assert.equal(await page.locator('#cloneLicenseTitle').isVisible(), true, 'Visual Guide is missing the Clone Attribution License');
+    assert.equal(await page.locator('#licenseModelName').inputValue(), 'geneart-smoke-cube', 'License model name did not default to the imported asset name');
+    await page.locator('#licenseModelName').fill('GeneArt Smoke Cube');
+    await page.locator('#licenseOriginalCreator').fill('Original Model Author');
+    await page.locator('#licenseCloneCreditName').fill('GeneArt Studio');
+    await page.locator('#licenseSourceReference').fill('https://example.com/original-model');
+    const creditPreview = await page.locator('#licenseCreditPreview').innerText();
+    assert(creditPreview.includes('GeneArt Smoke Cube') && creditPreview.includes('Original Model Author') && creditPreview.includes('GeneArt Studio'), 'Required attribution line did not update from licence fields');
+    const licenseDownloadPromise = page.waitForEvent('download');
+    await page.locator('#downloadCloneLicense').click();
+    const licenseDownload = await licenseDownloadPromise;
+    assert.equal(licenseDownload.suggestedFilename(), 'geneart-smoke-cube.LICENSE-GCAL-1.0.txt', 'Attribution licence download filename is wrong');
+    fs.mkdirSync('test-results', { recursive: true });
+    const licensePath = 'test-results/geneart-smoke-cube.LICENSE-GCAL-1.0.txt';
+    await licenseDownload.saveAs(licensePath);
+    const licenseText = fs.readFileSync(licensePath, 'utf8');
+    assert(licenseText.includes('GeneArt Clone Attribution License 1.0') && licenseText.includes('REQUIRED CREDIT'), 'Downloaded licence is missing its terms or required credit section');
+    assert(licenseText.includes('Original Model Author') && licenseText.includes('GeneArt Smoke Cube'), 'Downloaded licence did not preserve model and creator names');
+    await page.locator('[data-extra-page="guide"] [data-page="studio"]').click();
     // Reset view button and all three export download routes.
     await page.locator('#resetBtn').click();
     assert((await page.locator('#toast').innerText()).includes('Views reset'), 'Reset view button did not respond');
@@ -354,14 +375,14 @@ const GLTF_BIN = (() => {
     let downloadPromise = page.waitForEvent('download');
     await page.locator('#exportTop').click();
     let download = await downloadPromise;
-    assert.equal(download.suggestedFilename(), 'geneart-exact-clone.glb', 'Top export did not download exact-clone GLB');
+    assert.equal(download.suggestedFilename(), 'geneart-smoke-cube-exact-clone.glb', 'Top export did not download exact-clone GLB');
 
     await page.locator('.studio-nav [data-page="exports"]').click();
     await page.locator('#queueFormat').selectOption('obj');
     downloadPromise = page.waitForEvent('download');
     await page.locator('#queueExportBtn').click();
     download = await downloadPromise;
-    assert.equal(download.suggestedFilename(), 'geneart-exact-clone.obj', 'Export queue did not download exact-clone OBJ');
+    assert.equal(download.suggestedFilename(), 'geneart-smoke-cube-exact-clone.obj', 'Export queue did not download exact-clone OBJ');
 
     await page.locator('[data-extra-page="exports"] [data-page="studio"]').click();
     assert.equal(await page.locator('#studioHome').isVisible(), true, 'Export queue Back to studio button did not navigate back');
@@ -369,7 +390,7 @@ const GLTF_BIN = (() => {
     downloadPromise = page.waitForEvent('download');
     await page.locator('#exportBtn').click();
     download = await downloadPromise;
-    assert.equal(download.suggestedFilename(), 'geneart-exact-clone.stl', 'Inspector export did not download exact-clone STL');
+    assert.equal(download.suggestedFilename(), 'geneart-smoke-cube-exact-clone.stl', 'Inspector export did not download exact-clone STL');
 
     // The separate procedural action intentionally changes vertex positions.
     await page.locator('#variationBtn').click();
