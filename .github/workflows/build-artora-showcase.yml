@@ -1,0 +1,39 @@
+name: Build Artora showcase artwork
+
+on:
+  push:
+    branches: [artora-showcase-art-upload]
+    paths:
+      - ".artora-art-base64/BUILD_REQUEST"
+
+permissions:
+  contents: write
+
+jobs:
+  assemble-artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Assemble and validate the WebP image
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p GeneArt-Features-Button-Update/artora/assets
+          cat .artora-art-base64/part-*.txt | tr -d '\r\n' | base64 --decode > GeneArt-Features-Button-Update/artora/assets/artora-showcase.webp
+          test "$(wc -c < GeneArt-Features-Button-Update/artora/assets/artora-showcase.webp)" -eq 23282
+          test "$(head -c 4 GeneArt-Features-Button-Update/artora/assets/artora-showcase.webp)" = "RIFF"
+          test "$(dd if=GeneArt-Features-Button-Update/artora/assets/artora-showcase.webp bs=1 skip=8 count=4 2>/dev/null)" = "WEBP"
+          echo "PASS: Artora showcase WebP decoded and validated."
+
+      - name: Commit the image asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf .artora-art-base64
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/artora/assets/artora-showcase.webp .artora-art-base64
+          git commit -m "Add original Artora welcome-page showcase artwork"
+          git push origin "HEAD:$GITHUB_REF_NAME"
