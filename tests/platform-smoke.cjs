@@ -78,11 +78,6 @@ const BASE = 'http://127.0.0.1:8787';
       'Artora source download does not point to its packaged source branch');
     assert.equal(await sourceDownload.getAttribute('download'), 'Artora-Source-Package.zip',
       'Artora source download is missing its package filename');
-    const sourceHref = await sourceDownload.getAttribute('href');
-    assert(sourceHref && sourceHref.endsWith('/archive/refs/heads/artora-source-download.zip'),
-      'The Artora source button has an invalid archive target: ' + sourceHref);
-    assert.equal(await sourceDownload.getAttribute('download'), 'Artora-Source-Package.zip',
-      'The Artora source ZIP link is missing its download filename');
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible' });
     assert.match(await launch.innerText(), /Open Editor/i, 'Artora launch button is not clearly labelled Open Editor');
@@ -157,6 +152,26 @@ const BASE = 'http://127.0.0.1:8787';
     const viewportTone = await page.locator('#canvasStage').evaluate(el => getComputedStyle(el).backgroundColor);
     assert.equal(viewportTone, 'rgb(48, 56, 64)',
       'The central canvas surround does not match the dark Artora painting workspace: ' + viewportTone);
+    const editorGeometry = await page.evaluate(() => {
+      const editor = document.querySelector('.editor');
+      const stage = document.querySelector('#canvasStage');
+      const canvas = document.querySelector('#artboard');
+      return {
+        gridRows: getComputedStyle(editor).gridTemplateRows.split(/\\s+/).length,
+        stageHeight: Math.round(stage.getBoundingClientRect().height),
+        canvasWidth: Math.round(canvas.getBoundingClientRect().width),
+        canvasHeight: Math.round(canvas.getBoundingClientRect().height),
+        titleBarHeight: Math.round(document.querySelector('.topbar').getBoundingClientRect().height)
+      };
+    });
+    assert.equal(editorGeometry.gridRows, 6,
+      'Artora editor must allocate six rows: menus, settings, document, pages, canvas and status bar. ' + JSON.stringify(editorGeometry));
+    assert(editorGeometry.stageHeight > 500,
+      'Artora central canvas workspace was collapsed. ' + JSON.stringify(editorGeometry));
+    assert(editorGeometry.canvasWidth > 500 && editorGeometry.canvasHeight > 300,
+      'Artora drawing canvas is not visibly sized. ' + JSON.stringify(editorGeometry));
+    assert(editorGeometry.titleBarHeight <= 36,
+      'Artora title bar is taller than the compact desktop reference. ' + JSON.stringify(editorGeometry));
 
     await page.locator('.tool-button[data-tool="brush"]').click();
     await page.locator('#brushPreset').selectOption('soft');
