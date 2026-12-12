@@ -108,7 +108,26 @@ const BASE = 'http://127.0.0.1:8787';
     const splashDuration = Date.now() - splashStartedAt;
     assert(splashDuration >= 8500 && splashDuration <= 14500,
       'Artora did not automatically open after approximately 10 seconds: ' + splashDuration + 'ms');
-    await page.locator('#startScreen').waitFor({ state: 'hidden' });
+    const startScreen = page.locator('#startScreen');
+    if (await startScreen.isVisible()) {
+      await page.locator('#startNewPage').click();
+      if (await startScreen.isVisible()) await page.locator('#newDocument').click();
+    }
+    const startState = await page.evaluate(() => ({
+      hidden: document.querySelector('#startScreen').hidden,
+      display: getComputedStyle(document.querySelector('#startScreen')).display,
+      title: document.querySelector('#documentTitle')?.textContent,
+      dimensions: document.querySelector('#documentDimensions')?.textContent,
+      pageTabs: document.querySelectorAll('#pageTabList [data-page-index]').length,
+      pageButtons: {
+        start: !!document.querySelector('#startNewPage'),
+        top: !!document.querySelector('#newDocument')
+      }
+    }));
+    assert(startState.hidden,
+      'Artora New Page did not close the start screen. State: ' + JSON.stringify(startState) +
+      ' | Browser errors: ' + errors.join(' || '));
+    await startScreen.waitFor({ state: 'hidden' });
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
 
@@ -224,13 +243,28 @@ const BASE = 'http://127.0.0.1:8787';
     assert.equal(await page.locator('#canvasSizeWidth').inputValue(), '600', 'Percentage resize did not preview the new pixel width');
     assert.equal(await page.locator('#canvasSizeHeight').inputValue(), '400', 'Percentage resize did not preview the new pixel height');
     await page.locator('[data-canvas-size-mode="absolute"]').click();
+    assert.equal(await page.locator('#canvasSizeKeepRatio').isChecked(), false,
+      'Returning from percentage mode should restore independent width and height editing');
     await page.locator('#canvasSizeResolution').fill('144');
     assert(Math.abs(Number(await page.locator('#canvasPrintWidth').inputValue()) - 8.33) < .02,
       'Print width did not update when resolution changed');
+    await page.locator('#canvasResolutionUnit').selectOption('cm');
+    assert(Math.abs(Number(await page.locator('#canvasSizeResolution').inputValue()) - 56.69) < .03,
+      'Resolution units did not convert from pixels per inch to pixels per centimetre');
+    await page.locator('#canvasResolutionUnit').selectOption('inch');
+    assert(Math.abs(Number(await page.locator('#canvasSizeResolution').inputValue()) - 144) < .01,
+      'Changing resolution units altered the actual print resolution');
     await page.locator('#canvasPrintUnit').selectOption('cm');
     assert(Math.abs(Number(await page.locator('#canvasPrintWidth').inputValue()) - 21.17) < .03,
       'Print width did not convert to centimetres');
     await page.locator('#canvasPrintUnit').selectOption('inch');
+    await page.locator('#canvasSizeKeepRatio').check();
+    await page.locator('#canvasPrintWidth').fill('10');
+    assert.equal(await page.locator('#canvasSizeWidth').inputValue(), '1440',
+      'Changing the physical print width did not update pixel width');
+    assert.equal(await page.locator('#canvasSizeHeight').inputValue(), '960',
+      'Maintain aspect ratio did not update pixel height from print width');
+    await page.locator('#canvasSizeKeepRatio').uncheck();
     await page.locator('#canvasAnchorSelect').selectOption('center');
     assert(await page.locator('#canvasAnchorGrid [data-canvas-anchor="center"]').evaluate(el => el.classList.contains('selected')),
       'Anchor dropdown did not synchronize with the 3 × 3 anchor selector');
