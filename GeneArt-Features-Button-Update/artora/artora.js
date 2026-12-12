@@ -4210,4 +4210,49 @@ syncToolOptions(activeTool);
 syncFullscreenButton();
 
 initialize();
+
+// 3D Clone Studio texture bridge: open a selected material bitmap as an editable
+// Artora image page, then send the finished PNG back to the originating clone.
+const artoraTextureParams=new URLSearchParams(window.location.search);
+const artoraTextureSource=artoraTextureParams.get('textureSource');
+const artoraTextureReturnToken=artoraTextureParams.get('textureReturnToken');
+const artoraTextureName=(artoraTextureParams.get('textureName')||'geneart-texture.png').replace(/[\\/:*?"<>|]+/g,'_').slice(0,120);
+const sendTextureBackButton=$('#sendTextureBack');
+if(artoraTextureReturnToken&&window.opener&&!window.opener.closed&&sendTextureBackButton){
+  sendTextureBackButton.hidden=false;
+  sendTextureBackButton.addEventListener('click',async()=>{
+    if(!window.opener||window.opener.closed){say('The 3D Clone Studio window is no longer available.');return;}
+    sendTextureBackButton.disabled=true;
+    try{
+      renderCanvas(false);
+      const finishedBlob=await new Promise((resolve,reject)=>{
+        canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Artora could not export this edited texture.')),'image/png');
+      });
+      window.opener.postMessage({
+        type:'GENEART_ARTORA_TEXTURE_UPDATE',
+        token:artoraTextureReturnToken,
+        blob:finishedBlob
+      },window.location.origin);
+      say('Edited texture sent back to 3D Clone Studio.');
+    }catch(error){
+      console.error(error);say('Could not return this texture: '+error.message);
+    }finally{
+      renderCanvas(true);sendTextureBackButton.disabled=false;
+    }
+  });
+}
+if(artoraTextureSource){
+  (async()=>{
+    try{
+      const response=await fetch(artoraTextureSource);
+      if(!response.ok)throw new Error('Texture transfer was not available ('+response.status+').');
+      const blob=await response.blob();
+      if(!blob.type.startsWith('image/'))throw new Error('The transferred file is not an image.');
+      const file=new File([blob],artoraTextureName,{type:blob.type});
+      openImageAsNewPage(file);
+    }catch(error){
+      console.error(error);say('Could not load the texture from 3D Clone Studio: '+error.message);
+    }
+  })();
+}
 })();
