@@ -673,7 +673,7 @@ import {GLTFExporter} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
 import {OBJExporter} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/exporters/OBJExporter.js';
 import {STLExporter} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/exporters/STLExporter.js';
 import {clone as cloneSkinnedScene} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/SkeletonUtils.js';
-const $=id=>document.getElementById(id);let reference=null,clone=null,refScene,cloneScene,refRenderer,cloneRenderer,refControls,cloneControls,refMixer=[],cloneMixer=[],toastTimer,lastTopology=null,scanActive=false,scanProgress=0,scanBeamVisible=false,scanBeamY=0,scanParticleCount=0,scanRingVisible=false,scanGyroRingCount=0,scanMetrics={meshes:0,vertices:0,faces:0,points:0},artoraTextureWindow=null,artoraTextureReturn=null,selectedTextureMaterialKey='',selectedTextureChannel='map',lastReferenceFile=null,lastReferenceFiles=[],pendingTextureTarget=null,textureEditorOpenKey='';const customTextureUrls=[];
+const $=id=>document.getElementById(id);let reference=null,clone=null,refScene,cloneScene,refRenderer,cloneRenderer,refControls,cloneControls,refMixer=[],cloneMixer=[],toastTimer,lastTopology=null,scanActive=false,scanProgress=0,scanBeamVisible=false,scanBeamY=0,scanParticleCount=0,scanRingVisible=false,scanGyroRingCount=0,scanOuterShellRadius=0,scanModelBoundingRadius=0,scanMetrics={meshes:0,vertices:0,faces:0,points:0},artoraTextureWindow=null,artoraTextureReturn=null,selectedTextureMaterialKey='',selectedTextureChannel='map',lastReferenceFile=null,lastReferenceFiles=[],pendingTextureTarget=null,textureEditorOpenKey='';const customTextureUrls=[];
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
 function makeView(host){const scene=new THREE.Scene();scene.background=new THREE.Color('#101d2e');const ambient=new THREE.AmbientLight(0xffffff,.25);const hemi=new THREE.HemisphereLight(0xc9e5ff,0x263347,1.6);const key=new THREE.DirectionalLight(0xfff4e8,2.8);key.position.set(4,7,5);const fill=new THREE.DirectionalLight(0x75c8ff,1.25);fill.position.set(-5,2,-3);const rim=new THREE.DirectionalLight(0x8f9cff,1.15);rim.position.set(1,4,-6);scene.add(ambient,hemi,key,fill,rim);const grid=new THREE.GridHelper(12,24,0x35516b,0x20344b);grid.position.y=0;scene.add(grid);const camera=new THREE.PerspectiveCamera(42,1,.01,1000);camera.position.set(4,3,5);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;host.prepend(renderer.domElement);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,0,0);function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();return{scene,camera,renderer,controls,host,lights:{ambient,hemi,key,fill,rim},grid}}
 const rv=makeView($('refView')),cv=makeView($('cloneView'));({scene:refScene,camera:window.rcam,renderer:refRenderer,controls:refControls}=rv);({scene:cloneScene,renderer:cloneRenderer,controls:cloneControls}=cv);const dracoLoader=new DRACOLoader();dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');const ktx2Loader=new KTX2Loader().setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/basis/');ktx2Loader.detectSupport(refRenderer);function makeGLTFLoader(manager){const loader=new GLTFLoader(manager);loader.setDRACOLoader(dracoLoader);loader.setKTX2Loader(ktx2Loader);loader.setMeshoptDecoder(MeshoptDecoder);return loader}
@@ -710,33 +710,27 @@ async function runReferenceScan(){
  scanActive=true;scanProgress=0;scanBeamVisible=false;scanParticleCount=0;scanRingVisible=false;$('refView').classList.add('is-scanning');
  reference.updateMatrixWorld(true);
  const box=new THREE.Box3().setFromObject(reference),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
- const height=Math.max(size.y,.001),top=box.max.y+height*.025,bottom=box.min.y-height*.025;
+ const height=Math.max(size.y,.001);scanModelBoundingRadius=Math.hypot(size.x,size.y,size.z)*.5;scanOuterShellRadius=Math.max(Math.hypot(size.x,size.y,size.z)*.64,.08);const top=center.y+scanOuterShellRadius*1.06,bottom=center.y-scanOuterShellRadius*1.06;
  const scanTheme=document.documentElement.dataset.theme||'dark',scanPalettes={dark:{low:new THREE.Color('#1b70d2'),high:new THREE.Color('#1ce0c5'),highlight:new THREE.Color('#e0ffff'),accent:0x62f3e5,secondary:0x428edb,plane:new THREE.Color('#48eadf'),bright:0x9dffff},light:{low:new THREE.Color('#1475bb'),high:new THREE.Color('#00aa9a'),highlight:new THREE.Color('#f0ffff'),accent:0x087fbd,secondary:0x00a79d,plane:new THREE.Color('#26a8bd'),bright:0x73d9e8},skyblue:{low:new THREE.Color('#2476ff'),high:new THREE.Color('#35caff'),highlight:new THREE.Color('#e2f8ff'),accent:0x70e1ff,secondary:0x3aa9ff,plane:new THREE.Color('#37baff'),bright:0x9be8ff},yellow:{low:new THREE.Color('#d88b22'),high:new THREE.Color('#ffcf42'),highlight:new THREE.Color('#fff5c8'),accent:0xffe16a,secondary:0xffad3d,plane:new THREE.Color('#ffc94f'),bright:0xfff1a4}},scanPalette=scanPalettes[scanTheme]||scanPalettes.dark;
- const band=Math.max(height*.065,.035),records=[];let totalTriangles=0,totalVertices=0;
+ const band=Math.max(scanOuterShellRadius*.075,.035),records=[];let totalTriangles=0,totalVertices=0;
  reference.traverse(mesh=>{
   if(!mesh.isMesh||!mesh.geometry?.attributes?.position)return;
   const position=mesh.geometry.attributes.position,index=mesh.geometry.index,triangles=index?Math.floor(index.count/3):Math.floor(position.count/3);
   records.push({mesh,position,index,triangles});totalTriangles+=triangles;totalVertices+=position.count;
  });
  const desired=Math.min(14000,Math.max(2400,Math.ceil((totalTriangles||totalVertices)*1.35)));scanMetrics={meshes:records.length,vertices:totalVertices,faces:totalTriangles,points:0};
- const positions=new Float32Array(desired*3),seeds=new Float32Array(desired);let cursor=0;
- for(let r=0;r<records.length&&cursor<desired;r++){
-  const record=records[r],position=record.position,index=record.index;
-  const samples=totalTriangles&&record.triangles?Math.min(desired-cursor,Math.max(1,r===records.length-1?desired-cursor:Math.floor(desired*record.triangles/totalTriangles))):0;
-  if(samples){
-   for(let i=0;i<samples;i++){
-    const tri=Math.floor(Math.random()*record.triangles),ia=index?index.getX(tri*3):tri*3,ib=index?index.getX(tri*3+1):tri*3+1,ic=index?index.getX(tri*3+2):tri*3+2;
-    const a=new THREE.Vector3().fromBufferAttribute(position,ia).applyMatrix4(record.mesh.matrixWorld),b=new THREE.Vector3().fromBufferAttribute(position,ib).applyMatrix4(record.mesh.matrixWorld),c=new THREE.Vector3().fromBufferAttribute(position,ic).applyMatrix4(record.mesh.matrixWorld);
-    let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v}
-    const point=a.addScaledVector(b.clone().sub(a),u).addScaledVector(c.clone().sub(a),v);
-    const offset=cursor*3;positions[offset]=point.x;positions[offset+1]=point.y;positions[offset+2]=point.z;seeds[cursor]=Math.random();cursor++;
-   }
-  }
+ // Particles are distributed on an expanded shell outside the model's bounding sphere.
+ // Nothing is sampled from, placed on, or attached to the model surface.
+ const positions=new Float32Array(desired*3),seeds=new Float32Array(desired);let cursor=desired;
+ const goldenAngle=Math.PI*(3-Math.sqrt(5));
+ for(let i=0;i<desired;i++){
+  const y=1-2*((i+.5)/desired),radial=Math.sqrt(Math.max(0,1-y*y)),angle=i*goldenAngle;
+  const radius=scanOuterShellRadius*(.96+Math.random()*.06),offset=i*3;
+  positions[offset]=center.x+Math.cos(angle)*radial*radius;
+  positions[offset+1]=center.y+y*radius;
+  positions[offset+2]=center.z+Math.sin(angle)*radial*radius;
+  seeds[i]=Math.random();
  }
- if(!cursor){
-  for(const record of records){const step=Math.max(1,Math.ceil(record.position.count/Math.max(1,desired-cursor)));for(let i=0;i<record.position.count&&cursor<desired;i+=step){const point=new THREE.Vector3().fromBufferAttribute(record.position,i).applyMatrix4(record.mesh.matrixWorld),offset=cursor*3;positions[offset]=point.x;positions[offset+1]=point.y;positions[offset+2]=point.z;seeds[cursor]=Math.random();cursor++}}
- }
- if(!cursor)throw new Error('The reference model has no sampleable surface geometry');
  const rig=new THREE.Group();rig.name='GeneArt volumetric LIDAR particle scan';refScene.add(rig);
  const geometry=new THREE.BufferGeometry();
  geometry.setAttribute('position',new THREE.BufferAttribute(positions.slice(0,cursor*3),3));
@@ -748,16 +742,7 @@ async function runReferenceScan(){
   transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false
  });
  const particles=new THREE.Points(geometry,material);particles.name='Live surface lidar particles';particles.frustumCulled=false;particles.renderOrder=1003;rig.add(particles);
-  material.depthTest=false;
-  const planeGeometry=new THREE.PlaneGeometry(Math.max(size.x,.2)*1.5,Math.max(size.z,.2)*1.5);
-  const planeMaterial=new THREE.ShaderMaterial({
-   uniforms:{uPulse:{value:0},uColor:{value:scanPalette.plane}},
-   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-   fragmentShader:'varying vec2 vUv;uniform float uPulse;uniform vec3 uColor;void main(){vec2 p=vUv-0.5;float edge=min(min(vUv.x,1.0-vUv.x),min(vUv.y,1.0-vUv.y));float fade=smoothstep(0.0,0.18,edge);float line=exp(-abs(p.y)*72.0);float crossLine=exp(-abs(p.x)*52.0);float alpha=fade*(0.025+line*0.10+crossLine*0.035)*(0.85+0.15*sin(uPulse*5.0));gl_FragColor=vec4(uColor,alpha);}',
-   transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false
-  });
-  const scanPlane=new THREE.Mesh(planeGeometry,planeMaterial);scanPlane.rotation.x=-Math.PI/2;scanPlane.position.set(center.x,top,center.z);scanPlane.renderOrder=1000;rig.add(scanPlane);
-  const floorY=box.min.y+Math.max(height*.004,.004),floorRadius=Math.max(size.x,size.z,.25)*.68,floorParts=[];
+  const floorY=box.min.y+Math.max(height*.004,.004),floorRadius=Math.max(Math.hypot(size.x,size.z)*.75,.04),floorParts=[];
   for(let i=0;i<3;i++){
    const radius=floorRadius*(.72+i*.16),ringGeometry3d=new THREE.TorusGeometry(radius,Math.max(floorRadius*.002,.0018),5,112),ringMat=new THREE.MeshBasicMaterial({color:i===1?scanPalette.accent:scanPalette.secondary,transparent:true,opacity:i===1?.4:.19,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false,toneMapped:false});
    const floorRing=new THREE.Mesh(ringGeometry3d,ringMat);floorRing.rotation.x=Math.PI/2;floorRing.position.y=floorY+i*.001;floorRing.renderOrder=999;rig.add(floorRing);floorParts.push({geometry:ringGeometry3d,material:ringMat,mesh:floorRing,speed:(i%2?-.18:.12)*(i+1)});
@@ -768,19 +753,17 @@ async function runReferenceScan(){
   const spokeMaterial=new THREE.LineBasicMaterial({color:scanPalette.secondary,transparent:true,opacity:.23,depthTest:false,depthWrite:false});
   const spokes=new THREE.LineSegments(spokeGeometry,spokeMaterial);spokes.renderOrder=998;rig.add(spokes);
   const gyroGroup=new THREE.Group();gyroGroup.name='GeneArt rotating LIDAR gyroscope';gyroGroup.position.copy(center);rig.add(gyroGroup);
-  const gyroParts=[],gyroResources=[],gyroRadius=Math.max(size.x,size.y,size.z,.25)*.78;
+  const gyroParts=[],gyroResources=[],gyroRadius=scanOuterShellRadius;
   const gyroConfigs=[{radius:gyroRadius,rotation:[.42,.1,.24],speed:[.18,.82,.31],color:scanPalette.accent,opacity:.72},{radius:gyroRadius*.86,rotation:[1.06,.64,-.2],speed:[-.66,.2,.35],color:scanPalette.secondary,opacity:.58},{radius:gyroRadius*1.08,rotation:[.75,-.62,.46],speed:[.42,-.48,-.17],color:scanPalette.bright,opacity:.42}];
   gyroConfigs.forEach((config,index)=>{const tube=Math.max(gyroRadius*.0035,.002),arcGeometry=new THREE.TorusGeometry(config.radius,tube,8,160,Math.PI*1.72),arcMaterial=new THREE.MeshBasicMaterial({color:config.color,transparent:true,opacity:config.opacity,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false,toneMapped:false}),arc=new THREE.Mesh(arcGeometry,arcMaterial);arc.name='Rotating scan arc '+(index+1);arc.rotation.set(...config.rotation);arc.renderOrder=1001;gyroGroup.add(arc);const dotGeometry=new THREE.SphereGeometry(Math.max(gyroRadius*.012,.005),8,8),dotMaterial=new THREE.MeshBasicMaterial({color:config.color,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false,toneMapped:false}),dot=new THREE.Mesh(dotGeometry,dotMaterial);dot.position.set(config.radius,0,0);arc.add(dot);gyroParts.push({mesh:arc,base:arc.rotation.clone(),speed:config.speed,phase:index*.9});gyroResources.push({arcGeometry,arcMaterial,dotGeometry,dotMaterial})});
   scanGyroRingCount=gyroParts.length;
- const padX=Math.max(size.x*.045,.025),padZ=Math.max(size.z*.045,.025);
- const ringGeometry=new THREE.BufferGeometry().setFromPoints([
-  new THREE.Vector3(box.min.x-padX,0,box.min.z-padZ),new THREE.Vector3(box.max.x+padX,0,box.min.z-padZ),
-  new THREE.Vector3(box.max.x+padX,0,box.max.z+padZ),new THREE.Vector3(box.min.x-padX,0,box.max.z+padZ)
- ]);
- const ringMaterial=new THREE.LineBasicMaterial({color:scanPalette.accent,transparent:true,opacity:.96,depthTest:false,depthWrite:false});
- const ring=new THREE.LineLoop(ringGeometry,ringMaterial);ring.name='LIDAR scan plane';ring.position.y=top;ring.renderOrder=1002;rig.add(ring);
- const echoMaterial=new THREE.LineBasicMaterial({color:scanPalette.secondary,transparent:true,opacity:.34,depthTest:false,depthWrite:false});
- const echo=new THREE.LineLoop(ringGeometry.clone(),echoMaterial);echo.name='LIDAR scan echo';echo.position.y=top+height*.022;echo.renderOrder=1001;rig.add(echo);
+ const orbitRadius=Math.max(Math.hypot(size.x,size.z)*.72,.05),orbitTube=Math.max(orbitRadius*.006,.002);
+ const ringGeometry=new THREE.TorusGeometry(orbitRadius,orbitTube,8,192);
+ const ringMaterial=new THREE.MeshBasicMaterial({color:scanPalette.accent,transparent:true,opacity:.96,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false,toneMapped:false});
+ const ring=new THREE.Mesh(ringGeometry,ringMaterial);ring.name='LIDAR outer orbit scan ring';ring.rotation.x=Math.PI/2;ring.position.set(center.x,top,center.z);ring.renderOrder=1002;rig.add(ring);
+ const echoGeometry=new THREE.TorusGeometry(orbitRadius*1.1,orbitTube*.62,8,192);
+ const echoMaterial=new THREE.MeshBasicMaterial({color:scanPalette.secondary,transparent:true,opacity:.48,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false,toneMapped:false});
+ const echo=new THREE.Mesh(echoGeometry,echoMaterial);echo.name='LIDAR outer orbit echo';echo.rotation.x=Math.PI/2;echo.position.set(center.x,top+height*.022,center.z);echo.renderOrder=1001;rig.add(echo);
  scanParticleCount=cursor;scanMetrics.points=cursor;scanBeamVisible=true;scanRingVisible=true;scanBeamY=top;
  setScanHud(0,'Locking surface triangles and world-space vertices');$('scanHudTitle').textContent='LIDAR SURFACE CAPTURE';
  const duration=4600,start=performance.now();
@@ -788,15 +771,15 @@ async function runReferenceScan(){
   await new Promise(resolve=>{
    const step=now=>{
     const p=Math.min(1,(now-start)/duration),eased=p*p*(3-2*p),y=top-(top-bottom)*eased;
-    ring.position.y=y;echo.position.y=y+height*.022;scanPlane.position.y=y;material.uniforms.uScanY.value=y;material.uniforms.uTime.value=(now-start)/1000;planeMaterial.uniforms.uPulse.value=(now-start)/1000;const elapsed=(now-start)/1000;floorParts.forEach(item=>{item.mesh.rotation.y=elapsed*item.speed;item.mesh.rotation.z=Math.sin(elapsed*.72+item.phase)*.17});gyroParts.forEach(item=>{item.mesh.rotation.x=item.base.x+Math.sin(elapsed*.62+item.phase)*.18+elapsed*item.speed[0];item.mesh.rotation.y=item.base.y+elapsed*item.speed[1];item.mesh.rotation.z=item.base.z+Math.sin(elapsed*.54+item.phase)*.13+elapsed*item.speed[2]});scanBeamY=y;
+    ring.position.y=y;echo.position.y=y+height*.022;ring.rotation.y=(now-start)/1000*.55;echo.rotation.y=-(now-start)/1000*.38;material.uniforms.uScanY.value=y;material.uniforms.uTime.value=(now-start)/1000;const elapsed=(now-start)/1000;floorParts.forEach(item=>{item.mesh.rotation.y=elapsed*item.speed;item.mesh.rotation.z=Math.sin(elapsed*.72+item.phase)*.17});gyroParts.forEach(item=>{item.mesh.rotation.x=item.base.x+Math.sin(elapsed*.62+item.phase)*.18+elapsed*item.speed[0];item.mesh.rotation.y=item.base.y+elapsed*item.speed[1];item.mesh.rotation.z=item.base.z+Math.sin(elapsed*.54+item.phase)*.13+elapsed*item.speed[2]});scanBeamY=y;
     setScanHud(p,p<.16?'Establishing volumetric surface points':p<.48?'Sampling mesh faces and vertex positions':p<.82?'Reconstructing the surface point cloud':'Validating geometry coverage');
     if(p<1)requestAnimationFrame(step);else resolve();
    };
    requestAnimationFrame(step);
   });
  }finally{
-  refScene.remove(rig);geometry.dispose();material.dispose();planeGeometry.dispose();planeMaterial.dispose();floorParts.forEach(item=>{item.geometry.dispose();item.material.dispose()});gyroResources.forEach(item=>{item.arcGeometry.dispose();item.arcMaterial.dispose();item.dotGeometry.dispose();item.dotMaterial.dispose()});spokeGeometry.dispose();spokeMaterial.dispose();ringGeometry.dispose();ringMaterial.dispose();echoMaterial.dispose();
-  scanBeamVisible=false;scanRingVisible=false;scanGyroRingCount=0;scanParticleCount=0;scanActive=false;scanProgress=1;
+  refScene.remove(rig);geometry.dispose();material.dispose();floorParts.forEach(item=>{item.geometry.dispose();item.material.dispose()});gyroResources.forEach(item=>{item.arcGeometry.dispose();item.arcMaterial.dispose();item.dotGeometry.dispose();item.dotMaterial.dispose()});spokeGeometry.dispose();spokeMaterial.dispose();ringGeometry.dispose();ringMaterial.dispose();echoGeometry.dispose();echoMaterial.dispose();
+  scanBeamVisible=false;scanRingVisible=false;scanGyroRingCount=0;scanParticleCount=0;scanOuterShellRadius=0;scanModelBoundingRadius=0;scanActive=false;scanProgress=1;
   setScanHud(1,'Surface capture complete · geometry data ready');
  }
 }
@@ -1003,6 +986,6 @@ const _studioUpdateInfo=updateInfo;updateInfo=function(){_studioUpdateInfo();stu
 studioUpdatePages();
 initCloneLicenseUI();
 applyLighting();renderTextureInspector();studioShowPage('studio');
-if(new URLSearchParams(location.search).has('test'))window.__GENEART_STUDIO_TEST__={get hasReference(){return !!reference},get hasClone(){return !!clone},get cloneMode(){return clone?.userData.cloneMode||null},get scanActive(){return scanActive},get scanProgress(){return scanProgress},get scanBeamVisible(){return scanBeamVisible},get scanBeamY(){return scanBeamY},get scanParticleCount(){return scanParticleCount},get scanRingVisible(){return scanRingVisible},get scanGyroRingCount(){return scanGyroRingCount},get theme(){return document.documentElement.dataset.theme},get scanMetrics(){return {...scanMetrics}},get scanHudVisible(){return !$('scanHud').hidden},get independentGeometry(){if(!reference||!clone)return false;let a=null,b=null;reference.traverse(n=>{if(!a&&n.isMesh)a=n.geometry});clone.traverse(n=>{if(!b&&n.isMesh)b=n.geometry});return !!a&&!!b&&a!==b},get exactMatch(){return !!reference&&!!clone&&compareExactModels(reference,clone).match},get topology(){return lastTopology?{meshCount:lastTopology.meshCount,vertices:lastTopology.vertices,uniquePoints:lastTopology.uniquePoints,triangles:lastTopology.triangles,edges:lastTopology.edgeCount,boundaryEdges:lastTopology.boundaryEdges,nonManifoldEdges:lastTopology.nonManifoldEdges,degenerateFaces:lastTopology.degenerateFaces}:null},get overlayCounts(){let points=0,lines=0;for(const root of [reference,clone])root?.traverse(n=>{if(n.userData?.geneartTopologyOverlay){if(n.isPoints)points++;if(n.isLineSegments)lines++}});return{points,lines}},get material(){let result=null;if(clone)clone.traverse(n=>{if(!result&&n.isMesh){const m=Array.isArray(n.material)?n.material[0]:n.material;result={color:m.color?.getHexString?.(),roughness:m.roughness,metalness:m.metalness,hasMap:!!m.map,mapName:m.map?.name||null}}});return result},get textureMapCount(){let count=0;if(clone)clone.traverse(n=>{const mats=Array.isArray(n.material)?n.material:[n.material];mats.forEach(m=>{if(m)textureChannelDefs.forEach(([key])=>{if(m[key])count++})})});return count},get texture(){const entry=selectedTextureEntry();return entry?{material:entry.label,channel:selectedTextureChannel,repeat:entry.material.map?.repeat?.x??null,name:entry.material[selectedTextureChannel]?.name||null,hasMap:!!entry.material.map,sourceMapPresent:(()=>{let found=false;reference?.traverse(n=>{const mats=Array.isArray(n.material)?n.material:[n.material];if(mats.some(m=>m?.map))found=true});return found})()}:null},get lighting(){return{preset:$('lightPreset').value,intensity:+$('lightIntensity').value,exposure:rv.renderer.toneMappingExposure,ambient:rv.lights.ambient.intensity}},get scale(){return clone?clone.scale.toArray():null},get geometryBounds(){if(!clone)return null;const b=new THREE.Box3().setFromObject(clone);return b.getSize(new THREE.Vector3()).toArray()},get referenceBounds(){if(!reference)return null;reference.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(reference);return{min:b.min.toArray(),max:b.max.toArray(),upAxis:reference.userData.geneartUpAxis||'y',grounded:Math.abs(b.min.y)<.0001}},get textureAssetCount(){let count=0;if(clone)clone.traverse(n=>{const mats=Array.isArray(n.material)?n.material:[n.material];mats.forEach(m=>{if(m)textureChannelDefs.forEach(([key])=>{if(m[key])count++})})});return count}};
+if(new URLSearchParams(location.search).has('test'))window.__GENEART_STUDIO_TEST__={get hasReference(){return !!reference},get hasClone(){return !!clone},get cloneMode(){return clone?.userData.cloneMode||null},get scanActive(){return scanActive},get scanProgress(){return scanProgress},get scanBeamVisible(){return scanBeamVisible},get scanBeamY(){return scanBeamY},get scanParticleCount(){return scanParticleCount},get scanRingVisible(){return scanRingVisible},get scanGyroRingCount(){return scanGyroRingCount},get scanOuterShellRadius(){return scanOuterShellRadius},get scanModelBoundingRadius(){return scanModelBoundingRadius},get scanParticlePlacement(){return 'outer-shell-only'},get theme(){return document.documentElement.dataset.theme},get scanMetrics(){return {...scanMetrics}},get scanHudVisible(){return !$('scanHud').hidden},get independentGeometry(){if(!reference||!clone)return false;let a=null,b=null;reference.traverse(n=>{if(!a&&n.isMesh)a=n.geometry});clone.traverse(n=>{if(!b&&n.isMesh)b=n.geometry});return !!a&&!!b&&a!==b},get exactMatch(){return !!reference&&!!clone&&compareExactModels(reference,clone).match},get topology(){return lastTopology?{meshCount:lastTopology.meshCount,vertices:lastTopology.vertices,uniquePoints:lastTopology.uniquePoints,triangles:lastTopology.triangles,edges:lastTopology.edgeCount,boundaryEdges:lastTopology.boundaryEdges,nonManifoldEdges:lastTopology.nonManifoldEdges,degenerateFaces:lastTopology.degenerateFaces}:null},get overlayCounts(){let points=0,lines=0;for(const root of [reference,clone])root?.traverse(n=>{if(n.userData?.geneartTopologyOverlay){if(n.isPoints)points++;if(n.isLineSegments)lines++}});return{points,lines}},get material(){let result=null;if(clone)clone.traverse(n=>{if(!result&&n.isMesh){const m=Array.isArray(n.material)?n.material[0]:n.material;result={color:m.color?.getHexString?.(),roughness:m.roughness,metalness:m.metalness,hasMap:!!m.map,mapName:m.map?.name||null}}});return result},get textureMapCount(){let count=0;if(clone)clone.traverse(n=>{const mats=Array.isArray(n.material)?n.material:[n.material];mats.forEach(m=>{if(m)textureChannelDefs.forEach(([key])=>{if(m[key])count++})})});return count},get texture(){const entry=selectedTextureEntry();return entry?{material:entry.label,channel:selectedTextureChannel,repeat:entry.material.map?.repeat?.x??null,name:entry.material[selectedTextureChannel]?.name||null,hasMap:!!entry.material.map,sourceMapPresent:(()=>{let found=false;reference?.traverse(n=>{const mats=Array.isArray(n.material)?n.material:[n.material];if(mats.some(m=>m?.map))found=true});return found})()}:null},get lighting(){return{preset:$('lightPreset').value,intensity:+$('lightIntensity').value,exposure:rv.renderer.toneMappingExposure,ambient:rv.lights.ambient.intensity}},get scale(){return clone?clone.scale.toArray():null},get geometryBounds(){if(!clone)return null;const b=new THREE.Box3().setFromObject(clone);return b.getSize(new THREE.Vector3()).toArray()},get referenceBounds(){if(!reference)return null;reference.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(reference);return{min:b.min.toArray(),max:b.max.toArray(),upAxis:reference.userData.geneartUpAxis||'y',grounded:Math.abs(b.min.y)<.0001}},get textureAssetCount(){let count=0;if(clone)clone.traverse(n=>{const mats=Array.isArray(n.material)?n.material:[n.material];mats.forEach(m=>{if(m)textureChannelDefs.forEach(([key])=>{if(m[key])count++})})});return count}};
 window.__GENEART_STUDIO_READY__=true;
 </script></body></html>
