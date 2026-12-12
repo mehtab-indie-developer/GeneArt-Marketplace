@@ -1491,9 +1491,151 @@ function setBackgroundProgress(title, detail) {
   panel.hidden = false;
   panel.classList.remove('error');
   $('#backgroundProgress .progress-spinner').hidden = false;
+  $('#backgroundProgress .bg-progress-track').hidden = false;
+  $('#bgFailureGuide').hidden = true;
+  $('#bgFailureTechnicalDetails').hidden = true;
   $('#retryFailedBackground').hidden = true;
   $('#backgroundProgressTitle').textContent = title;
   $('#backgroundProgressText').textContent = detail || 'Please keep this workspace open while the cut-out is prepared.';
+}
+
+function explainBackgroundFailure(error, mode) {
+  const technical = String(error && error.message ? error.message : error || 'No error detail was provided.').trim();
+  const message = technical.toLowerCase();
+  if (mode === 'quick') {
+    if (/12 megapixel|very large|memory|allocation|arraybuffer|wasm/.test(message)) {
+      return {
+        title: 'This image is too large for Quick Local Cutout',
+        reason: 'The local cutout ran out of available image-processing capacity. Your image has not been changed.',
+        next: 'Resize the image to 12 megapixels or less, close other heavy browser tabs, then try again. You can also retry AI removal.',
+        status: 'IMAGE TOO LARGE · ORIGINAL KEPT',
+        toast: 'Quick cutout needs a smaller image. The original is safe.'
+      };
+    }
+    if (/clear background colour|plain-colour|connected plain-colour|no connected|covers almost the whole image|edges do not have/.test(message)) {
+      return {
+        title: 'Quick cutout could not identify a simple background',
+        reason: 'This method only removes a mostly flat colour that touches the outside edge of the image. This picture appears to have a detailed, uneven, or similar-coloured background.',
+        next: 'Try AI removal for portraits and complex scenes. For a plain background, adjust Background tolerance and run Quick Local Cutout again.',
+        status: 'PLAIN BACKGROUND NOT FOUND · ORIGINAL KEPT',
+        toast: 'Quick cutout needs a plain edge background. See the explanation in the panel.'
+      };
+    }
+    if (/decode|readable dimensions|open the image|invalid image|image file/.test(message)) {
+      return {
+        title: 'Quick cutout could not read this image',
+        reason: 'The browser could not decode the selected image into pixels.',
+        next: 'Save or export the picture as PNG, JPG, or WebP, then upload the new file.',
+        status: 'IMAGE COULD NOT BE READ · ORIGINAL KEPT',
+        toast: 'The image could not be read. Try exporting it as PNG or JPG.'
+      };
+    }
+    return {
+      title: 'Quick Local Cutout stopped before creating a PNG',
+      reason: 'The local colour-edge method could not finish this image. No transparent result was created and your original is unchanged.',
+      next: 'Try AI removal, or use a picture with a plain, evenly coloured background. Open Technical details below for the browser error.',
+      status: 'QUICK CUTOUT STOPPED · ORIGINAL KEPT',
+      toast: 'Quick cutout stopped. Your original image is safe; see the reason in the panel.'
+    };
+  }
+
+  if (/jsdelivr|transformers(?:\.js)?|ai runtime|runtime from cdn|artora ai module|module script|ai engine did not load/.test(message)) {
+    return {
+      title: 'Artora could not load its AI engine',
+      reason: 'The image was uploaded successfully, but the AI code needed to process it could not be downloaded from jsDelivr. The removal process never started.',
+      next: 'Check your internet connection. Allow cdn.jsdelivr.net for this site, pause strict ad/content blocking for Artora, then reload the editor and retry.',
+      status: 'AI ENGINE UNAVAILABLE · ORIGINAL KEPT',
+      toast: 'Artora could not load its AI engine. Check the connection or content blocker; your image is safe.'
+    };
+  }
+  if (/failed to fetch|networkerror|network request|load failed|fetch failed|err_name_not_resolved|err_blocked_by_client|err_blocked_by_response|cors|huggingface|xenova|modnet|isnet|onnxruntime|connection timed out|network is offline|internet connection/.test(message)) {
+    return {
+      title: 'The AI model files could not be downloaded',
+      reason: 'Artora loaded the AI engine, but it could not reach the model or WebAssembly files needed to remove the background. This is usually a connection, firewall, DNS, or browser-blocking issue—not a problem with your image.',
+      next: 'Reconnect to the internet and allow huggingface.co and cdn.jsdelivr.net. Temporarily pause strict ad/content blocking or try another network, then choose Retry AI removal. The first run needs to download the model files.',
+      status: 'AI MODEL DOWNLOAD BLOCKED · ORIGINAL KEPT',
+      toast: 'AI model files could not be reached. Check internet or site blocking; your original image is safe.'
+    };
+  }
+  if (/out of memory|memory access out of bounds|allocation failed|cannot allocate|arraybuffer|wasm memory|rangeerror|aborted\(\)|heap/.test(message)) {
+    return {
+      title: 'Your browser ran out of memory while processing',
+      reason: 'The AI model or image needs more memory than the browser currently has available. The original image has not been changed.',
+      next: 'Close other heavy tabs and applications, resize the image to a smaller resolution, then try again. A smaller PNG is usually easier to process.',
+      status: 'BROWSER MEMORY LIMIT · ORIGINAL KEPT',
+      toast: 'The browser ran out of memory. Try a smaller image; the original is safe.'
+    };
+  }
+  if (/could not decode|could not be decoded|invalid image|unsupported image|image dimensions|no readable dimensions|could not read the uploaded/.test(message)) {
+    return {
+      title: 'Artora could not read this image',
+      reason: 'The selected file is not decoding as a usable image. It may be damaged or saved in an unsupported format.',
+      next: 'Open the file in another app and export it as PNG, JPG, or WebP, then upload that exported copy.',
+      status: 'IMAGE FORMAT NOT SUPPORTED · ORIGINAL KEPT',
+      toast: 'Artora could not read this image. Export it as PNG or JPG and try again.'
+    };
+  }
+  if (/could not find a clear foreground|no usable subject mask|no valid object mask|no image mask|returned no image|could not find.*subject|foreground subject/.test(message)) {
+    return {
+      title: 'The AI could not separate a clear subject',
+      reason: 'Both AI models ran, but neither produced a usable subject mask for this picture. This can happen when the subject and background have similar colours, the subject is very small, or the scene is crowded.',
+      next: 'Try a photo where the subject is clearly separated from the background, or use Quick Local Cutout when the background is a single plain colour.',
+      status: 'SUBJECT NOT CLEAR · ORIGINAL KEPT',
+      toast: 'AI could not isolate a clear subject. Try a clearer photo; your original is safe.'
+    };
+  }
+  if (/webassembly|wasm|onnx|backend|execution provider|unsupported operator|kernel|webgl|webgpu/.test(message)) {
+    return {
+      title: 'This browser could not start the AI processing engine',
+      reason: 'The AI files loaded, but the browser could not initialise the image-processing runtime. This may be a browser compatibility or device-runtime issue.',
+      next: 'Update Chrome or Edge and reload Artora. Close other heavy tabs and retry. You can use Quick Local Cutout for a plain-colour background.',
+      status: 'AI RUNTIME COULD NOT START · ORIGINAL KEPT',
+      toast: 'The browser could not start the AI runtime. Update the browser or use Quick Local Cutout.'
+    };
+  }
+  if (/transparent png|encode|toBlob|canvas/.test(message)) {
+    return {
+      title: 'The transparent PNG could not be created',
+      reason: 'The image processing step ran, but the browser could not encode the result as a PNG file.',
+      next: 'Try a smaller image and retry. Check that the browser has enough free memory.',
+      status: 'PNG OUTPUT COULD NOT BE CREATED · ORIGINAL KEPT',
+      toast: 'The browser could not create the transparent PNG. Try a smaller image.'
+    };
+  }
+  return {
+    title: 'AI background removal stopped unexpectedly',
+    reason: 'Artora could not complete the subject-separation step. Your uploaded original remains unchanged; no result file was created.',
+    next: 'Retry AI removal once. If it stops again, try a smaller, clearer photo or use Quick Local Cutout for a plain-colour background. Open Technical details below to see the exact browser error.',
+    status: 'AI PROCESSING STOPPED · ORIGINAL KEPT',
+    toast: 'AI processing stopped. Your original is safe; see the cause and next steps in the panel.'
+  };
+}
+
+function showBackgroundFailure(error, mode) {
+  const info = explainBackgroundFailure(error, mode);
+  const raw = String(error && error.message ? error.message : error || 'No technical details were returned.').trim();
+  const panel = $('#backgroundProgress');
+  panel.hidden = false;
+  panel.classList.add('error');
+  panel.dataset.failureMode = mode || 'ai';
+  $('#backgroundProgress .progress-spinner').hidden = true;
+  $('#backgroundProgress .bg-progress-track').hidden = true;
+  $('#backgroundProgressTitle').textContent = info.title;
+  $('#backgroundProgressText').textContent = 'Your original image is safe. Artora has not replaced or deleted it.';
+  $('#bgFailureReason').textContent = info.reason;
+  $('#bgFailureNextStep').textContent = info.next;
+  $('#bgFailureGuide').hidden = false;
+  $('#bgFailureTechnical').textContent = raw.length > 1600 ? raw.slice(0, 1600) + '…' : raw;
+  $('#bgFailureTechnicalDetails').hidden = !raw;
+  $('#retryFailedBackground').hidden = !backgroundSourceFile;
+  $('#retryFailedBackground').textContent = mode === 'quick' ? 'Retry AI removal' : 'Retry AI removal';
+  $('#bgFallbackActions').hidden = false;
+  $('#backgroundPreviewGrid').hidden = false;
+  setBackgroundView('original');
+  $('#bgStatusText').textContent = info.status;
+  $('#bgCanvasStatus').textContent = info.title;
+  $('#bgFooterMessage').textContent = info.next;
+  say(info.toast);
 }
 async function waitForArtoraAI() {
   if (window.ArtoraAI) return window.ArtoraAI;
@@ -1694,20 +1836,7 @@ async function runBackgroundAI(file) {
     await showProcessedBackground();
     say('Background removed with ' + (ai.lastModel || 'AI') + '. Download the transparent PNG or edit it in Artora.');
   } catch (error) {
-    const panel = $('#backgroundProgress');
-    panel.hidden = false;
-    panel.classList.add('error');
-    $('#backgroundProgress .progress-spinner').hidden = true;
-    $('#backgroundProgressTitle').textContent = 'AI background removal could not finish';
-    $('#backgroundProgressText').textContent = error && error.message ? error.message : 'Check your connection and try again.';
-    $('#retryFailedBackground').hidden = !backgroundSourceFile;
-    $('#bgFallbackActions').hidden = false;
-    $('#backgroundPreviewGrid').hidden = false;
-    setBackgroundView('original');
-    $('#bgStatusText').textContent = 'AI FAILED · ORIGINAL IMAGE KEPT';
-    $('#bgCanvasStatus').textContent = 'Original image ready · choose quick cutout or retry AI';
-    $('#bgFooterMessage').textContent = 'The source image is safe · try the quick local cutout or retry AI';
-    say('The original image is loaded. Try the quick local cutout or retry AI.');
+    showBackgroundFailure(error, 'ai');
   } finally {
     backgroundRunning = false;
   }
@@ -1734,17 +1863,7 @@ async function runQuickBackgroundCutout() {
     $('#bgFooterMessage').textContent = 'Quick local cutout ready · transparent PNG can be downloaded';
     say('Quick local cutout ready. Review the edges, then download the transparent PNG.');
   } catch (error) {
-    const panel = $('#backgroundProgress');
-    panel.hidden = false;
-    panel.classList.add('error');
-    $('#backgroundProgress .progress-spinner').hidden = true;
-    $('#backgroundProgressTitle').textContent = 'Quick cutout could not finish';
-    $('#backgroundProgressText').textContent = error && error.message ? error.message : 'Try the AI remover or choose another image.';
-    $('#bgFallbackActions').hidden = false;
-    $('#bgStatusText').textContent = 'QUICK CUTOUT FAILED · ORIGINAL KEPT';
-    $('#bgCanvasStatus').textContent = 'No cutout was made · original image is unchanged';
-    $('#bgFooterMessage').textContent = 'Quick cutout failed · try AI again or use a plain-background image';
-    say('Quick cutout could not finish. The original image is unchanged.');
+    showBackgroundFailure(error, 'quick');
   } finally {
     backgroundRunning = false;
   }
