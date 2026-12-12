@@ -42,11 +42,7 @@ const BASE = 'http://127.0.0.1:8787';
       url.searchParams.get('launch') === '1',
       { timeout: 15000 });
     await page.locator('#artboard').waitFor({ state: 'visible', timeout: 10000 });
-    await page.locator('#artboard').waitFor({ state: 'visible', timeout: 10000 });
-    await page.waitForFunction(() => {
-      const start = document.querySelector('#startScreen');
-      return !!start && start.hidden;
-    }, { timeout: 10000 });
+    await page.locator('#selectionOverlay').waitFor({ state: 'attached', timeout: 10000 });
 
     const state = await page.evaluate(() => {
       const stage = document.querySelector('#canvasStage');
@@ -57,7 +53,9 @@ const BASE = 'http://127.0.0.1:8787';
         path: location.pathname,
         query: location.search,
         splashPresent: !!document.querySelector('#artoraSplash'),
-        startHidden: !!start?.hidden,
+        startScreenPresent: !!start,
+        selectionOverlayPresent: !!document.querySelector('#selectionOverlay'),
+        colourDockTogglePresent: !!document.querySelector('#toggleColourDock'),
         canvasVisible: !!canvas && canvas.getBoundingClientRect().width > 100 && canvas.getBoundingClientRect().height > 100,
         canvasPixels: { width: canvas?.width, height: canvas?.height },
         stageHeight: Math.round(stage?.getBoundingClientRect().height || 0),
@@ -70,12 +68,38 @@ const BASE = 'http://127.0.0.1:8787';
 
     const total = Date.now() - startedAt;
     assert(state.path.startsWith('/artora'), 'Editor URL is not under /artora: ' + JSON.stringify(state));
-    assert(state.startHidden, 'Artora start screen remained over the editor: ' + JSON.stringify(state));
+    assert(!state.startScreenPresent, 'The removed Artora start screen is still present: ' + JSON.stringify(state));
+    assert(state.selectionOverlayPresent, 'Artora selection overlay canvas is missing: ' + JSON.stringify(state));
+    assert(state.colourDockTogglePresent, 'Artora colour dock is missing its Hide/Show control: ' + JSON.stringify(state));
     assert(state.canvasVisible, 'Artora canvas is missing or collapsed: ' + JSON.stringify(state));
     assert(state.stageHeight > 300, 'Artora canvas stage is too short: ' + JSON.stringify(state));
     assert(state.brushPresent && state.undoPresent, 'Artora core toolbar controls are missing: ' + JSON.stringify(state));
     assert(state.cssLoaded, 'Artora stylesheet was not loaded');
     assert(total < 10000, 'Artora direct launch took too long: ' + total + 'ms');
+    const colourToggle=page.locator('#toggleColourDock');
+    const colourContents=page.locator('#colourDockContents');
+    await colourToggle.click();
+    assert.equal(await colourContents.isVisible(),false,'Colour wheel contents did not hide when Hide was clicked');
+    assert.equal(await colourToggle.getAttribute('aria-expanded'),'false','Colour dock Hide state was not announced');
+    await colourToggle.click();
+    assert.equal(await colourContents.isVisible(),true,'Colour wheel contents did not return when Show was clicked');
+    assert.equal(await colourToggle.getAttribute('aria-expanded'),'true','Colour dock Show state was not announced');
+
+    const artboardBox=await page.locator('#artboard').boundingBox();
+    assert(artboardBox,'Artora canvas has no measurable drawing area');
+    await page.locator('.tool-button[data-tool="select-rect"]').click();
+    await page.mouse.move(artboardBox.x+artboardBox.width*.20,artboardBox.y+artboardBox.height*.20);
+    await page.mouse.down();
+    await page.mouse.move(artboardBox.x+artboardBox.width*.72,artboardBox.y+artboardBox.height*.72,{steps:8});
+    await page.mouse.up();
+    const selectionFeedback=await page.locator('#selectionOverlay').evaluate(overlay=>{
+      const context=overlay.getContext('2d');
+      const pixel=context.getImageData(Math.floor(overlay.width*.45),Math.floor(overlay.height*.45),1,1).data;
+      return {rgba:Array.from(pixel),pointerEvents:getComputedStyle(overlay).pointerEvents};
+    });
+    assert(selectionFeedback.rgba[3]>20&&selectionFeedback.rgba[2]>selectionFeedback.rgba[0],
+      'The selected region did not show blue shading: '+JSON.stringify(selectionFeedback));
+    assert.equal(selectionFeedback.pointerEvents,'none','Selection overlay is blocking pointer input to the canvas');
     assert.equal(errors.length, 0, 'Artora browser errors: ' + errors.join(' | '));
     assert.equal(failedRequests.length, 0, 'Artora failed requests: ' + failedRequests.join(' | '));
 
