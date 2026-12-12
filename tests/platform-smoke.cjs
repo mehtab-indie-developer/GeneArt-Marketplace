@@ -506,7 +506,7 @@ const BASE = 'http://127.0.0.1:8787';
       }
     });
     await page.context().setOffline(true);
-    await page.goto(BASE + '/artora/welcome.html', { waitUntil: 'domcontentloaded' });
+    await page.goto(BASE + '/artora/welcome', { waitUntil: 'domcontentloaded' });
     await page.locator('#artoraSplash').waitFor({ state: 'visible', timeout: 10000 });
     const offlineArtwork = await page.locator('#splashArtwork').evaluate(async img => {
       await img.decode();
