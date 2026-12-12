@@ -47,6 +47,17 @@ jobs:
       - name: Test homepage, feature launch and editor interactions
         run: node tests/platform-smoke.cjs
 
+      - name: Test 3D Clone Studio controls and exports
+        run: node tests/3d-clone-studio-smoke.cjs
+
+      - name: Upload 3D Clone Studio browser previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3d-clone-studio-browser-previews
+          path: test-results/*.png
+          if-no-files-found: ignore
+
       - name: Print Worker logs on failure
         if: failure()
         run: cat /tmp/geneart-wrangler.log
