@@ -20,27 +20,6 @@ function cleanupGeneArtVFXRuntime() {
   geneArtVFXRuntime = null;
 }
 
-function geneArtVFXRelatedMarkup(currentAsset) {
-  const related = ASSETS.filter(item =>
-    item && item.category === 'VFX' && item.id !== currentAsset.id
-  ).slice(0, 8);
-  if (!related.length) {
-    return '<div class="ga-vfx-related-empty">More VFX references will appear as the library grows.</div>';
-  }
-  return '<div class="ga-vfx-related-heading">' +
-      '<div><span>07 / VISUAL INSPIRATION</span><h2>Related VFX</h2><p>Explore other effects in the GeneArt VFX library. Select a reference to open its live preview.</p></div>' +
-      '<strong>' + related.length + ' VFX REFERENCES</strong>' +
-    '</div><div class="ga-vfx-related-grid">' +
-      related.map((item, index) =>
-        '<button class="ga-vfx-related-card" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open related VFX ' + escapeHTML(item.name) + '">' +
-          '<span class="ga-vfx-related-art">' + vfxCardPreviewMarkup(item) +
-            '<b>REFERENCE ' + String(index + 1).padStart(2, '0') + '</b><i>OPEN ↗</i></span>' +
-          '<span class="ga-vfx-related-copy"><small>' + escapeHTML((item.subcategories || ['VFX'])[0]) + '</small><strong>' + escapeHTML(item.name) + '</strong><em>' + escapeHTML(item.vfxType || item.description || 'Visual effect reference') + '</em></span>' +
-        '</button>'
-      ).join('') +
-    '</div>';
-}
-
 function showGeneArtVFXAsset(asset) {
   cleanupGeneArtVFXRuntime();
   const saved = state.saved.includes(asset.id);
@@ -121,7 +100,7 @@ function showGeneArtVFXAsset(asset) {
             '<div class="ga-vfx-action-row"><button type="button" class="ga-vfx-save-button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED TO LIBRARY' : '♡ SAVE TO LIBRARY') + '</button><span>GENEART / ZGENE NETWORK STUDIO</span></div>' +
           '</aside>' +
         '</div>' +
-        '<section class="ga-vfx-related-wrap" aria-label="Related VFX examples">' + geneArtVFXRelatedMarkup(asset) + '</section>' +
+        '<section class="ga-vfx-related-wrap" aria-label="Related VFX examples">' + relatedItemsMarkup(asset) + '</section>' +
         '<footer class="ga-vfx-footer"><span>GENEART / VISUAL EFFECTS LIBRARY</span><span>SIMULATE · EXPLORE · CREATE</span></footer>' +
       '</main>' +
     '</div>';
