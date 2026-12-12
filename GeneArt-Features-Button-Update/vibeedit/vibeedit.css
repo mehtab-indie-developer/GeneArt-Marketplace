@@ -1161,3 +1161,39 @@ html[data-theme="light"] .media-item{background:#fff!important;border-color:#d5d
 html[data-theme="light"] .timeline-scroll{background:#fafafa!important}
 html[data-theme="light"] .timeline-clip.track-audio{color:#fff!important}
 html[data-theme="light"] .timeline-clip.track-video,html[data-theme="light"] .timeline-clip.track-overlay,html[data-theme="light"] .timeline-clip.track-text{color:#fff!important}
+
+
+/* final reference refinements */
+.preview-settings label:has(#exportQuality),.preview-settings label:has(#exportFormat){display:none!important}
+.preview-settings{gap:8px}
+.preview-settings label:first-child{font-size:9px}
+.template-dialog{max-height:min(88vh,850px);overflow:auto;scrollbar-width:thin}
+.template-setup{scroll-margin:12px}
+.template-preview-stage{background-size:cover;background-position:center}
+.template-setup-grid input[type=text]{padding:7px 9px;border-radius:5px;background:#252f39;color:#f1f3f6;border:1px solid #485461}
+.template-setup-grid input[type=range]{accent-color:#9a73ed}
+.big-template.selected{outline:2px solid #a78bfa!important;outline-offset:2px;box-shadow:0 0 0 4px #8e59ed2e}
+.media-item[aria-selected=true]{outline:2px solid #a78bfa;outline-offset:1px}
+.media-item .media-thumb.has-preview{background-size:cover;background-position:center}
+.media-thumb.has-preview{color:transparent}
+.media-thumb.has-preview:after{content:"";position:absolute;inset:0;pointer-events:none}
+.track-lane{position:relative}
+.track-row:nth-of-type(2) .track-label{box-shadow:inset 3px 0 #986bea}
+.track-row:nth-of-type(3) .track-label{box-shadow:inset 3px 0 #5797e2}
+.track-row:nth-of-type(4) .track-label{box-shadow:inset 3px 0 #36b69c}
+.track-row:nth-of-type(5) .track-label{box-shadow:inset 3px 0 #a374e6}
+.track-row:nth-of-type(2) .track-label b{color:#c9b3ff}
+.track-row:nth-of-type(3) .track-label b{color:#9dc6fa}
+.track-row:nth-of-type(4) .track-label b{color:#7fe0c8}
+.track-row:nth-of-type(5) .track-label b{color:#cdb0ff}
+.inspector-tabs button{letter-spacing:.01em}
+.inspector-tabs button.active{font-weight:750}
+.timeline-transition-marker{font-weight:900}
+.timeline-clip.track-audio{background-color:#155d54}
+.timeline-clip.track-audio:before{background-size:7px 100%}
+.timeline-clip.track-video{color:#fff}
+.timeline-clip.track-overlay{color:#fff}
+.timeline-clip.track-text{color:#fff}
+.timeline-clip.track-audio{color:#fff}
+.preview-stage{isolation:isolate}
+.preview-stage canvas{image-rendering:auto}
