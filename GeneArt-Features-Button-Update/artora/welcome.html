@@ -110,8 +110,6 @@
     window.setTimeout(function(){window.location.replace('./?launch=1');},350);
   }
 
-  document.getElementById('openEditorNow').addEventListener('click',function(){openEditor(false);});
-
   timer=window.setInterval(function(){
     var elapsed=Math.min(duration,Date.now()-startedAt);
     var remaining=Math.max(0,Math.ceil((duration-elapsed)/1000));
