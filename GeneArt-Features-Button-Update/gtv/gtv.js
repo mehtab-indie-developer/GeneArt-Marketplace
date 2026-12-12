@@ -37,19 +37,19 @@ function writeProfiles(value){
  try{localStorage.setItem(storeKey,JSON.stringify(value));return true;}catch(_){return false;}
 }
 function rememberActiveCode(code){
- try{sessionStorage.setItem(activeCodeKey,String(code||'').trim().toUpperCase());return true;}
+ try{localStorage.setItem(activeCodeKey,String(code||'').trim().toUpperCase());return true;}
  catch(_){return false;}
 }
 function getRememberedProfileCode(){
  try{
-  const code=String(sessionStorage.getItem(activeCodeKey)||'').trim().toUpperCase();
+  const code=String(localStorage.getItem(activeCodeKey)||'').trim().toUpperCase();
   if(code&&Object.prototype.hasOwnProperty.call(readProfiles(),code))return code;
-  if(code)sessionStorage.removeItem(activeCodeKey);
+  if(code)localStorage.removeItem(activeCodeKey);
  }catch(_){}
  return '';
 }
 function switchProfile(){
- try{sessionStorage.removeItem(activeCodeKey);}catch(_){}
+ try{localStorage.removeItem(activeCodeKey);}catch(_){}
  openView('lookup');
  $('#gtvLookupCode').value='';
  $('#gtvLookupError').hidden=true;
