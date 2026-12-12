@@ -78,6 +78,12 @@ const BASE = 'http://127.0.0.1:8787';
       'Artora source download does not point to its packaged source branch');
     assert.equal(await sourceDownload.getAttribute('download'), 'Artora-Source-Package.zip',
       'Artora source download is missing its package filename');
+    const archiveDownloadPromise = page.waitForEvent('download');
+    await sourceDownload.click();
+    const sourceArchive = await archiveDownloadPromise;
+    assert(sourceArchive.suggestedFilename().toLowerCase().endsWith('.zip'),
+      'The Artora source button did not download a ZIP archive: ' + sourceArchive.suggestedFilename());
+    assert(await sourceArchive.path(), 'The Artora source ZIP download did not create a file');
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible' });
     assert.match(await launch.innerText(), /Open Editor/i, 'Artora launch button is not clearly labelled Open Editor');
@@ -129,6 +135,8 @@ const BASE = 'http://127.0.0.1:8787';
     assert(startScreenState.hidden, 'Open Editor did not enter the canvas workspace: ' + JSON.stringify(startScreenState));
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#documentDimensions').innerText(), '1200 × 800 px',
+      'The fresh Artora workspace did not start with its default canvas size');
 
     const workspaceLayout = await page.evaluate(() => {
       const columns = getComputedStyle(document.querySelector('.workspace')).gridTemplateColumns.split(' ');
@@ -254,11 +262,6 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#templateGrid [data-use-template]').first().click();
     await page.locator('#templatesModal').waitFor({ state: 'hidden' });
 
-    // The first starter is a square social-post template. Reset to a blank image
-    // before the Canvas Size checks, which intentionally assert the 1200 × 800 default.
-    await page.locator('#newDocument').click();
-    await page.waitForFunction(() => document.querySelector('#documentDimensions').textContent === '1200 × 800 px');
-
     // Every visible menu entry must resolve to a registered command.
     const commandAudit = await page.evaluate(() => window.ARTORA_COMMAND_AUDIT);
     assert(commandAudit && commandAudit.total > 0, 'Artora command audit was not published');
@@ -269,17 +272,17 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('.studio-menu-buttons [data-menu="utilities"]').click();
     await page.locator('#menuCommandPanel [data-command="canvas-size"]').click();
     await page.locator('#canvasSizeModal:not([hidden])').waitFor({ state: 'visible' });
-    assert.equal(await page.locator('#canvasSizeCurrent').innerText(), '1200 × 800 px', 'Canvas Size did not report the current dimensions');
+    assert.equal(await page.locator('#canvasSizeCurrent').innerText(), '1080 × 1080 px', 'Canvas Size did not report the loaded square template dimensions');
     await page.locator('[data-canvas-size-mode="percentage"]').click();
     await page.locator('#canvasSizePercentage').fill('50');
-    assert.equal(await page.locator('#canvasSizeWidth').inputValue(), '600', 'Percentage resize did not preview the new pixel width');
-    assert.equal(await page.locator('#canvasSizeHeight').inputValue(), '400', 'Percentage resize did not preview the new pixel height');
+    assert.equal(await page.locator('#canvasSizeWidth').inputValue(), '540', 'Percentage resize did not preview the new pixel width');
+    assert.equal(await page.locator('#canvasSizeHeight').inputValue(), '540', 'Percentage resize did not preview the new pixel height');
     await page.locator('[data-canvas-size-mode="absolute"]').click();
     await page.locator('#canvasSizeResolution').fill('144');
-    assert(Math.abs(Number(await page.locator('#canvasPrintWidth').inputValue()) - 8.33) < .02,
+    assert(Math.abs(Number(await page.locator('#canvasPrintWidth').inputValue()) - 7.5) < .02,
       'Print width did not update when resolution changed');
     await page.locator('#canvasPrintUnit').selectOption('cm');
-    assert(Math.abs(Number(await page.locator('#canvasPrintWidth').inputValue()) - 21.17) < .03,
+    assert(Math.abs(Number(await page.locator('#canvasPrintWidth').inputValue()) - 19.05) < .03,
       'Print width did not convert to centimetres');
     await page.locator('#canvasPrintUnit').selectOption('inch');
     await page.locator('#canvasAnchorSelect').selectOption('center');
