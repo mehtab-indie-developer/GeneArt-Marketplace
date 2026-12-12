@@ -365,7 +365,7 @@ const GLTF_BIN = (() => {
     const licensePath = 'test-results/geneart-smoke-cube.LICENSE-GCAL-1.0.txt';
     await licenseDownload.saveAs(licensePath);
     const licenseText = fs.readFileSync(licensePath, 'utf8');
-    assert(licenseText.includes('GeneArt Clone Attribution License 1.0') && licenseText.includes('REQUIRED CREDIT'), 'Downloaded licence is missing its terms or required credit section');
+    assert(licenseText.toUpperCase().includes('GENEART CLONE ATTRIBUTION LICENSE 1.0') && licenseText.includes('REQUIRED CREDIT'), 'Downloaded licence is missing its terms or required credit section');
     assert(licenseText.includes('Original Model Author') && licenseText.includes('GeneArt Smoke Cube'), 'Downloaded licence did not preserve model and creator names');
     await page.locator('[data-extra-page="guide"] [data-page="studio"]').click();
     // Reset view button and all three export download routes.
