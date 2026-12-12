@@ -261,7 +261,7 @@ function fitCanvas(){
 }
 function drawAll(){
  renderCanvas(true);updateMeta();renderProperties();renderLayers();renderAssets();fitCanvas();
- $$$('.mode-button').forEach(b=>b.classList.toggle('active',b.dataset.mode===doc.mode));
+ $$('.mode-button').forEach(b=>b.classList.toggle('active',b.dataset.mode===doc.mode));
 }
 function selectedLayer(){return doc.layers.find(l=>l.id===doc.selected)||null;}
 function addLayer(layer){
@@ -270,7 +270,7 @@ function addLayer(layer){
 }
 function selectLayer(id){doc.selected=id;renderCanvas(true);renderProperties();renderLayers();}
 function setInspector(name){
- $$$('.inspector-tab').forEach(b=>b.classList.toggle('active',b.dataset.inspector===name));
+ $$('.inspector-tab').forEach(b=>b.classList.toggle('active',b.dataset.inspector===name));
  props.hidden=name!=='properties';layersPanel.hidden=name!=='layers';assetsPanel.hidden=name!=='assets';
 }
 function setTool(name){
@@ -281,7 +281,7 @@ function setTool(name){
  if(name==='image')$('#imageFile').click();
 }
 $$('.tool-button').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
-$$$('.inspector-tab').forEach(b=>b.addEventListener('click',()=>{
+$$('.inspector-tab').forEach(b=>b.addEventListener('click',()=>{
  setInspector(b.dataset.inspector);
  if(window.innerWidth<900)document.body.classList.add('mobile-inspector-open');
 }));
@@ -529,7 +529,7 @@ $('#templateGrid').addEventListener('click',ev=>{
   doc.layers.push(makeLayer('text',{name:'Editable headline',x:70,y:220,w:1000,h:110,text:'YOUR VIDEO TITLE',fontSize:76,color:'#ffffff',weight:'900',shadow:true}));
   doc.layers.push(makeLayer('text',{name:'Editable subtitle',x:76,y:360,w:850,h:52,text:'ADD YOUR SUPPORTING LINE',fontSize:26,color:'#ffffff',weight:'700'}));
  }
- $$$('.mode-button').forEach(x=>x.classList.toggle('active',x.dataset.mode===t.mode));
+ $$('.mode-button').forEach(x=>x.classList.toggle('active',x.dataset.mode===t.mode));
  $('#templatesModal').hidden=true;zoom=1;drawAll();setInspector('layers');scheduleSave();say(t.name+' loaded. Add editable layers on top.');
 });
 $$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.closeModal).hidden=true));
@@ -698,7 +698,7 @@ function startMode(mode){
  drawAll();setInspector(mode==='image'?'layers':'assets');scheduleSave();
  say(mode==='youtube'?'YouTube thumbnail studio ready.':mode==='ui'?'UI design studio ready.':'Image editor ready.');
 }
-$$$('.mode-button').forEach(b=>b.addEventListener('click',()=>startMode(b.dataset.mode)));
+$$('.mode-button').forEach(b=>b.addEventListener('click',()=>startMode(b.dataset.mode)));
 
 
 /* Paint.NET-style interaction upgrade: accurate transform handles, direct text editing,
@@ -3176,7 +3176,7 @@ function openImageAsNewPage(file) {
       source.selected=source.layers[source.layers.length-1].id;
       doc=source;ensureModePages('image');
       pagesByMode.image.push(clone(doc));activePageIndexes.image=pagesByMode.image.length-1;
-      $$$('.mode-button').forEach(button=>button.classList.toggle('active',button.dataset.mode==='image'));
+      $$('.mode-button').forEach(button=>button.classList.toggle('active',button.dataset.mode==='image'));
       undoStack=[];redoStack=[];historyLabels=[];redoLabels=[];cropRect=null;zoom=1;
       activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
       drawAll();renderPageTabs();setInspector('layers');setTool('select');hideStartScreen();scheduleSave();
@@ -3326,7 +3326,7 @@ updateClassicSecondaryChip();
 setInspector=function(name){
   const allowed=['properties','layers','assets','history','colors'];
   const active=allowed.includes(name)?name:'properties';
-  $$$('.inspector-tab').forEach(button=>{
+  $$('.inspector-tab').forEach(button=>{
     const selected=button.dataset.inspector===active;
     button.classList.toggle('active',selected);
     button.setAttribute('aria-selected',selected?'true':'false');
@@ -3366,7 +3366,7 @@ $('#textFontFamilyLabel').hidden=true;
 /* Workspace correctness patch: every inspector tab opens its own real panel. */
 setInspector=function(name){
  const panels={properties:props,layers:layersPanel,assets:assetsPanel,history:historyPanel,colors:colorsPanel};
- $$$('.inspector-tab').forEach(button=>button.classList.toggle('active',button.dataset.inspector===name));
+ $$('.inspector-tab').forEach(button=>button.classList.toggle('active',button.dataset.inspector===name));
  Object.keys(panels).forEach(key=>{if(panels[key])panels[key].hidden=key!==name;});
  if(name==='layers')renderLayers();
  if(name==='history')renderHistoryPanel();
