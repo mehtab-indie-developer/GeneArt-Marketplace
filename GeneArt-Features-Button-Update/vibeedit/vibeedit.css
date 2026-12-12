@@ -1371,3 +1371,22 @@ html[data-theme="light"] .particle-category-button{background:#fff!important;bor
 html[data-theme="light"] .particle-category-button.active{background:#eee!important;border-color:#222!important;color:#111!important}
 html[data-theme="dark"] .sticker-library-card:nth-child(n){background:#181818!important}
 html[data-theme="light"] .sticker-library-card:nth-child(n){background:#fff!important}
+
+
+/* VibeEdit 24 — reserve a real seventh desktop grid row for the bottom adjustment dock.
+   Prevents the dock and timeline transition markers from overlaying the media tool shelf. */
+@media(min-width:1051px){
+ .editor-layout{
+  grid-template-rows:42px 42px minmax(170px,1fr) 42px 38px minmax(220px,29vh) clamp(96px,12vh,124px)!important;
+ }
+ .tool-rail{grid-column:1!important;grid-row:1/8!important}
+ .media-panel{grid-column:2!important;grid-row:1/6!important}
+ .inspector-panel{grid-column:4!important;grid-row:1/6!important}
+ .timeline-panel{grid-column:2/4!important;grid-row:6!important;min-height:0!important;height:100%!important}
+ .editor-bottom-dock{grid-column:2/4!important;grid-row:7!important;min-height:0!important;height:100%!important;overflow:hidden!important;position:relative;z-index:1}
+ .timeline-panel{position:relative;z-index:2}
+ .media-panel,.inspector-panel{position:relative;z-index:3}
+ .timeline-scroll{position:relative;isolation:isolate}
+ .track-lane{isolation:isolate}
+ .timeline-transition-add,.timeline-transition-marker{z-index:6}
+}
