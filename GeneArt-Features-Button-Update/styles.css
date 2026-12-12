@@ -8492,3 +8492,49 @@ body.ga-preview-open{overflow:hidden}
  .ga-art-view-controls button,.ga-art-download-grid button,.ga-art-thumb,.mat-subcat-chip,.asset-card-art .asset-save{transition:none!important;animation:none!important}
  .ga-art-view-controls button:before,.ga-art-download-grid button:before{display:none}
 }
+
+
+
+/* Animation detail — white panels, green edge accents and reflective download */
+.ga-animation-detail-page{width:100%;min-height:100dvh;box-sizing:border-box;padding:0 clamp(14px,3.5vw,58px) 30px;overflow-x:hidden;background:#f6faf7;color:#18251e}
+.ga-animation-topbar{background:rgba(250,253,250,.95);border-bottom:1px solid #dcebe1;backdrop-filter:blur(16px)}
+.ga-animation-topbar button{color:#466653}.ga-animation-topbar button:hover{color:#118044}.ga-animation-topbar>span{color:#466653}.ga-animation-topbar>span i{color:#1a9c54}.ga-animation-topbar>small{color:#8a9e91}
+.ga-animation-content{width:min(100%,1660px)}.ga-animation-main-grid{grid-template-columns:minmax(0,1.62fr) minmax(310px,.72fr);gap:clamp(15px,2.5vw,32px);padding-top:22px}
+.ga-animation-preview-card,.ga-animation-product-panel{background:#fff;border:1px solid #dbe9df;border-radius:18px;box-shadow:0 14px 38px rgba(37,83,54,.07)}
+.ga-animation-preview-card{padding:15px}.ga-animation-preview-heading{color:#476b54}.ga-animation-preview-heading i{background:#19a658;box-shadow:0 0 0 4px rgba(33,174,91,.12)}.ga-animation-preview-heading small{color:#94a79a}
+.ga-animation-viewport{border:1px solid #bcdcc9;background:#eaf5ee;box-shadow:inset 0 0 35px rgba(37,157,83,.08)}
+.ga-animation-scene{background:radial-gradient(ellipse at 50% 54%,#f6fff8 0%,#eaf7ee 54%,#dcefe2 100%)}
+.ga-animation-scene-glow{background:radial-gradient(ellipse,rgba(72,205,121,.24),rgba(91,175,121,.1) 48%,transparent 73%)}
+.ga-animation-orbit{border-color:rgba(43,155,82,.24)}.ga-animation-orbit-two{border-color:rgba(21,129,65,.18)}
+.ga-animation-scene-caption{color:#63806c;text-shadow:0 1px 5px rgba(255,255,255,.9)}.ga-animation-scene-caption strong{color:#16934d}
+.ga-animation-controls>button{border:1px solid #cfe5d6;background:#f4fbf6;color:#277348}.ga-animation-controls>button:hover{border-color:#4ab879;background:#e9f8ee}
+.ga-animation-time-row{color:#728c79}.ga-animation-track{background:#e1efe5}.ga-animation-track i{background:linear-gradient(90deg,#1cab5a,#8be2a5)}
+.ga-animation-image-stage{background:#eef7f0}.ga-animation-image-arrow{border-color:#cfe6d5;background:rgba(14,80,42,.82)}.ga-animation-image-counter{border-color:#cfe4d4;background:rgba(248,255,250,.9);color:#31734a}
+.ga-animation-product-panel{padding:22px;display:flex;flex-direction:column;gap:17px}.ga-animation-title-row{gap:13px}.ga-animation-icon{border:1px solid #d8e9dd;background:#f0f8f2}
+.ga-animation-title-row h1{color:#17291d;font-size:clamp(21px,2.1vw,30px)}.ga-animation-title-row>div:last-child>span,.ga-animation-title-row p{display:none}
+.ga-animation-pack-count{display:flex;align-items:baseline;gap:9px;padding:13px 15px;border:1px solid #d7eadc;border-radius:12px;background:#f5fbf6}
+.ga-animation-pack-count strong{color:#168d4c;font-size:32px;font-weight:850;line-height:1}.ga-animation-pack-count span{color:#668170;font-size:9px;font-weight:900;letter-spacing:.14em}
+.ga-animation-meta-block{display:grid;gap:9px;padding-top:15px;border-top:1px solid #e4eee6}.ga-animation-meta-label{color:#83998a;font-size:8px;font-weight:950;letter-spacing:.15em}
+.ga-animation-license-row{display:flex;align-items:center;gap:9px}.ga-animation-license-chip{display:inline-flex;align-items:center;min-height:31px;padding:0 12px;border:1px solid #cfe5d5;border-radius:8px;background:#f4fbf6;color:#277548;font-size:10px;font-weight:850}
+.ga-animation-copy{width:34px;height:34px;display:grid;place-items:center;border:1px solid #d4e7d9;border-radius:9px;background:#fff;color:#238b50;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.ga-animation-copy svg,.ga-animation-creator-row svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ga-animation-copy:hover{background:#eff9f2;border-color:#6ac58a;transform:translateY(-1px)}
+.ga-animation-platforms{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.ga-animation-platform-symbol{width:39px;height:39px;display:grid;place-items:center;border:1px solid #dbe9de;border-radius:11px;background:#fff;box-shadow:0 4px 12px rgba(40,92,57,.06)}
+.ga-animation-platform-symbol svg{width:25px;height:25px;display:block}.ga-animation-platform-symbol>span{color:#274332;font-size:18px;font-weight:850}
+.ga-animation-creator-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.ga-animation-creator-row strong{color:#304b38;font-size:12px;font-weight:750}
+.ga-animation-creator-row a,.ga-animation-creator-link-empty{width:33px;height:33px;display:grid;place-items:center;border:1px solid #d6e8db;border-radius:9px;background:#fff;color:#21884d;text-decoration:none}.ga-animation-creator-row a:hover{border-color:#6cc58c;background:#f1faf4}.ga-animation-creator-link-empty{color:#a9baad}
+.ga-animation-action-row{display:flex;align-items:center;gap:9px;margin:3px 0 0}
+.ga-animation-download-button{position:relative;isolation:isolate;overflow:hidden;min-height:51px;flex:1;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #11964a;border-radius:11px;padding:0 15px;background:linear-gradient(105deg,#087d3b 0%,#18ad58 46%,#36c96f 100%);color:#fff;text-decoration:none;font-size:10px;font-weight:950;letter-spacing:.13em;box-shadow:0 9px 22px rgba(22,157,77,.2),inset 0 1px 0 rgba(255,255,255,.32);cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s}
+.ga-animation-download-button:before{content:"";position:absolute;z-index:-1;top:-70%;bottom:-70%;left:-45%;width:33%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),rgba(255,255,255,.18),transparent);animation:gaAnimationDownloadShine 3.1s ease-in-out infinite}
+.ga-animation-download-button:after{content:"";position:absolute;inset:1px;border-radius:10px;border:1px solid rgba(255,255,255,.2);pointer-events:none}.ga-animation-download-button>b{font-size:19px;line-height:1}
+.ga-animation-download-button:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 13px 27px rgba(22,157,77,.27)}
+.ga-animation-download-button.is-disabled{background:linear-gradient(105deg,#c8d8cd,#b8ccbf 48%,#c4d8ca);border-color:#b4cabb;color:#f9fffa;box-shadow:0 5px 14px rgba(79,128,92,.09);cursor:not-allowed}
+@keyframes gaAnimationDownloadShine{0%,12%{left:-48%}68%,100%{left:135%}}
+.ga-animation-save{width:44px;min-height:44px;border:1px solid #dbe9de;border-radius:10px;background:#fff;color:#28814c;font-size:18px;cursor:pointer}
+.ga-animation-detail-page .ga-related-section{margin-top:20px;border:1px solid #dceae0!important;border-radius:17px;background:#fff!important}
+.ga-animation-detail-page .ga-related-section .mat-related-heading h3{color:#203629}.ga-animation-detail-page .ga-related-section .mat-related-heading>span{color:#8b9c90}
+.ga-animation-detail-page .ga-related-card{border-color:#e1ece4;background:#fff}.ga-animation-detail-page .ga-related-card .mat-related-copy strong{color:#304a37}.ga-animation-detail-page .ga-related-card .mat-related-copy small{color:#84958a}.ga-animation-detail-page .ga-related-card .mat-related-copy em{color:#188d4c}
+.ga-animation-footer{border-top:1px solid #dce9df;color:#8ba091}
+@media(max-width:980px){.ga-animation-main-grid{grid-template-columns:minmax(0,1.35fr) minmax(285px,.9fr)}}
+@media(max-width:760px){.ga-animation-main-grid{grid-template-columns:1fr}.ga-animation-product-panel{order:-1}}
+@media(max-width:520px){.ga-animation-detail-page{padding-left:11px;padding-right:11px}.ga-animation-topbar{margin-left:-11px;margin-right:-11px;padding:12px 11px}.ga-animation-topbar>small{display:none}.ga-animation-product-panel{padding:15px}.ga-animation-preview-card{padding:11px}.ga-animation-pack-count strong{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.ga-animation-download-button:before{animation:none}}
