@@ -209,23 +209,7 @@ const ASSETS = [
     tags: ["painting","monochrome","gothic","dark queen","greatsword","fantasy"],
     featured: true, date: '2026-12-12', downloads: []
   },
-  {
-    id: 'art-alpine-dawn-hdr',
-    name: 'Alpine Dawn — Radiance HDRI',
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'assets/art-library/hdr-globe-preview.webp',
-    hdrUrl: 'assets/art-library/alpine-dawn-environment.hdr',
-    panoramaWidth: 1024, panoramaHeight: 512,
-    description: 'A 32-bit Radiance equirectangular environment displayed on GeneArt’s interactive 3D globe. Drag to rotate, scroll to zoom, or download the original HDR file.',
-    format: '32-bit Radiance HDR (.hdr) · 3D sphere',
-    fileSize: '1024 × 512 · RGBE',
-    compatibility: 'Blender · Unreal Engine · Unity · Three.js', platforms: [],
-    license: 'ZGene Network Studio — usage terms to be published',
-    creatorName: 'ZGene Network Studio',
-    tags: ['hdr', 'hdri', 'radiance', 'environment', '360', 'alpine', 'dawn', '3d'],
-    featured: true, date: '2026-12-12', downloads: []
-  },
+
   {
     id: 'art-autumn-field-hdri',
     name: 'Autumn Field — Morning Sun HDRI',
