@@ -82,12 +82,32 @@ const ASSETS = [
     license: 'Demo listing — license not yet assigned', tags: ['space', 'abstract', 'art', 'nebula'], featured: true, date: '2026-11-24', downloads: []
   },
   {
-    id: 'motion-curves', name: 'Motion Design Toolkit', category: 'Animation', type: 'motion', price: 'Free',
+    id: 'motion-curves',
+    name: 'Stride — Character Animation Pack',
+    category: 'Animation',
+    type: 'motion',
+    price: 'Free',
     image: 'assets/previews/motion-toolkit.svg',
-    description: 'A motion-design toolkit concept for showcasing animation resources, workflow helpers and technical specifications such as frame rate, duration and included project files.',
-    format: 'MP4 · MOV · Project files (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
-    platforms: [{ name: 'Blender', icon: 'B' }, { name: 'After Effects', icon: 'Ae' }, { name: 'DaVinci Resolve', icon: 'D' }],
-    license: 'Demo listing — license not yet assigned', tags: ['animation', 'motion', 'workflow'], featured: false, date: '2026-11-10', downloads: []
+    animationType: 'Character Animation',
+    animationPreviewMode: 'character-demo',
+    animationDuration: 4,
+    frameRate: '24 FPS',
+    clipCount: '6 motion clips · example layout',
+    animationFormat: 'FBX · GLB / glTF · BVH',
+    format: 'Animation files · FBX / GLB / BVH',
+    fileSize: 'Package size will be added',
+    compatibility: 'Blender · Unreal Engine · Unity (check each uploaded format)',
+    platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }],
+    license: 'Creator license details will be shown here',
+    description: 'A character animation listing layout for motion packs. The preview viewport demonstrates a looping character movement, with playback controls, clip information, technical specifications and a dedicated download area. Replace the sample preview and package information with your uploaded animation files.',
+    animationPreviewImages: ['assets/previews/motion-toolkit.svg'],
+    animationVideoUrl: '',
+    animationGifUrl: '',
+    animationFeatures: ['Looping character movement preview', 'Clip and frame-rate information', 'Technical format and compatibility details', 'Room for multiple animation clips'],
+    tags: ['character animation', 'motion pack', 'loop', 'FBX', 'GLB', 'BVH'],
+    featured: true,
+    date: '2026-12-12',
+    downloads: []
   },
   {
     id: 'vrm-character-demo',
@@ -2436,6 +2456,8 @@ function restoreHomeScroll() {
 function closeModal() {
   window.clearInterval(geneArtToolGalleryTimer);
   geneArtToolGalleryTimer = null;
+  window.clearInterval(geneArtAnimationPlayerTimer);
+  geneArtAnimationPlayerTimer = null;
   const backdrop = $('#modalBackdrop');
   if (!backdrop) return;
   backdrop.classList.remove('ga-fullscreen-detail-open');
@@ -3956,6 +3978,217 @@ function showToolAsset(asset) {
 
 let geneArtToolGalleryTimer = null;
 
+
+let geneArtAnimationPlayerTimer = null;
+
+function showAnimationAsset(asset) {
+  const saved = state.saved.includes(asset.id);
+  const clean = value => {
+    const text = String(value ?? '').trim();
+    return !text || /^(not supplied|not specified|unknown|n\/a|none)$/i.test(text) ? '' : text;
+  };
+  const creator = clean(asset.creatorName || asset.creator || asset.author);
+  const videoUrl = safeDownloadURL(asset.animationVideoUrl || asset.previewVideoUrl);
+  const gifUrl = safeDownloadURL(asset.animationGifUrl || asset.previewGifUrl);
+  const imageList = (Array.isArray(asset.animationPreviewImages) ? asset.animationPreviewImages : [])
+    .concat(Array.isArray(asset.previewImages) ? asset.previewImages : [])
+    .filter(Boolean);
+  const duration = Math.max(1, Number(asset.animationDuration) || 4);
+  const isSampleRig = asset.animationPreviewMode === 'character-demo';
+  const infoRows = [
+    ['Animation type', asset.animationType],
+    ['Frame rate', asset.frameRate],
+    ['Duration', clean(asset.animationDuration) ? duration.toFixed(1) + ' seconds' : ''],
+    ['Available clips', asset.clipCount],
+    ['File formats', asset.animationFormat || asset.format],
+    ['Package size', asset.fileSize],
+    ['Compatibility', asset.compatibility],
+    ['License', asset.license]
+  ].filter(([,value]) => clean(value));
+  const infoMarkup = infoRows.map(([label,value]) =>
+    '<div class="ga-animation-info-row"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(value) + '</strong></div>'
+  ).join('');
+  const features = (Array.isArray(asset.animationFeatures) ? asset.animationFeatures : []).filter(Boolean);
+  const featureMarkup = features.length
+    ? '<ul class="ga-animation-list">' + features.map(value => '<li>' + escapeHTML(value) + '</li>').join('') + '</ul>'
+    : '<p class="ga-animation-muted">Additional clip information will be added with the animation pack.</p>';
+  const downloads = (Array.isArray(asset.downloads) ? asset.downloads : [])
+    .map(item => ({...item,safeUrl:safeDownloadURL(item && item.url)}))
+    .filter(item => item.safeUrl);
+  const downloadMarkup = downloads.length
+    ? '<div class="ga-animation-download-list">' + downloads.map(item =>
+        '<a class="ga-animation-download-row" href="' + escapeHTML(item.safeUrl) + '" rel="noopener"><span><strong>' +
+        escapeHTML(item.label || item.format || 'Download') + '</strong><small>' +
+        escapeHTML(item.size || item.platform || item.format || 'Animation files') +
+        '</small></span><b>↓</b></a>'
+      ).join('') + '</div>'
+    : '<div class="ga-animation-download-empty"><span>↓</span><div><strong>Animation package not attached yet</strong><small>The download will be enabled when the real animation files are added.</small></div></div>';
+  const primaryDownload = downloads.length
+    ? '<a class="ga-animation-download-button" href="' + escapeHTML(downloads[0].safeUrl) + '" download rel="noopener">↓ &nbsp; DOWNLOAD ANIMATION</a>'
+    : '<button class="ga-animation-download-button is-disabled" type="button" disabled>↓ &nbsp; DOWNLOAD NOT ADDED</button>';
+
+  const rigPreview = '<div class="ga-animation-scene" data-animation-scene>' +
+    '<div class="ga-animation-scene-glow"></div><div class="ga-animation-stars"></div>' +
+    '<div class="ga-animation-orbit ga-animation-orbit-one"></div><div class="ga-animation-orbit ga-animation-orbit-two"></div>' +
+    '<div class="ga-animation-motion-lines"></div>' +
+    '<svg class="ga-animation-rig" viewBox="0 0 680 430" role="img" aria-label="Animated sample character performing a looping movement">' +
+      '<defs><linearGradient id="gaRigBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#76edff"/><stop offset="1" stop-color="#9b83ff"/></linearGradient><linearGradient id="gaRigLimb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9fbff"/><stop offset="1" stop-color="#77aefa"/></linearGradient><filter id="gaRigGlow"><feGaussianBlur stdDeviation="8"/></filter></defs>' +
+      '<ellipse class="ga-animation-shadow" cx="340" cy="355" rx="104" ry="18" fill="#30b9ec" opacity=".27"/>' +
+      '<g class="ga-animation-character">' +
+        '<g class="ga-animation-back-leg"><path d="M329 247 Q300 291 282 327 Q267 345 245 342" fill="none" stroke="url(#gaRigLimb)" stroke-width="22" stroke-linecap="round"/><path d="M245 342 Q224 345 216 358" fill="none" stroke="#9d8cff" stroke-width="15" stroke-linecap="round"/></g>' +
+        '<g class="ga-animation-front-leg"><path d="M356 246 Q392 274 398 312 Q407 335 430 339" fill="none" stroke="url(#gaRigLimb)" stroke-width="23" stroke-linecap="round"/><path d="M430 339 Q451 342 462 354" fill="none" stroke="#72dff5" stroke-width="15" stroke-linecap="round"/></g>' +
+        '<path d="M314 143 Q334 122 365 139 L390 236 Q356 264 306 239Z" fill="url(#gaRigBody)" stroke="#d9fbff" stroke-opacity=".65" stroke-width="4"/>' +
+        '<path d="M322 158 Q348 174 380 157" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>' +
+        '<g class="ga-animation-back-arm"><path d="M316 160 Q278 180 269 218 Q251 230 237 214" fill="none" stroke="url(#gaRigLimb)" stroke-width="18" stroke-linecap="round"/><circle cx="237" cy="214" r="10" fill="#a38cff"/></g>' +
+        '<g class="ga-animation-front-arm"><path d="M380 159 Q420 173 430 202 Q445 210 455 192" fill="none" stroke="url(#gaRigLimb)" stroke-width="18" stroke-linecap="round"/><circle cx="455" cy="192" r="10" fill="#72e7ff"/></g>' +
+        '<g class="ga-animation-head"><circle cx="354" cy="100" r="39" fill="#e5faff" stroke="#7adff5" stroke-width="7"/><path d="M339 99h8m19 0h8" stroke="#244d79" stroke-width="7" stroke-linecap="round"/><path d="M344 117q10 8 20 0" fill="none" stroke="#6e87c7" stroke-width="4" stroke-linecap="round"/></g>' +
+        '<path d="M314 135 301 126 308 151" fill="#9b83ff" stroke="#d8d0ff" stroke-width="3"/>' +
+      '</g>' +
+      '<g class="ga-animation-particles" fill="#82eaff"><circle cx="177" cy="126" r="5"/><circle cx="492" cy="113" r="4"/><circle cx="519" cy="270" r="6"/><circle cx="159" cy="281" r="4"/></g>' +
+    '</svg>' +
+    '<div class="ga-animation-scene-caption"><span>CHARACTER MOTION STUDY</span><strong>LOOP 01</strong></div>' +
+    '</div>';
+  const videoMarkup = videoUrl
+    ? '<video class="ga-animation-video" controls autoplay muted loop playsinline preload="metadata"><source src="' + escapeHTML(videoUrl) + '">Your browser does not support video playback.</video>'
+    : '';
+  const gifMarkup = gifUrl
+    ? '<img class="ga-animation-gif" src="' + escapeHTML(gifUrl) + '" alt="' + escapeHTML(asset.name) + ' animated GIF preview" decoding="async">'
+    : '';
+  const slideshowMarkup = !videoUrl && !gifUrl && !isSampleRig && imageList.length
+    ? '<div class="ga-animation-image-stage"><img data-animation-slide-image src="' + escapeHTML(imageList[0]) + '" alt="' + escapeHTML(asset.name) + ' preview image 1" decoding="async">' +
+      (imageList.length > 1 ? '<button type="button" data-animation-step="-1" class="ga-animation-image-arrow is-prev" aria-label="Previous preview">‹</button><button type="button" data-animation-step="1" class="ga-animation-image-arrow is-next" aria-label="Next preview">›</button>' : '') +
+      '<span class="ga-animation-preview-label">IMAGE PREVIEW</span><span class="ga-animation-image-counter" data-animation-image-counter>01 / ' + String(imageList.length).padStart(2,'0') + '</span></div>'
+    : '';
+  const viewportContent = videoMarkup || gifMarkup || slideshowMarkup || (isSampleRig ? rigPreview :
+    '<div class="ga-animation-empty-preview"><span>✦</span><strong>ANIMATION PREVIEW</strong><small>Upload an MP4, WebM, GIF or preview images to show the animation here.</small></div>');
+  const playbackControls = isSampleRig && !videoUrl && !gifUrl
+    ? '<div class="ga-animation-controls" data-animation-controls><button type="button" data-animation-toggle aria-label="Pause animation">Ⅱ</button><button type="button" data-animation-replay aria-label="Replay animation">↻</button><div class="ga-animation-timeline"><div class="ga-animation-time-row"><span data-animation-time>0:00</span><span>' + Math.floor(duration/60) + ':' + String(Math.floor(duration%60)).padStart(2,'0') + '</span></div><div class="ga-animation-track"><i data-animation-progress></i></div></div><span class="ga-animation-loop-label">LOOP</span></div>'
+    : '';
+  const imageThumbs = !videoUrl && !gifUrl && !isSampleRig && imageList.length > 1
+    ? '<div class="ga-animation-thumbnails">' + imageList.map((src,index) =>
+        '<button type="button" data-animation-thumb="' + index + '" class="' + (index===0?'is-active':'') + '" aria-label="Show image ' + (index+1) + '" aria-pressed="' + (index===0?'true':'false') + '"><img src="' + escapeHTML(src) + '" alt="" loading="lazy"><span>0' + (index+1) + '</span></button>'
+      ).join('') + '</div>'
+    : '';
+
+  const attribution = getAssetAttribution(asset);
+  const creatorMarkup = creator ? '<div class="ga-animation-creator"><span>CREATOR</span><strong>' + escapeHTML(creator) + '</strong></div>' : '';
+  const docsUrl = safeDownloadURL(asset.documentationUrl);
+  const docsMarkup = docsUrl ? '<a class="ga-animation-docs" href="' + escapeHTML(docsUrl) + '" target="_blank" rel="noopener noreferrer">OPEN DOCUMENTATION ↗</a>' : '';
+  const licenseMarkup = clean(asset.license)
+    ? '<button class="ga-animation-copy" type="button" data-copy-license="' + escapeHTML(attribution) + '">COPY ATTRIBUTION</button>'
+    : '';
+
+  openModal(
+    '<div class="ga-animation-detail-page">' +
+      '<header class="ga-animation-topbar"><button type="button" data-animation-back>← <span>BACK TO LIBRARY</span></button><span>GENEART <i>/</i> ANIMATION</span><small>ANIMATION ASSET DETAILS</small></header>' +
+      '<main class="ga-animation-content">' +
+        '<div class="ga-animation-main-grid">' +
+          '<section class="ga-animation-preview-column">' +
+            '<div class="ga-animation-preview-card">' +
+              '<div class="ga-animation-preview-heading"><span><i></i> ' + (videoUrl ? 'VIDEO PLAYBACK' : gifUrl ? 'ANIMATED GIF PREVIEW' : slideshowMarkup ? 'IMAGE GALLERY' : 'ANIMATION VIEWPORT') + '</span><small>' + (videoUrl ? 'MP4 / WEBM' : gifUrl ? 'GIF LOOP' : isSampleRig ? 'PLAYABLE SAMPLE' : String(imageList.length).padStart(2,'0') + ' IMAGES') + '</small></div>' +
+              '<div class="ga-animation-viewport ' + (isSampleRig ? 'is-rig-demo' : '') + '" data-animation-viewport>' + viewportContent + '</div>' +
+              playbackControls + imageThumbs +
+            '</div>' +
+            '<div class="ga-animation-preview-footnote"><span>✦</span><p>' + (videoUrl ? 'Use the built-in video controls to play, pause and replay this animation.' : gifUrl ? 'The animated GIF plays automatically in the preview viewport.' : slideshowMarkup ? 'Browse the uploaded preview images. Add a video or GIF to show the animation playing directly.' : isSampleRig ? 'This interactive sample shows how a looping animation preview and playback controls will look.' : 'The large preview viewport is ready for an animation video, GIF or image sequence.') + '</p></div>' +
+          '</section>' +
+          '<aside class="ga-animation-product-panel">' +
+            '<div class="ga-animation-title-row"><div class="ga-animation-icon"><img src="' + escapeHTML(asset.image || '') + '" alt="" decoding="async"></div><div><span>GENEART ANIMATION LIBRARY</span><h1 id="modalTitle">' + escapeHTML(asset.name) + '</h1><p>' + escapeHTML(clean(asset.animationType) || 'Animation resource') + '</p></div></div>' +
+            '<div class="ga-animation-action-row">' + primaryDownload + '<button type="button" class="ga-animation-save" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
+            '<p class="ga-animation-description">' + escapeHTML(asset.description || 'Animation information will be added by the creator.') + '</p>' +
+            '<section class="ga-animation-detail-block"><h2>ANIMATION DETAILS</h2><div class="ga-animation-info-list">' + infoMarkup + '</div></section>' +
+            (creatorMarkup ? '<section class="ga-animation-detail-block">' + creatorMarkup + '</section>' : '') +
+            (docsMarkup || licenseMarkup ? '<div class="ga-animation-extra-links">' + docsMarkup + licenseMarkup + '</div>' : '') +
+            '<section class="ga-animation-detail-block"><h2>DOWNLOAD FILES</h2>' + downloadMarkup + '</section>' +
+            '<div class="ga-animation-tags">' + (Array.isArray(asset.tags) ? asset.tags : []).filter(Boolean).map(value => '<span>' + escapeHTML(value) + '</span>').join('') + '</div>' +
+          '</aside>' +
+        '</div>' +
+        (features.length ? '<section class="ga-animation-features"><div><span>INSIDE THE PACK</span><h2>Animation contents</h2></div>' + featureMarkup + '</section>' : '') +
+        relatedItemsMarkup(asset) +
+        '<footer class="ga-animation-footer"><span>GENEART / ANIMATION</span><span>All GeneArt resources are free.</span></footer>' +
+      '</main>' +
+    '</div>'
+  );
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.add('ga-app-store-modal-panel');
+  const backdrop = $('#modalBackdrop');
+  if (backdrop) backdrop.classList.add('ga-fullscreen-detail-open');
+  const root = $('#modalContent');
+  bindAssetOpeners(root);
+  const back = root && root.querySelector('[data-animation-back]');
+  if (back) back.addEventListener('click', closeModal);
+
+  if (!videoUrl && !gifUrl && slideshowMarkup && root && imageList.length > 1) {
+    let current = 0;
+    const setSlide = next => {
+      current = (next + imageList.length) % imageList.length;
+      const img = root.querySelector('[data-animation-slide-image]');
+      if (img) { img.src = imageList[current]; img.alt = asset.name + ' preview image ' + (current + 1); }
+      const counter = root.querySelector('[data-animation-image-counter]');
+      if (counter) counter.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(imageList.length).padStart(2,'0');
+      root.querySelectorAll('[data-animation-thumb]').forEach(button => {
+        const active = Number(button.dataset.animationThumb) === current;
+        button.classList.toggle('is-active',active);
+        button.setAttribute('aria-pressed',active?'true':'false');
+      });
+    };
+    root.querySelectorAll('[data-animation-step]').forEach(button => button.addEventListener('click',()=>setSlide(current+Number(button.dataset.animationStep))));
+    root.querySelectorAll('[data-animation-thumb]').forEach(button => button.addEventListener('click',()=>setSlide(Number(button.dataset.animationThumb))));
+  }
+
+  if (isSampleRig && root) {
+    const stage = root.querySelector('[data-animation-scene]');
+    const toggle = root.querySelector('[data-animation-toggle]');
+    const replay = root.querySelector('[data-animation-replay]');
+    const progress = root.querySelector('[data-animation-progress]');
+    const time = root.querySelector('[data-animation-time]');
+    let paused = false;
+    let elapsed = 0;
+    let last = performance.now();
+    const renderTime = () => {
+      const current = Math.max(0,elapsed % duration);
+      const percent = (current / duration) * 100;
+      if (progress) progress.style.width = percent.toFixed(2) + '%';
+      if (time) time.textContent = '0:' + String(Math.floor(current)).padStart(2,'0');
+    };
+    const stopTimer = () => {
+      window.clearInterval(geneArtAnimationPlayerTimer);
+      geneArtAnimationPlayerTimer = null;
+    };
+    const startTimer = () => {
+      stopTimer();
+      last = performance.now();
+      geneArtAnimationPlayerTimer = window.setInterval(() => {
+        const now = performance.now();
+        if (!paused) elapsed += Math.max(0,(now-last)/1000);
+        last = now;
+        if (elapsed >= duration) elapsed %= duration;
+        renderTime();
+      },80);
+    };
+    if (toggle) toggle.addEventListener('click',() => {
+      paused = !paused;
+      if (stage) stage.classList.toggle('is-paused',paused);
+      toggle.textContent = paused ? '▶' : 'Ⅱ';
+      toggle.setAttribute('aria-label',paused ? 'Play animation' : 'Pause animation');
+      last = performance.now();
+    });
+    if (replay) replay.addEventListener('click',() => {
+      elapsed = 0;
+      if (stage) {
+        stage.classList.add('is-paused');
+        stage.querySelectorAll('[data-anim-part]').forEach(node => { node.style.animation='none'; });
+        void stage.offsetWidth;
+        stage.querySelectorAll('[data-anim-part]').forEach(node => { node.style.animation=''; });
+        if (!paused) stage.classList.remove('is-paused');
+      }
+      renderTime();
+      last = performance.now();
+    });
+    renderTime();
+    startTimer();
+  }
+}
+
 function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
@@ -3969,6 +4202,7 @@ function showAsset(id) {
     return;
   }
   if (asset.category === "Tools") { showToolAsset(asset); return; }
+  if (asset.category === "Animation") { showAnimationAsset(asset); return; }
 
   const saved = state.saved.includes(asset.id);
   const platforms = (Array.isArray(asset.platforms) ? asset.platforms : []).map(platformMarkup).join("");
