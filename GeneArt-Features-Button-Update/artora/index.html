@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff7fb">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
 <title>Artora Studio — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-rounded-glass-03" type="image/svg+xml">
@@ -617,6 +618,14 @@
     window.ArtoraAIError = message;
     window.dispatchEvent(new CustomEvent('artora-ai-error', { detail: { message: message } }));
   }, { once: true });
+})();
+</script>
+<script>
+(function(){
+ if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
+ window.addEventListener('load',function(){
+   navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});
+ });
 })();
 </script>
 <script id="artoraAiModule" type="module" src="artora-ai.js?v=20261212-diagnostic-02"></script>
