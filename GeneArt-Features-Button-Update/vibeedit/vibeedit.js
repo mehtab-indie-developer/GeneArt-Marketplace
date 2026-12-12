@@ -473,6 +473,7 @@ function applyTransitionPreset(key){
  if(!clip){toast('Click the + between two image or video clips first.');return;}
  if(!['video','overlay'].includes(clip.track)||!isVisual(assetById(clip.assetId))){toast('Transitions apply between image and video clips.');return;}
  const originalStart=clip.transitionBaseStart??clip.start;
+ const originalDuration=clip.transitionBaseDuration??clip.duration;
  const pairedPrevious=state.transitionPair?.toId===clip.id?state.clips.find(item=>item.id===state.transitionPair.fromId):null;
  const previous=pairedPrevious&&pairedPrevious.track===clip.track
   ?pairedPrevious
@@ -480,13 +481,19 @@ function applyTransitionPreset(key){
    .sort((a,b)=>(a.start+a.duration)-(b.start+b.duration)).at(-1);
  if(key==='none'){
   if(clip.transitionBaseStart!==undefined)clip.start=clip.transitionBaseStart;
-  clip.transitionBaseStart=undefined;clip.transitionIn='none';clip.transitionDuration=0;
+  if(clip.transitionBaseDuration!==undefined)clip.duration=clip.transitionBaseDuration;
+  delete clip.transitionBaseStart;delete clip.transitionBaseDuration;
+  clip.transitionIn='none';clip.transitionDuration=0;
  }else{
   if(!previous){toast('Add another image or video before this clip on the same timeline track.');return;}
   if(clip.transitionBaseStart===undefined)clip.transitionBaseStart=clip.start;
-  const requested=clamp(durations[key],.12,Math.min(1.5,clip.duration*.45,previous.duration*.45));
+  if(clip.transitionBaseDuration===undefined)clip.transitionBaseDuration=clip.duration;
+  const requested=clamp(durations[key],.12,Math.min(1.5,originalDuration*.45,previous.duration*.45));
   const newStart=Math.max(previous.start+.08,originalStart-requested);
-  clip.start=newStart;clip.transitionIn=key;clip.transitionDuration=Math.max(.08,originalStart-newStart);
+  const actualOverlap=Math.max(.08,originalStart-newStart);
+  clip.start=newStart;
+  clip.duration=originalDuration+actualOverlap;
+  clip.transitionIn=key;clip.transitionDuration=actualOverlap;
   clip.transitionEasing='ease-out';
  }
  state.transitionTargetId=null;state.transitionPair=null;state.selectedId=clip.id;
