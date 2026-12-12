@@ -819,6 +819,7 @@ function drawTextClip(c,t=state.playhead){
  if(animation==='bounce')animScale=progress<.72?.55+.55*Math.sin(progress/.72*Math.PI/2):1+Math.sin((progress-.72)/.28*Math.PI)*.08;
  if(animation==='elastic'){animAlpha=progress;animScale=progress<1?1-Math.cos(progress*Math.PI*4)*Math.exp(-progress*5)*.28:1;}
  if(animation==='pulse')animScale=.94+.06*Math.sin(local*7);
+ if(animation==='squash'){animScale=1+Math.sin(local*8)*.06;animScaleX=1-Math.abs(Math.sin(local*8))*.16;}
  if(animation==='rotate'){animAlpha=progress;animRotation=(1-progress)*-.22;}
  if(animation==='spin'){animAlpha=progress;animRotation=(1-progress)*Math.PI*2;}
  if(animation==='flip'){animAlpha=progress;animScaleX=.06+.94*progress;}
@@ -952,7 +953,7 @@ function renderInspector(){
   const fonts=['Arial','Inter','Georgia','Trebuchet MS','Impact','Courier New','Verdana','Tahoma','Times New Roman','Palatino Linotype','Comic Sans MS','Franklin Gothic Medium','Gill Sans','Lucida Console','Brush Script MT','system-ui','serif','sans-serif','monospace'];
   const tab=state.textInspectorPanel||'animation';
   const tabButton=(key,label)=>'<button type="button" data-text-panel="'+key+'" class="'+(tab===key?'active':'')+'">'+label+'</button>';
-  const animationCards=[['fade','Fade'],['slide-up','Slide up'],['slide-down','Slide down'],['slide-left','Slide left'],['slide-right','Slide right'],['zoom','Zoom'],['zoom-out','Zoom out'],['pop','Pop'],['bounce','Bounce'],['elastic','Elastic'],['rotate','Rotate'],['spin','Spin'],['flip','Flip'],['typewriter','Typewriter'],['glow','Glow'],['neon','Neon'],['shake','Shake'],['swing','Swing'],['float','Float'],['flicker','Flicker'],['blur-in','Blur in'],['drop','Drop'],['pulse','Pulse'],['glitch','Glitch']];
+  const animationCards=[['fade','Fade'],['slide-up','Slide up'],['slide-down','Slide down'],['slide-left','Slide left'],['slide-right','Slide right'],['zoom','Zoom'],['zoom-out','Zoom out'],['pop','Pop'],['bounce','Bounce'],['elastic','Elastic'],['rotate','Rotate'],['spin','Spin'],['flip','Flip'],['typewriter','Typewriter'],['glow','Glow'],['neon','Neon'],['shake','Shake'],['swing','Swing'],['float','Float'],['flicker','Flicker'],['blur-in','Blur in'],['drop','Drop'],['pulse','Pulse'],['glitch','Glitch'],['squash','Squash']];
   host.innerHTML='<nav class="text-inspector-tabs">'+tabButton('text','Text')+tabButton('style','Style')+tabButton('animation','Animation')+tabButton('settings','Settings')+'</nav>'+
    '<section class="text-inspector-panel" data-text-panel-content="text" '+(tab==='text'?'':'hidden')+'>'+
     '<div class="section-title"><strong>Text content</strong><span>EDIT WORDS</span></div>'+
