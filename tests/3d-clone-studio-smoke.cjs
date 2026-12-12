@@ -169,7 +169,7 @@ const GLTF_BIN = (() => {
     await page.locator('#generateBtn').click();
     assert.equal(await page.locator('#scanHud').isVisible(), true, 'Reference scan HUD did not appear during exact cloning');
     assert.equal(await page.locator('#generateBtn').isDisabled(), true, 'Exact-clone action was not locked during scanning');
-    await page.waitForTimeout(650);
+    await page.waitForTimeout(1100);
     const scanDuring = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress, beamVisible: window.__GENEART_STUDIO_TEST__.scanBeamVisible, ringVisible: window.__GENEART_STUDIO_TEST__.scanRingVisible, particleCount: window.__GENEART_STUDIO_TEST__.scanParticleCount, hudVisible: window.__GENEART_STUDIO_TEST__.scanHudVisible }));
     await page.screenshot({ path: 'test-results/3d-clone-studio-scan.png' });
     assert.equal(scanDuring.beamVisible, true, 'A visible 3D scan beam was not created');
@@ -397,7 +397,7 @@ const GLTF_BIN = (() => {
     await page.screenshot({ path: 'test-results/3d-clone-studio-desktop.png', fullPage: true });
 
     assert.equal(pageErrors.length, 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('PASS: 3D Studio navigation, model ground placement/up-axis controls, scan-beam animation, topology, exact clone, lighting presets, dedicated Texture Studio clone preview, per-map Import/Delete/ConvertHub/Edit actions, UV controls, live material/shape controls, GLB/OBJ/STL exports and responsive layout.');
+    console.log('PASS: 3D Studio navigation, model ground placement/up-axis controls, volumetric LIDAR particle scan, topology, exact clone, lighting presets, dedicated Texture Studio clone preview, per-map Import/Delete/ConvertHub/Edit actions, UV controls, live material/shape controls, GLB/OBJ/STL exports and responsive layout.');
   } finally {
     await browser.close();
   }
