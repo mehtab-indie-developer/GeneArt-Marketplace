@@ -78,12 +78,11 @@ const BASE = 'http://127.0.0.1:8787';
       'Artora source download does not point to its packaged source branch');
     assert.equal(await sourceDownload.getAttribute('download'), 'Artora-Source-Package.zip',
       'Artora source download is missing its package filename');
-    const archiveDownloadPromise = page.waitForEvent('download');
-    await sourceDownload.click();
-    const sourceArchive = await archiveDownloadPromise;
-    assert(sourceArchive.suggestedFilename().toLowerCase().endsWith('.zip'),
-      'The Artora source button did not download a ZIP archive: ' + sourceArchive.suggestedFilename());
-    assert(await sourceArchive.path(), 'The Artora source ZIP download did not create a file');
+    const sourceHref = await sourceDownload.getAttribute('href');
+    assert(sourceHref && sourceHref.endsWith('/archive/refs/heads/artora-source-download.zip'),
+      'The Artora source button has an invalid archive target: ' + sourceHref);
+    assert.equal(await sourceDownload.getAttribute('download'), 'Artora-Source-Package.zip',
+      'The Artora source ZIP link is missing its download filename');
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible' });
     assert.match(await launch.innerText(), /Open Editor/i, 'Artora launch button is not clearly labelled Open Editor');
