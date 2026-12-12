@@ -224,7 +224,7 @@ async function importFiles(files){
  updateTimeline();drawFrame(state.playhead);renderInspector();scheduleSave();
  showStatus('MEDIA IMPORTED · LOCAL PROJECT');
  const newImages=chosen.filter(file=>file.type.startsWith('image/')).length;
- if(newImages>1||state.clips.filter(item=>item.track==='overlay'&&isVisual(assetById(item.assetId))).length>1)toast('Images added to the timeline. Click the purple + between image clips to add a free transition.');
+ if(newImages>1||state.clips.filter(item=>item.track==='overlay'&&isVisual(assetById(item.assetId))).length>1)toast('Images placed on the timeline. Use the purple + between each pair to choose from 20 free transitions.');
 }
 function addAssetToTimeline(asset){
  if(!asset)return;
@@ -456,39 +456,43 @@ function applyLookPreset(key){
  Object.assign(clip,settings);updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();toast('Applied '+key.toUpperCase()+' look.');
 }
 function applyTransitionPreset(key){
- const presets={
-  crossfade:{type:'crossfade',duration:.65,label:'Crossfade'},wipe:{type:'wipe',duration:.7,label:'Wipe'},
-  zoom:{type:'zoom',duration:.7,label:'Zoom'},'slide-left':{type:'slide-left',duration:.65,label:'Slide left'},
-  'slide-right':{type:'slide-right',duration:.65,label:'Slide right'},'slide-up':{type:'slide-up',duration:.65,label:'Slide up'},
-  'slide-down':{type:'slide-down',duration:.65,label:'Slide down'},spin:{type:'spin',duration:.8,label:'Spin'},
-  blur:{type:'blur',duration:.7,label:'Blur'},flash:{type:'flash',duration:.45,label:'Flash'},
-  radial:{type:'radial',duration:.7,label:'Radial reveal'},flip:{type:'flip',duration:.7,label:'Flip'},
-  glitch:{type:'glitch',duration:.55,label:'Glitch'},quick:{type:'crossfade',duration:.22,label:'Quick dissolve'},
-  soft:{type:'crossfade',duration:.8,label:'Soft dissolve'},none:{type:'none',duration:0,label:'Remove transition'}
+ const durations={
+  crossfade:.65,dissolve:.7,'wipe-left':.7,'wipe-right':.7,'wipe-up':.7,'wipe-down':.7,
+  'zoom-in':.7,'zoom-out':.7,'slide-left':.65,'slide-right':.65,'slide-up':.65,'slide-down':.65,
+  spin:.8,flip:.7,blur:.7,flash:.45,glitch:.55,circle:.7,iris:.7,diagonal:.7
  };
- const preset=presets[key];
+ const labels={
+  crossfade:'Crossfade',dissolve:'Dissolve','wipe-left':'Wipe left','wipe-right':'Wipe right',
+  'wipe-up':'Wipe up','wipe-down':'Wipe down','zoom-in':'Zoom in','zoom-out':'Zoom out',
+  'slide-left':'Slide left','slide-right':'Slide right','slide-up':'Slide up','slide-down':'Slide down',
+  spin:'Spin',flip:'Flip',blur:'Blur',flash:'Flash',glitch:'Glitch',circle:'Circle reveal',
+  iris:'Iris reveal',diagonal:'Diagonal wipe',none:'Remove transition'
+ };
+ if(!(key in labels)){toast('That transition is not available.');return;}
  const clip=state.transitionTargetId?state.clips.find(item=>item.id===state.transitionTargetId):selectedClip();
- if(!preset)return;
- if(!clip){toast('Click the + between two video or image clips first.');return;}
- if(!['video','overlay'].includes(clip.track)){toast('Transitions apply between image and video clips.');return;}
+ if(!clip){toast('Click the + between two image or video clips first.');return;}
+ if(!['video','overlay'].includes(clip.track)||!isVisual(assetById(clip.assetId))){toast('Transitions apply between image and video clips.');return;}
  const originalStart=clip.transitionBaseStart??clip.start;
- const previous=state.clips.filter(item=>item.id!==clip.id&&item.track===clip.track&&isVisual(assetById(item.assetId))&&(item.transitionBaseStart??item.start)<originalStart)
-  .sort((a,b)=>(a.start+a.duration)-(b.start+b.duration)).at(-1);
+ const pairedPrevious=state.transitionPair?.toId===clip.id?state.clips.find(item=>item.id===state.transitionPair.fromId):null;
+ const previous=pairedPrevious&&pairedPrevious.track===clip.track
+  ?pairedPrevious
+  :state.clips.filter(item=>item.id!==clip.id&&item.track===clip.track&&isVisual(assetById(item.assetId))&&(item.transitionBaseStart??item.start)<originalStart)
+   .sort((a,b)=>(a.start+a.duration)-(b.start+b.duration)).at(-1);
  if(key==='none'){
   if(clip.transitionBaseStart!==undefined)clip.start=clip.transitionBaseStart;
   clip.transitionBaseStart=undefined;clip.transitionIn='none';clip.transitionDuration=0;
  }else{
-  if(!previous){toast('Add another image or video before this clip on the same track.');return;}
+  if(!previous){toast('Add another image or video before this clip on the same timeline track.');return;}
   if(clip.transitionBaseStart===undefined)clip.transitionBaseStart=clip.start;
-  const requested=clamp(preset.duration,.12,Math.min(1.5,clip.duration*.45,previous.duration*.45));
+  const requested=clamp(durations[key],.12,Math.min(1.5,clip.duration*.45,previous.duration*.45));
   const newStart=Math.max(previous.start+.08,originalStart-requested);
-  clip.start=newStart;clip.transitionIn=preset.type;clip.transitionDuration=Math.max(.08,originalStart-newStart);
+  clip.start=newStart;clip.transitionIn=key;clip.transitionDuration=Math.max(.08,originalStart-newStart);
   clip.transitionEasing='ease-out';
  }
  state.transitionTargetId=null;state.transitionPair=null;state.selectedId=clip.id;
  state.playhead=clip.start;
  updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();
- toast(preset.label+(key==='none'?' removed.':' inserted between clips.'));
+ toast(labels[key]+(key==='none'?' removed.':' inserted between clips.'));
 }
 function snapTimelineTime(value,excludeId){
  if(!state.snap)return value;
@@ -504,7 +508,7 @@ function renderToolShelf(tab=state.toolTab){
   audio:'<div class="tool-shelf-head"><span class="eyebrow">AUDIO WORKSPACE</span><strong>Music, voice and sound</strong><small>Import audio files, then place them on A1. Select an audio clip to adjust volume, speed and fades.</small></div><div class="tool-shelf-grid"><button type="button" class="tool-card" data-tool-action="audio"><span>♫</span><strong>Import audio</strong><small>MP3 · WAV · M4A · OGG</small></button><button type="button" class="tool-card" data-tool-action="voice"><span>◉</span><strong>Voice / SFX</strong><small>Import a voiceover or effect</small></button></div><div class="tool-shelf-tip">Tip: Use clip volume in the Inspector and add fades for smoother audio entrances and exits.</div>',
   text:'<div class="tool-shelf-head"><span class="eyebrow">TITLES & GRAPHICS</span><strong>Choose a text layout</strong><small>Each preset adds an editable text clip. Select it to change words, font, colour and position.</small></div><div class="tool-shelf-grid"><button type="button" class="tool-card" data-text-preset="title"><span>T</span><strong>Main title</strong><small>Large centred headline</small></button><button type="button" class="tool-card" data-text-preset="subtitle"><span>≡</span><strong>Subtitle</strong><small>Supporting message</small></button><button type="button" class="tool-card" data-text-preset="lower"><span>▰</span><strong>Lower third</strong><small>Name and role layout</small></button><button type="button" class="tool-card" data-text-preset="quote"><span>“</span><strong>Quote card</strong><small>Expressive statement</small></button><button type="button" class="tool-card" data-text-preset="chapter"><span>01</span><strong>Chapter title</strong><small>Section divider</small></button><button type="button" class="tool-card" data-text-preset="caption"><span>CC</span><strong>Caption line</strong><small>Short on-screen text</small></button></div>',
   effects:'<div class="tool-shelf-head"><span class="eyebrow">LOOKS & COLOUR</span><strong>Apply a visual treatment</strong><small>Choose a look for the selected visual clip. Fine-tune brightness, contrast and saturation in the Inspector.</small></div><div class="tool-look-grid"><button type="button" data-look-preset="original"><i class="look-swatch look-original"></i><b>Original</b></button><button type="button" data-look-preset="cinematic"><i class="look-swatch look-cinematic"></i><b>Cinematic</b></button><button type="button" data-look-preset="monochrome"><i class="look-swatch look-mono"></i><b>B&amp;W</b></button><button type="button" data-look-preset="warm"><i class="look-swatch look-warm"></i><b>Warm</b></button><button type="button" data-look-preset="cool"><i class="look-swatch look-cool"></i><b>Cool</b></button><button type="button" data-look-preset="vintage"><i class="look-swatch look-vintage"></i><b>Vintage</b></button><button type="button" data-look-preset="dream"><i class="look-swatch look-dream"></i><b>Soft dream</b></button><button type="button" data-look-preset="vivid"><i class="look-swatch look-vivid"></i><b>Vivid</b></button><button type="button" data-look-preset="noir"><i class="look-swatch look-noir"></i><b>Noir</b></button></div><div class="tool-shelf-tip">Looks are non-destructive clip settings. Choose Original to remove the preset.</div>',
-  transitions:'<div class="tool-shelf-head"><span class="eyebrow">CLIP TRANSITIONS · FREE</span><strong>Choose the animation at the + marker</strong><small>Click the + between two clips. VibeEdit overlaps the incoming scene automatically.</small></div><div class="tool-transition-grid">'+[['crossfade','Crossfade','◐'],['wipe','Wipe','◧'],['zoom','Zoom','⌕'],['slide-left','Slide left','←'],['slide-right','Slide right','→'],['slide-up','Slide up','↑'],['slide-down','Slide down','↓'],['spin','Spin','⟳'],['blur','Blur','◌'],['flash','Flash','✦'],['radial','Radial','◎'],['flip','Flip','▱'],['glitch','Glitch','⌁'],['quick','Quick fade','◒'],['none','Remove','×']].map(item=>'<button type="button" data-transition-preset="'+item[0]+'"><span>'+item[2]+'</span><b>'+item[1]+'</b><small>FREE</small></button>').join('')+'</div><div class="transition-target-status">'+(state.transitionTargetId?'Incoming clip selected · choose a transition above.':'Use the + marker between clips to choose its transition.')+'</div>'
+  transitions:'<div class="tool-shelf-head"><span class="eyebrow">CLIP TRANSITIONS · FREE</span><strong>20 animations between your images</strong><small>Every pair of consecutive image/video clips has a + button on the timeline. Click it to add or change the transition.</small></div><div class="tool-transition-grid">'+[['crossfade','Crossfade','◐'],['dissolve','Dissolve','▧'],['wipe-left','Wipe left','◧'],['wipe-right','Wipe right','◨'],['wipe-up','Wipe up','⬆'],['wipe-down','Wipe down','⬇'],['zoom-in','Zoom in','⌕'],['zoom-out','Zoom out','⊙'],['slide-left','Slide left','←'],['slide-right','Slide right','→'],['slide-up','Slide up','↑'],['slide-down','Slide down','↓'],['spin','Spin','⟳'],['flip','Flip','▱'],['blur','Blur','◌'],['flash','Flash','✦'],['glitch','Glitch','⌁'],['circle','Circle reveal','◎'],['iris','Iris reveal','◉'],['diagonal','Diagonal wipe','⟋']].map(item=>'<button type="button" data-transition-preset="'+item[0]+'"><span>'+item[2]+'</span><b>'+item[1]+'</b><small>FREE</small></button>').join('')+'</div><div class="transition-target-status">'+(state.transitionTargetId?'Incoming clip selected · choose a transition above.':'Use the + marker between clips to choose its transition.')+'</div>'
  };
  host.innerHTML=content[tab]||content.media;
  if(tab==='effects'){
@@ -637,9 +641,9 @@ function updateTimeline(){
   for(let i=0;i<sequence.length-1;i++){
    const previous=sequence[i],incoming=sequence[i+1];
    const boundary=incoming.transitionBaseStart??incoming.start;
-   const plus=document.createElement('button');plus.type='button';plus.className='timeline-transition-add'+(incoming.transitionIn&&incoming.transitionIn!=='none'?' has-transition':'');plus.textContent=incoming.transitionIn&&incoming.transitionIn!=='none'?'↻':'+';
+   const plus=document.createElement('button');plus.type='button';plus.className='timeline-transition-add'+(incoming.transitionIn&&incoming.transitionIn!=='none'?' has-transition':'');plus.textContent='+';
    plus.dataset.incomingClipId=incoming.id;
-   plus.title=(incoming.transitionIn&&incoming.transitionIn!=='none'?'Edit':'Add')+' transition between '+(assetById(previous.assetId)?.name||'clip')+' and '+(assetById(incoming.assetId)?.name||'clip');
+   plus.title=(incoming.transitionIn&&incoming.transitionIn!=='none'?'Edit':'Add')+' one of 20 transitions between '+(assetById(previous.assetId)?.name||'clip')+' and '+(assetById(incoming.assetId)?.name||'clip');
    plus.setAttribute('aria-label',(incoming.transitionIn&&incoming.transitionIn!=='none'?'Edit':'Add')+' transition between clips');plus.style.left=(boundary*px-14)+'px';
    plus.addEventListener('click',event=>{event.stopPropagation();state.transitionPair={fromId:previous.id,toId:incoming.id};openTransitionPicker(incoming.id);});
    lane.appendChild(plus);
@@ -777,22 +781,31 @@ function drawClip(clip,t){
  ctx.save();ctx.globalAlpha=opacity;
  const transition=clip.transitionIn||'none',transitionDuration=Math.max(.05,Number(clip.transitionDuration)||.65),transitionProgress=easeProgress(clamp(local/transitionDuration,0,1),clip.transitionEasing||'ease-out');
  if(transition==='crossfade')ctx.globalAlpha*=transitionProgress;
- else if(transition==='zoom'){const z=.68+.32*transitionProgress;ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(z,z);ctx.translate(-canvas.width/2,-canvas.height/2);}
+ else if(transition==='dissolve')ctx.globalAlpha*=Math.ceil(transitionProgress*18)/18;
+ else if(transition==='zoom'||transition==='zoom-in'){const z=.68+.32*transitionProgress;ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(z,z);ctx.translate(-canvas.width/2,-canvas.height/2);}
+ else if(transition==='zoom-out'){const z=1.28-.28*transitionProgress;ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(z,z);ctx.translate(-canvas.width/2,-canvas.height/2);}
  else if(transition==='slide-left')ctx.translate((1-transitionProgress)*canvas.width,0);
  else if(transition==='slide-right')ctx.translate(-(1-transitionProgress)*canvas.width,0);
  else if(transition==='slide-up')ctx.translate(0,(1-transitionProgress)*canvas.height);
  else if(transition==='slide-down')ctx.translate(0,-(1-transitionProgress)*canvas.height);
  else if(transition==='spin'){ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate((1-transitionProgress)*Math.PI*.65);ctx.scale(.78+.22*transitionProgress,.78+.22*transitionProgress);ctx.translate(-canvas.width/2,-canvas.height/2);}
  else if(transition==='flip'){ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(.05+.95*transitionProgress,1);ctx.translate(-canvas.width/2,-canvas.height/2);}
+ else if(transition==='bounce'){const bounce=Math.sin(transitionProgress*Math.PI)*(1-transitionProgress)*.18;const scale=.72+.28*transitionProgress+bounce;ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(scale,scale);ctx.translate(-canvas.width/2,-canvas.height/2);}
  else if(transition==='blur')ctx.filter='blur('+(1-transitionProgress)*18+'px)';
  else if(transition==='glitch')ctx.translate(Math.sin(local*65)*((1-transitionProgress)*18),Math.cos(local*43)*((1-transitionProgress)*8));
- else if(transition==='radial'){ctx.beginPath();ctx.arc(canvas.width/2,canvas.height/2,Math.max(canvas.width,canvas.height)*transitionProgress,0,Math.PI*2);ctx.clip();}
- else if(transition==='wipe'){ctx.beginPath();ctx.rect(0,0,canvas.width*transitionProgress,canvas.height);ctx.clip();}
+ else if(['radial','circle'].includes(transition)){ctx.beginPath();ctx.arc(canvas.width/2,canvas.height/2,Math.max(canvas.width,canvas.height)*transitionProgress,0,Math.PI*2);ctx.clip();}
+ else if(transition==='iris'){ctx.beginPath();if(ctx.ellipse)ctx.ellipse(canvas.width/2,canvas.height/2,canvas.width*.72*transitionProgress,canvas.height*.72*transitionProgress,0,0,Math.PI*2);else ctx.arc(canvas.width/2,canvas.height/2,Math.max(canvas.width,canvas.height)*transitionProgress,0,Math.PI*2);ctx.clip();}
+ else if(['wipe','wipe-left'].includes(transition)){ctx.beginPath();ctx.rect(0,0,canvas.width*transitionProgress,canvas.height);ctx.clip();}
+ else if(transition==='wipe-right'){ctx.beginPath();ctx.rect(canvas.width*(1-transitionProgress),0,canvas.width*transitionProgress,canvas.height);ctx.clip();}
+ else if(transition==='wipe-up'){ctx.beginPath();ctx.rect(0,canvas.height*(1-transitionProgress),canvas.width,canvas.height*transitionProgress);ctx.clip();}
+ else if(transition==='wipe-down'){ctx.beginPath();ctx.rect(0,0,canvas.width,canvas.height*transitionProgress);ctx.clip();}
+ else if(transition==='diagonal'){const reach=(canvas.width+canvas.height)*transitionProgress;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.min(canvas.width,reach),0);ctx.lineTo(Math.max(0,reach-canvas.height),canvas.height);ctx.lineTo(0,canvas.height);ctx.closePath();ctx.clip();}
  else if(transition==='flash')ctx.globalAlpha*=transitionProgress;
  ctx.filter='brightness('+brightness+'%) contrast('+contrast+'%) saturate('+saturation+'%) '+(effects[clip.visualEffect]||custom)+' '+(warmth>=0?'sepia('+(warmth*.003)+')':'hue-rotate('+(warmth*.6)+'deg) saturate(1.04)');
  if(asset.type==='video'&&asset.el.readyState>=2){if(clip.keying)applyKeying(asset.el,clip);else drawSource(asset.el,clip.fit||'contain',clip.scale||1,clip.offsetX||0,clip.offsetY||0,clip.positionX??50,clip.positionY??50,clip);}
  else if(asset.type==='image'&&asset.el.complete){if(clip.keying)applyKeying(asset.el,clip);else drawSource(asset.el,clip.fit||'contain',clip.scale||1,clip.offsetX||0,clip.offsetY||0,clip.positionX??50,clip.positionY??50,clip);}
  ctx.filter='none';
+ if(transition==='flash'){const flashAlpha=Math.max(0,1-Math.abs(transitionProgress-.12)/.12)*.72;if(flashAlpha>.01){ctx.globalAlpha=opacity*flashAlpha;ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.globalAlpha=opacity;}}
  const fade=clamp(clip.fade||0,0,100)/100;if(fade){ctx.globalAlpha=opacity*fade*.45;ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.globalAlpha=opacity;}
  const vignette=clamp(clip.vignette||0,0,100)/100;
  if(vignette){const g=ctx.createRadialGradient(canvas.width/2,canvas.height/2,Math.min(canvas.width,canvas.height)*.2,canvas.width/2,canvas.height/2,Math.max(canvas.width,canvas.height)*.72);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+(vignette*.86)+')');ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);}
