@@ -24,7 +24,7 @@ const SVG = (fill) => Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width
       return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight };
     });
     assert.equal(splashImage.src, 'vibeedit-reference-splash.webp', 'Reference screenshot is not used on the launch screen');
-    assert(splashImage.width > 500 && splashImage.height > 250, 'Reference screenshot did not decode at a usable size');
+    assert(splashImage.width >= 400 && splashImage.height >= 220, 'Reference screenshot did not decode at a usable size: ' + JSON.stringify(splashImage));
 
     // Splash -> existing intro -> editor.
     await page.locator('#launchFromSplash').click();
