@@ -5992,7 +5992,7 @@ function resetHomeAfterReturn() {
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
   }
-  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel');
+  if (panel) panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-vfx-modal-panel');
   const contentHost = $('#modalContent');
   if (contentHost) contentHost.replaceChildren();
   const aboutOverlay = $('#aboutOverlay');
