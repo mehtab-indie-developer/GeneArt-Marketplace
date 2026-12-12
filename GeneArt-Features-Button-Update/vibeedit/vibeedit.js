@@ -1360,6 +1360,32 @@ function wireStudioEnhancements(){
  if($('#dockExportQuality'))$('#dockExportQuality').value=$('#exportQuality').value;
  if($('#dockFrameRate'))$('#dockFrameRate').value=$('#frameRate').value;
  $('#themeToggleButton').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';setTheme(next);try{localStorage.setItem('vibeedit-theme',next);}catch(_){}});
+
+ $('#editorBottomDock')?.addEventListener('click',event=>{
+  const filter=event.target.closest('[data-bottom-filter]');
+  const particle=event.target.closest('[data-bottom-particle]');
+  const audio=event.target.closest('[data-audio-dock]');
+  if(filter)applyFilterPreset(Number(filter.dataset.bottomFilter));
+  if(particle)addParticleEffect(particle.dataset.bottomParticle);
+  if(event.target.closest('[data-open-effects]'))setToolTab('effects');
+  if(event.target.closest('[data-open-particles]'))setToolTab('effects');
+  if(audio){
+   let clip=selectedClip();
+   if(!clip||!(clip.track==='audio'||assetById(clip.assetId)?.type==='audio'))clip=[...state.clips].reverse().find(item=>item.track==='audio');
+   if(clip){state.inspectorTab='audio';selectClip(clip.id);renderInspector();}
+   else setToolTab('audio');
+   toast(audio.dataset.audioDock==='fade'?'Adjust audio Fade in and Fade out in Properties.':'Use source in-point and clip duration in Properties to trim or crop audio.');
+  }
+ });
+ $('#editorBottomDock')?.addEventListener('input',event=>{
+  const input=event.target.closest('[data-bottom-adjust]');if(!input)return;
+  let clip=selectedClip();
+  if(!clip||!isVisual(assetById(clip.assetId)))clip=[...activeClips(state.playhead)].reverse().find(item=>isVisual(assetById(item.assetId)));
+  if(!clip){toast('Select a video or image clip before adjusting.');return;}
+  const key=input.dataset.bottomAdjust;clip[key]=Number(input.value);
+  const output=input.parentElement?.querySelector('output');if(output)output.textContent=input.value;
+  drawFrame(state.playhead);scheduleSave();
+ });
  $('#editorToolStrip')?.addEventListener('click',event=>{
   const button=event.target.closest('[data-editor-tool]');if(!button)return;
   const action=button.dataset.editorTool;
