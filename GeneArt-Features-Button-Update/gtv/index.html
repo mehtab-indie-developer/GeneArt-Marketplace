@@ -7,7 +7,7 @@
 <meta name="description" content="GTV by GeneArt — video discovery platform.">
 <title>GTV — GeneArt Video Theatre</title>
 <link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
-<link rel="stylesheet" href="gtv.css?v=20261212-svg-avatar-profile-01">
+<link rel="stylesheet" href="gtv.css?v=20261212-profile-ux-02">
 </head>
 <body>
 <header class="gtv-topbar">
@@ -111,11 +111,26 @@
    <p class="gtv-code-warning">Lost G-Code means you cannot open this account in this version.</p>
    <button class="gtv-primary-action" id="gtvFinishRegistration" type="button">Done</button>
   </div>
+  <div id="gtvLookupView" class="gtv-lookup-view" hidden>
+   <div class="gtv-modal-kicker">YOUR GTV ACCOUNT</div>
+   <h2>Open your creator profile</h2>
+   <p class="gtv-modal-intro">Enter the G-Code you received when you registered. Your creator profile will open on this page.</p>
+   <form id="gtvLookupForm">
+    <label class="gtv-field"><span>Your G-Code</span><input id="gtvLookupCode" name="gCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="GTV-XXXX-XXXX-…"></label>
+    <p class="gtv-form-error" id="gtvLookupError" role="alert" hidden></p>
+    <button class="gtv-primary-action" type="submit">Open my profile</button>
+   </form>
+   <p class="gtv-code-warning">Your G-Code is used only to find your creator profile.</p>
+  </div>
   <div id="gtvProfileView" class="gtv-profile-page" hidden>
    <header class="gtv-profile-header"><a class="gtv-profile-brand" href="index.html"><span class="gtv-profile-brand-mark">G</span><span><strong>GTV</strong><small>CREATOR PROFILE</small></span></a><button class="gtv-profile-close" type="button" data-gtv-close><span aria-hidden="true">×</span> Close profile</button></header>
    <main class="gtv-profile-content">
-    <section class="gtv-profile-hero" aria-label="Creator information"><div class="gtv-profile-avatar" id="gtvProfileAvatar" aria-hidden="true"></div><div class="gtv-profile-identity"><div class="gtv-modal-kicker">GTV CREATOR</div><h2 id="gtvProfileName"></h2><p class="gtv-profile-code" id="gtvProfileCode"></p><p class="gtv-profile-bio" id="gtvProfileBio"></p><div class="gtv-profile-socials" id="gtvProfileSocials" aria-label="Social links"></div></div></section>
-    <section class="gtv-profile-details" aria-label="Creator account details"><div class="gtv-profile-detail"><span>Account email</span><strong>Stored with this creator account</strong></div><div class="gtv-profile-detail"><span>Member since</span><strong id="gtvProfileJoined"></strong></div><div class="gtv-profile-detail"><span>Creator videos</span><strong id="gtvProfileVideoCount">0 videos</strong></div></section>
+    <section class="gtv-profile-hero" aria-label="Creator information"><div class="gtv-profile-avatar" id="gtvProfileAvatar" aria-hidden="true"></div><div class="gtv-profile-identity"><div class="gtv-modal-kicker">GTV CREATOR</div><h2 id="gtvProfileName"></h2><p class="gtv-profile-bio" id="gtvProfileBio"></p><div class="gtv-profile-socials" id="gtvProfileSocials" aria-label="Social links"></div></div></section>
+    <section class="gtv-profile-details" aria-label="Creator details">
+     <div class="gtv-profile-detail"><span>Creator email</span><strong id="gtvProfileEmail"></strong></div>
+     <div class="gtv-profile-detail"><span>Member since</span><strong id="gtvProfileJoined"></strong></div>
+     <div class="gtv-profile-detail"><span>Videos uploaded</span><strong id="gtvProfileVideoCount">0 videos</strong></div>
+    </section>
     <section class="gtv-profile-videos" aria-labelledby="gtvProfileVideosTitle"><div class="gtv-profile-section-heading"><div><span class="gtv-modal-kicker">CREATOR LIBRARY</span><h3 id="gtvProfileVideosTitle">Videos</h3></div></div><div class="gtv-profile-video-grid" id="gtvProfileVideos"></div></section>
     <footer class="gtv-profile-footer">GTV · GeneArt Video Theatre</footer>
    </main>
@@ -124,6 +139,6 @@
 </section>
 
 <div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
-<script src="gtv.js?v=20261212-svg-avatar-profile-01" defer></script>
+<script src="gtv.js?v=20261212-profile-ux-02" defer></script>
 </body>
 </html>
