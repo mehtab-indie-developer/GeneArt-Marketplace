@@ -11,6 +11,10 @@ try {
   // Do not rethrow: an unhandled module rejection would break otherwise usable editor tools.
 }
 
+if (!pipeline || !env) {
+  // The import failure event has already been sent. Keep the editor running;
+  // the Background Remover offers its local cutout fallback.
+} else {
 env.allowLocalModels = false;
 env.useBrowserCache = true;
 if (env.backends && env.backends.onnx && env.backends.onnx.wasm) {
@@ -224,3 +228,4 @@ window.ArtoraAI = {
   preload: (onProgress) => loadModnet(onProgress)
 };
 window.dispatchEvent(new CustomEvent('artora-ai-ready'));
+}
