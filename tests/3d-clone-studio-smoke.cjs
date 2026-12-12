@@ -246,6 +246,15 @@ const GLTF_BIN = (() => {
     assert.equal(await page.locator('.rightbar').isVisible(), false, 'Texture Studio should hide the normal Studio inspector');
     assert.equal(await page.locator('#studioHome').isVisible(), false, 'Texture Studio should hide the standard Studio page');
     assert.equal(await page.locator('#textureAssetGrid').isVisible(), true, 'Texture gallery is not visible');
+    const textureSpacing = await page.evaluate(() => {
+      const topbar = document.querySelector('.topbar').getBoundingClientRect();
+      const nav = document.querySelector('.studio-nav').getBoundingClientRect();
+      const heading = document.querySelector('[data-extra-page="texture"] .extra-heading').getBoundingClientRect();
+      return { headerHeight: topbar.height, navHeight: nav.height, contentGap: heading.top - nav.bottom };
+    });
+    assert(textureSpacing.headerHeight <= 56, 'Header still reserves excess vertical space: ' + JSON.stringify(textureSpacing));
+    assert(textureSpacing.navHeight <= 42, 'Section navigation is too tall: ' + JSON.stringify(textureSpacing));
+    assert(textureSpacing.contentGap <= 12, 'Excess gap remains above the Texture Studio content: ' + JSON.stringify(textureSpacing));
     const testTexture = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/t9sAAAAASUVORK5CYII=', 'base64');
     await page.locator('#textureImageFile').setInputFiles({ name: 'geneart-smoke-texture.png', mimeType: 'image/png', buffer: testTexture });
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.textureMapCount === 1, null, { timeout: 10000 });
