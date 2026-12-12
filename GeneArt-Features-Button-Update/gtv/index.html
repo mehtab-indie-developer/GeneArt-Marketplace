@@ -35,7 +35,7 @@
       <button class="gtv-nav-item" type="button" data-gtv-action="home" aria-current="page"><span class="gtv-nav-icon" aria-hidden="true">⌂</span><span class="gtv-nav-label">Home</span></button>
       <button class="gtv-nav-item" type="button" data-gtv-action="shorts"><span class="gtv-nav-icon" aria-hidden="true">▣</span><span class="gtv-nav-label">Shorts</span></button>
       <button class="gtv-nav-item" type="button" data-gtv-action="create"><span class="gtv-nav-icon" aria-hidden="true">＋</span><span class="gtv-nav-label">Create</span></button>
-      <button class="gtv-nav-item" type="button" data-gtv-placeholder="Subscriptions"><span class="gtv-nav-icon" aria-hidden="true">▤</span><span class="gtv-nav-label">Subscriptions</span></button>
+      <button class="gtv-nav-item" type="button" data-gtv-action="subscriptions"><span class="gtv-nav-icon" aria-hidden="true">▤</span><span class="gtv-nav-label">Subscriptions</span></button>
     </nav>
     <div class="gtv-side-divider"></div>
     <div class="gtv-side-caption">YOU</div>
@@ -53,6 +53,7 @@
   </aside>
 
   <main class="gtv-main">
+    <section id="gtvHomeFeedView">
     <div class="gtv-feed-toolbar" aria-label="Video feed filters">
       <div class="gtv-feed-filter-group" aria-label="Filter by category">
        <button class="gtv-chip active" type="button" data-feed-category="all" aria-pressed="true">All</button>
@@ -85,6 +86,12 @@
       <div class="gtv-empty-mark" aria-hidden="true">▶</div>
       <h1 id="gtvWelcomeTitle">No approved videos yet</h1>
       <p id="gtvFeedEmptyMessage">Approved creator submissions will appear here. Pending submissions stay on creator profiles until approved.</p>
+    </section>
+    </section>
+    <section class="gtv-subscriptions-view" id="gtvSubscriptionsView" hidden aria-labelledby="gtvSubscriptionsTitle">
+      <div class="gtv-subscriptions-heading"><div><span class="gtv-modal-kicker">YOUR GTV COMMUNITY</span><h1 id="gtvSubscriptionsTitle">Subscriptions</h1><p>Creators you follow on GTV. View their profiles and open their linked platforms.</p></div></div>
+      <div class="gtv-subscriptions-grid" id="gtvSubscriptionsGrid"></div>
+      <div class="gtv-subscriptions-empty" id="gtvSubscriptionsEmpty" hidden><div class="gtv-empty-mark" aria-hidden="true">◎</div><h2>No subscriptions yet</h2><p>Subscribe to creators from video cards or their profiles. They will appear here.</p></div>
     </section>
   </main>
 </div>
@@ -202,7 +209,8 @@
    <header class="gtv-profile-header"><a class="gtv-profile-brand" href="index.html"><span class="gtv-profile-brand-mark">G</span><span><strong>GTV</strong><small>CREATOR PROFILE</small></span></a><div class="gtv-profile-header-actions"><button class="gtv-profile-switch" id="gtvSwitchProfile" type="button">Switch profile</button><button class="gtv-profile-delete-account" id="gtvDeleteAccount" type="button">Delete account</button><button class="gtv-profile-close" type="button" data-gtv-close><span aria-hidden="true">×</span> Close profile</button></div></header>
    <main class="gtv-profile-content">
     <section class="gtv-profile-hero" aria-label="Creator information"><div class="gtv-profile-avatar" id="gtvProfileAvatar" aria-hidden="true"></div><div class="gtv-profile-identity"><div class="gtv-modal-kicker">GTV CREATOR</div><h2 id="gtvProfileName"></h2><p class="gtv-profile-bio" id="gtvProfileBio"></p><div class="gtv-profile-socials" id="gtvProfileSocials" aria-label="Social links"></div>
-     <a class="gtv-youtube-subscribe" id="gtvProfileSubscribe" href="#" target="_blank" rel="noopener noreferrer" hidden>Subscribe on YouTube</a>
+     <button class="gtv-gtv-subscribe-button gtv-profile-gtv-subscribe" id="gtvProfileGtvSubscribe" type="button" hidden>Subscribe</button>
+     <a class="gtv-youtube-subscribe" id="gtvProfileSubscribe" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit YouTube channel</a>
       <form class="gtv-profile-channel-form" id="gtvProfileChannelForm" hidden>
        <label class="gtv-field"><span>Add your YouTube channel link</span><input id="gtvProfileChannelUrl" type="url" maxlength="500" placeholder="https://www.youtube.com/@YourChannel" required><small class="gtv-field-help">For older accounts, add the channel link here once.</small></label>
        <button class="gtv-primary-action" type="submit">Save channel link</button>
@@ -228,7 +236,7 @@
       <div class="gtv-profile-platform-form-actions"><button class="gtv-primary-action" type="submit">Save platform links</button><button class="gtv-secondary-action" id="gtvCancelPlatformEdit" type="button">Cancel</button></div>
      </form>
     </section>
-    <section class="gtv-profile-member-card-section" aria-labelledby="gtvProfileMemberCardTitle">
+    <section class="gtv-profile-member-card-section" id="gtvProfileMemberCardSection" aria-labelledby="gtvProfileMemberCardTitle">
      <div class="gtv-profile-section-heading"><div><span class="gtv-modal-kicker">ACCOUNT PROOF</span><h3 id="gtvProfileMemberCardTitle">Creator membership card</h3></div><button class="gtv-primary-action gtv-member-card-download" id="gtvDownloadProfileCard" type="button">Download PNG</button></div>
      <div class="gtv-member-card" id="gtvProfileMemberCard" role="img" aria-label="GTV creator membership card">
  <div class="gtv-member-card-top">
