@@ -844,13 +844,13 @@ function drawTextClip(c,t=state.playhead){
  const hi=clamp(c.highlightOpacity||0,0,100)/100;
  if(hi){ctx.globalAlpha=opacity*hi;ctx.fillStyle=c.highlightColor||'#ffe16a';ctx.fillRect(left-pad*.45,top+size*.53,textWidth+pad*.9,size*.16);ctx.globalAlpha=opacity;}
  ctx.shadowColor=['glow','neon'].includes(c.textEffect)?(c.textColor||'#fff'):(c.shadowColor||'#000b');ctx.shadowBlur=['glow','neon'].includes(c.textEffect)?size*(c.textEffect==='neon'?.48:.34):clamp(c.shadowBlur??14,0,80)*W/960;ctx.shadowOffsetY=clamp(c.shadowOffset??3,0,40)*W/960;
- const strokeWidth=clamp(c.strokeWidth??(c.outline?3:0),0,24)*W/960||(c.textEffect==='outline'?Math.max(2,size*.055):0),depth=clamp(c.depth||0,0,20)*W/960;
+ const strokeWidth=clamp(c.strokeWidth??(c.outline?3:0),0,24)*W/960||(c.textEffect==='outline'?Math.max(2,size*.055):0),depth=clamp(c.depth??(c.textEffect==='3d'?4:0),0,20)*W/960;
  if(depth){for(let d=depth;d>0;d-=Math.max(1,depth/5)){ctx.fillStyle='rgba(0,0,0,.45)';drawStyledGlyphs(title,left+d,d*.45,spacing,Number(c.bend)||0,false);}}
  if(strokeWidth){ctx.lineWidth=strokeWidth;ctx.strokeStyle=c.strokeColor||'#000';ctx.lineJoin='round';drawStyledGlyphs(title,left,0,spacing,Number(c.bend)||0,true);}
  let fill=c.textColor||'#fff';
  if(c.textEffect==='metallic')c.texture='metallic';
  if(c.textEffect==='retro'){ctx.shadowColor='#ffb14a';ctx.shadowBlur=size*.08;ctx.shadowOffsetX=size*.045;ctx.shadowOffsetY=size*.045;}
- if(c.texture==='gradient'||c.texture==='metallic'){const g=ctx.createLinearGradient(0,-size/2,0,size/2);g.addColorStop(0,fill);g.addColorStop(.48,c.texture==='metallic'?'#c9d3df':'#8edbd2');g.addColorStop(1,c.texture==='metallic'?'#566274':fill);fill=g;}
+ if(['gradient','metallic','holographic'].includes(c.texture)){const g=ctx.createLinearGradient(0,-size/2,0,size/2);if(c.texture==='holographic'){g.addColorStop(0,'#ff75d8');g.addColorStop(.32,'#9b84ff');g.addColorStop(.64,'#61e9e2');g.addColorStop(1,'#ffe68a');}else{g.addColorStop(0,fill);g.addColorStop(.48,c.texture==='metallic'?'#c9d3df':'#8edbd2');g.addColorStop(1,c.texture==='metallic'?'#566274':fill);}fill=g;}
  ctx.fillStyle=fill;drawStyledGlyphs(title,left,0,spacing,Number(c.bend)||0,false);
  if(c.underline){ctx.shadowBlur=0;ctx.strokeStyle=c.underlineColor||c.textColor||'#fff';ctx.lineWidth=Math.max(2,size*.035);ctx.beginPath();ctx.moveTo(left,size*.48);ctx.lineTo(left+textWidth,size*.48);ctx.stroke();}
  if(sub){ctx.shadowBlur=clamp(c.shadowBlur??8,0,80)*.5;ctx.font=(c.italic?'italic ':'')+'600 '+Math.max(12,size*.25)+'px "'+family+'"';ctx.textAlign=c.textAlign==='left'?'left':c.textAlign==='right'?'right':'center';ctx.fillStyle=c.subtitleColor||'#e2e2e2';ctx.fillText(sub,c.textAlign==='left'?0:c.textAlign==='right'?0:0,size*.78,W*.88);}
@@ -966,14 +966,14 @@ function renderInspector(){
     '<div class="section-title"><strong>Text appearance</strong><span>STYLE</span></div>'+
     '<div class="field-grid">'+color('Fill colour','textColor',clip.textColor||'#ffffff')+color('Subtitle colour','subtitleColor',clip.subtitleColor||'#e2e2e2')+'</div>'+
     '<div class="field-grid">'+check('bold','Bold',clip.bold!==false)+check('italic','Italic',clip.italic)+check('underline','Underline',clip.underline)+'</div>'+
-    fieldSelect('Texture','texture',[['none','Solid'],['gradient','Gradient'],['metallic','Metallic']],clip.texture||'none')+
+    fieldSelect('Texture','texture',[['none','Solid'],['gradient','Gradient'],['metallic','Metallic'],['holographic','Holographic']],clip.texture||'none')+
     '<div class="field-grid">'+color('Stroke colour','strokeColor',clip.strokeColor||'#000000')+range('Stroke width','strokeWidth',clip.strokeWidth??(clip.outline?3:0),0,24,1)+'</div>'+
     '<div class="field-grid">'+color('Highlight colour','highlightColor',clip.highlightColor||'#ffe16a')+range('Highlight opacity','highlightOpacity',clip.highlightOpacity||0,0,100,1)+'</div>'+
     '<div class="field-grid">'+color('Text background','textBackground',clip.textBackground||'#080d14')+range('Background opacity','backgroundOpacity',clip.backgroundOpacity||0,0,100,1)+'</div>'+
     '<div class="field-grid">'+color('Shadow colour','shadowColor',clip.shadowColor||'#000000')+range('Shadow blur','shadowBlur',clip.shadowBlur??14,0,80,1)+range('Shadow offset','shadowOffset',clip.shadowOffset??3,0,40,1)+'</div>'+
     '<div class="field-grid">'+range('3D depth','depth',clip.depth||0,0,20,1)+range('Letter spacing','letterSpacing',clip.letterSpacing||0,-5,30,1)+'</div>'+
     '<div class="field-grid">'+range('Bend','bend',clip.bend||0,-100,100,1)+range('Perspective','perspective',clip.perspective||0,-80,80,1)+'</div>'+
-    fieldSelect('Text effect','textEffect',[['shadow','Soft shadow'],['outline','Outline'],['glow','Glow'],['panel','Text panel'],['none','Clean']],clip.textEffect||'shadow')+
+    fieldSelect('Text effect','textEffect',[['shadow','Soft shadow'],['outline','Outline'],['glow','Glow'],['neon','Neon glow'],['retro','Retro glow'],['metallic','Metallic'],['3d','3D extrusion'],['panel','Text panel'],['none','Clean']],clip.textEffect||'shadow')+
    '</section>'+
    '<section class="text-inspector-panel" data-text-panel-content="animation" '+(tab==='animation'?'':'hidden')+'>'+
     '<div class="section-title"><strong>Animation presets</strong><span>24 INCLUDED · FREE</span></div>'+
