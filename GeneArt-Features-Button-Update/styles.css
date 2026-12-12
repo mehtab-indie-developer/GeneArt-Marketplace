@@ -8203,3 +8203,93 @@ body.ga-preview-open{overflow:hidden}
 @media(max-width:760px){.ga-animation-main-grid{grid-template-columns:1fr}.ga-animation-product-panel{order:-1}.ga-animation-features{flex-direction:column;gap:10px}.ga-animation-features>div:first-child{flex:auto}.ga-animation-viewport,.ga-animation-scene,.ga-animation-video,.ga-animation-gif,.ga-animation-image-stage{min-height:230px}}
 @media(max-width:520px){.ga-animation-detail-page{padding-left:11px;padding-right:11px}.ga-animation-topbar{margin-left:-11px;margin-right:-11px;padding:12px 11px}.ga-animation-topbar>small{display:none}.ga-animation-topbar>span{font-size:8px;letter-spacing:.08em}.ga-animation-main-grid{padding-top:12px;gap:11px}.ga-animation-preview-card,.ga-animation-product-panel,.ga-animation-features{padding:12px;border-radius:14px}.ga-animation-viewport,.ga-animation-scene,.ga-animation-video,.ga-animation-gif,.ga-animation-image-stage{min-height:190px}.ga-animation-title-row{gap:10px}.ga-animation-icon{width:55px;height:55px;flex-basis:55px}.ga-animation-title-row h1{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.ga-animation-detail-page *{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+
+/* GeneArt Art category — large, clear previews and dedicated in-page viewer. */
+.asset-card-art .asset-preview-art{height:auto;aspect-ratio:16/9;background:linear-gradient(145deg,#101d16,#07100b);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.asset-card-art .asset-preview-art>img{width:100%;height:100%;object-fit:contain;padding:0;background:transparent}
+.asset-card-art .asset-kind{background:rgba(5,16,10,.88);border-color:rgba(129,255,175,.28);color:#d8ffe4}
+.asset-card-art .asset-body{background:linear-gradient(155deg,#151e18,#0d1510)}
+.asset-card-art .asset-category{color:#9af3b9}
+.asset-card-art .asset-body h3{color:#f0fff4}
+.asset-card-art .asset-price.free{color:#9df8ba}
+.asset-card-art .asset-card-arrow{border-color:rgba(125,255,167,.28);color:#a4ffc1}
+.modal-panel.ga-art-modal-panel{
+ width:min(1280px,calc(100vw - 34px));max-width:1280px;max-height:94vh;
+ padding:0;border:1px solid rgba(108,255,165,.32);border-radius:17px;
+ background:radial-gradient(ellipse at 0 0,rgba(33,116,64,.14),transparent 38%),linear-gradient(150deg,#101a13,#070d09);
+ color:#f2fff5;box-shadow:0 35px 110px rgba(0,0,0,.58),0 0 35px rgba(59,228,121,.08)
+}
+.modal-panel.ga-art-modal-panel .modal-close{
+ position:sticky;float:right;top:12px;right:12px;z-index:20;
+ margin:12px 12px -46px 0;width:34px;height:34px;
+ border-color:rgba(160,255,185,.28);background:rgba(5,15,9,.92);
+ color:#d8ffe3;box-shadow:0 5px 18px rgba(0,0,0,.3)
+}
+.ga-art-detail{clear:both;padding:24px clamp(14px,2.2vw,28px) 28px}
+.ga-art-detail-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 48px 17px 0;padding-bottom:14px;border-bottom:1px solid rgba(172,255,194,.13)}
+.ga-art-detail-head>div{display:grid;gap:5px}
+.ga-art-detail-head>div span,.ga-art-creator>span{color:#7fa991;font-size:8px;font-weight:900;letter-spacing:.17em}
+.ga-art-detail-head>div strong{color:#b5ffd0;font-size:11px;letter-spacing:.14em}
+.ga-art-demo-tag{padding:6px 9px;border:1px solid rgba(235,193,126,.25);border-radius:6px;background:rgba(148,105,44,.1);color:#e8c98f;font-size:7px;font-weight:900;letter-spacing:.13em}
+.ga-art-detail-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.68fr);align-items:start;gap:18px}
+.ga-art-visual-column{min-width:0}
+.ga-art-main-stage{position:relative;width:100%;height:clamp(360px,58vh,700px);min-height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(173,255,194,.17);border-radius:12px;background:radial-gradient(ellipse at 50% 48%,#18271d,#070d09 80%);isolation:isolate}
+.ga-art-main-stage>img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:transparent}
+.ga-art-main-stage>img[hidden]{display:none!important}
+.ga-art-panorama{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;cursor:grab;touch-action:none;background:#07110c}
+.ga-art-panorama.is-dragging{cursor:grabbing}
+.ga-art-panorama[hidden]{display:none!important}
+.ga-art-panorama canvas{display:block;width:100%!important;height:100%!important}
+.ga-art-viewer-message{display:grid;place-items:center;width:100%;height:100%;min-height:300px;padding:30px;color:#c5e3cf;font-size:12px;line-height:1.7;text-align:center}
+.ga-art-stage-label{position:absolute;left:13px;top:13px;z-index:2;padding:8px 10px;border:1px solid rgba(174,255,195,.22);border-radius:6px;background:rgba(4,13,8,.78);color:#cbfbd8;font-size:8px;font-weight:950;letter-spacing:.13em;pointer-events:none}
+.ga-art-view-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:11px 0 10px}
+.ga-art-view-controls button{min-height:36px;padding:8px 12px;border:1px solid rgba(152,242,175,.22);border-radius:7px;background:rgba(19,37,24,.86);color:#c8e9d0;font-size:8px;font-weight:900;letter-spacing:.06em}
+.ga-art-view-controls button:hover{border-color:rgba(103,255,151,.55);color:#fff;background:#1a3824}
+.ga-art-view-controls button.is-primary{background:linear-gradient(110deg,#1e9855,#2abe73);border-color:#52f59b;color:#06150b}
+.ga-art-thumb-strip{display:flex;gap:8px;max-width:100%;overflow-x:auto;padding:3px 1px 8px;scrollbar-width:thin;scrollbar-color:#397d52 #101912}
+.ga-art-thumb{position:relative;flex:0 0 104px;width:104px;height:64px;overflow:hidden;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:7px;background:#0a140d;cursor:pointer}
+.ga-art-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.ga-art-thumb span{position:absolute;right:5px;bottom:4px;padding:3px 5px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font-size:7px}
+.ga-art-thumb.is-active{border:2px solid #67f5a0;box-shadow:0 0 15px rgba(81,245,145,.18)}
+.ga-art-panorama-hint{margin:2px 0 0;color:#82b996;font-size:8px;font-weight:900;letter-spacing:.11em}
+.ga-art-info-panel{min-width:0;padding:17px;border:1px solid rgba(160,255,185,.16);border-radius:12px;background:linear-gradient(145deg,rgba(21,38,25,.96),rgba(9,17,12,.96));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.ga-art-eyebrow{color:#90eeb0;font-size:8px;font-weight:950;letter-spacing:.16em}
+.ga-art-info-panel h2{margin:9px 0 9px;color:#f0fff4;font-size:clamp(20px,2.2vw,29px);letter-spacing:-.045em;line-height:1.15;overflow-wrap:anywhere}
+.ga-art-info-panel>p{margin:0;color:#a1b8a8;font-size:10px;line-height:1.75}
+.ga-art-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0;padding:13px 0;border-top:1px solid rgba(180,255,198,.12);border-bottom:1px solid rgba(180,255,198,.12)}
+.ga-art-specs>div{display:grid;gap:5px;min-width:0}
+.ga-art-specs small{color:#78917f;font-size:7px;font-weight:900;letter-spacing:.1em}
+.ga-art-specs strong{color:#d2e8d8;font-size:9px;line-height:1.45;overflow-wrap:anywhere}
+.ga-art-download-title{margin:14px 0 9px;color:#a0f9bd;font-size:8px;font-weight:950;letter-spacing:.14em}
+.ga-art-download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ga-art-download-grid button{min-height:44px;border:1px solid rgba(78,245,147,.42);border-radius:8px;background:rgba(30,124,66,.17);color:#d5ffe0;font-size:9px;font-weight:950;cursor:pointer}
+.ga-art-download-grid button:hover{background:rgba(39,158,83,.3);border-color:#65f6a0}
+.ga-art-download-grid button:disabled{opacity:.6;cursor:wait}
+.ga-art-download-note{margin:9px 0 14px!important;color:#799080!important;font-size:8px!important;line-height:1.65!important}
+.ga-art-creator{display:grid;gap:5px;padding-top:12px;border-top:1px solid rgba(180,255,198,.1)}
+.ga-art-creator strong{color:#d7f2df;font-size:10px}
+.ga-art-tag-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.ga-art-tag-list span{padding:5px 7px;border:1px solid rgba(160,255,185,.12);border-radius:5px;background:rgba(255,255,255,.025);color:#9bb7a3;font-size:7px}
+.ga-art-main-stage:fullscreen{width:100vw;height:100vh;min-height:100vh;border:0;border-radius:0}
+.ga-art-main-stage:fullscreen>img,.ga-art-main-stage:fullscreen>.ga-art-panorama{width:100%;height:100%;max-height:none}
+@media(max-width:900px){
+ .ga-art-detail-grid{grid-template-columns:minmax(0,1fr)}
+ .ga-art-main-stage{height:min(65vh,650px);min-height:340px}
+ .ga-art-info-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px}
+ .ga-art-info-panel>.ga-art-eyebrow,.ga-art-info-panel>h2,.ga-art-info-panel>p,.ga-art-info-panel>.ga-art-specs,.ga-art-info-panel>.ga-art-download-title,.ga-art-info-panel>.ga-art-download-grid,.ga-art-info-panel>.ga-art-download-note,.ga-art-info-panel>.ga-art-creator,.ga-art-info-panel>.ga-art-tag-list{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .modal-panel.ga-art-modal-panel{width:100%;max-width:none;max-height:96vh;border-radius:15px 15px 0 0}
+ .ga-art-detail{padding:16px 11px 20px}
+ .ga-art-detail-head{margin-right:43px}
+ .ga-art-main-stage{height:47vh;min-height:260px}
+ .ga-art-view-controls{gap:6px}
+ .ga-art-view-controls button{min-height:34px;padding:7px 9px;font-size:7px}
+ .ga-art-thumb{flex-basis:85px;width:85px;height:54px}
+ .ga-art-info-panel{display:block;padding:13px}
+ .ga-art-info-panel h2{font-size:22px}
+ .ga-art-specs{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){.asset-card-art,.ga-art-thumb{transition:none}}
