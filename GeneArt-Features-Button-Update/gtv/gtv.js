@@ -200,6 +200,10 @@ function showProfile(rawCode){
  const subscribeButton=$('#gtvProfileSubscribe');
  subscribeButton.hidden=!profileChannel;
  if(profileChannel)subscribeButton.href=profileChannel;
+ const channelForm=$('#gtvProfileChannelForm');
+ channelForm.hidden=Boolean(profileChannel);
+ $('#gtvProfileChannelUrl').value=profile.youtubeChannelUrl||'';
+ $('#gtvProfileChannelError').hidden=true;
  const host=$('#gtvProfileSocials');host.replaceChildren();
  (profile.socials||[]).forEach(item=>{
   const spec=social[item.platform],url=validUrl(item.url);if(!spec||!url)return;
@@ -230,7 +234,7 @@ function openSubmitForm(code){
  $('#gtvSubmitCreatorName').textContent=profile.name||'GTV creator';
  $('#gtvSubmitCreatorEmail').textContent=profile.email||'';
  $('#gtvSubmitForm').reset();
- $('#gtvChannelUrl').value=profile.youtubeChannelUrl||'';
+ 
  $('#gtvDescriptionCount').textContent='0 / 50 words';
  $('#gtvDescriptionCount').classList.remove('is-over');
  $('#gtvCategoryCount').textContent='0 of 3 selected';
@@ -336,8 +340,11 @@ function validateSubmitForm(){
  const words=description?description.split(/\s+/).length:0;
  const categories=document.querySelectorAll('input[name="videoCategory"]:checked').length;
  const type=document.querySelector('input[name="videoType"]:checked')?.value||'';
- const valid=youtubeVideoId($('#gtvVideoUrl').value),channel=validYouTubeChannelUrl($('#gtvChannelUrl').value);
- const ok=Boolean(activeSubmitCode&&title.length>=3&&(type==='video'||type==='short')&&categories>=1&&categories<=3&&description.length>0&&words<=50&&valid&&channel&&previewConfirmed&&termsAccepted);
+ const valid=youtubeVideoId($('#gtvVideoUrl').value);
+ const profiles=readProfiles(),profile=profiles[activeSubmitCode];
+ const savedChannel=profile?.youtubeChannelUrl||(Array.isArray(profile?.videos)?(profile.videos.find(video=>video&&video.channelUrl)||{}).channelUrl:'');
+ const channel=validYouTubeChannelUrl(savedChannel||'');
+ const ok=Boolean(activeSubmitCode&&profile&&title.length>=3&&(type==='video'||type==='short')&&categories>=1&&categories<=3&&description.length>0&&words<=50&&valid&&channel&&previewConfirmed&&termsAccepted);
  $('#gtvPublishVideo').disabled=!ok;
  return ok;
 }
@@ -347,20 +354,21 @@ function publishVideo(event){
  const words=description?description.split(/\s+/).length:0;
  const categories=Array.from(document.querySelectorAll('input[name="videoCategory"]:checked')).map(box=>box.value);
  const contentType=document.querySelector('input[name="videoType"]:checked')?.value||'';
- const channelUrl=validYouTubeChannelUrl($('#gtvChannelUrl').value.trim());
  const videoId=youtubeVideoId($('#gtvVideoUrl').value.trim());
+ const profiles=readProfiles(),profile=profiles[activeSubmitCode];
+ const savedChannel=profile?.youtubeChannelUrl||(Array.isArray(profile?.videos)?(profile.videos.find(video=>video&&video.channelUrl)||{}).channelUrl:'');
+ const channelUrl=validYouTubeChannelUrl(savedChannel||'');
  let error='';
  if(!activeSubmitCode)error='Your creator account is not connected. Open your G-Code first.';
+ else if(!profile)error='Creator profile is not available in this browser. Re-enter the G-Code.';
  else if(title.length<3)error='Enter a video title with at least 3 characters.';
  else if(contentType!=='video'&&contentType!=='short')error='Choose whether this is a Video or a Short.';
  else if(!categories.length||categories.length>3)error='Choose between one and three video categories.';
  else if(!description||words>50)error='Enter a description of 1 to 50 words. Current count: '+words+'.';
  else if(!videoId)error='Enter a valid YouTube video link.';
- else if(!channelUrl)error='Enter a valid YouTube channel link, such as youtube.com/@YourChannel.';
+ else if(!channelUrl)error='Add your YouTube channel link in your creator profile before submitting.';
  else if(!previewConfirmed||!termsAccepted)error='Preview the video and accept the submission terms before publishing.';
  if(error){$('#gtvSubmitError').textContent=error;$('#gtvSubmitError').hidden=false;return;}
- const profiles=readProfiles(),profile=profiles[activeSubmitCode];
- if(!profile){$('#gtvSubmitError').textContent='Creator profile is not available in this browser. Re-enter the G-Code.';$('#gtvSubmitError').hidden=false;return;}
  const randomBytes=new Uint8Array(8);
  if(!window.crypto||!window.crypto.getRandomValues){$('#gtvSubmitError').textContent='Secure video submission IDs need HTTPS.';$('#gtvSubmitError').hidden=false;return;}
  window.crypto.getRandomValues(randomBytes);
@@ -426,7 +434,17 @@ $('#gtvVideoUrl').addEventListener('input',updateVideoLinkState);
 $('#gtvVideoDescription').addEventListener('input',updateDescriptionCount);
 document.querySelectorAll('input[name="videoCategory"]').forEach(box=>box.addEventListener('change',updateCategoryCount));
 document.querySelectorAll('input[name="videoType"]').forEach(box=>box.addEventListener('change',validateSubmitForm));
-$('#gtvChannelUrl').addEventListener('input',validateSubmitForm);
+$('#gtvProfileChannelForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const channelUrl=validYouTubeChannelUrl($('#gtvProfileChannelUrl').value.trim());
+ const error=$('#gtvProfileChannelError');
+ if(!channelUrl){error.textContent='Enter a valid YouTube channel link, such as https://www.youtube.com/@YourChannel.';error.hidden=false;return;}
+ const profiles=readProfiles(),profile=profiles[currentProfileCode];
+ if(!profile){error.textContent='Creator profile not found in this browser.';error.hidden=false;return;}
+ profile.youtubeChannelUrl=channelUrl;profiles[currentProfileCode]=profile;
+ if(!writeProfiles(profiles)){error.textContent='Could not save the channel link in browser storage.';error.hidden=false;return;}
+ showProfile(currentProfileCode);notice('YouTube channel link saved to your creator profile.');
+});
 $('#gtvDeleteAccount').addEventListener('click',deleteCreatorAccount);
 $('#gtvSubmitForm').addEventListener('input',validateSubmitForm);
 $('#gtvSubmitForm').addEventListener('change',validateSubmitForm);
@@ -436,10 +454,14 @@ $('#gtvRegistrationForm').addEventListener('submit',event=>{
  event.preventDefault();formError('');
  const form=event.currentTarget,data=new FormData(form);
  const name=String(data.get('name')||'').trim(),email=String(data.get('email')||'').trim().toLowerCase(),bio=String(data.get('bio')||'').trim();
+ const youtubeChannelUrl=validYouTubeChannelUrl(String(data.get('youtubeChannelUrl')||'').trim());
  if(name.length<2){formError('Enter a creator name with at least 2 characters.');return;}
  const emailField=form.elements.namedItem('email');
  emailField.value=email;
  if(!emailField.checkValidity()){formError('Enter a valid email address, for example name@example.com.');emailField.focus();return;}
+ const channelField=form.elements.namedItem('youtubeChannelUrl');
+ if(!youtubeChannelUrl){formError('Enter a valid YouTube channel link, such as https://www.youtube.com/@YourChannel.');channelField.focus();return;}
+ channelField.value=youtubeChannelUrl;
  if(!data.get('confirm')){formError('Please confirm the registration details.');return;}
  const socials=[];
  for(const box of chosenPlatforms()){
@@ -449,7 +471,7 @@ $('#gtvRegistrationForm').addEventListener('submit',event=>{
  }
  const profiles=readProfiles();
  let code;try{code=newCode(profiles);}catch(err){formError(err.message);return;}
- const record={gCode:code,name:name,email:email,bio:bio,avatar:selectedAvatar,socials:socials,videos:[],createdAt:new Date().toISOString(),schemaVersion:2};
+ const record={gCode:code,name:name,email:email,bio:bio,youtubeChannelUrl:youtubeChannelUrl,avatar:selectedAvatar,socials:socials,videos:[],createdAt:new Date().toISOString(),schemaVersion:3};
  profiles[code]=record;
  if(!writeProfiles(profiles)){formError('Browser storage is unavailable. Please enable site storage and try again.');return;}
  latestCode=code;rememberActiveCode(code);$('#gtvIssuedCode').textContent=code;openView('success');
