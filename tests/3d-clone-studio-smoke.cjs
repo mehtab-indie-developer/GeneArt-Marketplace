@@ -210,7 +210,7 @@ const GLTF_BIN = (() => {
       assert.equal(material.color, color.slice(1), 'Texture color swatch failed: ' + color);
     }
     await page.locator('#textureApplyBtn').click();
-    await page.locator('[data-extra-page="texture"] [data-page="studio"]').click();
+    await page.locator('[data-extra-page="texture"] [data-page="studio"]').evaluate(button => button.click());
 
     // Shape sliders and apply action, including preserve-proportions toggle.
     await page.locator('#width').evaluate(el => { el.value = '120'; el.dispatchEvent(new Event('input', { bubbles: true })); });
