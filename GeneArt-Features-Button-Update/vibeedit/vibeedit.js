@@ -765,7 +765,7 @@ async function applyTemplate(key,config={}){
    clip.fadeIn=0;clip.fadeOut=0;clip.templateScene=index+1;
    state.clips.push(clip);
   });
-  const title=clipDefaultText(settings.title,settings.subtitle);title.start=.45;title.duration=Math.max(2.2,clipLength-overlap*.7);
+  const title=clipDefaultText(settings.title,settings.subtitle);title.start=0;title.duration=Math.max(2.2,clipLength-overlap*.7);
   title.fontFamily='Inter';title.fontSize=settings.ratio==='portrait'?62:86;title.textY=47;title.textEffect='shadow';title.animation='slide-up';title.animationDuration=.7;title.strokeWidth=1.5;title.strokeColor='#15101e';title.shadowBlur=22;
   const chapter=clipDefaultText('SCENE 02',p.name.toUpperCase());chapter.start=starts[1]+.3;chapter.duration=clipLength-overlap*.6;chapter.fontSize=settings.ratio==='portrait'?40:54;chapter.textY=82;chapter.animation='fade';chapter.animationDuration=.55;chapter.textEffect='panel';chapter.backgroundOpacity=52;chapter.textBackground='#070b14';
   const outro=clipDefaultText('THE STORY CONTINUES','MADE WITH VIBEEDIT');outro.start=starts[2]+.25;outro.duration=clipLength-overlap*.25;outro.fontSize=settings.ratio==='portrait'?49:66;outro.textY=50;outro.animation='zoom';outro.animationDuration=.8;outro.textEffect='shadow';outro.textColor='#ffffff';
@@ -1073,6 +1073,9 @@ function wireStudioEnhancements(){
  setToolTab('media');
  let savedTheme='dark';try{savedTheme=localStorage.getItem('vibeedit-theme')||'dark';}catch(_){}
  setTheme(savedTheme);
+ if($('#dockExportFormat'))$('#dockExportFormat').value=$('#exportFormat').value;
+ if($('#dockExportQuality'))$('#dockExportQuality').value=$('#exportQuality').value;
+ if($('#dockFrameRate'))$('#dockFrameRate').value=$('#frameRate').value;
  $('#themeToggleButton').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';setTheme(next);try{localStorage.setItem('vibeedit-theme',next);}catch(_){}});
  $('#editorToolStrip')?.addEventListener('click',event=>{
   const button=event.target.closest('[data-editor-tool]');if(!button)return;
