@@ -509,28 +509,49 @@ function updateTimeline(){
  $$('.track-lane').forEach(lane=>{lane.style.width=width+'px';lane.style.setProperty('--tick',(10*px)+'px');lane.innerHTML='';});
  const ruler=$('#ruler');ruler.style.width=width+'px';ruler.innerHTML='';
  const tick=Math.max(10,Math.ceil(duration/12/10)*10);
- for(let t=0;t<=duration;t+=tick){const span=document.createElement('span');span.textContent=fmt(t).slice(0,5);ruler.appendChild(span);}
+ for(let time=0;time<=duration;time+=tick){const span=document.createElement('span');span.textContent=fmt(time).slice(0,5);ruler.appendChild(span);}
  for(const clip of state.clips){
   const lane=$('[data-track-lane="'+clip.track+'"]');if(!lane)continue;
   const node=document.createElement('button');node.type='button';node.className='timeline-clip track-'+clip.track+(clip.id===state.selectedId?' selected':'');node.dataset.clipId=clip.id;
   node.style.left=(clip.start*px)+'px';node.style.width=Math.max(18,clip.duration*px-2)+'px';
   const asset=assetById(clip.assetId);
-  const name=clip.track==='text'?clip.text:(asset?asset.name:'Clip');
-  node.innerHTML='<strong>'+txt(name)+'</strong><small>'+fmt(clip.duration)+'</small>';node.title='Click to select · Drag centre to move · Drag edges to trim · '+name;if(asset?.thumbnail)node.style.backgroundImage='linear-gradient(90deg,#10152166,#10152135),url("'+asset.thumbnail+'")';else if(asset?.type==='image'&&asset.url)node.style.backgroundImage='linear-gradient(90deg,#10152166,#10152135),url("'+asset.url+'")';if(clip.track==='audio')node.classList.add('timeline-audio-clip');if(clip.transitionIn&&clip.transitionIn!=='none')node.dataset.hasTransition='true';addTimelineTrimHandles(node);
+  const name=clip.track==='text'?clip.text:clip.track==='particle'?'✦ '+(PARTICLE_PRESETS.find(item=>item.key===clip.particlePreset)?.name||'Particle FX'):(asset?asset.name:'Clip');
+  node.innerHTML='<strong>'+txt(name)+'</strong><small>'+fmt(clip.duration)+'</small>';
+  node.title='Click to select · Drag centre to move · Drag edges to trim · '+name;
+  if(asset?.thumbnail)node.style.backgroundImage='linear-gradient(90deg,#10152166,#10152135),url("'+asset.thumbnail+'")';
+  else if(asset?.type==='image'&&asset.url)node.style.backgroundImage='linear-gradient(90deg,#10152166,#10152135),url("'+asset.url+'")';
+  if(clip.track==='audio')node.classList.add('timeline-audio-clip');
+  if(clip.transitionIn&&clip.transitionIn!=='none')node.dataset.hasTransition='true';
+  addTimelineTrimHandles(node);
   node.addEventListener('click',()=>selectClip(clip.id));
   node.addEventListener('pointerdown',event=>startDrag(event,clip,node));
   lane.appendChild(node);
  }
- for(const clip of state.clips.filter(c=>['video','overlay'].includes(c.track)&&c.start>0&&c.transitionIn&&c.transitionIn!=='none')){
+ for(const track of ['video','overlay']){
+  const lane=$('[data-track-lane="'+track+'"]');if(!lane)continue;
+  const sequence=state.clips.filter(clip=>clip.track===track&&isVisual(assetById(clip.assetId))).sort((a,b)=>(a.transitionBaseStart??a.start)-(b.transitionBaseStart??b.start));
+  for(let i=0;i<sequence.length-1;i++){
+   const previous=sequence[i],incoming=sequence[i+1];
+   const boundary=incoming.transitionBaseStart??incoming.start;
+   const plus=document.createElement('button');plus.type='button';plus.className='timeline-transition-add';plus.textContent='+';
+   plus.title='Add a transition between '+(assetById(previous.assetId)?.name||'clip')+' and '+(assetById(incoming.assetId)?.name||'clip');
+   plus.setAttribute('aria-label','Add transition between clips');plus.style.left=(boundary*px-10)+'px';
+   plus.addEventListener('click',event=>{event.stopPropagation();openTransitionPicker(incoming.id);});
+   lane.appendChild(plus);
+  }
+ }
+ for(const clip of state.clips.filter(item=>['video','overlay'].includes(item.track)&&item.transitionIn&&item.transitionIn!=='none')){
   const lane=$('[data-track-lane="'+clip.track+'"]');if(!lane)continue;
-  const marker=document.createElement('button');marker.type='button';marker.className='timeline-transition-marker';marker.textContent='◇';marker.title=clip.transitionIn+' · click to adjust';marker.style.left=(clip.start*px-10)+'px';
-  marker.addEventListener('click',event=>{event.stopPropagation();selectClip(clip.id);setToolTab('transitions');toast('Transition selected. Choose another animation in the Effects panel.');});
+  const boundary=clip.transitionBaseStart??clip.start;
+  const marker=document.createElement('button');marker.type='button';marker.className='timeline-transition-marker';marker.textContent='◇';
+  marker.title=clip.transitionIn+' · click to adjust';marker.style.left=(boundary*px-10)+'px';
+  marker.addEventListener('click',event=>{event.stopPropagation();openTransitionPicker(clip.id);});
   lane.appendChild(marker);
  }
  const playhead=$('#timelinePlayhead');playhead.style.left=(76+state.playhead*px)+'px';
  $('#timelinePlayhead').style.height=$('#timelineScroll').scrollHeight+'px';
  $('#timelineDuration').textContent=fmt(totalDuration())+' TOTAL';
- $('#timelineStatus').textContent=state.clips.length+' CLIPS · 4 TRACKS · '+(totalDuration()>=1800?'30+ MINUTE TIMELINE':'SELECT OR DRAG CLIPS');
+ $('#timelineStatus').textContent=state.clips.length+' CLIPS · 5 TRACKS · '+(totalDuration()>=1800?'30+ MINUTE TIMELINE':'SELECT OR DRAG CLIPS');
  $('#timeReadout').textContent=fmt(state.playhead)+' / '+fmt(totalDuration());
  $('#splitButton').disabled=!selectedClip()||state.playhead<=selectedClip()?.start||state.playhead>=selectedClip()?.start+selectedClip()?.duration;
  $('#duplicateButton').disabled=!selectedClip();$('#deleteButton').disabled=!selectedClip();
@@ -1282,10 +1303,8 @@ function wireStudioEnhancements(){
   else if(tool==='templates')$('#openTemplateBrowserButton').click();
   else if(tool==='text'){setToolTab('text');addTextClip();}
   else if(tool==='elements')$('#imageInput').click();
-  else if(tool==='stickers'){
-   setToolTab('text');
-   $('#toolShelf').insertAdjacentHTML('beforeend','<div class="sticker-picker"><div class="tool-shelf-head"><span class="eyebrow">STICKER LIBRARY</span><strong>Choose a sticker</strong><small>Add it as an editable, animated timeline layer.</small></div><div class="sticker-picker-grid">'+['★','✦','♥','🔥','⚡','👑','✨','🎬','🌙','☀','🎧','💎'].map((item,index)=>'<button type="button" data-sticker="'+item+'" aria-label="Add sticker '+(index+1)+'">'+item+'</button>').join('')+'</div></div>');
-  }
+  else if(tool==='stickers'){setToolTab('text');renderStickerLibrary();}
+  else if(tool==='particles'){setToolTab('effects');toast('Choose a free particle preset in the Effects library.');}
   else if(tool==='filter')setToolTab('effects');
   else if(tool==='audio')setToolTab('audio');
   else if(tool==='transitions')setToolTab('transitions');
@@ -1320,7 +1339,7 @@ function wireStudioEnhancements(){
  $('#mediaSearch')?.addEventListener('input',filterMediaItems);
  $('#mediaSort')?.addEventListener('change',sortMediaItems);
  $('#toolShelf').addEventListener('click',event=>{
-  const action=event.target.closest('[data-tool-action]'),textPreset=event.target.closest('[data-text-preset]'),look=event.target.closest('[data-look-preset]'),transition=event.target.closest('[data-transition-preset]'),filter=event.target.closest('[data-filter-preset]'),sticker=event.target.closest('[data-sticker]');
+  const action=event.target.closest('[data-tool-action]'),textPreset=event.target.closest('[data-text-preset]'),look=event.target.closest('[data-look-preset]'),transition=event.target.closest('[data-transition-preset]'),filter=event.target.closest('[data-filter-preset]'),sticker=event.target.closest('[data-sticker]'),particle=event.target.closest('[data-particle-preset]'),category=event.target.closest('[data-sticker-category]'),importStickers=event.target.closest('[data-import-stickers]');
   if(action){
    const type=action.dataset.toolAction;
    if(type==='import'){$('#mediaInput').accept='video/*,image/*,audio/*';$('#mediaInput').click();}
@@ -1331,8 +1350,9 @@ function wireStudioEnhancements(){
   }
   if(textPreset)addTextPreset(textPreset.dataset.textPreset);
   if(look)applyLookPreset(look.dataset.lookPreset);
-  if(transition)applyTransitionPreset(transition.dataset.transitionPreset);if(filter)applyFilterPreset(Number(filter.dataset.filterPreset));if(sticker)addStickerClip(sticker.dataset.sticker);
+  if(transition)applyTransitionPreset(transition.dataset.transitionPreset);if(filter)applyFilterPreset(Number(filter.dataset.filterPreset));if(sticker)addStickerClip(sticker.dataset.sticker);if(particle)addParticleEffect(particle.dataset.particlePreset);if(category)renderStickerLibrary(category.dataset.stickerCategory);if(importStickers)$('#stickerInput').click();
  });
+ $('#toolShelf').addEventListener('change',event=>{if(event.target.id==='stickerInput'){importStickerFiles(event.target.files);event.target.value='';}});
  setToolTab('media');
  let savedTheme='dark';try{savedTheme=localStorage.getItem('vibeedit-theme')||'dark';}catch(_){}
  setTheme(savedTheme);
@@ -1434,7 +1454,7 @@ function init(){
  });
  const timeline=$('#timelineScroll');
  timeline.addEventListener('pointerdown',event=>{
-  if(event.button!==0||event.target.closest('.timeline-clip,.track-label'))return;
+  if(event.button!==0||event.target.closest('.timeline-clip,.track-label,.timeline-transition-add,.timeline-transition-marker'))return;
   state.scrubbing=true;pausePlayback();timeline.setPointerCapture?.(event.pointerId);seekTimelineAt(event);
  });
  window.addEventListener('pointermove',event=>{if(state.scrubbing)seekTimelineAt(event);});
@@ -1458,7 +1478,7 @@ function init(){
  $('#projectModal').addEventListener('click',e=>{const b=e.target.closest('[data-open-project]');if(b){dbGet('projects',b.dataset.openProject).then(rec=>{if(rec){$('#projectModal').hidden=true;return createProjectFromRecord(rec);}});}});
  $('#exportButton').addEventListener('click',exportVideo);$('#cancelExport').addEventListener('click',cancelExport);
  $$('[data-template]').forEach(b=>b.addEventListener('click',()=>chooseTemplate(b.dataset.template)));
- $$('[data-add-track]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.addTrack==='text')addTextClip();else $('#mediaInput').click();}));
+ $('[data-add-track]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.addTrack==='text')addTextClip();else if(b.dataset.addTrack==='particle')addParticleEffect('sparkles');else $('#mediaInput').click();}));
  window.addEventListener('resize',()=>{requestAnimationFrame(()=>{setCanvasSize(Number($('#previewQuality')?.value)||540);drawFrame(state.playhead);});});
  window.addEventListener('online',setOnline);window.addEventListener('offline',setOnline);setOnline();mobilePanels();
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.installPrompt=e;$('#installButton').hidden=false;});
