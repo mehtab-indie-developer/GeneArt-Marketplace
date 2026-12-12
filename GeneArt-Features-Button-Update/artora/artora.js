@@ -1006,7 +1006,7 @@ function pointerMoveUpgrade(event) {
   renderCanvas(true);
  } else if(action.kind==='resize') {
   resizeLayerFromOriginal(action.layer,action.original,action.handle,action.start,point);
-  renderCanvas(false);
+  renderCanvas(true);
  }
 }
 function pointerFinishUpgrade(event) {
