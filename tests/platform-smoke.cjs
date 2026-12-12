@@ -252,6 +252,7 @@ const BASE = 'http://127.0.0.1:8787';
     );
     const failureReason = await page.locator('#bgFailureReason').innerText();
     const failureNextStep = await page.locator('#bgFailureNextStep').innerText();
+    await page.locator('#bgFailureTechnicalDetails summary').click();
     const technicalDetail = await page.locator('#bgFailureTechnical').innerText();
     assert.match(failureReason, /could not reach the model|model or WebAssembly files/i,
       'The user-facing explanation did not explain the model-download problem');
