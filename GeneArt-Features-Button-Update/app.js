@@ -4851,10 +4851,10 @@ const renderFeatureDetail = item => `
         <div class="feature-app-section-heading">
           <div>
             <span>01 / TOOL PREVIEWS</span>
-            <h4>${item.id === 'artora' ? 'Features available in Artora' : item.id === 'vibeedit' ? 'VibeEdit video editing studio' : item.id === '3d-clone-studio' ? 'A complete reference-to-variant workflow' : 'Application screenshots'}</h4>
-            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'Explore the tools and creator workflows that open directly inside the Artora editor. Choose Open Editor to use the workspace; no separate feature download is needed.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : item.id === '3d-clone-studio' ? 'Upload a supported 3D reference, inspect it, generate an independent geometry variant, customize the clone in Texture Studio, then export the result. The current browser prototype uses mesh variation rather than a trained generative-AI reconstruction model.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
+            <h4>${item.id === 'artora' ? 'Real screenshots from Artora' : item.id === 'vibeedit' ? 'VibeEdit video editing studio' : item.id === '3d-clone-studio' ? 'A complete reference-to-variant workflow' : 'Application screenshots'}</h4>
+            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'These images were captured directly from the running Artora editor. They show the actual image, UI design, YouTube, template and creator-tool workspaces.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : item.id === '3d-clone-studio' ? 'Upload a supported 3D reference, inspect it, generate an independent geometry variant, customize the clone in Texture Studio, then export the result. The current browser prototype uses mesh variation rather than a trained generative-AI reconstruction model.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? 'PUBLIC EDITOR / 09 FEATURE GROUPS' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : item.id === '3d-clone-studio' ? '3D VIEWER / TEXTURE EDITOR / EXPORT' : 'PREVIEW IMAGES COMING SOON'}</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? '10 REAL WORKSPACE CAPTURES' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : item.id === '3d-clone-studio' ? '3D VIEWER / TEXTURE EDITOR / EXPORT' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
         ${item.id === 'converthub' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
@@ -4863,43 +4863,47 @@ const renderFeatureDetail = item => `
             <figcaption><strong>ConvertHub workspace</strong><span>10 conversion studios</span></figcaption>
           </figure>
         </div>` : item.id === 'artora' ? `
-        <section class="artora-access-panel artora-visual-panel" aria-label="Artora visual feature previews">
+        <section class="artora-access-panel artora-visual-panel" aria-label="Actual Artora application screenshots">
   <div class="artora-visual-gallery">
     <figure class="artora-visual-card">
-      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-background-remover.svg" alt="Background remover workspace preview" loading="lazy" decoding="async"></div>
-      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">01</span><span class="artora-visual-copy"><strong>Background remover</strong><small>Automatic cutouts and edge refinement</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+      <div class="artora-visual-image"><img src="assets/features/screenshots/real/artora-image-workspace.png" alt="Actual Artora image editor with canvas, toolbar, layers and properties" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">01</span><span class="artora-visual-copy"><strong>Image editor</strong><small>Canvas, tools, layers and properties</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
     </figure>
     <figure class="artora-visual-card">
-      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-image-tools.svg" alt="Image editing tools workspace preview" loading="lazy" decoding="async"></div>
-      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">02</span><span class="artora-visual-copy"><strong>Image editing tools</strong><small>Paint, select, transform and retouch</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+      <div class="artora-visual-image"><img src="assets/features/screenshots/real/artora-background-remover.png" alt="Actual Artora Background Remover showing source image and transparent cutout" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">02</span><span class="artora-visual-copy"><strong>Background Remover</strong><small>Original and transparent result preview</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
     </figure>
     <figure class="artora-visual-card">
-      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-workspace.svg" alt="Text & typography workspace preview" loading="lazy" decoding="async"></div>
-      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">03</span><span class="artora-visual-copy"><strong>Text & typography</strong><small>Editable type and precise placement</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+      <div class="artora-visual-image"><img src="assets/features/screenshots/real/artora-template-library.png" alt="Actual Artora template library and starter designs" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">03</span><span class="artora-visual-copy"><strong>Template library</strong><small>Browse ready-to-edit starter layouts</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
     </figure>
     <figure class="artora-visual-card">
-      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-canvas.svg" alt="Layers & history workspace preview" loading="lazy" decoding="async"></div>
-      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">04</span><span class="artora-visual-copy"><strong>Layers & history</strong><small>Multi-layer artwork and undo history</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+      <div class="artora-visual-image"><img src="assets/features/screenshots/real/artora-template-on-canvas.png" alt="Actual Artora editor with a selected editable design template" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">04</span><span class="artora-visual-copy"><strong>Editable templates</strong><small>Open a design and continue editing on canvas</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
     </figure>
     <figure class="artora-visual-card">
-      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-ui-design.svg" alt="UI design workspace preview" loading="lazy" decoding="async"></div>
-      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">05</span><span class="artora-visual-copy"><strong>UI design</strong><small>Build interface layouts and components</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+      <div class="artora-visual-image"><img src="assets/features/screenshots/real/artora-ui-design-workspace.png" alt="Actual Artora UI Design workspace with component library" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">05</span><span class="artora-visual-copy"><strong>UI Design workspace</strong><small>Interface canvas and component palette</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
     </figure>
     <figure class="artora-visual-card">
-      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-youtube-workspace.svg" alt="YouTube studio workspace preview" loading="lazy" decoding="async"></div>
-      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">06</span><span class="artora-visual-copy"><strong>YouTube studio</strong><small>Create thumbnails and channel artwork</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+      <div class="artora-visual-image"><img src="assets/features/screenshots/real/artora-ui-template-library.png" alt="Actual Artora UI template collection" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">06</span><span class="artora-visual-copy"><strong>UI templates</strong><small>Dashboard, mobile app, login and web layouts</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
     </figure>
     <figure class="artora-visual-card">
-      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-template-library.svg" alt="Template library workspace preview" loading="lazy" decoding="async"></div>
-      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">07</span><span class="artora-visual-copy"><strong>Template library</strong><small>Ready-to-customise visual layouts</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+      <div class="artora-visual-image"><img src="assets/features/screenshots/real/artora-youtube-workspace.png" alt="Actual Artora YouTube thumbnail design workspace" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">07</span><span class="artora-visual-copy"><strong>YouTube workspace</strong><small>Thumbnail canvas and editing controls</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
     </figure>
     <figure class="artora-visual-card">
-      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-creator-studio.svg" alt="Creator studio workspace preview" loading="lazy" decoding="async"></div>
-      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">08</span><span class="artora-visual-copy"><strong>Creator studio</strong><small>Signatures and creator badges</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+      <div class="artora-visual-image"><img src="assets/features/screenshots/real/artora-youtube-template-library.png" alt="Actual Artora YouTube thumbnail template collection" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">08</span><span class="artora-visual-copy"><strong>YouTube templates</strong><small>Gaming, tutorial, vlog and review layouts</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
     </figure>
     <figure class="artora-visual-card">
-      <div class="artora-visual-image"><img src="assets/features/screenshots/artora-export.svg" alt="Export studio workspace preview" loading="lazy" decoding="async"></div>
-      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">09</span><span class="artora-visual-copy"><strong>Export studio</strong><small>PNG, JPEG and WebP output</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+      <div class="artora-visual-image"><img src="assets/features/screenshots/real/artora-signature-studio.png" alt="Actual Artora Signature Studio with transparent drawing canvas" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">09</span><span class="artora-visual-copy"><strong>Signature Studio</strong><small>Draw or type a signature for your artwork</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
+    </figure>
+    <figure class="artora-visual-card">
+      <div class="artora-visual-image"><img src="assets/features/screenshots/real/artora-tick-library.png" alt="Actual Artora Tick and Badge Library" loading="lazy" decoding="async"></div>
+      <figcaption class="artora-visual-caption"><span class="artora-visual-mark" aria-hidden="true">10</span><span class="artora-visual-copy"><strong>Tick &amp; Badge Library</strong><small>Decorative creator marks and custom badges</small></span><span class="artora-visual-arrow" aria-hidden="true">↗</span></figcaption>
     </figure>
   </div>
 </section>
