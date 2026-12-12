@@ -117,6 +117,7 @@ const STICKER_CATALOG={
  ]
 };
 const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
+let editorLoadingTimer=null;
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const tempCanvas=document.createElement('canvas'),tempCtx=tempCanvas.getContext('2d',{willReadFrequently:true});
 function uid(){return 'vibe-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
@@ -1147,7 +1148,7 @@ async function createTemplateSceneAsset(key,index,accent){
 }
 function chooseTemplate(key){
  const p=PRESETS[key];if(!p)return;
- showEditor();state.templateDraft=key;
+ showEditor({loading:false});state.templateDraft=key;
  $$('[data-template]').forEach(button=>button.classList.toggle('selected',button.dataset.template===key));
  $('#templateSetupName').textContent=p.name+' · Adjust';
  $('#templateFormat').value=p.ratio;
@@ -1388,18 +1389,39 @@ function applyPlatformPreset(key){
  $$('[data-crop-ratio]').forEach(b=>b.classList.toggle('active',b.dataset.cropRatio===p.ratio));
  $('#platformHint').textContent=p.hint;drawFrame(state.playhead);scheduleSave();
 }
-function showEditor(){
- const intro=$('#startScreen'),app=$('#editorApp');
+function revealEditorNow(){
+ const intro=$('#startScreen'),loader=$('#editorLoadingScreen'),app=$('#editorApp');
  if(intro)intro.hidden=true;
+ if(loader)loader.hidden=true;
  if(app){app.hidden=false;app.style.display='flex';}
+ document.body.classList.remove('vibeedit-intro-open','vibeedit-loading-open');
  document.body.classList.add('vibeedit-editor-open');
  try{setToolTab('media');showStatus('EDITOR READY · IMPORT MEDIA TO BEGIN');}
  catch(error){console.error('[VibeEdit] editor initialization failed',error);showStatus('EDITOR OPENED · INITIALIZATION ERROR — CHECK CONSOLE');}
  requestAnimationFrame(()=>{try{setCanvasSize(Number($('#previewQuality')?.value)||540);updateTimeline();drawFrame(state.playhead||0);}catch(error){console.error('[VibeEdit] editor view refresh failed',error);}});
 }
+function showEditor(options={}){
+ const loader=$('#editorLoadingScreen'),intro=$('#startScreen'),app=$('#editorApp');
+ if(options.loading===false){
+  if(editorLoadingTimer!==null){clearTimeout(editorLoadingTimer);editorLoadingTimer=null;}
+  revealEditorNow();return;
+ }
+ if(loader&&!loader.hidden)return;
+ if(intro)intro.hidden=true;
+ if(app)app.hidden=true;
+ document.body.classList.remove('vibeedit-intro-open','vibeedit-editor-open');
+ document.body.classList.add('vibeedit-loading-open');
+ if(loader){
+  const image=loader.querySelector('img');
+  loader.hidden=false;
+  if(image){image.style.animation='none';void image.offsetWidth;image.style.animation='';}
+ }
+ if(editorLoadingTimer!==null)clearTimeout(editorLoadingTimer);
+ editorLoadingTimer=window.setTimeout(()=>{editorLoadingTimer=null;revealEditorNow();},5000);
+}
 function openStartMediaPicker(){
  const input=$('#startMediaInput');
- showEditor();
+ showEditor({loading:false});
  if(!input)return;
  input.value='';
  try{
@@ -1592,11 +1614,9 @@ function wireStudioEnhancements(){
 
 function init(){
  $('#editorApp').hidden=true;
- const splash=$('#referenceSplash'),launch=$('#launchFromSplash'),intro=$('#startScreen');
- if(launch&&splash&&intro)launch.addEventListener('click',()=>{
-  splash.classList.add('launching');splash.hidden=true;intro.hidden=false;document.body.classList.add('vibeedit-intro-open');
-  requestAnimationFrame(()=>{wireIntroEffects();intro.classList.add('intro-ready');});
- });
+ const intro=$('#startScreen'),loader=$('#editorLoadingScreen');
+ if(intro){intro.hidden=false;intro.classList.add('intro-ready');document.body.classList.add('vibeedit-intro-open');}
+ if(loader)loader.hidden=true;
  const openEditorButton=$('#startImportButton');
  if(openEditorButton)openEditorButton.addEventListener('click',showEditor);
  wireIntroEffects();
