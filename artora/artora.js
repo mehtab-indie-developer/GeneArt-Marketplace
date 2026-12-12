@@ -2301,10 +2301,11 @@ async function connectedColourTool(point, mode) {
       if(data[o+3]>0&&dr*dr+dg*dg+db*db<=threshold)queue[tail++]=index;
     };
     add(y*width+x);
-    const rgb=$('#activeColor').value.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16));
+    const fillHex=mode==='fill'&&fillMode==='secondary'?secondaryColor:activeColor;
+    const rgb=String(fillHex||$('#activeColor').value).match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16));
     while(head<tail){
       const index=queue[head++],o=index*4;
-      if(mode==='wand')data[o+3]=0;
+      if(mode==='wand'||(mode==='fill'&&fillMode==='transparent'))data[o+3]=0;
       else {data[o]=rgb[0];data[o+1]=rgb[1];data[o+2]=rgb[2];}
       const px=index%width,py=(index/width)|0;
       if(px>0)add(index-1);if(px<width-1)add(index+1);if(py>0)add(index-width);if(py<height-1)add(index+width);
@@ -3811,6 +3812,247 @@ canvas.addEventListener('pointerdown',pointerDownUpgrade,true);
 canvas.addEventListener('pointermove',pointerMoveUpgrade,true);
 canvas.addEventListener('pointerup',pointerFinishUpgrade,true);
 canvas.addEventListener('pointercancel',pointerFinishUpgrade,true);
+
+
+/* PAINT.NET WORKSPACE: live dock behaviour, canvas sizing and complete command routing. */
+let fillMode='primary';
+const syncToolOptionsBeforeFillMode=syncToolOptions;
+syncToolOptions=function(name){
+  syncToolOptionsBeforeFillMode(name);
+  const fillGroup=$('[data-option-group="fillMode"]');
+  if(fillGroup)fillGroup.hidden=name!=='fill';
+};
+$('#fillMode').addEventListener('change',function(){
+  fillMode=this.value;
+  say(fillMode==='primary'?'Fill uses the primary colour.':fillMode==='secondary'?'Fill uses the secondary colour.':'Fill clears the connected area.');
+});
+
+/* Keep History and Layers docked at once on wide screens. */
+const setInspectorBeforeDualDock=setInspector;
+setInspector=function(name){
+  if(window.innerWidth>=1181){
+    const upper=['properties','assets','history','colors'].includes(name)?name:'history';
+    const panelMap={properties:props,assets:assetsPanel,history:historyPanel,colors:colorsPanel};
+    Object.keys(panelMap).forEach(key=>{if(panelMap[key])panelMap[key].hidden=key!==upper;});
+    layersPanel.hidden=false;
+    $('.inspector-tab').forEach(button=>{
+      const selected=button.dataset.inspector===upper;
+      button.classList.toggle('active',selected);
+      button.setAttribute('aria-selected',selected?'true':'false');
+    });
+    if(upper==='properties')renderProperties();
+    if(upper==='assets')renderAssets();
+    if(upper==='history')renderHistoryPanel();
+    if(upper==='colors')renderColorsPanel();
+    renderLayers();
+    document.body.classList.remove('mobile-inspector-open');
+    return;
+  }
+  setInspectorBeforeDualDock(name);
+};
+window.addEventListener('resize',function(){
+  if(window.innerWidth>=1181&&layersPanel.hidden)setInspector('layers');
+});
+
+/* Canvas Size: absolute and relative dimensions, anchored artwork and background extension. */
+let canvasSizeMode='absolute';
+let canvasSizeAnchor='top-left';
+const canvasAnchorOffsets={
+  'top-left':[0,0],'top-center':[.5,0],'top-right':[1,0],
+  'middle-left':[0,.5],'center':[.5,.5],'middle-right':[1,.5],
+  'bottom-left':[0,1],'bottom-center':[.5,1],'bottom-right':[1,1]
+};
+function setCanvasSizeMode(mode){
+  canvasSizeMode=mode==='relative'?'relative':'absolute';
+  $('[data-canvas-size-mode]').forEach(button=>{
+    const active=button.dataset.canvasSizeMode===canvasSizeMode;
+    button.classList.toggle('selected',active);button.setAttribute('aria-pressed',active?'true':'false');
+  });
+  const width=$('#canvasSizeWidth'),height=$('#canvasSizeHeight');
+  if(canvasSizeMode==='relative'){
+    width.value='0';height.value='0';width.min='-6000';height.min='-6000';
+    width.placeholder='Add / remove';height.placeholder='Add / remove';
+  }else{
+    width.value=String(doc.width);height.value=String(doc.height);width.min='1';height.min='1';
+    width.placeholder='Width';height.placeholder='Height';
+  }
+}
+function setCanvasSizeAnchor(anchor){
+  if(!canvasAnchorOffsets[anchor])return;
+  canvasSizeAnchor=anchor;
+  $('[data-canvas-anchor]').forEach(button=>{
+    const active=button.dataset.canvasAnchor===anchor;
+    button.classList.toggle('selected',active);button.setAttribute('aria-pressed',active?'true':'false');
+  });
+  $('#canvasAnchorLabel').textContent=anchor.replace(/-/g,' ')+' anchor';
+}
+function openCanvasSize(){
+  if(!doc)return;
+  setCanvasSizeMode('absolute');setCanvasSizeAnchor('top-left');
+  $('#canvasSizeKeepRatio').checked=false;$('#canvasSizeFill').value='document';
+  $('#canvasSizeCurrent').textContent=doc.width+' × '+doc.height+' px';
+  $('#canvasSizeModal').hidden=false;
+}
+$('[data-canvas-size-mode]').forEach(button=>button.addEventListener('click',()=>setCanvasSizeMode(button.dataset.canvasSizeMode)));
+$('#canvasAnchorGrid').addEventListener('click',event=>{
+  const button=event.target.closest('[data-canvas-anchor]');
+  if(button)setCanvasSizeAnchor(button.dataset.canvasAnchor);
+});
+(function(){
+  const width=$('#canvasSizeWidth'),height=$('#canvasSizeHeight');
+  width.addEventListener('input',function(){
+    if($('#canvasSizeKeepRatio').checked)height.value=String(Math.round(Number(this.value)/(doc.width/Math.max(1,doc.height))));
+  });
+  height.addEventListener('input',function(){
+    if($('#canvasSizeKeepRatio').checked)width.value=String(Math.round(Number(this.value)*(doc.width/Math.max(1,doc.height))));
+  });
+})();
+$('#applyCanvasSize').addEventListener('click',function(){
+  if(!doc)return;
+  const oldWidth=doc.width,oldHeight=doc.height;
+  let nextWidth=Number($('#canvasSizeWidth').value),nextHeight=Number($('#canvasSizeHeight').value);
+  if(!Number.isFinite(nextWidth)||!Number.isFinite(nextHeight)){say('Enter valid canvas dimensions.');return;}
+  if(canvasSizeMode==='relative'){nextWidth=oldWidth+nextWidth;nextHeight=oldHeight+nextHeight;}
+  nextWidth=Math.round(nextWidth);nextHeight=Math.round(nextHeight);
+  if(nextWidth<1||nextHeight<1||nextWidth>6000||nextHeight>6000||nextWidth*nextHeight>24000000){
+    say('Canvas size must be between 1 and 6000 pixels per side and no more than 24 megapixels.');return;
+  }
+  const anchor=canvasAnchorOffsets[canvasSizeAnchor]||[0,0];
+  const dx=Math.round((nextWidth-oldWidth)*anchor[0]),dy=Math.round((nextHeight-oldHeight)*anchor[1]);
+  const extension=$('#canvasSizeFill').value;
+  const fullBackground=doc.layers.find(layer=>layer.type==='rect'&&/background/i.test(layer.name||'')&&
+    Math.abs(layer.x||0)<1&&Math.abs(layer.y||0)<1&&Math.abs((layer.w||0)-oldWidth)<2&&Math.abs((layer.h||0)-oldHeight)<2);
+  checkpoint('Canvas size '+oldWidth+' × '+oldHeight+' to '+nextWidth+' × '+nextHeight);
+  doc.layers.forEach(layer=>{
+    const isCanvasBackground=layer===fullBackground;
+    if(layer.type==='paint'){
+      if(layer.baseRect){layer.baseRect.x=(layer.baseRect.x||0)+dx;layer.baseRect.y=(layer.baseRect.y||0)+dy;}
+      (layer.strokes||[]).forEach(stroke=>(stroke.points||[]).forEach(point=>{point.x+=dx;point.y+=dy;}));
+      layer.paintWidth=nextWidth;layer.paintHeight=nextHeight;
+      layer.x=0;layer.y=0;layer.w=nextWidth;layer.h=nextHeight;
+      return;
+    }
+    if(layer.type==='path'){
+      (layer.points||[]).forEach(point=>{point.x+=dx;point.y+=dy;});
+      return;
+    }
+    if(isCanvasBackground&&extension!=='transparent'){
+      layer.x=0;layer.y=0;layer.w=nextWidth;layer.h=nextHeight;
+      if(extension==='white')layer.fill='#ffffff';
+      if(extension==='primary')layer.fill=activeColor;
+      return;
+    }
+    layer.x=(layer.x||0)+dx;layer.y=(layer.y||0)+dy;
+  });
+  if(!fullBackground&&extension!=='transparent'){
+    const fill=extension==='white'?'#ffffff':extension==='primary'?activeColor:'#ffffff';
+    doc.layers.unshift(makeLayer('rect',{name:'Canvas background',x:0,y:0,w:nextWidth,h:nextHeight,fill,locked:true}));
+  }
+  doc.width=nextWidth;doc.height=nextHeight;
+  $('#canvasSizeModal').hidden=true;
+  drawAll();renderPageTabs();scheduleSave();
+  say('Canvas size changed to '+nextWidth+' × '+nextHeight+' px. Artwork was not stretched.');
+});
+
+/* Recreate the supplied tool-palette reference with separate editable Artora layers. */
+const artoraToolPosterItems=[
+  {name:'Move',description:'Move and arrange layers',icon:'<path d="M12 3 5 14l6-1-1 7z"/>'},
+  {name:'Rect Select',description:'Select rectangular regions',icon:'<rect x="5" y="6" width="14" height="12" stroke-dasharray="3 2"/>'},
+  {name:'Ellipse Sel',description:'Select oval areas',icon:'<ellipse cx="12" cy="12" rx="8" ry="6" stroke-dasharray="3 2"/>'},
+  {name:'Lasso',description:'Select freeform regions',icon:'<path d="M5 12c0-5 4-8 9-7 5 1 6 6 4 10-2 4-7 5-11 2-2-1-3-3-2-5z"/>'},
+  {name:'Brush',description:'Paint with adjustable strokes',icon:'<path d="m4 17 10-10 4 4-10 10H4zM14 7l3-3 4 4-3 3"/>'},
+  {name:'Eraser',description:'Remove pixels from a layer',icon:'<path d="m5 15 9-10 7 6-9 10H8zM8 21h13"/>'},
+  {name:'Text',description:'Add editable typography',icon:'<path d="M5 6V4h14v2M12 4v16M8 20h8"/>'},
+  {name:'Shape',description:'Draw graphic shapes',icon:'<rect x="5" y="5" width="14" height="14" rx="1"/>'},
+  {name:'Crop',description:'Trim your canvas',icon:'<path d="M7 3v14q0 2 2 2h12M3 7h14q2 0 2 2v12"/>'}
+];
+function artoraSvgLayerData(iconMarkup,accent){
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">'+
+    '<rect x="3" y="3" width="90" height="90" rx="22" fill="'+(accent?'#dceefa':'#eef4f7')+'" stroke="'+(accent?'#8bbbd7':'#d5e1e8')+'" stroke-width="2"/>'+
+    '<g transform="translate(23 23)" fill="none" stroke="'+(accent?'#176d9d':'#466276')+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+iconMarkup+'</g></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function createArtoraToolsArtwork(){
+  if(doc)remember();
+  const poster=newDocument('image');
+  poster.width=1200;poster.height=1450;poster.title='Artora Tools — Made by Artora';
+  poster.layers=[];
+  const addRect=(name,x,y,w,h,fill,stroke)=>poster.layers.push(makeLayer('rect',{name,x,y,w,h,fill,stroke:stroke||null,strokeWidth:stroke?2:0}));
+  const addText=(name,text,x,y,w,h,size,color,weight)=>{
+    const layer=makeLayer('text',{name,text,x,y,w,h,fontSize:size,color,weight:weight||'600',fontFamily:'Segoe UI'});
+    poster.layers.push(layer);return layer;
+  };
+  addRect('Soft blue poster background',0,0,1200,1450,'#eaf1f6');
+  poster.layers.push(makeLayer('gradient',{name:'Artora blue-violet header',x:0,y:0,w:1200,h:300,fromColor:'#176d9c',toColor:'#746bd0'}));
+  const logoUrl=new URL('../assets/features/cards/artora-icon.webp?v=20261212-artora-icon-01',window.location.href).href;
+  const logo=makeLayer('image',{name:'Official Artora logo',src:logoUrl,x:76,y:60,w:116,h:116});
+  poster.layers.push(logo);
+  addText('Artora name','ARTORA',224,69,600,70,58,'#ffffff','900');
+  addText('Studio signature','CREATIVE STUDIO',230,145,510,36,22,'#e8f5fc','700');
+  addText('Main title','TOOLS THAT MOVE IDEAS',76,208,950,66,40,'#ffffff','800');
+  addText('Intro line','A clear, hands-on workspace for every creative task.',80,266,950,30,18,'#e4f2fa','600');
+  addRect('Tool showcase panel',48,338,1104,930,'#f7fafc','#ccd9e2');
+  addText('Section heading','THE TOOL PALETTE',78,365,720,36,22,'#28495d','800');
+  addText('Section caption','Select a tool. Understand it at a glance. Create with confidence.',80,405,1000,26,14,'#6a8291','600');
+  const cardWidth=330,cardHeight=226,gapX=24,gapY=28,startX=78,startY=466;
+  artoraToolPosterItems.forEach((item,index)=>{
+    const col=index%3,row=Math.floor(index/3),x=startX+col*(cardWidth+gapX),y=startY+row*(cardHeight+gapY);
+    const selected=index===0||index===3;
+    addRect(item.name+' card',x,y,cardWidth,cardHeight,selected?'#eaf5fb':'#ffffff',selected?'#7db6d4':'#d6e1e7');
+    poster.layers.push(makeLayer('image',{name:item.name+' icon',src:artoraSvgLayerData(item.icon,selected),x:x+22,y:y+36,w:84,h:84}));
+    addText(item.name+' title',item.name,x+122,y+43,190,38,25,'#263f50','800');
+    addText(item.name+' description',item.description,x+122,y+87,188,65,15,'#6c8290','600');
+    addText(item.name+' index',String(index+1).padStart(2,'0')+'  /  TOOL',x+23,y+176,260,22,12,selected?'#176d9d':'#8b9da8','800');
+  });
+  addRect('Footer signature panel',48,1300,1104,105,'#ffffff','#d5e0e7');
+  addText('Made by Artora','MADE BY ARTORA',80,1322,610,48,34,'#1d648f','900');
+  addText('Made by Artora detail','Designed and assembled inside Artora Studio',83,1366,720,24,14,'#6a8190','600');
+  poster.layers.push(makeLayer('component',{name:'Artora creator badge',component:'badge',x:865,y:1330,w:240,h:44,text:'ARTORA ORIGINAL',fill:'#e4f2fa',textColor:'#176d9d',opacity:1}));
+  poster.selected=logo.id;doc=poster;
+  ensureModePages('image');pagesByMode.image.push(clone(doc));activePageIndexes.image=pagesByMode.image.length-1;
+  $('.mode-button').forEach(button=>button.classList.toggle('active',button.dataset.mode==='image'));
+  undoStack=[];redoStack=[];historyLabels=[];redoLabels=[];cropRect=null;zoom=1;
+  activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
+  drawAll();renderPageTabs();setInspector('layers');setTool('select');syncStartScreen();hideStartScreen();scheduleSave();
+  say('Your editable Artora Tools artwork is ready. Every card, icon, label and the logo is on its own layer.');
+}
+templates.push({id:'artora-tools-showcase',name:'Artora Tools Showcase',cat:'Image',mode:'image',w:1200,h:1450,src:'templates/artora-tools-showcase.svg'});
+$('#templateGrid').addEventListener('click',function(event){
+  const button=event.target.closest('[data-use-template="artora-tools-showcase"]');
+  if(!button)return;
+  event.preventDefault();event.stopImmediatePropagation();
+  $('#templatesModal').hidden=true;createArtoraToolsArtwork();
+},true);
+menuDefinitions.utilities=[
+  ['CANVAS','canvas-size','Canvas Size…'],
+  ['IMAGE TOOLS','background-remover','Background Remover'],
+  ['STARTERS','templates','Browse templates'],
+  ['CREATOR TOOLS','signature-studio','Signature Studio'],
+  ['','tick-library','Tick & Badge Library'],
+  ['ARTORA ORIGINAL','create-artora-tools','Create the Artora Tools artwork']
+];
+const runStudioCommandBeforeUtilities=runStudioCommand;
+runStudioCommand=function(command){
+  if(command==='canvas-size'){openCanvasSize();return;}
+  if(command==='background-remover'){setTool('background');return;}
+  if(command==='templates'){openTemplates();return;}
+  if(command==='signature-studio'){$('#signatureModal').hidden=false;return;}
+  if(command==='tick-library'){$('#ticksModal').hidden=false;renderBadges();return;}
+  if(command==='create-artora-tools'){createArtoraToolsArtwork();return;}
+  runStudioCommandBeforeUtilities(command);
+};
+const artoraImplementedCommands=new Set([
+  'rotate-cw','rotate-ccw','flip-h','flip-v','canvas-size','new-layer','duplicate','delete','flatten',
+  'fit','zoom-in','zoom-out','zoom-100','layers-panel','history-panel','colors-panel',
+  'auto-levels','brightness','darken','contrast','saturate','desaturate','blackwhite','sepia','invert','warm','cool','posterize',
+  'blur','sharpen','emboss','edge','noise','pixelate','vignette',
+  'new-page','open-image','open-project','save-project','export-image','close-page','undo','redo',
+  'select-all','invert-selection','copy-selection','cut-selection','crop-selection','deselect',
+  'properties-panel','assets-panel','shortcuts','about',
+  'background-remover','templates','signature-studio','tick-library','create-artora-tools'
+]);
+const artoraMenuCommandIds=Object.values(menuDefinitions).flat().map(row=>row[1]);
+window.ARTORA_COMMAND_AUDIT={total:artoraMenuCommandIds.length,checked:artoraMenuCommandIds.filter(command=>artoraImplementedCommands.has(command)).length,incomplete:artoraMenuCommandIds.filter(command=>!artoraImplementedCommands.has(command))};
 
 syncToolOptions(activeTool);
 syncFullscreenButton();
