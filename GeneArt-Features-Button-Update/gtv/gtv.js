@@ -625,10 +625,10 @@ function confirmVideoPreview(){
  $('#gtvPreviewFrame').src='about:blank';
  $('#gtvPreviewPlayer').hidden=false;$('#gtvPreviewExternalLink').hidden=true;previewConfirmed=true;termsAccepted=false;
  $('#gtvSubmitTermsRow').hidden=false;
- $('#gtvTermsStatus').innerHTML='<span>✓</span> 30-second video preview confirmed. Read and accept the submission terms next.';
+ $('#gtvTermsStatus').innerHTML='<span>✓</span> Video link checked. Read and accept the submission terms next.';
  $('#gtvOpenTerms').textContent='Read GTV guidelines & terms';
  $('#gtvPublishVideo').disabled=true;
- $('#gtvPreviewState').textContent='Preview confirmed. Complete the terms step to publish.';
+ $('#gtvPreviewState').textContent='Video link checked. Complete the terms step to publish.';
  $('#gtvPreviewState').classList.add('gtv-preview-state-ok');
  openView('submit');
 }
