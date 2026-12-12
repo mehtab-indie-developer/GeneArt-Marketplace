@@ -97,19 +97,30 @@ const BASE = 'http://127.0.0.1:8787';
 
     const workspaceLayout = await page.evaluate(() => {
       const columns = getComputedStyle(document.querySelector('.workspace')).gridTemplateColumns.split(' ');
-      return { columns: columns.length, toolWidth: document.querySelector('.toolbox').getBoundingClientRect().width };
+      const toolbox = document.querySelector('.toolbox');
+      return {
+        columns: columns.length,
+        toolWidth: toolbox.getBoundingClientRect().width,
+        gridColumns: getComputedStyle(toolbox).gridTemplateColumns,
+        colorWheelInsideTools: !!toolbox.querySelector('.right-colour-dock'),
+        historyVisible: !document.querySelector('#historyPanel').hidden,
+        layersVisible: !document.querySelector('#layersPanel').hidden
+      };
     });
-    assert.equal(workspaceLayout.columns, 3, 'Artora must show the left toolbar, central canvas and right dock');
-    assert(workspaceLayout.toolWidth <= 65, 'Artora tool strip is wider than the compact professional toolbar');
+    assert.equal(workspaceLayout.columns, 3, 'Artora must show the left tools dock, central canvas and right dock');
+    assert(workspaceLayout.toolWidth >= 100 && workspaceLayout.toolWidth <= 120, 'Artora two-column tool palette has an unexpected width');
+    assert(workspaceLayout.gridColumns.includes('39px'), 'Artora tools are not arranged in two compact icon columns');
+    assert(workspaceLayout.colorWheelInsideTools, 'Colours panel is not docked below the tool palette');
+    assert(workspaceLayout.historyVisible && workspaceLayout.layersVisible, 'History and Layers must be visible together in the right dock');
 
-    await page.locator('#brushPresetGrid').waitFor({ state: 'visible' });
-    await page.locator('[data-brush-preset-value="soft"]').click();
+    await page.locator('.tool-button[data-tool="brush"]').click();
+    await page.locator('#brushPreset').selectOption('soft');
     assert.equal(await page.locator('#brushPreset').inputValue(), 'soft', 'Soft Round preset did not change the active brush');
-    await page.locator('[data-brush-preset-value="marker"]').click();
+    await page.locator('#brushPreset').selectOption('marker');
     assert.equal(await page.locator('#brushPreset').inputValue(), 'marker', 'Marker preset did not change the active brush');
-    await page.locator('[data-brush-preset-value="pencil"]').click();
+    await page.locator('#brushPreset').selectOption('pencil');
     assert.equal(await page.locator('#brushPreset').inputValue(), 'pencil', 'Pencil preset did not change the active brush');
-    await page.locator('[data-brush-preset-value="hard"]').click();
+    await page.locator('#brushPreset').selectOption('hard');
     assert.equal(await page.locator('#brushPreset').inputValue(), 'hard', 'Hard Round preset did not change the active brush');
 
     const iconStyle = await page.locator('.tool-button[data-tool="brush"] svg').evaluate(svg => {
@@ -128,10 +139,15 @@ const BASE = 'http://127.0.0.1:8787';
       assert(await control.evaluate(el => el.classList.contains('active')), 'Tool did not activate: ' + tool);
     }
 
+    await page.locator('#historyPanel').waitFor({ state: 'visible' });
+    await page.locator('#layersPanel').waitFor({ state: 'visible' });
+    assert(!(await page.locator('#historyPanel').evaluate(el => el.hidden)), 'History dock is not visible by default');
+    assert(!(await page.locator('#layersPanel').evaluate(el => el.hidden)), 'Layers dock is not visible by default');
+    await page.locator('.inspector-tab[data-inspector="properties"]').click();
+    assert(!(await page.locator('#propertiesPanel').evaluate(el => el.hidden)), 'Properties did not replace the upper dock');
+    assert(!(await page.locator('#layersPanel').evaluate(el => el.hidden)), 'Layers disappeared when Properties opened');
     await page.locator('.inspector-tab[data-inspector="history"]').click();
-    assert(!(await page.locator('#historyPanel').evaluate(el => el.hidden)), 'History tab did not open its panel');
-    await page.locator('.inspector-tab[data-inspector="layers"]').click();
-    assert(!(await page.locator('#layersPanel').evaluate(el => el.hidden)), 'Layers tab did not open its panel');
+    assert(!(await page.locator('#historyPanel').evaluate(el => el.hidden)), 'History did not return to the upper dock');
 
     // Return to Brush after cycling through the complete tool strip.
     await page.locator('.tool-button[data-tool="brush"]').click();
@@ -171,6 +187,47 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#templatesModal:not([hidden])').waitFor({ state: 'visible' });
     await page.locator('#templateGrid [data-use-template]').first().click();
     await page.locator('#templatesModal').waitFor({ state: 'hidden' });
+
+    // Every visible menu entry must resolve to a registered command.
+    const commandAudit = await page.evaluate(() => window.ARTORA_COMMAND_AUDIT);
+    assert(commandAudit && commandAudit.total > 0, 'Artora command audit was not published');
+    assert.equal(commandAudit.checked, commandAudit.total, 'Some visible menu commands are not wired: ' + JSON.stringify(commandAudit.incomplete));
+    assert.deepEqual(commandAudit.incomplete, [], 'Artora contains commands without handlers');
+
+    // Utilities > Canvas Size must open a real modal and keep content anchored without stretching.
+    await page.locator('.studio-menu-buttons [data-menu="utilities"]').click();
+    await page.locator('#menuCommandPanel [data-command="canvas-size"]').click();
+    await page.locator('#canvasSizeModal:not([hidden])').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#canvasSizeCurrent').innerText(), '1200 × 800 px', 'Canvas Size did not report the current dimensions');
+    await page.locator('#canvasSizeWidth').fill('1280');
+    await page.locator('#canvasSizeHeight').fill('900');
+    await page.locator('#canvasAnchorGrid [data-canvas-anchor="center"]').click();
+    await page.locator('#applyCanvasSize').click();
+    await page.waitForFunction(() => document.querySelector('#documentDimensions').textContent === '1280 × 900 px');
+    assert.equal(await page.locator('#artboard').evaluate(el => el.width), 1280, 'Canvas Size did not update the real canvas width');
+    assert.equal(await page.locator('#artboard').evaluate(el => el.height), 900, 'Canvas Size did not update the real canvas height');
+
+    // Fill tool mode controls must appear only for Fill and preserve all three behaviours.
+    await page.locator('.tool-button[data-tool="fill"]').click();
+    await page.locator('[data-option-group="fillMode"]:not([hidden])').waitFor({ state: 'visible' });
+    await page.locator('#fillMode').selectOption('secondary');
+    assert.equal(await page.locator('#fillMode').inputValue(), 'secondary', 'Secondary-colour Fill mode did not select');
+    await page.locator('#fillMode').selectOption('transparent');
+    assert.equal(await page.locator('#fillMode').inputValue(), 'transparent', 'Transparent Fill mode did not select');
+    await page.locator('#fillMode').selectOption('primary');
+
+    // Create the reference-inspired artwork through Artora itself; layers remain editable.
+    await page.locator('#templatesAction').click();
+    await page.locator('#templatesModal:not([hidden])').waitFor({ state: 'visible' });
+    await page.locator('#templateGrid [data-use-template="artora-tools-showcase"]').click();
+    await page.waitForFunction(() => document.querySelector('#documentDimensions').textContent === '1200 × 1450 px');
+    await page.waitForFunction(() => document.querySelectorAll('#layersPanel .layer-item').length > 50);
+    const posterLayers = await page.locator('#layersPanel').innerText();
+    assert.match(posterLayers, /Official Artora logo/i, 'The editable poster is missing the Artora logo layer');
+    assert.match(posterLayers, /Made by Artora/i, 'The editable poster is missing the Made by Artora credit layer');
+    const posterCanvas = await page.locator('#artboard').evaluate(el => ({width:el.width,height:el.height}));
+    assert.deepEqual(posterCanvas, {width:1200,height:1450}, 'The Artora-made poster did not create the expected canvas');
+    await page.screenshot({ path: 'test-results/artora-made-by-artora-poster.png' });
 
     // Upload a real PNG through the Open Image button and confirm its pixels arrive.
     const pngDataUrl = await page.evaluate(() => {
