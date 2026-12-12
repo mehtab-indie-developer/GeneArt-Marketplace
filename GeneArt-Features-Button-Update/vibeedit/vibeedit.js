@@ -230,7 +230,7 @@ function setToolTab(tab){
  filterMediaItems();
  renderToolShelf(tab);
  const workspace={media:'edit',effects:'color',audio:'audio',text:'titles',transitions:'transitions'}[tab]||'edit';
- $$$('[data-workspace-tab]').forEach(button=>{
+ $$('[data-workspace-tab]').forEach(button=>{
   const active=button.dataset.workspaceTab===workspace;
   button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
  });
