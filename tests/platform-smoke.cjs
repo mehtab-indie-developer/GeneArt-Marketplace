@@ -254,6 +254,11 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#templateGrid [data-use-template]').first().click();
     await page.locator('#templatesModal').waitFor({ state: 'hidden' });
 
+    // The first starter is a square social-post template. Reset to a blank image
+    // before the Canvas Size checks, which intentionally assert the 1200 × 800 default.
+    await page.locator('#newDocument').click();
+    await page.waitForFunction(() => document.querySelector('#documentDimensions').textContent === '1200 × 800 px');
+
     // Every visible menu entry must resolve to a registered command.
     const commandAudit = await page.evaluate(() => window.ARTORA_COMMAND_AUDIT);
     assert(commandAudit && commandAudit.total > 0, 'Artora command audit was not published');
