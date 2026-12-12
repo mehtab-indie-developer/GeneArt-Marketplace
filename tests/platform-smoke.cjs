@@ -53,6 +53,22 @@ const BASE = 'http://127.0.0.1:8787';
 
     await page.locator('#featuresButton').click();
     await page.locator('#modalBackdrop:not([hidden])').waitFor({ state: 'visible' });
+    const previewImages = page.locator('#featureAppDetail .artora-visual-gallery img');
+    assert.equal(await previewImages.count(), 10, 'Artora feature popup did not render all ten real preview screenshots');
+    for (let i = 0; i < 10; i++) {
+      await previewImages.nth(i).scrollIntoViewIfNeeded();
+      const imageInfo = await previewImages.nth(i).evaluate(async img => {
+        await img.decode();
+        return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight };
+      });
+      assert.match(imageInfo.src, /assets\/features\/screenshots\/real\/artora-.*\.png$/,
+        'Artora preview is not using a real captured screenshot: ' + imageInfo.src);
+      assert.equal(imageInfo.width, 1440, 'A real Artora preview screenshot did not load at full width');
+      assert.equal(imageInfo.height, 960, 'A real Artora preview screenshot did not load at full height');
+    }
+    const artoraLogo = page.locator('#featureAppDetail .artora-feature-logo');
+    const artoraLogoWidth = await artoraLogo.evaluate(async img => { await img.decode(); return img.naturalWidth; });
+    assert.equal(artoraLogoWidth, 512, 'The redesigned Artora logo did not load in the feature popup');
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible' });
     const featureCopy = await page.locator('#modalContent').innerText();
