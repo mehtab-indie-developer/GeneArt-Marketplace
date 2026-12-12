@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">GeneArt 3D Clone Studio — reference import and scan</title><desc id="desc">Illustrative interface preview showing a 3D reference and exact clone side by side with a cyan scanning beam and supported model formats.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101b2e"/><stop offset="1" stop-color="#080e19"/></linearGradient>
+ <linearGradient id="bar" x2="1"><stop stop-color="#56e0d1"/><stop offset="1" stop-color="#7b9cff"/></linearGradient>
+ <linearGradient id="mesh" x2="1" y2="1"><stop stop-color="#74f4e5"/><stop offset=".55" stop-color="#4b9fcb"/><stop offset="1" stop-color="#6c7fea"/></linearGradient>
+ <radialGradient id="sphere"><stop stop-color="#335879"/><stop offset=".55" stop-color="#18364f"/><stop offset="1" stop-color="#101c2c"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#31516b" stroke-width="1" opacity=".55"/></pattern>
+</defs>
+<rect width="1600" height="900" rx="26" fill="url(#bg)"/>
+<rect x="1" y="1" width="1598" height="898" rx="25" fill="none" stroke="#31455f"/>
+<rect x="0" y="0" width="1600" height="76" rx="25" fill="#0d1524"/>
+<path d="M0 76H1600" stroke="#2b3c55"/>
+<rect x="34" y="20" width="38" height="38" rx="11" fill="url(#bar)"/><text x="53" y="46" text-anchor="middle" font-family="Arial" font-size="21" font-weight="800" fill="#091321">G</text>
+<text x="90" y="37" font-family="Arial" font-size="19" font-weight="800" fill="#f4f8ff">GENEART</text><text x="90" y="56" font-family="Arial" font-size="10" letter-spacing="2.3" fill="#8498b5">CREATOR TOOLS / 3D LAB</text>
+<rect x="1280" y="22" width="126" height="33" rx="9" fill="#17263a" stroke="#39506d"/><text x="1343" y="43" text-anchor="middle" font-family="Arial" font-size="12" fill="#c8d5e7">LOCAL WORKSPACE</text>
+<rect x="1422" y="22" width="145" height="33" rx="9" fill="url(#bar)"/><text x="1494" y="43" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#091523">CREATE EXACT CLONE</text>
+<rect x="0" y="76" width="195" height="824" fill="#0c1422"/><path d="M195 76V900" stroke="#2b3c55"/>
+<text x="28" y="119" font-family="Arial" font-size="11" font-weight="700" letter-spacing="2" fill="#71839f">WORKSPACE</text>
+<rect x="16" y="142" width="163" height="46" rx="10" fill="#16343d" stroke="#2d817a"/><text x="42" y="171" font-family="Arial" font-size="13" font-weight="700" fill="#69e8db">◈  3D Clone Studio</text>
+<text x="42" y="230" font-family="Arial" font-size="13" fill="#9fb0c9">▧  Model library</text><text x="42" y="279" font-family="Arial" font-size="13" fill="#9fb0c9">◉  Texture studio</text><text x="42" y="328" font-family="Arial" font-size="13" fill="#9fb0c9">⇩  Export queue</text>
+<path d="M18 369H177" stroke="#25374d"/><text x="28" y="402" font-family="Arial" font-size="10" letter-spacing="2" fill="#71839f">PROJECT</text><rect x="17" y="420" width="161" height="41" rx="9" fill="#141f31"/><text x="34" y="445" font-family="Arial" font-size="12" fill="#cbd7e8">Untitled project</text>
+<text x="232" y="122" font-family="Arial" font-size="11" font-weight="700" letter-spacing="2.2" fill="#56e0d1">GENEART / 3D WORKSPACE</text>
+<text x="232" y="164" font-family="Arial" font-size="31" font-weight="800" fill="#f5f8ff">Reference to exact geometry clone</text>
+<text x="232" y="192" font-family="Arial" font-size="15" fill="#91a5c0">Bring in a model, inspect the surface and scan its geometry before copying.</text>
+<rect x="232" y="221" width="1320" height="491" rx="18" fill="#0b1422" stroke="#31445e"/>
+<rect x="250" y="238" width="1284" height="50" rx="10" fill="#111d2e"/>
+<rect x="265" y="246" width="105" height="34" rx="8" fill="#20374c"/><text x="317" y="268" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#e2f4ff">COMPARE</text>
+<text x="402" y="268" font-family="Arial" font-size="13" fill="#8fa4be">REFERENCE FOCUS</text><text x="555" y="268" font-family="Arial" font-size="13" fill="#8fa4be">CLONE FOCUS</text>
+<text x="1508" y="268" text-anchor="end" font-family="Arial" font-size="11" fill="#8499b5">DRAG TO ORBIT  ·  SCROLL TO ZOOM</text>
+<rect x="250" y="288" width="642" height="360" fill="#101d30"/><rect x="892" y="288" width="642" height="360" fill="#101d30"/>
+<rect x="250" y="288" width="642" height="360" fill="url(#grid)"/><rect x="892" y="288" width="642" height="360" fill="url(#grid)"/>
+<path d="M892 288V648" stroke="#3b526b" stroke-width="2"/>
+<rect x="269" y="306" width="151" height="28" rx="7" fill="#07111de8" stroke="#344b63"/><text x="282" y="325" font-family="Arial" font-size="11" font-weight="700" fill="#62e5dc">01 / REFERENCE</text>
+<rect x="912" y="306" width="164" height="28" rx="7" fill="#07111de8" stroke="#344b63"/><text x="925" y="325" font-family="Arial" font-size="11" font-weight="700" fill="#78a8ff">02 / EXACT CLONE</text>
+<!-- low-poly helmet form -->
+<g transform="translate(572 474)" stroke="#73e9e0" stroke-width="1.8" fill="url(#sphere)" stroke-linejoin="round">
+ <path d="M-118 78L-132 -9L-92 -99L-20 -139L70 -108L126 -36L111 65L52 123L-47 125Z"/>
+ <path d="M-132 -9L-70 -13L-47 125M-92 -99L-25 -45L-20 -139M-25 -45L70 -108L49 -9L-20 28L-47 125M70 -108L126 -36L49 -9M126 -36L111 65L49 -9L52 123M-70 -13L-25 -45L49 -9L111 65M-70 -13L-118 78L-47 125M-25 -45L-20 28L-47 125M-20 28L52 123" fill="none" opacity=".9"/>
+ <path d="M-71 -8L-27 -30L43 -7L65 37L21 70L-48 57Z" fill="#0b1a2a" stroke="#74f5ea" stroke-width="2.5"/>
+ <path d="M-61 3L-25 -13L35 4L47 23L13 40L-42 31Z" fill="#56e0d1" opacity=".35"/>
+ <path d="M-118 78L-47 125L52 123L111 65" fill="none" stroke="#4276a4" stroke-width="6" opacity=".5"/>
+ <g fill="#b8fff6" stroke="none"><circle cx="-118" cy="78" r="3"/><circle cx="-92" cy="-99" r="3"/><circle cx="-20" cy="-139" r="3"/><circle cx="70" cy="-108" r="3"/><circle cx="126" cy="-36" r="3"/><circle cx="111" cy="65" r="3"/><circle cx="52" cy="123" r="3"/><circle cx="-47" cy="125" r="3"/></g>
+</g>
+<g transform="translate(1210 474)" stroke="#78a7ff" stroke-width="1.8" fill="url(#sphere)" stroke-linejoin="round">
+ <path d="M-118 78L-132 -9L-92 -99L-20 -139L70 -108L126 -36L111 65L52 123L-47 125Z"/>
+ <path d="M-132 -9L-70 -13L-47 125M-92 -99L-25 -45L-20 -139M-25 -45L70 -108L49 -9L-20 28L-47 125M70 -108L126 -36L49 -9M126 -36L111 65L49 -9L52 123M-70 -13L-25 -45L49 -9L111 65M-70 -13L-118 78L-47 125" fill="none"/>
+ <path d="M-71 -8L-27 -30L43 -7L65 37L21 70L-48 57Z" fill="#132d4b" stroke="#94b6ff" stroke-width="2.5"/>
+ <path d="M-61 3L-25 -13L35 4L47 23L13 40L-42 31Z" fill="#78a7ff" opacity=".34"/>
+</g>
+<!-- scan beam -->
+<rect x="260" y="437" width="624" height="10" fill="#54fff0" opacity=".13" filter="url(#glow)"/><path d="M260 441H884" stroke="#91fff5" stroke-width="3" filter="url(#glow)"/>
+<rect x="260" y="448" width="624" height="31" fill="#52eee0" opacity=".06"/>
+<rect x="271" y="580" width="600" height="54" rx="9" fill="#071725eF" stroke="#39beb9"/><circle cx="293" cy="601" r="5" fill="#69fff1"/><text x="309" y="605" font-family="Arial" font-size="11" font-weight="700" letter-spacing="1.1" fill="#d6fffb">SCANNING REFERENCE SURFACE</text><text x="309" y="622" font-family="Arial" font-size="10" fill="#83bfc3">Reading model bounds, mesh surfaces and vertex positions</text><text x="847" y="606" text-anchor="end" font-family="Arial" font-size="14" font-weight="700" fill="#72fff2">72%</text>
+<rect x="269" y="659" width="612" height="7" rx="4" fill="#183646"/><rect x="269" y="659" width="441" height="7" rx="4" fill="url(#bar)"/>
+<rect x="906" y="580" width="609" height="54" rx="9" fill="#0b1728" stroke="#34516d"/><text x="929" y="604" font-family="Arial" font-size="11" font-weight="700" fill="#d9e6fa">INDEPENDENT GEOMETRY COPY</text><text x="929" y="622" font-family="Arial" font-size="10" fill="#8da5c2">Vertex locations and triangle connectivity preserved</text><rect x="1384" y="593" width="107" height="26" rx="7" fill="#162d3d"/><text x="1438" y="610" text-anchor="middle" font-family="Arial" font-size="9" font-weight="700" fill="#6ee8dc">READY</text>
+<rect x="232" y="733" width="1320" height="137" rx="16" fill="#111c2d" stroke="#31445e"/>
+<text x="258" y="769" font-family="Arial" font-size="15" font-weight="700" fill="#edf4ff">Import reference model</text><text x="258" y="797" font-family="Arial" font-size="12" fill="#90a4c0">GLB  ·  GLTF  ·  OBJ  ·  FBX  ·  STL  ·  PLY  ·  3DS  ·  DAE</text>
+<rect x="258" y="817" width="1056" height="35" rx="8" fill="#0c1727" stroke="#314964" stroke-dasharray="5 4"/><text x="278" y="839" font-family="Arial" font-size="11" fill="#9fb1c8">Browse files or choose a folder for linked .bin and texture files</text>
+<rect x="1340" y="817" width="184" height="35" rx="8" fill="url(#bar)"/><text x="1432" y="839" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#091523">IMPORT MODEL  ↑</text>
+</svg>
