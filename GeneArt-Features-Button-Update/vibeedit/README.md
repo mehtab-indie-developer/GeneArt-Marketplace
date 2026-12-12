@@ -4,7 +4,7 @@ VibeEdit is a free, local-first browser editing workspace.
 
 ## Workspace and controls
 
-- High-contrast black and white themes with larger, clearer controls.
+- A balanced medium-dark slate theme with bright sky-blue accents, high-contrast text and a separate light theme.
 - Separate template library opened from the Templates control; templates are not mixed into the media library.
 - Platform format shortcuts for YouTube, Shorts, Instagram Reels, TikTok and square social posts. Each shortcut sets an appropriate canvas ratio and starter background.
 - Import videos, images and audio; drag media items onto the timeline to choose the track and placement.
