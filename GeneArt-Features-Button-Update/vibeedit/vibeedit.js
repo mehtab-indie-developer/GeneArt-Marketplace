@@ -14,37 +14,108 @@ const PRESETS={
 };
 
 const PARTICLE_PRESETS=[
- {key:'sparkles',name:'Magic sparkles',shape:'star',color:'#ffe8a3'},
- {key:'snow',name:'Soft snow',shape:'circle',color:'#e8f5ff'},
- {key:'confetti',name:'Confetti party',shape:'confetti',color:'#ff70b8'},
- {key:'hearts',name:'Floating hearts',shape:'heart',color:'#ff5c9d'},
- {key:'bubbles',name:'Dream bubbles',shape:'bubble',color:'#81e8ff'},
- {key:'fire',name:'Fire embers',shape:'ember',color:'#ff8b35'},
- {key:'smoke',name:'Soft smoke',shape:'smoke',color:'#c5cbd8'},
- {key:'petals',name:'Cherry petals',shape:'petal',color:'#ff9dbb'},
- {key:'stars',name:'Star field',shape:'star',color:'#f8edb6'},
- {key:'neon',name:'Neon orbs',shape:'orb',color:'#a36cff'},
- {key:'lightning',name:'Electric sparks',shape:'bolt',color:'#83dfff'},
- {key:'dust',name:'Cinematic dust',shape:'dust',color:'#d8c6a0'},
- {key:'fireflies',name:'Fireflies',shape:'glow',color:'#b7ff7b'},
- {key:'fireworks',name:'Mini fireworks',shape:'burst',color:'#ffcf6c'},
- {key:'aurora',name:'Aurora drift',shape:'ribbon',color:'#76f0d2'},
- {key:'coins',name:'Golden coins',shape:'coin',color:'#ffd05b'},
- {key:'music',name:'Music notes',shape:'note',color:'#d4a4ff'},
- {key:'pixels',name:'Pixel rain',shape:'pixel',color:'#76d9ff'},
- {key:'glitter',name:'Golden glitter',shape:'star',color:'#fff0b1'},
- {key:'rain',name:'Neon rain',shape:'rain',color:'#7ba8ff'}
+ {key:'sparkles',name:'Magic sparkles',shape:'star',color:'#ffe8a3',category:'Creator'},
+ {key:'snow',name:'Soft snow',shape:'snowflake',color:'#e8f5ff',category:'Nature'},
+ {key:'confetti',name:'Confetti party',shape:'confetti',color:'#ff70b8',category:'Celebration'},
+ {key:'hearts',name:'Floating hearts',shape:'heart',color:'#ff5c9d',category:'Creator'},
+ {key:'bubbles',name:'Dream bubbles',shape:'bubble',color:'#81e8ff',category:'Nature'},
+ {key:'fire',name:'Fire embers',shape:'ember',color:'#ff8b35',category:'Cinematic'},
+ {key:'smoke',name:'Soft smoke',shape:'smoke',color:'#c5cbd8',category:'Cinematic'},
+ {key:'petals',name:'Cherry petals',shape:'petal',color:'#ff9dbb',category:'Nature'},
+ {key:'stars',name:'Star field',shape:'star',color:'#f8edb6',category:'Cinematic'},
+ {key:'neon',name:'Neon orbs',shape:'orb',color:'#a36cff',category:'Sci-Fi'},
+ {key:'lightning',name:'Electric sparks',shape:'bolt',color:'#83dfff',category:'Sci-Fi'},
+ {key:'dust',name:'Cinematic dust',shape:'dust',color:'#d8c6a0',category:'Cinematic'},
+ {key:'fireflies',name:'Fireflies',shape:'glow',color:'#b7ff7b',category:'Nature'},
+ {key:'fireworks',name:'Mini fireworks',shape:'burst',color:'#ffcf6c',category:'Celebration'},
+ {key:'aurora',name:'Aurora drift',shape:'ribbon',color:'#76f0d2',category:'Nature'},
+ {key:'coins',name:'Golden coins',shape:'coin',color:'#ffd05b',category:'Celebration'},
+ {key:'music',name:'Music notes',shape:'note',color:'#d4a4ff',category:'Creator'},
+ {key:'pixels',name:'Pixel rain',shape:'pixel',color:'#76d9ff',category:'Sci-Fi'},
+ {key:'glitter',name:'Golden glitter',shape:'star',color:'#fff0b1',category:'Celebration'},
+ {key:'rain',name:'Neon rain',shape:'rain',color:'#7ba8ff',category:'Nature'},
+ {key:'subscribe-burst',name:'Subscribe burst',shape:'burst',color:'#ff3434',category:'Creator'},
+ {key:'like-hearts',name:'Like hearts',shape:'heart',color:'#ff477e',category:'Creator'},
+ {key:'bell-spark',name:'Bell sparkles',shape:'star',color:'#ffcf54',category:'Creator'},
+ {key:'spotlight-dust',name:'Spotlight dust',shape:'dust',color:'#fff0c2',category:'Creator'},
+ {key:'follower-pop',name:'Follower pop',shape:'burst',color:'#a9f8ff',category:'Creator'},
+ {key:'stream-alert',name:'Stream alert',shape:'confetti',color:'#a876ff',category:'Creator'},
+ {key:'hype-train',name:'Hype train',shape:'ribbon',color:'#ff5d9e',category:'Creator'},
+ {key:'trophy-shine',name:'Trophy shine',shape:'coin',color:'#ffdb69',category:'Creator'},
+ {key:'clap-spark',name:'Clap sparks',shape:'star',color:'#ffc0a1',category:'Creator'},
+ {key:'neon-grid',name:'Neon grid rain',shape:'pixel',color:'#42e4d6',category:'Sci-Fi'},
+ {key:'matrix-code',name:'Matrix code',shape:'pixel',color:'#54ff8c',category:'Sci-Fi'},
+ {key:'plasma-rings',name:'Plasma rings',shape:'ring',color:'#b77aff',category:'Sci-Fi'},
+ {key:'portal-pulse',name:'Portal pulse',shape:'ring',color:'#59ddff',category:'Sci-Fi'},
+ {key:'electric-arc',name:'Electric arc',shape:'bolt',color:'#c6f5ff',category:'Sci-Fi'},
+ {key:'meteor-shower',name:'Meteor shower',shape:'meteor',color:'#fff0c2',category:'Sci-Fi'},
+ {key:'star-warp',name:'Star warp',shape:'star',color:'#ffffff',category:'Sci-Fi'},
+ {key:'glitch-pixels',name:'Glitch pixels',shape:'pixel',color:'#ff55ea',category:'Sci-Fi'},
+ {key:'holo-particles',name:'Hologram particles',shape:'orb',color:'#69fff0',category:'Sci-Fi'},
+ {key:'laser-lines',name:'Laser lines',shape:'rain',color:'#ff3e83',category:'Sci-Fi'},
+ {key:'triangles',name:'Neon triangles',shape:'triangle',color:'#7d9dff',category:'Sci-Fi'},
+ {key:'lens-bokeh',name:'Lens bokeh',shape:'ring',color:'#d8d3ff',category:'Cinematic'},
+ {key:'film-grain',name:'Film dust',shape:'dust',color:'#dfc8a3',category:'Cinematic'},
+ {key:'light-leaks',name:'Light leaks',shape:'flash',color:'#ffbe8a',category:'Cinematic'},
+ {key:'soft-focus',name:'Soft focus glow',shape:'orb',color:'#ffdbbd',category:'Cinematic'},
+ {key:'vhs-noise',name:'VHS signal noise',shape:'pixel',color:'#ff75c8',category:'Cinematic'},
+ {key:'sweep-wipe',name:'Sweep streaks',shape:'meteor',color:'#ffffff',category:'Cinematic'},
+ {key:'falling-leaves',name:'Falling leaves',shape:'leaf',color:'#d5a85b',category:'Nature'},
+ {key:'autumn-leaves',name:'Autumn drift',shape:'leaf',color:'#e98639',category:'Nature'},
+ {key:'snow-storm',name:'Snow storm',shape:'snowflake',color:'#e4f5ff',category:'Nature'},
+ {key:'rain-drops',name:'Rain drops',shape:'rain',color:'#8bd6ff',category:'Nature'},
+ {key:'ocean-spray',name:'Ocean spray',shape:'bubble',color:'#8ceaff',category:'Nature'},
+ {key:'forest-glow',name:'Forest glow',shape:'glow',color:'#9dff87',category:'Nature'},
+ {key:'sun-rays',name:'Sun rays',shape:'flash',color:'#ffdc85',category:'Nature'},
+ {key:'butterflies',name:'Butterfly drift',shape:'petal',color:'#d4a4ff',category:'Nature'},
+ {key:'cherry-blossom',name:'Blossom shower',shape:'petal',color:'#ffb7d6',category:'Nature'},
+ {key:'sparkler-trails',name:'Sparkler trails',shape:'star',color:'#fff3ba',category:'Celebration'},
+ {key:'party-streamers',name:'Party streamers',shape:'ribbon',color:'#ff65ab',category:'Celebration'},
+ {key:'gold-shimmer',name:'Gold shimmer',shape:'coin',color:'#ffe17b',category:'Celebration'},
+ {key:'rainbow-burst',name:'Rainbow burst',shape:'burst',color:'#ff83cf',category:'Celebration'},
+ {key:'balloon-confetti',name:'Balloon confetti',shape:'confetti',color:'#80dcff',category:'Celebration'},
+ {key:'celebration-pulse',name:'Celebration pulse',shape:'ring',color:'#ffd05b',category:'Celebration'},
+ {key:'firework-trails',name:'Firework trails',shape:'burst',color:'#ff9ee1',category:'Celebration'},
+ {key:'ribbon-shower',name:'Ribbon shower',shape:'ribbon',color:'#8df0dc',category:'Celebration'}
 ];
 const STICKER_CATALOG={
- YouTube:['SUBSCRIBE','LIKE','🔔','NEW VIDEO','LIVE NOW','SHARE','COMMENT','JOIN','SUPER CHAT','THANK YOU!','1K SUBS','10K SUBS','100K','1M CLUB','▶','PREMIERE'],
- Creator:['FOLLOW ME','NEW POST','LINK IN BIO','TAP HERE','CREATOR','CONTENT DAY','RECORDING','BE RIGHT BACK','THANKS FOR WATCHING','NEW EPISODE','WATCH NOW','BEHIND THE SCENES','Q&A','GIVEAWAY','SPONSORED','LET’S GO'],
- Gaming:['GG!','VICTORY','LEVEL UP','HEADSHOT','GAME ON','PLAYER 1','NEW HIGH SCORE','RESPAWN','EPIC WIN','MVP','READY?','LOADING…','BOSS FIGHT','POW!','CLUTCH','+100 XP'],
- Social:['TRENDING','VIRAL','WOW','OMG','MOOD','TODAY','SAVE THIS','DON’T MISS','HOT TAKE','POV:','COMING SOON','REPOST','TAG A FRIEND','FAVOURITE','ON AIR','WATCH TILL END'],
- Emoji:['🔥','❤️','💜','💙','💚','💛','✨','🌟','⭐','😍','😂','🥹','😎','🤯','👏','🙌','💯','🎉','🎊','🚀','💎','👑','🎧','🎮','📸','🎬','🎤','🎵','☀️','🌙','⚡','🌈'],
- Shapes:['★','✦','✧','♥','♡','➜','➤','⬆','⬇','✓','✕','●','◆','✳','❖','＋','!','?','〰','◉'],
- Effects:['BOOM!','POW!','ZAP!','BANG!','POP!','WOW!','WHOOSH','SPARK','BLAST','GLOW UP','LEVEL UP','FLASH','HYPE!','EPIC!','SMASH','CLAP!']
+ 'YouTube':[
+  'SUBSCRIBE','SUBSCRIBED','SUBSCRIBE NOW','LIKE','🔔','TURN ON NOTIFICATIONS','NEW VIDEO','LIVE NOW','SHARE','COMMENT','JOIN','SUPER CHAT','THANK YOU!','▶ PREMIERE','WATCH NEXT','ROAD TO 1K','ROAD TO 10K','ROAD TO 100K'
+ ],
+ 'Subscriber Milestones':[
+  '100 SUBS','250 SUBS','500 SUBS','1K SUBS','2.5K SUBS','5K SUBS','10K SUBS','25K SUBS','50K SUBS','75K SUBS','100K SUBS','250K SUBS','500K SUBS','750K SUBS','1 MILLION','10 MILLION','NEW SUBSCRIBER','GOAL REACHED'
+ ],
+ 'Channel Badges':[
+  'NEW MEMBER','CHANNEL MEMBER','JOIN THE CREW','MEMBER ONLY','BELL ON','NOTIFICATION ON','COMMUNITY POST','POLL TIME','PINNED COMMENT','TOP COMMENT','CREATOR PICK','FEATURED VIDEO','THANKS FOR 100K','MILESTONE','PREMIERE SOON','LIVE CHAT'
+ ],
+ 'Creator':[
+  'FOLLOW ME','NEW POST','LINK IN BIO','TAP HERE','CREATOR','CONTENT DAY','RECORDING','BE RIGHT BACK','THANKS FOR WATCHING','NEW EPISODE','WATCH NOW','BEHIND THE SCENES','Q&A','GIVEAWAY','SPONSORED','LET’S GO','CREATOR MODE','NEW DROP'
+ ],
+ 'Streaming':[
+  'WE ARE LIVE','STREAM STARTING','STREAM ENDED','LIVE CHAT','DONATE','TIP JAR','FOLLOW ALERT','SUB ALERT','RAID INCOMING','CLIP THAT','AFK','BRB','STREAM HIGHLIGHT','GG CHAT','THANK YOU CHAT','NEXT STREAM'
+ ],
+ 'Shorts & Reels':[
+  'WAIT FOR IT','WATCH TILL END','PART 2','NEW REEL','NEW SHORT','TRENDING','VIRAL','POV:','SAVE THIS','SHARE THIS','FOLLOW FOR MORE','SWIPE UP','BEFORE / AFTER','QUICK TIP','REPLAY','LOOP IT'
+ ],
+ 'Gaming':[
+  'GG!','VICTORY','LEVEL UP','HEADSHOT','GAME ON','PLAYER 1','NEW HIGH SCORE','RESPAWN','EPIC WIN','MVP','READY?','LOADING…','BOSS FIGHT','POW!','CLUTCH','+100 XP','NO SCOPE','PWNED'
+ ],
+ 'Social':[
+  'TRENDING','VIRAL','WOW','OMG','MOOD','TODAY','SAVE THIS','DON’T MISS','HOT TAKE','COMING SOON','REPOST','TAG A FRIEND','FAVOURITE','ON AIR','NEW DROP','YOU GOT THIS','THIS IS IT','THANK YOU'
+ ],
+ 'Emojis':[
+  '🔥','❤️','💜','💙','💚','💛','✨','🌟','⭐','😍','😂','🥹','😎','🤯','👏','🙌','💯','🎉','🎊','🚀','💎','👑','🎧','🎮','📸','🎬','🎤','🎵','☀️','🌙','⚡','🌈','🤩','🥳','🫶','💥','💫','🧡','💖','🪄','🎯','🏆','🥇','📣','🔊','🎁','🪩','🧨'
+ ],
+ 'Reactions':[
+  'WOW!','NO WAY!','LOVE IT','SO GOOD','MIND BLOWN','WAIT WHAT?','BRUH','LOL','YES!','W','L','CLAP CLAP','BIG BRAIN','SAVAGE','MIC DROP','ICONIC'
+ ],
+ 'Shapes & Arrows':[
+  '★','✦','✧','♥','♡','➜','➤','⬆','⬇','✓','✕','●','◆','✳','❖','＋','!','?','〰','◉','◈','▰','⬟','✚','⟡','↗','↘','↙','↖','⤴','⤵','⊙'
+ ],
+ 'Sound & Effects':[
+  'BOOM!','POW!','ZAP!','BANG!','POP!','WOW!','WHOOSH','SPARK','BLAST','GLOW UP','LEVEL UP','FLASH','HYPE!','EPIC!','SMASH','CLAP!','SWOOSH','CLICK!','DING!','KABOOM!','HIT!','ZOOM!'
+ ]
 };
-
 const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const tempCanvas=document.createElement('canvas'),tempCtx=tempCanvas.getContext('2d',{willReadFrequently:true});
