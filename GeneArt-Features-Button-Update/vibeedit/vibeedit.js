@@ -319,10 +319,16 @@ function updateTimeline(){
   node.style.left=(clip.start*px)+'px';node.style.width=Math.max(18,clip.duration*px-2)+'px';
   const asset=assetById(clip.assetId);
   const name=clip.track==='text'?clip.text:(asset?asset.name:'Clip');
-  node.innerHTML='<strong>'+txt(name)+'</strong><small>'+fmt(clip.duration)+'</small>';node.title='Drag centre to move · Drag edges to trim · '+name;addTimelineTrimHandles(node);
+  node.innerHTML='<strong>'+txt(name)+'</strong><small>'+fmt(clip.duration)+'</small>';node.title='Click to select · Drag centre to move · Drag edges to trim · '+name;if(asset?.type==='image'&&asset.url)node.style.backgroundImage='linear-gradient(90deg,#10152166,#10152135),url("'+asset.url+'")';if(clip.track==='audio')node.classList.add('timeline-audio-clip');if(clip.transitionIn&&clip.transitionIn!=='none')node.dataset.hasTransition='true';addTimelineTrimHandles(node);
   node.addEventListener('click',()=>selectClip(clip.id));
   node.addEventListener('pointerdown',event=>startDrag(event,clip,node));
   lane.appendChild(node);
+ }
+ for(const clip of state.clips.filter(c=>['video','overlay'].includes(c.track)&&c.start>0&&c.transitionIn&&c.transitionIn!=='none')){
+  const lane=$('[data-track-lane="'+clip.track+'"]');if(!lane)continue;
+  const marker=document.createElement('button');marker.type='button';marker.className='timeline-transition-marker';marker.textContent='◇';marker.title=clip.transitionIn+' · click to adjust';marker.style.left=(clip.start*px-10)+'px';
+  marker.addEventListener('click',event=>{event.stopPropagation();selectClip(clip.id);setToolTab('transitions');toast('Transition selected. Choose another animation in the Effects panel.');});
+  lane.appendChild(marker);
  }
  const playhead=$('#timelinePlayhead');playhead.style.left=(76+state.playhead*px)+'px';
  $('#timelinePlayhead').style.height=$('#timelineScroll').scrollHeight+'px';
