@@ -8,7 +8,7 @@
 <meta name="description" content="Artora is preparing your creative workspace.">
 <title>Opening Artora — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" type="image/svg+xml">
-<link rel="stylesheet" href="welcome.css?v=20261212-splash-offline-01">
+<link rel="stylesheet" href="welcome.css?v=20261212-fullscreen-zgene-credit-01">
 </head>
 <body>
 <main class="artora-splash" id="artoraSplash" aria-label="Artora startup screen">
@@ -19,6 +19,7 @@
 
   <section class="splash-main" aria-label="Artora artwork">
     <figure class="splash-artwork">
+      <!-- Replace this source later to change the full-screen opening artwork. -->
       <img id="splashArtwork" src="assets/artora-showcase.webp" alt="Fantasy digital painting of a hooded heroine with two ravens, a moonlit mountain landscape and a distant castle" fetchpriority="high">
       <span class="splash-artwork-glow" aria-hidden="true"></span>
       <figcaption><span>ARTORA ORIGINAL ARTWORK</span><span>CREATIVITY IN MOTION</span></figcaption>
@@ -34,12 +35,11 @@
     <div class="splash-loading-row"><strong id="loadingStatus">Loading your workspace</strong><span><b id="loadingCountdown">5</b><small> sec</small></span></div>
     <div class="splash-progress" role="progressbar" aria-label="Loading Artora" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadingProgressBar"><i id="loadingProgress"></i></div>
     <div class="splash-footer-row"><span>ARTORA × GENEART</span><span id="offlineFooterStatus">PREPARING OFFLINE WORKSPACE</span><span>OPENING IN <b id="loadingFooterCountdown">5</b> SECONDS</span></div>
-    <div class="splash-legal-row">
-      <span>Made by <strong>GeneArt</strong></span>
-      <span>© 2026 GeneArt. All rights reserved.</span>
-      <button class="splash-install-button" id="installArtora" type="button">Install Artora</button>
-    </div>
   </footer>
+  <div class="splash-legal-row" aria-label="Studio credit">
+    <span class="splash-studio-credit">Made ZGene Network Studio</span>
+    <button class="splash-install-button" id="installArtora" type="button" hidden>Install Artora</button>
+  </div>
 </main>
 <script>
 (function () {
