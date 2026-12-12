@@ -345,6 +345,10 @@
             <small id="backgroundProgressText">The AI model will download on first use and be cached by your browser.</small>
             <div class="bg-progress-track"><i></i></div>
             <button class="text-button" id="retryFailedBackground" type="button" hidden>Try again</button>
+            <div class="bg-fallback-actions" id="bgFallbackActions" hidden>
+              <button class="bg-fallback-action" id="quickBackgroundCutout" type="button">Quick local cutout</button>
+              <small>Best for a plain or near-solid background. Runs on this device, without the AI model.</small>
+            </div>
           </div>
         </div>
 
@@ -376,7 +380,7 @@
       <aside class="bg-right-dock" aria-label="Background remover controls">
         <div class="bg-dock-heading"><span>PROPERTIES</span><span>AI STUDIO</span></div>
 
-        <div class="background-result-actions bg-control-stack">
+        <div class="background-result-actions bg-control-stack" id="backgroundResultActions">
           <section class="bg-tab-panel" id="bgPanelRefine">
             <div class="bg-panel-title"><span>SUBJECT REFINEMENT</span><b>01</b></div>
             <p class="bg-panel-description">Fine-tune the AI cutout edge. Adjustments are applied to the transparent result.</p>
@@ -474,7 +478,7 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261211-runtime-init-04"></script>
-<script type="module" src="artora-ai.js?v=20261212-12-mono-studio"></script>
+<script src="artora.js?v=20261212-viewport-bgfix-01"></script>
+<script type="module" src="artora-ai.js?v=20261212-viewport-bgfix-01"></script>
 </body>
 </html>
