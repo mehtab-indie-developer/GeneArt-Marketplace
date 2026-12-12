@@ -317,7 +317,7 @@ const GLTF_BIN = (() => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#generateBtn').waitFor({ state: 'visible' });
     assert.equal(await page.locator('.studio-nav').isVisible(), true, 'Mobile workspace navigation is hidden');
-    assert.equal(await page.locator('.studio-nav > .nav[data-page="library"]').isVisible(), true, 'Mobile library navigation is not visible');
+    assert.equal(await page.locator('.studio-nav .nav[data-page="library"]').isVisible(), true, 'Mobile library navigation is not visible');
     const mobileColumns = await page.locator('#viewGrid').evaluate(el => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
     assert.equal(mobileColumns, 1, 'Mobile compare view should stack the two 3D viewports');
     await page.screenshot({ path: 'test-results/3d-clone-studio-mobile.png', fullPage: true });
