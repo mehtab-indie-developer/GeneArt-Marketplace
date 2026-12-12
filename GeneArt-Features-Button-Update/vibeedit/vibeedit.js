@@ -1504,7 +1504,7 @@ function init(){
  $('#projectModal').addEventListener('click',e=>{const b=e.target.closest('[data-open-project]');if(b){dbGet('projects',b.dataset.openProject).then(rec=>{if(rec){$('#projectModal').hidden=true;return createProjectFromRecord(rec);}});}});
  $('#exportButton').addEventListener('click',exportVideo);$('#cancelExport').addEventListener('click',cancelExport);
  $$('[data-template]').forEach(b=>b.addEventListener('click',()=>chooseTemplate(b.dataset.template)));
- $('[data-add-track]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.addTrack==='text')addTextClip();else if(b.dataset.addTrack==='particle')addParticleEffect('sparkles');else $('#mediaInput').click();}));
+ $$('[data-add-track]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.addTrack==='text')addTextClip();else if(b.dataset.addTrack==='particle')addParticleEffect('sparkles');else $('#mediaInput').click();}));
  window.addEventListener('resize',()=>{requestAnimationFrame(()=>{setCanvasSize(Number($('#previewQuality')?.value)||540);drawFrame(state.playhead);});});
  window.addEventListener('online',setOnline);window.addEventListener('offline',setOnline);setOnline();mobilePanels();
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.installPrompt=e;$('#installButton').hidden=false;});
