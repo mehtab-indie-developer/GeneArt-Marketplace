@@ -5442,7 +5442,7 @@ function showGeneArtArtAsset(asset) {
             '<button type="button" data-art-step="-1">← PREVIOUS</button>'+
             (isPainting?'<button type="button" class="is-primary" data-art-slideshow>▶ START SLIDESHOW</button>':'')+
             '<button type="button" data-art-step="1">NEXT →</button><button type="button" data-art-fullscreen>⛶ FULL SCREEN</button></div>'+
-          '<div class="ga-art-thumb-strip" aria-label="Artwork previews">'+thumbMarkup+'</div>'+
+          '<div class="ga-art-thumb-strip'+(subcategory==='HDR Images'?' ga-art-thumb-strip--hdr':'')+'" aria-label="Artwork previews">'+thumbMarkup+'</div>'+
           (subcategory==='HDR Images'?'<div class="ga-art-panorama-hint">DRAG TO ROTATE · SCROLL TO ZOOM · AUTO ROTATION</div>':'')+
         '</section>'+
         '<aside class="ga-art-info-panel">'+
