@@ -1,0 +1,65 @@
+name: 3D Clone Studio browser checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'GeneArt-Features-Button-Update/3d-clone-studio/**'
+      - 'tests/3d-clone-studio-smoke.cjs'
+      - 'wrangler.toml'
+      - 'wrangler.jsonc'
+      - '.github/workflows/3d-clone-studio-smoke.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: geneart-3d-clone-studio-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  studio-browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install browser test tools
+        run: |
+          npm install --no-save wrangler playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start the real Cloudflare Worker locally
+        run: |
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/geneart-wrangler.log 2>&1 &
+          echo $! > /tmp/geneart-wrangler.pid
+          for i in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:8787/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/geneart-wrangler.log
+          exit 1
+
+      - name: Test 3D Clone Studio controls and exports
+        run: node tests/3d-clone-studio-smoke.cjs
+
+      - name: Upload 3D Clone Studio browser previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3d-clone-studio-browser-previews
+          path: test-results/*.png
+          if-no-files-found: ignore
+
+      - name: Print Worker logs on failure
+        if: failure()
+        run: cat /tmp/geneart-wrangler.log
