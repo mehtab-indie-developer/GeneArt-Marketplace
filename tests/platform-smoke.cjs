@@ -220,10 +220,12 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#layersPanel').waitFor({ state: 'visible' });
     assert(!(await page.locator('#historyPanel').evaluate(el => el.hidden)), 'History dock is not visible by default');
     assert(!(await page.locator('#layersPanel').evaluate(el => el.hidden)), 'Layers dock is not visible by default');
-    await page.locator('.inspector-tab[data-inspector="properties"]').click();
+    await page.locator('.studio-menu-buttons button[data-menu="window"]').click();
+    await page.locator('#menuCommandPanel [data-command="properties-panel"]').click();
     assert(!(await page.locator('#propertiesPanel').evaluate(el => el.hidden)), 'Properties did not replace the upper dock');
     assert(!(await page.locator('#layersPanel').evaluate(el => el.hidden)), 'Layers disappeared when Properties opened');
-    await page.locator('.inspector-tab[data-inspector="history"]').click();
+    await page.locator('.studio-menu-buttons button[data-menu="window"]').click();
+    await page.locator('#menuCommandPanel [data-command="history-panel"]').click();
     assert(!(await page.locator('#historyPanel').evaluate(el => el.hidden)), 'History did not return to the upper dock');
 
     // Return to Brush after cycling through the complete tool strip.
