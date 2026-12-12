@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VibeEdit">
 <title>VibeEdit Studio</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="vibeedit.css?v=16">
-<script src="vibeedit.js?v=14" defer></script>
+<link rel="manifest" href="manifest.webmanifest">\n<link rel="preload" as="image" href="vibeedit-intro-studio.webp" fetchpriority="high">
+<link rel="stylesheet" href="vibeedit.css?v=17">
+<script src="vibeedit.js?v=15" defer></script>
 </head>
 <body>
 <div class="app-shell" id="editorApp" hidden>
@@ -221,5 +221,27 @@
 <div class="project-modal" id="projectModal" hidden><div class="project-dialog"><div class="dialog-heading"><div><span class="eyebrow">LOCAL PROJECTS</span><h2>Continue editing</h2></div><button id="closeProjects" type="button" class="close-button">×</button></div><div id="projectList"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="hiddenMedia" hidden></div>
+<script>
+(function(){
+ document.addEventListener('click',function(event){
+  const button=event.target.closest('#startImportButton');
+  if(!button)return;
+  const intro=document.getElementById('startScreen'),editor=document.getElementById('editorApp');
+  if(intro)intro.hidden=true;
+  if(editor)editor.hidden=false;
+  document.body.classList.add('vibeedit-editor-open');
+ });
+ function report(message){
+  const status=document.getElementById('statusMessage');
+  if(status)status.textContent=String(message||'EDITOR ERROR').slice(0,120);
+ }
+ window.addEventListener('error',function(event){
+  report('EDITOR SCRIPT ERROR · '+(event.message||'CHECK BROWSER CONSOLE'));
+ });
+ window.addEventListener('unhandledrejection',function(event){
+  report('EDITOR TASK ERROR · '+(event.reason&&event.reason.message||event.reason||'CHECK CONSOLE'));
+ });
+})();
+</script>
 </body>
 </html>
