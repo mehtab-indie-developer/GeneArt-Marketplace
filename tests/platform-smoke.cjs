@@ -255,7 +255,7 @@ const BASE = 'http://127.0.0.1:8787';
     const technicalDetail = await page.locator('#bgFailureTechnical').innerText();
     assert.match(failureReason, /could not reach the model|model or WebAssembly files/i,
       'The user-facing explanation did not explain the model-download problem');
-    assert.match(failureNextStep, /huggingface\\.co.*cdn\\.jsdelivr\\.net|cdn\\.jsdelivr\\.net.*huggingface\\.co/i,
+    assert.match(failureNextStep, /huggingface\.co.*cdn\.jsdelivr\.net|cdn\.jsdelivr\.net.*huggingface\.co/i,
       'The recovery guidance did not identify which AI file hosts need access');
     assert.match(technicalDetail, /ERR_NETWORK_CHANGED|Failed to fetch/i,
       'The expandable technical details did not preserve the actual browser error');
