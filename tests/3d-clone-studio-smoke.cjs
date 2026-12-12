@@ -83,6 +83,8 @@ const OBJ = [
     assert((await page.locator('#cloneInfo').innerText()).includes('variation ready'), 'Generate variation did not update status');
     assert.equal(await page.locator('#exportBtn').isEnabled(), true, 'Inspector export did not unlock');
     assert.equal(await page.locator('#exportTop').isEnabled(), true, 'Top export did not unlock');
+    const normalizedScale = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.scale);
+    assert(normalizedScale.every(value => value > 1), 'Generated model lost its fitted source scale');
 
     // Variation controls, material presets and inspector sliders.
     await page.locator('#strength').evaluate(el => { el.value = '30'; el.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -94,7 +96,16 @@ const OBJ = [
     let material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
     assert.equal(material.color, 'dd5533', 'Base color was not applied to the clone');
     assert.equal(material.metalness, 0.85, 'Metal preset did not apply');
+    await page.locator('#preset').selectOption('rubber');
+    material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
+    assert.equal(material.roughness, 0.92, 'Rubber preset did not apply');
+    assert.equal(material.metalness, 0.02, 'Rubber preset metalness did not apply');
+    await page.locator('#preset').selectOption('plastic');
+    material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
+    assert.equal(material.roughness, 0.18, 'Plastic preset did not apply');
     await page.locator('#preset').selectOption('standard');
+    await page.locator('#rough').evaluate(el => { el.value = '42'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    assert.equal(await page.locator('#roughSide').inputValue(), '42', 'Surface finish roughness control did not stay in sync');
     await page.locator('#roughSide').evaluate(el => { el.value = '31'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.locator('#metalSide').evaluate(el => { el.value = '47'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
@@ -103,9 +114,11 @@ const OBJ = [
 
     // Texture-studio swatches and material apply button.
     await page.locator('.sidebar [data-page="texture"]').click();
-    await page.locator('[data-studio-color="#56d9cf"]').click();
-    material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
-    assert.equal(material.color, '56d9cf', 'Texture color swatch did not affect clone');
+    for (const color of ['#56d9cf','#927be8','#d3a75f','#df6470']) {
+      await page.locator('[data-studio-color="' + color + '"]').click();
+      material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
+      assert.equal(material.color, color.slice(1), 'Texture color swatch failed: ' + color);
+    }
     await page.locator('#textureApplyBtn').click();
     await page.locator('[data-extra-page="texture"] [data-page="studio"]').click();
 
@@ -157,6 +170,10 @@ const OBJ = [
     await page.locator('.sidebar [data-page="studio"]').click();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#generateBtn').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('.sidebar').isVisible(), true, 'Mobile workspace navigation is hidden');
+    assert.equal(await page.locator('.sidebar > .nav[data-page="library"]').isVisible(), true, 'Mobile library navigation is not visible');
+    const mobileColumns = await page.locator('#viewGrid').evaluate(el => getComputedStyle(el).gridTemplateColumns.trim().split(/\\s+/).length);
+    assert.equal(mobileColumns, 1, 'Mobile compare view should stack the two 3D viewports');
     await page.screenshot({ path: 'test-results/3d-clone-studio-mobile.png', fullPage: true });
     await page.setViewportSize({ width: 1440, height: 960 });
     await page.screenshot({ path: 'test-results/3d-clone-studio-desktop.png', fullPage: true });
