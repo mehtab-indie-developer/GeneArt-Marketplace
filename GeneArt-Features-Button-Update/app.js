@@ -75,35 +75,138 @@ const ASSETS = [
   },
 
   {
-    id: 'art-gothic-space-garden',
-    name: 'Gothic Space Garden Conservatory',
+    id: "art-gothic-space-garden",
+    name: "Gothic Space Garden Conservatory",
     category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Images'], artViewerMode: 'image',
-    image: 'assets/art-library/gothic-space-garden.webp',
-    imageWidth: 768, imageHeight: 432,
-    description: 'A richly detailed cosmic conservatory with monumental glass architecture, glowing botanical life, reflective water and a luminous central tree.',
-    format: 'WebP · Direct PNG export · ConvertHub',
-    fileSize: '768 × 432 optimized image',
+    subcategories: ["Images"], artViewerMode: "image",
+    image: "assets/arts/Gothic Space Garden Conservatory.webp",
+    description: "A richly detailed cosmic conservatory with monumental glass architecture, glowing botanical life, reflective water and a luminous central tree.",
+    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
+    fileSize: 'Original uploaded WebP artwork',
     compatibility: 'Windows · macOS · Web', platforms: [],
     license: 'ZGene Network Studio — usage terms to be published',
     creatorName: 'ZGene Network Studio',
-    tags: ['fantasy', 'sci-fi', 'conservatory', 'cosmic garden', 'architecture', 'bioluminescent', 'environment'],
+    tags: ["fantasy","sci-fi","conservatory","cosmic garden","architecture","bioluminescent","environment"],
     featured: true, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-allegory-life-death',
-    name: 'Allegory of Life and Death',
+    id: "art-haunted-memories-amid-ruins",
+    name: "Haunted Memories Amid Ruins",
     category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Paintings'], artViewerMode: 'slideshow',
-    image: 'assets/art-library/allegory-life-and-death.webp',
-    imageWidth: 768, imageHeight: 432,
-    description: 'A dark classical allegorical painting exploring mortality, human life stages and the passage from life to death, in an aged oil-on-canvas style.',
-    format: 'WebP · Direct PNG export · ConvertHub',
-    fileSize: '768 × 432 optimized painting',
+    subcategories: ["Images"], artViewerMode: "image",
+    image: "assets/arts/Haunted Memories Amid Ruins.webp",
+    description: "A word-free atmospheric digital artwork depicting haunting memories within a ruined landscape.",
+    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
+    fileSize: 'Original uploaded WebP artwork',
     compatibility: 'Windows · macOS · Web', platforms: [],
     license: 'ZGene Network Studio — usage terms to be published',
     creatorName: 'ZGene Network Studio',
-    tags: ['painting', 'classical', 'allegory', 'life and death', 'sepia', 'gothic', 'fine art'],
+    tags: ["digital art","ruins","atmosphere","dark fantasy","environment"],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
+    id: "art-ethereal-blue-moon-serenade",
+    name: "Ethereal Blue Moon Serenade",
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ["Images"], artViewerMode: "image",
+    image: "assets/arts/Ethereal Blue Moon Serenade.webp",
+    description: "An ethereal blue-toned fantasy image with a moonlit visual atmosphere.",
+    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
+    fileSize: 'Original uploaded WebP artwork',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'ZGene Network Studio — usage terms to be published',
+    creatorName: 'ZGene Network Studio',
+    tags: ["digital art","blue moon","fantasy","ethereal","night"],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
+    id: "art-stormbound-gaze-at-sunset",
+    name: "Stormbound Gaze at Sunset",
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ["Images"], artViewerMode: "image",
+    image: "assets/arts/Stormbound Gaze at Sunset.webp",
+    description: "A dramatic sunset artwork shaped by a stormy sky and a cinematic atmosphere.",
+    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
+    fileSize: 'Original uploaded WebP artwork',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'ZGene Network Studio — usage terms to be published',
+    creatorName: 'ZGene Network Studio',
+    tags: ["digital art","sunset","storm","cinematic","sky"],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
+    id: "art-bloodstained-warrior-at-sunset",
+    name: "Bloodstained Warrior at Sunset",
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ["Images"], artViewerMode: "image",
+    image: "assets/arts/Bloodstained Warrior at Sunset.webp",
+    description: "A cinematic warrior portrait set against a vivid sunset, presented without text overlays.",
+    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
+    fileSize: 'Original uploaded WebP artwork',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'ZGene Network Studio — usage terms to be published',
+    creatorName: 'ZGene Network Studio',
+    tags: ["digital art","warrior","sunset","cinematic","fantasy"],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
+    id: "art-allegory-life-death",
+    name: "Allegory of Life and Death",
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ["Paintings"], artViewerMode: "slideshow",
+    image: "assets/arts/Allegory of Life and Death.webp",
+    description: "A dark classical allegorical painting exploring mortality, human life stages and the passage from life to death in an aged oil-on-canvas style.",
+    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
+    fileSize: 'Original uploaded WebP artwork',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'ZGene Network Studio — usage terms to be published',
+    creatorName: 'ZGene Network Studio',
+    tags: ["painting","classical","allegory","life and death","sepia","gothic","fine art"],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
+    id: "art-gothic-masked-warrior",
+    name: "Gothic Masked Warrior with Ornate Sword",
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ["Paintings"], artViewerMode: "slideshow",
+    image: "assets/arts/Gothic Masked Warrior with Ornate Sword.webp",
+    description: "A gothic fantasy character portrait presented as a framed gallery painting.",
+    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
+    fileSize: 'Original uploaded WebP artwork',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'ZGene Network Studio — usage terms to be published',
+    creatorName: 'ZGene Network Studio',
+    tags: ["painting","gothic","warrior","ornate sword","fantasy"],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
+    id: "art-monochrome-dragon-knight",
+    name: "Monochrome Dragon Knight of Shadows",
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ["Paintings"], artViewerMode: "slideshow",
+    image: "assets/arts/Monochrome Dragon Knight of Shadows.webp",
+    description: "A monochrome fantasy painting of a dragon knight, composed for a framed gallery presentation.",
+    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
+    fileSize: 'Original uploaded WebP artwork',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'ZGene Network Studio — usage terms to be published',
+    creatorName: 'ZGene Network Studio',
+    tags: ["painting","monochrome","dragon knight","dark fantasy","gothic"],
+    featured: true, date: '2026-12-12', downloads: []
+  },
+  {
+    id: "art-monochrome-gothic-dark-queen",
+    name: "Monochrome Gothic Dark Queen with Greatsword",
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ["Paintings"], artViewerMode: "slideshow",
+    image: "assets/arts/Monochrome Gothic Dark Queen with Greatsword.webp",
+    description: "A monochrome gothic fantasy painting featuring a dark queen with a greatsword.",
+    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
+    fileSize: 'Original uploaded WebP artwork',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'ZGene Network Studio — usage terms to be published',
+    creatorName: 'ZGene Network Studio',
+    tags: ["painting","monochrome","gothic","dark queen","greatsword","fantasy"],
     featured: true, date: '2026-12-12', downloads: []
   },
   {
@@ -4371,14 +4474,16 @@ function showGeneArtArtAsset(asset) {
     const mime={png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[ext];
     const original=button.textContent;button.disabled=true;button.textContent='PREPARING…';
     try{
-      const width=Number(current.panoramaWidth||current.imageWidth)||2048,height=Number(current.panoramaHeight||current.imageHeight)||1152;
+      let width=Number(current.panoramaWidth||current.imageWidth)||0,height=Number(current.panoramaHeight||current.imageHeight)||0;
       const canvas=document.createElement('canvas');
       if(current.hdrUrl&&runtime.renderer){
-        canvas.width=runtime.renderer.domElement.width;canvas.height=runtime.renderer.domElement.height;
+        width=runtime.renderer.domElement.width;height=runtime.renderer.domElement.height;
+        canvas.width=width;canvas.height=height;
         canvas.getContext('2d').drawImage(runtime.renderer.domElement,0,0);
       } else {
-        canvas.width=width;canvas.height=height;
         const img=new Image();img.src=current.panoramaImage||current.image;await img.decode();
+        width=width||img.naturalWidth||img.width||2048;height=height||img.naturalHeight||img.height||1152;
+        canvas.width=width;canvas.height=height;
         const ctx=canvas.getContext('2d');
         if(ext==='jpg'){ctx.fillStyle='#08120d';ctx.fillRect(0,0,width,height);}
         ctx.drawImage(img,0,0,width,height);
