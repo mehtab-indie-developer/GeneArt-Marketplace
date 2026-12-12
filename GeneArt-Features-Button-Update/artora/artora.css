@@ -4867,7 +4867,7 @@ html,body{
   .workspace{
     display:grid!important;
     grid-template-columns:102px minmax(0,1fr) 252px!important;
-    grid-template-rows:30px 44px 29px 27px minmax(0,1fr) 23px!important;
+    grid-template-rows:30px 34px 44px 29px 27px minmax(0,1fr) 23px!important;
     grid-auto-flow:row!important;grid-auto-rows:unset!important;
     min-height:0!important;overflow:hidden!important;
   }
