@@ -185,3 +185,34 @@ body.gtv-modal-open{overflow:hidden}
 .gtv-profile-channel-form .gtv-primary-action{width:auto;min-height:40px;margin:0;padding:0 15px;flex:none}
 .gtv-profile-channel-form .gtv-form-error{flex-basis:100%;margin:0}
 @media(max-width:620px){.gtv-profile-channel-form{align-items:stretch;flex-direction:column}.gtv-profile-channel-form .gtv-primary-action{width:100%}}
+
+/* Creator platform account fields and recognizable profile icons */
+.gtv-platform-fieldset{margin:4px 0 16px;padding:13px;border:1px solid #e9e3d8;border-radius:12px}
+.gtv-platform-fieldset legend{padding:0 6px;color:#38342d;font-size:12px;font-weight:900}
+.gtv-platform-fieldset legend small{margin-left:6px;color:#9a742e;font-size:10px}
+.gtv-platform-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.gtv-platform-fields .gtv-field{min-width:0}
+.gtv-profile-platform-area{margin:24px 0 0;padding:18px;border:1px solid #eee8dc;border-radius:14px;background:#fffdf9}
+.gtv-profile-platform-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.gtv-profile-platform-heading .gtv-modal-kicker{margin:0 0 5px}
+.gtv-profile-platform-heading h3{margin:0;color:#29251e;font-size:19px;letter-spacing:-.03em}
+.gtv-profile-platform-edit{min-height:34px;padding:0 13px;border:1px solid #d9c79f;border-radius:18px;background:#fffaf0;color:#805f25;font-size:10px;font-weight:850;cursor:pointer}
+.gtv-profile-platform-links{display:flex;align-items:flex-start;flex-wrap:wrap;gap:13px}
+.gtv-platform-icon-link{display:grid;justify-items:center;gap:6px;min-width:62px;color:#514a3e;text-decoration:none}
+.gtv-platform-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid #e5dac4;border-radius:14px;background:#fff;color:#775923;font-size:21px;font-weight:950;line-height:1}
+.gtv-platform-icon-label{font-size:9px;font-weight:750}
+.gtv-platform-icon-link:hover .gtv-platform-icon{transform:translateY(-2px);box-shadow:0 5px 14px #8e6a2a1c}
+.gtv-platform-icon-tiktok .gtv-platform-icon{color:#171717}
+.gtv-platform-icon-facebook .gtv-platform-icon{color:#1877f2}
+.gtv-platform-icon-instagram .gtv-platform-icon{color:#a34d8c}
+.gtv-platform-icon-twitch .gtv-platform-icon{color:#6441a5}
+.gtv-platform-icon-x .gtv-platform-icon{color:#111}
+.gtv-platform-icon-youtube .gtv-platform-icon{color:#c83b32}
+.gtv-platform-empty{margin:0;color:#898174;font-size:11px}
+.gtv-profile-platform-form{margin-top:16px;padding-top:15px;border-top:1px solid #eee8dc}
+.gtv-profile-platform-form .gtv-social-help{margin-top:0}
+.gtv-profile-platform-form-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px}
+.gtv-profile-platform-form-actions .gtv-primary-action,.gtv-profile-platform-form-actions .gtv-secondary-action{width:auto;margin:0}
+.gtv-profile-platform-form-actions .gtv-primary-action{min-height:40px;padding:0 15px}
+.gtv-profile-platform-form-actions .gtv-secondary-action{min-height:40px}
+@media(max-width:650px){.gtv-platform-fields{grid-template-columns:1fr}.gtv-profile-platform-area{padding:14px}.gtv-profile-platform-links{gap:10px}.gtv-platform-icon-link{min-width:56px}}
