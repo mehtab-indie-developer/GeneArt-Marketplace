@@ -153,17 +153,32 @@ const BASE = 'http://127.0.0.1:8787';
     assert.equal(viewportTone, 'rgb(48, 56, 64)',
       'The central canvas surround does not match the dark Artora painting workspace: ' + viewportTone);
     const editorGeometry = await page.evaluate(() => {
-      const editor = document.querySelector('.editor');
+      const workspace = document.querySelector('.workspace');
       const stage = document.querySelector('#canvasStage');
       const canvas = document.querySelector('#artboard');
+      const menu = document.querySelector('.studio-menu-bar');
+      const tools = document.querySelector('.toolbox');
       return {
-        gridRows: getComputedStyle(editor).gridTemplateRows.trim().split(/[ ]+/).length,
+        gridRows: getComputedStyle(workspace).gridTemplateRows.trim().split(/[ ]+/).length,
         stageHeight: Math.round(stage.getBoundingClientRect().height),
         canvasWidth: Math.round(canvas.getBoundingClientRect().width),
         canvasHeight: Math.round(canvas.getBoundingClientRect().height),
+        menuWidth: Math.round(menu.getBoundingClientRect().width),
+        toolboxTop: Math.round(tools.getBoundingClientRect().top),
+        menuBottom: Math.round(menu.getBoundingClientRect().bottom),
         titleBarHeight: Math.round(document.querySelector('.topbar').getBoundingClientRect().height)
       };
     });
+    assert.equal(editorGeometry.gridRows, 6,
+      'Artora workspace must allocate six full-width chrome/canvas rows. ' + JSON.stringify(editorGeometry));
+    assert(editorGeometry.stageHeight > 500,
+      'Artora central canvas workspace was collapsed. ' + JSON.stringify(editorGeometry));
+    assert(editorGeometry.canvasWidth > 500 && editorGeometry.canvasHeight > 300,
+      'Artora drawing canvas is not visibly sized. ' + JSON.stringify(editorGeometry));
+    assert(editorGeometry.menuWidth >= 1300 && editorGeometry.toolboxTop > editorGeometry.menuBottom + 90,
+      'Menus and tool settings must span above the left tools and canvas. ' + JSON.stringify(editorGeometry));
+    assert(editorGeometry.titleBarHeight <= 36,
+      'Artora title bar is taller than the compact desktop reference. ' + JSON.stringify(editorGeometry));
     assert.equal(editorGeometry.gridRows, 6,
       'Artora editor must allocate six rows: menus, settings, document, pages, canvas and status bar. ' + JSON.stringify(editorGeometry));
     assert(editorGeometry.stageHeight > 500,
