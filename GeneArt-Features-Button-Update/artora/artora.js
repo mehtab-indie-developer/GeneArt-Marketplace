@@ -3006,6 +3006,14 @@ function initialize(){
   drawAll();setInspector(doc.mode==='image'?'layers':'assets');
   setTool('select');$('#stageHint').hidden=doc.layers.length>1;
   renderPageTabs();syncStartScreen();
+  const launchRequested=new URLSearchParams(window.location.search).get('launch')==='1';
+  if(launchRequested){
+    hideStartScreen();
+    $('#stageHint').textContent='Canvas ready · Choose a tool or open an image to begin.';
+    $('#stageHint').hidden=false;
+    setInspector('layers');
+  }
+  syncRightBrushDock();
   window.addEventListener('resize',fitCanvas);
   if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitCanvas).observe(stage);
 }
@@ -3422,6 +3430,39 @@ $('#brushHardness').addEventListener('input',event=>{
   if(brushPreset!=='soft'&&brushHardness<55){brushPreset='soft';$('#brushPreset').value='soft';}
   if(brushPreset==='soft'&&brushHardness>55){brushPreset='hard';$('#brushPreset').value='hard';}
 });
+
+function syncRightBrushDock() {
+  const grid=$('#brushPresetGrid');
+  if(grid)grid.querySelectorAll('[data-brush-preset-value]').forEach(button=>{
+    const active=button.dataset.brushPresetValue===brushPreset;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',active?'true':'false');
+  });
+}
+$('#brushPresetGrid').addEventListener('click',event=>{
+  const button=event.target.closest('[data-brush-preset-value]');
+  if(!button)return;
+  setTool('brush');
+  $('#brushPreset').value=button.dataset.brushPresetValue;
+  $('#brushPreset').dispatchEvent(new Event('change',{bubbles:true}));
+  syncRightBrushDock();
+});
+const syncToolOptionsForRightDock=syncToolOptions;
+syncToolOptions=function(name){
+  syncToolOptionsForRightDock(name);
+  const label=$('#rightDockToolName');
+  const hint=$('#rightDockToolHint');
+  if(label)label.textContent=$('#activeToolName').textContent;
+  const hints={
+    brush:'Brush size, preset, opacity and hardness are available in the upper options bar.',
+    eraser:'Adjust eraser size, opacity and edge hardness in the upper options bar.',
+    pencil:'Create fine sketch strokes on the selected paint layer.',
+    text:'Choose a font and add editable text directly to your canvas.',
+    background:'Upload an image and use AI or local cutout controls to remove its background.'
+  };
+  if(hint)hint.textContent=hints[name]||'The upper options bar changes to match the selected tool.';
+  syncRightBrushDock();
+};
 
 const appShell=$('.app-shell');
 function syncFullscreenButton(){
