@@ -573,12 +573,12 @@ body{background:var(--bg);color:var(--text)}
  <div class="license-form-grid">
   <label>Model name to publish<input id="licenseModelName" type="text" maxlength="100" placeholder="Enter the model name"></label>
   <label>Original creator / rights holder<input id="licenseOriginalCreator" type="text" maxlength="120" placeholder="Name shown by the source creator"></label>
-  <label>Cloned by / studio<input id="licenseCloneCreditName" type="text" maxlength="100" value="GeneArt"></label>
+  <label>Cloned by / studio <span>(fixed credit)</span><input id="licenseCloneCreditName" type="text" maxlength="100" value="3D Clone / by ZGene Network Studio" readonly aria-readonly="true" autocomplete="off"></label>
   <label>Original source or licence URL <span>(optional)</span><input id="licenseSourceReference" type="url" maxlength="500" placeholder="https://…"></label>
  </div>
  <div class="license-credit-preview">
   <div><span>REQUIRED CREDIT — COPY THIS WITH YOUR MODEL</span><button class="btn" id="copyLicenseCredit" type="button">Copy credit</button></div>
-  <p id="licenseCreditPreview">“Your model name” — Cloned with GeneArt 3D Clone Studio by GeneArt.</p>
+  <p id="licenseCreditPreview">“Your model name” — 3D Clone / by ZGene Network Studio.</p>
  </div>
  <div class="license-terms-grid">
   <article><b>1. Permission for the clone output</b><p>Where the original model licence and applicable rights allow it, you may use, reproduce, modify and redistribute the GeneArt-generated clone output for personal or commercial projects.</p></article>
@@ -820,11 +820,12 @@ function getCloneLicenseMetadata(){
  const sourceBase=sourceFile.split(/[\\/]/).pop().replace(/\.[^.]+$/,'')||'Untitled model';
  const modelName=safeLicenseLine($('licenseModelName')?.value)||sourceBase;
  const originalCreator=safeLicenseLine($('licenseOriginalCreator')?.value)||'Not supplied';
- const clonedBy=safeLicenseLine($('licenseCloneCreditName')?.value)||'GeneArt';
+ const clonedBy='3D Clone / by ZGene Network Studio';
  const sourceReference=safeLicenseLine($('licenseSourceReference')?.value)||'Not supplied';
+ $('licenseCloneCreditName').value=clonedBy;
  const creditLine=originalCreator==='Not supplied'
-  ?'“'+modelName+'” — Cloned with GeneArt 3D Clone Studio by '+clonedBy+'.'
-  :'“'+modelName+'” — Original model by '+originalCreator+'. Cloned with GeneArt 3D Clone Studio by '+clonedBy+'.';
+  ?'“'+modelName+'” — '+clonedBy+'.'
+  :'“'+modelName+'” — Original model by '+originalCreator+'. '+clonedBy+'.';
  return {
   schema:'GeneArt Clone Attribution License',
   license:'GeneArt Clone Attribution License 1.0',
@@ -891,15 +892,15 @@ function initCloneLicenseUI(){
  try{
   const saved=JSON.parse(localStorage.getItem('geneart_clone_license_settings')||'null');
   if(saved&&typeof saved==='object'){
-   for(const [id,key] of [['licenseModelName','modelName'],['licenseOriginalCreator','originalCreator'],['licenseCloneCreditName','clonedBy'],['licenseSourceReference','sourceReference']]){
+   for(const [id,key] of [['licenseModelName','modelName'],['licenseOriginalCreator','originalCreator'],['licenseSourceReference','sourceReference']]){
     const input=$(id);if(input&&typeof saved[key]==='string'&&saved[key]){input.value=saved[key];if(id==='licenseModelName')input.dataset.userEdited='true'}
    }
   }
  }catch{}
- const fields=['licenseModelName','licenseOriginalCreator','licenseCloneCreditName','licenseSourceReference'];
+ const fields=['licenseModelName','licenseOriginalCreator','licenseSourceReference'];
  fields.forEach(id=>$(id)?.addEventListener('input',()=>{
   const input=$(id);if(id==='licenseModelName')input.dataset.userEdited='true';
-  const saved={modelName:$('licenseModelName').value,originalCreator:$('licenseOriginalCreator').value,clonedBy:$('licenseCloneCreditName').value,sourceReference:$('licenseSourceReference').value};
+  const saved={modelName:$('licenseModelName').value,originalCreator:$('licenseOriginalCreator').value,sourceReference:$('licenseSourceReference').value};
   try{localStorage.setItem('geneart_clone_license_settings',JSON.stringify(saved))}catch{}
   renderCloneLicensePreview();
  }));
