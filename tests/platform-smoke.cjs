@@ -64,6 +64,29 @@ const BASE = 'http://127.0.0.1:8787';
       assert.equal(imageInfo.width, 1440, 'A real Artora preview screenshot did not load at full width');
       assert.equal(imageInfo.height, 960, 'A real Artora preview screenshot did not load at full height');
     }
+    // 3D Clone Studio must show real repository-hosted preview artwork, not empty tiles.
+    await page.locator('[data-feature-id="3d-clone-studio"]').click();
+    const threeDPreviewImages = page.locator('#featureAppDetail .feature-app-preview-grid-3d img');
+    assert.equal(await threeDPreviewImages.count(), 4, '3D Clone Studio did not render all four feature preview images');
+    assert.equal(await page.locator('#featureAppDetail .feature-app-preview-slot').count(), 0, '3D Clone Studio still contains blank preview placeholders');
+    const threeDPreviewCaptions = await page.locator('#featureAppDetail .feature-app-preview-grid-3d figcaption').allInnerTexts();
+    for (const expected of ['REFERENCE IMPORT & SCAN','TOPOLOGY & VERTEX STUDY','LIVE MATERIAL & SHAPE','VERIFY & EXPORT']) {
+      assert(threeDPreviewCaptions.some(caption => caption.includes(expected)), '3D preview is missing the ' + expected + ' feature caption');
+    }
+    for (let i = 0; i < 4; i++) {
+      await threeDPreviewImages.nth(i).scrollIntoViewIfNeeded();
+      const imageInfo = await threeDPreviewImages.nth(i).evaluate(async img => {
+        await img.decode();
+        return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight };
+      });
+      assert(imageInfo.src.includes('assets/features/screenshots/3d-clone-studio/'), '3D preview is not served from the uploaded feature image folder: ' + imageInfo.src);
+      assert.equal(imageInfo.width, 1600, 'A 3D feature preview image did not load at full width');
+      assert.equal(imageInfo.height, 900, 'A 3D feature preview image did not load at full height');
+    }
+    const threeDLaunch = page.locator('#featureAppDetail a.feature-app-use');
+    assert.match(await threeDLaunch.innerText(), /Open 3D Clone Studio/i, '3D Clone Studio preview is missing its open action');
+    await page.locator('[data-feature-id="artora"]').click();
+
     const artoraLogo = page.locator('#featureAppDetail .artora-feature-logo');
     const artoraLogoSize = await artoraLogo.evaluate(async img => {
       await img.decode(); return { width: img.naturalWidth, height: img.naturalHeight };
