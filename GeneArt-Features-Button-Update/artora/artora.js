@@ -3369,21 +3369,28 @@ $('#textFontFamilyLabel').hidden=true;
 /* Workspace correctness patch: every inspector tab opens its own real panel. */
 setInspector=function(name){
  const panels={properties:props,layers:layersPanel,assets:assetsPanel,history:historyPanel,colors:colorsPanel};
- $$('.inspector-tab').forEach(button=>button.classList.toggle('active',button.dataset.inspector===name));
+ const requested=Object.prototype.hasOwnProperty.call(panels,name)?name:'history';
+ $$('.inspector-tab').forEach(button=>button.classList.toggle('active',button.dataset.inspector===requested));
  if(window.matchMedia('(min-width:1181px)').matches){
-  // Desktop Paint.NET-style dock: History stays above Layers at the same time.
-  if(props)props.hidden=true;
-  if(assetsPanel)assetsPanel.hidden=true;
-  if(colorsPanel)colorsPanel.hidden=true;
-  if(historyPanel)historyPanel.hidden=false;
+  // Desktop reference layout keeps Layers below the active upper panel.
+  const upper=requested==='layers'?'history':requested;
+  if(props)props.hidden=upper!=='properties';
+  if(assetsPanel)assetsPanel.hidden=upper!=='assets';
+  if(historyPanel)historyPanel.hidden=upper!=='history';
+  if(colorsPanel)colorsPanel.hidden=upper!=='colors';
   if(layersPanel)layersPanel.hidden=false;
   renderLayers();
-  renderHistoryPanel();
+  if(upper==='history')renderHistoryPanel();
+  if(upper==='properties')renderProperties();
+  if(upper==='assets')renderAssets();
+  if(upper==='colors'&&typeof renderColorsPanel==='function')renderColorsPanel();
  }else{
-  Object.keys(panels).forEach(key=>{if(panels[key])panels[key].hidden=key!==name;});
-  if(name==='layers')renderLayers();
-  if(name==='history')renderHistoryPanel();
-  if(name==='colors'&&typeof renderColorsPanel==='function')renderColorsPanel();
+  Object.keys(panels).forEach(key=>{if(panels[key])panels[key].hidden=key!==requested;});
+  if(requested==='layers')renderLayers();
+  if(requested==='history')renderHistoryPanel();
+  if(requested==='properties')renderProperties();
+  if(requested==='assets')renderAssets();
+  if(requested==='colors'&&typeof renderColorsPanel==='function')renderColorsPanel();
  }
  document.body.classList.remove('mobile-inspector-open');
 };
