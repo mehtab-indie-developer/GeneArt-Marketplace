@@ -107,7 +107,12 @@
       window.sessionStorage.setItem('artoraLaunchAfterSplash','1');
       window.localStorage.setItem('artoraLaunchAfterSplash','1');
     }catch(storageError){}
-    window.setTimeout(function(){window.location.replace('./?launch=1');},350);
+    window.setTimeout(function(){
+      var destination=new URL('./',window.location.href);
+      destination.search=window.location.search;
+      destination.searchParams.set('launch','1');
+      window.location.replace(destination.href);
+    },350);
   }
 
   timer=window.setInterval(function(){
