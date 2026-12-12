@@ -671,6 +671,7 @@ $('#projectFile').addEventListener('change',ev=>{
  reader.readAsText(file);ev.target.value='';
 });
 $('#newDocument').addEventListener('click',createNewPage);
+$('#startNewPage').addEventListener('click',createNewPage);
 $('#undoAction').addEventListener('click',undo);$('#redoAction').addEventListener('click',redo);
 $('#zoomIn').addEventListener('click',()=>{zoom=Math.min(2.5,zoom*1.15);fitCanvas();});
 $('#zoomOut').addEventListener('click',()=>{zoom=Math.max(.35,zoom/1.15);fitCanvas();});
@@ -3201,7 +3202,7 @@ $('#imageFile').addEventListener('change',event=>{
   if(file)openImageAsNewPage(file);
 },true);
 $('#startUploadImage').addEventListener('click',requestOpenImageAsPage);
-$('#startNewPage').addEventListener('click',createNewPage);
+
 $('#startOpenProject').addEventListener('click',()=>$('#projectFile').click());
 $('#startTemplates').addEventListener('click',()=>openTemplates());
 const startDropzone=$('#startDropzone');
