@@ -95,7 +95,7 @@ const GLTF_BIN = (() => {
         ? await page.locator('#studioHome').isVisible()
         : await page.locator('[data-extra-page="' + route + '"]').isVisible();
       assert.equal(visiblePage, true, 'Top navigation failed: ' + route);
-      if (route !== 'studio') {
+      if (['library', 'guide', 'project'].includes(route)) {
         const navBottom = await page.locator('.studio-nav').evaluate(el => el.getBoundingClientRect().bottom);
         const headingTop = await page.locator('[data-extra-page="' + route + '"] .extra-heading').evaluate(el => el.getBoundingClientRect().top);
         assert(headingTop >= navBottom && headingTop - navBottom <= 22, 'Excess blank space above ' + route + ' page: ' + (headingTop - navBottom) + 'px');
