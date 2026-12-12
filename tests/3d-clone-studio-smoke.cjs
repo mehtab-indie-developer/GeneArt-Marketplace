@@ -271,8 +271,9 @@ const GLTF_BIN = (() => {
     const converterPopupPromise = page.waitForEvent('popup');
     await page.locator('#textureAssetGrid [data-texture-action="hub"]').click();
     const converterPopup = await converterPopupPromise;
-    await converterPopup.waitForURL(url => url.pathname === '/converthub/tools/image.html' && url.searchParams.has('source'), { timeout: 15000 });
+    await converterPopup.waitForURL(url => url.pathname.startsWith('/converthub/tools/image') && url.searchParams.has('source'), { timeout: 15000 });
     assert(new URL(converterPopup.url()).searchParams.get('source').startsWith('blob:'), 'ConvertHub did not receive the selected texture bitmap');
+    await converterPopup.waitForFunction(() => document.querySelector('#fileSummary')?.textContent.includes('geneart-smoke-texture.png'), null, { timeout: 15000 });
     await converterPopup.close();
 
     // Delete removes the map from the clone. The empty channel remains importable.
