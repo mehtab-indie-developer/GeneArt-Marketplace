@@ -5,8 +5,10 @@ let pipeline, env;
 try {
   ({ pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1'));
 } catch (error) {
-  window.ArtoraAIError = 'Could not load the AI runtime from jsDelivr. Check your internet connection, ad blocker, or firewall.';
-  window.dispatchEvent(new CustomEvent('artora-ai-error', { detail: { message: window.ArtoraAIError } }));
+  const technical = error && error.message ? error.message : String(error || 'The browser returned no error details.');
+  window.ArtoraAIError = 'Could not load the AI runtime from jsDelivr. Check your internet connection, ad blocker, or firewall. Technical detail: ' + technical;
+  window.ArtoraAIErrorDetails = technical;
+  window.dispatchEvent(new CustomEvent('artora-ai-error', { detail: { message: window.ArtoraAIError, technical: technical } }));
   // The editor listens for this event and offers a local quick-cutout fallback.
   // Do not rethrow: an unhandled module rejection would break otherwise usable editor tools.
 }
