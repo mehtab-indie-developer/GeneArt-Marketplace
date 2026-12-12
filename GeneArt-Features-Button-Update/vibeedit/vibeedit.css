@@ -1346,3 +1346,28 @@ html[data-theme="light"] .text-animation-card.active{background:#eee7ff!importan
  .reference-splash button span,.bottom-dock-card,.particle-preset-card,.sticker-library-card,.text-animation-card{animation:none!important;transition:none!important}
 }
 /* End VibeEdit creator update */
+
+
+/* Creator controls: easier-to-find categories and visible transition insertion points */
+.particle-category-tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.particle-category-button{flex:0 0 auto;padding:6px 9px;border:1px solid var(--line);border-radius:4px;background:var(--surface-soft);color:var(--muted);font-size:8px;font-weight:750;cursor:pointer;white-space:nowrap}
+.particle-category-button.active{background:#39265e;border-color:#916ae0;color:#fff}
+.timeline-transition-add{width:26px;height:26px;font-size:18px;border-width:2px;z-index:18;animation:ve-transition-pulse 2.2s ease-in-out infinite}
+.timeline-transition-add.has-transition{background:#247b65;border-color:#b7f6df;box-shadow:0 0 0 3px #247b6544,0 2px 8px #000a}
+.timeline-transition-add:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes ve-transition-pulse{0%,100%{box-shadow:0 0 0 2px #895be233,0 2px 8px #000a}50%{box-shadow:0 0 0 6px #895be288,0 3px 12px #000b}}
+.sticker-library-card:nth-child(4n+1){background:linear-gradient(145deg,#261f3d,var(--surface-raised))}
+.sticker-library-card:nth-child(4n+2){background:linear-gradient(145deg,#1e3240,var(--surface-raised))}
+.sticker-library-card:nth-child(4n+3){background:linear-gradient(145deg,#382634,var(--surface-raised))}
+.sticker-library-card:nth-child(4n){background:linear-gradient(145deg,#23372f,var(--surface-raised))}
+.sticker-library-card span{letter-spacing:.01em}
+.particle-preset-card i{animation:ve-particle-preview 2.6s ease-in-out infinite}
+.particle-preset-card:nth-child(3n) i{animation-delay:-.8s}
+.particle-preset-card:nth-child(3n+1) i{animation-delay:-1.6s}
+@keyframes ve-particle-preview{0%,100%{transform:translateY(1px) scale(.88);opacity:.74}50%{transform:translateY(-2px) scale(1.12);opacity:1}}
+html[data-theme="dark"] .particle-category-button{background:#171717!important;border-color:#3c3c3c!important;color:#ddd!important}
+html[data-theme="dark"] .particle-category-button.active{background:#282828!important;border-color:#aaa!important;color:#fff!important}
+html[data-theme="light"] .particle-category-button{background:#fff!important;border-color:#d8d8d8!important;color:#333!important}
+html[data-theme="light"] .particle-category-button.active{background:#eee!important;border-color:#222!important;color:#111!important}
+html[data-theme="dark"] .sticker-library-card:nth-child(n){background:#181818!important}
+html[data-theme="light"] .sticker-library-card:nth-child(n){background:#fff!important}
