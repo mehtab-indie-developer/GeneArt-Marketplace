@@ -157,7 +157,7 @@ const BASE = 'http://127.0.0.1:8787';
       const stage = document.querySelector('#canvasStage');
       const canvas = document.querySelector('#artboard');
       return {
-        gridRows: getComputedStyle(editor).gridTemplateRows.split(/\\s+/).length,
+        gridRows: getComputedStyle(editor).gridTemplateRows.trim().split(/[ ]+/).length,
         stageHeight: Math.round(stage.getBoundingClientRect().height),
         canvasWidth: Math.round(canvas.getBoundingClientRect().width),
         canvasHeight: Math.round(canvas.getBoundingClientRect().height),
