@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="GTV creator avatar 06">
+ <defs><clipPath id="circle"><circle cx="64" cy="64" r="62"/></clipPath></defs>
+ <circle cx="64" cy="64" r="63" fill="#EEE3F7"/>
+ <g clip-path="url(#circle)">
+  <path d="M10 132c2-28 19-43 54-43s52 15 54 43" fill="#BD6E73"/>
+  <path d="M51 82h26v19c-8 9-18 9-26 0z" fill="#E8B58E"/>
+  <path d="M31 66c-4-5-10-3-10 5 0 8 7 13 13 11M97 66c4-5 10-3 10 5 0 8-7 13-13 11" fill="#E8B58E"/>
+  <ellipse cx="64" cy="60" rx="34" ry="39" fill="#E8B58E"/>
+  <path d="M27 76c-5-37 9-60 37-60 29 0 43 23 37 63l-11 8-4-37c-13 4-31 4-48-2l-2 32z" fill="#6C4934"/>
+  <path d="M29 47c14-16 37-22 66-12-8-18-23-23-38-21-15 2-25 14-28 33z" fill="#6C4934"/>
+  <path d="M47 62q5-4 10 0M72 62q5-4 10 0" fill="none" stroke="#49352D" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="52" cy="70" rx="3" ry="4" fill="#272321"/><ellipse cx="77" cy="70" rx="3" ry="4" fill="#272321"/>
+  <path d="M64 70l-3 9 5 1" fill="none" stroke="#A86E54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M55 87q9 7 18 0" fill="none" stroke="#914C48" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="42" cy="80" rx="6" ry="3" fill="#E48D82" opacity=".36"/><ellipse cx="86" cy="80" rx="6" ry="3" fill="#E48D82" opacity=".36"/>
+  <g fill="none" stroke="#332B29" stroke-width="3"><rect x="36" y="62" width="23" height="17" rx="7"/><rect x="69" y="62" width="23" height="17" rx="7"/><path d="M59 69h10"/></g>
+ </g>
+ <circle cx="64" cy="64" r="61.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+</svg>
