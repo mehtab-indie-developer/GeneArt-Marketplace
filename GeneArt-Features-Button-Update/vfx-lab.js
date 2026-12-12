@@ -20,6 +20,27 @@ function cleanupGeneArtVFXRuntime() {
   geneArtVFXRuntime = null;
 }
 
+function geneArtVFXRelatedMarkup(currentAsset) {
+  const related = ASSETS.filter(item =>
+    item && item.category === 'VFX' && item.id !== currentAsset.id
+  ).slice(0, 8);
+  if (!related.length) {
+    return '<div class="ga-vfx-related-empty">More VFX references will appear as the library grows.</div>';
+  }
+  return '<div class="ga-vfx-related-heading">' +
+      '<div><span>07 / VISUAL INSPIRATION</span><h2>Related VFX</h2><p>Explore other effects in the GeneArt VFX library. Select a reference to open its live preview.</p></div>' +
+      '<strong>' + related.length + ' VFX REFERENCES</strong>' +
+    '</div><div class="ga-vfx-related-grid">' +
+      related.map((item, index) =>
+        '<button class="ga-vfx-related-card" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open related VFX ' + escapeHTML(item.name) + '">' +
+          '<span class="ga-vfx-related-art">' + vfxCardPreviewMarkup(item) +
+            '<b>REFERENCE ' + String(index + 1).padStart(2, '0') + '</b><i>OPEN ↗</i></span>' +
+          '<span class="ga-vfx-related-copy"><small>' + escapeHTML((item.subcategories || ['VFX'])[0]) + '</small><strong>' + escapeHTML(item.name) + '</strong><em>' + escapeHTML(item.vfxType || item.description || 'Visual effect reference') + '</em></span>' +
+        '</button>'
+      ).join('') +
+    '</div>';
+}
+
 function showGeneArtVFXAsset(asset) {
   cleanupGeneArtVFXRuntime();
   const saved = state.saved.includes(asset.id);
@@ -33,7 +54,7 @@ function showGeneArtVFXAsset(asset) {
       '<header class="ga-vfx-topbar">' +
         '<div class="ga-vfx-brand"><span class="ga-vfx-brand-mark">FX</span><div><strong>GENEART / VFX LAB</strong><small>INTERACTIVE EFFECT LIBRARY</small></div></div>' +
         '<div class="ga-vfx-top-status"><i></i> REALTIME VIEWPORT <span>·</span> BROWSER SIMULATION</div>' +
-        '<button type="button" class="ga-vfx-close" data-modal-close aria-label="Close VFX details">CLOSE <b>×</b></button>' +
+        '<button type="button" class="ga-vfx-close" data-modal-close aria-label="Return to home">← BACK TO HOME</button>' +
       '</header>' +
       '<main class="ga-vfx-main">' +
         '<div class="ga-vfx-hero-grid">' +
@@ -53,7 +74,8 @@ function showGeneArtVFXAsset(asset) {
               '<button type="button" class="ga-vfx-transport-primary" data-vfx-action="play" aria-pressed="true">Ⅱ PAUSE PREVIEW</button>' +
               '<button type="button" data-vfx-action="burst">✦ TRIGGER PULSE</button>' +
               '<button type="button" data-vfx-action="restart">↺ RESTART</button>' +
-              '<span class="ga-vfx-transport-note">LIVE / PROCEDURAL</span>' +
+              '<button type="button" class="ga-vfx-download-button" data-vfx-action="download">↓ DOWNLOAD PREVIEW PNG</button>' +
+              '<span class="ga-vfx-transport-note">PNG EXPORT / CURRENT FRAME</span>' +
             '</div>' +
             '<section class="ga-vfx-control-deck" aria-label="VFX viewport controls">' +
               '<div class="ga-vfx-control-heading"><span>02 / ENVIRONMENT & LIGHTING</span><small>VIEWPORT CONTROLS</small></div>' +
@@ -99,7 +121,7 @@ function showGeneArtVFXAsset(asset) {
             '<div class="ga-vfx-action-row"><button type="button" class="ga-vfx-save-button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED TO LIBRARY' : '♡ SAVE TO LIBRARY') + '</button><span>GENEART / ZGENE NETWORK STUDIO</span></div>' +
           '</aside>' +
         '</div>' +
-        '<section class="ga-vfx-related-wrap">' + relatedItemsMarkup(asset) + '</section>' +
+        '<section class="ga-vfx-related-wrap" aria-label="Related VFX examples">' + geneArtVFXRelatedMarkup(asset) + '</section>' +
         '<footer class="ga-vfx-footer"><span>GENEART / VISUAL EFFECTS LIBRARY</span><span>SIMULATE · EXPLORE · CREATE</span></footer>' +
       '</main>' +
     '</div>';
@@ -365,6 +387,22 @@ function initGeneArtVFXViewport(asset) {
         if (play) { play.textContent = 'Ⅱ PAUSE PREVIEW'; play.setAttribute('aria-pressed', 'true'); }
       } else if (kind === 'burst') {
         state.burstAt = state.elapsed; state.burstX = 0.5; state.burstY = 0.5;
+      } else if (kind === 'download') {
+        if (typeof canvas.toBlob !== 'function') {
+          showToast('PNG export is not supported by this browser.');
+        } else {
+          const fileName = String(asset.name || 'geneart-vfx-preview')
+            .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-preview.png';
+          canvas.toBlob(blob => {
+            if (!blob) { showToast('Could not export this VFX frame.'); return; }
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url; link.download = fileName;
+            document.body.appendChild(link); link.click(); link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('VFX preview PNG downloaded.');
+          }, 'image/png');
+        }
       }
     }
     const copyCreator = event.target.closest('[data-vfx-copy-creator]');
