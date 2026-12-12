@@ -2972,7 +2972,7 @@ function createNewPage() {
   pagesByMode[mode].push(clone(fresh));
   activePageIndexes[mode]=pagesByMode[mode].length-1;
   doc=clone(fresh);undoStack=[];redoStack=[];historyLabels=[];redoLabels=[];
-  cropRect=null;zoom=1;activeSelectionMask=null;activeSelectionBounds=null;activeSelectionOutline=null;
+  cropRect=null;zoom=1;activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
   drawAll();renderPageTabs();setInspector(mode==='image'?'layers':'assets');setTool('select');syncStartScreen();hideStartScreen();scheduleSave();
   say('New page created.');
 }
@@ -2984,7 +2984,7 @@ function switchPage(index) {
   if(index<0||index>=pages.length||index===activePageIndexes[doc.mode])return;
   activePageIndexes[doc.mode]=index;doc=clone(pages[index]);
   undoStack=[];redoStack=[];historyLabels=[];redoLabels=[];
-  cropRect=null;zoom=1;activeSelectionMask=null;activeSelectionBounds=null;activeSelectionOutline=null;
+  cropRect=null;zoom=1;activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
   drawAll();renderPageTabs();setInspector(doc.mode==='image'?'layers':'assets');setTool('select');syncStartScreen();scheduleSave();
 }
 function closePage(index) {
@@ -3044,7 +3044,7 @@ function openImageAsNewPage(file) {
       pagesByMode.image.push(clone(doc));activePageIndexes.image=pagesByMode.image.length-1;
       $$('.mode-button').forEach(button=>button.classList.toggle('active',button.dataset.mode==='image'));
       undoStack=[];redoStack=[];historyLabels=[];redoLabels=[];cropRect=null;zoom=1;
-      activeSelectionMask=null;activeSelectionBounds=null;activeSelectionOutline=null;
+      activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
       drawAll();renderPageTabs();setInspector('layers');setTool('select');hideStartScreen();scheduleSave();
       say('Image opened as a new '+width+' × '+height+' pixel page.');
     };
