@@ -43,6 +43,42 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#categoryGrid [data-category]').first().click();
     const initialAssetCards = await page.locator('#assetGrid .asset-card').count();
     assert(initialAssetCards > 0, 'Category browsing did not show any asset cards');
+
+    // VFX library: confirm every showcase opens the interactive simulator and its controls work.
+    await page.locator('#categoryGrid [data-category="VFX"]').click();
+    await page.locator('#assetGrid [data-open-asset="vfx-particles"]').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#assetGrid .asset-card').count(), 4, 'VFX category should contain four effect demos');
+    await page.locator('#assetGrid [data-open-asset="vfx-particles"]').click();
+    await page.locator('.ga-vfx-detail-page').waitFor({ state: 'visible' });
+    const vfxCanvas = page.locator('[data-vfx-canvas]');
+    await vfxCanvas.waitFor({ state: 'visible' });
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('[data-vfx-canvas]');
+      return canvas && canvas.width > 0 && canvas.height > 0;
+    }, null, { timeout: 10000 });
+    const vfxCanvasSize = await vfxCanvas.evaluate(canvas => ({ width: canvas.width, height: canvas.height }));
+    assert(vfxCanvasSize.width > 200 && vfxCanvasSize.height > 200, 'VFX viewport canvas did not initialize at a visible size');
+    await page.locator('[data-vfx-environment]').selectOption('storm');
+    assert.equal(await page.locator('[data-vfx-stage]').getAttribute('data-environment'), 'storm',
+      'VFX environment selector did not update the viewport');
+    await page.locator('[data-vfx-lightning]').fill('100');
+    assert.equal(await page.locator('[data-vfx-lightning-value]').innerText(), '100%',
+      'VFX lightning intensity control did not update');
+    await page.locator('[data-vfx-action="play"]').click();
+    assert.equal(await page.locator('[data-vfx-action="play"]').getAttribute('aria-pressed'), 'false',
+      'VFX pause control did not pause the simulation');
+    await page.locator('[data-vfx-action="play"]').click();
+    await page.locator('[data-vfx-action="burst"]').click();
+    const relatedVfx = page.locator('.ga-vfx-related-wrap [data-open-asset]');
+    assert.equal(await relatedVfx.count(), 3, 'VFX detail page must show three related VFX only');
+    for (let i = 0; i < await relatedVfx.count(); i++) {
+      assert((await relatedVfx.nth(i).getAttribute('data-open-asset')).startsWith('vfx-'),
+        'A non-VFX asset appeared in the related VFX section');
+    }
+    await page.locator('.ga-vfx-close').click();
+    await page.locator('.ga-vfx-detail-page').waitFor({ state: 'detached' });
+    await page.locator('#categoryGrid [data-category]').first().click();
+
     await page.locator('#assetSearch').fill('no-such-geneart-asset-991');
     await page.locator('#emptyState').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#assetGrid .asset-card').count(), 0, 'Search did not filter out non-matching cards');
