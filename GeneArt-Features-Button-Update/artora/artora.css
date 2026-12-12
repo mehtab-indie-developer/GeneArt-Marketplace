@@ -4834,3 +4834,25 @@ html,body{
 @media(min-width:1181px){
   .canvas-wrap,#artboard{background:transparent!important}
 }
+
+
+/* FULL-WIDTH EDITOR CHROME: put menu + settings above all three docks. */
+@media(min-width:1181px){
+  .workspace{
+    display:grid!important;
+    grid-template-columns:102px minmax(0,1fr) 252px!important;
+    grid-template-rows:30px 44px 29px 27px minmax(0,1fr) 23px!important;
+    grid-auto-flow:row!important;grid-auto-rows:unset!important;
+    min-height:0!important;overflow:hidden!important;
+  }
+  /* Expose the editor's six existing children as grid items without replacing them. */
+  .editor{display:contents!important}
+  .studio-menu-bar{grid-column:1/-1!important;grid-row:1!important;width:100%!important}
+  .tool-options-toolbar{grid-column:1/-1!important;grid-row:2!important;width:100%!important}
+  .document-bar{grid-column:1/-1!important;grid-row:3!important;width:100%!important}
+  .page-tabs{grid-column:2!important;grid-row:4!important;width:100%!important}
+  .canvas-stage{grid-column:2!important;grid-row:5!important;width:100%!important;height:100%!important}
+  .statusbar{grid-column:1/-1!important;grid-row:6!important;width:100%!important}
+  .toolbox{grid-column:1!important;grid-row:5!important;width:102px!important;height:100%!important}
+  .inspector{grid-column:3!important;grid-row:5!important;width:252px!important;height:100%!important}
+}
