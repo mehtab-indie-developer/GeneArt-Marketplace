@@ -1,127 +1,70 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#fffefa">
-  <meta name="description" content="GTV by GeneArt — discover creator videos shared through verified YouTube links.">
-  <title>GTV — GeneArt Video Theatre</title>
-  <link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
-  <link rel="stylesheet" href="gtv.css?v=20261212-gold-demo-01">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="GTV by GeneArt — video discovery platform.">
+<title>GTV — GeneArt Video Theatre</title>
+<link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
+<link rel="stylesheet" href="gtv.css?v=20261212-main-shell-02">
 </head>
 <body>
-  <main class="gtv-shell">
-    <header class="gtv-topbar">
-      <a class="gtv-brand" href="../index.html?home=1#top" aria-label="GTV by GeneArt home">
-        <img src="../assets/features/cards/gtv.webp" alt="GTV logo">
-        <span class="gtv-brand-copy"><strong>GTV</strong><small>GENEART VIDEO THEATRE</small></span>
-      </a>
-      <nav class="gtv-nav" aria-label="Main navigation">
-        <a href="#discover">Discover</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#submission-policy">Submission policy</a>
-      </nav>
-      <button class="gtv-top-submit" id="gtvSubmitJump" type="button">Share a video <span aria-hidden="true">↗</span></button>
-    </header>
+<header class="gtv-topbar">
+  <div class="gtv-top-left">
+    <button class="gtv-menu-toggle" id="gtvMenuToggle" type="button" aria-label="Toggle navigation" aria-expanded="true">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="gtv-brand" href="index.html" aria-label="GTV home">
+      <img src="../assets/features/cards/gtv.webp" alt="GTV logo">
+      <span class="gtv-brand-copy"><strong>GTV</strong><small>GENEART VIDEO THEATRE</small></span>
+    </a>
+  </div>
+  <form class="gtv-search-wrap" id="gtvSearchForm" role="search">
+    <input id="gtvSearch" type="search" placeholder="Search" aria-label="Search GTV">
+    <button class="gtv-search-button" type="submit" aria-label="Search">⌕</button>
+  </form>
+  <div class="gtv-top-actions">
+    <button class="gtv-submit-top" id="gtvSubmitVideo" type="button">Submit video</button>
+    <span class="gtv-top-avatar" aria-label="My profile">G</span>
+  </div>
+</header>
+<div class="gtv-layout" id="gtvLayout">
+  <aside class="gtv-sidebar" id="gtvSidebar">
+    <nav class="gtv-nav-group" aria-label="Main navigation">
+      <button class="gtv-nav-item" type="button" data-gtv-placeholder="Home" aria-current="page"><span class="gtv-nav-icon" aria-hidden="true">⌂</span><span class="gtv-nav-label">Home</span></button>
+      <button class="gtv-nav-item" type="button" data-gtv-placeholder="Shorts"><span class="gtv-nav-icon" aria-hidden="true">▣</span><span class="gtv-nav-label">Shorts</span></button>
+      <button class="gtv-nav-item" type="button" data-gtv-placeholder="Create"><span class="gtv-nav-icon" aria-hidden="true">＋</span><span class="gtv-nav-label">Create</span></button>
+      <button class="gtv-nav-item" type="button" data-gtv-placeholder="Subscriptions"><span class="gtv-nav-icon" aria-hidden="true">▤</span><span class="gtv-nav-label">Subscriptions</span></button>
+    </nav>
+    <div class="gtv-side-divider"></div>
+    <div class="gtv-side-caption">YOU</div>
+    <nav class="gtv-nav-group" aria-label="Your account">
+      <button class="gtv-nav-item" type="button" data-gtv-placeholder="My profile"><span class="gtv-nav-icon" aria-hidden="true">◉</span><span class="gtv-nav-label">My profile</span></button>
+    </nav>
+    <div class="gtv-side-divider"></div>
+    <div class="gtv-side-caption">GENEART VIDEO</div>
+    <nav class="gtv-nav-group" aria-label="GTV links">
+      <a class="gtv-nav-item" href="../index.html?home=1#top"><span class="gtv-nav-icon" aria-hidden="true">←</span><span class="gtv-nav-label">Back to GeneArt</span></a>
+    </nav>
+  </aside>
 
-    <section class="gtv-hero" aria-labelledby="gtvHeroTitle">
-      <div class="gtv-hero-copy">
-        <span class="gtv-eyebrow">A NEW HOME FOR VIDEO DISCOVERY</span>
-        <h1 id="gtvHeroTitle">Your video.<br><em>More places to be seen.</em></h1>
-        <p>Share a YouTube link with GTV and let more people discover your work. We feature the original video through YouTube's player — no video-file upload, no re-hosting.</p>
-        <div class="gtv-hero-points">
-          <span><b>01</b> Share a YouTube link</span>
-          <span><b>02</b> GTV reviews it</span>
-          <span><b>03</b> Get discovered</span>
-        </div>
-      </div>
-
-      <section class="gtv-submit-card" id="share-video" aria-labelledby="gtvSubmitTitle">
-        <div class="gtv-submit-card-head">
-          <div><span>CREATOR SUBMISSION</span><h2 id="gtvSubmitTitle">Share your video</h2></div>
-          <span class="gtv-submit-seal" aria-hidden="true">✦</span>
-        </div>
-        <form id="gtvSubmitForm">
-          <div class="gtv-field">
-            <label for="gtvUrl">YouTube video link *</label>
-            <input id="gtvUrl" name="youtubeUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="url" required>
-          </div>
-          <div class="gtv-submit-preview" id="gtvSubmitPreview" aria-hidden="true">
-            <img id="gtvPreviewImage" alt="YouTube thumbnail preview">
-            <div><strong>Link recognised</strong><small id="gtvPreviewId">YouTube video ID</small></div>
-          </div>
-          <div class="gtv-field">
-            <label for="gtvTitle">Video title *</label>
-            <input id="gtvTitle" name="title" type="text" maxlength="120" placeholder="Give your video a clear title" required>
-          </div>
-          <div class="gtv-field-row">
-            <div class="gtv-field">
-              <label for="gtvCreator">Creator / channel name *</label>
-              <input id="gtvCreator" name="creator" type="text" maxlength="70" placeholder="Your creator name" required>
-            </div>
-            <div class="gtv-field">
-              <label for="gtvCategory">Category</label>
-              <select id="gtvCategory" name="category">
-                <option>Entertainment</option><option>Gaming</option><option>Education</option><option>Technology</option><option>Animation</option><option>Music</option><option>Art &amp; Design</option><option>Film &amp; Shorts</option><option>Other</option>
-              </select>
-            </div>
-          </div>
-          <div class="gtv-field">
-            <label for="gtvDescription">Short description <span style="font-weight:500;color:#9a9285">(optional)</span></label>
-            <textarea id="gtvDescription" name="description" maxlength="500" placeholder="What should viewers know about this video?"></textarea>
-          </div>
-          <label class="gtv-consent"><input id="gtvRights" type="checkbox" required><span>I own this video or have permission to share its link. I understand GTV reviews submissions before they can appear publicly.</span></label>
-          <button class="gtv-button-primary" type="submit">Submit link for review <span aria-hidden="true">→</span></button>
-          <p class="gtv-form-status" id="gtvFormStatus" role="status" aria-live="polite"></p>
-          <div class="gtv-card-note">Link submissions only. GTV does not receive or store the video file. A submission is not published automatically.</div>
-        </form>
-      </section>
-    </section>
-
-    <div class="gtv-demo-notice" role="note">
-      <span class="dot" aria-hidden="true"></span>
-      <span><strong>Interactive demo:</strong> sample videos below are real YouTube embeds. Test submissions are saved only in this browser until a secure shared database and moderator review system are connected.</span>
+  <main class="gtv-main">
+    <div class="gtv-feed-toolbar" aria-label="Video feed filters">
+      <span class="gtv-chip active">All</span>
+      <span class="gtv-chip">Gaming</span>
+      <span class="gtv-chip">Music</span>
+      <span class="gtv-chip">Entertainment</span>
+      <span class="gtv-chip">Education</span>
     </div>
-
-    <section id="discover" aria-labelledby="gtvDiscoverTitle">
-      <div class="gtv-section-head">
-        <div><span>THE GTV WATCH LIST</span><h2 id="gtvDiscoverTitle">Discover videos</h2><p>Explore sample videos and see how approved creator links will appear.</p></div>
-        <input class="gtv-search" id="gtvSearch" type="search" placeholder="Search titles, creators or categories…" aria-label="Search videos">
-      </div>
-      <div class="gtv-filter-row" role="group" aria-label="Filter videos by category">
-        <button class="gtv-filter" type="button" data-gtv-filter="All" aria-pressed="true">All videos</button>
-        <button class="gtv-filter" type="button" data-gtv-filter="History" aria-pressed="false">History</button>
-        <button class="gtv-filter" type="button" data-gtv-filter="Animation" aria-pressed="false">Animation</button>
-      </div>
-      <div class="gtv-video-grid" id="gtvVideoGrid" aria-live="polite"></div>
-
-      <section class="gtv-my-submissions" id="gtvMySubmissions" aria-labelledby="gtvMySubmissionsTitle">
-        <div class="gtv-submission-head"><h3 id="gtvMySubmissionsTitle">Submissions saved in this browser</h3><button id="gtvShowSubmissions" type="button">Hide</button></div>
-        <div class="gtv-submission-list" id="gtvSubmissionList"></div>
-      </section>
+    <section class="gtv-empty-state" aria-labelledby="gtvWelcomeTitle">
+      <div class="gtv-empty-mark" aria-hidden="true">▶</div>
+      <h1 id="gtvWelcomeTitle">Welcome to GTV</h1>
+      <p>Your video discovery feed will appear here. GTV is getting ready for creator submissions.</p>
     </section>
-
-    <section class="gtv-how" id="how-it-works" aria-labelledby="gtvHowTitle">
-      <div class="gtv-how-head"><span>HOW GTV WORKS</span><h2 id="gtvHowTitle">A simple link. A reviewed listing.</h2><p>Creators share their existing YouTube videos. GTV checks each submission before listing it, then viewers watch through the embedded YouTube player.</p></div>
-      <div class="gtv-steps">
-        <article class="gtv-step"><b>01</b><strong>Submit your YouTube link</strong><p>Add the video URL, title, creator name and category. No video file is uploaded to GTV.</p></article>
-        <article class="gtv-step"><b>02</b><strong>Wait for review</strong><p>The GTV team checks the link, availability, embedding permission and submission information before approval.</p></article>
-        <article class="gtv-step"><b>03</b><strong>Get discovered</strong><p>Approved listings can appear in GTV discovery. Playback stays with YouTube's embedded player.</p></article>
-      </div>
-    </section>
-
-    <section class="gtv-how" id="submission-policy" aria-labelledby="gtvPolicyTitle">
-      <div class="gtv-how-head"><span>SUBMISSION POLICY</span><h2 id="gtvPolicyTitle">Good links. Clear ownership.</h2><p>Only submit public YouTube videos that you own or are authorised to promote. GTV should not publish private, removed, age-restricted or non-embeddable links. YouTube playback, ads and availability remain controlled by YouTube and the video owner.</p></div>
-    </section>
-
-    <footer class="gtv-footer"><strong>GTV / GENEART VIDEO THEATRE</strong><span>Curated creator discovery · Powered by GeneArt</span><a href="../index.html?home=1#top">← Back to GeneArt</a></footer>
   </main>
-
-  <dialog class="gtv-player-dialog" id="gtvPlayerDialog" aria-labelledby="gtvDialogTitle">
-    <div class="gtv-dialog-head"><strong id="gtvDialogTitle">Now playing on GTV</strong><button id="gtvClosePlayer" type="button" aria-label="Close video">×</button></div>
-    <div class="gtv-embed-wrap"><iframe id="gtvEmbed" title="YouTube video player" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-    <div class="gtv-dialog-foot"><span id="gtvDialogCreator">Embedded from YouTube</span><a id="gtvOriginalLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
-  </dialog>
-  <script src="gtv.js?v=20261212-gold-demo-01" defer></script>
+</div>
+<div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
+<script src="gtv.js?v=20261212-main-shell-02" defer></script>
 </body>
 </html>
