@@ -9063,3 +9063,90 @@ body.ga-preview-open{overflow:hidden}
   .feature-app-identity-art.artora-feature-identity-mark .artora-feature-logo{width:78px!important;height:78px!important}
 }
 @media(prefers-reduced-motion:reduce){.feature-app-tab-art::after{animation:none!important;opacity:0!important}}
+
+
+/* GeneArt VibeEdit feature popup — three clear, full preview panels */
+.feature-app-preview-grid-live.vibeedit-feature-gallery{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch;
+  gap:12px;
+  width:100%;
+}
+.vibeedit-feature-gallery .vibeedit-preview-card{
+  display:flex;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  flex-direction:column;
+  border:1px solid rgba(111,169,226,.28);
+  border-radius:12px;
+  background:linear-gradient(150deg,#121e33,#080e1b);
+  overflow:hidden;
+  box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.07);
+}
+.vibeedit-feature-gallery .vibeedit-preview-card img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  object-position:center;
+  padding:0;
+  margin:0;
+  background:#080d17;
+}
+.vibeedit-feature-gallery .vibeedit-preview-card figcaption{
+  display:flex;
+  flex:1 0 auto;
+  min-height:65px;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:5px;
+  padding:10px 12px 11px;
+  border-top:1px solid rgba(145,161,203,.15);
+  color:#eef4ff;
+  background:linear-gradient(145deg,rgba(23,35,57,.98),rgba(10,16,29,.99));
+}
+.vibeedit-feature-gallery .vibeedit-preview-card figcaption strong{
+  display:block;
+  color:#f1f5ff;
+  font-size:10px;
+  font-weight:900;
+  line-height:1.25;
+  letter-spacing:.08em;
+}
+.vibeedit-feature-gallery .vibeedit-preview-card figcaption span{
+  display:block;
+  color:#aebed6;
+  font-size:9px;
+  line-height:1.45;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.vibeedit-feature-gallery .vibeedit-preview-card:hover{
+  border-color:rgba(116,197,255,.62);
+  box-shadow:0 14px 34px rgba(0,0,0,.3),0 0 18px rgba(83,164,255,.12);
+}
+@media(max-width:900px){
+  .feature-app-preview-grid-live.vibeedit-feature-gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .vibeedit-feature-gallery .vibeedit-preview-card:nth-child(3){
+    grid-column:1/-1;
+  }
+  .vibeedit-feature-gallery .vibeedit-preview-card:nth-child(3) img{
+    max-height:340px;
+    object-fit:cover;
+  }
+}
+@media(max-width:600px){
+  .feature-app-preview-grid-live.vibeedit-feature-gallery{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px;
+  }
+  .vibeedit-feature-gallery .vibeedit-preview-card:nth-child(3){grid-column:auto}
+  .vibeedit-feature-gallery .vibeedit-preview-card img{aspect-ratio:16/9}
+  .vibeedit-feature-gallery .vibeedit-preview-card figcaption{min-height:58px;padding:9px 11px}
+}
