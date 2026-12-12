@@ -102,7 +102,9 @@ const BASE = 'http://127.0.0.1:8787';
     const splashDuration = Date.now() - splashStartedAt;
     assert(splashDuration >= 8500 && splashDuration <= 14500,
       'Artora did not automatically open after approximately 10 seconds: ' + splashDuration + 'ms');
-    await page.locator('#startScreen').waitFor({ state: 'hidden' });
+    const startScreen = page.locator('#startScreen');
+    if (await startScreen.isVisible()) await page.locator('#startNewPage').click();
+    await startScreen.waitFor({ state: 'hidden' });
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
 
