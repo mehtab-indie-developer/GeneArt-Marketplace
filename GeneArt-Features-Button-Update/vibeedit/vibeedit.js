@@ -41,7 +41,8 @@ const STICKER_CATALOG={
  Gaming:['GG!','VICTORY','LEVEL UP','HEADSHOT','GAME ON','PLAYER 1','NEW HIGH SCORE','RESPAWN','EPIC WIN','MVP','READY?','LOADING…','BOSS FIGHT','POW!','CLUTCH','+100 XP'],
  Social:['TRENDING','VIRAL','WOW','OMG','MOOD','TODAY','SAVE THIS','DON’T MISS','HOT TAKE','POV:','COMING SOON','REPOST','TAG A FRIEND','FAVOURITE','ON AIR','WATCH TILL END'],
  Emoji:['🔥','❤️','💜','💙','💚','💛','✨','🌟','⭐','😍','😂','🥹','😎','🤯','👏','🙌','💯','🎉','🎊','🚀','💎','👑','🎧','🎮','📸','🎬','🎤','🎵','☀️','🌙','⚡','🌈'],
- Shapes:['★','✦','✧','♥','♡','➜','➤','⬆','⬇','✓','✕','●','◆','✳','❖','＋','!','?','〰','◉']
+ Shapes:['★','✦','✧','♥','♡','➜','➤','⬆','⬇','✓','✕','●','◆','✳','❖','＋','!','?','〰','◉'],
+ Effects:['BOOM!','POW!','ZAP!','BANG!','POP!','WOW!','WHOOSH','SPARK','BLAST','GLOW UP','LEVEL UP','FLASH','HYPE!','EPIC!','SMASH','CLAP!']
 };
 
 const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
