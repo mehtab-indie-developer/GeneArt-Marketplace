@@ -94,13 +94,31 @@ const BASE = 'http://127.0.0.1:8788';
     assert(Math.abs(homeScrollAfterClose - homeScrollBeforeOpen) < 3,
       'Returning home did not preserve the previous homepage scroll position.');
 
-    await page.locator('#assetGrid [data-open-asset="vfx-arcstorm-lightning"]').click();
-    await page.locator('.ga-vfx-detail-page').waitFor({ state: 'visible' });
-    await page.locator('[data-vfx-environment]').selectOption('frozen');
-    assert.equal(await page.locator('[data-vfx-stage]').getAttribute('data-environment'), 'frozen',
-      'Second VFX listing did not initialize its own viewport controls.');
-    await page.locator('.ga-vfx-close').click();
-    await page.locator('.ga-vfx-detail-page').waitFor({ state: 'detached' });
+    for (const [assetId, environment] of [
+      ['vfx-arcstorm-lightning', 'frozen'],
+      ['vfx-nebula-portal', 'desert'],
+      ['vfx-emberfall-cascade', 'storm']
+    ]) {
+      await page.locator('#assetGrid [data-open-asset="' + assetId + '"]').click();
+      await page.locator('.ga-vfx-detail-page').waitFor({ state: 'visible' });
+      if (environment) {
+        await page.locator('[data-vfx-environment]').selectOption(environment);
+        assert.equal(await page.locator('[data-vfx-stage]').getAttribute('data-environment'), environment,
+          'VFX listing did not initialize its own viewport controls: ' + assetId);
+      }
+      const sharedRelated = page.locator('.ga-vfx-related-wrap .ga-related-section');
+      await sharedRelated.scrollIntoViewIfNeeded();
+      assert(await sharedRelated.isVisible(), 'Shared related-assets section is missing from ' + assetId);
+      const relatedCards = sharedRelated.locator('.ga-related-card[data-open-asset]');
+      assert.equal(await relatedCards.count(), 3, 'Expected three related VFX cards for ' + assetId);
+      for (let i = 0; i < await relatedCards.count(); i++) {
+        const relatedId = await relatedCards.nth(i).getAttribute('data-open-asset');
+        assert(relatedId.startsWith('vfx-') && relatedId !== assetId,
+          'Related VFX list contains a wrong category or the current asset: ' + relatedId);
+      }
+      await page.locator('.ga-vfx-close').click();
+      await page.locator('.ga-vfx-detail-page').waitFor({ state: 'detached' });
+    }
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#assetGrid [data-open-asset="vfx-nebula-portal"]').click();
