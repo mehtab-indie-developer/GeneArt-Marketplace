@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "description": "One shared GTV creator registry. Every creator profile is stored under its unique G-Code.",
+  "profiles": {
+  }
+}
