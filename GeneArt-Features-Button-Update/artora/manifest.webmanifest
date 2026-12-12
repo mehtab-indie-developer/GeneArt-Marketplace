@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "Artora — Creative Studio by GeneArt",
+  "short_name": "Artora",
+  "description": "Artora image editor, UI design and YouTube creator workspace.",
+  "lang": "en",
+  "start_url": "./welcome.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#edf4f8",
+  "theme_color": "#edf4f8",
+  "orientation": "any",
+  "categories": [
+    "graphics",
+    "design",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "../assets/features/cards/artora.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
