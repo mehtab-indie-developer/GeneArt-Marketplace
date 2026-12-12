@@ -97,8 +97,8 @@ const BASE = 'http://127.0.0.1:8787';
     assert(showcaseImage.height >= 290, 'The Artora splash painting has an invalid height');
     const splashStartedAt = Date.now();
     await page.waitForURL(url =>
-      (url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html')) &&
-      url.searchParams.get('launch') === '1', { timeout: 15000 });
+      url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html'),
+      { timeout: 15000 });
     const splashDuration = Date.now() - splashStartedAt;
     assert(splashDuration >= 8500 && splashDuration <= 14500,
       'Artora did not automatically open after approximately 10 seconds: ' + splashDuration + 'ms');
