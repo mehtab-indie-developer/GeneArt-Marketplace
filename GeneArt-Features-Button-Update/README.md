@@ -120,3 +120,12 @@ The repository keeps the deployable website inside `GeneArt-Features-Button-Upda
 - Image selection is local to the browser. After the details file is prepared, creators still need to upload the original image files and app package to the linked GeneArt upload destination.
 - Feature detail pages show verified feature lists for Artora, ConvertHub and VibeEdit. Apps without a connected working preview are labelled as in development.
 - VibeEdit includes a standalone source ZIP download. The ZIP is source code, not a native Windows installer.
+
+
+## GTV — GeneArt Video Theatre
+
+- GTV is a golden-and-white video discovery demo. Creators submit public YouTube links; they do not upload video files to GeneArt.
+- The front end recognises YouTube watch, youtu.be, Shorts and embed URLs, builds a YouTube thumbnail preview, and plays selected videos through YouTube's privacy-enhanced embedded player.
+- New demo submissions are marked pending review and saved in the current browser's local storage. They do not appear in the discovery feed automatically.
+- The page includes real YouTube demonstration entries, search, category filters, a video player dialog, and a local submission-history panel.
+- **Production work still required:** shared database/API, authenticated creator identities, server-side moderation tools, persistent cross-device submission records, and an approval pipeline before creator submissions can be published publicly.
