@@ -7,7 +7,7 @@
 <meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
 <title>Artora Studio — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-artora-logo-01" type="image/svg+xml">
-<link rel="stylesheet" href="artora.css?v=20261212-icon-contrast-01">
+<link rel="stylesheet" href="artora.css?v=20261212-diagnostic-02">
 </head>
 <body>
 <div class="app-shell">
@@ -343,6 +343,15 @@
           <div class="background-progress-copy">
             <strong id="backgroundProgressTitle">Preparing AI remover…</strong>
             <small id="backgroundProgressText">The AI model will download on first use and be cached by your browser.</small>
+            <section class="bg-failure-guide" id="bgFailureGuide" hidden aria-live="polite">
+              <div class="bg-failure-kicker">WHY IT STOPPED</div>
+              <strong id="bgFailureReason">Artora could not complete this image.</strong>
+              <p id="bgFailureNextStep">Check the connection and try again.</p>
+              <details class="bg-failure-technical" id="bgFailureTechnicalDetails" hidden>
+                <summary>Show technical details</summary>
+                <code id="bgFailureTechnical"></code>
+              </details>
+            </section>
             <div class="bg-progress-track"><i></i></div>
             <button class="text-button" id="retryFailedBackground" type="button" hidden>Try again</button>
             <div class="bg-fallback-actions" id="bgFallbackActions" hidden>
@@ -480,7 +489,18 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261212-viewport-bgfix-03"></script>
-<script type="module" src="artora-ai.js?v=20261212-viewport-bgfix-03"></script>
+<script src="artora.js?v=20261212-diagnostic-02"></script>
+<script>
+(function () {
+  var aiModule = document.getElementById('artoraAiModule');
+  if (!aiModule) return;
+  aiModule.addEventListener('error', function () {
+    var message = 'Artora could not load the AI module file (artora-ai.js) from this site. Check that the file is reachable, then reload the editor. Technical detail: the browser reported a module-script loading error.';
+    window.ArtoraAIError = message;
+    window.dispatchEvent(new CustomEvent('artora-ai-error', { detail: { message: message } }));
+  }, { once: true });
+})();
+</script>
+<script id="artoraAiModule" type="module" src="artora-ai.js?v=20261212-diagnostic-02"></script>
 </body>
 </html>
