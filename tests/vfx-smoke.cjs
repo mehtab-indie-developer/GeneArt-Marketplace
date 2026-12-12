@@ -72,15 +72,19 @@ const BASE = 'http://127.0.0.1:8788';
     await page.locator('[data-vfx-action="burst"]').click();
     await page.locator('[data-vfx-action="restart"]').click();
 
-    const relatedSection = page.locator('.ga-vfx-related-wrap');
-    await relatedSection.scrollIntoViewIfNeeded();
-    assert(await relatedSection.isVisible(), 'The related VFX section is not visible below the main detail panel.');
-    assert.equal(await relatedSection.locator('h2').innerText(), 'Related VFX', 'The VFX-only reference gallery heading is missing.');
-    const related = relatedSection.locator('.ga-vfx-related-card[data-open-asset]');
-    assert.equal(await related.count(), 3, 'The VFX detail must show three related effects.');
+    const relatedWrap = page.locator('.ga-vfx-related-wrap');
+    await relatedWrap.scrollIntoViewIfNeeded();
+    assert(await relatedWrap.isVisible(), 'The related-assets section is not visible below the VFX detail.');
+    const relatedSection = relatedWrap.locator('.ga-related-section');
+    assert(await relatedSection.isVisible(), 'The shared marketplace related-assets component is missing.');
+    assert.equal(await relatedSection.locator('h3').innerText(), 'Similar VFX References',
+      'The standard related VFX heading is missing.');
+    const related = relatedSection.locator('.ga-related-card[data-open-asset]');
+    assert.equal(await related.count(), 3, 'The VFX detail must show the other three VFX assets.');
     for (let i = 0; i < await related.count(); i++) {
       const id = await related.nth(i).getAttribute('data-open-asset');
-      assert(id && id.startsWith('vfx-'), 'Non-VFX content appeared in related effects: ' + id);
+      assert(id && id.startsWith('vfx-') && id !== 'vfx-particles',
+        'Related list contains a wrong category or the current VFX asset: ' + id);
     }
 
     await page.locator('[data-vfx-copy-creator]').click();
