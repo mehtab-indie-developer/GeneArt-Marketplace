@@ -50,6 +50,34 @@ function buildUI(root,id,c){
  if($('#textInput'))$('#textInput').addEventListener('input',()=>refreshButton(id));
  $('#clearResults').addEventListener('click',()=>{$('#resultsList').innerHTML='';$('#resultsPanel').hidden=true;message('Results cleared. Original files were not changed.');});
  updateHint(id);if($('#resizeControls'))$('#resizeControls').hidden=true;
+ if(id==='image')loadArtworkSourceFromQuery(input,id);
+}
+async function loadArtworkSourceFromQuery(input,id){
+ const params=new URLSearchParams(window.location.search);
+ const source=params.get('source');
+ if(!source)return;
+ try{
+  const url=new URL(source,window.location.href);
+  if(url.origin!==window.location.origin)throw new Error('Only GeneArt-hosted artwork can be loaded automatically. Choose a local file instead.');
+  const response=await fetch(url.href,{credentials:'same-origin'});
+  if(!response.ok)throw new Error('GeneArt could not load this artwork file. You can still choose it from your device.');
+  const blob=await response.blob();
+  const fallbackName=decodeURIComponent(url.pathname.split('/').pop()||'geneart-artwork.svg');
+  const requestedName=params.get('filename')||fallbackName;
+  const safeName=requestedName.replace(/[\\/:*?"<>|]+/g,'_').slice(0,120)||'geneart-artwork.svg';
+  const extension=safeName.split('.').pop().toLowerCase();
+  const type=blob.type||({svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'}[extension]||'application/octet-stream');
+  const file=new File([blob],safeName,{type});
+  const transfer=new DataTransfer();
+  transfer.items.add(file);
+  input.files=transfer.files;
+  if($('#actionSelect'))$('#actionSelect').value='raster';
+  updateFiles(id);
+  message('Artwork loaded from GeneArt. Choose an output format and click CONVERT NOW.','success');
+ }catch(error){
+  console.error('ConvertHub could not pre-load GeneArt artwork:',error);
+  message(error.message||'Could not load the selected artwork. Choose a file from your device instead.','warning');
+ }
 }
 function files(){return Array.from($('#fileInput').files||[]);}
 function refreshButton(id){const textMode=id==='2d-to-3d'&&$('#actionSelect')?.value==='text-stl'&&$('#textInput')?.value.trim();$('#convertButton').disabled=!files().length&&!textMode;}
