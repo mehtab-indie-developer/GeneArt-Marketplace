@@ -10,12 +10,11 @@
 <meta name="apple-mobile-web-app-title" content="VibeEdit">
 <title>VibeEdit Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="image" href="vibeedit-intro-studio.webp" fetchpriority="high">
-<link rel="stylesheet" href="vibeedit.css?v=26">
-<script src="vibeedit.js?v=30" defer></script>
+<link rel="preload" as="image" href="vibeedit-loader-art.svg" fetchpriority="high">
+<link rel="stylesheet" href="vibeedit.css?v=27">
+<script src="vibeedit.js?v=31" defer></script>
 </head>
 <body>
-<section class="reference-splash" id="referenceSplash" aria-label="VibeEdit studio preview"><button type="button" id="launchFromSplash" aria-label="Open VibeEdit intro"><img src="vibeedit-reference-splash.webp" alt="VibeEdit video editing workspace preview"><span>OPEN VIBEEDIT <b>↗</b></span></button><p>CLICK TO ENTER YOUR CREATOR STUDIO</p></section>
 <div class="app-shell" id="editorApp" hidden>
 <header class="topbar">
  <a class="brand" href="../index.html" aria-label="Back to GeneArt"><span class="brand-wordmark">VibeEdit</span><span class="brand-byline">BY GENEART</span></a>
@@ -280,7 +279,7 @@
  </div>
 </section>
 
-<section class="start-screen" id="startScreen" hidden>
+<section class="start-screen" id="startScreen">
  <div class="intro-orb intro-orb-a" aria-hidden="true"></div><div class="intro-orb intro-orb-b" aria-hidden="true"></div>
  <header class="intro-nav">
   <a class="brand intro-brand" href="../index.html" aria-label="Back to GeneArt"><span class="brand-wordmark">VibeEdit</span><span class="brand-byline">BY GENEART</span></a>
@@ -310,22 +309,13 @@
    </div>
    <div class="intro-capabilities"><div><b>04</b><span>EDITING TRACKS</span></div><i></i><div><b>09</b><span>VISUAL LOOKS</span></div><i></i><div><b>LOCAL</b><span>YOUR MEDIA STAYS HERE</span></div></div>
   </div>
-  <div class="intro-visual-column">
-   <div class="intro-visual-label"><span><i></i> THE CREATIVE CANVAS</span><span>GENEART / VIBEEDIT</span></div>
-   <div class="intro-art-panel" role="img" aria-label="Cinematic video editing studio with multi-track timeline and creator workspace">
-    <div class="intro-art-scanline"></div>
-    <div class="intro-glass-chip intro-glass-chip-top"><span class="intro-chip-pulse"></span><span><b>STUDIO PREVIEW</b><small>YOUR NEXT CUT STARTS HERE</small></span></div>
-    <div class="intro-floating-timeline"><span class="intro-floating-heading">MULTI-TRACK TIMELINE <i>● LIVE</i></span><div class="intro-track-row"><b>V1</b><span><i></i><i></i><i></i></span></div><div class="intro-track-row"><b>T</b><span><i></i><i></i></span></div><div class="intro-track-row"><b>A1</b><span><i></i></span></div></div>
-    <div class="intro-glass-chip intro-glass-chip-bottom"><span class="intro-spark">✦</span><span><b>EDIT · GRADE · CREATE</b><small>MAKE IT MOVE</small></span></div>
-    <div class="intro-art-corner">01 <span>/</span> 04 — FRAME</div>
-   </div>
-   <div class="intro-art-reflection" aria-hidden="true"></div>
-   <div class="intro-visual-foot"><span>CRAFT YOUR STORY</span><span>PRECISION IN EVERY FRAME <b>↗</b></span></div>
-  </div>
+
  </main>
  <footer class="intro-footer"><span class="intro-footer-note"><i></i> OFFLINE-READY AFTER FIRST LOAD</span><div class="intro-platforms"><span>YOUTUBE</span><span>REELS</span><span>SHORTS</span><span>TIKTOK</span></div><span class="intro-footer-brand">A GENEART CREATOR TOOL <b>✦</b></span></footer>
  
 </section>
+
+<section class="editor-loading-screen" id="editorLoadingScreen" hidden aria-label="VibeEdit loading screen"><img src="./vibeedit-loader-art.svg" alt="Cinematic abstract VibeEdit artwork"></section>
 
 <input id="startMediaInput" class="sr-only-file-input" type="file" accept="video/*,audio/*,image/*" multiple aria-label="Choose video, image or audio files">
 
@@ -337,21 +327,6 @@
 <div id="hiddenMedia" hidden></div>
 <script>
 (function(){
- document.addEventListener('click',function(event){
-  const launch=event.target.closest('#launchFromSplash');
-  if(launch){
-   const splash=document.getElementById('referenceSplash'),intro=document.getElementById('startScreen');
-   if(splash)splash.hidden=true;
-   if(intro)intro.hidden=false;
-   return;
-  }
-  const button=event.target.closest('#startImportButton');
-  if(!button)return;
-  const intro=document.getElementById('startScreen'),editor=document.getElementById('editorApp');
-  if(intro)intro.hidden=true;
-  if(editor)editor.hidden=false;
-  document.body.classList.add('vibeedit-editor-open');
- });
  function report(message){
   const status=document.getElementById('statusMessage');
   if(status)status.textContent=String(message||'EDITOR ERROR').slice(0,120);
@@ -363,6 +338,6 @@
   report('EDITOR TASK ERROR · '+(event.reason&&event.reason.message||event.reason||'CHECK CONSOLE'));
  });
 })();
-</script>
+</script>>
 </body>
 </html>
