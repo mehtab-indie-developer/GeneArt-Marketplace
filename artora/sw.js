@@ -1,0 +1,57 @@
+'use strict';
+const CACHE_NAME='artora-offline-shell-v1';
+const APP_SHELL=[
+ './welcome.html','./welcome.css','./index.html','./artora.css','./artora.js',
+ './artora-ai.js','./manifest.webmanifest','./assets/artora-showcase.webp',
+ '../assets/features/cards/artora.svg',
+ './templates/artora-tools-showcase.svg','./templates/channel-banner.svg',
+ './templates/poster-a4.svg','./templates/product-ad.svg','./templates/social-post.svg',
+ './templates/story-vertical.svg','./templates/ui-dashboard.svg','./templates/ui-ecommerce.svg',
+ './templates/ui-login.svg','./templates/ui-mobile-app.svg','./templates/youtube-gaming.svg',
+ './templates/youtube-reaction.svg','./templates/youtube-tech-review.svg',
+ './templates/youtube-thumbnail.svg','./templates/youtube-tutorial.svg','./templates/youtube-vlog.svg'
+];
+self.addEventListener('install',event=>{
+ event.waitUntil((async function(){
+  const cache=await caches.open(CACHE_NAME);
+  await cache.addAll(APP_SHELL.map(path=>new Request(new URL(path,self.registration.scope).href,{cache:'reload'})));
+  await self.skipWaiting();
+ })());
+});
+self.addEventListener('activate',event=>{
+ event.waitUntil((async function(){
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(key=>key.startsWith('artora-offline-shell-')&&key!==CACHE_NAME).map(key=>caches.delete(key)));
+  await self.clients.claim();
+ })());
+});
+self.addEventListener('fetch',event=>{
+ const request=event.request;
+ if(request.method!=='GET')return;
+ const url=new URL(request.url);
+ if(url.origin!==self.location.origin)return;
+ const scopePath=new URL(self.registration.scope).pathname;
+ const logoPath=new URL('../assets/features/cards/artora.svg',self.registration.scope).pathname;
+ if(!url.pathname.startsWith(scopePath)&&url.pathname!==logoPath)return;
+ event.respondWith((async function(){
+  const cache=await caches.open(CACHE_NAME);
+  const cached=await cache.match(request,{ignoreSearch:true});
+  if(cached)return cached;
+  try{
+   const response=await fetch(request);
+   if(response&&response.ok)await cache.put(request,response.clone());
+   return response;
+  }catch(error){
+   if(request.mode==='navigate'){
+    const fallback=url.pathname.endsWith('/welcome.html')
+     ?new URL('./welcome.html',self.registration.scope).href
+     :new URL('./index.html',self.registration.scope).href;
+    const shell=await cache.match(fallback);
+    if(shell)return shell;
+   }
+   return new Response('This Artora file is not cached yet. Open Artora once while connected so it can be saved for offline use.',{
+    status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}
+   });
+  }
+ })());
+});
