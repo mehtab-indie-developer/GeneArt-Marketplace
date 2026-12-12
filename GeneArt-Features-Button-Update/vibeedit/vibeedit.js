@@ -193,6 +193,123 @@ async function replaceSelectedMedia(files){
  else if(type==='video'){c.fit='cover';c.inPoint=0;c.duration=Math.min(c.duration||asset.duration,asset.duration||c.duration);}
  updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();toast('Media replaced without moving the timeline clip.');
 }
+
+function renderStickerLibrary(category=state.stickerCategory||'YouTube'){
+ state.stickerCategory=STICKER_CATALOG[category]?category:'YouTube';
+ const host=$('#toolShelf'),items=STICKER_CATALOG[state.stickerCategory]||[];
+ const total=Object.values(STICKER_CATALOG).reduce((sum,list)=>sum+list.length,0);
+ const categories=Object.keys(STICKER_CATALOG).map(name=>'<button type="button" class="sticker-category-button '+(name===state.stickerCategory?'active':'')+'" data-sticker-category="'+name+'">'+name+'</button>').join('');
+ const cards=items.map(item=>'<button type="button" class="sticker-library-card" data-sticker="'+txt(item)+'" title="Add '+txt(item)+' to the timeline"><span>'+txt(item)+'</span><small>FREE</small></button>').join('');
+ host.innerHTML='<div class="tool-shelf-head"><span class="eyebrow">VIBEEDIT CREATOR STICKERS · ALL FREE</span><strong>Creator sticker library</strong><small>'+total+' free stickers for YouTube, creators, gaming, social posts, emojis and shapes.</small></div>'+
+ '<div class="sticker-library-toolbar"><span class="sticker-total">'+total+' FREE STICKERS</span><button type="button" class="button button-primary" data-import-stickers>＋ Import my stickers</button></div>'+
+ '<input id="stickerInput" type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" multiple hidden>'+
+ '<nav class="sticker-category-tabs">'+categories+'</nav><div class="sticker-library-grid">'+cards+'</div>'+
+ '<div class="tool-shelf-tip">Creator word stickers become animated, editable text clips. Imported transparent PNG, WebP, JPEG and SVG stickers become image overlays.</div>';
+}
+function addStickerClip(sticker='★'){
+ const value=String(sticker||'★'),word=/[A-Za-z0-9]/.test(value);
+ addTextClip(value,{
+  fontSize:word?(value.length>13?42:value.length>8?54:74):132,
+  fontFamily:word?'Impact':'Arial',textColor:word?'#ffffff':'#ffe07a',
+  subtitle:'',textEffect:'glow',animation:'bounce',animationDuration:.72,
+  animationEasing:'ease-out',outline:true,strokeColor:'#24113f',
+  strokeWidth:word?3:2,shadowColor:'#1a082e',shadowBlur:16,shadowOffset:4,
+  textBackground:word?'#632dba':'#080d14',backgroundOpacity:word?78:0,
+  bold:true,letterSpacing:word?1:0
+ });
+ toast('Sticker added to the Text track. Adjust size, colour, position and animation in Properties.');
+}
+async function importStickerFiles(files){
+ const chosen=Array.from(files||[]).filter(file=>/^image\/(png|webp|jpeg|svg\+xml)$/.test(file.type));
+ if(!chosen.length){toast('Choose transparent PNG, WebP, JPEG or SVG sticker images.');return;}
+ let added=0;
+ for(const file of chosen){
+  const asset={id:uid(),name:file.name,type:'image',size:file.size,duration:5,blob:file,url:URL.createObjectURL(file),el:null};
+  makeElement(asset);if(asset.metadata)await asset.metadata;
+  if(!asset.el?.complete){URL.revokeObjectURL(asset.url);toast('Could not load '+file.name);continue;}
+  try{if(state.db)await dbPut('assets',{id:asset.id,name:asset.name,type:'image',size:asset.size,duration:5,blob:file,updatedAt:Date.now()});}
+  catch(error){console.warn('Sticker storage unavailable',error);}
+  appendAsset(asset,false);
+  const clip=clipDefault(asset,'overlay',state.playhead);clip.duration=5;clip.fit='contain';clip.scale=1;clip.opacity=1;
+  state.clips.push(clip);state.selectedId=clip.id;added++;
+ }
+ updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();
+ toast(added+' imported sticker'+(added===1?'':'s')+' added to the overlay track.');
+}
+function addParticleEffect(key='sparkles'){
+ const preset=PARTICLE_PRESETS.find(item=>item.key===key)||PARTICLE_PRESETS[0];
+ const clip={
+  id:uid(),assetId:null,track:'particle',start:state.playhead,duration:5,
+  particlePreset:preset.key,particleCount:58,particleSpeed:1,particleSize:1,
+  particleSpread:1,particleOpacity:.88,particleColor:preset.color,
+  particleDirection:'down',particleBlend:'screen',particleSeed:Math.floor(Math.random()*1000000),
+  particleWind:0,particleGlow:55
+ };
+ state.clips.push(clip);state.selectedId=clip.id;updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();
+ toast(preset.name+' added as an editable Particle FX layer.');
+}
+function drawParticleClip(clip,t){
+ const preset=PARTICLE_PRESETS.find(item=>item.key===clip.particlePreset)||PARTICLE_PRESETS[0];
+ const W=canvas.width,H=canvas.height,local=Math.max(0,t-clip.start);
+ const count=clamp(clip.particleCount??58,4,220),speed=clamp(clip.particleSpeed??1,.05,4);
+ const size=clamp(clip.particleSize??1,.2,4),spread=clamp(clip.particleSpread??1,.1,2);
+ const opacity=clamp(clip.particleOpacity??.88,0,1),seed=Number(clip.particleSeed)||17;
+ const color=clip.particleColor||preset.color;
+ ctx.save();ctx.globalCompositeOperation=clip.particleBlend||'screen';
+ ctx.shadowColor=color;ctx.shadowBlur=clamp(clip.particleGlow??55,0,100)*.16;
+ for(let i=0;i<count;i++){
+  const a=Math.abs(Math.sin((i+1)*127.1+seed)*43758.5453)%1;
+  const b=Math.abs(Math.sin((i+1)*269.5+seed*2)*24634.6345)%1;
+  const c=Math.abs(Math.sin((i+1)*53.7+seed*3)*17431.77)%1;
+  const phase=(local*speed*(.13+a*.11)+b)%1;
+  const wind=(Number(clip.particleWind)||0)*W*.01;
+  let x=(a*W+Math.sin(local*(.45+c)*speed+b*6.28)*W*.055*spread+wind*phase)%W;
+  if(x<0)x+=W;
+  let y;
+  if(clip.particleDirection==='up')y=H*(1-phase);
+  else if(clip.particleDirection==='left'){y=b*H;x=W*(1-phase);}
+  else if(clip.particleDirection==='right'){y=b*H;x=W*phase;}
+  else y=H*phase;
+  const pulse=.35+.65*Math.sin(Math.PI*phase),r=(1.1+a*3.4)*size*(W/960);
+  ctx.globalAlpha=opacity*pulse*(preset.shape==='smoke'?.28:1);
+  ctx.fillStyle=color;ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,r*.65);
+  if(['confetti','pixel','coin'].includes(preset.shape)){
+   ctx.save();ctx.translate(x,y);ctx.rotate((a+b+local*.8)*Math.PI);
+   ctx.fillRect(-r,-r*.6,r*2,r*1.2);ctx.restore();
+  }else if(['star','burst','bolt'].includes(preset.shape)){
+   ctx.save();ctx.translate(x,y);ctx.rotate(local*(.4+c)+a*6);
+   const arms=preset.shape==='bolt'?4:5,outer=r*(preset.shape==='burst'?2.4:1.7),inner=r*.48;
+   ctx.beginPath();
+   for(let k=0;k<arms*2;k++){const radius=k%2?inner:outer,angle=k*Math.PI/arms,px=Math.cos(angle)*radius,py=Math.sin(angle)*radius;if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+   ctx.closePath();ctx.fill();ctx.restore();
+  }else if(preset.shape==='heart'||preset.shape==='note'){
+   ctx.font=Math.max(9,r*4)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(preset.shape==='heart'?'♥':'♪',x,y);
+  }else if(preset.shape==='rain'){
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-r*.5,y+r*5);ctx.stroke();
+  }else if(preset.shape==='ribbon'){
+   ctx.beginPath();ctx.moveTo(x-r*5,y);ctx.quadraticCurveTo(x,y-r*3,x+r*5,y+r*2);ctx.stroke();
+  }else{
+   ctx.beginPath();ctx.arc(x,y,r*(preset.shape==='smoke'?2.4:1),0,Math.PI*2);
+   if(preset.shape==='bubble')ctx.stroke();else ctx.fill();
+  }
+ }
+ ctx.restore();
+}
+function easeProgress(value,easing='ease-out'){
+ const progress=clamp(value,0,1);
+ if(easing==='linear')return progress;
+ if(easing==='ease-in')return progress*progress;
+ if(easing==='ease-in-out')return progress<.5?2*progress*progress:1-Math.pow(-2*progress+2,2)/2;
+ if(easing==='ease-back'){const c=1.70158;return 1+(c+1)*Math.pow(progress-1,3)+c*Math.pow(progress-1,2);}
+ return 1-Math.pow(1-progress,3);
+}
+function openTransitionPicker(incomingId){
+ const incoming=state.clips.find(item=>item.id===incomingId);if(!incoming)return;
+ state.transitionTargetId=incomingId;state.selectedId=incomingId;state.playhead=Math.max(0,incoming.start);
+ setToolTab('transitions');renderInspector();updateTimeline();drawFrame(state.playhead);
+ toast('Choose the animation to insert between these two clips.');
+}
+
 function addTextClip(text='YOUR TITLE',options={}){
  const clip={...clipDefault({id:'text',type:'image',duration:5},'text',state.playhead),assetId:null,text,duration:5,fontSize:72,textColor:'#ffffff',textPosition:'center',...options,start:state.playhead};
  state.clips.push(clip);state.selectedId=clip.id;updateTimeline();renderInspector();scheduleSave();drawFrame(state.playhead);
