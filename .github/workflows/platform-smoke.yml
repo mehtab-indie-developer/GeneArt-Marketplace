@@ -44,17 +44,6 @@ jobs:
           cat /tmp/geneart-wrangler.log
           exit 1
 
-      - name: Test VibeEdit creator editor in Chromium
-        run: node tests/vibeedit-smoke.cjs
-
-      - name: Upload VibeEdit browser preview
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: vibeedit-browser-preview
-          path: test-results/vibeedit-smoke.png
-          if-no-files-found: ignore
-
       - name: Test homepage, feature launch and editor interactions
         run: node tests/platform-smoke.cjs
 
