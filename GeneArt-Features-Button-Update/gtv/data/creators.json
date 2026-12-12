@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
-  "description": "GTV creator registry schema. Profiles are keyed by unique G-Code. Each creator record stores account details, avatar ID, up to four social profile links, and all submitted videos in that creator's videos array. Each video may include title, YouTube URL, thumbnail URL, upload date, and review status.",
+  "schemaVersion": 4,
+  "description": "GTV creator registry schema. Profiles are keyed by unique G-Code. Each creator record stores account details, avatar ID, up to four social profile links, and all submitted videos in that creator's videos array. Each video may include title, YouTube URL, thumbnail URL, upload date, and review status. New G-Codes are generated independently for each registration using 32 cryptographically random symbols (160 bits), formatted in eight groups; the database must enforce a unique constraint on the G-Code field to guarantee global uniqueness.",
   "profiles": {}
 }
