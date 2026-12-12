@@ -56,15 +56,18 @@ function switchProfile(){
  requestAnimationFrame(()=>$('#gtvLookupCode').focus());
 }
 function newCode(profiles){
+ // 32 independently random symbols from a 32-character alphabet = 160 bits.
+ // Each registration generates a fresh value; the creator's details are never
+ // used to derive or increment the code.
  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
  if(!window.crypto||typeof window.crypto.getRandomValues!=='function'){
   throw new Error('Secure G-Code generation needs a secure HTTPS connection. Open GTV over HTTPS and try again.');
  }
- for(let run=0;run<50;run++){
-  const bytes=new Uint8Array(24);
+ for(let attempt=0;attempt<100;attempt++){
+  const bytes=new Uint8Array(32);
   window.crypto.getRandomValues(bytes);
   let raw='';
-  for(const byte of bytes)raw+=alphabet[byte&31];
+  for(let i=0;i<bytes.length;i++)raw+=alphabet[bytes[i]&31];
   let code='GTV';
   for(let i=0;i<raw.length;i+=4)code+='-'+raw.slice(i,i+4);
   if(!Object.prototype.hasOwnProperty.call(profiles,code))return code;
