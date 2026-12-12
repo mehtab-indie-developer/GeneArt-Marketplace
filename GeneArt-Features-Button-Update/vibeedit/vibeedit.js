@@ -480,7 +480,7 @@ function renderToolShelf(tab=state.toolTab){
   const cards=Array.from({length:69},(_,i)=>{const n=i+1,h=(n*37)%360;return '<button type="button" class="filter-preset-card" data-filter-preset="'+n+'" title="Apply filter FT'+String(n).padStart(2,'0')+'"><i style="--filter-hue:'+h+'deg"></i><b>FT'+String(n).padStart(2,'0')+'</b></button>';}).join('');
   host.insertAdjacentHTML('beforeend','<div class="filter-browser"><div class="section-title"><strong>Filter library</strong><span>69 PRESETS</span></div><div class="filter-preset-grid">'+cards+'</div></div>');
   const particleCards=PARTICLE_PRESETS.map(item=>'<button type="button" class="particle-preset-card" data-particle-preset="'+item.key+'"><i style="--particle-color:'+item.color+'">✦</i><b>'+item.name+'</b><small>FREE PARTICLE FX</small></button>').join('');
-  host.insertAdjacentHTML('beforeend','<div class="particle-library"><div class="section-title"><strong>Particle system</strong><span>20 FREE FX</span></div><p>Add particles as an editable FX timeline layer. Adjust count, speed, size, colour and blend in Properties.</p><div class="particle-preset-grid">'+particleCards+'</div></div>');
+  host.insertAdjacentHTML('beforeend','<div class="particle-library"><div class="section-title"><strong>Particle system</strong><span>'+PARTICLE_PRESETS.length+' FREE FX</span></div><p>Add particles as an editable FX timeline layer. Adjust count, speed, size, colour and blend in Properties.</p><div class="particle-preset-grid">'+particleCards+'</div></div>');
  }
  if(tab==='text')host.insertAdjacentHTML('beforeend','<div class="tool-shelf-tip">Advanced typography controls are available in Properties after selecting a title.</div>');
 }
