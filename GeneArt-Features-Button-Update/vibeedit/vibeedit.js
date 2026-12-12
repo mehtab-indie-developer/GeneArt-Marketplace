@@ -468,7 +468,7 @@ function drawTextClip(c,t=state.playhead){
  if(Number(c.fadeIn)>0)opacity*=clamp(local/Number(c.fadeIn),0,1);
  if(Number(c.fadeOut)>0)opacity*=clamp((c.duration-local)/Number(c.fadeOut),0,1);
  let title=String(c.text||'').slice(0,150);if(animation==='typewriter')title=title.slice(0,Math.ceil(title.length*progress));
- const sub=String(c.subtitle||'').slice(0,180),size=clamp(c.fontSize||64,12,220)*W/960,family=c.fontFamily||'Arial';
+ const sub=String(c.subtitle||'').slice(0,180),size=clamp(c.fontSize||64,8,260)*W/960,family=c.fontFamily||'Arial';
  const weight=c.bold===false?'500':'800',italic=c.italic?'italic ':'',align=c.textAlign||'center';
  const x=W*(Number.isFinite(Number(c.textX))?Number(c.textX):50)/100,y=H*(Number.isFinite(Number(c.textY))?Number(c.textY):50)/100;
  ctx.save();ctx.globalAlpha=opacity;ctx.translate(x+animX,y+animY);ctx.rotate(animRotation);ctx.transform(1,0,(Number(c.perspective)||0)/160,1,0,0);ctx.scale(animScale,animScale);
@@ -485,7 +485,7 @@ function drawTextClip(c,t=state.playhead){
  let fill=c.textColor||'#fff';
  if(c.texture==='gradient'||c.texture==='metallic'){const g=ctx.createLinearGradient(0,-size/2,0,size/2);g.addColorStop(0,fill);g.addColorStop(.48,c.texture==='metallic'?'#c9d3df':'#8edbd2');g.addColorStop(1,c.texture==='metallic'?'#566274':fill);fill=g;}
  ctx.fillStyle=fill;drawStyledGlyphs(title,left,0,spacing,Number(c.bend)||0,false);
- if(c.underline){ctx.shadowBlur=0;ctx.strokeStyle=c.underlineColor||c.textColor||'#fff';ctx.lineWidth=Math.max(2,size*.035);ctx.beginPath();ctx.moveTo(left,size*.48);ctx.lineTo(textWidth/2,size*.48);ctx.stroke();}
+ if(c.underline){ctx.shadowBlur=0;ctx.strokeStyle=c.underlineColor||c.textColor||'#fff';ctx.lineWidth=Math.max(2,size*.035);ctx.beginPath();ctx.moveTo(left,size*.48);ctx.lineTo(left+textWidth,size*.48);ctx.stroke();}
  if(sub){ctx.shadowBlur=clamp(c.shadowBlur??8,0,80)*.5;ctx.font=(c.italic?'italic ':'')+'600 '+Math.max(12,size*.25)+'px "'+family+'"';ctx.textAlign=c.textAlign==='left'?'left':c.textAlign==='right'?'right':'center';ctx.fillStyle=c.subtitleColor||'#e2e2e2';ctx.fillText(sub,c.textAlign==='left'?0:c.textAlign==='right'?0:0,size*.78,W*.88);}
  ctx.restore();
 }
@@ -648,6 +648,7 @@ async function createProjectFromRecord(rec){
  $('#mediaCount').textContent=String(state.assets.length).padStart(2,'0');if(!state.assets.length)$('#mediaList').innerHTML='<div class="empty-media"><span>▧</span><strong>No media found</strong><small>Import the original media again if it is missing.</small></div>';
  $('#projectName').value=state.projectName;$('#aspectRatio').value=state.ratio;$('#frameRate').value=String(state.fps);updateBackgroundUI();refreshBackgroundOptions();setCanvasSize();updateTimeline();renderInspector();drawFrame(0);
  state.restoring=false;setToolTab('media');resetHistory();$('#startScreen').hidden=true;$('#editorApp').hidden=false;showStatus('PROJECT OPENED · LOCAL FILES');
+ requestAnimationFrame(()=>{setCanvasSize(Number($('#previewQuality')?.value)||540);updateTimeline();drawFrame(state.playhead||0);});
 }
 function applyTemplate(key){
  const p=PRESETS[key];if(!p)return;
@@ -667,6 +668,7 @@ function applyTemplate(key){
  $('#startScreen').hidden=true;$('#editorApp').hidden=false;$('#templateModal').hidden=true;
  $('#previewMessage').textContent='TEMPLATE READY · REPLACE THE COLOUR BED WITH YOUR FOOTAGE';
  showStatus('TEMPLATE LOADED · '+p.name.toUpperCase());setToolTab('media');resetHistory();scheduleSave();
+ requestAnimationFrame(()=>{setCanvasSize(Number($('#previewQuality')?.value)||540);updateTimeline();drawFrame(state.playhead||0);});
  toast(p.name+' template loaded. Add your footage to the timeline to replace the starter colour bed.');
 }
 function clipDefaultText(text,subtitle){return{id:uid(),assetId:null,track:'text',start:0,duration:8,inPoint:0,volume:1,muted:false,speed:1,opacity:1,text,subtitle,fontSize:70,fontFamily:'Arial',textColor:'#ffffff',subtitleColor:'#e0e5e5',outline:true,bold:true,italic:false,textAlign:'center',textX:50,textY:50,textEffect:'shadow',textPosition:'center',fadeIn:.4,fadeOut:.4};}
