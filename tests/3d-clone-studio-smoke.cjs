@@ -264,20 +264,22 @@ const GLTF_BIN = (() => {
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasReference === true && window.__GENEART_STUDIO_TEST__?.hasClone === false, null, { timeout: 15000 });
     assert.equal(await page.locator('#exportBtn').isEnabled(), false, 'Re-import did not clear the previous generated variation');
 
-    // A .gltf with a missing scene.bin should show a useful message and preserve the loaded reference.
+    // Selecting a .gltf without its scene.bin now offers an on-page recovery action.
     const gltfText = Buffer.from(JSON.stringify(GLTF_TRIANGLE));
     await page.locator('#modelFile').setInputFiles({ name: 'linked-scene.gltf', mimeType: 'model/gltf+json', buffer: gltfText });
-    await page.waitForFunction(() => document.querySelector('#toast')?.textContent.includes('Missing linked file "scene.bin"'), null, { timeout: 10000 });
+    await page.waitForFunction(() => document.querySelector('#gltfCompanionPrompt')?.hidden === false, null, { timeout: 10000 });
+    assert((await page.locator('#gltfCompanionMessage').innerText()).includes('scene.bin'), 'Missing scene.bin recovery message was not shown');
     assert((await page.locator('#refInfo').innerText()).includes('geneart-second-reference.obj'), 'A missing glTF companion file replaced the previous reference');
 
-    // Selecting the .gltf and its external scene.bin together must load the real geometry.
+    // Prompt for the missing scene.bin, then retry the same glTF automatically.
     assert.equal(await page.locator('#modelFile').getAttribute('multiple'), '', 'Model picker does not allow multiple companion files');
     assert.equal(await page.locator('#modelFolder').getAttribute('webkitdirectory'), '', 'Folder import picker is missing');
-    await page.locator('#modelFile').setInputFiles([
-      { name: 'linked-scene.gltf', mimeType: 'model/gltf+json', buffer: gltfText },
-      { name: 'scene.bin', mimeType: 'application/octet-stream', buffer: GLTF_BIN }
-    ]);
+    const linkedChooserPromise = page.waitForEvent('filechooser');
+    await page.locator('#selectGltfCompanions').click();
+    const linkedChooser = await linkedChooserPromise;
+    await linkedChooser.setFiles({ name: 'scene.bin', mimeType: 'application/octet-stream', buffer: GLTF_BIN });
     await page.waitForFunction(() => document.querySelector('#refInfo')?.textContent.includes('linked-scene.gltf') && window.__GENEART_STUDIO_TEST__?.topology?.vertices === 3, null, { timeout: 15000 });
+    assert.equal(await page.locator('#gltfCompanionPrompt').isHidden(), true, 'Successful glTF import did not dismiss the missing-file prompt');
     const linkedTopology = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.topology);
     assert.equal(linkedTopology.meshCount, 1, 'glTF with companion scene.bin did not create a mesh');
     assert.equal(linkedTopology.vertices, 3, 'glTF scene.bin vertex data was not read');
