@@ -192,7 +192,7 @@ function showSubscriptions(){
  renderSubscriptions();
 }
 function rememberActiveCode(code){
- try{localStorage.setItem(activeCodeKey,String(code||'').trim().toUpperCase());return true;}
+ try{localStorage.setItem(activeCodeKey,String(code||'').trim().toUpperCase());updateTopProfileAvatar();return true;}
  catch(_){return false;}
 }
 function getRememberedProfileCode(){
@@ -203,8 +203,38 @@ function getRememberedProfileCode(){
  }catch(_){}
  return '';
 }
+function updateTopProfileAvatar(){
+ const button=$('#gtvTopProfile');
+ if(!button)return;
+ const code=getRememberedProfileCode();
+ const profile=code?readProfiles()[code]:null;
+ button.replaceChildren();
+ if(profile){
+  const frame=makeAvatarFrame(profile.avatar||'avatar-01');
+  frame.classList.add('gtv-top-avatar-frame');
+  button.append(frame);
+  button.setAttribute('aria-label','Open '+String(profile.name||'your')+' profile');
+  button.title='Open '+String(profile.name||'your')+' creator profile';
+  button.classList.add('has-profile-avatar');
+ }else{
+  const svg=document.createElementNS(svgNS,'svg');
+  svg.setAttribute('class','gtv-top-person-icon');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  const head=document.createElementNS(svgNS,'circle');
+  head.setAttribute('cx','12');head.setAttribute('cy','8');head.setAttribute('r','3.5');
+  const shoulders=document.createElementNS(svgNS,'path');
+  shoulders.setAttribute('d','M4.5 20c.8-3.7 3.4-5.6 7.5-5.6s6.7 1.9 7.5 5.6');
+  svg.append(head,shoulders);
+  button.append(svg);
+  button.setAttribute('aria-label','Open my profile');
+  button.title='Open my creator profile';
+  button.classList.remove('has-profile-avatar');
+ }
+}
 function switchProfile(){
  try{localStorage.removeItem(activeCodeKey);}catch(_){}
+ updateTopProfileAvatar();
  openView('lookup');
  $('#gtvLookupCode').value='';
  $('#gtvLookupError').hidden=true;
@@ -381,6 +411,7 @@ function deleteCreatorAccount(){
  if(!writeProfiles(profiles)){notice('Could not delete this account from browser storage.');return;}
  try{if(getRememberedProfileCode()===code)localStorage.removeItem(activeCodeKey);}catch(_){}
  currentProfileCode='';activeSubmitCode='';
+ updateTopProfileAvatar();
  closeView();notice('GTV creator account and its saved video listings were deleted from this browser.');
 }
 
@@ -708,6 +739,7 @@ function setActiveMainNav(action){
 function showHomeFeed(){$('#gtvSubscriptionsView').hidden=true;$('#gtvHomeFeedView').hidden=false;feedCategory='all';feedType='all';setActiveMainNav('home');renderPublicFeed();}
 function showShortsFeed(){$('#gtvSubscriptionsView').hidden=true;$('#gtvHomeFeedView').hidden=false;feedCategory='all';feedType='short';setActiveMainNav('shorts');renderPublicFeed();}
 buildAvatarPicker();
+updateTopProfileAvatar();
 const toggle=$('#gtvMenuToggle'),layout=$('#gtvLayout');
 toggle.addEventListener('click',()=>{
  const collapsed=layout.classList.toggle('is-collapsed');
