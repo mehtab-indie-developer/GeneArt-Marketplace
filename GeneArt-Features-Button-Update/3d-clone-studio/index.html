@@ -505,7 +505,25 @@ main.workspace>#studioHome[hidden]{display:none!important;height:0!important;min
 main.workspace>.extra-page:not([hidden]){position:relative!important;top:0!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;transform:none!important;animation:none!important}
 </style>
 
-</head>
+<style id="geneartHardZeroGapFix">
+/* Remove the grid track and page-height rules that were leaving a blank band. */
+html,body{margin:0!important;padding:0!important}
+body>.shell,.shell{display:block!important;min-height:100vh!important;height:auto!important}
+.shell>.topbar{height:66px!important;min-height:66px!important}
+.shell>.studio-nav{height:auto!important;min-height:0!important;margin:0!important;padding:3px 12px!important;gap:12px!important}
+.shell>.layout{display:block!important;position:relative!important;width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important}
+.shell>.layout>main.workspace{display:block!important;position:relative!important;width:calc(100% - 330px)!important;max-width:calc(100% - 330px)!important;min-height:0!important;height:auto!important;margin:0!important;padding:0 12px 16px!important;top:0!important;transform:none!important}
+.shell>.layout>main.workspace>.extra-page:not([hidden]){display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;transform:none!important;animation:none!important}
+.shell>.layout>main.workspace>.extra-page:not([hidden])>.extra-heading{margin:0 0 8px!important;padding:0!important}
+.shell>.layout>main.workspace>#studioHome[hidden]{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important}
+.shell>.layout>.rightbar{top:66px!important;height:calc(100vh - 66px)!important}
+@media(max-width:900px){
+ .shell>.topbar{height:58px!important;min-height:58px!important}
+ .shell>.studio-nav{padding:2px 8px!important;gap:6px!important}
+ .shell>.layout>main.workspace{width:100%!important;max-width:100%!important;padding:0 8px 12px!important}
+ .shell>.layout>.rightbar{top:auto!important;height:auto!important}
+}
+</style></head>
 <body><div class="shell">
 <header class="topbar"><div class="brand"><div class="brandmark">G</div><div>3D CLONE STUDIO <small>GENEART / MODEL WORKSPACE</small></div></div><div class="topright"><div class="status"><i class="dot"></i> Local workspace ready</div><div class="theme-picker" role="group" aria-label="Interface theme"><span class="theme-caption">THEME</span><button class="theme-option" type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="true"><i></i><span>Dark</span></button><button class="theme-option" type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="false"><i></i><span>Light</span></button><button class="theme-option" type="button" data-theme-choice="skyblue" aria-label="Sky blue theme" aria-pressed="false"><i></i><span>Sky blue</span></button><button class="theme-option" type="button" data-theme-choice="yellow" aria-label="Yellow theme" aria-pressed="false"><i></i><span>Yellow</span></button></div><button class="btn ghost" id="helpBtn" type="button">Help & guide</button><button class="btn primary" id="exportTop">Export model ↗</button></div></header>
 <nav class="studio-nav" aria-label="3D Clone Studio sections">
