@@ -13,8 +13,8 @@
 <link rel="icon" type="image/webp" href="../assets/branding/geneart-logo.webp">
 <link rel="apple-touch-icon" href="../assets/branding/geneart-logo.webp">
 <link rel="preload" as="image" href="vibeedit-loader-art.svg" fetchpriority="high">
-<link rel="stylesheet" href="vibeedit.css?v=28">
-<script src="vibeedit.js?v=32" defer></script>
+<link rel="stylesheet" href="vibeedit.css?v=29">
+<script src="vibeedit.js?v=33" defer></script>
 </head>
 <body>
 <div class="app-shell" id="editorApp" hidden>
@@ -67,7 +67,7 @@
    <button type="button" class="tool-rail-button" data-rail-tool="export"><span>⇧</span><b>Export</b></button>
   </aside>
   <aside class="panel media-panel" id="mediaPanel">
-  <div class="panel-heading"><div><span class="eyebrow">PROJECT</span><h2>Project</h2></div><span class="panel-count" id="mediaCount">00</span></div>
+  <div class="panel-heading"><div><span class="eyebrow" id="mediaPanelEyebrow">PROJECT</span><h2 id="mediaPanelTitle">Media</h2></div><span class="panel-count" id="mediaCount">00</span></div>
   <nav class="tool-tabs" id="toolTabs" aria-label="Editing tools">
    <button type="button" class="tool-tab active" data-tool-tab="media" aria-pressed="true"><span>▧</span>Media</button>
    <button type="button" class="tool-tab" data-tool-tab="audio" aria-pressed="false"><span>♫</span>Audio</button>
@@ -169,48 +169,7 @@
    <label class="export-field">Quality<select id="exportBitrate"><option value="standard">Standard</option><option value="high" selected>High</option><option value="maximum">Maximum</option></select></label>
    <button type="button" id="dockExportButton" class="export-dock-button"><span>⇧</span> Export video</button>
   </aside>
-  <section class="editor-bottom-dock" id="editorBottomDock" aria-label="Quick editing panels">
-   <div class="bottom-dock-card bottom-filter-card">
-    <div class="bottom-dock-heading"><strong>Filters <small>FT1–FT69</small></strong><button type="button" data-open-effects>All filters ↗</button></div>
-    <div class="bottom-filter-row">
-     <button type="button" data-bottom-filter="1"><i class="bottom-filter-thumb filter-thumb-1"></i><b>FT01</b></button>
-     <button type="button" data-bottom-filter="2"><i class="bottom-filter-thumb filter-thumb-2"></i><b>FT02</b></button>
-     <button type="button" data-bottom-filter="3"><i class="bottom-filter-thumb filter-thumb-3"></i><b>FT03</b></button>
-     <button type="button" data-bottom-filter="4"><i class="bottom-filter-thumb filter-thumb-4"></i><b>FT04</b></button>
-     <button type="button" data-bottom-filter="5"><i class="bottom-filter-thumb filter-thumb-5"></i><b>FT05</b></button>
-    </div>
-   </div>
-   <div class="bottom-dock-card" id="audioToolsDock">
-    <div class="bottom-dock-heading"><strong>Audio tools</strong><span>TRIM & CROP</span></div>
-    <div class="bottom-dock-actions">
-     <button type="button" data-audio-dock="trim"><span>✂</span>Trim audio</button>
-     <button type="button" data-audio-dock="crop"><span>◫</span>Crop audio</button>
-     <button type="button" data-audio-dock="fade"><span>◒</span>Fade</button>
-    </div>
-   </div>
-   <div class="bottom-dock-card bottom-adjust-card">
-    <div class="bottom-dock-heading"><strong>Adjust</strong><span>SELECTED CLIP</span></div>
-    <div class="bottom-adjust-grid">
-     <label>Exposure<input type="range" min="-3" max="3" step=".05" value="0" data-bottom-adjust="exposure"><output>0</output></label>
-     <label>Contrast<input type="range" min="0" max="200" step="1" value="100" data-bottom-adjust="contrast"><output>100</output></label>
-     <label>Saturation<input type="range" min="0" max="200" step="1" value="100" data-bottom-adjust="saturation"><output>100</output></label>
-     <label>Warmth<input type="range" min="-100" max="100" step="1" value="0" data-bottom-adjust="warmth"><output>0</output></label>
-     <label>Fade<input type="range" min="0" max="100" step="1" value="0" data-bottom-adjust="fade"><output>0</output></label>
-     <label>Vignette<input type="range" min="0" max="100" step="1" value="0" data-bottom-adjust="vignette"><output>0</output></label>
-     <label>Shadows<input type="range" min="-100" max="100" step="1" value="0" data-bottom-adjust="shadows"><output>0</output></label>
-     <label>Highlights<input type="range" min="-100" max="100" step="1" value="0" data-bottom-adjust="highlights"><output>0</output></label>
-    </div>
-   </div>
-   <div class="bottom-dock-card bottom-particle-card">
-    <div class="bottom-dock-heading"><strong>Effects</strong><button type="button" data-open-particles>63 free particle FX ↗</button></div>
-    <div class="bottom-particle-row">
-     <button type="button" data-bottom-particle="sparkles"><i>✦</i><b>Sparkles</b></button>
-     <button type="button" data-bottom-particle="fire"><i>♨</i><b>Embers</b></button>
-     <button type="button" data-bottom-particle="smoke"><i>☁</i><b>Smoke</b></button>
-     <button type="button" data-bottom-particle="hearts"><i>♥</i><b>Hearts</b></button>
-    </div>
-   </div>
-  </section>
+>
  </section>
 
  <aside class="panel inspector-panel" id="inspectorPanel">
