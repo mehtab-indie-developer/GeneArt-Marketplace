@@ -1312,18 +1312,78 @@ function creatorOriginBadgeMarkup(asset) {
   if (origin.key === 'unset') return '';
   return '<span class="asset-origin-badge is-' + origin.key + '">' + escapeHTML(origin.label) + '</span>';
 }
-function animationReferenceGalleryMarkup() {
-  const references = [
-    { title: 'Walk Cycle', type: 'LOCOMOTION', position: 'walk', aria: '3D character walking pose reference' },
-    { title: 'Run Cycle', type: 'LOCOMOTION', position: 'run', aria: '3D character running pose reference' },
-    { title: 'Dance Motion', type: 'PERFORMANCE', position: 'dance', aria: '3D character dance pose reference' },
-    { title: 'Jump & Land', type: 'ACTION', position: 'jump', aria: '3D character jumping pose reference' }
+function getAnimationReferenceStyles() {
+  return [
+    {
+      id: 'walk', title: 'Walk Cycle', type: 'LOCOMOTION', position: 'walk',
+      detail: 'A steady locomotion reference for studying foot contact, body rhythm and natural weight shifts.',
+      focus: 'Grounded movement'
+    },
+    {
+      id: 'run', title: 'Run Cycle', type: 'LOCOMOTION', position: 'run',
+      detail: 'A faster movement reference focused on stride rhythm, forward momentum and coordinated arm motion.',
+      focus: 'Fast locomotion'
+    },
+    {
+      id: 'dance', title: 'Dance Motion', type: 'PERFORMANCE', position: 'dance',
+      detail: 'A performance reference for expressive posing, rhythmic movement and smooth transitions between beats.',
+      focus: 'Expressive motion'
+    },
+    {
+      id: 'jump', title: 'Jump & Land', type: 'ACTION', position: 'jump',
+      detail: 'An action reference that highlights anticipation, take-off, the airborne pose and a balanced landing.',
+      focus: 'Full-body action'
+    }
   ];
+}
+function animationReferenceGalleryMarkup() {
+  const references = getAnimationReferenceStyles();
   return '<section class="ga-animation-reference-section"><div class="ga-animation-reference-heading"><div><span>REFERENCE LIBRARY</span><h3>More animation styles</h3></div><small>4 MOTION REFERENCES</small></div><div class="ga-animation-reference-grid">' +
     references.map((item, index) =>
-      '<article class="ga-animation-reference-card"><div class="ga-animation-reference-art is-' + item.position + '" role="img" aria-label="' + escapeHTML(item.aria) + '"><span>REF 0' + (index + 1) + '</span></div><div class="ga-animation-reference-copy"><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(item.type) + '</small></div></article>'
+      '<button class="ga-animation-reference-card" type="button" data-animation-reference="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.title) + ' reference detail">' +
+        '<span class="ga-animation-reference-art is-' + item.position + '" role="img" aria-label="' + escapeHTML(item.title) + ' reference image"><span>REF 0' + (index + 1) + '</span></span>' +
+        '<span class="ga-animation-reference-copy"><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(item.type) + '</small></span>' +
+        '<span class="ga-animation-reference-open">VIEW DETAIL <b>↗</b></span>' +
+      '</button>'
     ).join('') +
     '</div></section>';
+}
+function showAnimationReferenceDetail(asset, referenceId) {
+  const reference = getAnimationReferenceStyles().find(item => item.id === referenceId);
+  if (!reference) return;
+
+  window.clearInterval(geneArtAnimationPlayerTimer);
+  geneArtAnimationPlayerTimer = 0;
+
+  const page = '<div class="ga-animation-detail-page ga-animation-reference-detail">' +
+    '<header class="ga-animation-topbar"><button type="button" data-animation-reference-back aria-label="Back to animation pack">← <span>BACK TO PACK</span></button><span>GENEART <i>/</i> ANIMATION</span><small>MOTION REFERENCE</small></header>' +
+    '<main class="ga-animation-content">' +
+      '<div class="ga-animation-reference-detail-layout">' +
+        '<section class="ga-animation-reference-detail-stage"><div class="ga-animation-reference-art is-' + reference.position + ' is-expanded" role="img" aria-label="' + escapeHTML(reference.title) + ' reference image"></div><div class="ga-animation-reference-stage-caption"><span>VISUAL REFERENCE</span><strong>REF / ' + escapeHTML(reference.id.toUpperCase()) + '</strong></div></section>' +
+        '<aside class="ga-animation-reference-info"><span class="ga-animation-reference-kicker">ANIMATION STYLE REFERENCE</span><h1>' + escapeHTML(reference.title) + '</h1><span class="ga-animation-reference-type">' + escapeHTML(reference.type) + '</span><p>' + escapeHTML(reference.detail) + '</p>' +
+          '<div class="ga-animation-reference-facts"><div><small>MOTION FOCUS</small><strong>' + escapeHTML(reference.focus) + '</strong></div><div><small>CONTENT TYPE</small><strong>Reference image</strong></div></div>' +
+          '<div class="ga-animation-reference-note"><span>ⓘ</span><p>This is a visual reference, not a downloadable animation pack. Verified asset details and download options appear on their own listings.</p></div>' +
+          '<button type="button" class="ga-animation-reference-back-button" data-animation-reference-back>← BACK TO ANIMATION PACK</button>' +
+        '</aside>' +
+      '</div>' +
+      animationReferenceGalleryMarkup() +
+      '<footer class="ga-animation-footer"><span>GENEART / ANIMATION</span><span>FREE RESOURCES</span></footer>' +
+    '</main></div>';
+
+  openModal(page);
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.add('ga-app-store-modal-panel');
+  const backdrop = $('#modalBackdrop');
+  if (backdrop) backdrop.classList.add('ga-fullscreen-detail-open');
+  const root = $('#modalContent');
+  if (!root) return;
+
+  root.querySelectorAll('[data-animation-reference-back]').forEach(button => {
+    button.addEventListener('click', () => showAnimationAsset(asset));
+  });
+  root.querySelectorAll('[data-animation-reference]').forEach(button => {
+    button.addEventListener('click', () => showAnimationReferenceDetail(asset, button.dataset.animationReference));
+  });
 }
 function relatedItemsMarkup(asset) {
   const category = String(asset && asset.category || 'Assets').trim();
@@ -4139,10 +4199,11 @@ function showAnimationAsset(asset) {
     ?'<a class="ga-animation-download-button" href="'+escapeHTML(downloads[0].safeUrl)+'" rel="noopener" download><span>DOWNLOAD</span><b>↓</b></a>'
     :'<button class="ga-animation-download-button is-disabled" type="button" disabled><span>DOWNLOAD</span><b>↓</b></button>';
   const platformIcon=platform=>{
-    const name=String(platform&&platform.name||'').toLowerCase(),label=escapeHTML(platform&&platform.name||'Compatible platform');
-    if(name.includes('blender'))return '<span class="ga-animation-platform-symbol" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 19h18M7 12h17" stroke="#e88726" stroke-width="5" stroke-linecap="round"/><circle cx="29" cy="27" r="14" fill="#ef8b24"/><circle cx="29" cy="27" r="9" fill="#245e9a"/><circle cx="29" cy="27" r="4" fill="#fff"/><circle cx="13" cy="30" r="7" fill="#159bd1"/></svg></span>';
-    if(name.includes('unreal'))return '<span class="ga-animation-platform-symbol" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 10v13c0 10-7 17-16 21C15 40 8 33 8 23V10Z" fill="#202a24"/><path d="M16 15v15q0 4 4 4h8q4 0 4-4V15h-5v14h-6V15Z" fill="#fff"/></svg></span>';
-    if(name.includes('unity'))return '<span class="ga-animation-platform-symbol" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 5 16 9v20L24 43 8 34V14Z" fill="none" stroke="#202a24" stroke-width="5" stroke-linejoin="round"/><path d="m24 5-7 12 7 4 7-4Zm-16 9 13 8v16L8 34Zm32 0-13 8v16l13-4Z" fill="#202a24"/></svg></span>';
+    const name=String(platform&&platform.name||'').toLowerCase();
+    const label=escapeHTML(platform&&platform.name||'Compatible platform');
+    if(name.includes('blender'))return '<span class="ga-animation-platform-symbol is-blender" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E87D0D" d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span>';
+    if(name.includes('unreal'))return '<span class="ga-animation-platform-symbol is-unreal" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#171717" d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></svg></span>';
+    if(name.includes('unity'))return '<span class="ga-animation-platform-symbol is-unity" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#171717" d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg></span>';
     return '<span class="ga-animation-platform-symbol" role="img" aria-label="'+label+'" title="'+label+'"><span>'+escapeHTML(platform&&platform.icon||'◇')+'</span></span>';
   };
   const platforms=(Array.isArray(asset.platforms)?asset.platforms:[]).filter(x=>x&&clean(x.name)).map(platformIcon).join('');
@@ -4159,6 +4220,7 @@ function showAnimationAsset(asset) {
   const panel=$('.modal-panel');if(panel)panel.classList.add('ga-app-store-modal-panel');
   const backdrop=$('#modalBackdrop');if(backdrop)backdrop.classList.add('ga-fullscreen-detail-open');
   const root=$('#modalContent');bindAssetOpeners(root);
+  if(root)root.querySelectorAll('[data-animation-reference]').forEach(button=>button.addEventListener('click',()=>showAnimationReferenceDetail(asset,button.dataset.animationReference)));
   const back=root&&root.querySelector('[data-animation-back]');if(back)back.addEventListener('click',closeModal);
   if(!videoUrl&&!gifUrl&&slideshow&&root&&images.length>1){
     let current=0;
