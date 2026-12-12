@@ -3281,16 +3281,33 @@ function updateClassicWheelMarker(hex){
   const radius=45,x=50+Math.cos(hsl.h*Math.PI*2)*hsl.s*radius,y=50+Math.sin(hsl.h*Math.PI*2)*hsl.s*radius;
   classicWheelMarker.style.left=x+'%';classicWheelMarker.style.top=y+'%';
 }
+function syncClassicHexField(hex){
+  const field=$('#classicHexInput');
+  if(field)field.value=String(hex||'#000000').toUpperCase();
+}
 function setClassicPrimaryColor(hex,announce){
   activeColor=hex;$('#activeColor').value=hex;
   $('#wheelPrimaryChip').style.background=hex;
-  updateClassicWheelMarker(hex);
+  if($('#wheelColorTarget').value==='primary'){updateClassicWheelMarker(hex);syncClassicHexField(hex);}
   if(typeof rememberColor==='function')rememberColor(hex);
   if(announce)say('Primary colour: '+hex.toUpperCase());
+}
+function setClassicSecondaryColor(hex,announce){
+  secondaryColor=hex;$('#secondaryColor').value=hex;
+  $('#wheelSecondaryChip').style.background=hex;
+  if($('#wheelColorTarget').value==='secondary'){updateClassicWheelMarker(hex);syncClassicHexField(hex);}
+  if(announce)say('Secondary colour: '+hex.toUpperCase());
 }
 function updateClassicSecondaryChip(){
   secondaryColor=$('#secondaryColor').value;
   $('#wheelSecondaryChip').style.background=secondaryColor;
+  if($('#wheelColorTarget').value==='secondary'){
+    updateClassicWheelMarker(secondaryColor);syncClassicHexField(secondaryColor);
+  }
+}
+function applyClassicWheelTargetColor(hex,announce){
+  if($('#wheelColorTarget').value==='secondary')setClassicSecondaryColor(hex,announce);
+  else setClassicPrimaryColor(hex,announce);
 }
 function pickClassicWheelColor(event){
   const rect=classicWheelCanvas.getBoundingClientRect();
@@ -3298,7 +3315,7 @@ function pickClassicWheelColor(event){
   const y=(event.clientY-rect.top)/rect.height*classicWheelCanvas.height-classicWheelCanvas.height/2;
   const radius=classicWheelCanvas.width/2-2,distance=Math.sqrt(x*x+y*y);
   const sat=Math.min(1,distance/radius),hue=(Math.atan2(y,x)/(Math.PI*2)+1)%1;
-  setClassicPrimaryColor(classicHslToHex(hue,sat,.5),false);
+  applyClassicWheelTargetColor(classicHslToHex(hue,sat,.5),false);
 }
 classicWheelCanvas.addEventListener('pointerdown',event=>{
   classicWheelDragging=true;
@@ -3306,16 +3323,59 @@ classicWheelCanvas.addEventListener('pointerdown',event=>{
   pickClassicWheelColor(event);
 });
 classicWheelCanvas.addEventListener('pointermove',event=>{if(classicWheelDragging)pickClassicWheelColor(event);});
-classicWheelCanvas.addEventListener('pointerup',()=>{classicWheelDragging=false;rememberColor(activeColor);});
+classicWheelCanvas.addEventListener('pointerup',()=>{classicWheelDragging=false;rememberColor($('#wheelColorTarget').value==='secondary'?secondaryColor:activeColor);});
 classicWheelCanvas.addEventListener('pointercancel',()=>{classicWheelDragging=false;});
 $('#activeColor').addEventListener('input',event=>{
   $('#wheelPrimaryChip').style.background=event.target.value;
-  updateClassicWheelMarker(event.target.value);
+  if($('#wheelColorTarget').value==='primary'){updateClassicWheelMarker(event.target.value);syncClassicHexField(event.target.value);}
 });
 $('#secondaryColor').addEventListener('input',updateClassicSecondaryChip);
 $('#wheelQuickSwatches').addEventListener('click',event=>{
   const swatch=event.target.closest('[data-wheel-color]');
-  if(swatch)setClassicPrimaryColor(swatch.dataset.wheelColor,true);
+  if(swatch)applyClassicWheelTargetColor(swatch.dataset.wheelColor,true);
+});
+$('#wheelColorTarget').addEventListener('change',function(){
+  const colour=this.value==='secondary'?secondaryColor:activeColor;
+  updateClassicWheelMarker(colour);syncClassicHexField(colour);
+});
+$('#classicHexInput').addEventListener('keydown',event=>{
+  if(event.key==='Enter')$('#applyClassicHex').click();
+});
+$('#applyClassicHex').addEventListener('click',()=>{
+  const value=$('#classicHexInput').value.trim();
+  if(!/^#[0-9a-f]{6}$/i.test(value)){say('Enter a 6-digit HEX colour, such as #2A84C6.');return;}
+  applyClassicWheelTargetColor(value,true);
+});
+$('#swapClassicColors').addEventListener('click',()=>{
+  const oldPrimary=activeColor,oldSecondary=secondaryColor;
+  setClassicPrimaryColor(oldSecondary,false);
+  setClassicSecondaryColor(oldPrimary,false);
+  const target=$('#wheelColorTarget').value;
+  updateClassicWheelMarker(target==='secondary'?secondaryColor:activeColor);
+  syncClassicHexField(target==='secondary'?secondaryColor:activeColor);
+  say('Primary and secondary colours swapped.');
+});
+$('#resetClassicColors').addEventListener('click',()=>{
+  setClassicPrimaryColor('#000000',false);
+  setClassicSecondaryColor('#ffffff',false);
+  const target=$('#wheelColorTarget').value;
+  updateClassicWheelMarker(target==='secondary'?secondaryColor:activeColor);
+  syncClassicHexField(target==='secondary'?secondaryColor:activeColor);
+  say('Colours reset to black and white.');
+});
+document.addEventListener('keydown',event=>{
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
+  if(event.key.toLowerCase()==='x'){
+    const oldPrimary=activeColor,oldSecondary=secondaryColor;
+    setClassicPrimaryColor(oldSecondary,false);setClassicSecondaryColor(oldPrimary,false);
+    updateClassicWheelMarker($('#wheelColorTarget').value==='secondary'?secondaryColor:activeColor);
+    syncClassicHexField($('#wheelColorTarget').value==='secondary'?secondaryColor:activeColor);
+  }
+  if(event.key.toLowerCase()==='d'){
+    setClassicPrimaryColor('#000000',false);setClassicSecondaryColor('#ffffff',false);
+    updateClassicWheelMarker($('#wheelColorTarget').value==='secondary'?secondaryColor:activeColor);
+    syncClassicHexField($('#wheelColorTarget').value==='secondary'?secondaryColor:activeColor);
+  }
 });
 drawClassicColorWheel();
 updateClassicWheelMarker(activeColor);
@@ -4154,6 +4214,141 @@ const artoraImplementedCommands=new Set([
 ]);
 const artoraMenuCommandIds=Object.values(menuDefinitions).flat().map(row=>row[1]);
 window.ARTORA_COMMAND_AUDIT={total:artoraMenuCommandIds.length,checked:artoraMenuCommandIds.filter(command=>artoraImplementedCommands.has(command)).length,incomplete:artoraMenuCommandIds.filter(command=>!artoraImplementedCommands.has(command))};
+
+
+/* Classic Paint.NET workflow improvements: layer docking, colour targeting and layer commands. */
+function printCurrentArtworkClassic(){
+  if(!doc){say('Open a document before printing.');return;}
+  let popup=null;
+  try{popup=window.open('','_blank');}catch(error){}
+  if(!popup){say('Allow pop-ups for Artora to open the print preview.');return;}
+  try{
+    renderCanvas(false);
+    const imageUrl=canvas.toDataURL('image/png');
+    renderCanvas(true);
+    const title=String(doc.title||'Artora artwork').replace(/[<>&"]/g,'');
+    popup.document.open();
+    popup.document.write('<!doctype html><html><head><title>'+title+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}body{display:grid;place-items:center;min-height:100vh;padding:16px}img{display:block;max-width:100%;max-height:96vh;object-fit:contain}@media print{body{display:block;min-height:0;padding:0}img{max-width:100%;max-height:none;width:100%;height:auto;object-fit:contain}}</style></head><body><img id="printArtwork" alt="Artwork" src="'+imageUrl+'"><script>window.onload=function(){setTimeout(function(){window.focus();window.print();},160)};<\\/script></body></html>');
+    popup.document.close();
+    say('Print preview opened.');
+  }catch(error){try{popup.close();}catch(closeError){}say('Could not create the print preview.');}
+}
+async function mergeSelectedLayerDownClassic(){
+  const layer=selectedLayer();
+  if(!layer){say('Select a layer to merge down.');return;}
+  const index=doc.layers.indexOf(layer);
+  if(index<=0){say('This is the bottom layer; there is no layer below it.');return;}
+  const below=doc.layers[index-1];
+  if(layer.locked){say('Unlock the selected layer before merging it down.');return;}
+  if(!layer.visible||!below.visible){say('Show both layers before merging them down.');return;}
+  const originalLayers=doc.layers;
+  try{
+    const sources=[layer.src,below.src,layer.baseSrc,below.baseSrc].filter(Boolean);
+    await Promise.all(sources.map(source=>waitForImage(source)));
+    doc.layers=[below,layer];
+    renderCanvas(false);
+    const mergedSource=canvas.toDataURL('image/png');
+    doc.layers=originalLayers;
+    const merged=makeLayer('image',{
+      name:(below.name||'Layer')+' + '+(layer.name||'Layer'),
+      src:mergedSource,x:0,y:0,w:doc.width,h:doc.height,
+      visible:true,locked:!!below.locked,opacity:1,blendMode:'source-over'
+    });
+    checkpoint('Merge '+layer.name+' down');
+    const liveIndex=doc.layers.indexOf(layer);
+    if(liveIndex<=0){drawAll();say('The layer order changed. Try merging again.');return;}
+    doc.layers.splice(liveIndex-1,2,merged);
+    doc.selected=merged.id;
+    drawAll();scheduleSave();
+    say('Layers merged into '+merged.name+'.');
+  }catch(error){
+    say(error&&error.message?error.message:'Could not merge these layers.');
+  }finally{
+    if(doc.layers!==originalLayers)doc.layers=originalLayers;
+    renderCanvas(true);
+  }
+}
+function toggleSelectedLayerLockClassic(){
+  const layer=selectedLayer();
+  if(!layer){say('Select a layer first.');return;}
+  checkpoint(layer.locked?'Unlock layer':'Lock layer');
+  layer.locked=!layer.locked;
+  renderLayers();renderProperties();scheduleSave();
+  say(layer.locked?'Layer locked.':'Layer unlocked.');
+}
+function addClassicLayerPanelControls(){
+  if(!layersPanel)return;
+  const actions=layersPanel.querySelector('.panel-actions');
+  if(actions){
+    if(!actions.querySelector('#duplicateFromLayers')){
+      const duplicate=document.createElement('button');
+      duplicate.type='button';duplicate.id='duplicateFromLayers';duplicate.textContent='Duplicate';
+      actions.appendChild(duplicate);
+    }
+    if(!actions.querySelector('#mergeDownFromLayers')){
+      const merge=document.createElement('button');
+      merge.type='button';merge.id='mergeDownFromLayers';merge.textContent='Merge down';
+      actions.appendChild(merge);
+    }
+  }
+  layersPanel.querySelectorAll('.layer-item').forEach(row=>{
+    const select=row.querySelector('[data-select]');
+    if(!select)return;
+    const layer=doc.layers.find(item=>item.id===select.dataset.select);
+    if(!layer||row.querySelector('[data-lock]'))return;
+    const button=document.createElement('button');
+    button.type='button';button.className='layer-lock';button.dataset.lock=layer.id;
+    button.title=layer.locked?'Unlock layer':'Lock layer';
+    button.setAttribute('aria-label',button.title);
+    button.setAttribute('aria-pressed',layer.locked?'true':'false');
+    button.textContent=layer.locked?'🔒':'◇';
+    const order=row.querySelector('[data-up]');
+    (order||row.lastElementChild).insertAdjacentElement('beforebegin',button);
+  });
+}
+const renderLayersBeforeClassicDockControls=renderLayers;
+renderLayers=function(){
+  renderLayersBeforeClassicDockControls();
+  addClassicLayerPanelControls();
+};
+layersPanel.addEventListener('click',event=>{
+  const lock=event.target.closest('[data-lock]');
+  if(lock){
+    const layer=doc.layers.find(item=>item.id===lock.dataset.lock);
+    if(layer){checkpoint(layer.locked?'Unlock layer':'Lock layer');layer.locked=!layer.locked;renderLayers();renderProperties();scheduleSave();say(layer.locked?'Layer locked.':'Layer unlocked.');}
+    return;
+  }
+  if(event.target.id==='duplicateFromLayers'){
+    const layer=selectedLayer();
+    if(!layer){say('Select a layer to duplicate.');return;}
+    const copy=clone(layer);copy.id='layer-'+(nextId++);copy.name=(layer.name||'Layer')+' copy';
+    copy.x=(copy.x||0)+18;copy.y=(copy.y||0)+18;addLayer(copy);return;
+  }
+  if(event.target.id==='mergeDownFromLayers'){mergeSelectedLayerDownClassic();return;}
+});
+menuDefinitions.layers.push(
+  ['MERGE','merge-down','Merge selected layer down'],
+  ['LOCK','lock-selected','Lock / unlock selected layer']
+);
+menuDefinitions.file.push(['OUTPUT','print-image','Print artwork…']);
+menuDefinitions.view.push(
+  ['WORKSPACE','canvas-focus','Toggle canvas focus'],
+  ['','full-screen','Toggle full screen']
+);
+const runStudioCommandBeforeClassicDock=runStudioCommand;
+runStudioCommand=function(command){
+  if(command==='merge-down'){mergeSelectedLayerDownClassic();return;}
+  if(command==='lock-selected'){toggleSelectedLayerLockClassic();return;}
+  if(command==='print-image'){printCurrentArtworkClassic();return;}
+  if(command==='canvas-focus'){$('#toggleCanvasFocus').click();return;}
+  if(command==='full-screen'){$('#toggleFullscreen').click();return;}
+  runStudioCommandBeforeClassicDock(command);
+};
+artoraImplementedCommands.add('merge-down');
+artoraImplementedCommands.add('lock-selected');
+artoraImplementedCommands.add('print-image');
+artoraImplementedCommands.add('canvas-focus');
+artoraImplementedCommands.add('full-screen');
 
 syncToolOptions(activeTool);
 syncFullscreenButton();
