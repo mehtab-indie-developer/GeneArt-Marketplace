@@ -2,7 +2,7 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const DB_NAME='geneart-vibeedit-local-v3',DB_VERSION=1;
-const TRACKS=['video','overlay','text','audio'];
+const TRACKS=['video','overlay','particle','text','audio'];
 const ASPECTS={landscape:[16,9],portrait:[9,16],square:[1,1],classic:[4,3],ratio45:[4,5],ratio34:[3,4],ratio23:[2,3],ratio32:[3,2]};
 const PRESETS={
  cinematic:{name:'Cinematic trailer',ratio:'landscape',background:'#101528',background2:'#40536e',title:'THE NEXT CHAPTER',subtitle:'A STORY WORTH TELLING',end:'THE STORY CONTINUES',style:'cinema'},
@@ -12,7 +12,39 @@ const PRESETS={
  podcast:{name:'Podcast clip',ratio:'portrait',background:'#321e38',background2:'#86536f',title:'THE CREATOR TALK',subtitle:'A CONVERSATION THAT MATTERS',end:'NEW EPISODE',style:'vibrant'},
  travel:{name:'Travel diary',ratio:'landscape',background:'#163d3d',background2:'#6a9a83',title:'POSTCARDS FROM THE ROAD',subtitle:'MEMORIES IN MOTION',end:'TAKE THE LONG WAY',style:'cinema'}
 };
-const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
+
+const PARTICLE_PRESETS=[
+ {key:'sparkles',name:'Magic sparkles',shape:'star',color:'#ffe8a3'},
+ {key:'snow',name:'Soft snow',shape:'circle',color:'#e8f5ff'},
+ {key:'confetti',name:'Confetti party',shape:'confetti',color:'#ff70b8'},
+ {key:'hearts',name:'Floating hearts',shape:'heart',color:'#ff5c9d'},
+ {key:'bubbles',name:'Dream bubbles',shape:'bubble',color:'#81e8ff'},
+ {key:'fire',name:'Fire embers',shape:'ember',color:'#ff8b35'},
+ {key:'smoke',name:'Soft smoke',shape:'smoke',color:'#c5cbd8'},
+ {key:'petals',name:'Cherry petals',shape:'petal',color:'#ff9dbb'},
+ {key:'stars',name:'Star field',shape:'star',color:'#f8edb6'},
+ {key:'neon',name:'Neon orbs',shape:'orb',color:'#a36cff'},
+ {key:'lightning',name:'Electric sparks',shape:'bolt',color:'#83dfff'},
+ {key:'dust',name:'Cinematic dust',shape:'dust',color:'#d8c6a0'},
+ {key:'fireflies',name:'Fireflies',shape:'glow',color:'#b7ff7b'},
+ {key:'fireworks',name:'Mini fireworks',shape:'burst',color:'#ffcf6c'},
+ {key:'aurora',name:'Aurora drift',shape:'ribbon',color:'#76f0d2'},
+ {key:'coins',name:'Golden coins',shape:'coin',color:'#ffd05b'},
+ {key:'music',name:'Music notes',shape:'note',color:'#d4a4ff'},
+ {key:'pixels',name:'Pixel rain',shape:'pixel',color:'#76d9ff'},
+ {key:'glitter',name:'Golden glitter',shape:'star',color:'#fff0b1'},
+ {key:'rain',name:'Neon rain',shape:'rain',color:'#7ba8ff'}
+];
+const STICKER_CATALOG={
+ YouTube:['SUBSCRIBE','LIKE','🔔','NEW VIDEO','LIVE NOW','SHARE','COMMENT','JOIN','SUPER CHAT','THANK YOU!','1K SUBS','10K SUBS','100K','1M CLUB','▶','PREMIERE'],
+ Creator:['FOLLOW ME','NEW POST','LINK IN BIO','TAP HERE','CREATOR','CONTENT DAY','RECORDING','BE RIGHT BACK','THANKS FOR WATCHING','NEW EPISODE','WATCH NOW','BEHIND THE SCENES','Q&A','GIVEAWAY','SPONSORED','LET’S GO'],
+ Gaming:['GG!','VICTORY','LEVEL UP','HEADSHOT','GAME ON','PLAYER 1','NEW HIGH SCORE','RESPAWN','EPIC WIN','MVP','READY?','LOADING…','BOSS FIGHT','POW!','CLUTCH','+100 XP'],
+ Social:['TRENDING','VIRAL','WOW','OMG','MOOD','TODAY','SAVE THIS','DON’T MISS','HOT TAKE','POV:','COMING SOON','REPOST','TAG A FRIEND','FAVOURITE','ON AIR','WATCH TILL END'],
+ Emoji:['🔥','❤️','💜','💙','💚','💛','✨','🌟','⭐','😍','😂','🥹','😎','🤯','👏','🙌','💯','🎉','🎊','🚀','💎','👑','🎧','🎮','📸','🎬','🎤','🎵','☀️','🌙','⚡','🌈'],
+ Shapes:['★','✦','✧','♥','♡','➜','➤','⬆','⬇','✓','✕','●','◆','✳','❖','＋','!','?','〰','◉']
+};
+
+const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const tempCanvas=document.createElement('canvas'),tempCtx=tempCanvas.getContext('2d',{willReadFrequently:true});
 function uid(){return 'vibe-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
@@ -24,7 +56,7 @@ function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');cl
 function totalDuration(){return Math.max(0,...state.clips.map(c=>c.start+c.duration))}
 function selectedClip(){return state.clips.find(c=>c.id===state.selectedId)||null}
 function assetById(id){return state.assets.find(a=>a.id===id)||null}
-function activeClips(t){return state.clips.filter(c=>t>=c.start&&t<c.start+c.duration).sort((a,b)=>TRACKS.indexOf(a.track)-TRACKS.indexOf(b.track))}
+function activeClips(t){return state.clips.filter(c=>t>=c.start&&t<c.start+c.duration).sort((a,b)=>TRACKS.indexOf(a.track)-TRACKS.indexOf(b.track)||a.start-b.start)}
 function isVisual(a){return a&&(a.type==='video'||a.type==='image')}
 function dbOpen(){
  if(!('indexedDB'in window))return Promise.resolve(null);
@@ -545,7 +577,7 @@ function drawFrame(t){
  updatePreviewSelection();
 }
 function syncMedia(t,play){
- const clips=state.clips.filter(c=>c.track!=='text'&&t>=c.start&&t<c.start+c.duration);
+ const clips=state.clips.filter(c=>!['text','particle'].includes(c.track)&&t>=c.start&&t<c.start+c.duration);
  const active=new Map();
  clips.forEach(c=>{const a=assetById(c.assetId);if(a&&(a.type==='video'||a.type==='audio'))active.set(a.id,c);});
  if(state.backgroundMode==='media'){const bg=assetById(state.backgroundAssetId);if(bg&&bg.type==='video'&&!active.has(bg.id))active.set(bg.id,{start:0,inPoint:0,speed:1,volume:1,muted:false});}
