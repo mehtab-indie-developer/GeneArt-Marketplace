@@ -49,7 +49,20 @@
 </nav>
 
 <main class="editor-layout">
- <aside class="panel media-panel" id="mediaPanel">
+ <aside class="tool-rail" id="toolRail" aria-label="Main editing tools">
+   <button type="button" class="tool-rail-button active" data-rail-tool="media"><span>▧</span><b>Media</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="templates"><span>▦</span><b>Templates</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="text"><span>T</span><b>Text</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="elements"><span>◇</span><b>Elements</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="stickers"><span>✦</span><b>Stickers</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="filter"><span>◈</span><b>Filters</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="audio"><span>♫</span><b>Audio</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="transitions"><span>⤢</span><b>Transition</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="effects"><span>✧</span><b>Effects</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="adjust"><span>☼</span><b>Adjust</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="export"><span>⇧</span><b>Export</b></button>
+  </aside>
+  <aside class="panel media-panel" id="mediaPanel">
   <div class="panel-heading"><div><span class="eyebrow">PROJECT</span><h2>Project</h2></div><span class="panel-count" id="mediaCount">00</span></div>
   <nav class="tool-tabs" id="toolTabs" aria-label="Editing tools">
    <button type="button" class="tool-tab active" data-tool-tab="media" aria-pressed="true"><span>▧</span>Media</button>
