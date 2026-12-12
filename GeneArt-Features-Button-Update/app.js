@@ -4259,6 +4259,16 @@ function showAnimationAsset(asset) {
 }
 
 let geneArtArtRuntime = null;
+function geneArtResolveAssetUrl(path) {
+  if (!path) return '';
+  try {
+    const appScript = Array.from(document.scripts).find(script => /(?:^|\/)app\.js(?:[?#]|$)/i.test(script.src || ''));
+    const base = appScript && appScript.src ? new URL('.', appScript.src) : new URL('.', document.baseURI);
+    return new URL(path, base).href;
+  } catch (error) {
+    return path;
+  }
+}
 function geneArtDisposePanorama(runtime) {
   if (!runtime) return;
   if (runtime.raf) cancelAnimationFrame(runtime.raf);
@@ -4316,36 +4326,32 @@ async function geneArtInitArtPanorama(asset,host,runtime) {
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
     host.appendChild(renderer.domElement);
     let texture=null,isHDR=false;
-    if(asset.hdrUrl){
+    const previewUrl=geneArtResolveAssetUrl(asset.panoramaImage||asset.image);
+    try{
+      texture=await new THREE.TextureLoader().loadAsync(previewUrl);
+      texture.colorSpace=THREE.SRGBColorSpace;
+    }catch(previewError){
+      console.warn('HDR preview image failed; trying the original HDR file.',previewError);
+    }
+    if(geneArtArtRuntime!==runtime){if(texture)texture.dispose();renderer.dispose();return;}
+    if(!texture&&asset.hdrUrl){
       try{
         let RGBELoader;
         try{({RGBELoader}=await import('three/addons/loaders/RGBELoader.js'));}
         catch(loaderError){({RGBELoader}=await import('https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/loaders/RGBELoader.js'));}
-        if(geneArtArtRuntime!==runtime){renderer.dispose();return;}
-        texture=await new RGBELoader().loadAsync(asset.hdrUrl);
-        if(geneArtArtRuntime!==runtime){texture.dispose();renderer.dispose();return;}
+        texture=await new RGBELoader().loadAsync(geneArtResolveAssetUrl(asset.hdrUrl));
         texture.mapping=THREE.UVMapping;texture.colorSpace=THREE.LinearSRGBColorSpace;isHDR=true;
-      }catch(hdrError){console.warn('HDR source failed; using the panorama preview.',hdrError);}
+      }catch(hdrError){
+        console.warn('Original HDR failed to load.',hdrError);
+      }
     }
-    if(!texture){
-      texture=await new THREE.TextureLoader().loadAsync(asset.panoramaImage||asset.image);
-      texture.colorSpace=THREE.SRGBColorSpace;
-      if(geneArtArtRuntime!==runtime){texture.dispose();renderer.dispose();return;}
-    }
+    if(!texture)throw new Error('Neither the HDR environment nor its preview image could be loaded.');
     const group=new THREE.Group();
     const sphereGeometry=new THREE.SphereGeometry(1.12,128,96);
     const sphereMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:isHDR});
     group.add(new THREE.Mesh(sphereGeometry,sphereMaterial));
-    const wireGeometry=new THREE.SphereGeometry(1.132,48,32);
-    const wireMaterial=new THREE.MeshBasicMaterial({color:0x7fffd0,wireframe:true,transparent:true,opacity:.075,depthWrite:false});
-    group.add(new THREE.Mesh(wireGeometry,wireMaterial));
-    const orbitGeometry=new THREE.TorusGeometry(1.34,.008,8,160);
-    const orbitMaterial=new THREE.MeshBasicMaterial({color:0x57e6be,transparent:true,opacity:.52});
-    const orbit=new THREE.Mesh(orbitGeometry,orbitMaterial);orbit.rotation.x=1.13;orbit.rotation.y=.24;group.add(orbit);
-    const orbit2Geometry=new THREE.TorusGeometry(1.39,.004,6,160);
-    const orbit2Material=new THREE.MeshBasicMaterial({color:0x4d9eff,transparent:true,opacity:.38});
-    const orbit2=new THREE.Mesh(orbit2Geometry,orbit2Material);orbit2.rotation.x=-.72;orbit2.rotation.y=.48;group.add(orbit2);
-    scene.add(group);runtime.panoramaGroup=group;runtime.renderer=renderer;runtime.texture=texture;
+    scene.add(group);
+    runtime.panoramaGroup=group;runtime.renderer=renderer;runtime.texture=texture;runtime.material=sphereMaterial;runtime.geometry=sphereGeometry;
     let longitude=-18,latitude=-7,dragging=false,lastX=0,lastY=0;
     const resize=()=>{if(geneArtArtRuntime!==runtime)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
     const down=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;host.classList.add('is-dragging');host.setPointerCapture?.(e.pointerId);};
@@ -4359,6 +4365,24 @@ async function geneArtInitArtPanorama(asset,host,runtime) {
     resize();
     const animate=()=>{if(geneArtArtRuntime!==runtime)return;if(!dragging)longitude+=.11;group.rotation.y=THREE.MathUtils.degToRad(longitude);group.rotation.x=THREE.MathUtils.degToRad(latitude);renderer.render(scene,camera);runtime.raf=requestAnimationFrame(animate);};
     animate();
+    if(asset.hdrUrl&&!isHDR){
+      (async()=>{
+        try{
+          let RGBELoader;
+          try{({RGBELoader}=await import('three/addons/loaders/RGBELoader.js'));}
+          catch(loaderError){({RGBELoader}=await import('https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/loaders/RGBELoader.js'));}
+          const hdrTexture=await new RGBELoader().loadAsync(geneArtResolveAssetUrl(asset.hdrUrl));
+          if(geneArtArtRuntime!==runtime){hdrTexture.dispose();return;}
+          hdrTexture.mapping=THREE.UVMapping;hdrTexture.colorSpace=THREE.LinearSRGBColorSpace;
+          const previousTexture=sphereMaterial.map;
+          sphereMaterial.map=hdrTexture;sphereMaterial.toneMapped=true;sphereMaterial.needsUpdate=true;
+          runtime.texture=hdrTexture;
+          if(previousTexture)previousTexture.dispose();
+        }catch(hdrError){
+          console.warn('Original HDR failed; keeping the visible panorama preview.',hdrError);
+        }
+      })();
+    }
   }catch(error){
     console.error('GeneArt 3D HDR sphere viewer:',error);
     if(geneArtArtRuntime===runtime)host.innerHTML='<div class="ga-art-viewer-message">The 3D sphere could not start. Check that WebGL is enabled in this browser.</div>';
@@ -4448,7 +4472,7 @@ function showGeneArtArtAsset(asset) {
     creator.textContent=current.creatorName||'ZGene Network Studio';
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
     if(license)license.textContent=current.license||'GeneArt Network Studio';
-    if(hdrDownload){hdrDownload.hidden=!current.hdrUrl;if(current.hdrUrl){hdrDownload.href=current.hdrUrl;hdrDownload.download=(current.id||'geneart-environment')+'.hdr';}}
+    if(hdrDownload){hdrDownload.hidden=!current.hdrUrl;if(current.hdrUrl){hdrDownload.href=geneArtResolveAssetUrl(current.hdrUrl);hdrDownload.download=(current.id||'geneart-environment')+'.hdr';}}
     const stage=root.querySelector('[data-art-stage]');
     if(stage)stage.classList.toggle('is-painting-frame',current.artViewerMode==='slideshow');
     stageLabel.textContent=hdr?'360° PANORAMA / 3D SPHERE':current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
