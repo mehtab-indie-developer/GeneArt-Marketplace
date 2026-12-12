@@ -84,6 +84,7 @@ const BASE = 'http://127.0.0.1:8787';
     const featureCopy = await page.locator('#modalContent').innerText();
     const retiredToolLabel = String.fromCharCode(65, 110, 105, 109, 97, 116, 111);
     assert(!featureCopy.toLowerCase().includes(retiredToolLabel.toLowerCase()), 'A retired tool label is still visible in GeneArt features');
+    const splashStartedAt = Date.now();
     await launch.click();
     await page.waitForURL(url => url.pathname.endsWith('/artora/welcome.html') || url.pathname.endsWith('/artora/welcome'),
       { timeout: 15000 });
@@ -96,8 +97,8 @@ const BASE = 'http://127.0.0.1:8787';
       'Artora splash is missing the copyright notice');
     assert(await page.locator('#installArtora').isVisible(),
       'Artora splash is missing its Install Artora control');
-    assert.equal(await page.locator('#loadingCountdown').innerText(), '10',
-      'The startup splash did not begin with a ten-second countdown');
+    assert.equal(await page.locator('#loadingCountdown').innerText(), '5',
+      'The startup splash did not begin with a five-second countdown');
     const splashLogo = await page.locator('.splash-logo').evaluate(async img => {
       await img.decode();
       return { width: img.naturalWidth, height: img.naturalHeight };
@@ -109,16 +110,12 @@ const BASE = 'http://127.0.0.1:8787';
     });
     assert.equal(showcaseImage.width, 448, 'The Artora splash painting did not load at the expected image size');
     assert(showcaseImage.height >= 290, 'The Artora splash painting has an invalid height');
-    const directLaunch = page.locator('#openEditorNow');
-    await directLaunch.waitFor({ state: 'visible' });
-    const splashStartedAt = Date.now();
-    await directLaunch.click();
     await page.waitForURL(url =>
       url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html'),
-      { timeout: 5000 });
+      { timeout: 10000 });
     const splashDuration = Date.now() - splashStartedAt;
-    assert(splashDuration < 3000,
-      'Open editor now did not bypass the startup countdown: ' + splashDuration + 'ms');
+    assert(splashDuration >= 4500 && splashDuration < 8500,
+      'Artora did not automatically open the editor after five seconds: ' + splashDuration + 'ms');
     const startScreenState = await page.locator('#startScreen').evaluate(el => ({
       hidden: el.hidden,
       display: getComputedStyle(el).display,
@@ -510,7 +507,7 @@ const BASE = 'http://127.0.0.1:8787';
     assert.equal(offlineArtwork.width, 448, 'The splash painting was not available offline');
     await page.waitForURL(url =>
       url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html'),
-      { timeout: 18000 });
+      { timeout: 12000 });
     await page.locator('#artboard').waitFor({ state: 'visible', timeout: 10000 });
     const offlineEditor = await page.evaluate(() => ({
       controlled: !!navigator.serviceWorker.controller,
