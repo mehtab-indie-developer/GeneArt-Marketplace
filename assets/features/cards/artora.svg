@@ -1,38 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Artora — creative image studio</title>
-<desc id="desc">A refined geometric A monogram in warm metallic champagne on a dark graphite background, with a small aperture glint.</desc>
+<title id="title">Artora — creative studio</title>
+<desc id="desc">A polished layered A monogram in cyan, blue and violet, representing a creative canvas and precision editing tools.</desc>
 <defs>
-  <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#1b1c20"/>
-    <stop offset=".56" stop-color="#0e1014"/>
-    <stop offset="1" stop-color="#08090c"/>
+  <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#ffffff"/>
+    <stop offset=".58" stop-color="#f2f8fc"/>
+    <stop offset="1" stop-color="#e8f0fa"/>
   </linearGradient>
-  <linearGradient id="gold" x1=".05" y1="0" x2=".9" y2="1">
-    <stop stop-color="#fff0c1"/>
-    <stop offset=".22" stop-color="#e6c77f"/>
-    <stop offset=".53" stop-color="#b88a43"/>
-    <stop offset=".78" stop-color="#f1d89c"/>
-    <stop offset="1" stop-color="#9d7135"/>
+  <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#cde7f3"/>
+    <stop offset=".55" stop-color="#d6dff8"/>
+    <stop offset="1" stop-color="#d9d1f7"/>
   </linearGradient>
-  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
-    <stop stop-color="#fff7de"/>
-    <stop offset="1" stop-color="#d2ad64"/>
+  <linearGradient id="mark" x1=".08" y1=".92" x2=".9" y2=".08">
+    <stop stop-color="#168ebc"/>
+    <stop offset=".48" stop-color="#368edb"/>
+    <stop offset="1" stop-color="#8069dc"/>
   </linearGradient>
-  <radialGradient id="halo" cx=".48" cy=".23" r=".72">
-    <stop stop-color="#c8a35a" stop-opacity=".17"/>
-    <stop offset="1" stop-color="#c8a35a" stop-opacity="0"/>
+  <linearGradient id="highlight" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#b8efff"/>
+    <stop offset=".5" stop-color="#ffffff"/>
+    <stop offset="1" stop-color="#d9d4ff"/>
+  </linearGradient>
+  <radialGradient id="halo" cx=".5" cy=".25" r=".72">
+    <stop stop-color="#7ccbe8" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#a9a0f0" stop-opacity="0"/>
   </radialGradient>
-  <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-    <feGaussianBlur stdDeviation="12" result="blur"/>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+    <feDropShadow dx="0" dy="13" stdDeviation="15" flood-color="#477da3" flood-opacity=".16"/>
+  </filter>
+  <filter id="spark" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="5" result="blur"/>
     <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
 </defs>
-<rect x="12" y="12" width="488" height="488" rx="116" fill="url(#ground)" stroke="#5b4b30" stroke-width="5"/>
-<rect x="18" y="18" width="476" height="476" rx="110" fill="url(#halo)"/>
-<path d="M256 73c-26 0-45 14-55 42L91 414h76l88-243 90 243h76L311 115c-10-28-29-42-55-42Z" fill="url(#gold)"/>
-<path d="M174 291h164l22 59H152l22-59Z" fill="url(#shine)"/>
-<path d="M256 73c-26 0-45 14-55 42L91 414h76l88-243 90 243h76L311 115c-10-28-29-42-55-42Z" fill="none" stroke="#fff1c8" stroke-opacity=".5" stroke-width="3" stroke-linejoin="round"/>
-<path d="M338 101l8-20 8 20 20 8-20 8-8 20-8-20-20-8 20-8Z" fill="#fff0c4" filter="url(#softGlow)"/>
-<circle cx="345" cy="109" r="4" fill="#fff"/>
-<path d="M116 445h280" stroke="#8b7045" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
+<rect x="22" y="22" width="468" height="468" rx="126" fill="url(#surface)" stroke="url(#frame)" stroke-width="7" filter="url(#shadow)"/>
+<rect x="31" y="31" width="450" height="450" rx="116" fill="url(#halo)"/>
+<path d="M113 390 221 132c8-20 20-31 35-31s27 11 35 31l108 258" fill="none" stroke="url(#mark)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M163 293c52-23 134-23 186 0" fill="none" stroke="url(#mark)" stroke-width="34" stroke-linecap="round"/>
+<path d="M198 370c38 13 78 13 116 0" fill="none" stroke="#b8ddf4" stroke-opacity=".85" stroke-width="10" stroke-linecap="round"/>
+<path d="M320 130c20-21 43-32 68-32" fill="none" stroke="url(#highlight)" stroke-width="10" stroke-linecap="round" opacity=".95"/>
+<path d="m390 72 9 21 21 9-21 9-9 21-9-21-21-9 21-9z" fill="#ffffff" stroke="#b2c4fa" stroke-width="2" filter="url(#spark)"/>
+<circle cx="390" cy="102" r="4" fill="#ffffff"/>
+<path d="M95 421c95 48 230 48 322 0" fill="none" stroke="url(#frame)" stroke-width="5" stroke-linecap="round" opacity=".8"/>
 </svg>
