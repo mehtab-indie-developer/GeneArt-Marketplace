@@ -234,7 +234,7 @@ jobs:
           const catchMarker="    }\n  }catch(error){\n    console.error('GeneArt 3D HDR sphere viewer:',error);";
           const catchIndex=s.indexOf(catchMarker,asyncHdrIndex);
           if(catchIndex<0)throw new Error('Could not locate end of raw HDR late-load block');
-          s=s.slice(0,asyncHdrIndex)+s.slice(catchIndex);
+          s=s.slice(0,asyncHdrIndex)+s.slice(catchIndex+6);
 
           swap(
             "  const runtime={items:collection,index:initialIndex,slideshowTimer:null,renderer:null,texture:null,geometry:null,material:null,raf:0,resizeHandler:null,cleanupControls:null,keyHandler:null,panoramaAsset:null};",
