@@ -15,6 +15,7 @@
 <script src="vibeedit.js?v=23" defer></script>
 </head>
 <body>
+<section class="reference-splash" id="referenceSplash" aria-label="VibeEdit studio preview"><button type="button" id="launchFromSplash" aria-label="Open VibeEdit intro"><img src="vibeedit-reference-splash.webp" alt="VibeEdit video editing workspace preview"><span>OPEN VIBEEDIT <b>↗</b></span></button><p>CLICK TO ENTER YOUR CREATOR STUDIO</p></section>
 <div class="app-shell" id="editorApp" hidden>
 <header class="topbar">
  <a class="brand" href="../index.html" aria-label="Back to GeneArt"><span class="brand-wordmark">VibeEdit</span><span class="brand-byline">BY GENEART</span></a>
@@ -56,6 +57,7 @@
    <button type="button" class="tool-rail-button" data-rail-tool="text"><span>T</span><b>Text</b></button>
    <button type="button" class="tool-rail-button" data-rail-tool="elements"><span>◇</span><b>Elements</b></button>
    <button type="button" class="tool-rail-button" data-rail-tool="stickers"><span>✦</span><b>Stickers</b></button>
+   <button type="button" class="tool-rail-button" data-rail-tool="particles"><span>✧</span><b>Particles</b></button>
    <button type="button" class="tool-rail-button" data-rail-tool="filter"><span>◈</span><b>Filters</b></button>
    <button type="button" class="tool-rail-button" data-rail-tool="audio"><span>♫</span><b>Audio</b></button>
    <button type="button" class="tool-rail-button" data-rail-tool="transitions"><span>⤢</span><b>Transition</b></button>
@@ -151,6 +153,7 @@
     <div class="ruler-row"><div class="track-label ruler-label">TIME</div><div class="ruler" id="ruler"><span>00:00</span></div></div>
     <div class="track-row"><div class="track-label"><b>V1</b><span>VIDEO 1</span><button type="button" data-add-track="video" aria-label="Add video">＋</button></div><div class="track-lane" data-track-lane="video"></div></div>
     <div class="track-row"><div class="track-label"><b>V2</b><span>VIDEO 2 / OVERLAY</span><button type="button" data-add-track="overlay" aria-label="Add overlay">＋</button></div><div class="track-lane" data-track-lane="overlay"></div></div>
+    <div class="track-row"><div class="track-label"><b>FX</b><span>PARTICLE FX</span><button type="button" data-add-track="particle" aria-label="Add particle effect">＋</button></div><div class="track-lane" data-track-lane="particle"></div></div>
     <div class="track-row"><div class="track-label"><b>A1</b><span>AUDIO</span><button type="button" data-add-track="audio" aria-label="Add audio">＋</button></div><div class="track-lane" data-track-lane="audio"></div></div>
     <div class="track-row"><div class="track-label"><b>CC</b><span>CAPTIONS / TEXT</span><button type="button" data-add-track="text" aria-label="Add caption or text">＋</button></div><div class="track-lane" data-track-lane="text"></div></div>
     <div class="timeline-playhead" id="timelinePlayhead"></div>
@@ -165,6 +168,48 @@
    <label class="export-field">Quality<select id="exportBitrate"><option value="standard">Standard</option><option value="high" selected>High</option><option value="maximum">Maximum</option></select></label>
    <button type="button" id="dockExportButton" class="export-dock-button"><span>⇧</span> Export video</button>
   </aside>
+  <section class="editor-bottom-dock" id="editorBottomDock" aria-label="Quick editing panels">
+   <div class="bottom-dock-card bottom-filter-card">
+    <div class="bottom-dock-heading"><strong>Filters <small>FT1–FT69</small></strong><button type="button" data-open-effects>All filters ↗</button></div>
+    <div class="bottom-filter-row">
+     <button type="button" data-bottom-filter="1"><i class="bottom-filter-thumb filter-thumb-1"></i><b>FT01</b></button>
+     <button type="button" data-bottom-filter="2"><i class="bottom-filter-thumb filter-thumb-2"></i><b>FT02</b></button>
+     <button type="button" data-bottom-filter="3"><i class="bottom-filter-thumb filter-thumb-3"></i><b>FT03</b></button>
+     <button type="button" data-bottom-filter="4"><i class="bottom-filter-thumb filter-thumb-4"></i><b>FT04</b></button>
+     <button type="button" data-bottom-filter="5"><i class="bottom-filter-thumb filter-thumb-5"></i><b>FT05</b></button>
+    </div>
+   </div>
+   <div class="bottom-dock-card" id="audioToolsDock">
+    <div class="bottom-dock-heading"><strong>Audio tools</strong><span>TRIM & CROP</span></div>
+    <div class="bottom-dock-actions">
+     <button type="button" data-audio-dock="trim"><span>✂</span>Trim audio</button>
+     <button type="button" data-audio-dock="crop"><span>◫</span>Crop audio</button>
+     <button type="button" data-audio-dock="fade"><span>◒</span>Fade</button>
+    </div>
+   </div>
+   <div class="bottom-dock-card bottom-adjust-card">
+    <div class="bottom-dock-heading"><strong>Adjust</strong><span>SELECTED CLIP</span></div>
+    <div class="bottom-adjust-grid">
+     <label>Exposure<input type="range" min="-3" max="3" step=".05" value="0" data-bottom-adjust="exposure"><output>0</output></label>
+     <label>Contrast<input type="range" min="0" max="200" step="1" value="100" data-bottom-adjust="contrast"><output>100</output></label>
+     <label>Saturation<input type="range" min="0" max="200" step="1" value="100" data-bottom-adjust="saturation"><output>100</output></label>
+     <label>Warmth<input type="range" min="-100" max="100" step="1" value="0" data-bottom-adjust="warmth"><output>0</output></label>
+     <label>Fade<input type="range" min="0" max="100" step="1" value="0" data-bottom-adjust="fade"><output>0</output></label>
+     <label>Vignette<input type="range" min="0" max="100" step="1" value="0" data-bottom-adjust="vignette"><output>0</output></label>
+     <label>Shadows<input type="range" min="-100" max="100" step="1" value="0" data-bottom-adjust="shadows"><output>0</output></label>
+     <label>Highlights<input type="range" min="-100" max="100" step="1" value="0" data-bottom-adjust="highlights"><output>0</output></label>
+    </div>
+   </div>
+   <div class="bottom-dock-card bottom-particle-card">
+    <div class="bottom-dock-heading"><strong>Effects</strong><button type="button" data-open-particles>20 free particle FX ↗</button></div>
+    <div class="bottom-particle-row">
+     <button type="button" data-bottom-particle="sparkles"><i>✦</i><b>Sparkles</b></button>
+     <button type="button" data-bottom-particle="fire"><i>♨</i><b>Embers</b></button>
+     <button type="button" data-bottom-particle="smoke"><i>☁</i><b>Smoke</b></button>
+     <button type="button" data-bottom-particle="hearts"><i>♥</i><b>Hearts</b></button>
+    </div>
+   </div>
+  </section>
  </section>
 
  <aside class="panel inspector-panel" id="inspectorPanel">
@@ -235,7 +280,7 @@
  </div>
 </section>
 
-<section class="start-screen" id="startScreen">
+<section class="start-screen" id="startScreen" hidden>
  <div class="intro-orb intro-orb-a" aria-hidden="true"></div><div class="intro-orb intro-orb-b" aria-hidden="true"></div>
  <header class="intro-nav">
   <a class="brand intro-brand" href="../index.html" aria-label="Back to GeneArt"><span class="brand-wordmark">VibeEdit</span><span class="brand-byline">BY GENEART</span></a>
@@ -293,6 +338,13 @@
 <script>
 (function(){
  document.addEventListener('click',function(event){
+  const launch=event.target.closest('#launchFromSplash');
+  if(launch){
+   const splash=document.getElementById('referenceSplash'),intro=document.getElementById('startScreen');
+   if(splash)splash.hidden=true;
+   if(intro)intro.hidden=false;
+   return;
+  }
   const button=event.target.closest('#startImportButton');
   if(!button)return;
   const intro=document.getElementById('startScreen'),editor=document.getElementById('editorApp');
