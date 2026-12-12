@@ -7,7 +7,7 @@
 <meta name="description" content="GTV by GeneArt — video discovery platform.">
 <title>GTV — GeneArt Video Theatre</title>
 <link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
-<link rel="stylesheet" href="gtv.css?v=20261213-platform-icons-04">
+<link rel="stylesheet" href="gtv.css?v=20261213-member-card-05">
 </head>
 <body>
 <header class="gtv-topbar">
@@ -109,7 +109,26 @@
    <div class="gtv-modal-kicker">REGISTRATION COMPLETE</div><h2>Your creator account is ready</h2>
    <p class="gtv-modal-intro">Save this unique G-Code. You need it to open your profile.</p>
    <div class="gtv-code-card"><span>Your G-Code</span><strong id="gtvIssuedCode"></strong><button id="gtvCopyCode" type="button">Copy</button></div>
-   <p class="gtv-code-warning">Lost G-Code means you cannot open this account in this version.</p>
+   <div class="gtv-member-card-section">
+    <div class="gtv-member-card-section-heading"><span class="gtv-modal-kicker">YOUR GTV CREATOR CARD</span><p>Download this card as a PNG image for your records.</p></div>
+    <div class="gtv-member-card" id="gtvSuccessMemberCard" role="img" aria-label="GTV creator membership card">
+ <div class="gtv-member-card-top">
+  <div class="gtv-member-card-brand"><span class="gtv-member-card-mark">G</span><span><strong>GTV</strong><small>GENEART VIDEO THEATRE</small></span></div>
+  <span class="gtv-member-card-contactless" aria-hidden="true">)))</span>
+  <span class="gtv-member-card-edition">CREATOR EDITION</span>
+ </div>
+ <div class="gtv-member-card-chip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div class="gtv-member-card-code"><span>G-CODE · PRIVATE ACCOUNT CODE</span><strong data-card-code></strong></div>
+ <div class="gtv-member-card-bottom">
+  <div><span>CARD HOLDER</span><strong data-card-name></strong></div>
+  <div><span>MEMBER SINCE</span><strong data-card-date></strong></div>
+  <span class="gtv-member-card-wordmark">GTV</span>
+ </div>
+ <div class="gtv-member-card-gloss" aria-hidden="true"></div>
+</div>
+    <button class="gtv-primary-action gtv-member-card-download" id="gtvDownloadSuccessCard" type="button">Download creator card · PNG</button>
+   </div>
+   <p class="gtv-code-warning">Your G-Code opens your profile in this prototype. Keep this card private and do not post it publicly. This is GTV account proof, not a government identity card.</p>
    <button class="gtv-primary-action" id="gtvFinishRegistration" type="button">Done</button>
   </div>
 
@@ -188,6 +207,25 @@
       <div class="gtv-profile-platform-form-actions"><button class="gtv-primary-action" type="submit">Save platform links</button><button class="gtv-secondary-action" id="gtvCancelPlatformEdit" type="button">Cancel</button></div>
      </form>
     </section>
+    <section class="gtv-profile-member-card-section" aria-labelledby="gtvProfileMemberCardTitle">
+     <div class="gtv-profile-section-heading"><div><span class="gtv-modal-kicker">ACCOUNT PROOF</span><h3 id="gtvProfileMemberCardTitle">Creator membership card</h3></div><button class="gtv-primary-action gtv-member-card-download" id="gtvDownloadProfileCard" type="button">Download PNG</button></div>
+     <div class="gtv-member-card" id="gtvProfileMemberCard" role="img" aria-label="GTV creator membership card">
+ <div class="gtv-member-card-top">
+  <div class="gtv-member-card-brand"><span class="gtv-member-card-mark">G</span><span><strong>GTV</strong><small>GENEART VIDEO THEATRE</small></span></div>
+  <span class="gtv-member-card-contactless" aria-hidden="true">)))</span>
+  <span class="gtv-member-card-edition">CREATOR EDITION</span>
+ </div>
+ <div class="gtv-member-card-chip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div class="gtv-member-card-code"><span>G-CODE · PRIVATE ACCOUNT CODE</span><strong data-card-code></strong></div>
+ <div class="gtv-member-card-bottom">
+  <div><span>CARD HOLDER</span><strong data-card-name></strong></div>
+  <div><span>MEMBER SINCE</span><strong data-card-date></strong></div>
+  <span class="gtv-member-card-wordmark">GTV</span>
+ </div>
+ <div class="gtv-member-card-gloss" aria-hidden="true"></div>
+</div>
+     <p class="gtv-code-warning">Keep your G-Code private. Anyone who has it may be able to open this browser-stored profile.</p>
+    </section>
     <section class="gtv-profile-details" aria-label="Creator details">
      <div class="gtv-profile-detail"><span>Creator email</span><strong id="gtvProfileEmail"></strong></div>
      <div class="gtv-profile-detail"><span>Member since</span><strong id="gtvProfileJoined"></strong></div>
@@ -201,6 +239,6 @@
 </section>
 
 <div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
-<script src="gtv.js?v=20261213-platform-icons-04" defer></script>
+<script src="gtv.js?v=20261213-member-card-05" defer></script>
 </body>
 </html>
