@@ -319,3 +319,12 @@ body.gtv-modal-open{overflow:hidden}
 .gtv-subscriptions-empty h2{margin:10px 0 5px;color:#393329;font-size:20px}
 .gtv-subscriptions-empty p{max-width:400px;margin:0;color:#877f71;font-size:11px;line-height:1.6}
 @media(max-width:650px){.gtv-subscriptions-view{padding-top:5px}.gtv-subscriptions-grid{grid-template-columns:1fr}.gtv-subscription-card{align-items:flex-start}.gtv-subscription-actions{min-width:95px}.gtv-profile-gtv-subscribe{margin-top:12px}}
+
+/* GTV header: show the signed-in creator's saved avatar, not a letter mark. */
+.gtv-top-avatar{padding:0;overflow:hidden;cursor:pointer;flex:none}
+.gtv-top-avatar .gtv-top-avatar-frame{width:35px;height:35px;padding:2px}
+.gtv-top-avatar .gtv-top-avatar-frame:before{inset:0}
+.gtv-top-avatar .gtv-top-avatar-frame svg{width:100%;height:100%}
+.gtv-top-avatar .gtv-top-person-icon{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gtv-top-avatar.has-profile-avatar{background:#f8f2e7;border-color:#dfd3ba}
+.gtv-top-avatar:focus-visible{outline:2px solid var(--gold-dark);outline-offset:3px}
