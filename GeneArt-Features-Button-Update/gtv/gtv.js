@@ -67,6 +67,7 @@ function resetForm(){
  $('#gtvSocialCount').textContent='0 of 4 selected';
  $('#gtvFormError').hidden=true;
  latestCode='';
+ chooseAvatar(avatars[0]);
 }
 function validUrl(value){
  try{const u=new URL(value);return (u.protocol==='https:'||u.protocol==='http:')?u.href:null;}catch(_){return null;}
@@ -106,7 +107,8 @@ function findProfile(){
  if(code!==null)showProfile(code);
 }
 
-buildAvatarPicker();\nconst toggle=$('#gtvMenuToggle'),layout=$('#gtvLayout');
+buildAvatarPicker();
+const toggle=$('#gtvMenuToggle'),layout=$('#gtvLayout');
 toggle.addEventListener('click',()=>{
  const collapsed=layout.classList.toggle('is-collapsed');
  toggle.setAttribute('aria-expanded',String(!collapsed));
