@@ -7,7 +7,7 @@
 <meta name="description" content="GTV by GeneArt — video discovery platform.">
 <title>GTV — GeneArt Video Theatre</title>
 <link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
-<link rel="stylesheet" href="gtv.css?v=20261212-avatar-picker-01">
+<link rel="stylesheet" href="gtv.css?v=20261212-svg-avatar-profile-01">
 </head>
 <body>
 <header class="gtv-topbar">
@@ -80,9 +80,9 @@
     <label class="gtv-field"><span>Creator name <b>*</b></span><input name="name" type="text" maxlength="70" autocomplete="name" required placeholder="Your public creator name"></label>
     <label class="gtv-field"><span>Email address <b>*</b></span><input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></label>
     <label class="gtv-field"><span>Bio</span><textarea name="bio" rows="3" maxlength="500" placeholder="Tell viewers about yourself (optional)"></textarea></label>
-    <fieldset class="gtv-avatar-fieldset"><legend>Choose your avatar <small>Pick one</small></legend>
-     <p class="gtv-social-help">Choose one of these 24 profile avatars. You can change it when editing your profile becomes available.</p>
-     <div class="gtv-avatar-options" id="gtvAvatarChoices" role="group" aria-label="Choose a profile avatar"></div>
+    <fieldset class="gtv-avatar-fieldset"><legend>Choose your avatar <small>64 circular SVG styles</small></legend>
+     <p class="gtv-social-help">Pick a circular illustrated portrait. Some have twinkling effects and every selection has an animated border.</p>
+     <div class="gtv-avatar-options" id="gtvAvatarChoices" role="group" aria-label="Choose one of 64 circular illustrated avatars"></div>
     </fieldset>
     <fieldset class="gtv-social-fieldset"><legend>Social profiles <small>Choose up to 4</small></legend>
      <p class="gtv-social-help">Tick the platforms you use and add your profile URL. Only social icons will appear on your profile.</p>
@@ -111,16 +111,19 @@
    <p class="gtv-code-warning">Lost G-Code means you cannot open this account in this version.</p>
    <button class="gtv-primary-action" id="gtvFinishRegistration" type="button">Done</button>
   </div>
-  <div id="gtvProfileView" hidden>
-   <div class="gtv-modal-kicker">GTV CREATOR PROFILE</div><h2 id="gtvProfileName"></h2>
-   <p class="gtv-profile-code" id="gtvProfileCode"></p><p class="gtv-profile-bio" id="gtvProfileBio"></p>
-   <div class="gtv-profile-socials" id="gtvProfileSocials"></div><p class="gtv-profile-email" id="gtvProfileEmail"></p>
-   <button class="gtv-primary-action" type="button" data-gtv-close>Close profile</button>
+  <div id="gtvProfileView" class="gtv-profile-page" hidden>
+   <header class="gtv-profile-header"><a class="gtv-profile-brand" href="index.html"><span class="gtv-profile-brand-mark">G</span><span><strong>GTV</strong><small>CREATOR PROFILE</small></span></a><button class="gtv-profile-close" type="button" data-gtv-close><span aria-hidden="true">×</span> Close profile</button></header>
+   <main class="gtv-profile-content">
+    <section class="gtv-profile-hero" aria-label="Creator information"><div class="gtv-profile-avatar" id="gtvProfileAvatar" aria-hidden="true"></div><div class="gtv-profile-identity"><div class="gtv-modal-kicker">GTV CREATOR</div><h2 id="gtvProfileName"></h2><p class="gtv-profile-code" id="gtvProfileCode"></p><p class="gtv-profile-bio" id="gtvProfileBio"></p><div class="gtv-profile-socials" id="gtvProfileSocials" aria-label="Social links"></div></div></section>
+    <section class="gtv-profile-details" aria-label="Creator account details"><div class="gtv-profile-detail"><span>Account email</span><strong>Stored with this creator account</strong></div><div class="gtv-profile-detail"><span>Member since</span><strong id="gtvProfileJoined"></strong></div><div class="gtv-profile-detail"><span>Creator videos</span><strong id="gtvProfileVideoCount">0 videos</strong></div></section>
+    <section class="gtv-profile-videos" aria-labelledby="gtvProfileVideosTitle"><div class="gtv-profile-section-heading"><div><span class="gtv-modal-kicker">CREATOR LIBRARY</span><h3 id="gtvProfileVideosTitle">Videos</h3></div></div><div class="gtv-profile-video-grid" id="gtvProfileVideos"></div></section>
+    <footer class="gtv-profile-footer">GTV · GeneArt Video Theatre</footer>
+   </main>
   </div>
  </div>
 </section>
 
 <div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
-<script src="gtv.js?v=20261212-avatar-picker-01" defer></script>
+<script src="gtv.js?v=20261212-svg-avatar-profile-01" defer></script>
 </body>
 </html>
