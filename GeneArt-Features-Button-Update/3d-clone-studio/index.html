@@ -103,10 +103,10 @@ button.nav{font:600 12px 'DM Sans';cursor:pointer;text-align:left;border:1px sol
 .studio-nav .nav:hover{background:#15273a;border-color:#2d4b64;color:#e7f4ff}
 .studio-nav .nav.active{background:#163642;border-color:#2e7778;color:#8ff0e3;box-shadow:inset 0 -2px #5ce0d2}
 .studio-nav .nav .ico{width:auto;font-size:14px}
-.layout{grid-template-columns:minmax(0,1fr) 330px;min-height:calc(100vh - 121px);align-items:start}
+.layout{display:flex!important;flex-direction:row;align-items:flex-start;min-height:calc(100vh - 121px);width:100%}
 .sidebar{display:none!important}
-.workspace{padding:17px 19px;min-width:0;width:100%}
-.rightbar{position:sticky;top:10px;right:auto;width:auto;height:calc(100vh - 140px);max-height:calc(100vh - 140px);overflow-y:auto;align-self:start;display:block;padding:15px 14px;border-left:1px solid var(--line);overscroll-behavior:contain}
+.workspace{flex:1 1 auto;min-width:0;width:auto;padding:17px 19px}
+.rightbar{position:sticky;top:10px;right:auto;flex:0 0 330px;width:330px;max-width:330px;height:calc(100vh - 140px);max-height:calc(100vh - 140px);overflow-y:auto;align-self:flex-start;display:block;padding:15px 14px;border-left:1px solid var(--line);overscroll-behavior:contain}
 .viewport{height:clamp(450px,55vh,650px);min-height:430px}
 .viewgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .stage{min-width:0}
@@ -141,8 +141,9 @@ button.nav{font:600 12px 'DM Sans';cursor:pointer;text-align:left;border:1px sol
 #textureMaterialSelect{font-size:10px}
 #textureRepeat{width:100%;accent-color:var(--cyan)}
 @media(min-width:901px) and (max-width:1100px){
- .layout{grid-template-columns:minmax(0,1fr) 290px}
- .rightbar{width:auto;height:calc(100vh - 140px);max-height:calc(100vh - 140px);position:sticky}
+ .layout{display:flex!important;flex-direction:row;align-items:flex-start}
+ .workspace{flex:1 1 auto;min-width:0}
+ .rightbar{flex:0 0 290px;width:290px;max-width:290px;height:calc(100vh - 140px);max-height:calc(100vh - 140px);position:sticky}
  .viewport{height:clamp(410px,52vh,570px);min-height:390px}
  .workspace{padding:14px}
  .studio-nav{gap:14px;padding:8px 14px}
@@ -153,9 +154,9 @@ button.nav{font:600 12px 'DM Sans';cursor:pointer;text-align:left;border:1px sol
  .topbar{padding:0 13px}
  .topright{gap:6px}
  .topright .btn{padding:7px 9px;font-size:10px}
- .layout{display:flex;flex-direction:column;min-height:calc(100vh - 110px)}
- .workspace{padding:13px;width:100%}
- .rightbar{position:static;width:100%;height:auto;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-left:0;border-top:1px solid var(--line);padding:14px}
+ .layout{display:flex!important;flex-direction:column;min-height:calc(100vh - 110px);width:100%}
+ .workspace{flex:1 1 auto;padding:13px;width:100%;min-width:0}
+ .rightbar{position:static;flex:1 1 auto;width:100%;max-width:none;height:auto;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-left:0;border-top:1px solid var(--line);padding:14px}
  .rightbar>div:first-child{grid-column:1/-1}
  .rightbar .section{border-top:1px solid var(--line);border-right:0;padding:12px 0}
  .rightbar .section:nth-of-type(2),.rightbar .section:nth-of-type(3){grid-column:1/-1}
