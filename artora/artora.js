@@ -712,25 +712,30 @@ let brushCursor = $('#brushCursor');
 let textEditor = $('#textEditor');
 
 drawSelection = function(layer) {
- if (activeTool !== 'select') return;
- const b = getBounds(layer);
- const r = canvas.getBoundingClientRect();
- const handleSize = 8 * (doc.width / r.width);
+ const b=getBounds(layer);
+ if(activeTool!=='select')return;
+ const r=canvas.getBoundingClientRect();
+ const scale=doc.width/Math.max(1,r.width);
+ const handleSize=9*scale;
  ctx.save();
- ctx.strokeStyle = '#526879';
- ctx.lineWidth = 1.3 * (doc.width / r.width);
- ctx.setLineDash([5 * (doc.width / r.width), 4 * (doc.width / r.width)]);
+ ctx.setLineDash([]);
+ ctx.strokeStyle='rgba(35,145,208,.42)';
+ ctx.lineWidth=4*scale;
+ ctx.strokeRect(b.x,b.y,b.w,b.h);
+ ctx.strokeStyle='#167fb4';
+ ctx.lineWidth=1.5*scale;
+ ctx.setLineDash([6*scale,3*scale]);
  ctx.strokeRect(b.x,b.y,b.w,b.h);
  ctx.setLineDash([]);
- const points = [
-  [b.x,b.y], [b.x+b.w/2,b.y], [b.x+b.w,b.y],
-  [b.x+b.w,b.y+b.h/2], [b.x+b.w,b.y+b.h],
-  [b.x+b.w/2,b.y+b.h], [b.x,b.y+b.h], [b.x,b.y+b.h/2]
+ const points=[
+  [b.x,b.y],[b.x+b.w/2,b.y],[b.x+b.w,b.y],
+  [b.x+b.w,b.y+b.h/2],[b.x+b.w,b.y+b.h],
+  [b.x+b.w/2,b.y+b.h],[b.x,b.y+b.h],[b.x,b.y+b.h/2]
  ];
  points.forEach(function(p){
-  ctx.fillStyle = '#f5f8fb';
-  ctx.strokeStyle = '#344a5b';
-  ctx.lineWidth = 1.2 * (doc.width / r.width);
+  ctx.fillStyle='#ffffff';
+  ctx.strokeStyle='#087bb5';
+  ctx.lineWidth=1.5*scale;
   ctx.beginPath();
   ctx.rect(p[0]-handleSize/2,p[1]-handleSize/2,handleSize,handleSize);
   ctx.fill();ctx.stroke();
@@ -998,7 +1003,7 @@ function pointerMoveUpgrade(event) {
   } else {
    action.layer.x=action.originX+dx;action.layer.y=action.originY+dy;
   }
-  renderCanvas(false);
+  renderCanvas(true);
  } else if(action.kind==='resize') {
   resizeLayerFromOriginal(action.layer,action.original,action.handle,action.start,point);
   renderCanvas(false);
@@ -2566,9 +2571,21 @@ $('#exportPng').addEventListener('click',exportPng);
 
 /* Region selections: rectangle, ellipse, freehand lasso and true non-destructive Magic Wand. */
 let activeSelectionMask = null;
+let activeSelectionTint = null;
 let activeSelectionBounds = null;
 let activeSelectionOutline = null;
 let selectionPreview = null;
+function buildSelectionTint(mask) {
+  const tint = document.createElement('canvas');
+  tint.width = mask.width; tint.height = mask.height;
+  const tintContext = tint.getContext('2d');
+  if (!tintContext) return mask;
+  tintContext.fillStyle = '#2699e8';
+  tintContext.fillRect(0, 0, tint.width, tint.height);
+  tintContext.globalCompositeOperation = 'destination-in';
+  tintContext.drawImage(mask, 0, 0);
+  return tint;
+}
 const selectionTools = new Set(['select-rect','select-ellipse','lasso']);
 
 function pointBounds(points) {
@@ -2591,14 +2608,15 @@ function maskCanvasFromOutline(outline) {
 }
 function setActiveSelection(mask,bounds,outline) {
   activeSelectionMask=mask;
+  activeSelectionTint=buildSelectionTint(mask);
   activeSelectionBounds=bounds;
   activeSelectionOutline=outline||{mode:'rect',x:bounds.x,y:bounds.y,w:bounds.w,h:bounds.h};
   selectionPreview=null;
-  renderCanvas(false);
-  say('Selection created. Use Delete, Copy to new layer or Crop to selection.');
+  renderCanvas(true);
+  say('Selection created. Blue shading marks the selected pixels. Use Delete, Copy to new layer or Crop to selection.');
 }
 function clearActiveSelection() {
-  activeSelectionMask=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
+  activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
   renderCanvas(true);
 }
 function drawSelectionOutline(ctx2, outline) {
@@ -2612,10 +2630,12 @@ function drawSelectionOutline(ctx2, outline) {
       else ctx2.rect(outline.x,outline.y,outline.w,outline.h);
     }
   };
-  ctx2.save();path();ctx2.lineWidth=Math.max(1.2,doc.width/Math.max(1,canvas.getBoundingClientRect().width));
-  ctx2.setLineDash([6*doc.width/Math.max(1,canvas.getBoundingClientRect().width),4*doc.width/Math.max(1,canvas.getBoundingClientRect().width)]);
-  ctx2.lineDashOffset=0;ctx2.strokeStyle='#17202a';ctx2.stroke();
-  ctx2.lineDashOffset=5*doc.width/Math.max(1,canvas.getBoundingClientRect().width);ctx2.strokeStyle='#f5f9fd';ctx2.stroke();
+  const scale=doc.width/Math.max(1,canvas.getBoundingClientRect().width);
+  ctx2.save();path();ctx2.lineJoin='round';
+  ctx2.setLineDash([]);ctx2.lineWidth=Math.max(3,scale*3.2);ctx2.strokeStyle='rgba(14,103,158,.72)';ctx2.stroke();
+  ctx2.lineWidth=Math.max(1.4,scale*1.45);ctx2.setLineDash([6*scale,4*scale]);
+  ctx2.lineDashOffset=0;ctx2.strokeStyle='#123b57';ctx2.stroke();
+  ctx2.lineDashOffset=5*scale;ctx2.strokeStyle='#ffffff';ctx2.stroke();
   ctx2.restore();
 }
 const baseRenderCanvasForSelection=renderCanvas;
@@ -2624,7 +2644,7 @@ renderCanvas=function(showSelection) {
   if(showSelection!==false) {
     const mask=activeSelectionMask;
     if(mask) {
-      ctx.save();ctx.globalAlpha=.2;ctx.drawImage(mask,0,0);ctx.restore();
+      ctx.save();ctx.globalAlpha=.22;ctx.drawImage(activeSelectionTint||mask,0,0);ctx.restore();
       drawSelectionOutline(ctx,activeSelectionOutline);
     }
     if(selectionPreview) {
@@ -2642,15 +2662,15 @@ function beginRegionSelection(mode,point,event) {
   if(canvas.setPointerCapture)canvas.setPointerCapture(event.pointerId);
   pointerAction={kind:'region-selection',mode,start:point,points:[point]};
   selectionPreview={mode,points:[point],bounds:{x:point.x,y:point.y,w:0,h:0}};
-  activeSelectionMask=null;activeSelectionBounds=null;activeSelectionOutline=null;
-  $('#stageHint').hidden=true;renderCanvas(false);
+  activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;
+  $('#stageHint').hidden=true;renderCanvas(true);
 }
 function updateRegionSelection(point) {
   const action=pointerAction;if(!action||action.kind!=='region-selection')return;
   if(action.mode==='lasso')action.points.push(point);
   const points=action.mode==='lasso'?action.points:[action.start,point];
   selectionPreview={mode:action.mode,points:points,bounds:pointBounds(points)};
-  renderCanvas(false);
+  renderCanvas(true);
 }
 function finishRegionSelection() {
   const action=pointerAction;if(!action||action.kind!=='region-selection')return;
@@ -2765,8 +2785,8 @@ function invertActiveSelection() {
     if(alpha){const p=i/4,x=p%w,y=(p/w)|0;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);}
   }
   mask.getContext('2d').putImageData(out,0,0);
-  activeSelectionMask=mask;activeSelectionBounds={x:minX,y:minY,w:Math.max(1,maxX-minX+1),h:Math.max(1,maxY-minY+1)};
-  activeSelectionOutline={mode:'magic',x:0,y:0,w:doc.width,h:doc.height};renderCanvas(false);say('Selection inverted.');
+  activeSelectionMask=mask;activeSelectionTint=buildSelectionTint(mask);activeSelectionBounds={x:minX,y:minY,w:Math.max(1,maxX-minX+1),h:Math.max(1,maxY-minY+1)};
+  activeSelectionOutline={mode:'magic',x:0,y:0,w:doc.width,h:doc.height};renderCanvas(true);say('Selection inverted.');
 }
 function selectAllCanvas() {
   const outline={mode:'rect',x:0,y:0,w:doc.width,h:doc.height};
