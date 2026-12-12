@@ -79,7 +79,7 @@ const BASE = 'http://127.0.0.1:8787';
     await launch.click();
     await page.waitForURL(url => /\/artora\/(?:index\.html)?\/?$/.test(url.pathname), { timeout: 15000 });
 
-    await page.waitForURL(url => url.pathname.endsWith('/artora/welcome.html'), { timeout: 15000 });
+    await page.waitForURL(url => url.pathname.endsWith('/artora/welcome') || url.pathname.endsWith('/artora/welcome.html'), { timeout: 15000 });
     await page.locator('.welcome-hero h1').waitFor({ state: 'visible' });
     const showcaseImage = await page.locator('.showcase-artwork img').evaluate(async img => {
       await img.decode();
@@ -90,7 +90,7 @@ const BASE = 'http://127.0.0.1:8787';
     const welcomeCopy = await page.locator('.welcome-hero').innerText();
     assert(welcomeCopy.includes('Paint it. Shape it.'), 'The welcome page does not explain the creative purpose of Artora');
     await page.locator('.welcome-hero .primary-launch').click();
-    await page.waitForURL(url => url.pathname.endsWith('/artora/index.html') && url.searchParams.get('launch') === '1', { timeout: 15000 });
+    await page.waitForURL(url => (url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html')) && url.searchParams.get('launch') === '1', { timeout: 15000 });
     await page.locator('#startScreen').waitFor({ state: 'hidden' });
     const canvas = page.locator('#artboard');
     await canvas.waitFor({ state: 'visible' });
