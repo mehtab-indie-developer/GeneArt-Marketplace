@@ -557,7 +557,7 @@ function renderInspector(){
    '<div class="field-grid">'+color('Highlight colour','highlightColor',c.highlightColor||'#ffe16a')+range('Highlight opacity','highlightOpacity',c.highlightOpacity||0,0,100,1)+'</div>'+
    '<div class="field-grid">'+color('Text background','textBackground',c.textBackground||'#080d14')+range('Background opacity','backgroundOpacity',c.backgroundOpacity||0,0,100,1)+'</div>'+
    fieldSelect('Texture','texture',textures,c.texture||'none')+
-   '<div class="field-grid">'+color('Shadow colour','shadowColor',c.shadowColor||'#000000')+range('Shadow blur','shadowBlur',c.shadowBlur??14,0,80,1)+'</div>'+
+   '<div class="field-grid">'+color('Shadow colour','shadowColor',c.shadowColor||'#000000')+range('Shadow blur','shadowBlur',c.shadowBlur??14,0,80,1)+range('Shadow offset','shadowOffset',c.shadowOffset??3,0,40,1)+'</div>'+
    '<div class="field-grid">'+range('3D depth','depth',c.depth||0,0,20,1)+range('Letter spacing','letterSpacing',c.letterSpacing||0,-5,30,1)+'</div>'+
    '<div class="field-grid">'+range('Bend','bend',c.bend||0,-100,100,1)+range('Perspective','perspective',c.perspective||0,-80,80,1)+'</div>'+
    '<div class="field-grid">'+range('Position X','textX',c.textX??50,0,100,1)+range('Position Y','textY',c.textY??50,0,100,1)+'</div>'+
