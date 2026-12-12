@@ -173,13 +173,13 @@ const BASE = 'http://127.0.0.1:8787';
         titleBarHeight: Math.round(document.querySelector('.topbar').getBoundingClientRect().height)
       };
     });
-    assert.equal(editorGeometry.gridRows, 6,
+    assert.equal(editorGeometry.gridRows, 7,
       'Artora workspace must allocate six rows. ' + JSON.stringify(editorGeometry));
     assert(editorGeometry.stageHeight > 500,
       'Artora central canvas workspace was collapsed. ' + JSON.stringify(editorGeometry));
     assert(editorGeometry.canvasWidth > 500 && editorGeometry.canvasHeight > 300,
       'Artora drawing canvas is not visibly sized. ' + JSON.stringify(editorGeometry));
-    assert(editorGeometry.menuWidth >= 1300 && editorGeometry.toolboxTop > editorGeometry.menuBottom + 90,
+    assert(editorGeometry.menuWidth >= 1300 && editorGeometry.toolboxTop > editorGeometry.menuBottom + 120,
       'Menus and tool settings must span above the left tools and canvas. ' + JSON.stringify(editorGeometry));
     assert(editorGeometry.toolboxWidth >= 100 && editorGeometry.toolboxWidth <= 110,
       'Artora two-column tool palette width is incorrect. ' + JSON.stringify(editorGeometry));
@@ -189,6 +189,10 @@ const BASE = 'http://127.0.0.1:8787';
       'The old Brush Presets dock must not cover History in the screenshot layout. ' + JSON.stringify(editorGeometry));
     assert(editorGeometry.titleBarHeight <= 36,
       'Artora title bar is taller than the compact reference. ' + JSON.stringify(editorGeometry));
+    assert(await page.locator('#undoAction').isVisible(), 'Undo toolbar button is hidden');
+    assert(await page.locator('#redoAction').isVisible(), 'Redo toolbar button is hidden');
+    assert(await page.locator('#openImage').isVisible(), 'Open Image toolbar button is hidden');
+    assert(await page.locator('#newDocument').isVisible(), 'New Page toolbar button is hidden');
 
     await page.locator('.tool-button[data-tool="brush"]').click();
     await page.locator('#brushPreset').selectOption('soft');
