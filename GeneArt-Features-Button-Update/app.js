@@ -2145,15 +2145,16 @@ function audioHomeFeaturePicks(items) {
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const isAudioAsset = asset.category === 'Audio';
+  const isArtAsset = asset.category === 'Art';
   if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
   const showsCreatorOrigin = asset.category === '3D Models' || isAudioAsset;
   const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
   const previewContent = asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
     ? modelCardPreviewMarkup(asset)
     : '<img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" onerror="this.style.opacity=.18;this.alt=\'Preview unavailable\'">';
-  return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + '">' +
+  return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + '">' +
     '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
-      '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + '">' +
+      '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + '">' +
         previewContent + textureBadgeMarkup(asset) +
         '<span class="asset-kind">' + escapeHTML(asset.category) + '</span>' +
         '<span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span>' +
@@ -2294,17 +2295,6 @@ function renderMaterialSubcategoryFilters() {
       ${renderChip('all', config.allLabel)}
       ${subcategories.map(name => renderChip(name, name)).join('')}
     </div>`;
-  if (state.category === 'Art') {
-    const heading = host.querySelector('.mat-subcat-filter-heading');
-    if (heading && !heading.querySelector('[data-open-art-demo]')) {
-      const link = document.createElement('a');
-      link.href = 'art-demo.html';
-      link.dataset.openArtDemo = 'true';
-      link.textContent = 'OPEN ART DEMO ↗';
-      link.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;margin-left:auto;padding:9px 13px;border:1px solid rgba(72,245,155,.42);border-radius:8px;background:rgba(30,135,76,.16);color:#baffd0;font-size:9px;font-weight:900;letter-spacing:.08em;text-decoration:none;white-space:nowrap';
-      heading.appendChild(link);
-    }
-  }
 }
 
 let geneArtAudioZipLibraryPromise = null;
@@ -2582,6 +2572,7 @@ function restoreHomeScroll() {
   window.dispatchEvent(new Event('resize'));
 }
 function closeModal() {
+  cleanupGeneArtArtRuntime();
   window.clearInterval(geneArtToolGalleryTimer);
   geneArtToolGalleryTimer = null;
   window.clearInterval(geneArtAnimationPlayerTimer);
@@ -4317,6 +4308,261 @@ function showAnimationAsset(asset) {
   }
 }
 
+
+let geneArtArtRuntime = null;
+function geneArtDisposePanorama(runtime) {
+  if (!runtime) return;
+  if (runtime.raf) cancelAnimationFrame(runtime.raf);
+  if (runtime.resizeHandler) window.removeEventListener('resize',runtime.resizeHandler);
+  if (runtime.cleanupControls) runtime.cleanupControls();
+  if (runtime.texture) runtime.texture.dispose();
+  if (runtime.material) runtime.material.dispose();
+  if (runtime.geometry) runtime.geometry.dispose();
+  if (runtime.renderer) {
+    runtime.renderer.dispose();
+    runtime.renderer.forceContextLoss();
+    runtime.renderer.domElement.remove();
+  }
+  runtime.raf=0;runtime.resizeHandler=null;runtime.cleanupControls=null;
+  runtime.texture=null;runtime.material=null;runtime.geometry=null;runtime.renderer=null;
+  runtime.panoramaAsset=null;
+}
+function cleanupGeneArtArtRuntime() {
+  const runtime=geneArtArtRuntime;
+  if (!runtime) return;
+  if (runtime.slideshowTimer) window.clearInterval(runtime.slideshowTimer);
+  if (runtime.keyHandler) document.removeEventListener('keydown',runtime.keyHandler);
+  geneArtDisposePanorama(runtime);
+  geneArtArtRuntime=null;
+}
+function geneArtArtCollection(asset) {
+  const subcategory=(Array.isArray(asset.subcategories)&&asset.subcategories[0])||'Images';
+  return ASSETS.filter(item=>item&&item.category==='Art'&&Array.isArray(item.subcategories)&&item.subcategories.includes(subcategory))
+    .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||a.name.localeCompare(b.name));
+}
+async function geneArtInitArtPanorama(asset,host,runtime) {
+  host.innerHTML='';
+  host.setAttribute('aria-label','Interactive 360 degree panorama. Drag to rotate and scroll to zoom.');
+  let THREE;
+  try { THREE=await import('three'); }
+  catch(error) {
+    if(geneArtArtRuntime===runtime)host.innerHTML='<div class="ga-art-viewer-message">The 3D viewer could not load. Check your internet connection and try again.</div>';
+    return;
+  }
+  if(geneArtArtRuntime!==runtime||host.hidden)return;
+  try {
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(76,1,.1,1500);
+    camera.position.set(0,0,.1);
+    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    host.appendChild(renderer.domElement);
+    let texture=null,geometry=null,material=null;
+    if(asset.hdrUrl) {
+      const {RGBELoader}=await import('three/addons/loaders/RGBELoader.js');
+      if(geneArtArtRuntime!==runtime){renderer.dispose();return;}
+      texture=await new RGBELoader().loadAsync(asset.hdrUrl);
+      if(geneArtArtRuntime!==runtime){texture.dispose();renderer.dispose();return;}
+      texture.mapping=THREE.EquirectangularReflectionMapping;
+      scene.background=texture;
+    } else {
+      geometry=new THREE.SphereGeometry(500,96,64);
+      geometry.scale(-1,1,1);
+      texture=new THREE.TextureLoader().load(asset.panoramaImage||asset.image,loaded=>{
+        loaded.colorSpace=THREE.SRGBColorSpace;loaded.needsUpdate=true;
+      });
+      material=new THREE.MeshBasicMaterial({map:texture});
+      scene.add(new THREE.Mesh(geometry,material));
+    }
+    runtime.renderer=renderer;runtime.texture=texture;runtime.geometry=geometry;runtime.material=material;
+    let longitude=0,latitude=0,dragging=false,lastX=0,lastY=0;
+    const resize=()=>{
+      if(geneArtArtRuntime!==runtime)return;
+      const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);
+      renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
+    };
+    const pointerDown=event=>{dragging=true;lastX=event.clientX;lastY=event.clientY;host.classList.add('is-dragging');host.setPointerCapture?.(event.pointerId);};
+    const pointerMove=event=>{
+      if(!dragging)return;
+      longitude-=(event.clientX-lastX)*.12;
+      latitude=Math.max(-82,Math.min(82,latitude+(event.clientY-lastY)*.12));
+      lastX=event.clientX;lastY=event.clientY;
+    };
+    const pointerUp=()=>{dragging=false;host.classList.remove('is-dragging');};
+    const wheel=event=>{event.preventDefault();camera.fov=Math.max(38,Math.min(88,camera.fov+event.deltaY*.035));camera.updateProjectionMatrix();};
+    host.addEventListener('pointerdown',pointerDown);
+    host.addEventListener('pointermove',pointerMove);
+    host.addEventListener('pointerup',pointerUp);
+    host.addEventListener('pointercancel',pointerUp);
+    host.addEventListener('wheel',wheel,{passive:false});
+    runtime.cleanupControls=()=>{
+      host.removeEventListener('pointerdown',pointerDown);host.removeEventListener('pointermove',pointerMove);
+      host.removeEventListener('pointerup',pointerUp);host.removeEventListener('pointercancel',pointerUp);
+      host.removeEventListener('wheel',wheel);
+    };
+    runtime.resizeHandler=resize;window.addEventListener('resize',resize);resize();
+    const animate=()=>{
+      if(geneArtArtRuntime!==runtime)return;
+      if(!dragging)longitude+=.012;
+      camera.rotation.order='YXZ';
+      camera.rotation.y=THREE.MathUtils.degToRad(longitude);
+      camera.rotation.x=THREE.MathUtils.degToRad(latitude);
+      renderer.render(scene,camera);
+      runtime.raf=requestAnimationFrame(animate);
+    };
+    animate();
+  } catch(error) {
+    console.error('GeneArt Art panorama viewer:',error);
+    if(geneArtArtRuntime===runtime)host.innerHTML='<div class="ga-art-viewer-message">The 3D view is unavailable. Check that WebGL is enabled in this browser.</div>';
+  }
+}
+function showGeneArtArtAsset(asset) {
+  cleanupGeneArtArtRuntime();
+  const items=geneArtArtCollection(asset);
+  const collection=items.length?items:[asset];
+  const initialIndex=Math.max(0,collection.findIndex(item=>item.id===asset.id));
+  const subcategory=(asset.subcategories&&asset.subcategories[0])||'Images';
+  const isPainting=subcategory==='Paintings';
+  const runtime={items:collection,index:initialIndex,slideshowTimer:null,renderer:null,texture:null,geometry:null,material:null,raf:0,resizeHandler:null,cleanupControls:null,keyHandler:null,panoramaAsset:null};
+  geneArtArtRuntime=runtime;
+  const thumbMarkup=collection.map((item,index)=>
+    '<button class="ga-art-thumb'+(index===initialIndex?' is-active':'')+'" type="button" data-art-select="'+index+'" aria-pressed="'+(index===initialIndex)+'" aria-label="Show '+escapeHTML(item.name)+'"><img src="'+escapeHTML(item.image)+'" alt="" loading="lazy"><span>'+String(index+1).padStart(2,'0')+'</span></button>'
+  ).join('');
+  const markup =
+    '<div class="ga-art-detail">'+
+      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-demo-tag">SAMPLE PREVIEW</span></header>'+
+      '<div class="ga-art-detail-grid">'+
+        '<section class="ga-art-visual-column">'+
+          '<div class="ga-art-main-stage" data-art-stage>'+
+            '<img data-art-main-preview src="'+escapeHTML(asset.image)+'" alt="'+escapeHTML(asset.name)+' preview">'+
+            '<div class="ga-art-panorama" data-art-panorama hidden></div>'+
+            '<div class="ga-art-stage-label" data-art-stage-label>'+(subcategory==='HDR Images'?'360° PANORAMA / 3D SPHERE':isPainting?'PAINTING / SLIDESHOW VIEW':'DIGITAL IMAGE / FULL PREVIEW')+'</div>'+
+          '</div>'+
+          '<div class="ga-art-view-controls"><button type="button" data-art-step="-1">← PREVIOUS</button>'+
+            (isPainting?'<button type="button" class="is-primary" data-art-slideshow>▶ START SLIDESHOW</button>':'')+
+            '<button type="button" data-art-step="1">NEXT →</button><button type="button" data-art-fullscreen>⛶ FULL SCREEN</button></div>'+
+          '<div class="ga-art-thumb-strip" aria-label="Artwork previews">'+thumbMarkup+'</div>'+
+          (subcategory==='HDR Images'?'<div class="ga-art-panorama-hint">DRAG TO ROTATE · SCROLL TO ZOOM · AUTO ROTATION</div>':'')+
+        '</section>'+
+        '<aside class="ga-art-info-panel">'+
+          '<span class="ga-art-eyebrow" data-art-subcategory>'+escapeHTML(subcategory.toUpperCase())+'</span>'+
+          '<h2 data-art-title>'+escapeHTML(asset.name)+'</h2><p data-art-description>'+escapeHTML(asset.description||'Explore this GeneArt artwork preview.')+'</p>'+
+          '<div class="ga-art-specs"><div><small>COLLECTION</small><strong>Art / '+escapeHTML(subcategory)+'</strong></div>'+
+            '<div><small>PREVIEW FORMAT</small><strong data-art-format>'+escapeHTML(asset.format||'PNG · JPG · WebP')+'</strong></div>'+
+            '<div><small>IMAGE SIZE</small><strong data-art-resolution>'+escapeHTML(asset.panoramaWidth?asset.panoramaWidth+' × '+asset.panoramaHeight:'2048 × 1152 preview')+'</strong></div>'+
+            '<div><small>LICENSE</small><strong>Demo sample — terms pending</strong></div></div>'+
+          '<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div>'+
+          '<div class="ga-art-download-grid"><button type="button" data-art-download="png">↓ PNG</button><button type="button" data-art-download="jpg">↓ JPG</button><button type="button" data-art-download="webp">↓ WEBP</button></div>'+
+          '<p class="ga-art-download-note">The sample preview is converted in your browser to the selected format. Final creator files and licenses will be shown when uploaded.</p>'+
+          '<div class="ga-art-creator"><span>GENEART / CREATOR</span><strong data-art-creator>'+escapeHTML(asset.creatorName||'Creator details pending')+'</strong></div>'+
+          '<div class="ga-art-tag-list" data-art-tags>'+ (asset.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('') +'</div>'+
+        '</aside>'+
+      '</div>'+
+    '</div>';
+  openModal(markup);
+  const panel=$('.modal-panel');
+  if(panel)panel.classList.add('ga-art-modal-panel');
+  const root=$('#modalContent .ga-art-detail');
+  if(!root)return;
+  const image=root.querySelector('[data-art-main-preview]');
+  const panorama=root.querySelector('[data-art-panorama]');
+  const title=root.querySelector('[data-art-title]');
+  const description=root.querySelector('[data-art-description]');
+  const format=root.querySelector('[data-art-format]');
+  const resolution=root.querySelector('[data-art-resolution]');
+  const creator=root.querySelector('[data-art-creator]');
+  const tags=root.querySelector('[data-art-tags]');
+  const stageLabel=root.querySelector('[data-art-stage-label]');
+  const renderSlide=()=>{
+    const current=runtime.items[runtime.index];
+    const hdr=current.artViewerMode==='panorama';
+    if(hdr){
+      image.hidden=true;panorama.hidden=false;
+      if(!runtime.panoramaAsset||runtime.panoramaAsset.id!==current.id){
+        geneArtDisposePanorama(runtime);
+        runtime.panoramaAsset=current;
+        geneArtInitArtPanorama(current,panorama,runtime);
+      }
+    } else {
+      if(runtime.panoramaAsset)geneArtDisposePanorama(runtime);
+      panorama.hidden=true;image.hidden=false;image.src=current.image;image.alt=current.name+' preview';
+    }
+    title.textContent=current.name;
+    description.textContent=current.description||'';
+    format.textContent=current.hdrUrl?'32-bit HDR environment':'PNG · JPG · WebP export';
+    resolution.textContent=current.panoramaWidth?current.panoramaWidth+' × '+current.panoramaHeight:'2048 × 1152 preview';
+    creator.textContent=current.creatorName||'Creator details pending';
+    tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
+    stageLabel.textContent=hdr?'360° PANORAMA / 3D SPHERE':current.artViewerMode==='slideshow'?'PAINTING / SLIDESHOW VIEW':'DIGITAL IMAGE / FULL PREVIEW';
+    root.querySelectorAll('[data-art-select]').forEach((button,index)=>{
+      const active=index===runtime.index;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));
+    });
+  };
+  const step=delta=>{runtime.index=(runtime.index+delta+runtime.items.length)%runtime.items.length;renderSlide();};
+  const stopSlideshow=()=>{
+    if(runtime.slideshowTimer)window.clearInterval(runtime.slideshowTimer);
+    runtime.slideshowTimer=null;
+    const play=root.querySelector('[data-art-slideshow]');
+    if(play)play.textContent='▶ START SLIDESHOW';
+  };
+  const startSlideshow=()=>{
+    if(runtime.slideshowTimer){stopSlideshow();return;}
+    const play=root.querySelector('[data-art-slideshow]');
+    if(play)play.textContent='Ⅱ PAUSE SLIDESHOW';
+    runtime.slideshowTimer=window.setInterval(()=>step(1),3500);
+  };
+  const downloadArtAsset=async(current,button)=>{
+    const ext=button.dataset.artDownload;
+    const mime={png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[ext];
+    const original=button.textContent;button.disabled=true;button.textContent='PREPARING…';
+    try{
+      const width=Number(current.panoramaWidth)||2048,height=Number(current.panoramaHeight)||1152;
+      const canvas=document.createElement('canvas');
+      if(current.hdrUrl&&runtime.renderer){
+        canvas.width=runtime.renderer.domElement.width;canvas.height=runtime.renderer.domElement.height;
+        canvas.getContext('2d').drawImage(runtime.renderer.domElement,0,0);
+      } else {
+        canvas.width=width;canvas.height=height;
+        const img=new Image();img.src=current.panoramaImage||current.image;await img.decode();
+        const ctx=canvas.getContext('2d');
+        if(ext==='jpg'){ctx.fillStyle='#08120d';ctx.fillRect(0,0,width,height);}
+        ctx.drawImage(img,0,0,width,height);
+      }
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,.94));
+      if(!blob)throw new Error('This browser could not export that image format.');
+      const url=URL.createObjectURL(blob),link=document.createElement('a');
+      link.href=url;link.download=current.id+'.'+ext;document.body.appendChild(link);link.click();link.remove();
+      window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+      button.textContent='✓ READY';window.setTimeout(()=>{if(button.isConnected)button.textContent=original;},1400);
+    }catch(error){showToast(error.message||'The artwork could not be exported.');button.textContent=original;}
+    finally{button.disabled=false;}
+  };
+  root.addEventListener('click',async event=>{
+    const stepButton=event.target.closest('[data-art-step]');
+    if(stepButton){step(Number(stepButton.dataset.artStep)||0);return;}
+    const selectButton=event.target.closest('[data-art-select]');
+    if(selectButton){runtime.index=Number(selectButton.dataset.artSelect)||0;stopSlideshow();renderSlide();return;}
+    if(event.target.closest('[data-art-slideshow]')){startSlideshow();return;}
+    if(event.target.closest('[data-art-fullscreen]')){
+      const stage=root.querySelector('[data-art-stage]');
+      if(document.fullscreenElement)document.exitFullscreen?.();
+      else stage?.requestFullscreen?.().catch(()=>{});
+      return;
+    }
+    const downloadButton=event.target.closest('[data-art-download]');
+    if(downloadButton){await downloadArtAsset(runtime.items[runtime.index],downloadButton);return;}
+  });
+  renderSlide();
+  const keyHandler=event=>{
+    if(!$('#modalBackdrop')||$('#modalBackdrop').hidden)return;
+    if(event.key==='ArrowLeft')step(-1);
+    if(event.key==='ArrowRight')step(1);
+  };
+  runtime.keyHandler=keyHandler;
+  document.addEventListener('keydown',keyHandler);
+}
+
 function showAsset(id) {
   const asset = ASSETS.find(item => item && item.id === id);
   if (!asset) return;
@@ -4330,6 +4576,7 @@ function showAsset(id) {
     return;
   }
   if (asset.category === "Tools") { showToolAsset(asset); return; }
+  if (asset.category === "Art") { showGeneArtArtAsset(asset); return; }
   if (asset.category === "Animation") { showAnimationAsset(asset); return; }
 
   const saved = state.saved.includes(asset.id);
