@@ -286,3 +286,36 @@ body.gtv-modal-open{overflow:hidden}
  .gtv-feed-grid{grid-template-columns:1fr;gap:16px}
  .gtv-feed-video-card{max-width:560px;width:100%;margin-inline:auto}
 }
+
+/* Gold GTV follow buttons and subscription profiles */
+.gtv-gtv-subscribe-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:0 14px;border:1px solid #b88a36;border-radius:20px;background:linear-gradient(135deg,#f3dfad,#c49a50);color:#463316;font-size:10px;font-weight:950;letter-spacing:.015em;cursor:pointer;box-shadow:0 3px 10px rgba(137,99,33,.13);transition:transform .15s,box-shadow .15s,background .15s}
+.gtv-gtv-subscribe-button:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(137,99,33,.2);background:linear-gradient(135deg,#f8e8bf,#d0a65a)}
+.gtv-gtv-subscribe-button.is-subscribed{border-color:#d2c19e;background:#fffaf0;color:#80612b;box-shadow:none}
+.gtv-gtv-subscribe-button.is-subscribed:hover{background:#f6eedf}
+.gtv-feed-creator-profile-link{padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
+.gtv-feed-creator-profile-link:hover{color:#99712d;text-decoration:underline;text-underline-offset:3px}
+.gtv-profile-gtv-subscribe{margin:15px 8px 0 0;min-height:39px;padding:0 19px;font-size:11px}
+.gtv-profile-gtv-subscribe[hidden],.gtv-profile-member-card-section[hidden]{display:none!important}
+.gtv-subscriptions-view{max-width:1150px;margin:0 auto;padding:14px 0 42px}
+.gtv-subscriptions-heading{display:flex;align-items:flex-start;justify-content:space-between;margin:8px 0 24px}
+.gtv-subscriptions-heading h1{margin:5px 0 7px;color:#2c281f;font-size:clamp(25px,3vw,34px);letter-spacing:-.045em}
+.gtv-subscriptions-heading p{margin:0;color:#7f7769;font-size:12px;line-height:1.6}
+.gtv-subscriptions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:13px}
+.gtv-subscription-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:14px;border:1px solid #ece5d8;border-radius:13px;background:#fff;box-shadow:0 5px 16px rgba(45,36,20,.035)}
+.gtv-subscription-details{min-width:0;flex:1}
+.gtv-subscription-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.gtv-subscription-avatar{width:42px;height:42px;flex:none}
+.gtv-subscription-avatar .gtv-avatar-frame{width:42px;height:42px;padding:2px}
+.gtv-subscription-copy{min-width:0}
+.gtv-subscription-copy strong{display:block;overflow:hidden;color:#383126;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.gtv-subscription-copy p{display:-webkit-box;overflow:hidden;margin:4px 0 0;color:#898173;font-size:9px;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.gtv-subscription-links{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0 52px}
+.gtv-subscription-links a{color:#89672e;font-size:9px;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.gtv-subscription-actions{display:grid;justify-items:stretch;gap:6px;flex:none}
+.gtv-subscription-open{min-height:31px;padding:0 10px;border:1px solid #e6ddcb;border-radius:17px;background:#fff;color:#6f5b36;font-size:9px;font-weight:850;cursor:pointer}
+.gtv-subscription-open:hover{background:#faf5e9;border-color:#cdb681}
+.gtv-subscription-actions .gtv-gtv-subscribe-button{min-height:31px;padding:0 10px;font-size:9px}
+.gtv-subscriptions-empty{display:grid;justify-items:center;align-content:center;min-height:310px;padding:35px 20px;text-align:center}
+.gtv-subscriptions-empty h2{margin:10px 0 5px;color:#393329;font-size:20px}
+.gtv-subscriptions-empty p{max-width:400px;margin:0;color:#877f71;font-size:11px;line-height:1.6}
+@media(max-width:650px){.gtv-subscriptions-view{padding-top:5px}.gtv-subscriptions-grid{grid-template-columns:1fr}.gtv-subscription-card{align-items:flex-start}.gtv-subscription-actions{min-width:95px}.gtv-profile-gtv-subscribe{margin-top:12px}}
