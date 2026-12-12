@@ -7,7 +7,7 @@
 <meta name="description" content="GTV by GeneArt — video discovery platform.">
 <title>GTV — GeneArt Video Theatre</title>
 <link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
-<link rel="stylesheet" href="gtv.css?v=20261212-session-code-01">
+<link rel="stylesheet" href="gtv.css?v=20261212-video-submit-01">
 </head>
 <body>
 <header class="gtv-topbar">
@@ -111,10 +111,39 @@
    <p class="gtv-code-warning">Lost G-Code means you cannot open this account in this version.</p>
    <button class="gtv-primary-action" id="gtvFinishRegistration" type="button">Done</button>
   </div>
+
+  <div id="gtvSubmitView" class="gtv-submit-view" hidden>
+   <div class="gtv-modal-kicker">GTV CREATOR STUDIO</div><h2>Submit a YouTube video</h2>
+   <p class="gtv-modal-intro">Share your video with GTV. Your creator account details are filled in automatically.</p>
+   <div class="gtv-submit-creator-card"><div class="gtv-submit-creator-avatar" id="gtvSubmitCreatorAvatar"></div><div class="gtv-submit-creator-copy"><strong id="gtvSubmitCreatorName"></strong><span id="gtvSubmitCreatorEmail"></span><small>Submitting as this creator</small></div><span class="gtv-creator-check">✓</span></div>
+   <form id="gtvSubmitForm" novalidate>
+    <label class="gtv-field"><span>Video title <b>*</b></span><input id="gtvVideoTitle" type="text" maxlength="100" required placeholder="Enter a clear title"></label>
+    <fieldset class="gtv-category-fieldset"><legend>Video categories <small>Choose up to 3</small></legend><p class="gtv-social-help">Choose the categories that best describe your video.</p><div class="gtv-category-grid">
+      <label><input type="checkbox" name="videoCategory" value="Film & Animation"><span>Film &amp; Animation</span></label><label><input type="checkbox" name="videoCategory" value="Autos & Vehicles"><span>Autos &amp; Vehicles</span></label><label><input type="checkbox" name="videoCategory" value="Music"><span>Music</span></label><label><input type="checkbox" name="videoCategory" value="Pets & Animals"><span>Pets &amp; Animals</span></label><label><input type="checkbox" name="videoCategory" value="Sports"><span>Sports</span></label><label><input type="checkbox" name="videoCategory" value="Travel & Events"><span>Travel &amp; Events</span></label><label><input type="checkbox" name="videoCategory" value="Gaming"><span>Gaming</span></label><label><input type="checkbox" name="videoCategory" value="People & Blogs"><span>People &amp; Blogs</span></label><label><input type="checkbox" name="videoCategory" value="Comedy"><span>Comedy</span></label><label><input type="checkbox" name="videoCategory" value="Entertainment"><span>Entertainment</span></label><label><input type="checkbox" name="videoCategory" value="News & Politics"><span>News &amp; Politics</span></label><label><input type="checkbox" name="videoCategory" value="Howto & Style"><span>Howto &amp; Style</span></label><label><input type="checkbox" name="videoCategory" value="Education"><span>Education</span></label><label><input type="checkbox" name="videoCategory" value="Science & Technology"><span>Science &amp; Technology</span></label><label><input type="checkbox" name="videoCategory" value="Nonprofits & Activism"><span>Nonprofits &amp; Activism</span></label>
+     </div><div class="gtv-social-count" id="gtvCategoryCount">0 of 3 selected</div></fieldset>
+    <label class="gtv-field"><span>Description <b>*</b> <small>Maximum 50 words</small></span><textarea id="gtvVideoDescription" rows="4" maxlength="1200" placeholder="Describe your video in 50 words or fewer"></textarea><span class="gtv-word-count" id="gtvDescriptionCount">0 / 50 words</span></label>
+    <label class="gtv-field"><span>YouTube video link <b>*</b></span><input id="gtvVideoUrl" type="url" maxlength="500" required placeholder="https://www.youtube.com/watch?v=…"><small class="gtv-field-help">YouTube video, Shorts, or youtu.be link.</small></label>
+    <div class="gtv-preview-action-row"><button class="gtv-secondary-action" id="gtvPreviewVideo" type="button" disabled>▶ Preview 30 seconds</button><span id="gtvPreviewState">Paste a valid YouTube link to enable preview.</span></div>
+    <div class="gtv-submit-terms-row" id="gtvSubmitTermsRow" hidden><div class="gtv-terms-status" id="gtvTermsStatus"><span>✓</span> Preview confirmed. Read the terms next.</div><button class="gtv-terms-link" id="gtvOpenTerms" type="button">Read GTV guidelines &amp; terms</button></div>
+    <p class="gtv-form-error" id="gtvSubmitError" role="alert" hidden></p>
+    <div class="gtv-submit-footer"><button class="gtv-secondary-action" type="button" data-gtv-close>Cancel</button><button class="gtv-primary-action gtv-publish-button" id="gtvPublishVideo" type="submit" disabled>Publish for review</button></div>
+   </form><p class="gtv-code-warning">Your submission is saved to your creator profile and remains pending until GTV review.</p>
+  </div>
+  <div id="gtvPreviewView" class="gtv-preview-view" hidden><div class="gtv-modal-kicker">VIDEO CHECK</div><h2>Preview the first 30 seconds</h2><p class="gtv-modal-intro">Check that this is the correct video before continuing.</p><div class="gtv-preview-player"><iframe id="gtvPreviewFrame" title="YouTube preview — first 30 seconds" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="gtv-preview-note">Some YouTube videos block external embedding. If playback is unavailable, check the link on YouTube.</p><div class="gtv-submit-footer"><button class="gtv-secondary-action" id="gtvPreviewBack" type="button">Back to details</button><button class="gtv-primary-action" id="gtvConfirmPreview" type="button">Confirm this video</button></div></div>
+  <div id="gtvTermsView" class="gtv-terms-view" hidden><div class="gtv-modal-kicker">GTV SUBMISSION RULES</div><h2>Guidelines, terms &amp; risks</h2><p class="gtv-modal-intro">Initial draft acknowledgement. The complete GTV policy text can be added here before public launch.</p><div class="gtv-terms-scroll">
+    <h3>1. Video ownership and permission</h3><p>Only submit a YouTube link you own or have permission to share. Do not misuse another creator's copyright, trademarks, identity, or other rights.</p>
+    <h3>2. Content and safety</h3><p>Submitted videos must follow applicable laws and YouTube's applicable terms and Community Guidelines. Do not submit illegal, deceptive, abusive, exploitative, or harmful content.</p>
+    <h3>3. Review and publication</h3><p>Submission does not guarantee approval or public placement. GTV may review, decline, hide, or remove submissions under its final policies. A submission stays pending until GTV review is complete.</p>
+    <h3>4. External video availability</h3><p>Videos are hosted by YouTube, not GTV. Playback, embedding, age restrictions, regional availability, and removal are controlled in part by YouTube and the video owner. GTV cannot guarantee continuous playback.</p>
+    <h3>5. Creator responsibility</h3><p>You are responsible for accurate titles, categories, descriptions, and links. Do not include personal information you do not want publicly displayed.</p>
+    <h3>6. Draft policy notice</h3><p>This is an initial prototype acknowledgement, not the final GTV terms and risk policy. The complete policy should replace or expand this text before the public service launches.</p>
+   </div><label class="gtv-terms-accept"><input type="checkbox" id="gtvAcceptTerms"><span>I have read and agree to the submission guidelines and draft terms above.</span></label><p class="gtv-form-error" id="gtvTermsError" role="alert" hidden></p><div class="gtv-submit-footer"><button class="gtv-secondary-action" id="gtvTermsBack" type="button">Back</button><button class="gtv-primary-action" id="gtvAcceptTermsButton" type="button" disabled>Accept &amp; continue</button></div></div>
+  <div id="gtvSubmissionSuccess" hidden><div class="gtv-success-mark">✓</div><div class="gtv-modal-kicker">SUBMISSION RECEIVED</div><h2>Your video is submitted for review</h2><p class="gtv-modal-intro">Your video has been saved to your creator profile. It will not appear in the public GTV feed until reviewed and approved.</p><div class="gtv-submission-receipt"><span>VIDEO</span><strong id="gtvSubmittedTitle"></strong><span>STATUS</span><strong class="gtv-pending-label">Pending GTV review</strong></div><button class="gtv-primary-action" id="gtvSubmissionDone" type="button">Done</button></div>
+
   <div id="gtvLookupView" class="gtv-lookup-view" hidden>
    <div class="gtv-modal-kicker">YOUR GTV ACCOUNT</div>
-   <h2>Open your creator profile</h2>
-   <p class="gtv-modal-intro">Enter the G-Code you received when you registered. Your creator profile will open on this page.</p>
+   <h2 id="gtvLookupTitle">Open your creator profile</h2>
+   <p class="gtv-modal-intro" id="gtvLookupIntro">Enter the G-Code you received when you registered. Your creator profile will open on this page.</p>
    <form id="gtvLookupForm">
     <label class="gtv-field"><span>Your G-Code</span><input id="gtvLookupCode" name="gCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="GTV-XXXX-XXXX-…"></label>
     <p class="gtv-form-error" id="gtvLookupError" role="alert" hidden></p>
@@ -139,6 +168,6 @@
 </section>
 
 <div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
-<script src="gtv.js?v=20261212-strong-gcode-01" defer></script>
+<script src="gtv.js?v=20261212-video-submit-01" defer></script>
 </body>
 </html>
