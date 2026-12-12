@@ -2519,7 +2519,7 @@ function openModal(content) {
   if (!backdrop || !contentHost || !panel) return;
   lastFocusedElement = document.activeElement;
   backdrop.classList.remove('ga-fullscreen-detail-open');
-  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel');
+  panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel');
   contentHost.innerHTML = content;
   decorateGeneArtOpenDownloadActions(contentHost);
   panel.scrollTop = 0;
@@ -2552,7 +2552,7 @@ function restoreHomeScroll() {
   html.style.height = '';
   html.style.touchAction = '';
   if (panel) {
-    panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel');
+    panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel');
     panel.style.removeProperty('position');
     panel.style.removeProperty('overflow');
     panel.style.removeProperty('max-height');
@@ -2588,7 +2588,7 @@ function closeModal() {
   });
   const panel = $('.modal-panel');
   if (panel) {
-    panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel', 'ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel');
+    panel.classList.remove('features-modal-panel', 'ga-model-modal-panel', 'material-viewer-panel', 'audio-viewer-panel', 'ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel');
     panel.removeAttribute('style');
   }
   const contentHost = $('#modalContent');
