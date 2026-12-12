@@ -22,6 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: true
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -232,7 +233,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/arts/met-*.jpg GeneArt-Features-Button-Update/assets/materials
           git commit -m "Add CC0 art and diverse local PBR texture categories" || echo "No content changes to commit"
-          git push origin main
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
 
       - name: Deploy storefront to Cloudflare
         uses: cloudflare/wrangler-action@v4
