@@ -32,11 +32,28 @@ const BASE = 'http://127.0.0.1:8787';
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible', timeout: 10000 });
     const launchHref = await launch.getAttribute('href');
-    assert(launchHref === '/artora/?launch=1',
-      'GeneArt Open Editor must point directly to the editor route: ' + launchHref);
+    assert(launchHref === '/artora/',
+      'GeneArt Open Editor must show the splash screen before the editor: ' + launchHref);
 
     const startedAt = Date.now();
     await launch.click();
+    await page.waitForURL(url =>
+      url.pathname === '/artora/welcome' || url.pathname === '/artora/welcome.html',
+      { timeout: 10000 });
+    await page.locator('#artoraSplash').waitFor({ state: 'visible', timeout: 10000 });
+    const splash = await page.evaluate(() => ({
+      logo: document.querySelector('.splash-logo')?.getAttribute('src') || '',
+      artwork: document.querySelector('#splashArtwork')?.getAttribute('src') || '',
+      credit: document.querySelector('.splash-studio-credit')?.textContent?.trim() || '',
+      fullScreen: Math.abs((document.querySelector('#artoraSplash')?.getBoundingClientRect().height || 0) - innerHeight) <= 2
+    }));
+    assert.match(splash.logo, /assets\/features\/cards\/artora\.svg/,
+      'The splash does not use the official Artora logo');
+    assert.match(splash.artwork, /assets\/artora-showcase\.webp/,
+      'The full-screen Artora artwork is missing');
+    assert.equal(splash.credit, 'Made ZGene Network Studio',
+      'The studio credit is missing or incorrect');
+    assert(splash.fullScreen, 'The splash screen must fill the viewport');
     await page.waitForURL(url =>
       (url.pathname === '/artora/' || url.pathname === '/artora' || url.pathname === '/artora/index.html') &&
       url.searchParams.get('launch') === '1',
