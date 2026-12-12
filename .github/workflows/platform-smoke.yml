@@ -3,7 +3,7 @@ name: GeneArt browser smoke tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, artora-real-preview-capture]
   workflow_dispatch:
 
 concurrency:
