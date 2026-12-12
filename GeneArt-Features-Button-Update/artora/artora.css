@@ -4478,3 +4478,6 @@ html,body{
 .canvas-size-extension .field-label{margin-bottom:8px}
 .canvas-size-extension select{height:32px!important;border:1px solid #c2d2dc!important;border-radius:6px!important;background:#fff!important;color:#2d4b5e!important}
 @media(max-width:620px){.canvas-size-summary,.canvas-size-resolution-grid,.canvas-size-print-fields{grid-template-columns:1fr}.canvas-size-percentage-row{grid-template-columns:1fr}.canvas-size-mode button{font-size:9px!important;padding:0 3px!important}}
+
+/* The start screen must always respect its hidden state, even with the full-screen workspace skin. */
+.start-screen[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
