@@ -3629,6 +3629,25 @@ function decorateGeneArtOpenDownloadActions(root) {
   });
 }
 
+function captureGeneArtHomePosition(trigger) {
+  const scrolling = document.scrollingElement || document.documentElement;
+  geneArtHomeScrollY = Math.max(
+    0,
+    Number(window.scrollY) || 0,
+    Number(scrolling.scrollTop) || 0,
+    Number(document.body && document.body.scrollTop) || 0
+  );
+  const backdrop = $('#modalBackdrop');
+  const candidate = trigger && typeof trigger.closest === 'function'
+    ? trigger.closest('.asset-card-link, .asset-card, [data-open-asset]')
+    : null;
+  geneArtHomeScrollAnchor = candidate && !(backdrop && backdrop.contains(candidate))
+    ? candidate
+    : null;
+  geneArtHomeScrollAnchorTop = geneArtHomeScrollAnchor
+    ? geneArtHomeScrollAnchor.getBoundingClientRect().top
+    : 0;
+}
 function openModal(content) {
   const backdrop = $('#modalBackdrop');
   if (backdrop) backdrop.classList.remove('ga-art-fullscreen-backdrop');
@@ -3636,7 +3655,7 @@ function openModal(content) {
   const panel = $('.modal-panel');
   if (!backdrop || !contentHost || !panel) return;
   if (backdrop.hidden || backdrop.getAttribute('aria-hidden') === 'true') {
-    geneArtHomeScrollY = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+    captureGeneArtHomePosition(document.activeElement);
   }
   lastFocusedElement = document.activeElement;
   backdrop.classList.remove('ga-fullscreen-detail-open');
@@ -3685,14 +3704,39 @@ function restoreHomeScroll() {
     backdrop.style.removeProperty('position');
   }
 
-  // Do not force the homepage to the top; unlock scrolling at its current position.
+  // Restore the exact page position before and after the browser recalculates layout.
   const scrolling = document.scrollingElement || html;
   scrolling.style.overflowY = 'auto';
   scrolling.style.overflow = 'auto';
   window.dispatchEvent(new Event('resize'));
-  const returnToY = Math.max(0, Number(geneArtHomeScrollY) || 0);
-  window.scrollTo({ top: returnToY, behavior: 'auto' });
-  window.requestAnimationFrame(() => window.scrollTo({ top: returnToY, behavior: 'auto' }));
+  const anchor = geneArtHomeScrollAnchor;
+  let returnToY = Math.max(0, Number(geneArtHomeScrollY) || 0);
+  if (anchor && anchor.isConnected) {
+    returnToY += anchor.getBoundingClientRect().top - geneArtHomeScrollAnchorTop;
+  }
+  const maxScroll = Math.max(0, scrolling.scrollHeight - window.innerHeight);
+  returnToY = Math.max(0, Math.min(maxScroll, returnToY));
+  const htmlScrollBehavior = html.style.scrollBehavior;
+  const bodyScrollBehavior = body.style.scrollBehavior;
+  html.style.scrollBehavior = 'auto';
+  body.style.scrollBehavior = 'auto';
+  const applyReturnPosition = () => {
+    scrolling.scrollTop = returnToY;
+    html.scrollTop = returnToY;
+    body.scrollTop = returnToY;
+    window.scrollTo(0, returnToY);
+  };
+  applyReturnPosition();
+  window.requestAnimationFrame(() => {
+    applyReturnPosition();
+    window.requestAnimationFrame(() => {
+      html.style.scrollBehavior = htmlScrollBehavior;
+      body.style.scrollBehavior = bodyScrollBehavior;
+    });
+  });
+  geneArtHomeScrollY = returnToY;
+  geneArtHomeScrollAnchor = null;
+  geneArtHomeScrollAnchorTop = 0;
 }
 function closeModal() {
   cleanupGeneArtArtRuntime();
@@ -3718,9 +3762,9 @@ function closeModal() {
   }
   const contentHost = $('#modalContent');
   if (contentHost) contentHost.replaceChildren();
-  restoreHomeScroll();
   const home = $('#top') || document.querySelector('.site-header');
   if (home) home.focus?.({ preventScroll: true });
+  restoreHomeScroll();
 }
 function platformMarkup(platform) {
   return `<span class="platform-chip"><i>${escapeHTML(platform.icon || '•')}</i><span>${escapeHTML(platform.name)}</span></span>`;
@@ -6660,6 +6704,12 @@ function initHeroShowcase() {
 }
 
 function initEvents() {
+  document.addEventListener('click', event => {
+    const backdrop = $('#modalBackdrop');
+    if (backdrop && !backdrop.hidden && backdrop.getAttribute('aria-hidden') !== 'true') return;
+    const trigger = event.target.closest?.('.asset-card-link, .asset-card, [data-open-asset]');
+    if (trigger) captureGeneArtHomePosition(trigger);
+  }, true);
   document.addEventListener('click', event => {
     const submitButton = event.target.closest?.('[data-open-app-submission]');
     if (!submitButton) return;
