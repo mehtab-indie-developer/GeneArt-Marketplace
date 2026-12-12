@@ -1,6 +1,5 @@
 {
-  "schemaVersion": 1,
-  "description": "One shared GTV creator registry. Every creator profile is stored under its unique G-Code.",
-  "profiles": {
-  }
+  "schemaVersion": 2,
+  "description": "GTV creator data schema. The profiles object is keyed by each unique G-Code; each creator record contains creator details, avatar ID, social links, and a videos array belonging only to that G-Code. Only approved video records are shown on the profile.",
+  "profiles": {}
 }
