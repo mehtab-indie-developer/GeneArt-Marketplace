@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#edf4f8">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="Artora is preparing your creative workspace.">
 <title>Opening Artora — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-rounded-glass-03" type="image/svg+xml">
-<link rel="stylesheet" href="welcome.css?v=20261212-splash-10sec-01">
+<link rel="stylesheet" href="welcome.css?v=20261212-splash-offline-01">
 </head>
 <body>
 <main class="artora-splash" id="artoraSplash" aria-label="Artora startup screen">
@@ -32,35 +33,98 @@
   <footer class="splash-loading" aria-live="polite">
     <div class="splash-loading-row"><strong id="loadingStatus">Loading your workspace</strong><span><b id="loadingCountdown">10</b><small> sec</small></span></div>
     <div class="splash-progress" role="progressbar" aria-label="Loading Artora" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadingProgressBar"><i id="loadingProgress"></i></div>
-    <div class="splash-footer-row"><span>ARTORA × GENEART</span><span>OPENING IN <b id="loadingFooterCountdown">10</b> SECONDS</span></div>
+    <div class="splash-footer-row"><span>ARTORA × GENEART</span><span id="offlineFooterStatus">PREPARING OFFLINE WORKSPACE</span><span>OPENING IN <b id="loadingFooterCountdown">10</b> SECONDS</span></div>
+    <div class="splash-legal-row">
+      <span>Made by <strong>GeneArt</strong></span>
+      <span>© 2026 GeneArt. All rights reserved.</span>
+      <button class="splash-install-button" id="installArtora" type="button">Install Artora</button>
+    </div>
   </footer>
 </main>
 <script>
 (function () {
   'use strict';
-  var duration = 10000;
-  var startedAt = Date.now();
-  var countdown = document.getElementById('loadingCountdown');
-  var footerCountdown = document.getElementById('loadingFooterCountdown');
-  var progress = document.getElementById('loadingProgress');
-  var progressBar = document.getElementById('loadingProgressBar');
-  var status = document.getElementById('loadingStatus');
-  var timer = window.setInterval(function () {
-    var elapsed = Math.min(duration, Date.now() - startedAt);
-    var remaining = Math.max(0, Math.ceil((duration - elapsed) / 1000));
-    var percent = Math.min(100, elapsed / duration * 100);
-    countdown.textContent = String(remaining);
-    footerCountdown.textContent = String(remaining);
-    progress.style.width = percent + '%';
-    progressBar.setAttribute('aria-valuenow', String(Math.round(percent)));
-    if (remaining <= 3) status.textContent = 'Almost ready · Opening your canvas';
-    if (elapsed >= duration) {
-      window.clearInterval(timer);
-      status.textContent = 'Your canvas is ready';
-      try { window.sessionStorage.setItem('artoraLaunchAfterSplash','1'); } catch (storageError) { /* The launch query below remains as a fallback. */ }
-      window.location.replace('index.html?launch=1');
+  var duration=10000,startedAt=Date.now(),redirected=false,deferredInstallPrompt=null;
+  var countdown=document.getElementById('loadingCountdown');
+  var footerCountdown=document.getElementById('loadingFooterCountdown');
+  var progress=document.getElementById('loadingProgress');
+  var progressBar=document.getElementById('loadingProgressBar');
+  var status=document.getElementById('loadingStatus');
+  var offlineFooter=document.getElementById('offlineFooterStatus');
+  var installButton=document.getElementById('installArtora');
+
+  var offlinePreparation=Promise.resolve(false);
+  if('serviceWorker' in navigator && location.protocol!=='file:'){
+    status.textContent='Preparing your offline workspace';
+    offlineFooter.textContent='CACHING EDITOR FILES';
+    offlinePreparation=navigator.serviceWorker.register('./sw.js',{scope:'./'})
+      .then(function(){return navigator.serviceWorker.ready;})
+      .then(function(){offlineFooter.textContent='OFFLINE WORKSPACE READY';return true;})
+      .catch(function(){offlineFooter.textContent='ONLINE WORKSPACE';return false;});
+  } else {
+    offlineFooter.textContent='BROWSER-ONLY SESSION';
+  }
+
+  window.addEventListener('beforeinstallprompt',function(event){
+    event.preventDefault();
+    deferredInstallPrompt=event;
+    installButton.classList.add('is-installable');
+  });
+  installButton.addEventListener('click',async function(){
+    if(!deferredInstallPrompt){
+      status.textContent='To install Artora, open your browser menu and choose Install Artora or Install page as app.';
+      offlineFooter.textContent='USE THE BROWSER MENU TO INSTALL';
+      return;
     }
-  }, 40);
+    var promptEvent=deferredInstallPrompt;
+    deferredInstallPrompt=null;
+    try{
+      await promptEvent.prompt();
+      var choice=await promptEvent.userChoice;
+      status.textContent=choice&&choice.outcome==='accepted'
+        ?'Artora is being installed on your device.'
+        :'You can install Artora later from your browser menu.';
+    }catch(error){status.textContent='Open the browser menu and choose Install Artora.';}
+  });
+  window.addEventListener('appinstalled',function(){
+    installButton.textContent='Artora installed';
+    installButton.classList.add('is-installed');
+    status.textContent='Artora is installed. The editor shell is available offline.';
+    offlineFooter.textContent='INSTALLED · OFFLINE WORKSPACE';
+  });
+
+  function openEditor(offlineReady){
+    if(redirected)return;
+    redirected=true;
+    status.textContent=offlineReady?'Your offline-ready canvas is prepared':'Your creative workspace is ready';
+    offlineFooter.textContent=offlineReady?'OFFLINE WORKSPACE READY':'OPENING EDITOR';
+    countdown.textContent='0';
+    footerCountdown.textContent='0';
+    progress.style.width='100%';
+    progressBar.setAttribute('aria-valuenow','100');
+    try{window.sessionStorage.setItem('artoraLaunchAfterSplash','1');}catch(storageError){}
+    window.setTimeout(function(){window.location.replace('./?launch=1');},350);
+  }
+
+  var timer=window.setInterval(function(){
+    var elapsed=Math.min(duration,Date.now()-startedAt);
+    var remaining=Math.max(0,Math.ceil((duration-elapsed)/1000));
+    var percent=Math.min(92,elapsed/duration*92);
+    countdown.textContent=String(remaining);
+    footerCountdown.textContent=String(remaining);
+    progress.style.width=percent+'%';
+    progressBar.setAttribute('aria-valuenow',String(Math.round(percent)));
+    if(elapsed>3500&&remaining>0)status.textContent='Preparing your canvas and creative tools';
+    if(remaining<=3&&remaining>0)status.textContent='Almost ready · Opening your canvas';
+    if(elapsed>=duration){
+      window.clearInterval(timer);
+      status.textContent='Checking offline workspace';
+      Promise.race([
+        offlinePreparation,
+        new Promise(function(resolve){window.setTimeout(function(){resolve(false);},6000);})
+      ]).then(openEditor);
+    }
+  },40);
 })();
 </script>
 </body>
