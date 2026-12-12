@@ -8538,3 +8538,82 @@ body.ga-preview-open{overflow:hidden}
 @media(max-width:760px){.ga-animation-main-grid{grid-template-columns:1fr}.ga-animation-product-panel{order:-1}}
 @media(max-width:520px){.ga-animation-detail-page{padding-left:11px;padding-right:11px}.ga-animation-topbar{margin-left:-11px;margin-right:-11px;padding:12px 11px}.ga-animation-topbar>small{display:none}.ga-animation-product-panel{padding:15px}.ga-animation-preview-card{padding:11px}.ga-animation-pack-count strong{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.ga-animation-download-button:before{animation:none}}
+
+
+
+/* Paintings: gallery frame, warm mat and inner bevel. */
+.asset-card-art-painting .asset-preview-art{
+ padding:11px;
+ background:linear-gradient(145deg,#3b281a 0%,#bb9256 18%,#59371e 45%,#d3b67c 76%,#4a2d1b 100%);
+ box-shadow:inset 0 0 0 2px rgba(255,228,170,.24),inset 0 0 0 6px rgba(28,19,13,.7)
+}
+.asset-card-art-painting .asset-preview-art>img{
+ border:7px solid #e8dcc3;
+ outline:2px solid #a57b45;
+ background:#e8dcc3;
+ box-shadow:0 5px 15px rgba(0,0,0,.48),inset 0 0 0 1px rgba(76,48,25,.3)
+}
+.ga-art-main-stage.is-painting-frame{
+ padding:clamp(15px,2.1vw,30px);
+ border:clamp(12px,1.55vw,22px) solid transparent;
+ border-radius:5px;
+ background:
+  linear-gradient(145deg,#e9ddc7 0%,#d8c5a5 100%) padding-box,
+  linear-gradient(140deg,#e7c98f 0%,#75502b 9%,#bd9256 21%,#55351f 48%,#291b13 53%,#b88a4b 79%,#f0d69d 91%,#65401f 100%) border-box;
+ box-shadow:
+  0 22px 55px rgba(0,0,0,.4),
+  0 0 0 1px rgba(243,211,157,.35),
+  inset 0 0 0 2px rgba(255,243,213,.42),
+  inset 0 0 0 7px rgba(69,43,23,.68),
+  inset 0 0 0 10px rgba(232,205,157,.6)
+}
+.ga-art-main-stage.is-painting-frame:before{
+ content:"";position:absolute;inset:7px;z-index:2;pointer-events:none;
+ border:1px solid rgba(89,58,30,.58);
+ box-shadow:inset 0 0 0 3px rgba(255,255,255,.15)
+}
+.ga-art-main-stage.is-painting-frame>img{
+ position:relative;z-index:1;width:100%;height:100%;max-width:100%;max-height:100%;
+ object-fit:contain;object-position:center;
+ border:1px solid rgba(92,61,34,.58);
+ background:#241c15;
+ box-shadow:0 8px 20px rgba(37,24,14,.28),0 0 0 5px rgba(246,235,213,.64)
+}
+.ga-art-main-stage.is-painting-frame .ga-art-stage-label{
+ top:2px;left:50%;transform:translateX(-50%);
+ padding:3px 8px;border:0;border-radius:3px;
+ background:transparent;color:#55391f;
+ font-size:7px;letter-spacing:.15em;text-shadow:0 1px rgba(255,255,255,.55)
+}
+.ga-art-main-stage.is-painting-frame:fullscreen{
+ border-width:22px;padding:26px;border-radius:0
+}
+.ga-art-main-stage.is-painting-frame:fullscreen>img{
+ border-width:1px;box-shadow:0 8px 25px rgba(0,0,0,.32)
+}
+
+/* Art exports: direct PNG and the existing ConvertHub workflow. */
+.ga-art-download-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ga-art-download-grid button{
+ min-height:49px;padding:10px 8px;font-size:8px;letter-spacing:.045em
+}
+.ga-art-download-grid .ga-art-download-png{
+ background:linear-gradient(110deg,rgba(8,129,76,.42),rgba(8,107,118,.42));
+ border-color:rgba(103,255,188,.56);color:#dffff0
+}
+.ga-art-download-grid .ga-art-convert-button{
+ background:linear-gradient(110deg,rgba(7,81,112,.54),rgba(24,74,145,.57));
+ border-color:rgba(104,194,255,.52);color:#e0f3ff
+}
+.ga-art-download-grid .ga-art-convert-button:hover{
+ background:linear-gradient(110deg,#087e79,#1766b5);
+ border-color:#87e8ff
+}
+@media(max-width:600px){
+ .asset-card-art-painting .asset-preview-art{padding:8px}
+ .asset-card-art-painting .asset-preview-art>img{border-width:5px;outline-width:1px}
+ .ga-art-main-stage.is-painting-frame{padding:13px;border-width:12px}
+ .ga-art-main-stage.is-painting-frame:fullscreen{padding:18px;border-width:15px}
+ .ga-art-download-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .ga-art-download-grid button{min-height:46px;padding:8px 5px;font-size:7px}
+}
