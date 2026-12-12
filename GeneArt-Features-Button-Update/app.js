@@ -4906,7 +4906,7 @@ function showFeatures() {
  artora:['Image editing and retouching tools','Brush, eraser, lasso and selection tools','Layers, history and canvas controls','Text and typography controls','UI design and component layouts','YouTube thumbnail workspace','Starter templates and creator assets','Signature and decorative badge studio','Background remover workflow','PNG, JPEG and WebP export'],
  converthub:['Image Converter — PNG, JPG, WebP, AVIF and resize','Audio Converter — WAV and MP3','Video Converter — local video to WebM','PDF Tools — images to PDF, merge, split and PNG','Document Converter — TXT, HTML, Markdown and DOCX','Data Converter — CSV, JSON, XML, YAML and TSV','Archive Tools — ZIP, extract and GZIP','3D Model Converter — GLB, OBJ, STL and PLY','2D to 3D — image relief, raised text and STL','Vector & Technical — SVG, GeoJSON, KML and CSV'],
  vibeedit:['Local video, image and audio import','Video, overlay, title and audio timeline tracks','Trim, move, split, duplicate and delete clips','Preview monitor with 16:9, 9:16, 1:1 and 4:3 formats','Text titles, subtitles, font and placement controls','Image crop, fit, scale, position and opacity','Nine visual looks, brightness, contrast and saturation','Basic green-screen colour key','Clip speed, volume, mute and audio fades','Offline-ready local projects and undo / redo','WebM or MP4 export when the browser supports it'],
- gtv:['Submit public YouTube video links without uploading video files','Preview the YouTube thumbnail from the submitted link','Review queue before public listing','Discover approved videos in thumbnail cards','Search and filter the video catalogue','Play videos with the official YouTube embedded player','Open the original video on YouTube','Creator name, title, category and description records'],
+ gtv:['Submit public YouTube video links without uploading video files','Preview the YouTube thumbnail from the submitted link','Pending-review status for new submissions','Discover approved videos in thumbnail cards','Search and filter the video catalogue','Play videos with the official YouTube embedded player','Open the original video on YouTube','Creator name, title, category and description records'],
  '3d-clone-studio':['Import GLB, GLTF, FBX, OBJ, STL, PLY, 3DS, DAE, VRM and USDZ references','Inspect the reference in an interactive 3D viewer','Generate a separate editable geometry variant','Adjust width, height, depth and shape variation','Apply base color, roughness, metalness and glow','Apply and adjust image textures across clone surfaces','Choose all surfaces or a specific mesh','Export the new variant as GLB, OBJ or STL']
 };
 function renderFeatureCapabilities(item) {
@@ -5480,7 +5480,7 @@ function initHeroShowcase() {
     'converthub': { headline: 'Move between', emphasis: 'file formats.', detail: 'File Conversion' },
     'vtuber-kit': { headline: 'Create. Stream.', emphasis: 'Share.', detail: 'Create · Stream · Share' },
     'vibeedit': { headline: 'Shape your', emphasis: 'video story.', detail: 'Video Editing' },
-    'gtv': { headline: 'Explore video', emphasis: 'entertainment.', detail: 'Video Entertainment' },
+    'gtv': { headline: 'Discover videos', emphasis: 'from creators.', detail: 'Video Sharing & Discovery' },
     '3d-clone-studio': { headline: 'Explore 3D', emphasis: 'model workflows.', detail: '3D Model Cloning & Texture Studio' }
   };
 
