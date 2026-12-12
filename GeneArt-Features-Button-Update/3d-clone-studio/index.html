@@ -188,8 +188,30 @@ button.nav{font:600 12px 'DM Sans';cursor:pointer;text-align:left;border:1px sol
 .model-orientation-row .btn{min-height:34px}
 .model-orientation-row small{grid-column:1/-1;color:var(--muted);font-size:9px;line-height:1.45}
 #applyModelOrientationBtn:disabled{opacity:.4;cursor:not-allowed}
-body.texture-mode .layout{display:block!important;min-height:calc(100vh - 120px)}
-body.texture-mode .workspace{width:100%!important;max-width:none!important;min-width:0;padding:18px 22px}
+/* Compact the stacked header and remove the excess gap before Texture Studio content. */
+.shell{grid-template-rows:54px auto 1fr}
+.topbar{min-height:54px}
+.studio-nav{min-height:38px;padding:4px 16px;gap:18px}
+.studio-nav-mark{width:28px;height:28px}
+.studio-nav .nav{padding:7px 10px}
+.layout{min-height:calc(100vh - 92px)}
+.workspace{padding-top:8px}
+body.texture-mode .layout{display:block!important;min-height:calc(100vh - 92px)}
+body.texture-mode .workspace{width:100%!important;max-width:none!important;min-width:0;padding:8px 16px 16px}
+.extra-heading{margin-top:0}
+@media(min-width:901px) and (max-width:1100px){
+ .rightbar{top:94px;height:calc(100vh - 106px);max-height:calc(100vh - 106px)}
+}
+@media(max-width:900px){
+ .shell{grid-template-rows:54px auto 1fr}
+ .studio-nav{top:54px;padding:4px 10px;gap:10px}
+ .layout{min-height:calc(100vh - 92px)}
+ body.texture-mode .workspace{padding:8px 12px 14px}
+}
+@media(max-width:600px){
+ .studio-nav .nav{padding:6px 8px}
+ body.texture-mode .workspace{padding:7px 10px 12px}
+}
 body.texture-mode .rightbar{display:none!important}
 body.texture-mode .workspace>.extra-page[data-extra-page="texture"]{display:block}
 .texture-workbench{display:grid;grid-template-columns:minmax(320px,.78fr) minmax(0,1.22fr);gap:18px;align-items:start}
