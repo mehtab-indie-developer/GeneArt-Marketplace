@@ -998,7 +998,7 @@ function pointerMoveUpgrade(event) {
   } else {
    action.layer.x=action.originX+dx;action.layer.y=action.originY+dy;
   }
-  renderCanvas(false);
+  renderCanvas(true);
  } else if(action.kind==='resize') {
   resizeLayerFromOriginal(action.layer,action.original,action.handle,action.start,point);
   renderCanvas(false);
@@ -2657,7 +2657,7 @@ function beginRegionSelection(mode,point,event) {
   if(canvas.setPointerCapture)canvas.setPointerCapture(event.pointerId);
   pointerAction={kind:'region-selection',mode,start:point,points:[point]};
   selectionPreview={mode,points:[point],bounds:{x:point.x,y:point.y,w:0,h:0}};
-  activeSelectionMask=null;activeSelectionBounds=null;activeSelectionOutline=null;
+  activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;
   $('#stageHint').hidden=true;renderCanvas(true);
 }
 function updateRegionSelection(point) {
