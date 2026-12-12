@@ -7,7 +7,7 @@
 <meta name="description" content="GTV by GeneArt — video discovery platform.">
 <title>GTV — GeneArt Video Theatre</title>
 <link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
-<link rel="stylesheet" href="gtv.css?v=20261212-channel-registration-03">
+<link rel="stylesheet" href="gtv.css?v=20261213-platform-icons-04">
 </head>
 <body>
 <header class="gtv-topbar">
@@ -85,19 +85,19 @@
      <p class="gtv-social-help">Pick a circular illustrated portrait. Some have twinkling effects and every selection has an animated border.</p>
      <div class="gtv-avatar-options" id="gtvAvatarChoices" role="group" aria-label="Choose one of 64 circular illustrated avatars"></div>
     </fieldset>
-    <fieldset class="gtv-social-fieldset"><legend>Social profiles <small>Choose up to 4</small></legend>
-     <p class="gtv-social-help">Tick the platforms you use and add your profile URL. Only social icons will appear on your profile.</p>
-     <div class="gtv-social-options">
-      <label><input type="checkbox" name="socialPlatform" value="youtube"><b>▶</b>YouTube</label>
-      <label><input type="checkbox" name="socialPlatform" value="instagram"><b>◎</b>Instagram</label>
-      <label><input type="checkbox" name="socialPlatform" value="facebook"><b>f</b>Facebook</label>
-      <label><input type="checkbox" name="socialPlatform" value="x"><b>𝕏</b>X</label>
-      <label><input type="checkbox" name="socialPlatform" value="tiktok"><b>♪</b>TikTok</label>
-      <label><input type="checkbox" name="socialPlatform" value="twitch"><b>▣</b>Twitch</label>
-      <label><input type="checkbox" name="socialPlatform" value="discord"><b>◉</b>Discord</label>
-      <label><input type="checkbox" name="socialPlatform" value="website"><b>◎</b>Website</label>
+    <fieldset class="gtv-platform-fieldset"><legend>Your platform accounts <small>Optional</small></legend>
+     <p class="gtv-social-help">Add the account links you use. GTV saves each link and displays its platform icon on your profile. Leave unused platforms empty.</p>
+     <div class="gtv-platform-fields">
+      <label class="gtv-field"><span>Vimeo</span><input name="creatorPlatform_vimeo" type="url" maxlength="500" placeholder="https://vimeo.com/yourname"></label>
+      <label class="gtv-field"><span>Dailymotion</span><input name="creatorPlatform_dailymotion" type="url" maxlength="500" placeholder="https://www.dailymotion.com/yourname"></label>
+      <label class="gtv-field"><span>TikTok</span><input name="creatorPlatform_tiktok" type="url" maxlength="500" placeholder="https://www.tiktok.com/@yourname"></label>
+      <label class="gtv-field"><span>Facebook</span><input name="creatorPlatform_facebook" type="url" maxlength="500" placeholder="https://www.facebook.com/yourname"></label>
+      <label class="gtv-field"><span>Instagram</span><input name="creatorPlatform_instagram" type="url" maxlength="500" placeholder="https://www.instagram.com/yourname"></label>
+      <label class="gtv-field"><span>Twitch</span><input name="creatorPlatform_twitch" type="url" maxlength="500" placeholder="https://www.twitch.tv/yourname"></label>
+      <label class="gtv-field"><span>X</span><input name="creatorPlatform_x" type="url" maxlength="500" placeholder="https://x.com/yourname"></label>
+      <label class="gtv-field"><span>Discord</span><input name="creatorPlatform_discord" type="url" maxlength="500" placeholder="https://discord.com/users/your-id"></label>
+      <label class="gtv-field"><span>Website</span><input name="creatorPlatform_website" type="url" maxlength="500" placeholder="https://yourwebsite.com"></label>
      </div>
-     <div id="gtvSocialLinks" class="gtv-social-links"></div><div class="gtv-social-count" id="gtvSocialCount">0 of 4 selected</div>
     </fieldset>
     <label class="gtv-consent"><input type="checkbox" name="confirm" required><span>I confirm these are my details and agree to create a GTV creator profile.</span></label>
     <p class="gtv-form-error" id="gtvFormError" role="alert" hidden></p>
@@ -168,6 +168,26 @@
        <button class="gtv-primary-action" type="submit">Save channel link</button>
        <p class="gtv-form-error" id="gtvProfileChannelError" role="alert" hidden></p>
       </form></div></section>
+    <section class="gtv-profile-platform-area" aria-labelledby="gtvProfilePlatformsTitle">
+     <div class="gtv-profile-platform-heading"><div><span class="gtv-modal-kicker">FIND THIS CREATOR</span><h3 id="gtvProfilePlatformsTitle">Platform accounts</h3></div><button class="gtv-profile-platform-edit" id="gtvEditPlatforms" type="button">Edit links</button></div>
+     <div class="gtv-profile-platform-links" id="gtvProfileVideoPlatforms" aria-label="Creator platform accounts"></div>
+     <form class="gtv-profile-platform-form" id="gtvProfilePlatformsForm" hidden>
+      <p class="gtv-social-help">Update the account links shown on this profile. Leave a field empty to remove that platform icon.</p>
+      <div class="gtv-platform-fields">
+       <label class="gtv-field"><span>Vimeo</span><input name="profilePlatform_vimeo" type="url" maxlength="500" placeholder="https://vimeo.com/yourname"></label>
+       <label class="gtv-field"><span>Dailymotion</span><input name="profilePlatform_dailymotion" type="url" maxlength="500" placeholder="https://www.dailymotion.com/yourname"></label>
+       <label class="gtv-field"><span>TikTok</span><input name="profilePlatform_tiktok" type="url" maxlength="500" placeholder="https://www.tiktok.com/@yourname"></label>
+       <label class="gtv-field"><span>Facebook</span><input name="profilePlatform_facebook" type="url" maxlength="500" placeholder="https://www.facebook.com/yourname"></label>
+       <label class="gtv-field"><span>Instagram</span><input name="profilePlatform_instagram" type="url" maxlength="500" placeholder="https://www.instagram.com/yourname"></label>
+       <label class="gtv-field"><span>Twitch</span><input name="profilePlatform_twitch" type="url" maxlength="500" placeholder="https://www.twitch.tv/yourname"></label>
+       <label class="gtv-field"><span>X</span><input name="profilePlatform_x" type="url" maxlength="500" placeholder="https://x.com/yourname"></label>
+       <label class="gtv-field"><span>Discord</span><input name="profilePlatform_discord" type="url" maxlength="500" placeholder="https://discord.com/users/your-id"></label>
+       <label class="gtv-field"><span>Website</span><input name="profilePlatform_website" type="url" maxlength="500" placeholder="https://yourwebsite.com"></label>
+      </div>
+      <p class="gtv-form-error" id="gtvProfilePlatformsError" role="alert" hidden></p>
+      <div class="gtv-profile-platform-form-actions"><button class="gtv-primary-action" type="submit">Save platform links</button><button class="gtv-secondary-action" id="gtvCancelPlatformEdit" type="button">Cancel</button></div>
+     </form>
+    </section>
     <section class="gtv-profile-details" aria-label="Creator details">
      <div class="gtv-profile-detail"><span>Creator email</span><strong id="gtvProfileEmail"></strong></div>
      <div class="gtv-profile-detail"><span>Member since</span><strong id="gtvProfileJoined"></strong></div>
@@ -181,6 +201,6 @@
 </section>
 
 <div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
-<script src="gtv.js?v=20261212-channel-registration-03" defer></script>
+<script src="gtv.js?v=20261213-platform-icons-04" defer></script>
 </body>
 </html>
