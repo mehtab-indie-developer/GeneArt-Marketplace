@@ -600,6 +600,7 @@ function applyKeying(el,clip){
  }catch(_){ctx.drawImage(tempCanvas,0,0);}
 }
 function drawClip(clip,t){
+ if(clip.track==='particle'){drawParticleClip(clip,t);return;}
  if(clip.track==='text'){drawTextClip(clip,t);return;}
  const asset=assetById(clip.assetId);if(!asset)return;
  if(asset.isColor){
@@ -621,12 +622,20 @@ function drawClip(clip,t){
  }
  const exposure=Math.pow(2,clamp(clip.exposure??0,-3,3)),brightness=clamp(Number(clip.brightness??100)*exposure,0,300),contrast=clamp(Number(clip.contrast??100),0,200),saturation=clamp(Number(clip.saturation??100),0,200),warmth=Number(clip.warmth)||0;
  ctx.save();ctx.globalAlpha=opacity;
- const transition=clip.transitionIn||'none',transitionDuration=Math.max(.05,Number(clip.transitionDuration)||.65),transitionProgress=clamp(local/transitionDuration,0,1);
+ const transition=clip.transitionIn||'none',transitionDuration=Math.max(.05,Number(clip.transitionDuration)||.65),transitionProgress=easeProgress(clamp(local/transitionDuration,0,1),clip.transitionEasing||'ease-out');
  if(transition==='crossfade')ctx.globalAlpha*=transitionProgress;
- else if(transition==='zoom'){const z=.78+.22*transitionProgress;ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(z,z);ctx.translate(-canvas.width/2,-canvas.height/2);}
+ else if(transition==='zoom'){const z=.68+.32*transitionProgress;ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(z,z);ctx.translate(-canvas.width/2,-canvas.height/2);}
  else if(transition==='slide-left')ctx.translate((1-transitionProgress)*canvas.width,0);
  else if(transition==='slide-right')ctx.translate(-(1-transitionProgress)*canvas.width,0);
+ else if(transition==='slide-up')ctx.translate(0,(1-transitionProgress)*canvas.height);
+ else if(transition==='slide-down')ctx.translate(0,-(1-transitionProgress)*canvas.height);
+ else if(transition==='spin'){ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate((1-transitionProgress)*Math.PI*.65);ctx.scale(.78+.22*transitionProgress,.78+.22*transitionProgress);ctx.translate(-canvas.width/2,-canvas.height/2);}
+ else if(transition==='flip'){ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(.05+.95*transitionProgress,1);ctx.translate(-canvas.width/2,-canvas.height/2);}
+ else if(transition==='blur')ctx.filter='blur('+(1-transitionProgress)*18+'px)';
+ else if(transition==='glitch')ctx.translate(Math.sin(local*65)*((1-transitionProgress)*18),Math.cos(local*43)*((1-transitionProgress)*8));
+ else if(transition==='radial'){ctx.beginPath();ctx.arc(canvas.width/2,canvas.height/2,Math.max(canvas.width,canvas.height)*transitionProgress,0,Math.PI*2);ctx.clip();}
  else if(transition==='wipe'){ctx.beginPath();ctx.rect(0,0,canvas.width*transitionProgress,canvas.height);ctx.clip();}
+ else if(transition==='flash')ctx.globalAlpha*=transitionProgress;
  ctx.filter='brightness('+brightness+'%) contrast('+contrast+'%) saturate('+saturation+'%) '+(effects[clip.visualEffect]||custom)+' '+(warmth>=0?'sepia('+(warmth*.003)+')':'hue-rotate('+(warmth*.6)+'deg) saturate(1.04)');
  if(asset.type==='video'&&asset.el.readyState>=2){if(clip.keying)applyKeying(asset.el,clip);else drawSource(asset.el,clip.fit||'contain',clip.scale||1,clip.offsetX||0,clip.offsetY||0,clip.positionX??50,clip.positionY??50,clip);}
  else if(asset.type==='image'&&asset.el.complete){if(clip.keying)applyKeying(asset.el,clip);else drawSource(asset.el,clip.fit||'contain',clip.scale||1,clip.offsetX||0,clip.offsetY||0,clip.positionX??50,clip.positionY??50,clip);}
@@ -644,7 +653,7 @@ function drawClip(clip,t){
  ctx.restore();
 }
 function drawTextClip(c,t=state.playhead){
- const W=canvas.width,H=canvas.height,local=Math.max(0,t-c.start),duration=Math.max(.15,Number(c.animationDuration)||1),progress=clamp(local/duration,0,1);
+ const W=canvas.width,H=canvas.height,local=Math.max(0,t-c.start),duration=Math.max(.15,Number(c.animationDuration)||1),progress=easeProgress(clamp(local/duration,0,1),c.animationEasing||'ease-out');
  const animation=c.animation||'none';let animAlpha=1,animScale=1,animX=0,animY=0,animRotation=0;
  if(animation==='fade')animAlpha=progress;
  if(animation==='slide-up'){animAlpha=progress;animY=(1-progress)*H*.16;}
@@ -653,6 +662,7 @@ function drawTextClip(c,t=state.playhead){
  if(animation==='zoom'){animAlpha=progress;animScale=.65+.35*progress;}
  if(animation==='bounce')animScale=progress<.72?.55+.55*Math.sin(progress/.72*Math.PI/2):1+Math.sin((progress-.72)/.28*Math.PI)*.08;
  if(animation==='rotate'){animAlpha=progress;animRotation=(1-progress)*-.22;}
+ if(animation==='shake'){const amount=(1-progress)*W*.018;animX=Math.sin(local*34)*amount;animY=Math.cos(local*29)*amount*.45;}
  if(animation==='glow')animAlpha=.72+.28*Math.sin(local*5);
  let opacity=clamp(c.opacity??1,0,1)*animAlpha;
  if(Number(c.fadeIn)>0)opacity*=clamp(local/Number(c.fadeIn),0,1);
