@@ -99,7 +99,19 @@ const OBJ = [
     // Generate and verify the second viewport is populated.
     await page.locator('.sidebar [data-page="studio"]').click();
     await page.locator('#generateBtn').click();
-    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasClone === true, null, { timeout: 10000 });
+    assert.equal(await page.locator('#scanHud').isVisible(), true, 'Reference scan HUD did not appear during exact cloning');
+    assert.equal(await page.locator('#generateBtn').isDisabled(), true, 'Exact-clone action was not locked during scanning');
+    await page.waitForTimeout(220);
+    const scanDuring = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress }));
+    assert.equal(scanDuring.active, true, 'Reference scan animation did not enter its active state');
+    assert(scanDuring.progress > 0 && scanDuring.progress < 1, 'Reference scan progress did not animate while cloning');
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasClone === true, null, { timeout: 15000 });
+    const scanComplete = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress, shaderCompiles: window.__GENEART_STUDIO_TEST__.scanShaderCompileCount, hudVisible: window.__GENEART_STUDIO_TEST__.scanHudVisible }));
+    assert.equal(scanComplete.active, false, 'Scan state remained active after cloning');
+    assert.equal(scanComplete.progress, 1, 'Reference scan did not finish at 100 percent');
+    assert(scanComplete.shaderCompiles > 0, 'Reference model did not compile the scanning surface shader');
+    assert.equal(scanComplete.hudVisible, false, 'Scan HUD did not clear after clone completion');
+    assert.equal(await page.locator('#generateBtn').isDisabled(), false, 'Exact-clone action did not unlock after scanning');
     assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.cloneMode), 'exact', 'Primary clone action did not create exact-copy mode');
     assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.independentGeometry), true, 'Clone geometry was not deeply copied from the source');
     assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.exactMatch), true, 'Exact clone failed its vertex, index, attribute and transform comparison');
