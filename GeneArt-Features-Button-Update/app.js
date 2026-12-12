@@ -1869,6 +1869,7 @@ const state = {
 let toastTimer = 0;
 let downloadAnimationTimer = 0;
 let lastFocusedElement = null;
+let geneArtHomeScrollY = 0;
 let audioContext = null;
 let lastScrollSound = 0;
 let lastHoverSound = 0;
@@ -3255,6 +3256,9 @@ function openModal(content) {
   const contentHost = $('#modalContent');
   const panel = $('.modal-panel');
   if (!backdrop || !contentHost || !panel) return;
+  if (backdrop.hidden || backdrop.getAttribute('aria-hidden') === 'true') {
+    geneArtHomeScrollY = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+  }
   lastFocusedElement = document.activeElement;
   backdrop.classList.remove('ga-fullscreen-detail-open');
   panel.classList.remove('features-modal-panel','material-viewer-panel','ga-model-modal-panel','audio-viewer-panel','ga-vrm-modal-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel','ga-vfx-modal-panel');
@@ -3262,7 +3266,6 @@ function openModal(content) {
   decorateGeneArtOpenDownloadActions(contentHost);
   panel.scrollTop = 0;
   contentHost.scrollTop = 0;
-  window.scrollTo({ top: 0, behavior: 'auto' });
   backdrop.hidden = false;
   backdrop.removeAttribute('aria-hidden');
   document.body.classList.add('modal-open');
@@ -3308,6 +3311,9 @@ function restoreHomeScroll() {
   scrolling.style.overflowY = 'auto';
   scrolling.style.overflow = 'auto';
   window.dispatchEvent(new Event('resize'));
+  const returnToY = Math.max(0, Number(geneArtHomeScrollY) || 0);
+  window.scrollTo({ top: returnToY, behavior: 'auto' });
+  window.requestAnimationFrame(() => window.scrollTo({ top: returnToY, behavior: 'auto' }));
 }
 function closeModal() {
   cleanupGeneArtArtRuntime();
