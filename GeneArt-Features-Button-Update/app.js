@@ -23,7 +23,7 @@ const CATEGORIES = [
 ];
 
 const FEATURE_ITEMS = [
-  { id: 'artora', name: 'Artora', detail: 'Professional Image Editor', image: 'assets/features/cards/artora.svg?v=20261212-artora-logo-01', number: '01' },
+  { id: 'artora', name: 'Artora', detail: 'Professional Image Editor', image: 'assets/features/cards/artora.svg?v=20261212-artora-logo-02', number: '01' },
   { id: 'converthub', name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
   { id: 'vtuber-kit', name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
   { id: 'vibeedit', name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
@@ -4959,7 +4959,7 @@ const renderFeatureDetail = item => `
     <section class="feature-app-detail" aria-live="polite">
       <header class="feature-app-identity">
         <div class="feature-app-identity-art ${item.id === 'artora' ? 'artora-feature-identity-mark' : ''}">
-          ${item.id === 'artora' ? '<img class="artora-feature-logo" src="assets/features/cards/artora.svg?v=20261212-artora-logo-01" alt="Artora logo"><span class="artora-feature-monogram-caption">ARTORA STUDIO</span>' : `<img src="${escapeHTML(item.image)}" alt="Feature artwork for ${escapeHTML(item.name)}">`}
+          ${item.id === 'artora' ? '<img class="artora-feature-logo" src="assets/features/cards/artora.svg?v=20261212-artora-logo-02" alt="Artora logo"><span class="artora-feature-monogram-caption">ARTORA STUDIO</span>' : `<img src="${escapeHTML(item.image)}" alt="Feature artwork for ${escapeHTML(item.name)}">`}
         </div>
         <div class="feature-app-identity-copy">
           <span class="feature-app-kicker">FEATURE ${item.number} / GENEART APPLICATION</span>
@@ -5100,7 +5100,7 @@ const renderFeatureDetail = item => `
 
     <div class="feature-app-switcher" role="group" aria-label="Choose a GeneArt application">
       ${featureItems.map(item => `<button class="feature-app-tab" type="button" data-feature-id="${escapeHTML(item.id)}" aria-pressed="false" aria-label="Show ${escapeHTML(item.name)}">
-        <span class="feature-app-tab-art ${item.id === 'artora' ? 'artora-feature-tab-mark' : ''}">${item.id === 'artora' ? '<img src="assets/features/cards/artora.svg?v=20261212-artora-logo-01" alt="Artora logo">' : `<img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">`}</span>
+        <span class="feature-app-tab-art ${item.id === 'artora' ? 'artora-feature-tab-mark' : ''}">${item.id === 'artora' ? '<img src="assets/features/cards/artora.svg?v=20261212-artora-logo-02" alt="Artora logo">' : `<img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">`}</span>
         <strong>${escapeHTML(item.name)}</strong>
         <small>${escapeHTML(item.detail)}</small>
       </button>`).join('')}
