@@ -9014,3 +9014,52 @@ body.ga-preview-open{overflow:hidden}
   .ga-animation-image-stage{height:clamp(230px,42vh,390px);min-height:clamp(230px,42vh,390px)}
   .ga-animation-empty-preview{min-height:230px}
 }
+
+/* ARTORA APP ICON + LIVING GLASS REFLECTION */
+.feature-app-tab-art::after{
+  width:52%;
+  height:245%;
+  top:-72%;
+  filter:blur(2.5px);
+  background:linear-gradient(106deg,transparent 0%,rgba(255,255,255,.06) 24%,rgba(238,250,255,.42) 43%,rgba(255,255,255,.82) 50%,rgba(161,220,255,.30) 61%,transparent 78%);
+  animation:featureAppIconGlassSweep 6.4s cubic-bezier(.4,0,.2,1) infinite;
+}
+.feature-app-tab:nth-child(2) .feature-app-tab-art::after{animation-delay:-1.05s}
+.feature-app-tab:nth-child(3) .feature-app-tab-art::after{animation-delay:-2.1s}
+.feature-app-tab:nth-child(4) .feature-app-tab-art::after{animation-delay:-3.15s}
+.feature-app-tab:nth-child(5) .feature-app-tab-art::after{animation-delay:-4.2s}
+.feature-app-tab:nth-child(6) .feature-app-tab-art::after{animation-delay:-5.25s}
+@keyframes featureAppIconGlassSweep{
+  0%,11%{left:-82%;opacity:0}
+  23%{opacity:1}
+  49%{opacity:.72}
+  63%,100%{left:142%;opacity:0}
+}
+.feature-app-tab:hover .feature-app-tab-art::after{animation-duration:3.8s}
+.feature-app-tab-art.artora-feature-tab-mark{
+  padding:0!important;border:1px solid rgba(153,136,255,.62)!important;
+  border-radius:18px!important;background:linear-gradient(145deg,#140a3f,#080d2c 70%)!important;
+  box-shadow:0 0 18px rgba(107,68,255,.24),inset 0 1px rgba(255,255,255,.22)!important;
+}
+.feature-app-tab-art.artora-feature-tab-mark img{
+  width:84px!important;height:84px!important;max-width:100%;max-height:100%;
+  object-fit:contain!important;object-position:center;border-radius:22%!important;
+  filter:drop-shadow(0 4px 9px rgba(50,85,255,.28))!important;
+}
+.feature-app-identity-art.artora-feature-identity-mark{
+  width:150px!important;aspect-ratio:1/1!important;height:auto!important;min-height:150px;
+  display:flex!important;align-items:center;justify-content:center;flex-direction:column;
+  gap:5px!important;padding:7px;box-sizing:border-box;
+  border:1px solid rgba(153,136,255,.58)!important;border-radius:25px!important;
+  background:linear-gradient(145deg,#160b46,#080d2b 72%)!important;
+  box-shadow:0 10px 26px rgba(5,8,31,.25),inset 0 1px rgba(255,255,255,.2)!important;
+}
+.feature-app-identity-art.artora-feature-identity-mark .artora-feature-logo{
+  width:112px!important;height:112px!important;max-width:100%;object-fit:contain;
+  border-radius:22%!important;filter:drop-shadow(0 5px 12px rgba(76,80,255,.28))!important;
+}
+@media(max-width:700px){
+  .feature-app-identity-art.artora-feature-identity-mark{width:108px!important;min-height:108px}
+  .feature-app-identity-art.artora-feature-identity-mark .artora-feature-logo{width:78px!important;height:78px!important}
+}
+@media(prefers-reduced-motion:reduce){.feature-app-tab-art::after{animation:none!important;opacity:0!important}}
