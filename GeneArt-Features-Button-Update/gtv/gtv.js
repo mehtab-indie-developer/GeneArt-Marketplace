@@ -518,6 +518,100 @@ function publishVideo(event){
  openView('submission-success');
 }
 
+let feedCategory='all',feedType='all',feedSearch='';
+function getApprovedFeedVideos(){
+ const profiles=readProfiles(),items=[];
+ Object.entries(profiles).forEach(([code,profile])=>{
+  if(!profile||typeof profile!=='object'||!Array.isArray(profile.videos))return;
+  profile.videos.forEach(video=>{
+   if(!video||typeof video!=='object')return;
+   const status=String(video.status||'').toLowerCase();
+   if(video.approved!==true&&status!=='approved')return;
+   const contentType=String(video.contentType||'video').toLowerCase()==='short'?'short':'video';
+   items.push({video,profile,gCode:code,contentType});
+  });
+ });
+ return items.sort((a,b)=>new Date(b.video.createdAt||0).getTime()-new Date(a.video.createdAt||0).getTime());
+}
+function createFeedVideoCard(item){
+ const video=item.video,profile=item.profile;
+ const card=document.createElement('article');card.className='gtv-feed-video-card';
+ const videoUrl=validUrl(String(video.youtubeUrl||video.url||''));
+ const videoId=String(video.youtubeVideoId||youtubeVideoId(video.youtubeUrl||video.url||''));
+ const thumbnailUrl=validUrl(String(video.thumbnailUrl||video.thumbnail||''));
+ const thumb=document.createElement('div');thumb.className='gtv-feed-video-thumb';
+ if(thumbnailUrl||videoId){
+  const image=document.createElement('img');image.src=thumbnailUrl||'https://img.youtube.com/vi/'+encodeURIComponent(videoId)+'/hqdefault.jpg';
+  image.alt='';image.loading='lazy';thumb.append(image);
+ }else thumb.textContent='▶';
+ if(videoUrl){
+  const thumbLink=document.createElement('a');thumbLink.className='gtv-feed-video-thumb-link';
+  thumbLink.href=videoUrl;thumbLink.target='_blank';thumbLink.rel='noopener noreferrer';
+  thumbLink.setAttribute('aria-label','Watch '+String(video.title||'video')+' on YouTube');thumbLink.append(thumb);card.append(thumbLink);
+ }else card.append(thumb);
+ const info=document.createElement('div');info.className='gtv-feed-video-info';
+ const creatorRow=document.createElement('div');creatorRow.className='gtv-feed-creator-row';
+ const avatar=makeAvatarFrame(profile.avatar||'avatar-01');avatar.classList.add('gtv-feed-creator-avatar');creatorRow.append(avatar);
+ const creator=document.createElement('span');creator.className='gtv-feed-creator-name';creator.textContent=String(profile.name||'GTV creator');creatorRow.append(creator);
+ const title=document.createElement('h2');title.className='gtv-feed-video-title';title.textContent=String(video.title||'Untitled video');
+ const tags=document.createElement('div');tags.className='gtv-feed-video-tags';
+ const typeTag=document.createElement('span');typeTag.className='gtv-video-type-tag';typeTag.textContent=item.contentType==='short'?'SHORT':'VIDEO';tags.append(typeTag);
+ (Array.isArray(video.categories)?video.categories:[]).forEach(category=>{
+  const tag=document.createElement('span');tag.className='gtv-video-category-tag';tag.textContent=String(category);tags.append(tag);
+ });
+ const description=document.createElement('p');description.className='gtv-feed-video-description';description.textContent=String(video.description||'');
+ const meta=document.createElement('span');meta.className='gtv-feed-video-date';
+ const date=video.createdAt?new Date(video.createdAt):null;meta.textContent=date&&!Number.isNaN(date.getTime())?date.toLocaleDateString():'';
+ info.append(creatorRow,title,tags);if(description.textContent)info.append(description);if(meta.textContent)info.append(meta);
+ const actions=document.createElement('div');actions.className='gtv-feed-video-actions';
+ if(videoUrl){const watch=document.createElement('a');watch.className='gtv-video-watch-link';watch.href=videoUrl;watch.target='_blank';watch.rel='noopener noreferrer';watch.textContent='Watch on YouTube';actions.append(watch);}
+ const channel=validYouTubeChannelUrl(video.channelUrl||profile.youtubeChannelUrl||'');
+ if(channel){const subscribe=document.createElement('a');subscribe.className='gtv-video-subscribe-link';subscribe.href=channel;subscribe.target='_blank';subscribe.rel='noopener noreferrer';subscribe.textContent='Subscribe';actions.append(subscribe);}
+ info.append(actions);card.append(info);return card;
+}
+function renderPublicFeed(){
+ const host=$('#gtvFeedGrid'),empty=$('#gtvFeedEmpty'),status=$('#gtvFeedStatus');
+ const all=getApprovedFeedVideos(),query=feedSearch.trim().toLowerCase();
+ const filtered=all.filter(item=>{
+  const categories=Array.isArray(item.video.categories)?item.video.categories:[];
+  if(feedCategory!=='all'&&!categories.some(value=>String(value).toLowerCase()===feedCategory.toLowerCase()))return false;
+  if(feedType!=='all'&&item.contentType!==feedType)return false;
+  if(query){
+   const searchable=[item.video.title,item.video.description,item.profile.name,...categories].join(' ').toLowerCase();
+   if(!searchable.includes(query))return false;
+  }
+  return true;
+ });
+ host.replaceChildren();filtered.forEach(item=>host.append(createFeedVideoCard(item)));
+ host.hidden=filtered.length===0;empty.hidden=filtered.length>0;
+ status.textContent='Showing '+filtered.length+' of '+all.length+' approved video'+(all.length===1?'':'s')+
+  ' · '+(feedCategory==='all'?'all categories':feedCategory)+' · '+(feedType==='all'?'all formats':feedType==='short'?'Shorts':'videos');
+ if(!all.length){
+  $('#gtvWelcomeTitle').textContent='No approved videos yet';
+  $('#gtvFeedEmptyMessage').textContent='Approved creator submissions will appear here. Pending submissions stay on creator profiles until an administrator approves them.';
+ }else if(!filtered.length){
+  $('#gtvWelcomeTitle').textContent='No videos match these filters';
+  $('#gtvFeedEmptyMessage').textContent=query?'Try another search or clear your filters.':'Try another category or format.';
+ }
+ document.querySelectorAll('[data-feed-category]').forEach(button=>{
+  const active=button.dataset.feedCategory===feedCategory;
+  button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+ });
+ document.querySelectorAll('[data-feed-type]').forEach(button=>{
+  const active=button.dataset.feedType===feedType;
+  button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+ });
+}
+function setFeedCategory(value){feedCategory=String(value||'all');renderPublicFeed();}
+function setFeedType(value){feedType=String(value||'all');renderPublicFeed();}
+function setActiveMainNav(action){
+ document.querySelectorAll('[data-gtv-action]').forEach(button=>{
+  if(button.dataset.gtvAction===action)button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
+ });
+}
+function showHomeFeed(){feedCategory='all';feedType='all';setActiveMainNav('home');renderPublicFeed();}
+function showShortsFeed(){feedCategory='all';feedType='short';setActiveMainNav('shorts');renderPublicFeed();}
 buildAvatarPicker();
 const toggle=$('#gtvMenuToggle'),layout=$('#gtvLayout');
 toggle.addEventListener('click',()=>{
@@ -529,14 +623,18 @@ $('#gtvCreateAccount').addEventListener('click',()=>{resetForm();openView('regis
 $('#gtvMyProfile').addEventListener('click',findProfile);
 $('#gtvSwitchProfile').addEventListener('click',switchProfile);
 $('#gtvTopProfile').addEventListener('click',findProfile);
-document.querySelectorAll('[data-gtv-placeholder]').forEach(button=>{
+document.querySelectorAll('[data-gtv-action]').forEach(button=>{
  button.addEventListener('click',()=>{
-  const label=button.dataset.gtvPlaceholder;
-  if(label!=='Home')notice(label+' will be added in the next stage.');
-  document.querySelectorAll('[data-gtv-placeholder]').forEach(item=>item.removeAttribute('aria-current'));
-  button.setAttribute('aria-current','page');
+  const action=button.dataset.gtvAction;
+  if(action==='home')showHomeFeed();
+  else if(action==='shorts')showShortsFeed();
+  else if(action==='create')startSubmitFlow();
  });
 });
+document.querySelectorAll('[data-feed-category]').forEach(button=>button.addEventListener('click',()=>setFeedCategory(button.dataset.feedCategory)));
+document.querySelectorAll('[data-feed-type]').forEach(button=>button.addEventListener('click',()=>setFeedType(button.dataset.feedType)));
+document.querySelectorAll('[data-gtv-placeholder]').forEach(button=>button.addEventListener('click',()=>notice(button.dataset.gtvPlaceholder+' is not connected yet.')));
+$('#gtvSearch').addEventListener('input',event=>{feedSearch=String(event.target.value||'');renderPublicFeed();});
 document.querySelectorAll('input[name="socialPlatform"]').forEach(box=>box.addEventListener('change',updateSocialFields));
 $('#gtvLookupForm').addEventListener('submit',event=>{
  event.preventDefault();
@@ -627,6 +725,7 @@ $('#gtvFinishRegistration').addEventListener('click',()=>{const code=latestCode;
 modal.addEventListener('click',event=>{if(event.target.matches('[data-gtv-close]'))closeView();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)closeView();});
 $('#gtvSearchForm').addEventListener('submit',event=>{
- event.preventDefault();notice('GTV search will be connected when the video catalogue is added.');
+ event.preventDefault();feedSearch=String($('#gtvSearch').value||'');renderPublicFeed();
 });
+renderPublicFeed();
 })();
