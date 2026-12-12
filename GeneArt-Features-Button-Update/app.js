@@ -1496,30 +1496,41 @@ function relatedItemsMarkup(asset) {
     : is3DModel ? 'More 3D Models'
     : isTexture ? 'More textures & materials'
     : isAnimation ? 'More animation packs'
-    : isVfx ? 'More visual effects'
+    : isVfx ? 'Similar VFX References'
     : 'More ' + category;
   const openLabel = isAudio ? 'OPEN AUDIO TRACK ↗'
     : is3DModel ? 'OPEN 3D MODEL ↗'
     : isTexture ? 'OPEN MATERIAL LAB ↗'
-    : isVfx ? 'OPEN VFX PREVIEW ↗'
+    : isVfx ? 'VIEW SIMILAR VFX ↗'
     : 'OPEN ' + category.toUpperCase() + ' ASSET ↗';
-  const empty = 'More ' + category + ' assets will appear here as creators add them.';
-  const cards = related.map(item => {
+  const empty = isVfx
+    ? 'More VFX examples and visual references will appear here as the VFX library grows.'
+    : 'More ' + category + ' assets will appear here as creators add them.';
+  const cards = related.map((item, index) => {
     const origin = isAudio || is3DModel ? creatorOriginBadgeMarkup(item) : '';
     const subcategory = Array.isArray(item.subcategories) && item.subcategories.length
       ? item.subcategories[0]
       : (item.audioType || item.type || item.category);
-    return '<button class="mat-related-card ga-related-card" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.name) + '">' +
-      '<span class="mat-related-preview">' + (isAudio
-        ? audioArtworkMarkup(item)
-        : isVfx ? vfxCardPreviewMarkup(item)
-        : '<img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2">') + '</span>' +
-      '<span class="mat-related-copy"><strong>' + escapeHTML(item.name) + '</strong><small>' + escapeHTML(subcategory) + (origin ? ' · ' + origin : '') + '</small>' +
+    const vfxDescription = isVfx
+      ? String(item.vfxType || item.description || subcategory).split(/[.!?]/)[0]
+      : '';
+    const preview = isAudio
+      ? audioArtworkMarkup(item)
+      : isVfx
+        ? vfxCardPreviewMarkup(item) +
+          '<span class="ga-vfx-reference-stamp">REFERENCE ' + String(index + 1).padStart(2, '0') + '</span>' +
+          '<span class="ga-vfx-reference-scene">' + escapeHTML(item.vfxType || subcategory) + '</span>'
+        : '<img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2">';
+    return '<button class="mat-related-card ga-related-card' + (isVfx ? ' ga-vfx-reference-card' : '') + '" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.name) + '">' +
+      '<span class="mat-related-preview' + (isVfx ? ' ga-vfx-reference-preview' : '') + '">' + preview + '</span>' +
+      '<span class="mat-related-copy"><strong>' + escapeHTML(item.name) + '</strong><small>' + (isVfx ? 'VFX EXAMPLE · ' : '') + escapeHTML(subcategory) + (origin ? ' · ' + origin : '') + '</small>' +
+      (isVfx ? '<span class="ga-vfx-reference-description">' + escapeHTML(vfxDescription) + '</span>' : '') +
       '<em>' + openLabel + '</em></span></button>';
   }).join('');
+  const relatedHeading = '<div class="mat-related-heading"><div><span class="mat-section-label">' + (isVfx ? 'VISUAL INSPIRATION' : 'KEEP EXPLORING') + '</span><h3>' + escapeHTML(heading) + '</h3>' + (isVfx ? '<p class="ga-vfx-reference-intro">Explore other effect styles from the VFX library. Every reference below opens another VFX preview.</p>' : '') + '</div><span>' + (isVfx ? 'VFX ONLY' : 'RELATED ' + escapeHTML(category.toUpperCase())) + '</span></div>';
   const relatedSection = cards
-    ? '<section class="mat-related-section ga-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>' + escapeHTML(heading) + '</h3></div><span>RELATED ' + escapeHTML(category.toUpperCase()) + '</span></div><div class="mat-related-grid ga-related-grid">' + cards + '</div></section>'
-    : (isAnimation ? '' : '<section class="mat-related-section ga-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>' + escapeHTML(heading) + '</h3></div><span>RELATED ' + escapeHTML(category.toUpperCase()) + '</span></div><div class="mat-related-grid ga-related-grid"><div class="ga-related-empty">' + escapeHTML(empty) + '</div></div></section>');
+    ? '<section class="mat-related-section ga-related-section' + (isVfx ? ' ga-vfx-reference-section' : '') + '">' + relatedHeading + '<div class="mat-related-grid ga-related-grid">' + cards + '</div></section>'
+    : (isAnimation ? '' : '<section class="mat-related-section ga-related-section' + (isVfx ? ' ga-vfx-reference-section' : '') + '">' + relatedHeading + '<div class="mat-related-grid ga-related-grid"><div class="ga-related-empty">' + escapeHTML(empty) + '</div></div></section>');
   return relatedSection + (isAnimation ? animationReferenceGalleryMarkup() : '');
 }
 
