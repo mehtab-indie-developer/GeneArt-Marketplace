@@ -13,8 +13,8 @@
 <link rel="icon" type="image/webp" href="../assets/features/cards/vibeedit.webp">
 <link rel="apple-touch-icon" href="../assets/features/cards/vibeedit.webp">
 <link rel="preload" as="image" href="vibeedit-loader-art.svg" fetchpriority="high">
-<link rel="stylesheet" href="vibeedit.css?v=29">
-<script src="vibeedit.js?v=33" defer></script>
+<link rel="stylesheet" href="vibeedit.css?v=30">
+<script src="vibeedit.js?v=34" defer></script>
 </head>
 <body>
 <div class="app-shell" id="editorApp" hidden>
@@ -239,7 +239,18 @@
  </div>
 </section>
 
-<section class="editor-loading-screen" id="editorLoadingScreen" hidden aria-label="VibeEdit loading screen"><img src="./vibeedit-loader-art.svg" alt="Cinematic abstract VibeEdit artwork"></section>
+<section class="editor-loading-screen" id="editorLoadingScreen" hidden aria-label="VibeEdit loading screen">
+ <img class="editor-loading-art" src="./vibeedit-loader-art.svg" alt="" aria-hidden="true">
+ <div class="editor-loading-top">
+  <img src="../assets/features/cards/vibeedit.webp" alt="VibeEdit">
+  <span>Powered by ZGene Network Studio</span>
+ </div>
+ <div class="editor-loading-center">
+  <span class="geneart-logo-orbit" aria-hidden="true"></span>
+  <img src="../assets/branding/geneart-logo.webp" alt="GeneArt">
+  <p>Preparing editor for you<span class="loader-ellipsis" aria-hidden="true">…</span></p>
+ </div>
+</section>
 
 <div class="export-overlay" id="exportOverlay" hidden>
  <div class="export-dialog"><span class="eyebrow">VIBEEDIT · RENDER ENGINE</span><h2>Rendering your project</h2><p id="exportMessage">Preparing project render…</p><div class="progress-track"><i id="exportProgress"></i></div><strong id="exportPercent">0%</strong><button class="button button-subtle" id="cancelExport" type="button">Cancel export</button></div>
