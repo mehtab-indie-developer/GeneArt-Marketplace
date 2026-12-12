@@ -1766,17 +1766,41 @@ function textureBadgeMarkup(asset) {
   return '<span class="ga-texture-badges" aria-label="Texture license and resolution">' + cc0 + twoK + '</span>';
 }
 
-const GA_MODEL_VIEWER_URL = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
+const GA_MODEL_VIEWER_URLS = [
+  'https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js',
+  'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js',
+  'https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js'
+];
 function ensureGeneArtModelViewer() {
   if (customElements.get('model-viewer')) return Promise.resolve();
   if (window.__geneArtModelViewerPromise) return window.__geneArtModelViewerPromise;
-  window.__geneArtModelViewerPromise = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.type = 'module';
-    script.src = GA_MODEL_VIEWER_URL;
-    script.onload = () => customElements.whenDefined('model-viewer').then(resolve, reject);
-    script.onerror = () => reject(new Error('The 3D viewer library could not be downloaded.'));
-    document.head.appendChild(script);
+  window.__geneArtModelViewerPromise = (async () => {
+    const failures = [];
+    for (const url of GA_MODEL_VIEWER_URLS) {
+      try {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.type = 'module';
+          script.src = url;
+          script.crossOrigin = 'anonymous';
+          script.onload = resolve;
+          script.onerror = () => {
+            script.remove();
+            reject(new Error('Could not load the 3D viewer from ' + new URL(url).hostname));
+          };
+          document.head.appendChild(script);
+        });
+        await customElements.whenDefined('model-viewer');
+        if (customElements.get('model-viewer')) return;
+        throw new Error('The 3D viewer custom element was not registered.');
+      } catch (error) {
+        failures.push(String(error && error.message || error));
+      }
+    }
+    throw new Error('The 3D viewer could not load from the available CDNs. ' + failures.join(' | '));
+  })().catch(error => {
+    window.__geneArtModelViewerPromise = null;
+    throw error;
   });
   return window.__geneArtModelViewerPromise;
 }
@@ -3614,6 +3638,17 @@ function init3DModelViewer(asset) {
     setModelStats();
     if (loading) loading.classList.add('is-hidden');
     if (status) status.textContent = '3D CHARACTER READY';
+    // Frame the actual loaded bounds after the viewport has completed its layout.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!page.isConnected || !viewer || !viewer.isConnected || !viewer.loaded) return;
+      try {
+        if (typeof viewer.updateFraming === 'function') viewer.updateFraming();
+        viewer.cameraTarget = 'auto';
+        viewer.cameraOrbit = '0deg 75deg auto';
+      } catch (error) {
+        console.warn('GeneArt could not auto-frame the loaded model:', error);
+      }
+    }));
   };
 
   const modelViewer = document.createElement('model-viewer');
@@ -3641,9 +3676,11 @@ function init3DModelViewer(asset) {
     loading.textContent = 'LOADING CHARACTER MODEL… ' + progress + '%';
   });
   modelViewer.addEventListener('error', event => {
+    const sourceError = event && event.detail && event.detail.sourceError;
+    const reason = sourceError && sourceError.message ? sourceError.message : 'Check the model files and network access.';
     console.error('GeneArt model-viewer failed to load glTF:', event);
     if (loading) {
-      loading.textContent = 'MODEL LOAD FAILED · CHECK scene.gltf, scene.bin AND TEXTURE FILES';
+      loading.textContent = 'MODEL LOAD FAILED · ' + String(reason).slice(0, 105);
       loading.classList.add('is-error');
     }
     if (status) status.textContent = 'MODEL FILE ERROR';
