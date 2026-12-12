@@ -19,7 +19,7 @@ const BASE = 'http://127.0.0.1:8787';
         window.ArtoraAI = {
           lastModel: 'Smoke-test AI',
           async removeBackground() {
-            throw new Error('Smoke test: remote model unavailable; test the local cutout fallback.');
+            throw new Error('Failed to fetch model file from https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx (ERR_NETWORK_CHANGED)');
           }
         };
         window.dispatchEvent(new CustomEvent('artora-ai-ready'));
@@ -244,6 +244,23 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#bgFallbackActions:not([hidden])').waitFor({ state: 'visible', timeout: 10000 });
     assert(await page.locator('#backgroundProgress').evaluate(el => el.classList.contains('error')),
       'AI failure did not display its recovery state');
+    await page.locator('#bgFailureGuide:not([hidden])').waitFor({ state: 'visible' });
+    assert.equal(
+      await page.locator('#backgroundProgressTitle').innerText(),
+      'The AI model files could not be downloaded',
+      'A network error did not receive a clear, specific failure title'
+    );
+    const failureReason = await page.locator('#bgFailureReason').innerText();
+    const failureNextStep = await page.locator('#bgFailureNextStep').innerText();
+    const technicalDetail = await page.locator('#bgFailureTechnical').innerText();
+    assert.match(failureReason, /could not reach the model|model or WebAssembly files/i,
+      'The user-facing explanation did not explain the model-download problem');
+    assert.match(failureNextStep, /huggingface\\.co.*cdn\\.jsdelivr\\.net|cdn\\.jsdelivr\\.net.*huggingface\\.co/i,
+      'The recovery guidance did not identify which AI file hosts need access');
+    assert.match(technicalDetail, /ERR_NETWORK_CHANGED|Failed to fetch/i,
+      'The expandable technical details did not preserve the actual browser error');
+    assert.match(await page.locator('#backgroundProgressText').innerText(), /original image is safe/i,
+      'The failure panel did not reassure the user that their original image is safe');
     await page.locator('#quickBackgroundCutout').click();
     await page.waitForFunction(() => {
       const result = document.querySelector('#backgroundResultPreview');
