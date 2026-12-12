@@ -110,3 +110,9 @@ a{color:inherit;text-decoration:none}
   .workspace-cta .primary-launch{width:100%}
   .welcome-footer{flex-wrap:wrap;justify-content:center;padding:12px 17px;font-size:7px}
 }
+
+/* Match the Artora rounded-square app icon on the welcome screen. */
+.welcome-brand img{
+  border-radius:23%;object-fit:contain;
+  filter:drop-shadow(0 3px 8px rgba(86,91,255,.24));
+}
