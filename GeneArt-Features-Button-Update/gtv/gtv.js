@@ -7,7 +7,25 @@ const social={
  youtube:{name:'YouTube',icon:'▶'},instagram:{name:'Instagram',icon:'◎'},facebook:{name:'Facebook',icon:'f'},x:{name:'X',icon:'𝕏'},
  tiktok:{name:'TikTok',icon:'♪'},twitch:{name:'Twitch',icon:'▣'},discord:{name:'Discord',icon:'◉'},website:{name:'Website',icon:'◎'}
 };
-let timer=0,latestCode='';
+let timer=0,latestCode='',selectedAvatar='😀';
+const avatars=['😀','😎','🤖','🐱','🐼','🦊','🦁','🐸','🐵','🐯','🐨','🐙','🦄','🐲','👽','🧑‍🚀','🎮','🎨','🎧','⚽','🚀','🌟','🔥','💎'];
+function chooseAvatar(symbol){
+ selectedAvatar=symbol;
+ document.querySelectorAll('.gtv-avatar-choice').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.avatar===symbol)));
+}
+function buildAvatarPicker(){
+ const host=$('#gtvAvatarChoices');
+ avatars.forEach((symbol,index)=>{
+  const button=document.createElement('button');button.type='button';button.className='gtv-avatar-choice';
+  button.dataset.avatar=symbol;button.textContent=symbol;button.title='Avatar '+(index+1);
+  button.setAttribute('aria-label','Choose avatar '+(index+1)+': '+symbol);
+  button.setAttribute('aria-pressed','false');
+  button.addEventListener('click',()=>chooseAvatar(symbol));
+  host.append(button);
+ });
+ chooseAvatar(avatars[0]);
+}
+
 function notice(message){
  toast.textContent=message;toast.classList.add('visible');
  clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('visible'),2500);
@@ -71,6 +89,7 @@ function formError(message){const p=$('#gtvFormError');p.textContent=message;p.h
 function showProfile(rawCode){
  const code=String(rawCode||'').trim().toUpperCase(),profile=readProfiles()[code];
  if(!profile){notice('No profile found for that G-Code in this browser.');return;}
+ $('#gtvProfileAvatar').textContent=profile.avatar&&avatars.includes(profile.avatar)?profile.avatar:'😀';
  $('#gtvProfileName').textContent=profile.name||'GTV creator';
  $('#gtvProfileCode').textContent=profile.gCode||code;
  $('#gtvProfileBio').textContent=profile.bio||'No bio added.';
@@ -87,7 +106,7 @@ function findProfile(){
  if(code!==null)showProfile(code);
 }
 
-const toggle=$('#gtvMenuToggle'),layout=$('#gtvLayout');
+buildAvatarPicker();\nconst toggle=$('#gtvMenuToggle'),layout=$('#gtvLayout');
 toggle.addEventListener('click',()=>{
  const collapsed=layout.classList.toggle('is-collapsed');
  toggle.setAttribute('aria-expanded',String(!collapsed));
@@ -122,7 +141,7 @@ $('#gtvRegistrationForm').addEventListener('submit',event=>{
  }
  const profiles=readProfiles();
  let code;try{code=newCode(profiles);}catch(err){formError(err.message);return;}
- const record={gCode:code,name:name,email:email,bio:bio,socials:socials,createdAt:new Date().toISOString(),schemaVersion:1};
+ const record={gCode:code,name:name,email:email,bio:bio,avatar:selectedAvatar,socials:socials,createdAt:new Date().toISOString(),schemaVersion:1};
  profiles[code]=record;
  if(!writeProfiles(profiles)){formError('Browser storage is unavailable. Please enable site storage and try again.');return;}
  latestCode=code;$('#gtvIssuedCode').textContent=code;openView('success');
