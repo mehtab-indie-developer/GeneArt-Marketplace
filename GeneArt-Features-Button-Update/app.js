@@ -2450,6 +2450,16 @@ function renderAssets() {
       (shortSounds.length ? audioPackCardMarkup(shortSounds) : '') +
       longSounds.map(assetCard).join('');
     displayedCount = otherAssets.length + (shortSounds.length ? 1 : 0) + longSounds.length;
+  } else if (state.category === 'all' && !String(state.search || '').trim()) {
+    // The homepage overview shows one representative asset per top-level category.
+    // Opening a category or searching still reveals its full matching catalogue.
+    const categoryPicks = new Map();
+    list.forEach(asset => {
+      if (!categoryPicks.has(asset.category)) categoryPicks.set(asset.category, asset);
+    });
+    const homepageAssets = Array.from(categoryPicks.values());
+    displayedCount = homepageAssets.length;
+    grid.innerHTML = homepageAssets.map(assetCard).join('');
   } else {
     displayedCount = list.length;
     grid.innerHTML = list.map(assetCard).join('');
