@@ -103,7 +103,7 @@ const SVG = (fill) => Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width
     await page.locator('[data-rail-tool="text"]').click();
     await page.locator('#inspectorContent [data-animation-preset="squash"]').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#inspectorContent [data-animation-preset]').count(), 24,
-      'Text inspector must expose 24 working animation choices');
+      'Text inspector must expose 25 working animation choices');
     await page.locator('#inspectorContent [data-animation-preset="squash"]').click();
     assert(await page.locator('#inspectorContent [data-animation-preset="squash"]').evaluate(el => el.classList.contains('active')),
       'Squash text animation did not become active');
