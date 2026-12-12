@@ -85,9 +85,9 @@ const OBJ = [
     assert.equal(await page.locator('#exportTop').isEnabled(), true, 'Top export did not unlock');
 
     // Variation controls, material presets and inspector sliders.
-    await page.locator('#strength').fill('30');
+    await page.locator('#strength').evaluate(el => { el.value = '30'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     assert.equal(await page.locator('#strengthOut').innerText(), '30%', 'Variation strength did not respond');
-    await page.locator('#detail').fill('68');
+    await page.locator('#detail').evaluate(el => { el.value = '68'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     assert.equal(await page.locator('#detailOut').innerText(), '68%', 'Detail preservation did not respond');
     await page.locator('#baseColor').evaluate(el => { el.value = '#dd5533'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.locator('#preset').selectOption('metal');
@@ -107,12 +107,12 @@ const OBJ = [
     material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
     assert.equal(material.color, '56d9cf', 'Texture color swatch did not affect clone');
     await page.locator('#textureApplyBtn').click();
-    await page.locator('[data-page="studio"]').last().click();
+    await page.locator('[data-extra-page="texture"] [data-page="studio"]').click();
 
     // Shape sliders and apply action, including preserve-proportions toggle.
-    await page.locator('#width').fill('120');
-    await page.locator('#height').fill('90');
-    await page.locator('#depth').fill('110');
+    await page.locator('#width').evaluate(el => { el.value = '120'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.locator('#height').evaluate(el => { el.value = '90'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.locator('#depth').evaluate(el => { el.value = '110'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.locator('#applyShape').click();
     let scale = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.scale);
     assert(Math.abs(scale[0] / scale[1] - (120 / 90)) < 0.01, 'Shape width/height values were not applied');
