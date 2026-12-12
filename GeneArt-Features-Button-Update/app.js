@@ -1312,11 +1312,25 @@ function creatorOriginBadgeMarkup(asset) {
   if (origin.key === 'unset') return '';
   return '<span class="asset-origin-badge is-' + origin.key + '">' + escapeHTML(origin.label) + '</span>';
 }
+function animationReferenceGalleryMarkup() {
+  const references = [
+    { title: 'Walk Cycle', type: 'LOCOMOTION', position: 'walk', aria: '3D character walking pose reference' },
+    { title: 'Run Cycle', type: 'LOCOMOTION', position: 'run', aria: '3D character running pose reference' },
+    { title: 'Dance Motion', type: 'PERFORMANCE', position: 'dance', aria: '3D character dance pose reference' },
+    { title: 'Jump & Land', type: 'ACTION', position: 'jump', aria: '3D character jumping pose reference' }
+  ];
+  return '<section class="ga-animation-reference-section"><div class="ga-animation-reference-heading"><div><span>REFERENCE LIBRARY</span><h3>More animation styles</h3></div><small>4 MOTION REFERENCES</small></div><div class="ga-animation-reference-grid">' +
+    references.map((item, index) =>
+      '<article class="ga-animation-reference-card"><div class="ga-animation-reference-art is-' + item.position + '" role="img" aria-label="' + escapeHTML(item.aria) + '"><span>REF 0' + (index + 1) + '</span></div><div class="ga-animation-reference-copy"><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(item.type) + '</small></div></article>'
+    ).join('') +
+    '</div></section>';
+}
 function relatedItemsMarkup(asset) {
   const category = String(asset && asset.category || 'Assets').trim();
   const isAudio = category === 'Audio';
   const is3DModel = category === '3D Models';
   const isTexture = category === 'Textures & Materials';
+  const isAnimation = category === 'Animation';
   // Recommendations are category-specific: never mix different asset categories.
   const related = ASSETS.filter(item =>
     item && item.id !== asset.id && item.category === category
@@ -1324,6 +1338,7 @@ function relatedItemsMarkup(asset) {
   const heading = isAudio ? 'More music & sound'
     : is3DModel ? 'More 3D Models'
     : isTexture ? 'More textures & materials'
+    : isAnimation ? 'More animation packs'
     : 'More ' + category;
   const openLabel = isAudio ? 'OPEN AUDIO TRACK ↗'
     : is3DModel ? 'OPEN 3D MODEL ↗'
@@ -1342,7 +1357,10 @@ function relatedItemsMarkup(asset) {
       '<span class="mat-related-copy"><strong>' + escapeHTML(item.name) + '</strong><small>' + escapeHTML(subcategory) + (origin ? ' · ' + origin : '') + '</small>' +
       '<em>' + openLabel + '</em></span></button>';
   }).join('');
-  return '<section class="mat-related-section ga-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>' + escapeHTML(heading) + '</h3></div><span>RELATED ' + escapeHTML(category.toUpperCase()) + '</span></div><div class="mat-related-grid ga-related-grid">' + (cards || '<div class="ga-related-empty">' + escapeHTML(empty) + '</div>') + '</div></section>';
+  const relatedSection = cards
+    ? '<section class="mat-related-section ga-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>' + escapeHTML(heading) + '</h3></div><span>RELATED ' + escapeHTML(category.toUpperCase()) + '</span></div><div class="mat-related-grid ga-related-grid">' + cards + '</div></section>'
+    : (isAnimation ? '' : '<section class="mat-related-section ga-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>' + escapeHTML(heading) + '</h3></div><span>RELATED ' + escapeHTML(category.toUpperCase()) + '</span></div><div class="mat-related-grid ga-related-grid"><div class="ga-related-empty">' + escapeHTML(empty) + '</div></div></section>');
+  return relatedSection + (isAnimation ? animationReferenceGalleryMarkup() : '');
 }
 
 function getAssetAttribution(asset) {
