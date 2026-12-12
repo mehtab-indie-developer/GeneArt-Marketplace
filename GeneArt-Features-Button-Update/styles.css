@@ -9321,3 +9321,103 @@ body.ga-preview-open{overflow:hidden}
 .ga-vfx-reference-description{display:-webkit-box;min-height:32px;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:#a9bad1;font-size:10px;line-height:1.55}
 .ga-vfx-reference-section .ga-related-card .mat-related-copy em{color:#8fe0ff}
 @media(max-width:640px){.ga-vfx-reference-section .ga-vfx-reference-preview{min-height:120px}}
+
+
+/* GENEART VFX — clean white + signal-yellow design */
+.ga-vfx-detail-page{
+  --vfx-ink:#171717;--vfx-muted:#6d6d6d;--vfx-yellow:#f3c600;--vfx-yellow-deep:#d9a900;
+  color:var(--vfx-ink);
+  background:linear-gradient(135deg,#fff 0%,#fff 60%,#fff9df 100%);
+}
+.ga-vfx-detail-page::before{
+  opacity:.42;
+  background-image:linear-gradient(rgba(231,184,0,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(231,184,0,.12) 1px,transparent 1px);
+  background-size:58px 58px;
+  animation:gaVfxGoldGridDrift 24s linear infinite;
+  mask-image:linear-gradient(#000,transparent 82%);
+}
+.ga-vfx-detail-page::after{
+  content:"";position:absolute;z-index:0;top:0;left:-35%;width:34%;height:2px;
+  background:linear-gradient(90deg,transparent,#e9b900,#fff2a1,transparent);
+  box-shadow:0 0 16px rgba(231,184,0,.7);pointer-events:none;
+  animation:gaVfxGoldSweep 8s linear infinite;
+}
+@keyframes gaVfxGoldGridDrift{to{background-position:58px 58px}}
+@keyframes gaVfxGoldSweep{0%{transform:translateX(0)}100%{transform:translateX(420vw)}}
+.ga-vfx-modal-panel{background:#fff!important;border-color:#e7d27a!important;box-shadow:0 25px 90px rgba(45,37,0,.2)!important}
+.ga-vfx-topbar{background:rgba(255,255,255,.94);border-bottom:1px solid #eee3ae;box-shadow:0 7px 22px rgba(65,52,0,.07)}
+.ga-vfx-brand-mark{border:1px solid #d9b000;border-radius:11px;color:#24200c;background:linear-gradient(145deg,#ffe98a,#f5c900);box-shadow:0 5px 18px rgba(212,170,0,.22),inset 0 1px #fff}
+.ga-vfx-brand strong{color:#171717}.ga-vfx-brand small{color:#8d7412}
+.ga-vfx-top-status{color:#68550a}.ga-vfx-top-status i{background:#e9b900;box-shadow:0 0 11px #e9b900}
+.ga-vfx-close{border-color:#e4d58c;color:#4e430e;background:#fffdf3}
+.ga-vfx-close:hover{border-color:#d6a900;color:#191919;background:#fff5c7;box-shadow:0 0 16px rgba(225,181,0,.2)}
+.ga-vfx-main{max-width:1510px}
+.ga-vfx-section-kicker{color:#a17c00}
+.ga-vfx-section-heading h2{color:#191919}
+.ga-vfx-section-heading h2 em{color:#bb9200;text-shadow:none}
+.ga-vfx-live-chip{border-color:#e8ce52;color:#725900;background:#fff9d9}
+.ga-vfx-live-chip i{background:#e4b600;box-shadow:0 0 9px rgba(228,182,0,.55)}
+.ga-vfx-screen-shell{background:linear-gradient(115deg,#e2b300,#fff0a1 42%,#c99d00);box-shadow:0 16px 38px rgba(118,91,0,.17),0 0 0 1px rgba(217,169,0,.12)}
+.ga-vfx-screen{border-color:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(240,205,54,.25)}
+.ga-vfx-screen-corner{border-color:rgba(255,221,103,.85)}
+.ga-vfx-transport{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:12px 0 18px}
+.ga-vfx-transport button,.ga-vfx-download-button{
+  min-height:40px;padding:0 13px;border:1px solid #e6d47e;border-radius:7px;
+  color:#332900;background:#fff;font-size:9px;font-weight:950;letter-spacing:.08em;
+  box-shadow:0 3px 10px rgba(71,55,0,.05);transition:transform .2s,border-color .2s,background .2s;
+}
+.ga-vfx-transport button:hover,.ga-vfx-download-button:hover{transform:translateY(-2px);border-color:#d4a900;background:#fff8d6}
+.ga-vfx-transport .ga-vfx-transport-primary,.ga-vfx-transport .ga-vfx-download-button{
+  border-color:#e0b400;color:#171717;background:linear-gradient(135deg,#ffe77a,#f2c400);
+}
+.ga-vfx-transport-note{margin-left:auto;color:#8a741c;font-size:8px;font-weight:900;letter-spacing:.12em}
+.ga-vfx-control-deck{padding:18px;border:1px solid #eadb9b;border-radius:13px;background:rgba(255,255,255,.9);box-shadow:0 10px 25px rgba(65,52,0,.06)}
+.ga-vfx-control-heading{color:#5d4b08;border-bottom-color:#efe5bd}
+.ga-vfx-control-heading small{color:#9b8115}
+.ga-vfx-field>span,.ga-vfx-slider>span{color:#75600d}
+.ga-vfx-field select{border-color:#e7d98e;color:#292510;background:#fff}
+.ga-vfx-slider input{accent-color:#d5a900}
+.ga-vfx-control-hint{color:#77704f}
+.ga-vfx-info-panel{padding:clamp(18px,2.1vw,28px);border:1px solid #eadb9b;border-radius:15px;background:rgba(255,255,255,.96);box-shadow:0 16px 38px rgba(67,53,0,.08)}
+.ga-vfx-info-kicker{color:#927400}
+.ga-vfx-info-kicker i{background:#e1b500;box-shadow:0 0 10px rgba(225,181,0,.4)}
+.ga-vfx-info-panel h1{color:#171717}
+.ga-vfx-badges span{border-color:#eadb9b;color:#68550a;background:#fff9d9}
+.ga-vfx-description{color:#5f5f5f}
+.ga-vfx-info-divider{background:#eee4bb}
+.ga-vfx-spec-heading,.ga-vfx-meta-heading{color:#6c5600}
+.ga-vfx-spec-heading small,.ga-vfx-meta-heading small{color:#a18a36}
+.ga-vfx-spec-grid>div{border-color:#eee3b7;background:#fffdf4}
+.ga-vfx-spec-grid small,.ga-vfx-owner-block small{color:#8a7a43}
+.ga-vfx-spec-grid strong,.ga-vfx-creator-row strong{color:#242116}
+.ga-vfx-creator-row,.ga-vfx-license-card{border-color:#eee2b2;background:#fffdf5}
+.ga-vfx-owner-avatar{color:#292000;background:linear-gradient(145deg,#ffe77b,#efbf00)}
+.ga-vfx-copy-button,.ga-vfx-copy-license{border-color:#e3cf70;color:#4b3b00;background:#fff8d4}
+.ga-vfx-license-block p,.ga-vfx-platform-block p{color:#6b6654}
+.ga-vfx-license-card strong{color:#29230d}
+.ga-vfx-platforms .platform-chip{border-color:#e8dda9;color:#55470f;background:#fffdf3}
+.ga-vfx-tag{border-color:#eadb9b;color:#79600a;background:#fff9dc}
+.ga-vfx-save-button{border-color:#d7af00;color:#282000;background:#ffe477}
+.ga-vfx-action-row>span{color:#93834b}
+.ga-vfx-related-wrap{position:relative;margin:28px 0 0;padding:clamp(18px,2.2vw,30px);border:1px solid #e8d68b;border-radius:16px;background:linear-gradient(135deg,#fff,#fffdf4);box-shadow:0 15px 36px rgba(74,58,0,.07)}
+.ga-vfx-related-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px;padding-bottom:15px;border-bottom:1px solid #eee4be}
+.ga-vfx-related-heading span{display:block;margin-bottom:7px;color:#9a7800;font-size:9px;font-weight:950;letter-spacing:.18em}
+.ga-vfx-related-heading h2{margin:0;color:#171717;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.04em}
+.ga-vfx-related-heading p{margin:8px 0 0;color:#777052;font-size:12px;line-height:1.6}
+.ga-vfx-related-heading>strong{flex-shrink:0;padding:8px 10px;border:1px solid #ead784;border-radius:6px;color:#6b5500;background:#fff8d4;font-size:8px;letter-spacing:.12em}
+.ga-vfx-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ga-vfx-related-card{display:flex;min-width:0;flex-direction:column;padding:10px;border:1px solid #e9d98e;border-radius:12px;text-align:left;color:#201d12;background:#fff;cursor:pointer;overflow:hidden;box-shadow:0 7px 18px rgba(68,54,0,.06);transition:transform .22s,border-color .22s,box-shadow .22s}
+.ga-vfx-related-card:hover{transform:translateY(-4px);border-color:#d8ae00;box-shadow:0 15px 27px rgba(94,74,0,.13)}
+.ga-vfx-related-art{position:relative;display:block;height:190px;overflow:hidden;border-radius:8px;background:#080d19}
+.ga-vfx-related-art>.ga-vfx-card-art{position:absolute;inset:0;min-height:0}
+.ga-vfx-related-art>b,.ga-vfx-related-art>i{position:absolute;z-index:5;top:10px;padding:6px 8px;border:1px solid rgba(255,229,127,.55);border-radius:4px;color:#fff7d1;background:rgba(16,14,7,.65);font-size:8px;font-style:normal;font-weight:900;letter-spacing:.12em}
+.ga-vfx-related-art>b{left:10px}.ga-vfx-related-art>i{right:10px;color:#282000;background:#ffe477}
+.ga-vfx-related-copy{display:flex;flex-direction:column;gap:6px;padding:12px 3px 4px}
+.ga-vfx-related-copy small{color:#9a7900;font-size:8px;font-weight:950;letter-spacing:.14em;text-transform:uppercase}
+.ga-vfx-related-copy strong{color:#1c1a13;font-size:15px}
+.ga-vfx-related-copy em{min-height:30px;color:#777052;font-size:10px;font-style:normal;line-height:1.5}
+.ga-vfx-related-empty{padding:22px;border:1px dashed #ddc65e;border-radius:10px;color:#71602a;text-align:center}
+.ga-vfx-footer{color:#8b7b42;border-top-color:#eee3b8}
+@media(max-width:760px){.ga-vfx-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ga-vfx-related-art{height:150px}}
+@media(max-width:520px){.ga-vfx-top-status{display:none}.ga-vfx-related-grid{grid-template-columns:1fr}.ga-vfx-related-heading{align-items:flex-start;flex-direction:column}.ga-vfx-related-heading>strong{align-self:flex-start}.ga-vfx-transport-note{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.ga-vfx-detail-page::before,.ga-vfx-detail-page::after{animation:none}.ga-vfx-related-card,.ga-vfx-transport button{transition:none}}
