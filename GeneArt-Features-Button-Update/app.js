@@ -164,51 +164,6 @@ const ASSETS = [
     tags: ["painting","classical","allegory","life and death","sepia","gothic","fine art"],
     featured: true, date: '2026-12-12', downloads: []
   },
-  {
-    id: "art-gothic-masked-warrior",
-    name: "Gothic Masked Warrior with Ornate Sword",
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ["Paintings"], artViewerMode: "slideshow",
-    image: "assets/arts/Gothic Masked Warrior with Ornate Sword.webp",
-    description: "A gothic fantasy character portrait presented as a framed gallery painting.",
-    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
-    fileSize: 'Original uploaded WebP artwork',
-    compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'ZGene Network Studio — usage terms to be published',
-    creatorName: 'ZGene Network Studio',
-    tags: ["painting","gothic","warrior","ornate sword","fantasy"],
-    featured: true, date: '2026-12-12', downloads: []
-  },
-  {
-    id: "art-monochrome-dragon-knight",
-    name: "Monochrome Dragon Knight of Shadows",
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ["Paintings"], artViewerMode: "slideshow",
-    image: "assets/arts/Monochrome Dragon Knight of Shadows.webp",
-    description: "A monochrome fantasy painting of a dragon knight, composed for a framed gallery presentation.",
-    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
-    fileSize: 'Original uploaded WebP artwork',
-    compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'ZGene Network Studio — usage terms to be published',
-    creatorName: 'ZGene Network Studio',
-    tags: ["painting","monochrome","dragon knight","dark fantasy","gothic"],
-    featured: true, date: '2026-12-12', downloads: []
-  },
-  {
-    id: "art-monochrome-gothic-dark-queen",
-    name: "Monochrome Gothic Dark Queen with Greatsword",
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ["Paintings"], artViewerMode: "slideshow",
-    image: "assets/arts/Monochrome Gothic Dark Queen with Greatsword.webp",
-    description: "A monochrome gothic fantasy painting featuring a dark queen with a greatsword.",
-    format: 'WebP source · PNG download · JPG / WebP / AVIF via ConvertHub',
-    fileSize: 'Original uploaded WebP artwork',
-    compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'ZGene Network Studio — usage terms to be published',
-    creatorName: 'ZGene Network Studio',
-    tags: ["painting","monochrome","gothic","dark queen","greatsword","fantasy"],
-    featured: true, date: '2026-12-12', downloads: []
-  },
 
   {
     id: 'art-autumn-field-hdri',
