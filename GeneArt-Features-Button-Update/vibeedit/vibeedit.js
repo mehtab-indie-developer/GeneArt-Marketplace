@@ -555,7 +555,7 @@ function applyTemplate(key){
  state.clips=[];state.assets=[];state.playhead=0;state.selectedId=null;
  $('#mediaList').innerHTML='';$('#mediaCount').textContent='00';
  $('#projectName').value=p.name;$('#aspectRatio').value=p.ratio;$('#backgroundColor').value=p.background;
- const bed={id:uid(),name:p.name+' · colour bed',type:'image',size:0,duration:14,color:p.background,color2:p.background2||p.background,isColor:true,url:null,el:null};
+ const bed={id:uid(),name:p.name+' · colour bed',type:'color',size:0,duration:14,color:p.background,color2:p.background2||p.background,isColor:true,url:null,el:null};
  appendAsset(bed,false);
  const backgroundClip=clipDefault(bed,'video',0);backgroundClip.duration=14;backgroundClip.fit='cover';backgroundClip.scale=1;
  const opening={...clipDefaultText(p.title,p.subtitle),start:0,duration:7,fontSize:p.ratio==='portrait'?64:82,textY:47,textEffect:'shadow',fadeIn:.55,fadeOut:.45};
