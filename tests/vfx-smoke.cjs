@@ -42,6 +42,12 @@ const BASE = 'http://127.0.0.1:8788';
     assert(rendered.width > 200 && rendered.height > 200, 'VFX viewport canvas has no usable dimensions.');
     assert(rendered.uniqueSamples > 20, 'VFX viewport is blank instead of rendering animated effect pixels.');
 
+    await page.locator('[data-vfx-action="download"]').waitFor({ state: 'visible' });
+    const pngDownloadPromise = page.waitForEvent('download');
+    await page.locator('[data-vfx-action="download"]').click();
+    const pngDownload = await pngDownloadPromise;
+    assert.match(pngDownload.suggestedFilename(), /-preview\\.png$/i, 'VFX preview download did not produce a PNG file.');
+
     await page.locator('[data-vfx-environment]').selectOption('storm');
     assert.equal(await page.locator('[data-vfx-stage]').getAttribute('data-environment'), 'storm',
       'Environment switch did not update the viewport.');
@@ -63,7 +69,11 @@ const BASE = 'http://127.0.0.1:8788';
     await page.locator('[data-vfx-action="burst"]').click();
     await page.locator('[data-vfx-action="restart"]').click();
 
-    const related = page.locator('.ga-vfx-related-wrap [data-open-asset]');
+    const relatedSection = page.locator('.ga-vfx-related-wrap');
+    await relatedSection.scrollIntoViewIfNeeded();
+    assert(await relatedSection.isVisible(), 'The related VFX section is not visible below the main detail panel.');
+    assert.equal(await relatedSection.locator('h2').innerText(), 'Related VFX', 'The VFX-only reference gallery heading is missing.');
+    const related = relatedSection.locator('.ga-vfx-related-card[data-open-asset]');
     assert.equal(await related.count(), 3, 'The VFX detail must show three related effects.');
     for (let i = 0; i < await related.count(); i++) {
       const id = await related.nth(i).getAttribute('data-open-asset');
@@ -74,8 +84,13 @@ const BASE = 'http://127.0.0.1:8788';
     await page.waitForFunction(async () => (await navigator.clipboard.readText()) === 'ZGene Network Studio',
       null, { timeout: 5000 });
 
+    const homeScrollBeforeClose = await page.evaluate(() => window.scrollY);
     await page.locator('.ga-vfx-close').click();
     await page.locator('.ga-vfx-detail-page').waitFor({ state: 'detached' });
+    await page.waitForTimeout(80);
+    const homeScrollAfterClose = await page.evaluate(() => window.scrollY);
+    assert(Math.abs(homeScrollAfterClose - homeScrollBeforeClose) < 3,
+      'Returning home did not preserve the previous homepage scroll position.');
 
     await page.locator('#assetGrid [data-open-asset="vfx-arcstorm-lightning"]').click();
     await page.locator('.ga-vfx-detail-page').waitFor({ state: 'visible' });
