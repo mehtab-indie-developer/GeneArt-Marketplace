@@ -73,99 +73,55 @@ const ASSETS = [
     platforms: [{ name: 'Figma', icon: 'F' }, { name: 'Unity', icon: '◈' }, { name: 'Unreal Engine', icon: 'U' }],
     license: 'Demo listing — license not yet assigned', tags: ['UI', 'HUD', 'interface', 'game'], featured: true, date: '2026-11-16', downloads: []
   },
-  {
-    id: 'nebula-artwork', name: 'Celestial Bloom', category: 'Art', type: 'art', price: 'Free', subcategories: ['Images'],
-    artViewerMode: 'image', image: 'assets/art-library/celestial-bloom.svg',
-    description: 'An original cosmic flower composition with luminous petals, orbital arcs and deep nebula colour.',
-    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1920 × 1080 vector artwork',
-    compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
-    tags: ['cosmic', 'abstract', 'space', 'nebula', 'flower', 'digital art'], featured: true, date: '2026-12-12', downloads: []
-  },
 
   {
-    id: 'art-moonlit-citadel', name: 'Aurora Citadel', category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Images'], artViewerMode: 'image', image: 'assets/art-library/aurora-citadel.svg',
-    description: 'A moonlit citadel beneath flowing aurora ribbons, set between high mountain silhouettes and a still reflective lake.',
-    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1920 × 1080 vector artwork',
+    id: 'art-gothic-space-garden',
+    name: 'Gothic Space Garden Conservatory',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Images'], artViewerMode: 'image',
+    image: 'assets/art-library/gothic-space-garden.webp',
+    imageWidth: 768, imageHeight: 432,
+    description: 'A richly detailed cosmic conservatory with monumental glass architecture, glowing botanical life, reflective water and a luminous central tree.',
+    format: 'WebP · Direct PNG export · ConvertHub',
+    fileSize: '768 × 432 optimized image',
     compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
-    tags: ['fantasy', 'castle', 'aurora', 'moon', 'mountains', 'night landscape'],
+    license: 'ZGene Network Studio — usage terms to be published',
+    creatorName: 'ZGene Network Studio',
+    tags: ['fantasy', 'sci-fi', 'conservatory', 'cosmic garden', 'architecture', 'bioluminescent', 'environment'],
     featured: true, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-neon-afterglow', name: 'Neon Meridian', category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Images'], artViewerMode: 'image', image: 'assets/art-library/neon-meridian.svg',
-    description: 'A rain-lit futuristic metropolis with layered towers, luminous architecture and a vivid electric avenue.',
-    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1920 × 1080 vector artwork',
+    id: 'art-allegory-life-death',
+    name: 'Allegory of Life and Death',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow',
+    image: 'assets/art-library/allegory-life-and-death.webp',
+    imageWidth: 768, imageHeight: 432,
+    description: 'A dark classical allegorical painting exploring mortality, human life stages and the passage from life to death, in an aged oil-on-canvas style.',
+    format: 'WebP · Direct PNG export · ConvertHub',
+    fileSize: '768 × 432 optimized painting',
     compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
-    tags: ['sci-fi', 'cyberpunk', 'city', 'neon', 'architecture', 'night'],
+    license: 'ZGene Network Studio — usage terms to be published',
+    creatorName: 'ZGene Network Studio',
+    tags: ['painting', 'classical', 'allegory', 'life and death', 'sepia', 'gothic', 'fine art'],
     featured: true, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-emerald-path', name: 'Whispering Canopy', category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Images'], artViewerMode: 'image', image: 'assets/art-library/whispering-canopy.svg',
-    description: 'A deep green woodland scene with shafts of morning light, layered canopy and a winding stream.',
-    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1920 × 1080 vector artwork',
-    compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
-    tags: ['forest', 'nature', 'woodland', 'green', 'stream', 'landscape'],
-    featured: false, date: '2026-12-12', downloads: []
-  },
-  {
-    id: 'art-golden-valley', name: 'Golden Passage', category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Paintings'], artViewerMode: 'slideshow', image: 'assets/art-library/golden-passage-painting.svg',
-    description: 'An original oil-painting-style landscape study with amber light, layered ridgelines and expressive brushwork.',
-    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1600 × 1200 painting artwork',
-    compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
-    tags: ['painting', 'oil painting', 'golden', 'valley', 'mountains', 'fine art'],
-    featured: true, date: '2026-12-12', downloads: []
-  },
-  {
-    id: 'art-stillness-blue', name: 'Blue Hour — Stillwater', category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Paintings'], artViewerMode: 'slideshow', image: 'assets/art-library/blue-hour-lake-painting.svg',
-    description: 'A cool-toned mountain lake painting with soft dawn light, layered peaks and textured water reflections.',
-    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1600 × 1200 painting artwork',
-    compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
-    tags: ['painting', 'blue hour', 'lake', 'mountains', 'fine art', 'water'],
-    featured: false, date: '2026-12-12', downloads: []
-  },
-  {
-    id: 'art-sakura-rain', name: 'Sakura Courtyard', category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['Paintings'], artViewerMode: 'slideshow', image: 'assets/art-library/sakura-courtyard-painting.svg',
-    description: 'A tranquil Japanese-inspired garden painting with flowering branches, still water and soft rain-light reflections.',
-    format: 'SVG master · PNG export · ConvertHub', fileSize: 'Scalable 1600 × 1200 painting artwork',
-    compatibility: 'Windows · macOS · Web', platforms: [],
-    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
-    tags: ['painting', 'sakura', 'japanese garden', 'flowers', 'pond', 'fine art'],
-    featured: false, date: '2026-12-12', downloads: []
-  },
-  {
-    id: 'art-alpine-dawn-hdr', name: 'Alpine Dawn — Radiance HDRI', category: 'Art', type: 'art', price: 'Free',
+    id: 'art-alpine-dawn-hdr',
+    name: 'Alpine Dawn — Radiance HDRI',
+    category: 'Art', type: 'art', price: 'Free',
     subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'assets/art-library/alpine-dawn-preview.svg', panoramaImage: 'assets/art-library/alpine-dawn-preview.svg',
-    hdrUrl: 'assets/art-library/alpine-dawn-environment.hdr', panoramaWidth: 1024, panoramaHeight: 512,
-    description: 'A dawn mountain environment supplied as a 32-bit Radiance HDR panorama. Preview it as a rotatable 3D globe or download the original HDRI.',
-    format: '32-bit Radiance HDR (.hdr) · 3D sphere preview', fileSize: '1024 × 512 · 32-bit Radiance RGBE',
+    image: 'assets/art-library/hdr-globe-preview.webp',
+    hdrUrl: 'assets/art-library/alpine-dawn-environment.hdr',
+    panoramaWidth: 1024, panoramaHeight: 512,
+    description: 'A 32-bit Radiance equirectangular environment displayed on GeneArt’s interactive 3D globe. Drag to rotate, scroll to zoom, or download the original HDR file.',
+    format: '32-bit Radiance HDR (.hdr) · 3D sphere',
+    fileSize: '1024 × 512 · RGBE',
     compatibility: 'Blender · Unreal Engine · Unity · Three.js', platforms: [],
-    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
-    tags: ['hdr', 'hdri', 'radiance', '360', 'environment', 'alpine', 'mountains', 'dawn'],
+    license: 'ZGene Network Studio — usage terms to be published',
+    creatorName: 'ZGene Network Studio',
+    tags: ['hdr', 'hdri', 'radiance', 'environment', '360', 'alpine', 'dawn', '3d'],
     featured: true, date: '2026-12-12', downloads: []
-  },
-  {
-    id: 'art-desert-dusk-hdr', name: 'Desert Dusk — Radiance HDRI', category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'assets/art-library/desert-dusk-preview.svg', panoramaImage: 'assets/art-library/desert-dusk-preview.svg',
-    hdrUrl: 'assets/art-library/desert-dusk-environment.hdr', panoramaWidth: 1024, panoramaHeight: 512,
-    description: 'A warm desert sunset environment supplied as a 32-bit Radiance HDR panorama. Rotate the textured 3D sphere or download the original HDRI.',
-    format: '32-bit Radiance HDR (.hdr) · 3D sphere preview', fileSize: '1024 × 512 · 32-bit Radiance RGBE',
-    compatibility: 'Blender · Unreal Engine · Unity · Three.js', platforms: [],
-    license: 'GeneArt Network Studio — usage terms to be published', creatorName: 'ZGene Network Studio',
-    tags: ['hdr', 'hdri', 'radiance', '360', 'environment', 'desert', 'dusk', 'sunset'],
-    featured: false, date: '2026-12-12', downloads: []
   },
   {
     id: 'motion-curves',
@@ -4306,7 +4262,7 @@ function showGeneArtArtAsset(asset) {
   ).join('');
   const markup =
     '<div class="ga-art-detail">'+
-      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-original-tag">ZGENE NETWORK STUDIO / ORIGINAL ART</span></header>'+
+      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-original-tag">'+(subcategory==='HDR Images'?'ZGENE NETWORK STUDIO / HDR ENVIRONMENT':'ZGENE NETWORK STUDIO / LIBRARY ART')+'</span></header>'+
       '<div class="ga-art-detail-grid">'+
         '<section class="ga-art-visual-column">'+
           '<div class="ga-art-main-stage" data-art-stage>'+
@@ -4370,8 +4326,8 @@ function showGeneArtArtAsset(asset) {
     }
     title.textContent=current.name;
     description.textContent=current.description||'';
-    format.textContent=current.hdrUrl?'32-bit Radiance HDR · 3D sphere':current.artViewerMode==='panorama'?'360° panorama · PNG / JPG / WebP':'SVG · PNG export · ConvertHub';
-    resolution.textContent=current.panoramaWidth?current.panoramaWidth+' × '+current.panoramaHeight:'2048 × 1152 preview';
+    format.textContent=current.hdrUrl?'32-bit Radiance HDR · 3D sphere':'WebP · PNG export · ConvertHub';
+    resolution.textContent=(current.panoramaWidth||current.imageWidth)?(current.panoramaWidth||current.imageWidth)+' × '+(current.panoramaHeight||current.imageHeight):'Image dimensions unavailable';
     creator.textContent=current.creatorName||'ZGene Network Studio';
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
     if(license)license.textContent=current.license||'GeneArt Network Studio';
@@ -4401,7 +4357,7 @@ function showGeneArtArtAsset(asset) {
     const mime={png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[ext];
     const original=button.textContent;button.disabled=true;button.textContent='PREPARING…';
     try{
-      const width=Number(current.panoramaWidth)||2048,height=Number(current.panoramaHeight)||1152;
+      const width=Number(current.panoramaWidth||current.imageWidth)||2048,height=Number(current.panoramaHeight||current.imageHeight)||1152;
       const canvas=document.createElement('canvas');
       if(current.hdrUrl&&runtime.renderer){
         canvas.width=runtime.renderer.domElement.width;canvas.height=runtime.renderer.domElement.height;
