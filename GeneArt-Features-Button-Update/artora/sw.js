@@ -41,7 +41,7 @@ self.addEventListener('fetch',event=>{
   // Always ask the live site first. A cached HTML shell must not trap users
   // on an old launcher/editor after a deployment.
   try{
-   const response=await fetch(request);
+   const response=await fetch(new Request(request,{cache:'reload'}));
    if(response&&response.ok){
     await cache.put(request,response.clone());
    }
