@@ -735,14 +735,16 @@ function chooseTemplate(key){
  $('#templateSceneLength').value='4.5';$('#templateTransition').value='crossfade';
  $('#templateSetup').hidden=false;$('#templateModal').hidden=false;
  $('#templatePreviewTitle').textContent=p.title;
- $('#templatePreviewStage').style.background='linear-gradient(135deg,'+p.background+','+p.background2+')';
+ previewTemplateDraft();
  $('#templateSetup').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function previewTemplateDraft(){
  const key=state.templateDraft,p=PRESETS[key];if(!p)return;
  const title=$('#templateTitle').value.trim()||p.title,accent=$('#templateAccent').value;
  $('#templatePreviewTitle').textContent=title;
- $('#templatePreviewStage').style.background='radial-gradient(circle at 75% 30%,'+accent+'99,transparent 36%),linear-gradient(135deg,'+p.background+','+p.background2+')';
+ const scene=templateSceneSVG(key,0,accent);
+ $('#templatePreviewStage').style.backgroundImage='linear-gradient(0deg,#06081188,#06081100 70%),url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(scene)+'")';
+ $('#templatePreviewStage').style.backgroundSize='cover';$('#templatePreviewStage').style.backgroundPosition='center';
  toast('Template preview updated. Adjust the fields, then create your sequence.');
 }
 async function applyTemplate(key,config={}){
