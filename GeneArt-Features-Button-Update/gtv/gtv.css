@@ -111,3 +111,9 @@ body.gtv-modal-open{overflow:hidden}
 .gtv-profile-footer{padding:35px 0 0;color:#aaa194;text-align:center;font-size:9px}
 @media(max-width:650px){.gtv-avatar-options{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px}.gtv-avatar-frame{width:56px;height:56px}.gtv-profile-header{height:58px;padding:0 14px}.gtv-profile-content{padding:28px 16px 36px}.gtv-profile-hero{align-items:flex-start;gap:17px}.gtv-profile-avatar{width:100px;height:100px}.gtv-profile-avatar .gtv-avatar-frame{width:96px;height:96px;padding:3px}.gtv-profile-identity h2{font-size:23px}.gtv-profile-bio{font-size:11px}.gtv-profile-details{grid-template-columns:1fr;gap:8px;margin:18px 0 28px}.gtv-profile-detail{padding:12px}.gtv-profile-video-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.gtv-avatar-frame:before{animation:none!important}}
+
+/* Remembered creator controls */
+.gtv-profile-header-actions{display:flex;align-items:center;gap:9px}
+.gtv-profile-switch{min-height:36px;padding:0 14px;border:1px solid #d9c79f;border-radius:20px;background:#fffaf0;color:#805f25;font-size:11px;font-weight:850;cursor:pointer}
+.gtv-profile-switch:hover{background:#f6eedc;border-color:#c3a66f}
+@media(max-width:520px){.gtv-profile-header-actions{gap:6px}.gtv-profile-switch{min-height:33px;padding:0 10px;font-size:10px}.gtv-profile-close{min-height:33px;padding:0 10px;font-size:10px}}
