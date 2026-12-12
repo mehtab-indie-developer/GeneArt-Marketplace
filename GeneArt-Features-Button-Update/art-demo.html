@@ -135,32 +135,18 @@ async function show3D(asset){
  let T;
  try{T=await loadThreeModule()}catch(error){if(session===threeSession)host.innerHTML='<div style="padding:28px;color:#d5e9db;font-size:12px;line-height:1.7">The 3D rendering library could not be loaded. Check the internet connection and reopen this panorama.</div>';return}
  if(session!==threeSession||host.hidden)return;
+ let renderer=null,texture=null,geometry=null,material=null;
  try{
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(76,1,.1,1200);
   camera.position.set(0,0,.1);
-  const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
+  renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
   renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.0;
   renderer.domElement.setAttribute('aria-label','360 degree 3D panorama. Drag to look around.');
   host.appendChild(renderer.domElement);
-  let texture=null,geometry=null,material=null;
-  if(asset.hdrUrl){
-   const {RGBELoader}=await import('three/addons/loaders/RGBELoader.js');
-   if(session!==threeSession)return;
-   texture=await new RGBELoader().loadAsync(asset.hdrUrl);
-   if(session!==threeSession){texture.dispose();return}
-   texture.mapping=T.EquirectangularReflectionMapping;
-   scene.background=texture;
-  }else{
-   geometry=new T.SphereGeometry(500,96,64);
-   geometry.scale(-1,1,1);
-   texture=new T.TextureLoader().load(asset.url,loaded=>{loaded.colorSpace=T.SRGBColorSpace;loaded.needsUpdate=true});
-   material=new T.MeshBasicMaterial({map:texture});
-   scene.add(new T.Mesh(geometry,material));
-  }
   let longitude=0,latitude=0,isDragging=false,lastX=0,lastY=0;
   const resize=()=>{
    if(!three||three.session!==session)return;
@@ -182,9 +168,25 @@ async function show3D(asset){
    host.removeEventListener('wheel',onWheel);
   };
   const resizeHandler=()=>resize();
-  three={session,renderer,texture,material,geometry,raf:0,resize:resizeHandler,cleanupControls};
+  three={session,renderer,texture:null,material:null,geometry:null,raf:0,resize:resizeHandler,cleanupControls};
   window.addEventListener('resize',resizeHandler);
   resize();
+  if(asset.hdrUrl){
+   const {RGBELoader}=await import('three/addons/loaders/RGBELoader.js');
+   if(session!==threeSession)return;
+   texture=await new RGBELoader().loadAsync(asset.hdrUrl);
+   if(session!==threeSession){texture.dispose();return}
+   texture.mapping=T.EquirectangularReflectionMapping;
+   scene.background=texture;
+   three.texture=texture;
+  }else{
+   geometry=new T.SphereGeometry(500,96,64);
+   geometry.scale(-1,1,1);
+   texture=new T.TextureLoader().load(asset.url,loaded=>{loaded.colorSpace=T.SRGBColorSpace;loaded.needsUpdate=true});
+   material=new T.MeshBasicMaterial({map:texture});
+   scene.add(new T.Mesh(geometry,material));
+   three.texture=texture;three.material=material;three.geometry=geometry;
+  }
   const frame=()=>{
    if(!three||three.session!==session)return;
    if(!isDragging)longitude+=.012;
@@ -195,7 +197,10 @@ async function show3D(asset){
   frame();
  }catch(error){
   console.error('GeneArt 360 panorama viewer:',error);
-  if(session===threeSession)host.innerHTML='<div style="padding:28px;color:#d5e9db;font-size:12px;line-height:1.7">This browser could not start the 3D viewer. Please check that WebGL is enabled.</div>';
+  if(session===threeSession){
+   dispose3D();
+   host.innerHTML='<div style="padding:28px;color:#d5e9db;font-size:12px;line-height:1.7">This browser could not start the 3D viewer. Please check that WebGL is enabled.</div>';
+  }
  }
 }
 function updateModal(){let a=current(),hdr=a.cat==='HDR Images',paint=a.cat==='Paintings';$('#kicker').textContent='GENEART / '+a.cat.toUpperCase();$('#type').textContent=hdr?(a.hdrUrl?'32-BIT HDR ENVIRONMENT':'360° HDR-STYLE PANORAMA'):a.cat.toUpperCase();$('#title').textContent=a.title;$('#desc').textContent=a.desc;$('#resolution').textContent=a.res;$('#style').textContent=a.style;$('#viewerFormats').textContent=hdr?(a.hdrUrl?'HDR source · PNG · JPG · WEBP':'PANORAMA · PNG · JPG · WEBP'):'PNG · JPG · WEBP';$('#viewerHint').textContent=hdr?(a.hdrUrl?'True HDR environment loaded in the 3D viewer. Format buttons export the current 3D view.':'360° panorama demo mapped to an interactive 3D sphere. This sample is not a 32-bit .hdr file.'):'Image export is generated from the full-size preview in your browser.';$('#preview').hidden=hdr;$('#hdriHost').hidden=!hdr;$('#panohint').hidden=!hdr;$('#slides').hidden=!paint;if(hdr)show3D(a);else{dispose3D();$('#preview').src=a.url}if(paint){let l=listForCat(),i=l.findIndex(x=>x.id===a.id);$('#slideCount').textContent=String(i+1).padStart(2,'0')+' / '+l.length}}
