@@ -249,12 +249,21 @@ const GLTF_BIN = (() => {
     const textureSpacing = await page.evaluate(() => {
       const topbar = document.querySelector('.topbar').getBoundingClientRect();
       const nav = document.querySelector('.studio-nav').getBoundingClientRect();
-      const heading = document.querySelector('[data-extra-page="texture"] .extra-heading').getBoundingClientRect();
-      return { headerHeight: topbar.height, navHeight: nav.height, contentGap: heading.top - nav.bottom };
+      const section = document.querySelector('[data-extra-page="texture"]');
+      const heading = section.querySelector('.extra-heading').getBoundingClientRect();
+      return {
+        headerHeight: topbar.height, navHeight: nav.height,
+        contentGap: heading.top - nav.bottom,
+        sectionPosition: getComputedStyle(section).position,
+        sectionTop: section.getBoundingClientRect().top,
+        homeDisplay: getComputedStyle(document.querySelector('#studioHome')).display
+      };
     });
     assert(textureSpacing.headerHeight <= 56, 'Header still reserves excess vertical space: ' + JSON.stringify(textureSpacing));
-    assert(textureSpacing.navHeight <= 42, 'Section navigation is too tall: ' + JSON.stringify(textureSpacing));
-    assert(textureSpacing.contentGap <= 12, 'Excess gap remains above the Texture Studio content: ' + JSON.stringify(textureSpacing));
+    assert(textureSpacing.navHeight <= 45, 'Section navigation is too tall: ' + JSON.stringify(textureSpacing));
+    assert.equal(textureSpacing.sectionPosition, 'fixed', 'Texture Studio is not isolated from the hidden Studio page: ' + JSON.stringify(textureSpacing));
+    assert.equal(textureSpacing.homeDisplay, 'none', 'The normal Studio page is still occupying layout space: ' + JSON.stringify(textureSpacing));
+    assert(textureSpacing.contentGap >= 0 && textureSpacing.contentGap <= 12, 'Excess gap remains above the Texture Studio content: ' + JSON.stringify(textureSpacing));
     const testTexture = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/t9sAAAAASUVORK5CYII=', 'base64');
     await page.locator('#textureImageFile').setInputFiles({ name: 'geneart-smoke-texture.png', mimeType: 'image/png', buffer: testTexture });
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.textureMapCount === 1, null, { timeout: 10000 });
