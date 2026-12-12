@@ -117,6 +117,7 @@ jobs:
                 const filename = material.id + '_' + map.suffix + '_1k.png';
                 const bytes = await saveUrl(url, path.join(folder, filename), 1000);
                 material[map.key + 'Path'] = 'assets/materials/' + material.slug + '/' + filename;
+                if (map.key === 'diffuse') material.basePath = material[map.key + 'Path'];
                 console.log('Imported', material.id, map.suffix, bytes, 'bytes');
               }
               const previewUrl = metadata.thumbnail_url || metadata.thumbnail || null;
