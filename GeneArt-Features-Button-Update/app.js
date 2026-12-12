@@ -4962,9 +4962,9 @@ const renderFeatureDetail = item => `
           <div>
             <span>01 / TOOL PREVIEWS</span>
             <h4>${item.id === 'artora' ? 'Real screenshots from Artora' : item.id === 'vibeedit' ? 'VibeEdit video editing studio' : item.id === '3d-clone-studio' ? 'A complete reference-to-variant workflow' : item.id === 'gtv' ? 'GTV home page layout' : 'Application screenshots'}</h4>
-            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'These images were captured directly from the running Artora editor. They show the actual image, UI design, YouTube, template and creator-tool workspaces.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : item.id === '3d-clone-studio' ? 'Upload a supported 3D reference, inspect it, generate an independent geometry variant, customize the clone in Texture Studio, then export the result. The current browser prototype uses mesh variation rather than a trained generative-AI reconstruction model.' : item.id === 'gtv' ? 'A YouTube-inspired video home layout with GTV gold accents. No sample videos, thumbnails or placeholder content are shown at this stage.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
+            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'These images were captured directly from the running Artora editor. They show the actual image, UI design, YouTube, template and creator-tool workspaces.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : item.id === '3d-clone-studio' ? 'Import GLB, GLTF, OBJ, FBX, STL, PLY, 3DS or DAE files (including linked .bin and image files), scan the reference, copy exact geometry or make a variation, inspect vertices and topology, adjust materials and proportions, then export GLB, OBJ or STL.' : item.id === 'gtv' ? 'A YouTube-inspired video home layout with GTV gold accents. No sample videos, thumbnails or placeholder content are shown at this stage.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? '10 REAL WORKSPACE CAPTURES' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : item.id === '3d-clone-studio' ? '3D VIEWER / TEXTURE EDITOR / EXPORT' : item.id === 'gtv' ? 'HOME / SIDEBAR / SEARCH / SUBMIT BUTTON' : 'PREVIEW IMAGES COMING SOON'}</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? '10 REAL WORKSPACE CAPTURES' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : item.id === '3d-clone-studio' ? 'IMPORT / SCAN / TOPOLOGY / MATERIALS / EXPORT' : item.id === 'gtv' ? 'HOME / SIDEBAR / SEARCH / SUBMIT BUTTON' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
         ${item.id === 'converthub' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
@@ -5032,10 +5032,23 @@ const renderFeatureDetail = item => `
             <figcaption><strong>03 · CREATOR TOOLKIT</strong><span>Animated text · Stickers · Particle FX · Audio · Transitions</span></figcaption>
           </figure>
         </div>` : item.id === '3d-clone-studio' ? `
-        <div class="feature-app-preview-grid feature-app-preview-grid-live">
-          <div class="feature-app-preview-slot"><span class="feature-app-preview-index">01 / REFERENCE</span><span class="feature-app-preview-plus" aria-hidden="true">◇</span><strong>Multi-format 3D import</strong><small>Load a supported model and inspect it in 3D</small></div>
-          <div class="feature-app-preview-slot"><span class="feature-app-preview-index">02 / NEW GEOMETRY</span><span class="feature-app-preview-plus" aria-hidden="true">✦</span><strong>Independent clone variant</strong><small>Adjust proportions and shape variation</small></div>
-          <div class="feature-app-preview-slot"><span class="feature-app-preview-index">03 / TEXTURE STUDIO</span><span class="feature-app-preview-plus" aria-hidden="true">◈</span><strong>Material customization</strong><small>Color, image texture, roughness, metalness and glow</small></div>
+        <div class="feature-app-preview-grid feature-app-preview-grid-live feature-app-preview-grid-3d" aria-label="3D Clone Studio feature previews">
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/3d-clone-studio/01-reference-scan.svg" alt="3D Clone Studio reference import with cyan surface scanning animation and exact clone comparison" loading="lazy" decoding="async" width="1600" height="900">
+            <figcaption><strong>01 · REFERENCE IMPORT & SCAN</strong><span>Multi-format models · linked glTF files · animated surface scan · exact clone</span></figcaption>
+          </figure>
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/3d-clone-studio/02-topology-vertex-study.svg" alt="Topology study preview with wireframe, vertex points, geometry attributes and vertex coordinate CSV export" loading="lazy" decoding="async" width="1600" height="900">
+            <figcaption><strong>02 · TOPOLOGY & VERTEX STUDY</strong><span>Inspect mesh points · face connectivity · wireframe · coordinate CSV</span></figcaption>
+          </figure>
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/3d-clone-studio/03-live-material-shape.svg" alt="Live material inspector with color presets, roughness, metalness and shape controls beside the 3D model" loading="lazy" decoding="async" width="1600" height="900">
+            <figcaption><strong>03 · LIVE MATERIAL & SHAPE</strong><span>Color presets · roughness · metalness · width, height and depth</span></figcaption>
+          </figure>
+          <figure class="feature-app-preview-shot">
+            <img src="assets/features/screenshots/3d-clone-studio/04-export-formats.svg" alt="Clone verification and export preview showing exact match and GLB OBJ STL and vertex CSV formats" loading="lazy" decoding="async" width="1600" height="900">
+            <figcaption><strong>04 · VERIFY & EXPORT</strong><span>Geometry match verification · GLB · OBJ · STL · vertex CSV</span></figcaption>
+          </figure>
         </div>` : item.id === 'gtv' ? `
         <div class="feature-app-capability-empty">GTV home page preview. The video feed is intentionally empty — no videos or thumbnails have been added yet.</div>` : `
         <div class="feature-app-preview-grid">
