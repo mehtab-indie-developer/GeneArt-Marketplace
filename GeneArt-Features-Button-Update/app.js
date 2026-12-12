@@ -4028,23 +4028,23 @@ function showAnimationAsset(asset) {
     : '<button class="ga-animation-download-button is-disabled" type="button" disabled>↓ &nbsp; DOWNLOAD NOT ADDED</button>';
 
   const rigPreview = '<div class="ga-animation-scene" data-animation-scene>' +
-    '<div class="ga-animation-scene-glow"></div><div class="ga-animation-stars"></div>' +
-    '<div class="ga-animation-orbit ga-animation-orbit-one"></div><div class="ga-animation-orbit ga-animation-orbit-two"></div>' +
+    '<div class="ga-animation-scene-glow" data-anim-part></div><div class="ga-animation-stars" data-anim-part></div>' +
+    '<div class="ga-animation-orbit ga-animation-orbit-one" data-anim-part></div><div class="ga-animation-orbit ga-animation-orbit-two" data-anim-part></div>' +
     '<div class="ga-animation-motion-lines"></div>' +
     '<svg class="ga-animation-rig" viewBox="0 0 680 430" role="img" aria-label="Animated sample character performing a looping movement">' +
       '<defs><linearGradient id="gaRigBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#76edff"/><stop offset="1" stop-color="#9b83ff"/></linearGradient><linearGradient id="gaRigLimb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9fbff"/><stop offset="1" stop-color="#77aefa"/></linearGradient><filter id="gaRigGlow"><feGaussianBlur stdDeviation="8"/></filter></defs>' +
-      '<ellipse class="ga-animation-shadow" cx="340" cy="355" rx="104" ry="18" fill="#30b9ec" opacity=".27"/>' +
-      '<g class="ga-animation-character">' +
-        '<g class="ga-animation-back-leg"><path d="M329 247 Q300 291 282 327 Q267 345 245 342" fill="none" stroke="url(#gaRigLimb)" stroke-width="22" stroke-linecap="round"/><path d="M245 342 Q224 345 216 358" fill="none" stroke="#9d8cff" stroke-width="15" stroke-linecap="round"/></g>' +
-        '<g class="ga-animation-front-leg"><path d="M356 246 Q392 274 398 312 Q407 335 430 339" fill="none" stroke="url(#gaRigLimb)" stroke-width="23" stroke-linecap="round"/><path d="M430 339 Q451 342 462 354" fill="none" stroke="#72dff5" stroke-width="15" stroke-linecap="round"/></g>' +
+      '<ellipse class="ga-animation-shadow" data-anim-part cx="340" cy="355" rx="104" ry="18" fill="#30b9ec" opacity=".27"/>' +
+      '<g class="ga-animation-character" data-anim-part>' +
+        '<g class="ga-animation-back-leg" data-anim-part><path d="M329 247 Q300 291 282 327 Q267 345 245 342" fill="none" stroke="url(#gaRigLimb)" stroke-width="22" stroke-linecap="round"/><path d="M245 342 Q224 345 216 358" fill="none" stroke="#9d8cff" stroke-width="15" stroke-linecap="round"/></g>' +
+        '<g class="ga-animation-front-leg" data-anim-part><path d="M356 246 Q392 274 398 312 Q407 335 430 339" fill="none" stroke="url(#gaRigLimb)" stroke-width="23" stroke-linecap="round"/><path d="M430 339 Q451 342 462 354" fill="none" stroke="#72dff5" stroke-width="15" stroke-linecap="round"/></g>' +
         '<path d="M314 143 Q334 122 365 139 L390 236 Q356 264 306 239Z" fill="url(#gaRigBody)" stroke="#d9fbff" stroke-opacity=".65" stroke-width="4"/>' +
         '<path d="M322 158 Q348 174 380 157" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>' +
-        '<g class="ga-animation-back-arm"><path d="M316 160 Q278 180 269 218 Q251 230 237 214" fill="none" stroke="url(#gaRigLimb)" stroke-width="18" stroke-linecap="round"/><circle cx="237" cy="214" r="10" fill="#a38cff"/></g>' +
-        '<g class="ga-animation-front-arm"><path d="M380 159 Q420 173 430 202 Q445 210 455 192" fill="none" stroke="url(#gaRigLimb)" stroke-width="18" stroke-linecap="round"/><circle cx="455" cy="192" r="10" fill="#72e7ff"/></g>' +
-        '<g class="ga-animation-head"><circle cx="354" cy="100" r="39" fill="#e5faff" stroke="#7adff5" stroke-width="7"/><path d="M339 99h8m19 0h8" stroke="#244d79" stroke-width="7" stroke-linecap="round"/><path d="M344 117q10 8 20 0" fill="none" stroke="#6e87c7" stroke-width="4" stroke-linecap="round"/></g>' +
+        '<g class="ga-animation-back-arm" data-anim-part><path d="M316 160 Q278 180 269 218 Q251 230 237 214" fill="none" stroke="url(#gaRigLimb)" stroke-width="18" stroke-linecap="round"/><circle cx="237" cy="214" r="10" fill="#a38cff"/></g>' +
+        '<g class="ga-animation-front-arm" data-anim-part><path d="M380 159 Q420 173 430 202 Q445 210 455 192" fill="none" stroke="url(#gaRigLimb)" stroke-width="18" stroke-linecap="round"/><circle cx="455" cy="192" r="10" fill="#72e7ff"/></g>' +
+        '<g class="ga-animation-head" data-anim-part><circle cx="354" cy="100" r="39" fill="#e5faff" stroke="#7adff5" stroke-width="7"/><path d="M339 99h8m19 0h8" stroke="#244d79" stroke-width="7" stroke-linecap="round"/><path d="M344 117q10 8 20 0" fill="none" stroke="#6e87c7" stroke-width="4" stroke-linecap="round"/></g>' +
         '<path d="M314 135 301 126 308 151" fill="#9b83ff" stroke="#d8d0ff" stroke-width="3"/>' +
       '</g>' +
-      '<g class="ga-animation-particles" fill="#82eaff"><circle cx="177" cy="126" r="5"/><circle cx="492" cy="113" r="4"/><circle cx="519" cy="270" r="6"/><circle cx="159" cy="281" r="4"/></g>' +
+      '<g class="ga-animation-particles" data-anim-part fill="#82eaff"><circle cx="177" cy="126" r="5"/><circle cx="492" cy="113" r="4"/><circle cx="519" cy="270" r="6"/><circle cx="159" cy="281" r="4"/></g>' +
     '</svg>' +
     '<div class="ga-animation-scene-caption"><span>CHARACTER MOTION STUDY</span><strong>LOOP 01</strong></div>' +
     '</div>';
