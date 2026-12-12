@@ -3953,3 +3953,21 @@ html,body{
 }
 .bg-fallback-tolerance b{color:#2d7fa7;font-variant-numeric:tabular-nums}
 .bg-fallback-actions input[type=range]{width:100%;margin:0;accent-color:#419fca;cursor:pointer}
+
+
+/* Clear tool glyphs: stronger contrast and a crisp Paint.NET-style outline. */
+.toolbox .tool-button{
+  color:#3b5c70!important;
+}
+.toolbox .tool-button svg{
+  width:21px!important;height:21px!important;flex:0 0 21px!important;
+  color:currentColor!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:2.2px!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+  opacity:1!important;filter:drop-shadow(0 0 .35px currentColor)!important;
+}
+.toolbox .tool-button svg :is(path,rect,circle,ellipse,line,polyline,polygon){
+  fill:none!important;stroke:currentColor!important;stroke-width:inherit!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;opacity:1!important;
+}
+.toolbox .tool-button:hover{color:#176d97!important}
+.toolbox .tool-button.active{color:#1678a8!important}
