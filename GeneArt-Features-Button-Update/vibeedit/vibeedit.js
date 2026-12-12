@@ -230,7 +230,7 @@ function setToolTab(tab){
  filterMediaItems();
  renderToolShelf(tab);
  const workspace={media:'edit',effects:'color',audio:'audio',text:'titles',transitions:'transitions'}[tab]||'edit';
- $$('[data-workspace-tab]').forEach(button=>{
+ $$$('[data-workspace-tab]').forEach(button=>{
   const active=button.dataset.workspaceTab===workspace;
   button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
  });
@@ -257,7 +257,7 @@ function sortMediaItems(){
 function setWorkspaceTab(key){
  const tools={edit:'media',color:'effects',audio:'audio',titles:'text',transitions:'transitions'};
  if(!Object.prototype.hasOwnProperty.call(tools,key))return;
- $('[data-workspace-tab]').forEach(button=>{
+ $$('[data-workspace-tab]').forEach(button=>{
   const active=button.dataset.workspaceTab===key;
   button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
  });
