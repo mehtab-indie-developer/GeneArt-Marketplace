@@ -64,7 +64,23 @@
 
     <div class="toolbox-divider colour-tools-divider"></div>
     <section class="right-colour-dock" aria-label="Colour selector">
-      <div class="right-dock-section-heading"><strong>Advanced Colour Selector</strong><span>FOREGROUND / BACKGROUND</span></div>
+      <div class="right-dock-section-heading"><strong>Colours</strong><span>PRIMARY / SECONDARY</span></div>
+      <div class="classic-colour-controls">
+        <label for="wheelColorTarget">Edit</label>
+        <select id="wheelColorTarget" aria-label="Choose which colour to edit">
+          <option value="primary">Primary colour</option>
+          <option value="secondary">Secondary colour</option>
+        </select>
+        <div class="classic-colour-utility-row">
+          <button type="button" id="swapClassicColors" title="Swap primary and secondary colours (X)">Swap</button>
+          <button type="button" id="resetClassicColors" title="Reset to black and white (D)">Default</button>
+        </div>
+      </div>
+      <div class="classic-hex-row">
+        <label for="classicHexInput">HEX</label>
+        <input id="classicHexInput" type="text" value="#236fce" maxlength="7" spellcheck="false" aria-label="Hex colour value">
+        <button type="button" id="applyClassicHex">Apply</button>
+      </div>
       <section class="color-wheel-dock" aria-label="Colour wheel">
       <div class="color-wheel-heading"><strong>Colours</strong><span>Primary / Secondary</span></div>
       <div class="color-wheel-stage">
