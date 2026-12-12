@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
-  "description": "GTV creator data schema. The profiles object is keyed by each unique G-Code; each creator record contains creator details, avatar ID, social links, and a videos array belonging only to that G-Code. Only approved video records are shown on the profile.",
+  "schemaVersion": 3,
+  "description": "GTV creator registry schema. Profiles are keyed by unique G-Code. Each creator record stores account details, avatar ID, up to four social profile links, and all submitted videos in that creator's videos array. Each video may include title, YouTube URL, thumbnail URL, upload date, and review status.",
   "profiles": {}
 }
