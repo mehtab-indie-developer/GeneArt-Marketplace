@@ -2283,6 +2283,7 @@ function renderMaterialSubcategoryFilters() {
   };
 
   host.hidden = false;
+  host.classList.toggle('ga-art-subcategory-panel', state.category === 'Art');
   host.innerHTML = `
     <div class="mat-subcat-filter-heading${state.category === 'Audio' ? '' : ' mat-subcat-filter-heading-plain'}">
       <div class="mat-subcat-filter-intro">
@@ -2515,6 +2516,7 @@ function decorateGeneArtOpenDownloadActions(root) {
 
 function openModal(content) {
   const backdrop = $('#modalBackdrop');
+  if (backdrop) backdrop.classList.remove('ga-art-fullscreen-backdrop');
   const contentHost = $('#modalContent');
   const panel = $('.modal-panel');
   if (!backdrop || !contentHost || !panel) return;
@@ -2574,6 +2576,7 @@ function restoreHomeScroll() {
 }
 function closeModal() {
   cleanupGeneArtArtRuntime();
+  $('#modalBackdrop')?.classList.remove('ga-art-fullscreen-backdrop');
   window.clearInterval(geneArtToolGalleryTimer);
   geneArtToolGalleryTimer = null;
   window.clearInterval(geneArtAnimationPlayerTimer);
@@ -4464,6 +4467,8 @@ function showGeneArtArtAsset(asset) {
   openModal(markup);
   const panel=$('.modal-panel');
   if(panel)panel.classList.add('ga-art-modal-panel');
+  const artBackdrop=$('#modalBackdrop');
+  if(artBackdrop)artBackdrop.classList.add('ga-art-fullscreen-backdrop');
   const root=$('#modalContent .ga-art-detail');
   if(!root)return;
   const image=root.querySelector('[data-art-main-preview]');
