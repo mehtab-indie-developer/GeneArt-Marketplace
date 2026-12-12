@@ -12,7 +12,7 @@ const PRESETS={
  podcast:{name:'Podcast clip',ratio:'portrait',background:'#321e38',background2:'#86536f',title:'THE CREATOR TALK',subtitle:'A CONVERSATION THAT MATTERS',end:'NEW EPISODE',style:'vibrant'},
  travel:{name:'Travel diary',ratio:'landscape',background:'#163d3d',background2:'#6a9a83',title:'POSTCARDS FROM THE ROAD',subtitle:'MEMORIES IN MOTION',end:'TAKE THE LONG WAY',style:'cinema'}
 };
-const state={projectId:null,projectName:'Untitled project',assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
+const state={projectId:null,projectName:'Untitled project',assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const tempCanvas=document.createElement('canvas'),tempCtx=tempCanvas.getContext('2d',{willReadFrequently:true});
 function uid(){return 'vibe-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
@@ -268,7 +268,7 @@ function updateHistoryButtons(){
  const undo=$('#undoButton'),redo=$('#redoButton');if(undo)undo.disabled=state.historyIndex<=0;if(redo)redo.disabled=state.historyIndex<0||state.historyIndex>=state.history.length-1;
 }
 function historySnapshot(){
- return JSON.stringify({projectName:state.projectName,ratio:state.ratio,backgroundColor:state.backgroundColor,backgroundMode:state.backgroundMode,backgroundAssetId:state.backgroundAssetId,fps:state.fps,clips:state.clips,selectedId:state.selectedId,playhead:state.playhead});
+ return JSON.stringify({projectName:state.projectName,ratio:state.ratio,backgroundColor:state.backgroundColor,backgroundMode:state.backgroundMode,backgroundAssetId:state.backgroundAssetId,backgroundFit:state.backgroundFit,backgroundScale:state.backgroundScale,backgroundBlur:state.backgroundBlur,fps:state.fps,clips:state.clips,selectedId:state.selectedId,playhead:state.playhead});
 }
 function resetHistory(){
  clearTimeout(state.historyTimer);state.history=[];state.historyIndex=-1;state.historyApplying=false;state.history.push(historySnapshot());state.historyIndex=0;updateHistoryButtons();
@@ -485,7 +485,7 @@ function drawStyledGlyphs(value,startX,y,spacing,bend,stroke=false){
 function drawFrame(t){
  const target=Number(t)||0,mode=state.backgroundMode,bg=state.backgroundColor;
  ctx.save();ctx.fillStyle=bg;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore();
- if((mode==='media'||mode==='blur')&&state.backgroundAssetId){const a=assetById(state.backgroundAssetId);if(a&&isVisual(a)&&a.el){ctx.save();if(mode==='blur')ctx.filter='blur(24px) brightness(.65)';if(a.type==='video'&&a.el.readyState>=2)drawSource(a.el,'cover',mode==='blur'?1.18:1,0,0);else if(a.type==='image'&&a.el.complete)drawSource(a.el,'cover',mode==='blur'?1.18:1,0,0);ctx.restore();}}
+ if((mode==='media'||mode==='blur')&&state.backgroundAssetId){const a=assetById(state.backgroundAssetId);if(a&&isVisual(a)&&a.el){ctx.save();if(mode==='blur')ctx.filter='blur('+clamp(state.backgroundBlur??24,0,60)+'px) brightness(.65)';const fit=state.backgroundFit||'cover',scale=clamp(state.backgroundScale||1,.5,3);if(a.type==='video'&&a.el.readyState>=2)drawSource(a.el,fit,scale,0,0);else if(a.type==='image'&&a.el.complete)drawSource(a.el,fit,scale,0,0);ctx.restore();}}
  activeClips(target).forEach(c=>drawClip(c,target));
  $('#previewEmpty').classList.toggle('hidden',state.clips.some(c=>target>=c.start&&target<c.start+c.duration));
  $('#timeReadout').textContent=fmt(target)+' / '+fmt(totalDuration());
@@ -615,6 +615,9 @@ function refreshBackgroundOptions(){
 }
 function updateBackgroundUI(){
  $('#backgroundMode').value=state.backgroundMode;$('#backgroundColor').value=state.backgroundColor;$('#backgroundAsset').value=state.backgroundAssetId||'';
+ if($('#backgroundFit'))$('#backgroundFit').value=state.backgroundFit||'cover';
+ if($('#backgroundScale'))$('#backgroundScale').value=String(state.backgroundScale||1);
+ if($('#backgroundBlur'))$('#backgroundBlur').value=String(state.backgroundBlur??24);
 }
 function scheduleSave(){if(state.restoring)return;queueHistorySnapshot();clearTimeout(state.saveTimer);state.saveTimer=setTimeout(()=>saveProject(true),1200);}
 function projectRecord(){
@@ -627,7 +630,7 @@ async function saveProject(silent=false){
 }
 async function createProjectFromRecord(rec){
  pausePlayback();state.restoring=true;
- state.projectId=rec.id;state.projectName=rec.name||'Untitled project';state.ratio=rec.ratio||'landscape';state.backgroundColor=rec.backgroundColor||'#080c16';state.backgroundMode=rec.backgroundMode||'color';state.backgroundAssetId=rec.backgroundAssetId||'';state.fps=rec.fps||30;state.clips=Array.isArray(rec.clips)?rec.clips:[];state.playhead=0;state.selectedId=null;
+ state.projectId=rec.id;state.projectName=rec.name||'Untitled project';state.ratio=rec.ratio||'landscape';state.backgroundColor=rec.backgroundColor||'#080c16';state.backgroundMode=rec.backgroundMode||'color';state.backgroundAssetId=rec.backgroundAssetId||'';state.backgroundFit=rec.backgroundFit||'cover';state.backgroundScale=rec.backgroundScale||1;state.backgroundBlur=rec.backgroundBlur??24;state.fps=rec.fps||30;state.clips=Array.isArray(rec.clips)?rec.clips:[];state.playhead=0;state.selectedId=null;
  state.assets.forEach(a=>{if(a.url)URL.revokeObjectURL(a.url)});state.assets=[];
  $('#mediaList').innerHTML='';
  for(const id of rec.assetIds||[]){const item=await dbGet('assets',id);if(!item)continue;const a={id:item.id,name:item.name,type:item.type,size:item.size,duration:item.duration||0,blob:item.blob,url:URL.createObjectURL(item.blob)};makeElement(a);state.assets.push(a);const row=document.createElement('div');row.className='media-item';row.dataset.order=String(state.assets.length-1);row.dataset.assetId=a.id;row.dataset.mediaType=a.type;row.innerHTML='<div class="media-thumb">'+(a.type==='video'?'▶':a.type==='audio'?'♫':'▧')+'</div><div class="media-meta"><strong>'+txt(a.name)+'</strong><small>'+a.type.toUpperCase()+' · '+formatBytes(a.size)+'</small></div><div class="media-buttons"><button data-media-add="'+a.id+'" type="button">＋ Timeline</button><button data-media-bg="'+a.id+'" type="button">Background</button></div>';$('#mediaList').appendChild(row);}
@@ -971,6 +974,9 @@ function init(){
  $('#backgroundMode').addEventListener('change',e=>{state.backgroundMode=e.target.value;drawFrame(state.playhead);scheduleSave();});
  $('#backgroundColor').addEventListener('input',e=>{state.backgroundColor=e.target.value;drawFrame(state.playhead);scheduleSave();});
  $('#backgroundAsset').addEventListener('change',e=>{state.backgroundAssetId=e.target.value;state.backgroundMode=e.target.value?'media':'color';updateBackgroundUI();drawFrame(state.playhead);scheduleSave();});
+ $('#backgroundFit')?.addEventListener('change',e=>{state.backgroundFit=e.target.value;drawFrame(state.playhead);scheduleSave();});
+ $('#backgroundScale')?.addEventListener('input',e=>{state.backgroundScale=Number(e.target.value)||1;drawFrame(state.playhead);scheduleSave();});
+ $('#backgroundBlur')?.addEventListener('input',e=>{state.backgroundBlur=Number(e.target.value)||0;drawFrame(state.playhead);scheduleSave();});
  $('#saveProjectButton').addEventListener('click',()=>saveProject(false));
  $('#saveProjectFileButton').addEventListener('click',exportProjectRecipe);
  $('#projectName').addEventListener('change',e=>{state.projectName=e.target.value.trim()||'Untitled project';scheduleSave();});
