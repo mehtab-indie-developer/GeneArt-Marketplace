@@ -210,42 +210,21 @@ const ASSETS = [
     featured: true, date: '2026-12-12', downloads: []
   },
   {
-    id: 'art-alpine-dawn-hdr',
-    name: 'Alpine Dawn — Radiance HDRI',
+    id: 'art-moorland-360-environment',
+    name: 'Autumn Moorland — 360° Environment',
     category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'assets/art-library/hdr-globe-preview.webp',
-    hdrUrl: 'assets/art-library/alpine-dawn-environment.hdr',
-    panoramaWidth: 1024, panoramaHeight: 512,
-    description: 'A 32-bit Radiance equirectangular environment displayed on GeneArt’s interactive 3D globe. Drag to rotate, scroll to zoom, or download the original HDR file.',
-    format: '32-bit Radiance HDR (.hdr) · 3D sphere',
-    fileSize: '1024 × 512 · RGBE',
-    compatibility: 'Blender · Unreal Engine · Unity · Three.js', platforms: [],
-    license: 'ZGene Network Studio — usage terms to be published',
-    creatorName: 'ZGene Network Studio',
-    tags: ['hdr', 'hdri', 'radiance', 'environment', '360', 'alpine', 'dawn', '3d'],
-    featured: true, date: '2026-12-12', downloads: []
-  },
-  {
-    id: 'art-ticknock-04-hdri',
-    name: 'Ticknock 04 — Autumn Moorland HDRI',
-    category: 'Art', type: 'art', price: 'Free',
-    subcategories: ['HDR Images'], artViewerMode: 'panorama',
-    image: 'https://cdn.polyhaven.com/asset_img/thumbs/ticknock_04.png?format=png',
-    panoramaImage: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/ticknock_04.jpg',
-    hdrUrl: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/ticknock_04_2k.hdr',
-    hdrDownloadUrl: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/ticknock_04_4k.hdr',
-    exrDownloadUrl: 'https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/4k/ticknock_04_4k.exr',
-    panoramaWidth: 2048, panoramaHeight: 1024,
-    description: 'A real photographic 360° environment of a bracken-covered hilltop and rural hiking paths beneath a partly cloudy sky. Captured by Savva Zakharov, with cool soft daylight, natural low-contrast lighting and subtle shadows. Rotate and zoom the environment in GeneArt’s interactive 3D sphere.',
-    format: 'Radiance HDR (.hdr) · OpenEXR (.exr) · PNG / JPG / WebP panorama exports · 3D sphere',
-    fileSize: '2K HDR preview · 6.5 MB | 4K HDR · 25.9 MB | 4K EXR · 85.8 MB | 8K tonemapped JPG · 25.5 MB',
+    subcategories: ['360° Environments'], artViewerMode: 'panorama',
+    image: 'assets/arts/moorland-360-panorama.webp',
+    panoramaImage: 'assets/arts/moorland-360-panorama.webp',
+    panoramaWidth: 1774, panoramaHeight: 887,
+    description: 'A naturalistic 360° moorland panorama with a winding footpath, bracken-covered slopes, layered hills and softly lit evening clouds. Made for GeneArt as an AI-assisted environment artwork. Drag to rotate the textured sphere and scroll to zoom.',
+    format: 'Equirectangular 360° panorama · WebP source · PNG / JPG / WebP exports · 3D sphere',
+    fileSize: '1774 × 887 px · WebP',
     compatibility: 'Blender · Unreal Engine · Unity · Three.js',
     platforms: [],
-    license: 'CC0 1.0 Universal — Poly Haven',
-    creatorName: 'Savva Zakharov · Poly Haven',
-    creatorUrl: 'https://polyhaven.com/a/ticknock_04',
-    tags: ['HDRI', 'photographic', 'moorland', 'bracken', 'hiking trail', 'natural daylight', 'equirectangular', 'environment'],
+    license: 'GeneArt original · ZGene Network Studio',
+    creatorName: 'ZGene Network Studio',
+    tags: ['360 panorama', 'environment art', 'moorland', 'landscape', 'bracken', 'evening light', 'equirectangular'],
     featured: true, date: '2026-12-12', downloads: []
   },
   {
@@ -4320,7 +4299,7 @@ function geneArtArtCollection(asset) {
 }
 async function geneArtInitArtPanorama(asset,host,runtime) {
   host.innerHTML='';
-  host.setAttribute('aria-label','Rotatable three-dimensional HDR environment sphere. Drag to rotate and scroll to zoom.');
+  host.setAttribute('aria-label','Rotatable three-dimensional environment panorama sphere. Drag to rotate and scroll to zoom.');
   let THREE;
   try {
     try { THREE=await import('three'); }
@@ -4358,15 +4337,6 @@ async function geneArtInitArtPanorama(asset,host,runtime) {
     const sphereGeometry=new THREE.SphereGeometry(1.12,128,96);
     const sphereMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:isHDR});
     group.add(new THREE.Mesh(sphereGeometry,sphereMaterial));
-    const wireGeometry=new THREE.SphereGeometry(1.132,48,32);
-    const wireMaterial=new THREE.MeshBasicMaterial({color:0x7fffd0,wireframe:true,transparent:true,opacity:.075,depthWrite:false});
-    group.add(new THREE.Mesh(wireGeometry,wireMaterial));
-    const orbitGeometry=new THREE.TorusGeometry(1.34,.008,8,160);
-    const orbitMaterial=new THREE.MeshBasicMaterial({color:0x57e6be,transparent:true,opacity:.52});
-    const orbit=new THREE.Mesh(orbitGeometry,orbitMaterial);orbit.rotation.x=1.13;orbit.rotation.y=.24;group.add(orbit);
-    const orbit2Geometry=new THREE.TorusGeometry(1.39,.004,6,160);
-    const orbit2Material=new THREE.MeshBasicMaterial({color:0x4d9eff,transparent:true,opacity:.38});
-    const orbit2=new THREE.Mesh(orbit2Geometry,orbit2Material);orbit2.rotation.x=-.72;orbit2.rotation.y=.48;group.add(orbit2);
     scene.add(group);runtime.panoramaGroup=group;runtime.renderer=renderer;runtime.texture=texture;
     let longitude=-18,latitude=-7,dragging=false,lastX=0,lastY=0;
     const resize=()=>{if(geneArtArtRuntime!==runtime)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
@@ -4401,19 +4371,19 @@ function showGeneArtArtAsset(asset) {
   ).join('');
   const markup =
     '<div class="ga-art-detail">'+
-      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-original-tag">'+(subcategory==='HDR Images'?'ZGENE NETWORK STUDIO / HDR ENVIRONMENT':'ZGENE NETWORK STUDIO / LIBRARY ART')+'</span></header>'+
+      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-original-tag">'+(asset.artViewerMode==='panorama'?'ZGENE NETWORK STUDIO / 360 ENVIRONMENT':'ZGENE NETWORK STUDIO / LIBRARY ART')+'</span></header>'+
       '<div class="ga-art-detail-grid">'+
         '<section class="ga-art-visual-column">'+
           '<div class="ga-art-main-stage" data-art-stage>'+
             '<img data-art-main-preview src="'+escapeHTML(asset.image)+'" alt="'+escapeHTML(asset.name)+' preview">'+
             '<div class="ga-art-panorama" data-art-panorama hidden></div>'+
-            '<div class="ga-art-stage-label" data-art-stage-label>'+(subcategory==='HDR Images'?'360° PANORAMA / 3D SPHERE':isPainting?'PAINTING / SLIDESHOW VIEW':'DIGITAL IMAGE / FULL PREVIEW')+'</div>'+
+            '<div class="ga-art-stage-label" data-art-stage-label>'+(asset.artViewerMode==='panorama'?'360° PANORAMA / 3D SPHERE':isPainting?'PAINTING / SLIDESHOW VIEW':'DIGITAL IMAGE / FULL PREVIEW')+'</div>'+
           '</div>'+
           '<div class="ga-art-view-controls"><button type="button" data-art-step="-1">← PREVIOUS</button>'+
             (isPainting?'<button type="button" class="is-primary" data-art-slideshow>▶ START SLIDESHOW</button>':'')+
             '<button type="button" data-art-step="1">NEXT →</button><button type="button" data-art-fullscreen>⛶ FULL SCREEN</button></div>'+
           '<div class="ga-art-thumb-strip" aria-label="Artwork previews">'+thumbMarkup+'</div>'+
-          (subcategory==='HDR Images'?'<div class="ga-art-panorama-hint">DRAG TO ROTATE · SCROLL TO ZOOM · AUTO ROTATION</div>':'')+
+          (asset.artViewerMode==='panorama'?'<div class="ga-art-panorama-hint">DRAG TO ROTATE · SCROLL TO ZOOM · AUTO ROTATION</div>':'')+
         '</section>'+
         '<aside class="ga-art-info-panel">'+
           '<span class="ga-art-eyebrow" data-art-subcategory>'+escapeHTML(subcategory.toUpperCase())+'</span>'+
@@ -4425,7 +4395,7 @@ function showGeneArtArtAsset(asset) {
           '<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div>'+
           '<div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" data-art-download="jpg">↓ DOWNLOAD JPG</button><button type="button" data-art-download="webp">↓ DOWNLOAD WEBP</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div>'+
           '<div class="ga-art-download-source-grid"><a class="ga-art-download-link" data-art-hdr-download hidden target="_blank" rel="noopener noreferrer">↓ ORIGINAL HDR (.HDR)</a><a class="ga-art-download-link" data-art-exr-download hidden target="_blank" rel="noopener noreferrer">↓ OPENEXR (.EXR)</a></div>'+
-          '<p class="ga-art-download-note">Export the full panorama as PNG, JPG or WebP, or open it in ConvertHub. Photographic HDR environments also include their original HDR and OpenEXR source files.</p>'+
+          '<p class="ga-art-download-note">Export the complete panorama as PNG, JPG or WebP, or open it in ConvertHub for other image formats.</p>'+
           '<div class="ga-art-creator"><span>GENEART / CREATOR</span><strong data-art-creator>'+escapeHTML(asset.creatorName||'Creator details pending')+'</strong></div>'+
           '<div class="ga-art-tag-list" data-art-tags>'+ (asset.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('') +'</div>'+
         '</aside>'+
@@ -4466,15 +4436,11 @@ function showGeneArtArtAsset(asset) {
     }
     title.textContent=current.name;
     description.textContent=current.description||'';
-    format.textContent=current.hdrUrl?'32-bit Radiance HDR · 3D sphere':'WebP · PNG export · ConvertHub';
+    format.textContent=current.format||'WebP · PNG export · ConvertHub';
     resolution.textContent=(current.panoramaWidth||current.imageWidth)?(current.panoramaWidth||current.imageWidth)+' × '+(current.panoramaHeight||current.imageHeight):'Image dimensions unavailable';
     creator.textContent=current.creatorName||'ZGene Network Studio';
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
     if(license)license.textContent=current.license||'GeneArt Network Studio';
-    const hdrFileUrl=current.hdrDownloadUrl||current.hdrUrl;
-    if(hdrDownload){hdrDownload.hidden=!hdrFileUrl;if(hdrFileUrl){hdrDownload.href=hdrFileUrl;hdrDownload.download=(current.id||'geneart-environment')+'.hdr';}}
-    const exrFileUrl=current.exrDownloadUrl||current.exrUrl;
-    if(exrDownload){exrDownload.hidden=!exrFileUrl;if(exrFileUrl){exrDownload.href=exrFileUrl;exrDownload.download=(current.id||'geneart-environment')+'.exr';}}
     const stage=root.querySelector('[data-art-stage]');
     if(stage)stage.classList.toggle('is-painting-frame',current.artViewerMode==='slideshow');
     stageLabel.textContent=hdr?'360° PANORAMA / 3D SPHERE':current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
