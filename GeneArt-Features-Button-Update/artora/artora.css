@@ -4478,3 +4478,88 @@ html,body{
 .canvas-size-extension .field-label{margin-bottom:8px}
 .canvas-size-extension select{height:32px!important;border:1px solid #c2d2dc!important;border-radius:6px!important;background:#fff!important;color:#2d4b5e!important}
 @media(max-width:620px){.canvas-size-summary,.canvas-size-resolution-grid,.canvas-size-print-fields{grid-template-columns:1fr}.canvas-size-percentage-row{grid-template-columns:1fr}.canvas-size-mode button{font-size:9px!important;padding:0 3px!important}}
+
+
+/* Dark charcoal Artora desktop workspace skin — keep the existing live tools and dockers. */
+@media(min-width:1181px){
+  .workspace{background:#242b33!important}
+  .toolbox{background:linear-gradient(180deg,#343c45,#2d343c)!important;border-right:1px solid #1d242b!important}
+  .toolbox-heading{color:#c1cbd3!important;border-bottom-color:#515d68!important}
+  .tool-button{color:#d0d8df!important}
+  .tool-button:hover,.tool-button:focus-visible{background:#495661!important;border-color:#697986!important;color:#fff!important}
+  .tool-button.active{background:linear-gradient(#d3e9f8,#9ec9e4)!important;border-color:#76aed1!important;color:#163d56!important}
+  .toolbox-divider{background:#56616b!important}
+  .toolbox .toolbox-tip{color:#aab8c3!important}
+  .toolbox .right-colour-dock{background:linear-gradient(180deg,#343c45,#2b333b)!important;border-top-color:#5a6570!important}
+  .toolbox .right-dock-section-heading,.toolbox .color-wheel-heading strong{color:#eef3f7!important}
+  .toolbox .right-dock-section-heading span,.toolbox .color-wheel-heading span{color:#a8b6c1!important}
+  .toolbox .color-wheel-current span{color:#e0e8ee!important}
+  .toolbox .color-wheel-current i{border-color:#9eabb5!important}
+  .toolbox .color-wheel-swatches button{border-color:#81919d!important}
+  .inspector{background:#2c343c!important;border-left-color:#1d252c!important}
+  .right-tool-options-dock{background:linear-gradient(#46515b,#39434c)!important;border-bottom-color:#242d35!important;color:#f2f6f9!important}
+  .right-dock-title strong{color:#f2f6f9!important}
+  .right-dock-title span{color:#b6d9ed!important}
+  .inspector-tabs{background:linear-gradient(#4c5761,#3d4750)!important;border-bottom-color:#242d35!important}
+  .inspector-tab{color:#d0d9e0!important;border-right-color:#64717c!important}
+  .inspector-tab:hover{background:#596773!important;color:#fff!important}
+  .inspector-tab.active{background:#d7e2e9!important;color:#243b4b!important}
+  .inspector-panel{background:#e4e9ed!important;color:#263640!important;border-top-color:#929fa8!important}
+  .panel-title{color:#263a48!important}
+  .layer-item{background:#f5f8fa!important;border-color:#c5d0d8!important;color:#263b48!important}
+  .layer-item.selected{background:#d1e6f3!important;border-color:#74a9c9!important}
+  .layer-name{color:#293e4b!important}
+  .history-entry{background:#f5f8fa!important;border-color:#c5d0d8!important;color:#2d414e!important}
+  .history-entry:hover,.history-entry.current{background:#d9ebf5!important;border-color:#75a9c8!important}
+  .field-label{color:#425966!important}
+  .field-label input,.field-label select,.property-input{background:#fbfdfe!important;color:#253b49!important;border-color:#aebdc7!important}
+}
+.studio-menu-bar{background:linear-gradient(180deg,#414b55,#303942)!important;border-bottom-color:#1e262e!important}
+.studio-menu-buttons button{color:#edf3f7!important}
+.studio-menu-buttons button:hover,.studio-menu-buttons button.active{background:#56636f!important;border-color:#6d7d89!important;color:#fff!important}
+.menu-command-panel{background:#202a33!important;border-color:#53616d!important;color:#e7eef4!important}
+.menu-command-panel button{color:#e4edf4!important}
+.menu-command-panel button:hover{background:#354552!important}
+.tool-options-toolbar{background:linear-gradient(180deg,#4a555f,#37414a)!important;border-bottom-color:#222b33!important;color:#e9f0f5!important}
+.tool-options-kicker{color:#aebdc8!important}
+.tool-options-identity strong{color:#f0f5f8!important}
+.tool-options-separator{background:#687681!important}
+.tool-options-toolbar .tool-setting-group label{color:#d0dbe3!important}
+.tool-options-toolbar .tool-setting-group label b{color:#fff!important}
+.tool-options-toolbar .tool-setting-group select,.tool-options-toolbar .tool-setting-group input:not([type=range]):not([type=color]){border-color:#697986!important;background:#202a33!important;color:#edf4f8!important}
+.tool-options-toolbar input[type=range]{accent-color:#2689dc!important}
+.tool-options-toolbar input[type=color]{background:#202a33!important;border-color:#687884!important}
+.canvas-unit-setting{border-left-color:#667580!important}
+.canvas-unit-setting label{color:#cbd7df!important}
+.canvas-unit-setting select{background:#202a33!important;border-color:#687884!important;color:#fff!important}
+.toolbar-utility-button{background:linear-gradient(#56636e,#39444d)!important;border-color:#687985!important;color:#eef4f8!important}
+.document-bar{background:linear-gradient(#303a44,#252e37)!important;border-bottom-color:#1b242c!important}
+.document-name strong{color:#f0f5f8!important}
+.saved-label{color:#9eafbc!important}
+.canvas-actions button{background:linear-gradient(#46535e,#313d47)!important;border-color:#60717f!important;color:#e4edf3!important}
+.canvas-actions span{color:#e6eef4!important}
+.page-tabs{background:linear-gradient(#3a444e,#2d3740)!important;border-bottom-color:#1f2830!important}
+.page-tab{background:linear-gradient(#4a5661,#3a4650)!important;color:#e2eaf0!important;border-color:#667580!important}
+.page-tab.active{background:#e6edf2!important;color:#263d4b!important;border-color:#91a3af!important}
+.page-add-button{background:#46545e!important;border-color:#71818d!important;color:#fff!important}
+.canvas-stage{
+  background-color:#303840!important;
+  background-image:linear-gradient(45deg,#3a434b 25%,transparent 25%),linear-gradient(-45deg,#3a434b 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#3a434b 75%),linear-gradient(-45deg,transparent 75%,#3a434b 75%)!important;
+  background-size:18px 18px!important;background-position:0 0,0 9px,9px -9px,-9px 0!important;
+}
+.canvas-wrap{box-shadow:0 12px 34px rgba(0,0,0,.38),0 0 0 1px #66737d!important}
+.stage-hint{background:#28323b!important;color:#edf4f8!important;border-color:#5f707c!important}
+.statusbar{background:linear-gradient(#3e4953,#2e3841)!important;color:#d1dbe2!important;border-top-color:#1f2830!important}
+.exit-canvas-focus{background:#24313b!important;color:#edf4f8!important;border-color:#627481!important}
+@media(max-width:1180px){
+  .workspace{background:#252d35!important}
+  .toolbox{background:linear-gradient(#343c45,#2d343c)!important;border-right-color:#1d252c!important}
+  .toolbox-heading{color:#c1cbd3!important}
+  .tool-button{color:#d0d8df!important}
+  .tool-button.active{background:linear-gradient(#d3e9f8,#9ec9e4)!important;color:#163d56!important}
+  .inspector{background:#2c343c!important;border-left-color:#1d252c!important}
+  .inspector-tabs{background:linear-gradient(#4c5761,#3d4750)!important}
+  .inspector-tab{color:#d0d9e0!important}
+  .inspector-panel{background:#e4e9ed!important}
+  .canvas-stage{background-color:#303840!important}
+}
