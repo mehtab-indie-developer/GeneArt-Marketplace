@@ -3932,3 +3932,17 @@ html,body{
   .bg-studio-body{min-height:0!important;overflow:hidden!important}
   .bg-right-dock{max-height:none;overflow-y:auto}
 }
+
+
+/* Keep progress and retry feedback visible without hiding the source preview. */
+.bg-center-workspace{position:relative}
+.bg-processing-state{
+  position:absolute!important;z-index:12;top:52px;left:50%;
+  width:min(480px,calc(100% - 40px));margin:0!important;
+  transform:translateX(-50%);
+  box-shadow:0 16px 42px rgba(35,75,98,.2);
+  backdrop-filter:blur(15px) saturate(125%);
+}
+@media(max-width:640px){
+  .bg-processing-state{top:43px;width:calc(100% - 16px);padding:12px}
+}
