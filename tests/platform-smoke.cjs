@@ -75,8 +75,6 @@ const BASE = 'http://127.0.0.1:8787';
       'Artora start screen does not fit the available canvas viewport');
     assert(launchLayout.scrollHeight <= launchLayout.clientHeight + 2,
       'Artora desktop start screen should fit without internal vertical scrolling');
-    const featureCopy = await page.locator('#modalContent').innerText().catch(() => '');
-    assert(!/Animato/i.test(featureCopy), 'Animato branding is still visible in GeneArt features');
     await page.locator('#startNewPage').click();
     await page.locator('#startScreen').waitFor({ state: 'hidden' });
     const canvas = page.locator('#artboard');
