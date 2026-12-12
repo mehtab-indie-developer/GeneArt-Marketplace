@@ -1530,59 +1530,216 @@ async function showProcessedBackground() {
   $('#bgEmptyHint').hidden=true;
   $('#backgroundResultActions').hidden=false;
   $('#bgResultDimensions').textContent='PNG · '+Math.round(backgroundFinalBlob.size/1024)+' KB';
+  $('#bgFallbackActions').hidden=true;
+  setBackgroundView('compare');
   $('#bgStatusText').textContent='CUTOUT READY · EDGE REFINEMENT AVAILABLE';
   $('#bgCanvasStatus').textContent='Subject isolated · '+settings.softness+' px softness';
   $('#bgFooterMessage').textContent='Cutout ready · Refine edges or replace the background';
   updateBackgroundPreviewStyle();
 }
+
+async function makeQuickEdgeCutout(file) {
+  const image = await imageFromBlob(file);
+  const width = image.naturalWidth, height = image.naturalHeight;
+  const total = width * height;
+  if (!width || !height) throw new Error('The selected image has no readable dimensions.');
+  if (total > 12000000) throw new Error('Quick cutout supports images up to 12 megapixels. Resize this image and try again.');
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width; canvas.height = height;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) throw new Error('Your browser could not create the cutout canvas.');
+  context.drawImage(image, 0, 0);
+  const pixels = context.getImageData(0, 0, width, height);
+  const data = pixels.data;
+
+  // Estimate a plain background from the most common quantised colour on the image border.
+  const bins = new Map();
+  const stride = Math.max(1, Math.floor(Math.max(width, height) / 700));
+  let edgeSamples = 0;
+  const sampleEdge = (x, y) => {
+    const offset = (y * width + x) * 4;
+    if (data[offset + 3] < 24) return;
+    const r = data[offset], g = data[offset + 1], b = data[offset + 2];
+    const key = (r >> 4) + ':' + (g >> 4) + ':' + (b >> 4);
+    let bin = bins.get(key);
+    if (!bin) { bin = { count: 0, r: 0, g: 0, b: 0 }; bins.set(key, bin); }
+    bin.count++; bin.r += r; bin.g += g; bin.b += b; edgeSamples++;
+  };
+  for (let x = 0; x < width; x += stride) { sampleEdge(x, 0); if (height > 1) sampleEdge(x, height - 1); }
+  for (let y = stride; y < height - 1; y += stride) { sampleEdge(0, y); if (width > 1) sampleEdge(width - 1, y); }
+  let dominant = null;
+  for (const bin of bins.values()) if (!dominant || bin.count > dominant.count) dominant = bin;
+  if (!dominant || dominant.count < Math.max(4, Math.ceil(edgeSamples * 0.1))) {
+    throw new Error('The image edges do not have one clear background colour. This quick method works best with a plain or near-solid background.');
+  }
+  const background = [dominant.r / dominant.count, dominant.g / dominant.count, dominant.b / dominant.count];
+  const tolerance = Math.max(8, Math.min(120, Number($('#backgroundTolerance').value) || 48));
+  const closeToBackground = (pixel) => {
+    const offset = pixel * 4;
+    if (data[offset + 3] < 12) return true;
+    const dr = data[offset] - background[0];
+    const dg = data[offset + 1] - background[1];
+    const db = data[offset + 2] - background[2];
+    return Math.sqrt((dr * dr + dg * dg + db * db) / 3) <= tolerance;
+  };
+
+  const visited = new Uint8Array(total);
+  const queue = new Uint32Array(total);
+  let head = 0, tail = 0;
+  const addPixel = (pixel) => {
+    if (pixel < 0 || pixel >= total || visited[pixel] || !closeToBackground(pixel)) return;
+    visited[pixel] = 1;
+    queue[tail++] = pixel;
+  };
+  for (let x = 0; x < width; x++) { addPixel(x); if (height > 1) addPixel((height - 1) * width + x); }
+  for (let y = 1; y < height - 1; y++) { addPixel(y * width); if (width > 1) addPixel(y * width + width - 1); }
+
+  while (head < tail) {
+    const pixel = queue[head++];
+    const x = pixel % width;
+    if (x > 0) addPixel(pixel - 1);
+    if (x + 1 < width) addPixel(pixel + 1);
+    if (pixel >= width) addPixel(pixel - width);
+    if (pixel + width < total) addPixel(pixel + width);
+  }
+
+  if (tail < Math.max(4, total * 0.002)) {
+    throw new Error('No connected plain-colour background was detected. Try the AI remover or increase the tolerance.');
+  }
+  if (tail > total * 0.92) {
+    throw new Error('The estimated background covers almost the whole image. Lower the tolerance or use the AI remover.');
+  }
+
+  // Remove the connected background and gently soften the first edge pixels.
+  for (let pixel = 0; pixel < total; pixel++) {
+    const offset = pixel * 4;
+    if (visited[pixel]) {
+      data[offset + 3] = 0;
+      continue;
+    }
+    if (data[offset + 3] < 12) continue;
+    const x = pixel % width;
+    const hasBackgroundNeighbour =
+      (x > 0 && visited[pixel - 1]) ||
+      (x + 1 < width && visited[pixel + 1]) ||
+      (pixel >= width && visited[pixel - width]) ||
+      (pixel + width < total && visited[pixel + width]);
+    if (!hasBackgroundNeighbour) continue;
+    const dr = data[offset] - background[0];
+    const dg = data[offset + 1] - background[1];
+    const db = data[offset + 2] - background[2];
+    const distance = Math.sqrt((dr * dr + dg * dg + db * db) / 3);
+    const feather = Math.max(0, Math.min(1, (distance - tolerance) / 22));
+    data[offset + 3] = Math.round(data[offset + 3] * feather);
+  }
+
+  context.putImageData(pixels, 0, 0);
+  return await new Promise((resolve, reject) => canvas.toBlob(
+    blob => blob && blob.size > 100 ? resolve(blob) : reject(new Error('Could not create the transparent PNG.')),
+    'image/png'
+  ));
+}
+
 async function runBackgroundAI(file) {
   if (!file) return;
   if (backgroundRunning) { say('Background removal is already running. Please wait for the current image.'); return; }
   if (!file.type.startsWith('image/')) { say('Choose an image file.'); return; }
   if (file.size > 20 * 1024 * 1024) { say('Please choose an image smaller than 20 MB.'); return; }
-  backgroundSourceFile = file; backgroundBaseBlob = null; backgroundFinalBlob = null;
+
+  backgroundSourceFile = file;
+  backgroundBaseBlob = null;
+  backgroundFinalBlob = null;
+  backgroundManualMaskCanvas = null;
+  backgroundInitialMaskData = null;
+  backgroundBrushUndo = [];
   revokeBackgroundPreviewUrls();
   backgroundOriginalUrl = URL.createObjectURL(file);
   $('#backgroundOriginalPreview').src = backgroundOriginalUrl;
-  $('#backgroundOriginalSize').textContent = (file.size/1024/1024).toFixed(1) + ' MB';
+  $('#backgroundResultPreview').removeAttribute('src');
+  $('#backgroundOriginalSize').textContent = (file.size / 1024 / 1024).toFixed(1) + ' MB';
   $('#bgHeaderFilename').textContent = file.name || 'IMAGE LOADED';
   $('#bgCanvasFilename').textContent = file.name || 'Untitled image';
   $('#bgStatusText').textContent = 'AI PROCESSING · PLEASE WAIT';
-  $('#bgCanvasStatus').textContent = 'Analysing foreground and background…';
-  $('#bgFooterMessage').textContent = 'AI model running locally · Do not close this workspace';
-  $('#backgroundPreviewGrid').hidden = true; $('#backgroundResultActions').hidden = false;
-  $('#backgroundDropzone').hidden = true; $('#bgEmptyHint').hidden = true;
-  const sourceImage = await imageFromBlob(file);
-  $('#bgOriginalDimensions').textContent = sourceImage.naturalWidth+' × '+sourceImage.naturalHeight;
-  $('#backgroundOriginalSizeLabel').textContent = sourceImage.naturalWidth+' × '+sourceImage.naturalHeight+' px';
+  $('#bgCanvasStatus').textContent = 'Opening source image…';
+  $('#bgFooterMessage').textContent = 'Preparing the local AI engine…';
+  $('#backgroundPreviewGrid').hidden = false;
+  $('#backgroundDropzone').hidden = true;
+  $('#bgEmptyHint').hidden = true;
+  $('#bgFallbackActions').hidden = true;
+  $('#backgroundProgress').classList.remove('error');
+  setBackgroundView('original');
   backgroundRunning = true;
-  setBackgroundProgress('Starting AI background removal…','The compact MODNet model loads first; ISNet is used as a general-object fallback. Both cache in your browser.');
+  setBackgroundProgress('Preparing your image…', 'Your original stays visible while the cutout is processed.');
+
   try {
     const sourceImage = await imageFromBlob(file);
-    $('#bgOriginalDimensions').textContent = sourceImage.naturalWidth+' × '+sourceImage.naturalHeight;
-    $('#backgroundOriginalSizeLabel').textContent = sourceImage.naturalWidth+' × '+sourceImage.naturalHeight+' px';
+    $('#bgOriginalDimensions').textContent = sourceImage.naturalWidth + ' × ' + sourceImage.naturalHeight;
+    $('#backgroundOriginalSizeLabel').textContent = sourceImage.naturalWidth + ' × ' + sourceImage.naturalHeight + ' px';
+    $('#bgCanvasStatus').textContent = 'Image ready · analysing foreground and background…';
     const ai = await waitForArtoraAI();
     const blob = await ai.removeBackground(file, status => {
       $('#backgroundProgressTitle').textContent = status;
-      $('#backgroundProgressText').textContent = 'Processing in your browser. No Artora account or upload is required.';
+      $('#backgroundProgressText').textContent = 'Processing in your browser. Your original file is not uploaded to Artora.';
+      $('#bgFooterMessage').textContent = status;
     });
     backgroundBaseBlob = blob;
     await initializeBackgroundManualMask(blob);
     chooseBgBrush('erase');
     await showProcessedBackground();
-    say('Background removed with '+(ai.lastModel||'AI')+'. Download the PNG or edit it in Artora.');
+    say('Background removed with ' + (ai.lastModel || 'AI') + '. Download the transparent PNG or edit it in Artora.');
   } catch (error) {
     const panel = $('#backgroundProgress');
     panel.hidden = false;
     panel.classList.add('error');
     $('#backgroundProgress .progress-spinner').hidden = true;
-    $('#backgroundProgressTitle').textContent = 'Background removal could not finish';
+    $('#backgroundProgressTitle').textContent = 'AI background removal could not finish';
     $('#backgroundProgressText').textContent = error && error.message ? error.message : 'Check your connection and try again.';
     $('#retryFailedBackground').hidden = !backgroundSourceFile;
-    $('#bgStatusText').textContent = 'PROCESSING FAILED · CHECK DETAILS';
-    $('#bgCanvasStatus').textContent = 'AI processing failed · Retry or choose another image';
-    $('#bgFooterMessage').textContent = 'AI processing failed · See error details and retry';
-    say('AI background removal failed. The detailed reason is shown in the remover.');
+    $('#bgFallbackActions').hidden = false;
+    $('#backgroundPreviewGrid').hidden = false;
+    setBackgroundView('original');
+    $('#bgStatusText').textContent = 'AI FAILED · ORIGINAL IMAGE KEPT';
+    $('#bgCanvasStatus').textContent = 'Original image ready · choose quick cutout or retry AI';
+    $('#bgFooterMessage').textContent = 'The source image is safe · try the quick local cutout or retry AI';
+    say('The original image is loaded. Try the quick local cutout or retry AI.');
+  } finally {
+    backgroundRunning = false;
+  }
+}
+
+async function runQuickBackgroundCutout() {
+  if (!backgroundSourceFile) { say('Open an image before running the quick cutout.'); return; }
+  if (backgroundRunning) { say('An image process is already running.'); return; }
+  backgroundRunning = true;
+  $('#bgFallbackActions').hidden = true;
+  $('#backgroundProgress').classList.remove('error');
+  setBackgroundProgress('Creating a quick local cutout…', 'Sampling the outer edge and separating connected background pixels. Best for plain or near-solid backgrounds.');
+  $('#bgStatusText').textContent = 'QUICK LOCAL CUTOUT · PROCESSING';
+  $('#bgCanvasStatus').textContent = 'Detecting the edge background colour…';
+  $('#bgFooterMessage').textContent = 'Quick cutout is running locally in this browser…';
+  try {
+    const blob = await makeQuickEdgeCutout(backgroundSourceFile);
+    backgroundBaseBlob = blob;
+    await initializeBackgroundManualMask(blob);
+    chooseBgBrush('erase');
+    await showProcessedBackground();
+    $('#bgStatusText').textContent = 'QUICK CUTOUT READY · TRANSPARENT PNG';
+    $('#bgCanvasStatus').textContent = 'Plain-colour background removed · refine edges or export';
+    $('#bgFooterMessage').textContent = 'Quick local cutout ready · transparent PNG can be downloaded';
+    say('Quick local cutout ready. Review the edges, then download the transparent PNG.');
+  } catch (error) {
+    const panel = $('#backgroundProgress');
+    panel.hidden = false;
+    panel.classList.add('error');
+    $('#backgroundProgress .progress-spinner').hidden = true;
+    $('#backgroundProgressTitle').textContent = 'Quick cutout could not finish';
+    $('#backgroundProgressText').textContent = error && error.message ? error.message : 'Try the AI remover or choose another image.';
+    $('#bgFallbackActions').hidden = false;
+    $('#bgStatusText').textContent = 'QUICK CUTOUT FAILED · ORIGINAL KEPT';
+    $('#bgCanvasStatus').textContent = 'No cutout was made · original image is unchanged';
+    $('#bgFooterMessage').textContent = 'Quick cutout failed · try AI again or use a plain-background image';
+    say('Quick cutout could not finish. The original image is unchanged.');
   } finally {
     backgroundRunning = false;
   }
@@ -1613,6 +1770,7 @@ function resetBackgroundLab() {
   $('#backgroundOriginalPreview').removeAttribute('src');
   $('#backgroundResultPreview').removeAttribute('src');
   $('#backgroundPreviewGrid').hidden = true;
+  $('#bgFallbackActions').hidden = true;
   $('#backgroundResultActions').hidden = false;
   $('#backgroundProgress').hidden = true;
   $('#backgroundDropzone').hidden = false;
@@ -1647,6 +1805,7 @@ $('#retryBackgroundAI').addEventListener('click', () => { if (backgroundSourceFi
 $('#retryFailedBackground').addEventListener('click', () => {
   if (backgroundSourceFile) runBackgroundAI(backgroundSourceFile);
 });
+$('#quickBackgroundCutout').addEventListener('click', runQuickBackgroundCutout);
 
 $('#downloadBackgroundResult').addEventListener('click',()=>downloadBackgroundExport().catch(error=>say(error.message||'Could not export the image.')));
 $('#editBackgroundResult').addEventListener('click', async () => {
