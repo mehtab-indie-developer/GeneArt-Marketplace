@@ -11,11 +11,11 @@
 (function () {
   try {
     if (new URLSearchParams(window.location.search).get('launch') === '1') return;
-    var destination = new URL('./welcome.html', window.location.href);
+    var destination = new URL('./welcome', window.location.href);
     destination.hash = window.location.hash || '';
     window.location.replace(destination.href);
   } catch (error) {
-    window.location.replace('./welcome.html');
+    window.location.replace('./welcome');
   }
 })();
 </script>
