@@ -343,6 +343,15 @@
           <div class="background-progress-copy">
             <strong id="backgroundProgressTitle">Preparing AI remover…</strong>
             <small id="backgroundProgressText">The AI model will download on first use and be cached by your browser.</small>
+            <section class="bg-failure-guide" id="bgFailureGuide" hidden aria-live="polite">
+              <div class="bg-failure-kicker">WHY IT STOPPED</div>
+              <strong id="bgFailureReason">Artora could not complete this image.</strong>
+              <p id="bgFailureNextStep">Check the connection and try again.</p>
+              <details class="bg-failure-technical" id="bgFailureTechnicalDetails" hidden>
+                <summary>Show technical details</summary>
+                <code id="bgFailureTechnical"></code>
+              </details>
+            </section>
             <div class="bg-progress-track"><i></i></div>
             <button class="text-button" id="retryFailedBackground" type="button" hidden>Try again</button>
             <div class="bg-fallback-actions" id="bgFallbackActions" hidden>
@@ -480,7 +489,18 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261212-viewport-bgfix-03"></script>
-<script type="module" src="artora-ai.js?v=20261212-viewport-bgfix-03"></script>
+<script src="artora.js?v=20261212-diagnostic-01"></script>
+<script>
+(function () {
+  var aiModule = document.getElementById('artoraAiModule');
+  if (!aiModule) return;
+  aiModule.addEventListener('error', function () {
+    var message = 'Artora could not load the AI module file from this site. Check that artora-ai.js is available, then refresh the editor.';
+    window.ArtoraAIError = message;
+    window.dispatchEvent(new CustomEvent('artora-ai-error', { detail: { message: message } }));
+  }, { once: true });
+})();
+</script>
+<script id="artoraAiModule" type="module" src="artora-ai.js?v=20261212-diagnostic-01"></script>
 </body>
 </html>
