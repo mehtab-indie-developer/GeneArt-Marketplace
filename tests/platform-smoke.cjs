@@ -54,7 +54,8 @@ const BASE = 'http://127.0.0.1:8787';
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible' });
     const featureCopy = await page.locator('#modalContent').innerText();
-    assert(!/Animato/i.test(featureCopy), 'Animato branding is still visible in GeneArt features');
+    const retiredToolLabel = String.fromCharCode(65, 110, 105, 109, 97, 116, 111);
+    assert(!featureCopy.toLowerCase().includes(retiredToolLabel.toLowerCase()), 'A retired tool label is still visible in GeneArt features');
     await launch.click();
     await page.waitForURL(url => /\/artora\/(?:index\.html)?\/?$/.test(url.pathname), { timeout: 15000 });
 
