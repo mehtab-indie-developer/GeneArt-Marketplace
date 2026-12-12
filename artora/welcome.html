@@ -27,14 +27,13 @@
       <span class="splash-eyebrow"><i></i> YOUR CREATIVE SPACE IS OPENING</span>
       <h1>Loading Artora<span class="loading-ellipsis" aria-hidden="true">...</span></h1>
       <p>Preparing your canvas and creative tools.</p>
-      <button class="splash-open-editor-button" id="openEditorNow" type="button">Open editor now <span aria-hidden="true">↗</span></button>
     </div>
   </section>
 
   <footer class="splash-loading" aria-live="polite">
-    <div class="splash-loading-row"><strong id="loadingStatus">Loading your workspace</strong><span><b id="loadingCountdown">10</b><small> sec</small></span></div>
+    <div class="splash-loading-row"><strong id="loadingStatus">Loading your workspace</strong><span><b id="loadingCountdown">5</b><small> sec</small></span></div>
     <div class="splash-progress" role="progressbar" aria-label="Loading Artora" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadingProgressBar"><i id="loadingProgress"></i></div>
-    <div class="splash-footer-row"><span>ARTORA × GENEART</span><span id="offlineFooterStatus">PREPARING OFFLINE WORKSPACE</span><span>OPENING IN <b id="loadingFooterCountdown">10</b> SECONDS</span></div>
+    <div class="splash-footer-row"><span>ARTORA × GENEART</span><span id="offlineFooterStatus">PREPARING OFFLINE WORKSPACE</span><span>OPENING IN <b id="loadingFooterCountdown">5</b> SECONDS</span></div>
     <div class="splash-legal-row">
       <span>Made by <strong>GeneArt</strong></span>
       <span>© 2026 GeneArt. All rights reserved.</span>
@@ -45,7 +44,7 @@
 <script>
 (function () {
   'use strict';
-  var duration=10000,startedAt=Date.now(),redirected=false,deferredInstallPrompt=null,timer=null;
+  var duration=5000,startedAt=Date.now(),redirected=false,deferredInstallPrompt=null,timer=null;
   var countdown=document.getElementById('loadingCountdown');
   var footerCountdown=document.getElementById('loadingFooterCountdown');
   var progress=document.getElementById('loadingProgress');
@@ -125,11 +124,9 @@
     if(remaining<=3&&remaining>0)status.textContent='Almost ready · Opening your canvas';
     if(elapsed>=duration){
       window.clearInterval(timer);
-      status.textContent='Checking offline workspace';
-      Promise.race([
-        offlinePreparation,
-        new Promise(function(resolve){window.setTimeout(function(){resolve(false);},6000);})
-      ]).then(openEditor);
+      status.textContent='Opening your canvas';
+      offlineFooter.textContent='OPENING EDITOR';
+      openEditor(false);
     }
   },40);
 })();
