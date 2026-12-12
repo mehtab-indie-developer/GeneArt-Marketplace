@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='artora-offline-shell-v7';
+const CACHE_NAME='artora-offline-shell-v8';
 const APP_SHELL=[
  './welcome.html','./welcome.css','./index.html','./artora.css','./artora.js',
  './artora-ai.js','./manifest.webmanifest','./assets/artora-showcase.webp',
@@ -43,7 +43,7 @@ self.addEventListener('fetch',event=>{
    return response;
   }catch(error){
    if(request.mode==='navigate'){
-    const fallback=url.pathname.endsWith('/welcome.html')
+    const fallback=(url.pathname.endsWith('/welcome.html')||url.pathname.endsWith('/welcome'))
      ?new URL('./welcome.html',self.registration.scope).href
      :new URL('./index.html',self.registration.scope).href;
     const shell=await cache.match(fallback);
