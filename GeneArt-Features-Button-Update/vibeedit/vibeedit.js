@@ -183,7 +183,7 @@ function renderToolShelf(tab=state.toolTab){
 function setToolTab(tab){
  if(!['media','audio','text','effects','transitions'].includes(tab))tab='media';
  state.toolTab=tab;const panel=$('#mediaPanel');if(panel)panel.dataset.tool=tab;
- $('.tool-tab').forEach(button=>{const active=button.dataset.toolTab===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
+ $$('.tool-tab').forEach(button=>{const active=button.dataset.toolTab===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
  const libraryMode=tab==='media'||tab==='audio';
  $('#uploadCard').hidden=!libraryMode;$('#libraryHeading').hidden=!libraryMode;$('#mediaList').hidden=!libraryMode;$('#mediaPanelNote').hidden=!libraryMode;$('#mediaLibraryTools').hidden=!libraryMode;
  $('#mediaInput').accept=tab==='audio'?'audio/*':'video/*,image/*,audio/*';
@@ -198,7 +198,7 @@ function setToolTab(tab){
  filterMediaItems();
  renderToolShelf(tab);
  const workspace={media:'edit',effects:'color',audio:'audio',text:'titles',transitions:'transitions'}[tab]||'edit';
- $('[data-workspace-tab]').forEach(button=>{
+ $$('[data-workspace-tab]').forEach(button=>{
   const active=button.dataset.workspaceTab===workspace;
   button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
  });
@@ -225,7 +225,7 @@ function sortMediaItems(){
 function setWorkspaceTab(key){
  const tools={edit:'media',color:'effects',audio:'audio',titles:'text',transitions:'transitions'};
  if(!Object.prototype.hasOwnProperty.call(tools,key))return;
- $$('[data-workspace-tab]').forEach(button=>{
+ $$$('[data-workspace-tab]').forEach(button=>{
   const active=button.dataset.workspaceTab===key;
   button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
  });
@@ -300,7 +300,7 @@ function startDrag(event,clip,node){
  if(event.button!==undefined&&event.button!==0)return;
  const handle=event.target.closest('[data-trim-edge]'),mode=handle?handle.dataset.trimEdge:'move';
  if(handle)event.stopPropagation();event.preventDefault();
- state.selectedId=clip.id;$('.timeline-clip').forEach(item=>item.classList.toggle('selected',item.dataset.clipId===clip.id));
+ state.selectedId=clip.id;$$('.timeline-clip').forEach(item=>item.classList.toggle('selected',item.dataset.clipId===clip.id));
  renderInspector();drawFrame(state.playhead);
  const asset=assetById(clip.assetId),speed=clamp(clip.speed||1,.25,3);
  const origin={id:clip.id,mode,startX:event.clientX,initialStart:clip.start,initialDuration:clip.duration,initialInPoint:clip.inPoint||0,initialEnd:clip.start+clip.duration,speed,moved:false};
@@ -647,12 +647,12 @@ function registerPWA(){
 }
 function mobilePanels(){
  const activate=b=>{
-  $('.mobile-tab').forEach(x=>x.classList.toggle('active',x===b));
+  $$('.mobile-tab').forEach(x=>x.classList.toggle('active',x===b));
   const target=b.dataset.mobilePanel;
   ['mediaPanel','timelinePanel','inspectorPanel'].forEach(id=>$('#'+id).classList.toggle('mobile-hidden',id!==target));
   if(target==='timelinePanel')$('#timelinePanel').scrollIntoView({block:'nearest'});
  };
- $('.mobile-tab').forEach(b=>b.addEventListener('click',()=>activate(b)));
+ $$('.mobile-tab').forEach(b=>b.addEventListener('click',()=>activate(b)));
  if(window.matchMedia('(max-width: 620px)').matches){const initial=$('.mobile-tab.active')||$('.mobile-tab');if(initial)activate(initial);}
 }
 
