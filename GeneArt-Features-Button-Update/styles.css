@@ -8538,3 +8538,38 @@ body.ga-preview-open{overflow:hidden}
 @media(max-width:760px){.ga-animation-main-grid{grid-template-columns:1fr}.ga-animation-product-panel{order:-1}}
 @media(max-width:520px){.ga-animation-detail-page{padding-left:11px;padding-right:11px}.ga-animation-topbar{margin-left:-11px;margin-right:-11px;padding:12px 11px}.ga-animation-topbar>small{display:none}.ga-animation-product-panel{padding:15px}.ga-animation-preview-card{padding:11px}.ga-animation-pack-count strong{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.ga-animation-download-button:before{animation:none}}
+
+
+/* Artora brand refresh and full-frame real workspace captures. */
+.feature-app-identity-art.artora-feature-identity-mark{
+  border:1px solid #c6dce8!important;
+  border-radius:17px!important;
+  background:
+    radial-gradient(circle at 50% 24%,rgba(108,190,221,.20),transparent 66%),
+    linear-gradient(145deg,#ffffff,#eaf4fa)!important;
+  box-shadow:inset 0 1px #fff,0 8px 24px rgba(55,112,145,.12)!important;
+}
+.artora-feature-identity-mark .artora-feature-logo{
+  display:block;width:104px;height:104px;max-width:100%;
+  object-fit:contain;filter:drop-shadow(0 6px 10px rgba(47,123,164,.13));
+}
+.artora-feature-monogram-caption{
+  color:#64899e!important;font:800 7px/1.2 "Segoe UI",Arial,sans-serif!important;
+  letter-spacing:.2em!important;
+}
+.feature-app-tab-art.artora-feature-tab-mark{
+  border:1px solid #c7dce7!important;border-radius:11px!important;
+  background:linear-gradient(145deg,#fff,#eaf4f9)!important;
+  box-shadow:inset 0 1px #fff,0 2px 8px rgba(39,104,140,.08)!important;
+}
+.feature-app-tab-art.artora-feature-tab-mark img{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain;filter:drop-shadow(0 2px 4px rgba(45,119,158,.12));
+}
+.artora-visual-image{
+  aspect-ratio:3/2!important;background:#edf3f7!important;
+}
+.artora-visual-image img{
+  width:100%!important;height:100%!important;object-fit:cover!important;
+  object-position:center!important;
+}
