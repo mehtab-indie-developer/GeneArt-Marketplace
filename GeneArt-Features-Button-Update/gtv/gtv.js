@@ -8,7 +8,7 @@ const social={
  youtube:{name:'YouTube',icon:'▶'},instagram:{name:'Instagram',icon:'◎'},facebook:{name:'Facebook',icon:'f'},x:{name:'X',icon:'𝕏'},
  tiktok:{name:'TikTok',icon:'♪'},twitch:{name:'Twitch',icon:'▣'},discord:{name:'Discord',icon:'◉'},website:{name:'Website',icon:'◎'}
 };
-let timer=0,latestCode='',selectedAvatar='avatar-01',activeSubmitCode='',lookupPurpose='profile',previewConfirmed=false,termsAccepted=false,previewVideoId='';
+let timer=0,latestCode='',selectedAvatar='avatar-01',activeSubmitCode='',currentProfileCode='',lookupPurpose='profile',previewConfirmed=false,termsAccepted=false,previewVideoId='';
 const avatarIds=Array.from({length:64},(_,i)=>'avatar-'+String(i+1).padStart(2,'0'));
 const avatarSprite='avatar-library.svg',svgNS='http://www.w3.org/2000/svg';
 function makeAvatarSvg(id){
@@ -117,17 +117,77 @@ function updateSocialFields(){
  $('#gtvSocialCount').textContent=chosen.length+' of 4 selected';
 }
 function formError(message){const p=$('#gtvFormError');p.textContent=message;p.hidden=!message;}
+
 function renderCreatorVideos(profile){
  const all=Array.isArray(profile.videos)?profile.videos:[];
  const uploaded=all.filter(video=>video&&typeof video==='object');
  $('#gtvProfileVideoCount').textContent=uploaded.length+' '+(uploaded.length===1?'video':'videos');
  const host=$('#gtvProfileVideos');host.replaceChildren();
- if(!uploaded.length){const empty=document.createElement('div');empty.className='gtv-profile-video-empty';const mark=document.createElement('b');mark.textContent='▶';const title=document.createElement('strong');title.textContent='No videos posted yet';const note=document.createElement('p');note.textContent='Videos you upload through this creator account will appear here.';empty.append(mark,title,note);host.append(empty);return;}
- uploaded.forEach(video=>{const card=document.createElement('article');card.className='gtv-profile-video-card';const thumb=document.createElement('div');thumb.className='gtv-profile-video-thumb';const imageUrl=validUrl(String(video.thumbnailUrl||video.thumbnail||''));if(imageUrl){const image=document.createElement('img');image.src=imageUrl;image.alt='';image.loading='lazy';thumb.append(image);}else thumb.textContent='▶';const info=document.createElement('div');info.className='gtv-profile-video-info';const title=document.createElement('strong');title.textContent=String(video.title||'Untitled video');const date=document.createElement('span');const status=String(video.status|| (video.approved===true?'approved':'uploaded')).toLowerCase();const statusLabel=status==='approved'?'Approved':status==='pending'?'Pending review':status==='rejected'?'Not approved':'Uploaded';date.textContent=(video.createdAt?new Date(video.createdAt).toLocaleDateString()+' · ':'')+statusLabel;info.append(title,date);card.append(thumb,info);const videoUrl=validUrl(String(video.youtubeUrl||video.url||''));if(videoUrl){const link=document.createElement('a');link.href=videoUrl;link.target='_blank';link.rel='noopener noreferrer';link.append(card);host.append(link);}else host.append(card);});
+ if(!uploaded.length){
+  const empty=document.createElement('div');empty.className='gtv-profile-video-empty';
+  const mark=document.createElement('b');mark.textContent='▶';
+  const title=document.createElement('strong');title.textContent='No videos posted yet';
+  const note=document.createElement('p');note.textContent='Videos you submit through this creator account will appear here.';
+  empty.append(mark,title,note);host.append(empty);return;
+ }
+ uploaded.forEach((video,index)=>{
+  const card=document.createElement('article');card.className='gtv-profile-video-card';
+  const thumb=document.createElement('div');thumb.className='gtv-profile-video-thumb';
+  const imageUrl=validUrl(String(video.thumbnailUrl||video.thumbnail||''));
+  if(imageUrl){const image=document.createElement('img');image.src=imageUrl;image.alt='';image.loading='lazy';thumb.append(image);}
+  else thumb.textContent='▶';
+  const info=document.createElement('div');info.className='gtv-profile-video-info';
+  const tags=document.createElement('div');tags.className='gtv-profile-video-tags';
+  const typeTag=document.createElement('span');typeTag.className='gtv-video-type-tag';typeTag.textContent=(video.contentType||'video')==='short'?'SHORT':'VIDEO';tags.append(typeTag);
+  (Array.isArray(video.categories)?video.categories:[]).forEach(category=>{const tag=document.createElement('span');tag.className='gtv-video-category-tag';tag.textContent=String(category);tags.append(tag);});
+  const title=document.createElement('strong');title.textContent=String(video.title||'Untitled upload');
+  const meta=document.createElement('span');
+  const status=String(video.status||(video.approved===true?'approved':'uploaded')).toLowerCase();
+  const statusLabel=status==='approved'?'Approved':status==='pending'?'Pending review':status==='rejected'?'Not approved':'Uploaded';
+  meta.textContent=(video.createdAt?new Date(video.createdAt).toLocaleDateString()+' · ':'')+statusLabel;
+  info.append(tags,title,meta);
+  if(video.description){const description=document.createElement('p');description.className='gtv-profile-video-description';description.textContent=String(video.description);info.append(description);}
+  card.append(thumb,info);
+  const actions=document.createElement('div');actions.className='gtv-profile-video-actions';
+  const videoUrl=validUrl(String(video.youtubeUrl||video.url||''));
+  if(videoUrl){const watch=document.createElement('a');watch.className='gtv-video-watch-link';watch.href=videoUrl;watch.target='_blank';watch.rel='noopener noreferrer';watch.textContent='Watch on YouTube';actions.append(watch);}
+  const channelUrl=validYouTubeChannelUrl(video.channelUrl||profile.youtubeChannelUrl||'');
+  if(channelUrl){const subscribe=document.createElement('a');subscribe.className='gtv-video-subscribe-link';subscribe.href=channelUrl;subscribe.target='_blank';subscribe.rel='noopener noreferrer';subscribe.textContent='Subscribe';subscribe.setAttribute('aria-label','Visit '+(profile.name||'creator')+' YouTube channel to subscribe');actions.append(subscribe);}
+  const remove=document.createElement('button');remove.type='button';remove.className='gtv-video-delete-button';remove.textContent='Delete from GTV';
+  remove.addEventListener('click',()=>deleteCreatorVideo(video.id||'',index,String(video.title||'this upload')));
+  actions.append(remove);card.append(actions);host.append(card);
+ });
 }
+function deleteCreatorVideo(videoId,fallbackIndex,title){
+ if(!currentProfileCode)return;
+ const message='Delete "'+title+'" from this GTV creator profile? This removes the GTV listing only; the original video stays on YouTube.';
+ if(!window.confirm(message))return;
+ const profiles=readProfiles(),profile=profiles[currentProfileCode];
+ if(!profile||!Array.isArray(profile.videos)){notice('This creator video could not be found.');return;}
+ let index=videoId?profile.videos.findIndex(item=>item&&item.id===videoId):fallbackIndex;
+ if(index<0||index>=profile.videos.length){notice('This creator video could not be found.');return;}
+ profile.videos.splice(index,1);profiles[currentProfileCode]=profile;
+ if(!writeProfiles(profiles)){notice('Could not delete this video from browser storage.');return;}
+ showProfile(currentProfileCode);notice('Video removed from this GTV profile.');
+}
+function deleteCreatorAccount(){
+ const code=currentProfileCode||getRememberedProfileCode();
+ if(!code)return;
+ const message='Permanently delete this GTV creator account and all video listings saved under its G-Code on this browser? This cannot be undone. Your YouTube channel and original YouTube videos will not be deleted.';
+ if(!window.confirm(message))return;
+ const profiles=readProfiles();
+ if(!Object.prototype.hasOwnProperty.call(profiles,code)){notice('Creator account was not found.');return;}
+ delete profiles[code];
+ if(!writeProfiles(profiles)){notice('Could not delete this account from browser storage.');return;}
+ try{if(getRememberedProfileCode()===code)localStorage.removeItem(activeCodeKey);}catch(_){}
+ currentProfileCode='';activeSubmitCode='';
+ closeView();notice('GTV creator account and its saved video listings were deleted from this browser.');
+}
+
 function showProfile(rawCode){
  const code=String(rawCode||'').trim().toUpperCase(),profile=readProfiles()[code];
  if(!profile){notice('No profile found for that G-Code in this browser.');return;}
+ currentProfileCode=code;
  const avatarHost=$('#gtvProfileAvatar');avatarHost.replaceChildren(makeAvatarFrame(profile.avatar||'avatar-01'));
  $('#gtvProfileName').textContent=profile.name||'GTV creator';
 
@@ -136,6 +196,10 @@ function showProfile(rawCode){
  $('#gtvProfileJoined').textContent=joined&&!Number.isNaN(joined.getTime())?joined.toLocaleDateString(undefined,{year:'numeric',month:'long'}):'Not available';
  $('#gtvProfileEmail').textContent=profile.email||'Not added';
  renderCreatorVideos(profile);
+ const profileChannel=validYouTubeChannelUrl(profile.youtubeChannelUrl||(Array.isArray(profile.videos)?(profile.videos.find(v=>v&&v.channelUrl)||{}).channelUrl:'')||'');
+ const subscribeButton=$('#gtvProfileSubscribe');
+ subscribeButton.hidden=!profileChannel;
+ if(profileChannel)subscribeButton.href=profileChannel;
  const host=$('#gtvProfileSocials');host.replaceChildren();
  (profile.socials||[]).forEach(item=>{
   const spec=social[item.platform],url=validUrl(item.url);if(!spec||!url)return;
@@ -207,6 +271,18 @@ function updateCategoryCount(){
  if(boxes.length>3){boxes[boxes.length-1].checked=false;notice('Choose up to three categories.');}
  $('#gtvCategoryCount').textContent=document.querySelectorAll('input[name="videoCategory"]:checked').length+' of 3 selected';
 }
+function validYouTubeChannelUrl(value){
+ try{
+  const url=new URL(String(value||'').trim());
+  const host=url.hostname.toLowerCase().replace(/^www\./,'');
+  if(url.protocol!=='https:'||!['youtube.com','m.youtube.com'].includes(host))return '';
+  const parts=url.pathname.split('/').filter(Boolean);
+  const isHandle=parts.length===1&&/^@[A-Za-z0-9._-]{3,}$/i.test(parts[0]);
+  const isChannel=parts.length>=2&&parts[0]==='channel'&&/^UC[A-Za-z0-9_-]{10,}$/.test(parts[1]);
+  const isCustom=parts.length>=2&&['c','user'].includes(parts[0])&&/^[A-Za-z0-9._-]{2,}$/.test(parts[1]);
+  return isHandle||isChannel||isCustom?url.origin+url.pathname:'';
+ }catch(_){return '';}
+}
 function updateVideoLinkState(){
  const value=$('#gtvVideoUrl').value.trim(),id=youtubeVideoId(value);
  $('#gtvPreviewVideo').disabled=!id;
@@ -258,8 +334,9 @@ function validateSubmitForm(){
  const title=$('#gtvVideoTitle').value.trim(),description=$('#gtvVideoDescription').value.trim();
  const words=description?description.split(/\s+/).length:0;
  const categories=document.querySelectorAll('input[name="videoCategory"]:checked').length;
- const valid=youtubeVideoId($('#gtvVideoUrl').value);
- const ok=Boolean(activeSubmitCode&&title.length>=3&&categories>=1&&categories<=3&&description.length>0&&words<=50&&valid&&previewConfirmed&&termsAccepted);
+ const type=document.querySelector('input[name="videoType"]:checked')?.value||'';
+ const valid=youtubeVideoId($('#gtvVideoUrl').value),channel=validYouTubeChannelUrl($('#gtvChannelUrl').value);
+ const ok=Boolean(activeSubmitCode&&title.length>=3&&(type==='video'||type==='short')&&categories>=1&&categories<=3&&description.length>0&&words<=50&&valid&&channel&&previewConfirmed&&termsAccepted);
  $('#gtvPublishVideo').disabled=!ok;
  return ok;
 }
@@ -268,13 +345,17 @@ function publishVideo(event){
  const title=$('#gtvVideoTitle').value.trim(),description=$('#gtvVideoDescription').value.trim();
  const words=description?description.split(/\s+/).length:0;
  const categories=Array.from(document.querySelectorAll('input[name="videoCategory"]:checked')).map(box=>box.value);
+ const contentType=document.querySelector('input[name="videoType"]:checked')?.value||'';
+ const channelUrl=validYouTubeChannelUrl($('#gtvChannelUrl').value.trim());
  const videoId=youtubeVideoId($('#gtvVideoUrl').value.trim());
  let error='';
  if(!activeSubmitCode)error='Your creator account is not connected. Open your G-Code first.';
  else if(title.length<3)error='Enter a video title with at least 3 characters.';
+ else if(contentType!=='video'&&contentType!=='short')error='Choose whether this is a Video or a Short.';
  else if(!categories.length||categories.length>3)error='Choose between one and three video categories.';
  else if(!description||words>50)error='Enter a description of 1 to 50 words. Current count: '+words+'.';
  else if(!videoId)error='Enter a valid YouTube video link.';
+ else if(!channelUrl)error='Enter a valid YouTube channel link, such as youtube.com/@YourChannel.';
  else if(!previewConfirmed||!termsAccepted)error='Preview the video and accept the submission terms before publishing.';
  if(error){$('#gtvSubmitError').textContent=error;$('#gtvSubmitError').hidden=false;return;}
  const profiles=readProfiles(),profile=profiles[activeSubmitCode];
@@ -283,9 +364,10 @@ function publishVideo(event){
  if(!window.crypto||!window.crypto.getRandomValues){$('#gtvSubmitError').textContent='Secure video submission IDs need HTTPS.';$('#gtvSubmitError').hidden=false;return;}
  window.crypto.getRandomValues(randomBytes);
  const randomPart=Array.from(randomBytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+ profile.youtubeChannelUrl=channelUrl;
  const video={
   id:'GTVV-'+Date.now().toString(36).toUpperCase()+'-'+randomPart,
-  gCode:activeSubmitCode,title,categories,description,
+  gCode:activeSubmitCode,title,contentType,categories,description,channelUrl,
   youtubeUrl:'https://www.youtube.com/watch?v='+videoId,youtubeVideoId:videoId,
   thumbnailUrl:'https://img.youtube.com/vi/'+videoId+'/hqdefault.jpg',
   createdAt:new Date().toISOString(),status:'pending',
@@ -342,6 +424,9 @@ $('#gtvAcceptTermsButton').addEventListener('click',acceptTerms);
 $('#gtvVideoUrl').addEventListener('input',updateVideoLinkState);
 $('#gtvVideoDescription').addEventListener('input',updateDescriptionCount);
 document.querySelectorAll('input[name="videoCategory"]').forEach(box=>box.addEventListener('change',updateCategoryCount));
+document.querySelectorAll('input[name="videoType"]').forEach(box=>box.addEventListener('change',validateSubmitForm));
+$('#gtvChannelUrl').addEventListener('input',validateSubmitForm);
+$('#gtvDeleteAccount').addEventListener('click',deleteCreatorAccount);
 $('#gtvSubmitForm').addEventListener('input',validateSubmitForm);
 $('#gtvSubmitForm').addEventListener('change',validateSubmitForm);
 $('#gtvSubmitForm').addEventListener('submit',publishVideo);
