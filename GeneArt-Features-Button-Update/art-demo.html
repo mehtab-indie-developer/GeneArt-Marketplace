@@ -67,7 +67,13 @@ header{position:sticky;top:0;z-index:5;background:#070d0be8;backdrop-filter:blur
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 
-</style></head>
+
+.stage:fullscreen{width:100vw;height:100vh;min-height:100vh;max-height:none;border:0;border-radius:0;background:#000}
+.stage:fullscreen img,.stage:fullscreen #hdriHost{width:100%;height:100%;max-height:none;min-height:0;object-fit:contain}
+.stage:fullscreen #hdriHost{position:absolute;inset:0}
+@media(max-height:620px) and (min-width:621px){.stage{min-height:340px;height:62vh}}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+</head>
 <body>
 <header><div class="shell head"><a class="brand" href="./index.html">GENE<span>ART</span><small>ART LIBRARY / DEMO</small></a><a class="back" href="./index.html#explore">← MAIN MARKETPLACE</a></div></header>
 <main class="shell">
@@ -78,7 +84,7 @@ header{position:sticky;top:0;z-index:5;background:#070d0be8;backdrop-filter:blur
 <div class="meta"><span id="count">3 demo artworks</span><span id="label">IMAGES / ALL SUBJECTS</span></div><div class="grid" id="grid"></div><div class="empty" id="empty">No matching artwork. Try another search.</div>
 <div class="note"><strong>Demo catalogue:</strong> sample artworks are created for this page. PNG, JPG and WebP files are generated in your browser when downloaded. The HDR section is an HDR-style 360° panorama preview, not a true 32-bit .hdr radiance file; a final publication license is not assigned.</div>
 </section></main><footer><div class="shell">GENEART ART LIBRARY · SEARCH · PAINTING SLIDESHOW · 360° VIEWER · PNG / JPG / WEBP</div></footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="panel"><div class="mh"><strong id="kicker">GENEART / ART PREVIEW</strong><button id="close" aria-label="Close">×</button></div><div class="view"><div class="visual-column"><div class="stage"><img id="preview" alt="Artwork preview"><div id="hdriHost" hidden></div><span class="panohint" id="panohint" hidden>DRAG TO LOOK AROUND · SCROLL TO ZOOM</span></div><div class="visual-tools"><button id="fullScreen" type="button">⛶ VIEW FULL SCREEN</button><button id="prev" type="button">← PREVIOUS</button><button id="next" type="button">NEXT →</button></div></div><aside class="info"><div class="eyebrow" id="type">IMAGES</div><h2 id="title">Title</h2><p id="desc"></p><div class="facts"><span id="resolution"></span><span>PNG · JPG · WEBP</span><span id="style"></span><span>DEMO SAMPLE</span></div><div class="dlhead">DOWNLOAD FORMAT</div><div class="downloads"><button data-dl="png">↓ PNG</button><button data-dl="jpg">↓ JPG</button><button data-dl="webp">↓ WEBP</button></div><div class="hint">Converted from the preview in your browser. These are sample files, not original camera captures.</div></aside></div><div class="slides" id="slides" hidden><button id="slidePrev">←</button><button id="play">▶ PLAY SLIDESHOW</button><span id="slideCount">01 / 03</span><button id="slideNext">→</button></div></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="panel"><div class="mh"><strong id="kicker">GENEART / ART PREVIEW</strong><button id="close" aria-label="Close">×</button></div><div class="view"><div class="visual-column"><div class="stage"><img id="preview" alt="Artwork preview"><div id="hdriHost" hidden></div><span class="panohint" id="panohint" hidden>DRAG TO LOOK AROUND · SCROLL TO ZOOM</span></div><div class="visual-tools"><button id="fullScreen" type="button">⛶ VIEW FULL SCREEN</button><button id="prev" type="button">← PREVIOUS</button><button id="next" type="button">NEXT →</button></div></div><aside class="info"><div class="eyebrow" id="type">IMAGES</div><h2 id="title">Title</h2><p id="desc"></p><div class="facts"><span id="resolution"></span><span id="viewerFormats">PNG · JPG · WEBP</span><span id="style"></span><span>DEMO SAMPLE</span></div><div class="dlhead">DOWNLOAD FORMAT</div><div class="downloads"><button data-dl="png">↓ PNG</button><button data-dl="jpg">↓ JPG</button><button data-dl="webp">↓ WEBP</button></div><div class="hint" id="viewerHint">Converted from the preview in your browser. These are sample files, not original camera captures.</div></aside></div><div class="slides" id="slides" hidden><button id="slidePrev">←</button><button id="play">▶ PLAY SLIDESHOW</button><span id="slideCount">01 / 03</span><button id="slideNext">→</button></div></div></div>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -106,7 +112,7 @@ function stopSlide(){if(timer)clearInterval(timer);timer=null;$('#play').textCon
 let threeModulePromise=null,threeSession=0;
 function loadThreeModule(){
  if(window.THREE)return Promise.resolve(window.THREE);
- if(!threeModulePromise)threeModulePromise=import('https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js').then(module=>{window.THREE=module;return module}).catch(error=>{threeModulePromise=null;throw error});
+ if(!threeModulePromise)threeModulePromise=import('three').then(module=>{window.THREE=module;return module}).catch(error=>{threeModulePromise=null;throw error});
  return threeModulePromise;
 }
 function dispose3D(){
@@ -125,7 +131,7 @@ async function show3D(asset){
  dispose3D();
  const session=threeSession,host=$('#hdriHost');
  host.innerHTML='';
- host.setAttribute('aria-label','Interactive 360 degree panorama viewer. Drag to rotate and scroll to zoom.');
+ host.setAttribute('aria-label','Interactive 360 degree 3D panorama. Drag to rotate and scroll to zoom.');
  let T;
  try{T=await loadThreeModule()}catch(error){if(session===threeSession)host.innerHTML='<div style="padding:28px;color:#d5e9db;font-size:12px;line-height:1.7">The 3D rendering library could not be loaded. Check the internet connection and reopen this panorama.</div>';return}
  if(session!==threeSession||host.hidden)return;
@@ -133,17 +139,28 @@ async function show3D(asset){
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(76,1,.1,1200);
   camera.position.set(0,0,.1);
-  const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+  const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
   renderer.outputColorSpace=T.SRGBColorSpace;
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.0;
   renderer.domElement.setAttribute('aria-label','360 degree 3D panorama. Drag to look around.');
   host.appendChild(renderer.domElement);
-  const geometry=new T.SphereGeometry(500,96,64);
-  geometry.scale(-1,1,1);
-  const material=new T.MeshBasicMaterial({color:0xffffff});
-  const texture=new T.TextureLoader().load(asset.url,loaded=>{loaded.colorSpace=T.SRGBColorSpace;loaded.needsUpdate=true});
-  material.map=texture;material.needsUpdate=true;
-  scene.add(new T.Mesh(geometry,material));
+  let texture=null,geometry=null,material=null;
+  if(asset.hdrUrl){
+   const {RGBELoader}=await import('three/addons/loaders/RGBELoader.js');
+   if(session!==threeSession)return;
+   texture=await new RGBELoader().loadAsync(asset.hdrUrl);
+   if(session!==threeSession){texture.dispose();return}
+   texture.mapping=T.EquirectangularReflectionMapping;
+   scene.background=texture;
+  }else{
+   geometry=new T.SphereGeometry(500,96,64);
+   geometry.scale(-1,1,1);
+   texture=new T.TextureLoader().load(asset.url,loaded=>{loaded.colorSpace=T.SRGBColorSpace;loaded.needsUpdate=true});
+   material=new T.MeshBasicMaterial({map:texture});
+   scene.add(new T.Mesh(geometry,material));
+  }
   let longitude=0,latitude=0,isDragging=false,lastX=0,lastY=0;
   const resize=()=>{
    if(!three||three.session!==session)return;
@@ -181,10 +198,10 @@ async function show3D(asset){
   if(session===threeSession)host.innerHTML='<div style="padding:28px;color:#d5e9db;font-size:12px;line-height:1.7">This browser could not start the 3D viewer. Please check that WebGL is enabled.</div>';
  }
 }
-function updateModal(){let a=current(),hdr=a.cat==='HDR Images',paint=a.cat==='Paintings';$('#kicker').textContent='GENEART / '+a.cat.toUpperCase();$('#type').textContent=a.cat.toUpperCase();$('#title').textContent=a.title;$('#desc').textContent=a.desc;$('#resolution').textContent=a.res;$('#style').textContent=a.style;$('#preview').hidden=hdr;$('#hdriHost').hidden=!hdr;$('#panohint').hidden=!hdr;$('#slides').hidden=!paint;if(hdr)show3D(a);else{dispose3D();$('#preview').src=a.url}if(paint){let l=listForCat(),i=l.findIndex(x=>x.id===a.id);$('#slideCount').textContent=String(i+1).padStart(2,'0')+' / '+l.length}}
+function updateModal(){let a=current(),hdr=a.cat==='HDR Images',paint=a.cat==='Paintings';$('#kicker').textContent='GENEART / '+a.cat.toUpperCase();$('#type').textContent=hdr?(a.hdrUrl?'32-BIT HDR ENVIRONMENT':'360° HDR-STYLE PANORAMA'):a.cat.toUpperCase();$('#title').textContent=a.title;$('#desc').textContent=a.desc;$('#resolution').textContent=a.res;$('#style').textContent=a.style;$('#viewerFormats').textContent=hdr?(a.hdrUrl?'HDR source · PNG · JPG · WEBP':'PANORAMA · PNG · JPG · WEBP'):'PNG · JPG · WEBP';$('#viewerHint').textContent=hdr?(a.hdrUrl?'True HDR environment loaded in the 3D viewer. Format buttons export the current 3D view.':'360° panorama demo mapped to an interactive 3D sphere. This sample is not a 32-bit .hdr file.'):'Image export is generated from the full-size preview in your browser.';$('#preview').hidden=hdr;$('#hdriHost').hidden=!hdr;$('#panohint').hidden=!hdr;$('#slides').hidden=!paint;if(hdr)show3D(a);else{dispose3D();$('#preview').src=a.url}if(paint){let l=listForCat(),i=l.findIndex(x=>x.id===a.id);$('#slideCount').textContent=String(i+1).padStart(2,'0')+' / '+l.length}}
 function openModal(id){stopSlide();currentId=id;$('#modal').classList.add('open');document.body.style.overflow='hidden';updateModal()}
 function closeModal(){stopSlide();dispose3D();$('#modal').classList.remove('open');document.body.style.overflow=''}
 function step(d){let l=listForCat(),i=l.findIndex(x=>x.id===currentId);currentId=l[(i+d+l.length)%l.length].id;updateModal()}
-async function download(fmt){let a=current(),mime={png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[fmt],img=new Image();try{img.src=a.url;await img.decode();let c=document.createElement('canvas');c.width=a.cat==='HDR Images'?2048:1800;c.height=a.cat==='HDR Images'?1024:900;let x=c.getContext('2d');if(fmt==='jpg'){x.fillStyle='#101810';x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0,c.width,c.height);let blob=await new Promise(r=>c.toBlob(r,mime,.94));if(!blob)throw Error('This browser cannot export that format.');let u=URL.createObjectURL(blob),link=document.createElement('a');link.href=u;link.download=a.id+'.'+(fmt==='jpg'?'jpg':fmt);link.click();setTimeout(()=>URL.revokeObjectURL(u),20000)}catch(e){alert(e.message||'Download failed.')}}
+async function download(fmt){let a=current(),mime={png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[fmt],blob=null;try{if(a.cat==='HDR Images'&&a.hdrUrl){if(!three)throw Error('Open the 3D HDR preview first.');blob=await new Promise(resolve=>three.renderer.domElement.toBlob(resolve,mime,.94))}else{let img=new Image();img.src=a.url;await img.decode();let c=document.createElement('canvas');c.width=a.cat==='HDR Images'?2048:1800;c.height=a.cat==='HDR Images'?1024:900;let x=c.getContext('2d');if(fmt==='jpg'){x.fillStyle='#101810';x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0,c.width,c.height);blob=await new Promise(resolve=>c.toBlob(resolve,mime,.94))}if(!blob)throw Error('This browser could not export that format.');let u=URL.createObjectURL(blob),link=document.createElement('a');link.href=u;link.download=a.id+'.'+(fmt==='jpg'?'jpg':fmt);document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)}catch(e){alert(e.message||'Download failed.')}}
 document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>setCategory(b.dataset.cat));document.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{tag=b.dataset.tag;render()});$('#search').oninput=render;$('#sort').onchange=render;$('#clear').onclick=()=>{$('#search').value='';tag='all';render()};$('#grid').onclick=e=>{let c=e.target.closest('[data-id]');if(c)openModal(c.dataset.id)};$('#close').onclick=closeModal;$('#fullScreen').onclick=()=>{const stage=$('.stage');if(document.fullscreenElement){document.exitFullscreen?.()}else{stage?.requestFullscreen?.().catch(()=>{})}};$('#modal').onclick=e=>{if(e.target===$('#modal'))closeModal()};$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#slidePrev').onclick=()=>step(-1);$('#slideNext').onclick=()=>step(1);$('#play').onclick=()=>{if(timer){stopSlide();return}$('#play').textContent='Ⅱ PAUSE SLIDESHOW';timer=setInterval(()=>step(1),3000)};document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>download(b.dataset.dl));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if($('#modal').classList.contains('open')&&e.key==='ArrowRight')step(1);if($('#modal').classList.contains('open')&&e.key==='ArrowLeft')step(-1)});$('#nImages').textContent=items.filter(a=>a.cat==='Images').length;$('#nPaintings').textContent=items.filter(a=>a.cat==='Paintings').length;$('#nHDR').textContent=items.filter(a=>a.cat==='HDR Images').length;render();
 </script></body></html>
