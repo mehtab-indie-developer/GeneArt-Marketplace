@@ -13,3 +13,49 @@
 @media(max-width:800px){.gtv-topbar{grid-template-columns:175px minmax(80px,1fr) 145px;gap:10px;padding:0 12px}.gtv-brand-copy small{display:none}.gtv-layout{grid-template-columns:76px minmax(0,1fr)}.gtv-sidebar{padding:12px 8px}.gtv-nav-item{justify-content:center;gap:0;padding:0}.gtv-nav-label,.gtv-side-caption,.gtv-side-divider{display:none}.gtv-nav-icon{font-size:20px}.gtv-layout.is-collapsed{grid-template-columns:0 minmax(0,1fr)}.gtv-layout.is-collapsed .gtv-sidebar{display:none}}
 @media(max-width:540px){.gtv-topbar{height:58px;grid-template-columns:minmax(112px,auto) minmax(0,1fr) 40px;gap:8px;padding:0 9px}.gtv-top-left{gap:6px}.gtv-menu-toggle{width:32px;height:34px}.gtv-brand img{width:30px;height:30px}.gtv-brand-copy strong{font-size:16px}.gtv-search-wrap{height:34px}.gtv-search-wrap input{padding:0 10px;font-size:11px}.gtv-search-button{width:37px;font-size:13px}.gtv-top-actions{gap:0}.gtv-submit-top{width:37px;height:37px;min-height:37px;padding:0;border-radius:50%;font-size:0}.gtv-submit-top:before{content:"+";font-size:22px;line-height:1}.gtv-top-avatar{display:none}.gtv-layout{min-height:calc(100vh - 58px);grid-template-columns:64px minmax(0,1fr)}.gtv-sidebar{top:58px;height:calc(100vh - 58px);padding:10px 5px}.gtv-main{padding:18px 12px}.gtv-empty-state{min-height:calc(100vh - 150px)}.gtv-empty-state h1{font-size:19px}.gtv-empty-state p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+
+/* GTV creator registration */
+.gtv-top-avatar{padding:0;cursor:pointer}
+.gtv-create-account-link{color:#79581f!important;background:#fbf7ee!important;font-weight:850!important}
+.gtv-modal[hidden],[hidden]{display:none!important}
+.gtv-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
+.gtv-modal-backdrop{position:absolute;inset:0;background:rgba(26,23,18,.56);backdrop-filter:blur(3px)}
+.gtv-modal-panel{position:relative;z-index:1;width:min(620px,100%);max-height:92vh;overflow:auto;padding:30px 32px 25px;border:1px solid #eadfc9;border-radius:19px;background:#fff;box-shadow:0 25px 90px #17120d40}
+.gtv-modal-close{position:absolute;top:12px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:#f5f1e9;color:#5b5140;font-size:23px;cursor:pointer}
+.gtv-modal-kicker{margin-bottom:8px;color:#9a742e;font-size:9px;font-weight:950;letter-spacing:.18em}
+.gtv-modal-panel h2{margin:0;color:#28251f;font-size:23px;letter-spacing:-.04em}
+.gtv-modal-intro{margin:9px 0 20px;color:#777168;font-size:12px;line-height:1.6}
+.gtv-field{display:grid;gap:7px;margin:0 0 14px;color:#38342d;font-size:11px;font-weight:800}
+.gtv-field b{color:#ac7626}
+.gtv-field input,.gtv-field textarea,.gtv-social-link-row input{width:100%;min-width:0;padding:11px 12px;border:1px solid #e2ddd3;border-radius:9px;background:#fff;color:#292720;font:inherit;font-size:12px;outline:none}
+.gtv-field textarea{resize:vertical;line-height:1.5}
+.gtv-field input:focus,.gtv-field textarea:focus,.gtv-social-link-row input:focus{border-color:#b58a3e;box-shadow:0 0 0 3px #b58a3e18}
+.gtv-social-fieldset{margin:4px 0 16px;padding:13px;border:1px solid #e9e3d8;border-radius:12px}
+.gtv-social-fieldset legend{padding:0 6px;color:#38342d;font-size:12px;font-weight:900}
+.gtv-social-fieldset legend small{margin-left:6px;color:#9a742e;font-size:10px}
+.gtv-social-help{margin:0 0 11px;color:#7d786e;font-size:10px;line-height:1.5}
+.gtv-social-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.gtv-social-options label{display:flex;align-items:center;gap:6px;min-height:35px;padding:6px;border:1px solid #e9e4da;border-radius:8px;background:#fbfaf7;color:#514c42;font-size:9px;font-weight:750;cursor:pointer}
+.gtv-social-options label:has(input:checked){border-color:#c5a467;background:#f8f1e3;color:#79581f}
+.gtv-social-options input{width:13px;height:13px;margin:0;accent-color:#a77c30}
+.gtv-social-options b{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#eee8dc;color:#715626;font-size:12px}
+.gtv-social-links{display:grid;gap:8px;margin-top:12px}
+.gtv-social-link-row{display:grid;grid-template-columns:95px minmax(0,1fr);align-items:center;gap:9px}
+.gtv-social-link-row span{color:#6b6253;font-size:10px;font-weight:850}
+.gtv-social-count{margin-top:9px;color:#968b78;text-align:right;font-size:9px;font-weight:800}
+.gtv-consent{display:flex;align-items:flex-start;gap:9px;margin:13px 0;color:#716b61;font-size:10px;line-height:1.5}
+.gtv-consent input{margin-top:1px;accent-color:#a77c30}
+.gtv-form-error{margin:0 0 10px;color:#b33b2b;font-size:11px;font-weight:750}
+.gtv-primary-action{display:block;width:100%;min-height:43px;margin-top:14px;padding:11px 18px;border:0;border-radius:10px;background:linear-gradient(135deg,#c5a15d,#98702d);color:#fff;font-size:11px;font-weight:900;cursor:pointer}
+.gtv-code-warning{margin:13px 0 0;color:#8d8577;font-size:9px;line-height:1.55;text-align:center}
+.gtv-code-card{display:grid;grid-template-columns:1fr auto;gap:7px 10px;align-items:center;margin:20px 0 12px;padding:16px;border:1px dashed #c8ae7c;border-radius:12px;background:#fcf9f1}
+.gtv-code-card span{grid-column:1/-1;color:#8c7a59;font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.gtv-code-card strong{overflow-wrap:anywhere;color:#60491f;font-size:17px;letter-spacing:.07em}
+.gtv-code-card button{padding:8px 11px;border:1px solid #d9c9a8;border-radius:8px;background:#fff;color:#765a29;font-size:10px;font-weight:850;cursor:pointer}
+.gtv-profile-code{margin:8px 0 17px;color:#9a742e;font-size:10px;font-weight:850;letter-spacing:.08em}
+.gtv-profile-bio{margin:0 0 18px;color:#6d685f;font-size:12px;line-height:1.65;white-space:pre-wrap}
+.gtv-profile-socials{display:flex;gap:10px;align-items:center;margin:0 0 17px}
+.gtv-profile-socials a{display:grid;place-items:center;width:38px;height:38px;border:1px solid #e9dfcb;border-radius:12px;background:#fbf7ee;color:#79581f;font-size:17px;font-weight:900;text-decoration:none}
+.gtv-profile-email{margin:0;color:#8b857b;font-size:10px}
+@media(max-width:620px){.gtv-modal{padding:8px}.gtv-modal-panel{max-height:95vh;padding:25px 16px 18px;border-radius:15px}.gtv-modal-panel h2{font-size:20px}.gtv-social-options{grid-template-columns:repeat(2,minmax(0,1fr))}.gtv-code-card strong{font-size:14px}}
