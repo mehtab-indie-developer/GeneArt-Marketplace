@@ -4828,3 +4828,9 @@ html,body{
 @media(max-width:1180px){
   .editor{grid-template-rows:30px 44px 29px 27px minmax(0,1fr) 23px!important}
 }
+
+
+/* Keep alpha transparency visible over the checkerboard stage. */
+@media(min-width:1181px){
+  .canvas-wrap,#artboard{background:transparent!important}
+}
