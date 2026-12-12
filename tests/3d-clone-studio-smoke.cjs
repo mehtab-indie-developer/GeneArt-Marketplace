@@ -37,7 +37,7 @@ const OBJ = [
 
     // Every sidebar route and the project-card shortcut.
     for (const route of ['library','texture','exports','guide','project','studio']) {
-      await page.locator('.sidebar [data-page="' + route + '"]').click();
+      await page.locator('.sidebar > .nav[data-page="' + route + '"]').click();
       const visiblePage = route === 'studio'
         ? await page.locator('#studioHome').isVisible()
         : await page.locator('[data-extra-page="' + route + '"]').isVisible();
