@@ -5401,7 +5401,7 @@ async function geneArtInitArtPanorama(asset,host,runtime) {
     const down=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;host.classList.add('is-dragging');host.setPointerCapture?.(e.pointerId);};
     const move=e=>{if(!dragging)return;longitude+=(e.clientX-lastX)*.42;latitude=Math.max(-82,Math.min(82,latitude+(e.clientY-lastY)*.42));lastX=e.clientX;lastY=e.clientY;};
     const up=()=>{dragging=false;host.classList.remove('is-dragging');};
-    const wheel=e=>{e.preventDefault();camera.position.z=Math.max(2.05,Math.min(5.6,camera.position.z+e.deltaY*.0022));};
+    const wheel=e=>{e.preventDefault();if(runtime.panoramaViewMode==='inside'){camera.fov=Math.max(48,Math.min(112,camera.fov+e.deltaY*.035));camera.updateProjectionMatrix();}else{camera.position.z=Math.max(2.05,Math.min(5.6,camera.position.z+e.deltaY*.0022));}};
     host.addEventListener('pointerdown',down);host.addEventListener('pointermove',move);host.addEventListener('pointerup',up);host.addEventListener('pointercancel',up);host.addEventListener('lostpointercapture',up);host.addEventListener('wheel',wheel,{passive:false});
     runtime.cleanupControls=()=>{host.removeEventListener('pointerdown',down);host.removeEventListener('pointermove',move);host.removeEventListener('pointerup',up);host.removeEventListener('pointercancel',up);host.removeEventListener('lostpointercapture',up);host.removeEventListener('wheel',wheel);};
     runtime.resizeHandler=resize;window.addEventListener('resize',resize,{passive:true});
@@ -5508,7 +5508,7 @@ function showGeneArtArtAsset(asset) {
     }
     const stage=root.querySelector('[data-art-stage]');
     if(stage)stage.classList.toggle('is-painting-frame',current.artViewerMode==='slideshow');
-    stageLabel.textContent=hdr?'360° PANORAMA / 3D SPHERE':current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
+    stageLabel.textContent=hdr?(runtime.panoramaViewMode==='inside'?'360° ENVIRONMENT / INSIDE SPHERE':'360° ENVIRONMENT / OUTSIDE SPHERE'):current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
     root.querySelectorAll('[data-art-select]').forEach((button,index)=>{
       const active=index===runtime.index;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));
     });
