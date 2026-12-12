@@ -354,10 +354,8 @@ const GLTF_BIN = (() => {
     // Prompt for the missing scene.bin, then retry the same glTF automatically.
     assert.equal(await page.locator('#modelFile').getAttribute('multiple'), '', 'Model picker does not allow multiple companion files');
     assert.equal(await page.locator('#modelFolder').getAttribute('webkitdirectory'), '', 'Folder import picker is missing');
-    const linkedChooserPromise = page.waitForEvent('filechooser');
     await page.locator('#selectGltfCompanions').click();
-    const linkedChooser = await linkedChooserPromise;
-    await linkedChooser.setFiles({ name: 'scene.bin', mimeType: 'application/octet-stream', buffer: GLTF_BIN });
+    await page.locator('#gltfCompanionPicker').setInputFiles({ name: 'scene.bin', mimeType: 'application/octet-stream', buffer: GLTF_BIN });
     await page.waitForFunction(() => document.querySelector('#refInfo')?.textContent.includes('linked-scene.gltf') && window.__GENEART_STUDIO_TEST__?.topology?.vertices === 3, null, { timeout: 15000 });
     assert.equal(await page.locator('#gltfCompanionPrompt').isHidden(), true, 'Successful glTF import did not dismiss the missing-file prompt');
     const linkedTopology = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.topology);
