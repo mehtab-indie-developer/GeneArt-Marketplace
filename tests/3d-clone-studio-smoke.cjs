@@ -57,14 +57,26 @@ const GLTF_BIN = (() => {
     await page.locator('#cloneView canvas').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#studioHome').isVisible(), true, 'Studio did not open by default');
     assert.equal(await page.locator('.rightbar').isVisible(), true, 'Live inspector is hidden on initial Studio view');
+    assert.equal(await page.locator('.studio-nav').isVisible(), true, 'Top workspace navigation is missing');
+    assert.equal(await page.locator('aside[class="sidebar"]').count(), 0, 'Old left sidebar should not be present');
     assert.equal(await page.locator('#generateBtn').isDisabled(), true, 'Exact clone should stay disabled until a reference is imported');
     assert.equal(await page.locator('#variationBtn').isDisabled(), true, 'Variation should stay disabled until a reference is imported');
     assert.equal(await page.locator('#baseColor').isDisabled(), true, 'Material editing should stay disabled until a clone exists');
     const desktopLayout = await page.evaluate(() => ({ inspector: getComputedStyle(document.querySelector('.rightbar')).position, viewportHeight: document.querySelector('#refView').getBoundingClientRect().height, inspectorLeft: document.querySelector('.rightbar').getBoundingClientRect().left, inspectorRight: document.querySelector('.rightbar').getBoundingClientRect().right, cloneRight: document.querySelector('#cloneView').getBoundingClientRect().right, windowWidth: window.innerWidth }));
-    assert.equal(desktopLayout.inspector, 'fixed', 'Desktop inspector is not pinned beside the 3D viewport');
-    assert(desktopLayout.viewportHeight <= 370, '3D viewport is too tall to keep controls visible with it');
+    assert.equal(desktopLayout.inspector, 'sticky', 'Desktop inspector is not pinned beside the 3D viewport');
+    assert(desktopLayout.viewportHeight >= 450, '3D viewport did not grow to the requested size');
     assert(desktopLayout.inspectorLeft >= desktopLayout.cloneRight - 40 && desktopLayout.inspectorRight > desktopLayout.windowWidth - 4, 'Inspector is not alongside the 3D viewport: ' + JSON.stringify(desktopLayout));
     assert.equal(await page.locator('.bottomgrid .panel').count(), 1, 'Duplicate material sliders still appear below the viewer');
+
+    await page.locator('#lightPreset').selectOption('dramatic');
+    await page.locator('#lightIntensity').evaluate(el => { el.value = '140'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    let lighting = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.lighting);
+    assert.equal(lighting.preset, 'dramatic', 'Lighting preset did not change');
+    assert.equal(lighting.intensity, 140, 'Lighting intensity control did not change');
+    assert(lighting.exposure > 1.05, 'Lighting intensity did not change viewport exposure');
+    await page.locator('#resetLighting').click();
+    lighting = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.lighting);
+    assert.equal(lighting.preset, 'studio', 'Reset lighting did not restore the studio preset');
 
     // Header theme and help actions.
     const originalTheme = await page.locator('html').getAttribute('data-theme');
@@ -74,21 +86,20 @@ const GLTF_BIN = (() => {
     await page.locator('#helpBtn').click();
     assert.equal(await page.locator('[data-extra-page="guide"]').isVisible(), true, 'Help button did not open the visual guide');
 
-    // Every sidebar route and the project-card shortcut.
+    // Every workspace route in the new top navigation.
     for (const route of ['library','texture','exports','guide','project','studio']) {
-      await page.locator('.sidebar > .nav[data-page="' + route + '"]').click();
+      await page.locator('.studio-nav .nav[data-page="' + route + '"]').click();
       const visiblePage = route === 'studio'
         ? await page.locator('#studioHome').isVisible()
         : await page.locator('[data-extra-page="' + route + '"]').isVisible();
       assert.equal(visiblePage, true, 'Sidebar navigation failed: ' + route);
     }
-    await page.locator('.side-card [data-page="guide"]').click();
-    assert.equal(await page.locator('[data-extra-page="guide"]').isVisible(), true, 'How it works button did not open the guide');
+    assert.equal(await page.locator('.studio-nav .nav[data-page="guide"]').isVisible(), true, 'Top navigation does not contain the Visual Guide route');
     await page.locator('[data-extra-page="guide"] [data-page="studio"]').click();
     assert.equal(await page.locator('#studioHome').isVisible(), true, 'Guide page Open studio button did not navigate back');
 
     // Save a project name.
-    await page.locator('.sidebar [data-page="project"]').click();
+    await page.locator('.studio-nav [data-page="project"]').click();
     await page.locator('#projectName').fill('Browser Smoke Project');
     await page.locator('#saveProjectBtn').click();
     assert.equal(await page.locator('#projectNavName').innerText(), 'Browser Smoke Project', 'Project name was not saved');
@@ -111,6 +122,7 @@ const GLTF_BIN = (() => {
     await chooser.setFiles({ name: 'geneart-smoke-cube.obj', mimeType: 'text/plain', buffer: Buffer.from(OBJ) });
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasReference === true, null, { timeout: 15000 });
     assert((await page.locator('#refInfo').innerText()).includes('geneart-smoke-cube.obj'), 'Reference import did not update the UI');
+    assert((await page.locator('#importStatus').innerText()).includes('vertex records'), 'Model import did not report completed mesh analysis');
     assert.equal(await page.locator('#generateBtn').isEnabled(), true, 'Exact clone did not unlock after a reference was imported');
     assert.equal(await page.locator('#variationBtn').isEnabled(), true, 'Variation did not unlock after a reference was imported');
     await page.locator('#analyzeBtn').click();
@@ -132,25 +144,30 @@ const GLTF_BIN = (() => {
     assert(csv.trim().split(/\r?\n/).length >= 9, 'Vertex map CSV did not include the source vertex coordinates');
 
     // Model library content and import shortcut.
-    await page.locator('.sidebar [data-page="library"]').click();
+    await page.locator('.studio-nav [data-page="library"]').click();
     assert((await page.locator('#librarySource').innerText()).includes('geneart-smoke-cube.obj'), 'Library did not list the imported file');
     assert.equal(await page.locator('#librarySourceState').innerText(), 'Reference ready', 'Library reference state is wrong');
     await page.locator('#libraryImportBtn').waitFor({ state: 'visible' });
 
     // Generate and verify the second viewport is populated.
-    await page.locator('.sidebar [data-page="studio"]').click();
+    await page.locator('.studio-nav [data-page="studio"]').click();
     await page.locator('#generateBtn').click();
     assert.equal(await page.locator('#scanHud').isVisible(), true, 'Reference scan HUD did not appear during exact cloning');
     assert.equal(await page.locator('#generateBtn').isDisabled(), true, 'Exact-clone action was not locked during scanning');
     await page.waitForTimeout(220);
-    const scanDuring = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress }));
+    const scanDuring = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress, beamVisible: window.__GENEART_STUDIO_TEST__.scanBeamVisible, overlayCount: window.__GENEART_STUDIO_TEST__.scanOverlayCount, hudVisible: window.__GENEART_STUDIO_TEST__.scanHudVisible }));
+    await page.screenshot({ path: 'test-results/3d-clone-studio-scan.png' });
+    assert.equal(scanDuring.beamVisible, true, 'A visible 3D scan beam was not created');
+    assert(scanDuring.overlayCount > 0, 'Reference surface wireframe did not activate during scanning');
+    assert.equal(scanDuring.hudVisible, true, 'Scan progress HUD was not visible');
     assert.equal(scanDuring.active, true, 'Reference scan animation did not enter its active state');
     assert(scanDuring.progress > 0 && scanDuring.progress < 1, 'Reference scan progress did not animate while cloning');
     await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.hasClone === true, null, { timeout: 15000 });
-    const scanComplete = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress, shaderCompiles: window.__GENEART_STUDIO_TEST__.scanShaderCompileCount, hudVisible: window.__GENEART_STUDIO_TEST__.scanHudVisible }));
+    const scanComplete = await page.evaluate(() => ({ active: window.__GENEART_STUDIO_TEST__.scanActive, progress: window.__GENEART_STUDIO_TEST__.scanProgress, beamVisible: window.__GENEART_STUDIO_TEST__.scanBeamVisible, overlayCount: window.__GENEART_STUDIO_TEST__.scanOverlayCount, hudVisible: window.__GENEART_STUDIO_TEST__.scanHudVisible }));
     assert.equal(scanComplete.active, false, 'Scan state remained active after cloning');
     assert.equal(scanComplete.progress, 1, 'Reference scan did not finish at 100 percent');
-    assert(scanComplete.shaderCompiles > 0, 'Reference model did not compile the scanning surface shader');
+    assert.equal(scanComplete.beamVisible, false, 'Scan beam remained after scanning');
+    assert.equal(scanComplete.overlayCount, 0, 'Temporary scan wireframe was not cleaned up');
     assert.equal(scanComplete.hudVisible, false, 'Scan HUD did not clear after clone completion');
     assert.equal(await page.locator('#generateBtn').isDisabled(), false, 'Exact-clone action did not unlock after scanning');
     assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.cloneMode), 'exact', 'Primary clone action did not create exact-copy mode');
@@ -200,7 +217,7 @@ const GLTF_BIN = (() => {
     assert(Math.abs(material.metalness - 0.47) < 0.001, 'Metalness slider did not update material');
 
     // Texture-studio swatches and material apply button.
-    await page.locator('.sidebar [data-page="texture"]').click();
+    await page.locator('.studio-nav [data-page="texture"]').click();
     assert.equal(await page.locator('#refView').isVisible(), true, 'Texture Studio hid the reference viewport');
     assert.equal(await page.locator('#cloneView').isVisible(), true, 'Texture Studio hid the clone viewport');
     assert.equal(await page.locator('.rightbar [data-studio-color]').count(), 4, 'Quick material swatches are missing from the live inspector');
@@ -210,6 +227,16 @@ const GLTF_BIN = (() => {
       assert.equal(material.color, color.slice(1), 'Texture color swatch failed: ' + color);
     }
     await page.locator('#textureApplyBtn').click();
+    const testTexture = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/t9sAAAAASUVORK5CYII=', 'base64');
+    await page.locator('#textureImageFile').setInputFiles({ name: 'geneart-smoke-texture.png', mimeType: 'image/png', buffer: testTexture });
+    await page.waitForFunction(() => window.__GENEART_STUDIO_TEST__?.textureMapCount === 1, null, { timeout: 10000 });
+    material = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.material);
+    assert.equal(material.hasMap, true, 'Uploaded base-colour image was not applied to the selected clone material');
+    assert.equal(await page.locator('[data-texture-channel="map"]').count(), 1, 'Imported base-colour map is not listed in the map browser');
+    assert.equal(await page.locator('#texturePreviewImage').isVisible(), true, 'Selected texture bitmap is not visible in the preview');
+    await page.locator('#textureRepeat').evaluate(el => { el.value = '2.5'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+    const textureState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.texture);
+    assert.equal(textureState.repeat, 2.5, 'UV texture tiling did not update the imported image map');
     await page.locator('[data-extra-page="texture"] [data-page="studio"]').evaluate(button => button.click());
 
     // Shape sliders and apply action, including preserve-proportions toggle.
@@ -235,7 +262,7 @@ const GLTF_BIN = (() => {
     let download = await downloadPromise;
     assert.equal(download.suggestedFilename(), 'geneart-exact-clone.glb', 'Top export did not download exact-clone GLB');
 
-    await page.locator('.sidebar [data-page="exports"]').click();
+    await page.locator('.studio-nav [data-page="exports"]').click();
     await page.locator('#queueFormat').selectOption('obj');
     downloadPromise = page.waitForEvent('download');
     await page.locator('#queueExportBtn').click();
@@ -256,7 +283,7 @@ const GLTF_BIN = (() => {
     assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.exactMatch), false, 'Procedural variation unexpectedly remained an exact vertex-for-vertex copy');
 
     // Re-importing a reference must remove the previous clone cleanly.
-    await page.locator('.sidebar [data-page="library"]').click();
+    await page.locator('.studio-nav [data-page="library"]').click();
     const chooser2Promise = page.waitForEvent('filechooser');
     await page.locator('#libraryImportBtn').click();
     const chooser2 = await chooser2Promise;
@@ -286,11 +313,11 @@ const GLTF_BIN = (() => {
     assert.equal(linkedTopology.triangles, 1, 'glTF scene.bin triangle indices were not read');
 
     // Responsive check and screenshots for this CI run.
-    await page.locator('.sidebar [data-page="studio"]').click();
+    await page.locator('.studio-nav [data-page="studio"]').click();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#generateBtn').waitFor({ state: 'visible' });
-    assert.equal(await page.locator('.sidebar').isVisible(), true, 'Mobile workspace navigation is hidden');
-    assert.equal(await page.locator('.sidebar > .nav[data-page="library"]').isVisible(), true, 'Mobile library navigation is not visible');
+    assert.equal(await page.locator('.studio-nav').isVisible(), true, 'Mobile workspace navigation is hidden');
+    assert.equal(await page.locator('.studio-nav > .nav[data-page="library"]').isVisible(), true, 'Mobile library navigation is not visible');
     const mobileColumns = await page.locator('#viewGrid').evaluate(el => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
     assert.equal(mobileColumns, 1, 'Mobile compare view should stack the two 3D viewports');
     await page.screenshot({ path: 'test-results/3d-clone-studio-mobile.png', fullPage: true });
@@ -298,7 +325,7 @@ const GLTF_BIN = (() => {
     await page.screenshot({ path: 'test-results/3d-clone-studio-desktop.png', fullPage: true });
 
     assert.equal(pageErrors.length, 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('PASS: 3D Studio navigation, visible inspector, reference import, glTF + external scene.bin and missing-file handling, topology and vertex CSV, scanning exact clone, live material/shape controls, exports, variations, reset and mobile navigation.');
+    console.log('PASS: 3D Studio top navigation, larger viewports, compressed glTF loaders, reference import, visible scan-beam animation, topology, exact geometry clone, lighting presets, image texture preview/import/UV tiling, live material/shape controls, GLB/OBJ/STL exports and responsive layout.');
   } finally {
     await browser.close();
   }
