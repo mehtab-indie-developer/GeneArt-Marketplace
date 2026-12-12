@@ -3913,12 +3913,14 @@ function updateCanvasSizePreview(){
   updateCanvasPrintFields(Math.max(0,preview.width),Math.max(0,preview.height));
 }
 function setCanvasSizeMode(mode){
+  const leavingPercentage=canvasSizeMode==='percentage'&&mode!=='percentage';
   canvasSizeMode=['absolute','percentage','relative'].includes(mode)?mode:'absolute';
   $('[data-canvas-size-mode]').forEach(button=>{
     const active=button.dataset.canvasSizeMode===canvasSizeMode;
     button.classList.toggle('selected',active);button.setAttribute('aria-pressed',active?'true':'false');
   });
   const width=$('#canvasSizeWidth'),height=$('#canvasSizeHeight'),ratio=$('#canvasSizeKeepRatio');
+  if(leavingPercentage){ratio.checked=false;ratio.disabled=false;}
   $('#canvasSizePercentageRow').hidden=canvasSizeMode!=='percentage';
   width.readOnly=canvasSizeMode==='percentage';height.readOnly=canvasSizeMode==='percentage';
   $('#canvasPrintWidth').disabled=canvasSizeMode!=='absolute';$('#canvasPrintHeight').disabled=canvasSizeMode!=='absolute';
@@ -3968,7 +3970,7 @@ $('#canvasSizeHeight').addEventListener('input',function(){
 });
 $('#canvasSizeKeepRatio').addEventListener('change',updateCanvasSizePreview);
 $('#canvasResolutionUnit').addEventListener('change',function(){
-  canvasSizeResolutionPpi=getCanvasResolutionPpi();syncCanvasResolutionField();updateCanvasSizePreview();
+  syncCanvasResolutionField();updateCanvasSizePreview();
 });
 $('#canvasSizeResolution').addEventListener('input',function(){
   const candidate=getCanvasResolutionPpi();if(Number.isFinite(candidate)&&candidate>0)canvasSizeResolutionPpi=candidate;
