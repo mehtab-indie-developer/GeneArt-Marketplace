@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: geneart-vfx-browser-\${{ github.ref }}
+  group: geneart-vfx-browser-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
