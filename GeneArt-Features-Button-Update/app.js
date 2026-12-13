@@ -31,6 +31,101 @@ const FEATURE_ITEMS = [
   { id: '3d-clone-studio', name: '3D Clone Studio', detail: '3D Model Cloning & Texture Studio', image: 'assets/features/cards/3d-clone-studio.svg', number: '06' }
 ];
 
+function orbitHudSvg(width, height, body) {
+  const defs = '<defs>' +
+    '<linearGradient id="oh-panel" x2="0" y2="1"><stop stop-color="#1b3853"/><stop offset="1" stop-color="#091624"/></linearGradient>' +
+    '<linearGradient id="oh-cyan" x2="1"><stop stop-color="#a4f5ff"/><stop offset=".55" stop-color="#36c9e7"/><stop offset="1" stop-color="#4b7fe0"/></linearGradient>' +
+    '<linearGradient id="oh-violet" x2="1"><stop stop-color="#dfafff"/><stop offset="1" stop-color="#825de0"/></linearGradient>' +
+    '<linearGradient id="oh-gold" x2="1"><stop stop-color="#ffe8ac"/><stop offset="1" stop-color="#c58b42"/></linearGradient>' +
+    '<linearGradient id="oh-health" x2="1"><stop stop-color="#ff8ba4"/><stop offset="1" stop-color="#d44a68"/></linearGradient>' +
+    '<linearGradient id="oh-energy" x2="1"><stop stop-color="#a2f8d7"/><stop offset="1" stop-color="#20b9a3"/></linearGradient>' +
+    '<filter id="oh-glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+    '</defs>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '">' + defs + body + '</svg>';
+}
+function orbitHudPanel(x,y,w,h,r) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 16) + '" fill="url(#oh-panel)" stroke="#65d7eb" stroke-opacity=".62" stroke-width="2"/><path d="M' + (x+18) + ' ' + (y+2) + 'H' + (x+w-22) + '" stroke="#b6f7ff" stroke-opacity=".58" stroke-width="2"/>';
+}
+function orbitHudText(x,y,label,size,color,weight,spacing) {
+  return '<text x="' + x + '" y="' + y + '" fill="' + (color || '#e5faff') + '" font-family="Arial,sans-serif" font-size="' + (size || 16) + '" font-weight="' + (weight || 700) + '" letter-spacing="' + (spacing || 1) + '">' + label + '</text>';
+}
+function orbitHudBar(x,y,w,h,ratio,gradient) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + Math.round(h/2) + '" fill="#1b3449"/><rect x="' + x + '" y="' + y + '" width="' + Math.round(w*ratio) + '" height="' + h + '" rx="' + Math.round(h/2) + '" fill="url(#' + gradient + ')"/>';
+}
+function buildOrbitHudComponents() {
+  const items = [];
+  items.push({name:'01-hud-frame',width:1600,height:900,body:
+    '<rect x="18" y="18" width="1564" height="864" rx="24" fill="none" stroke="#72e5f2" stroke-width="3"/><path d="M18 165h230l38 38M1582 165h-230l-38 38M18 735h230l38-38M1582 735h-230l-38-38" fill="none" stroke="url(#oh-cyan)" stroke-width="4"/>' +
+    orbitHudPanel(48,42,460,112,16)+orbitHudText(80,88,'ORBIT / TACTICAL SYSTEM',20,'#a4f2fb',800,2)+orbitHudText(80,124,'MISSION 07 / SECTOR E-12',12,'#86aabd',700,2)+
+    orbitHudPanel(1090,42,460,112,16)+orbitHudText(1122,88,'SCORE 084,920',23,'#fff',800,1)+orbitHudText(1122,124,'PLATINUM RANK / LV 42',12,'#9bbbd0',700,2)+
+    orbitHudPanel(48,735,430,115,16)+orbitHudText(80,778,'VITAL SYSTEMS',13,'#9ce7f1',800,2)+orbitHudBar(80,795,345,13,.84,'oh-health')+orbitHudBar(80,820,345,8,.72,'oh-energy')+
+    orbitHudPanel(1190,705,360,145,16)+orbitHudText(1220,748,'OBJECTIVES',13,'#9ce7f1',800,2)+orbitHudText(1220,783,'01 Reach the beacon',15,'#e5faff',700,0)+orbitHudText(1220,813,'02 Recover the core',15,'#a7c2d2',600,0)
+  });
+  items.push({name:'02-player-profile-card',width:700,height:320,body:
+    orbitHudPanel(12,12,676,296,22)+'<circle cx="138" cy="148" r="92" fill="#091b2b" stroke="url(#oh-cyan)" stroke-width="5"/><circle cx="138" cy="148" r="72" fill="#173d55"/><path d="M83 188q55-95 110 0v34H83z" fill="#61cadc"/><circle cx="138" cy="117" r="30" fill="#f2c6d7"/><path d="M109 113q32-54 59-4l-7-24-43-2z" fill="#272346"/><circle cx="202" cy="219" r="14" fill="url(#oh-gold)" stroke="#0b1928" stroke-width="4"/>'+
+    orbitHudText(275,88,'PLAYER PROFILE',14,'#8bc8d9',800,2)+orbitHudText(275,137,'NOVA / 07',34,'#f3fbff',800,1)+orbitHudText(275,171,'SCOUT CLASS / LEVEL 42',14,'#9fbccd',700,1)+orbitHudBar(275,195,350,12,.78,'oh-violet')+orbitHudText(275,248,'XP 18,450 / 24,000',12,'#b9d5e8',600,1)
+  });
+  items.push({name:'03-vital-status-bars',width:720,height:330,body:
+    orbitHudPanel(12,12,696,306,20)+orbitHudText(42,60,'VITAL SYSTEMS',18,'#a6eafa',800,2)+
+    ['HP','SH','EN'].map((label,i)=>orbitHudText(42,124+i*64,label,15,['#ff9cac','#9ceaff','#9ef5d9'][i],800,2)+orbitHudBar(110,100+i*64,500,28,[.82,.75,.92][i],['oh-health','oh-cyan','oh-energy'][i])+orbitHudText(625,124+i*64,['82%','75%','92%'][i],13,'#fff',800,0)).join('')
+  });
+  items.push({name:'04-circular-minimap',width:520,height:520,body:
+    '<circle cx="260" cy="260" r="238" fill="#081725" stroke="#65d7eb" stroke-width="5"/><circle cx="260" cy="260" r="205" fill="#102b40" stroke="#4b91b1" stroke-width="2"/><circle cx="260" cy="260" r="148" fill="none" stroke="#5bbad4" stroke-dasharray="7 12"/><circle cx="260" cy="260" r="86" fill="none" stroke="#5bbad4" stroke-opacity=".45"/><path d="M260 32V488M32 260H488M98 98L422 422M422 98L98 422" stroke="#66b6d1" stroke-opacity=".22" stroke-width="2"/><path d="M116 150l70 24 44 50 65-14 61 49-25 88-68 38-89-54-40-68z" fill="#1c5266" stroke="#65d9e9" stroke-width="3"/><path d="M145 310l60-37 55-12 63-73 59-48" fill="none" stroke="#f2c76e" stroke-width="4" stroke-dasharray="10 8"/><circle cx="260" cy="260" r="15" fill="url(#oh-gold)" stroke="#fff3c8" stroke-width="4" filter="url(#oh-glow)"/><circle cx="323" cy="188" r="9" fill="#ff8099"/><circle cx="145" cy="310" r="8" fill="#7ef0dd"/>'+
+    orbitHudText(250,64,'N',20,'#c7f8ff',800,2)+orbitHudText(412,265,'E',13,'#8ab4c9',700,1)+orbitHudText(251,474,'S',13,'#8ab4c9',700,1)+orbitHudText(85,265,'W',13,'#8ab4c9',700,1)
+  });
+  items.push({name:'05-compass-navigation-strip',width:1100,height:210,body:
+    orbitHudPanel(12,12,1076,186,18)+orbitHudText(42,68,'NAV',13,'#83bacb',800,2)+orbitHudText(42,125,'024',29,'#e6faff',800,1)+'<path d="M195 52H1035" stroke="#4c8099" stroke-width="2"/>'+
+    Array.from({length:19},(_,i)=>{const x=220+i*44;return '<path d="M'+x+' 48v'+(i%4===0?30:16)+'" stroke="#75e1f1" stroke-width="'+(i%4===0?3:1.5)+'"/>'+(i%4===0?orbitHudText(x-10,104,String(i*20).padStart(3,'0'),11,'#a7c6d9',600,1):'');}).join('')+
+    '<path d="M640 49l-14 -19h28z" fill="url(#oh-gold)" filter="url(#oh-glow)"/>'+orbitHudText(630,151,'N',13,'#ffe5a6',800,1)+orbitHudText(810,151,'WAYPOINT / 1.4 KM',12,'#8db6cb',700,1)
+  });
+  items.push({name:'06-inventory-panel',width:1100,height:820,body:
+    orbitHudPanel(12,12,1076,796,24)+orbitHudText(48,68,'FIELD INVENTORY',24,'#e8faff',800,2)+orbitHudText(48,103,'OPERATIVE STORAGE / 12 SLOTS',12,'#8caec5',700,2)+
+    ['ALL ITEMS','WEAPONS','MATERIALS'].map((label,i)=>'<rect x="'+(48+i*178)+'" y="128" width="160" height="40" rx="9" fill="'+(i===0?'#174158':'#0d1c2b')+'" stroke="'+(i===0?'#55d2e5':'#36536c')+'"/>'+orbitHudText(68+i*178,154,label,11,i===0?'#d0fbff':'#9bb7c9',800,1)).join('')+
+    Array.from({length:12},(_,i)=>{const x=48+(i%4)*255,y=192+Math.floor(i/4)*195,c=['#86e8f4','#c69bff','#f2c76f','#86d5b0'][i%4];return '<rect x="'+x+'" y="'+y+'" width="235" height="176" rx="12" fill="#0c1c2b" stroke="#4a7489"/><circle cx="'+(x+117)+'" cy="'+(y+75)+'" r="38" fill="'+c+'" fill-opacity=".12" stroke="'+c+'"/><path d="M'+(x+117)+' '+(y+38)+'l27 37 -27 40 -27 -40z" fill="'+c+'" fill-opacity=".7"/>'+orbitHudText(x+18,y+150,'ITEM '+String(i+1).padStart(2,'0'),11,'#9bb8ca',700,1);}).join('')
+  });
+  items.push({name:'07-rarity-item-cards',width:1000,height:470,body:
+    [0,1,2].map((i)=>{const x=15+i*330,c=['#83e7f2','#c8a1ff','#f1ce7d'][i];return orbitHudPanel(x,12,310,446,18)+'<path d="M'+(x+22)+' 48h266" stroke="'+c+'" stroke-width="4"/><circle cx="'+(x+155)+'" cy="180" r="88" fill="'+c+'" fill-opacity=".09" stroke="'+c+'" stroke-opacity=".65" stroke-width="3"/><path d="M'+(x+155)+' 95l54 84 -54 86 -54 -86z" fill="'+c+'" fill-opacity=".65"/>'+orbitHudText(x+26,318,['PHASE CORE','NOVA SHARD','SOLAR KEY'][i],17,'#f0faff',800,1)+orbitHudText(x+26,352,['EPIC COMPONENT','RARE RESOURCE','LEGENDARY ITEM'][i],11,c,800,2)+orbitHudText(x+26,400,['POWER +24','ENERGY +60','ACCESS LV 07'][i],13,'#a8c6d8',600,1);}).join('')
+  });
+  items.push({name:'08-quest-objective-panel',width:820,height:620,body:
+    orbitHudPanel(12,12,796,596,22)+orbitHudText(48,68,'MISSION LOG',24,'#e8faff',800,2)+orbitHudText(48,103,'ACTIVE OBJECTIVE / MAIN STORY',12,'#8eb0c5',700,2)+
+    orbitHudPanel(45,130,730,132,14)+'<circle cx="104" cy="196" r="34" fill="#c9a0ff" fill-opacity=".15" stroke="#c9a0ff" stroke-width="2"/><path d="M104 169l18 27 -18 27 -18 -27z" fill="url(#oh-violet)"/>'+orbitHudText(162,180,'THE LOST SIGNAL',18,'#f4fbff',800,1)+orbitHudText(162,211,'Locate the beacon beyond the northern ridge.',13,'#9ab8cb',500,0)+orbitHudText(162,242,'REWARD / 2,400 XP',11,'#d7bcff',800,1)+orbitHudText(48,312,'MISSION CHECKLIST',13,'#83c3d5',800,2)+
+    [['Reach the relay tower','COMPLETE'],['Recover the signal core','IN PROGRESS'],['Return to the outpost','LOCKED']].map((row,i)=>'<circle cx="66" cy="'+(358+i*70)+'" r="12" fill="'+(i===0?'#62e2c2':'#11273a')+'" stroke="'+(i===0?'#62e2c2':'#426b83')+'" stroke-width="2"/>'+orbitHudText(95,363+i*70,row[0],14,i===2?'#69879a':'#d8edf7',600,0)+orbitHudText(625,363+i*70,row[1],10,i===0?'#75e6c6':i===1?'#f0ce83':'#758fa2',800,1)).join('')
+  });
+  items.push({name:'09-dialogue-message-panel',width:1200,height:390,body:
+    orbitHudPanel(12,12,1176,366,22)+'<circle cx="130" cy="194" r="72" fill="#1b3d53" stroke="#72e2f0" stroke-width="3"/><circle cx="130" cy="168" r="25" fill="#f2c7d7"/><path d="M83 238q47-72 94 0" fill="#70bfd1"/><path d="M87 161q43-77 90-5" fill="none" stroke="#30284e" stroke-width="20"/>'+orbitHudText(238,104,'COMMANDER ARA',15,'#8ae7f3',800,2)+orbitHudText(238,155,'We found a signal from the old station.',25,'#f0f9ff',600,0)+orbitHudText(238,197,'It may be the missing navigation core. Check the coordinates',19,'#bdd4e3',500,0)+orbitHudText(238,227,'and stay alert. The area is not secure.',19,'#bdd4e3',500,0)+
+    '<rect x="238" y="267" width="390" height="58" rx="10" fill="#16435a" stroke="#69e3f1"/>'+orbitHudText(276,304,'Understood. I am on my way.',15,'#e4fbff',700,0)+orbitHudText(914,312,'ENTER / CONTINUE',11,'#8fb4c8',700,1)
+  });
+  items.push({name:'10-interaction-button-set',width:900,height:360,body:
+    orbitHudPanel(12,12,876,336,20)+orbitHudText(42,66,'INTERACTION BUTTONS',15,'#9cd9e8',800,2)+
+    [['CONFIRM','url(#oh-cyan)','#071c2b'],['CANCEL','#172d44','#dbfaff'],['INSPECT','#0c1b2c','#a9c7d8']].map((row,i)=>'<rect x="'+(42+i*280)+'" y="100" width="245" height="72" rx="13" fill="'+row[1]+'" stroke="#74dfef" stroke-width="2"/>'+orbitHudText(90+i*280,144,row[0],16,row[2],800,2)).join('')+
+    orbitHudText(42,226,'HOVER / PRESSED STATES',11,'#86aabd',800,2)+
+    [0,1,2].map((i)=>'<rect x="'+(42+i*280)+'" y="247" width="245" height="48" rx="9" fill="'+['#2c7c95','#263b56','#16283c'][i]+'" stroke="'+['#a4f5ff','#597e9e','#3f6178'][i]+'"/>').join('')
+  });
+  items.push({name:'11-skill-ability-slots',width:1000,height:280,body:
+    orbitHudPanel(12,12,976,256,18)+orbitHudText(40,57,'QUICK ACCESS / ABILITIES',13,'#9addec',800,2)+
+    Array.from({length:5},(_,i)=>{const x=42+i*184,c=['#71def1','#a88aff','#f0cb75','#77dfbf','#f18ea7'][i];return '<rect x="'+x+'" y="82" width="150" height="150" rx="17" fill="#0a1a2b" stroke="'+c+'" stroke-opacity=".8" stroke-width="2"/><circle cx="'+(x+75)+'" cy="150" r="42" fill="'+c+'" fill-opacity=".14" stroke="'+c+'" stroke-opacity=".65"/><path d="M'+(x+75)+' 113l24 37 -24 38 -24 -38z" fill="'+c+'" fill-opacity=".8"/>'+orbitHudText(x+66,218,['Q','E','R','F','G'][i],14,'#d9f5ff',800,1);}).join('')
+  });
+  items.push({name:'12-crosshair-reticle',width:520,height:520,body:
+    '<circle cx="260" cy="260" r="132" fill="none" stroke="#6ce5f3" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 12"/><circle cx="260" cy="260" r="78" fill="none" stroke="#94ecf4" stroke-width="3"/><circle cx="260" cy="260" r="24" fill="#6ee5f3" fill-opacity=".13" stroke="#a6f5ff" stroke-width="2"/><path d="M260 32v145M260 343v145M32 260h145M343 260h145" stroke="url(#oh-cyan)" stroke-width="5"/><path d="M260 170l-12 22h24zM260 350l-12 -22h24zM170 260l22 -12v24zM350 260l-22 -12v24z" fill="#b9f8ff"/><circle cx="260" cy="260" r="6" fill="#fff" filter="url(#oh-glow)"/>'
+  });
+  items.push({name:'13-system-notification-stack',width:720,height:520,body:
+    orbitHudPanel(12,12,696,496,18)+orbitHudText(42,64,'SYSTEM NOTIFICATIONS',15,'#9addec',800,2)+
+    [0,1,2].map((i)=>{const y=94+i*130,c=['#71def1','#f0cb75','#a88aff'][i];return '<rect x="38" y="'+y+'" width="644" height="108" rx="12" fill="#102238" stroke="'+c+'" stroke-opacity=".65"/><rect x="54" y="'+(y+22)+'" width="54" height="54" rx="11" fill="'+c+'" fill-opacity=".14" stroke="'+c+'" stroke-opacity=".65"/><path d="M81 '+(y+28)+'l15 21 -15 21 -15 -21z" fill="'+c+'"/>'+orbitHudText(128,y+42,['NEW OBJECTIVE','SUPPLY CACHE FOUND','SYSTEM UPDATE'][i],15,'#e8f7ff',700,0)+orbitHudText(128,y+70,['A new mission was added to your log.','Rare resources detected nearby.','Interface modules synchronized.'][i],11,'#91adbf',500,0)+orbitHudText(612,y+32,['NOW','02:14','02:02'][i],10,c,700,1);}).join('')
+  });
+  items.push({name:'14-mobile-touch-controls',width:900,height:540,body:
+    orbitHudPanel(12,12,876,516,20)+orbitHudText(42,62,'MOBILE TOUCH CONTROLS',15,'#9ce8f4',800,2)+
+    '<circle cx="190" cy="307" r="132" fill="#0b1c2d" stroke="#6fcee0" stroke-width="3"/><circle cx="190" cy="307" r="88" fill="#122d43" stroke="#4b9db9" stroke-width="2"/><circle cx="190" cy="307" r="42" fill="#1e4b64" stroke="#8beaf1" stroke-width="2"/><path d="M190 224v42m0 82v42m-83 -83h42m82 0h42" stroke="#a0eff6" stroke-width="5"/>'+
+    [['A',590,205,'#ea8ba6'],['B',725,295,'#f2ca70'],['X',585,390,'#7fdff0'],['Y',725,420,'#a98aff']].map(row=>'<circle cx="'+row[1]+'" cy="'+row[2]+'" r="48" fill="#10243a" stroke="'+row[3]+'" stroke-width="3"/>'+orbitHudText(row[1]-9,row[2]+9,row[0],25,row[3],800,0)).join('')
+  });
+  items.push({name:'15-loading-progress-panel',width:1000,height:330,body:
+    orbitHudPanel(12,12,976,306,20)+orbitHudText(42,65,'MISSION SYNCHRONIZATION',15,'#9ce7f4',800,2)+orbitHudText(42,126,'Loading world data',28,'#eefaff',700,0)+
+    '<rect x="42" y="164" width="916" height="20" rx="10" fill="#102940" stroke="#3e718b"/><rect x="42" y="164" width="660" height="20" rx="10" fill="url(#oh-cyan)"/><path d="M52 168h636" stroke="#d9fbff" stroke-opacity=".2" stroke-width="2"/>'+
+    orbitHudText(42,230,'72% / SYNCING',12,'#8cb1c8',700,1)+orbitHudText(830,230,'ORBIT SYSTEMS',11,'#9eeaf3',700,1)
+  });
+  return items.map(item => ({name:item.name,width:item.width,height:item.height,svg:orbitHudSvg(item.width,item.height,item.body)}));
+}
+const orbitHudComponents = buildOrbitHudComponents();
+
 // Demo entries show how a finished listing will look. Add real URLs before publishing.
 const ASSETS = [
   ,
@@ -66,12 +161,23 @@ const ASSETS = [
     downloads: []
   },
   {
-    id: 'orbit-game-kit', name: 'Orbit Game Interface Kit', category: 'UI', type: 'tool', price: 'Free',
+    id: 'orbit-game-kit', name: 'Orbit HUD - Sci-Fi Game UI Kit', category: 'UI', type: 'tool', price: 'Free',
     image: 'assets/previews/pulse-ui.svg',
-    description: 'A futuristic interface concept featuring modular HUD panels, status indicators and interface components. A complete listing can include source files, previews and supported design or game-engine versions.',
-    format: 'PNG · SVG · Figma (example)', fileSize: 'Not supplied', compatibility: 'Example targets — verify before use',
-    platforms: [{ name: 'Figma', icon: 'F' }, { name: 'Unity', icon: '◈' }, { name: 'Unreal Engine', icon: 'U' }],
-    license: 'Demo listing — license not yet assigned', tags: ['UI', 'HUD', 'interface', 'game'], featured: true, date: '2026-11-16', downloads: []
+    previewImages: [
+      'assets/previews/orbit-ui/02-hud-status.svg',
+      'assets/previews/orbit-ui/03-inventory-items.svg',
+      'assets/previews/orbit-ui/04-menus-controls.svg',
+      'assets/previews/orbit-ui/05-mobile-touch.svg'
+    ],
+    description: 'An original sci-fi game interface kit with 15 editable SVG components: HUD frame, player profile, vital bars, minimap, compass, inventory, rarity cards, quest panel, dialogue, interaction buttons, skill slots, crosshair, notifications, mobile touch controls and loading progress. The five-slide gallery demonstrates the kit in desktop and mobile layouts. Download the components as SVG, PNG or JPG ZIP packages.',
+    format: '15 components / SVG / PNG / JPG / 5 preview slides',
+    fileSize: 'ZIP packages generated locally when downloaded',
+    compatibility: 'Figma / Illustrator / Inkscape / Affinity Designer / SVG-compatible game-engine workflows',
+    platforms: [{ name: 'Figma', icon: 'F' }, { name: 'Unity', icon: '◈' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Inkscape', icon: 'I' }],
+    license: 'Original GeneArt UI artwork by ZGene Network Studio. Contact the studio for redistribution or commercial licensing terms.',
+    creatorName: 'ZGene Network Studio',
+    tags: ['UI', 'HUD', 'game interface', 'sci-fi', 'inventory', 'buttons', 'mobile UI', 'SVG', 'PNG', 'JPG'],
+    featured: true, date: '2026-12-13', downloads: [], uiComponents: orbitHudComponents
   },
 
   {
@@ -4197,6 +4303,13 @@ function platformMarkup(platform) {
   return `<span class="platform-chip"><i>${escapeHTML(platform.icon || '•')}</i><span>${escapeHTML(platform.name)}</span></span>`;
 }
 function downloadMarkup(asset) {
+  if (asset && asset.id === 'orbit-game-kit' && Array.isArray(asset.uiComponents)) {
+    return '<div class="ga-ui-download-grid">' +
+      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-format="svg"><span class="download-option-icon">SVG</span><span><strong>Editable SVG pack</strong><small>15 original vector components</small></span><b>↓</b></button>' +
+      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-format="png"><span class="download-option-icon">PNG</span><span><strong>PNG image pack</strong><small>Transparent background where supported</small></span><b>↓</b></button>' +
+      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-format="jpg"><span class="download-option-icon">JPG</span><span><strong>JPG image pack</strong><small>Dark background for compatibility</small></span><b>↓</b></button>' +
+      '</div><p class="ga-ui-pack-status" data-ga-ui-pack-status aria-live="polite">Choose a format. Your ZIP package is generated on this device.</p>';
+  }
   const validDownloads = (Array.isArray(asset.downloads) ? asset.downloads : [])
     .map(item => ({ ...item, safeUrl: safeDownloadURL(item.url) }))
     .filter(item => item.safeUrl);
@@ -4205,6 +4318,132 @@ function downloadMarkup(asset) {
   }
   return `<div class="download-options">${validDownloads.map(item => `<a class="download-option" href="${escapeHTML(item.safeUrl)}" target="_blank" rel="noopener noreferrer" download><span class="download-option-icon">${escapeHTML(item.icon || '↓')}</span><span><strong>${escapeHTML(item.label || 'Download')}</strong><small>${escapeHTML(item.platform || item.format || 'File')}</small></span><b>↓</b></a>`).join('')}</div>`;
 }
+
+
+async function rasterizeOrbitComponent(component, format) {
+  const svgBlob = new Blob([component.svg], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = component.width || image.naturalWidth || 1024;
+    canvas.height = component.height || image.naturalHeight || 1024;
+    const context = canvas.getContext('2d');
+    if (format === 'jpg') {
+      context.fillStyle = '#0a1422';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve, reject) => canvas.toBlob(
+      value => value ? resolve(value) : reject(new Error('The browser could not export this image.')),
+      format === 'png' ? 'image/png' : 'image/jpeg',
+      0.94
+    ));
+    return new Uint8Array(await blob.arrayBuffer());
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+function orbitCrc32(bytes) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i += 1) {
+    crc ^= bytes[i];
+    for (let bit = 0; bit < 8; bit += 1) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function orbitZipNumber(value, byteCount) {
+  const result = [];
+  for (let i = 0; i < byteCount; i += 1) result.push((value >>> (i * 8)) & 255);
+  return result;
+}
+function createOrbitZip(entries) {
+  const encoder = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  for (const entry of entries) {
+    const name = encoder.encode(entry.name);
+    const data = entry.bytes instanceof Uint8Array ? entry.bytes : encoder.encode(String(entry.bytes));
+    const crc = orbitCrc32(data);
+    const flags = 0x0800;
+    const localHeader = new Uint8Array([
+      ...orbitZipNumber(0x04034b50,4), ...orbitZipNumber(20,2), ...orbitZipNumber(flags,2),
+      ...orbitZipNumber(0,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0,2),
+      ...orbitZipNumber(crc,4), ...orbitZipNumber(data.length,4), ...orbitZipNumber(data.length,4),
+      ...orbitZipNumber(name.length,2), ...orbitZipNumber(0,2), ...name, ...data
+    ]);
+    localParts.push(localHeader);
+    const centralHeader = new Uint8Array([
+      ...orbitZipNumber(0x02014b50,4), ...orbitZipNumber(20,2), ...orbitZipNumber(20,2),
+      ...orbitZipNumber(flags,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0,2),
+      ...orbitZipNumber(crc,4), ...orbitZipNumber(data.length,4), ...orbitZipNumber(data.length,4),
+      ...orbitZipNumber(name.length,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0,2),
+      ...orbitZipNumber(0,2), ...orbitZipNumber(0,4), ...orbitZipNumber(offset,4), ...name
+    ]);
+    centralParts.push(centralHeader);
+    offset += localHeader.length;
+  }
+  const centralSize = centralParts.reduce((sum,part) => sum + part.length, 0);
+  const end = new Uint8Array([
+    ...orbitZipNumber(0x06054b50,4), ...orbitZipNumber(0,2), ...orbitZipNumber(0,2),
+    ...orbitZipNumber(entries.length,2), ...orbitZipNumber(entries.length,2),
+    ...orbitZipNumber(centralSize,4), ...orbitZipNumber(offset,4), ...orbitZipNumber(0,2)
+  ]);
+  return new Blob([...localParts,...centralParts,end], { type: 'application/zip' });
+}
+async function downloadOrbitUiPack(format, button) {
+  const asset = ASSETS.find(item => item && item.id === 'orbit-game-kit');
+  if (!asset || !Array.isArray(asset.uiComponents)) return;
+  const status = button.closest('.detail-download-panel')?.querySelector('[data-ga-ui-pack-status]');
+  const buttons = Array.from(button.closest('.ga-ui-download-grid')?.querySelectorAll('button') || []);
+  buttons.forEach(item => { item.disabled = true; });
+  if (status) status.textContent = 'Preparing ' + format.toUpperCase() + ' files locally...';
+  try {
+    const entries = [];
+    for (let index = 0; index < asset.uiComponents.length; index += 1) {
+      const component = asset.uiComponents[index];
+      const bytes = format === 'svg'
+        ? new TextEncoder().encode(component.svg)
+        : await rasterizeOrbitComponent(component, format);
+      entries.push({ name: 'Orbit-HUD-UI-Kit/' + component.name + '.' + format, bytes });
+      if (status) status.textContent = 'Preparing ' + format.toUpperCase() + ' files... ' + (index + 1) + ' / ' + asset.uiComponents.length;
+    }
+    const readme = [
+      'ORBIT HUD - SCI-FI GAME UI KIT',
+      'GeneArt / ZGene Network Studio',
+      '',
+      '15 UI components. SVG is editable vector source. PNG is raster export with transparency where supported. JPG uses a dark background because JPG does not support transparency.',
+      'Open SVG in Figma, Illustrator, Inkscape, Affinity Designer or other SVG-compatible software.',
+      'Contact ZGene Network Studio for redistribution, resale or commercial licensing terms.',
+      'No third-party stock assets are included.'
+    ].join('\n');
+    entries.push({ name: 'Orbit-HUD-UI-Kit/README.txt', bytes: new TextEncoder().encode(readme) });
+    const zip = createOrbitZip(entries);
+    const url = URL.createObjectURL(zip);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'Orbit-HUD-UI-Kit-' + format.toUpperCase() + '.zip';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    if (status) status.textContent = format.toUpperCase() + ' package downloaded. ' + asset.uiComponents.length + ' components included.';
+  } catch (error) {
+    if (status) status.textContent = 'Could not create the ' + format.toUpperCase() + ' pack: ' + (error && error.message ? error.message : 'browser export failed') + '.';
+  } finally {
+    buttons.forEach(item => { item.disabled = false; });
+  }
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest && event.target.closest('[data-ga-ui-pack-format]');
+  if (!button) return;
+  event.preventDefault();
+  const format = button.dataset.gaUiPackFormat;
+  if (['svg','png','jpg'].includes(format)) downloadOrbitUiPack(format,button);
+});
 
 function materialMapCanvas(kind) {
   const canvas = document.createElement('canvas');
@@ -6123,7 +6362,7 @@ function showAsset(id) {
   markup += '<div class="detail-heading"><div class="detail-category-line">' + escapeHTML(asset.category || "Digital asset") + ' <span>·</span> ' + escapeHTML(String(asset.type || "ASSET").toUpperCase()) + '</div>';
   markup += '<h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><div class="detail-price-line"><strong class="free">FREE RESOURCE</strong><span>AVAILABLE TO EVERYONE</span></div>';
   markup += '<p class="detail-description">' + escapeHTML(asset.description || "Explore this GeneArt digital resource and its available details.") + '</p>';
-  markup += '<div class="ga-asset-quick-facts"><span><i>✓</i> Preview available</span><span><i>◇</i> ' + escapeHTML(asset.format || "Digital file") + '</span><span><i>↓</i> ' + (Array.isArray(asset.downloads) && asset.downloads.length ? asset.downloads.length + " download options" : "Details and preview") + '</span></div>';
+  markup += '<div class="ga-asset-quick-facts"><span><i>✓</i> Preview available</span><span><i>◇</i> ' + escapeHTML(asset.format || "Digital file") + '</span><span><i>↓</i> ' + (asset.id === 'orbit-game-kit' ? '3 download formats' : (Array.isArray(asset.downloads) && asset.downloads.length ? asset.downloads.length + " download options" : "Details and preview")) + '</span></div>';
   markup += '<div class="detail-heading-actions"><button class="button button-dark" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? "♥ Saved to library" : "♡ Save to library") + '</button><button class="ga-asset-share-button" type="button" data-ga-share-asset>SHARE ASSET ↗</button><button class="ga-asset-copy-link" type="button" data-ga-copy-asset-link>COPY LINK</button><button class="ga-asset-copy-details" type="button" data-ga-copy-details>COPY DETAILS</button><span class="detail-live-note"><i></i> PREVIEW AVAILABLE</span></div><div class="detail-download-panel ga-hero-download-panel" id="gaAssetDownloads"><div class="ga-hero-download-heading">DOWNLOAD OPTIONS <span>FILES &amp; FORMATS</span></div>' + downloadMarkup(asset) + '</div></div></div>';
   markup += '<nav class="ga-asset-section-nav" aria-label="Asset details sections"><button type="button" class="is-active" data-ga-detail-jump="gaAssetOverview">Overview</button><button type="button" data-ga-detail-jump="gaAssetSpecs">Specifications</button><button type="button" data-ga-detail-jump="gaAssetCompatibility">Compatibility</button><button type="button" data-ga-detail-jump="gaAssetCreator">Creator &amp; License</button><button type="button" data-ga-detail-jump="gaAssetDownloads">Downloads</button><button type="button" data-ga-detail-jump="gaAssetRelated">Related assets</button></nav>';
   markup += '<div class="detail-section-heading" id="gaAssetSpecs"><span>01 / SPECIFICATIONS</span><i></i></div><div class="detail-spec-grid">';
