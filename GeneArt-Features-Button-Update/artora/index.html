@@ -26,7 +26,7 @@
 })();
 </script>
 <link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" type="image/svg+xml">
-<link rel="stylesheet" href="artora.css?v=20261212-right-colour-dock-03">
+<link rel="stylesheet" href="artora.css?v=20261213-selection-and-image-handles-01">
 </head>
 <body>
 <div class="app-shell">
@@ -179,7 +179,7 @@
     </div>
     <section class="canvas-stage" id="canvasStage" aria-label="Canvas workspace">
       <button type="button" id="exitCanvasFocus" class="exit-canvas-focus" aria-label="Exit canvas focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4"/></svg><span>Exit canvas focus</span></button>
-      <div class="canvas-wrap" id="canvasWrap"><canvas id="artboard" width="1200" height="800" aria-label="Artora editable design canvas"></canvas><canvas id="selectionOverlay" aria-hidden="true"></canvas><div id="brushCursor" aria-hidden="true"></div><textarea id="textEditor" spellcheck="false" aria-label="Edit text on canvas" hidden></textarea></div>
+      <div class="canvas-wrap" id="canvasWrap"><canvas id="artboard" width="1200" height="800" aria-label="Artora editable design canvas"></canvas><canvas id="selectionOverlay" aria-hidden="true"></canvas><div id="selectionMarquee" hidden aria-hidden="true"></div><div id="brushCursor" aria-hidden="true"></div><textarea id="textEditor" spellcheck="false" aria-label="Edit text on canvas" hidden></textarea></div>
       <div class="stage-hint" id="stageHint">Choose a tool or open an image to get started.</div>
     </section>
     <footer class="statusbar"><span id="documentDimensions">1200 × 800 px</span><span id="toolStatus">Move tool active</span><span>ARTORA STUDIO</span></footer>
@@ -621,7 +621,7 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261212-selection-overlay-02"></script>
+<script src="artora.js?v=20261213-selection-and-image-handles-01"></script>
 <script>
 (function () {
   var aiModule = document.getElementById('artoraAiModule');
