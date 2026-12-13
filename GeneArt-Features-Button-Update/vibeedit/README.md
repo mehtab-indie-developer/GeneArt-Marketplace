@@ -2,6 +2,13 @@
 
 VibeEdit is a free, local-first browser editing workspace.
 
+
+## First editing-foundation upgrade
+
+- Four selectable, persistent workspace themes: Dark, Light, Sky Blue and Green Light. The theme choice is remembered on this browser.
+- Timeline markers can be added at the playhead with the Marker button or the M shortcut. Click a marker to jump to its time, double-click to rename it, right-click or select it and press Delete to remove it.
+- Markers are stored with local projects and included in undo/redo history. Older projects without marker data continue to open normally.
+
 ## Workspace and controls
 
 - A balanced medium-dark slate theme with bright sky-blue accents, high-contrast text and a separate light theme.
