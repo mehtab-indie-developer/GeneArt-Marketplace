@@ -50,6 +50,19 @@ async function main() {
     .png({ compressionLevel: 9 })
     .toFile(path.join(output, 'apple-touch-icon.png'));
 
+  // Browser favicon and legacy Windows Start-menu tile sizes.
+  for (const size of [16, 32, 48]) {
+    await sharp(source)
+      .resize(size, size, { fit: 'contain', background })
+      .png({ compressionLevel: 9 })
+      .toFile(path.join(output, 'geneart-favicon-' + size + '-20261214.png'));
+  }
+
+  await sharp(source)
+    .resize(150, 150, { fit: 'contain', background })
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(output, 'geneart-tile-150-20261214.png'));
+
   // Publish a uniquely named icon set so installed browsers do not reuse an older taskbar icon cache.
   await sharp(source)
     .resize(192, 192, { fit: 'contain', background })
@@ -72,7 +85,7 @@ async function main() {
     .png({ compressionLevel: 9 })
     .toFile(path.join(output, 'geneart-apple-touch-icon-20261214.png'));
 
-  for (const name of ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'geneart-icon-192-20261214.png', 'geneart-icon-512-20261214.png', 'geneart-maskable-512-20261214.png', 'geneart-apple-touch-icon-20261214.png']) {
+  for (const name of ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'geneart-icon-192-20261214.png', 'geneart-icon-512-20261214.png', 'geneart-maskable-512-20261214.png', 'geneart-apple-touch-icon-20261214.png', 'geneart-favicon-16-20261214.png', 'geneart-favicon-32-20261214.png', 'geneart-favicon-48-20261214.png', 'geneart-tile-150-20261214.png']) {
     const file = path.join(output, name);
     const metadata = await sharp(file).metadata();
     if (metadata.format !== 'png' || metadata.width !== metadata.height) {
