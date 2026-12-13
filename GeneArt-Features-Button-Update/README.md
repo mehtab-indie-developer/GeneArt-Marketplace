@@ -105,7 +105,7 @@ The repository keeps the deployable website inside `GeneArt-Features-Button-Upda
 
 ## Features popup
 - A **Features** button is available in desktop and mobile navigation.
-- It opens six GeneArt application entries: Artora, ConvertHub, VTuber Kit, VibeEdit, GTV and 3D Clone Studio.
+- It opens six GeneArt application entries: Artora, ConvertHub, VTuber Kit, VibeEdit, GTV Beta Version and 3D Clone Studio.
 - Individual feature artworks are stored in `assets/features/cards/`.
 - Artora opens the Photoshop-inspired image, UI and creator design workspace at `artora/`. Its workspace includes Image, UI Design and dedicated YouTube Thumbnail modes; original free templates for social/video/print/marketing, UI/UX and YouTube; and a draggable UI component palette.
 - Artora includes a Signature Studio for mouse/touch-drawn or typed signatures, plus a Tick Library of decorative Blue, CCO, Golden, Creator, Official, Partner, Premium, Staff and other creator badge designs. These are editable artwork elements and do not provide platform verification.
