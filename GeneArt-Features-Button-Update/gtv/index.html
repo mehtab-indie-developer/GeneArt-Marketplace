@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="GTV by GeneArt — video discovery platform.">
-<title>GTV — GeneArt Video Theatre</title>
+<meta name="description" content="GTV Beta Version by GeneArt — a free web beta for video discovery.">
+<title>GTV Beta Version — Free on the Web | GeneArt Video Theatre</title>
 <link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
-<link rel="stylesheet" href="gtv.css?v=20261213-player-detail-layout-08">
+<link rel="stylesheet" href="gtv.css?v=20261213-gtv-beta-brand-01">
 </head>
 <body>
 <header class="gtv-topbar">
@@ -15,13 +15,13 @@
     <button class="gtv-menu-toggle" id="gtvMenuToggle" type="button" aria-label="Toggle navigation" aria-expanded="true">
       <span></span><span></span><span></span>
     </button>
-    <a class="gtv-brand" href="index.html" aria-label="GTV home">
-      <img src="../assets/features/cards/gtv.webp" alt="GTV logo">
-      <span class="gtv-brand-copy"><strong>GTV</strong><small>GENEART VIDEO THEATRE</small></span>
+    <a class="gtv-brand" href="index.html" aria-label="GTV Beta Version home">
+      <img src="../assets/features/cards/gtv.webp" alt="GTV Beta Version logo">
+      <span class="gtv-brand-copy"><strong>GTV</strong><small>GENEART VIDEO THEATRE</small><em class="gtv-beta-pill">BETA VERSION · FREE ON WEB</em></span>
     </a>
   </div>
   <form class="gtv-search-wrap" id="gtvSearchForm" role="search">
-    <input id="gtvSearch" type="search" placeholder="Search" aria-label="Search GTV">
+    <input id="gtvSearch" type="search" placeholder="Search" aria-label="Search GTV Beta Version">
     <button class="gtv-search-button" type="submit" aria-label="Search">⌕</button>
   </form>
   <div class="gtv-top-actions">
@@ -47,7 +47,7 @@
     <nav class="gtv-nav-group" aria-label="Creator account"><button class="gtv-nav-item gtv-create-account-link" id="gtvCreateAccount" type="button"><span class="gtv-nav-icon" aria-hidden="true">＋</span><span class="gtv-nav-label">Create account</span></button></nav>
     <div class="gtv-side-divider"></div>
     <div class="gtv-side-caption">GENEART VIDEO</div>
-    <nav class="gtv-nav-group" aria-label="GTV links">
+    <nav class="gtv-nav-group" aria-label="GTV Beta Version links">
       <a class="gtv-nav-item" href="../index.html?home=1#top"><span class="gtv-nav-icon" aria-hidden="true">←</span><span class="gtv-nav-label">Back to GeneArt</span></a>
     </nav>
   </aside>
@@ -81,7 +81,7 @@
       </div>
     </div>
     <p class="gtv-feed-status" id="gtvFeedStatus" aria-live="polite">Showing approved creator videos only.</p>
-    <section class="gtv-feed-grid" id="gtvFeedGrid" aria-label="GTV videos" aria-live="polite" hidden></section>
+    <section class="gtv-feed-grid" id="gtvFeedGrid" aria-label="GTV Beta Version videos" aria-live="polite" hidden></section>
     <section class="gtv-empty-state" id="gtvFeedEmpty" aria-labelledby="gtvWelcomeTitle">
       <div class="gtv-empty-mark" aria-hidden="true">▶</div>
       <h1 id="gtvWelcomeTitle">No approved videos yet</h1>
@@ -89,7 +89,7 @@
     </section>
     </section>
     <section class="gtv-subscriptions-view" id="gtvSubscriptionsView" hidden aria-labelledby="gtvSubscriptionsTitle">
-      <div class="gtv-subscriptions-heading"><div><span class="gtv-modal-kicker">YOUR GTV COMMUNITY</span><h1 id="gtvSubscriptionsTitle">Subscriptions</h1><p>Creators you follow on GTV. View their profiles and open their linked platforms.</p></div></div>
+      <div class="gtv-subscriptions-heading"><div><span class="gtv-modal-kicker">YOUR GTV BETA COMMUNITY</span><h1 id="gtvSubscriptionsTitle">Subscriptions</h1><p>Creators you follow on GTV Beta Version. View their profiles and open their linked platforms.</p></div></div>
       <div class="gtv-subscriptions-grid" id="gtvSubscriptionsGrid"></div>
       <div class="gtv-subscriptions-empty" id="gtvSubscriptionsEmpty" hidden><div class="gtv-empty-mark" aria-hidden="true">◎</div><h2>No subscriptions yet</h2><p>Subscribe to creators from video cards or their profiles. They will appear here.</p></div>
     </section>
@@ -101,9 +101,9 @@
  <div class="gtv-modal-panel">
   <button class="gtv-modal-close" type="button" data-gtv-close aria-label="Close">×</button>
   <div id="gtvRegistrationView">
-   <div class="gtv-modal-kicker">GENEART VIDEO THEATRE</div>
+   <div class="gtv-modal-kicker">GENEART VIDEO THEATRE · BETA VERSION · FREE ON WEB</div>
    <h2 id="gtvAccountTitle">Create your creator account</h2>
-   <p class="gtv-modal-intro">Enter your details and receive a unique G-Code for your GTV profile.</p>
+   <p class="gtv-modal-intro">Enter your details and receive a unique G-Code for your GTV Beta Version profile.</p>
    <form id="gtvRegistrationForm" novalidate>
     <label class="gtv-field"><span>Creator name <b>*</b></span><input name="name" type="text" maxlength="70" autocomplete="name" required placeholder="Your public creator name"></label>
     <label class="gtv-field"><span>Email address <b>*</b></span><input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></label>
@@ -114,7 +114,7 @@
      <div class="gtv-avatar-options" id="gtvAvatarChoices" role="group" aria-label="Choose one of 64 circular illustrated avatars"></div>
     </fieldset>
     <fieldset class="gtv-platform-fieldset"><legend>Your platform accounts <small>Optional</small></legend>
-     <p class="gtv-social-help">Add the account links you use. GTV saves each link and displays its platform icon on your profile. Leave unused platforms empty.</p>
+     <p class="gtv-social-help">Add the account links you use. GTV Beta Version saves each link and displays its platform icon on your profile. Leave unused platforms empty.</p>
      <div class="gtv-platform-fields">
       <label class="gtv-field"><span>Vimeo</span><input name="creatorPlatform_vimeo" type="url" maxlength="500" placeholder="https://vimeo.com/yourname"></label>
       <label class="gtv-field"><span>Dailymotion</span><input name="creatorPlatform_dailymotion" type="url" maxlength="500" placeholder="https://www.dailymotion.com/yourname"></label>
@@ -127,7 +127,7 @@
       <label class="gtv-field"><span>Website</span><input name="creatorPlatform_website" type="url" maxlength="500" placeholder="https://yourwebsite.com"></label>
      </div>
     </fieldset>
-    <label class="gtv-consent"><input type="checkbox" name="confirm" required><span>I confirm these are my details and agree to create a GTV creator profile.</span></label>
+    <label class="gtv-consent"><input type="checkbox" name="confirm" required><span>I confirm these are my details and agree to create a GTV Beta Version creator profile.</span></label>
     <p class="gtv-form-error" id="gtvFormError" role="alert" hidden></p>
     <button class="gtv-primary-action" type="submit">Create account &amp; get G-Code</button>
    </form>
@@ -138,12 +138,12 @@
    <p class="gtv-modal-intro">Save this unique G-Code. You need it to open your profile.</p>
    <div class="gtv-code-card"><span>Your G-Code</span><strong id="gtvIssuedCode"></strong><button id="gtvCopyCode" type="button">Copy</button></div>
    <div class="gtv-member-card-section">
-    <div class="gtv-member-card-section-heading"><span class="gtv-modal-kicker">YOUR GTV CREATOR CARD</span><p>Download this card as a PNG image for your records.</p></div>
-    <div class="gtv-member-card" id="gtvSuccessMemberCard" role="img" aria-label="GTV creator membership card">
+    <div class="gtv-member-card-section-heading"><span class="gtv-modal-kicker">YOUR GTV BETA VERSION CREATOR CARD</span><p>Download this card as a PNG image for your records.</p></div>
+    <div class="gtv-member-card" id="gtvSuccessMemberCard" role="img" aria-label="GTV Beta Version creator membership card">
  <div class="gtv-member-card-top">
-  <div class="gtv-member-card-brand"><span class="gtv-member-card-mark">G</span><span><strong>GTV</strong><small>GENEART VIDEO THEATRE</small></span></div>
+  <div class="gtv-member-card-brand"><span class="gtv-member-card-mark">G</span><span><strong>GTV</strong><small>BETA VERSION · FREE ON WEB · GENEART VIDEO THEATRE</small></span></div>
   <span class="gtv-member-card-contactless" aria-hidden="true">)))</span>
-  <span class="gtv-member-card-edition">CREATOR EDITION</span>
+  <span class="gtv-member-card-edition">BETA VERSION · FREE ON WEB</span>
  </div>
  <div class="gtv-member-card-chip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div class="gtv-member-card-code"><span>G-CODE · PRIVATE ACCOUNT CODE</span><strong data-card-code></strong></div>
@@ -156,13 +156,13 @@
 </div>
     <button class="gtv-primary-action gtv-member-card-download" id="gtvDownloadSuccessCard" type="button">Download creator card · PNG</button>
    </div>
-   <p class="gtv-code-warning">Your G-Code opens your profile in this prototype. Keep this card private and do not post it publicly. This is GTV account proof, not a government identity card.</p>
+   <p class="gtv-code-warning">Your G-Code opens your profile in this prototype. Keep this card private and do not post it publicly. This is GTV Beta Version account proof, not a government identity card.</p>
    <button class="gtv-primary-action" id="gtvFinishRegistration" type="button">Done</button>
   </div>
 
   <div id="gtvSubmitView" class="gtv-submit-view" hidden>
-   <div class="gtv-modal-kicker">GTV CREATOR STUDIO</div><h2>Submit a video</h2>
-   <p class="gtv-modal-intro">Share your video with GTV. Your creator account details are filled in automatically.</p>
+   <div class="gtv-modal-kicker">GTV BETA VERSION CREATOR STUDIO</div><h2>Submit a video</h2>
+   <p class="gtv-modal-intro">Share your video with GTV Beta Version. Your creator account details are filled in automatically.</p>
    <div class="gtv-submit-creator-card"><div class="gtv-submit-creator-avatar" id="gtvSubmitCreatorAvatar"></div><div class="gtv-submit-creator-copy"><strong id="gtvSubmitCreatorName"></strong><span id="gtvSubmitCreatorEmail"></span><small>Submitting as this creator</small></div><span class="gtv-creator-check">✓</span></div>
    <form id="gtvSubmitForm" novalidate>
     <label class="gtv-field"><span>Video title <b>*</b></span><input id="gtvVideoTitle" type="text" maxlength="100" required placeholder="Enter a clear title"></label>
@@ -179,24 +179,24 @@
      <label class="gtv-field"><span id="gtvVideoUrlLabel">Video link <b>*</b></span><input id="gtvVideoUrl" type="url" maxlength="1000" required placeholder="Choose a platform first"><small class="gtv-field-help" id="gtvVideoUrlHelp">Paste the video or post URL from the selected connected platform.</small></label>
     
     <div class="gtv-preview-action-row"><button class="gtv-secondary-action" id="gtvPreviewVideo" type="button" disabled>▶ Preview video</button><span id="gtvPreviewState">Choose a connected platform and paste its video link.</span></div>
-    <div class="gtv-submit-terms-row" id="gtvSubmitTermsRow" hidden><div class="gtv-terms-status" id="gtvTermsStatus"><span>✓</span> Preview confirmed. Read the terms next.</div><button class="gtv-terms-link" id="gtvOpenTerms" type="button">Read GTV guidelines &amp; terms</button></div>
+    <div class="gtv-submit-terms-row" id="gtvSubmitTermsRow" hidden><div class="gtv-terms-status" id="gtvTermsStatus"><span>✓</span> Preview confirmed. Read the terms next.</div><button class="gtv-terms-link" id="gtvOpenTerms" type="button">Read GTV Beta Version guidelines &amp; terms</button></div>
     <p class="gtv-form-error" id="gtvSubmitError" role="alert" hidden></p>
     <div class="gtv-submit-footer"><button class="gtv-secondary-action" type="button" data-gtv-close>Cancel</button><button class="gtv-primary-action gtv-publish-button" id="gtvPublishVideo" type="submit" disabled>Publish for review</button></div>
-   </form><p class="gtv-code-warning">Your submission is saved to your creator profile and remains pending until GTV review.</p>
+   </form><p class="gtv-code-warning">Your submission is saved to your creator profile and remains pending until GTV Beta Version review.</p>
   </div>
   <div id="gtvPreviewView" class="gtv-preview-view" hidden><div class="gtv-modal-kicker">VIDEO CHECK</div><h2>Check this video</h2><p class="gtv-modal-intro">Confirm that this is the correct video before continuing.</p><div class="gtv-preview-player" id="gtvPreviewPlayer"><iframe id="gtvPreviewFrame" title="YouTube video preview" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="gtv-preview-external-link" id="gtvPreviewExternalLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open video on selected platform ↗</a><p class="gtv-preview-note" id="gtvPreviewNote">For other platforms, open the link on its website, check it, then return here to confirm.</p><div class="gtv-submit-footer"><button class="gtv-secondary-action" id="gtvPreviewBack" type="button">Back to details</button><button class="gtv-primary-action" id="gtvConfirmPreview" type="button">Confirm this video</button></div></div>
-  <div id="gtvTermsView" class="gtv-terms-view" hidden><div class="gtv-modal-kicker">GTV SUBMISSION RULES</div><h2>Guidelines, terms &amp; risks</h2><p class="gtv-modal-intro">Initial draft acknowledgement. The complete GTV policy text can be added here before public launch.</p><div class="gtv-terms-scroll">
-    <h3>1. Video ownership and permission</h3><p>Only submit a video link from an account connected to your GTV creator profile that you own or have permission to share. Do not misuse another creator's copyright, trademarks, identity, or other rights.</p>
+  <div id="gtvTermsView" class="gtv-terms-view" hidden><div class="gtv-modal-kicker">GTV BETA VERSION SUBMISSION RULES</div><h2>Guidelines, terms &amp; risks</h2><p class="gtv-modal-intro">Initial draft acknowledgement. The complete GTV Beta Version policy text can be added here before public launch.</p><div class="gtv-terms-scroll">
+    <h3>1. Video ownership and permission</h3><p>Only submit a video link from an account connected to your GTV Beta Version creator profile that you own or have permission to share. Do not misuse another creator's copyright, trademarks, identity, or other rights.</p>
     <h3>2. Content and safety</h3><p>Submitted videos must follow applicable laws and the selected platform's applicable terms and Community Guidelines. Do not submit illegal, deceptive, abusive, exploitative, or harmful content.</p>
-    <h3>3. Review and publication</h3><p>Submission does not guarantee approval or public placement. GTV may review, decline, hide, or remove submissions under its final policies. A submission stays pending until GTV review is complete.</p>
-    <h3>4. External video availability</h3><p>Videos are hosted by the selected third-party platform, not GTV. Playback, embedding, age restrictions, regional availability, and removal are controlled in part by that platform and the video owner. GTV cannot guarantee continuous playback.</p>
+    <h3>3. Review and publication</h3><p>Submission does not guarantee approval or public placement. GTV Beta Version may review, decline, hide, or remove submissions under its final policies. A submission stays pending until GTV Beta Version review is complete.</p>
+    <h3>4. External video availability</h3><p>Videos are hosted by the selected third-party platform, not GTV Beta Version. Playback, embedding, age restrictions, regional availability, and removal are controlled in part by that platform and the video owner. GTV Beta Version cannot guarantee continuous playback.</p>
     <h3>5. Creator responsibility</h3><p>You are responsible for accurate titles, categories, descriptions, and links. Do not include personal information you do not want publicly displayed.</p>
-    <h3>6. Draft policy notice</h3><p>This is an initial prototype acknowledgement, not the final GTV terms and risk policy. The complete policy should replace or expand this text before the public service launches.</p>
+    <h3>6. Draft policy notice</h3><p>This is an initial prototype acknowledgement, not the final GTV Beta Version terms and risk policy. The complete policy should replace or expand this text before the public service launches.</p>
    </div><label class="gtv-terms-accept"><input type="checkbox" id="gtvAcceptTerms"><span>I have read and agree to the submission guidelines and draft terms above.</span></label><p class="gtv-form-error" id="gtvTermsError" role="alert" hidden></p><div class="gtv-submit-footer"><button class="gtv-secondary-action" id="gtvTermsBack" type="button">Back</button><button class="gtv-primary-action" id="gtvAcceptTermsButton" type="button" disabled>Accept &amp; continue</button></div></div>
-  <div id="gtvSubmissionSuccess" hidden><div class="gtv-success-mark">✓</div><div class="gtv-modal-kicker">SUBMISSION RECEIVED</div><h2>Your video is submitted for review</h2><p class="gtv-modal-intro">Your video has been saved to your creator profile. It will not appear in the public GTV feed until reviewed and approved.</p><div class="gtv-submission-receipt"><span>VIDEO</span><strong id="gtvSubmittedTitle"></strong><span>STATUS</span><strong class="gtv-pending-label">Pending GTV review</strong></div><button class="gtv-primary-action" id="gtvSubmissionDone" type="button">Done</button></div>
+  <div id="gtvSubmissionSuccess" hidden><div class="gtv-success-mark">✓</div><div class="gtv-modal-kicker">SUBMISSION RECEIVED</div><h2>Your video is submitted for review</h2><p class="gtv-modal-intro">Your video has been saved to your creator profile. It will not appear in the public GTV Beta Version feed until reviewed and approved.</p><div class="gtv-submission-receipt"><span>VIDEO</span><strong id="gtvSubmittedTitle"></strong><span>STATUS</span><strong class="gtv-pending-label">Pending GTV Beta Version review</strong></div><button class="gtv-primary-action" id="gtvSubmissionDone" type="button">Done</button></div>
 
   <div id="gtvLookupView" class="gtv-lookup-view" hidden>
-   <div class="gtv-modal-kicker">YOUR GTV ACCOUNT</div>
+   <div class="gtv-modal-kicker">YOUR GTV BETA VERSION ACCOUNT</div>
    <h2 id="gtvLookupTitle">Open your creator profile</h2>
    <p class="gtv-modal-intro" id="gtvLookupIntro">Enter the G-Code you received when you registered. Your creator profile will open on this page.</p>
    <form id="gtvLookupForm">
@@ -207,7 +207,7 @@
    <p class="gtv-code-warning">Your G-Code is used only to find your creator profile.</p>
   </div>
   <div id="gtvProfileView" class="gtv-profile-page" hidden>
-   <header class="gtv-profile-header"><a class="gtv-profile-brand" href="index.html"><span class="gtv-profile-brand-mark">G</span><span><strong>GTV</strong><small>CREATOR PROFILE</small></span></a><div class="gtv-profile-header-actions"><button class="gtv-profile-switch" id="gtvSwitchProfile" type="button">Switch profile</button><button class="gtv-profile-delete-account" id="gtvDeleteAccount" type="button">Delete account</button><button class="gtv-profile-close" type="button" data-gtv-close><span aria-hidden="true">×</span> Close profile</button></div></header>
+   <header class="gtv-profile-header"><a class="gtv-profile-brand" href="index.html"><span class="gtv-profile-brand-mark">G</span><span><strong>GTV</strong><small>BETA VERSION · FREE ON WEB · CREATOR PROFILE</small></span></a><div class="gtv-profile-header-actions"><button class="gtv-profile-switch" id="gtvSwitchProfile" type="button">Switch profile</button><button class="gtv-profile-delete-account" id="gtvDeleteAccount" type="button">Delete account</button><button class="gtv-profile-close" type="button" data-gtv-close><span aria-hidden="true">×</span> Close profile</button></div></header>
    <main class="gtv-profile-content">
     <section class="gtv-profile-hero" aria-label="Creator information"><div class="gtv-profile-avatar" id="gtvProfileAvatar" aria-hidden="true"></div><div class="gtv-profile-identity"><div class="gtv-modal-kicker">GTV CREATOR</div><h2 id="gtvProfileName"></h2><p class="gtv-profile-bio" id="gtvProfileBio"></p><div class="gtv-profile-socials" id="gtvProfileSocials" aria-label="Social links"></div>
      <button class="gtv-gtv-subscribe-button gtv-profile-gtv-subscribe" id="gtvProfileGtvSubscribe" type="button" hidden>Subscribe</button>
@@ -239,11 +239,11 @@
     </section>
     <section class="gtv-profile-member-card-section" id="gtvProfileMemberCardSection" aria-labelledby="gtvProfileMemberCardTitle">
      <div class="gtv-profile-section-heading"><div><span class="gtv-modal-kicker">ACCOUNT PROOF</span><h3 id="gtvProfileMemberCardTitle">Creator membership card</h3></div><button class="gtv-primary-action gtv-member-card-download" id="gtvDownloadProfileCard" type="button">Download PNG</button></div>
-     <div class="gtv-member-card" id="gtvProfileMemberCard" role="img" aria-label="GTV creator membership card">
+     <div class="gtv-member-card" id="gtvProfileMemberCard" role="img" aria-label="GTV Beta Version creator membership card">
  <div class="gtv-member-card-top">
-  <div class="gtv-member-card-brand"><span class="gtv-member-card-mark">G</span><span><strong>GTV</strong><small>GENEART VIDEO THEATRE</small></span></div>
+  <div class="gtv-member-card-brand"><span class="gtv-member-card-mark">G</span><span><strong>GTV</strong><small>BETA VERSION · FREE ON WEB · GENEART VIDEO THEATRE</small></span></div>
   <span class="gtv-member-card-contactless" aria-hidden="true">)))</span>
-  <span class="gtv-member-card-edition">CREATOR EDITION</span>
+  <span class="gtv-member-card-edition">BETA VERSION · FREE ON WEB</span>
  </div>
  <div class="gtv-member-card-chip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
  <div class="gtv-member-card-code"><span>G-CODE · PRIVATE ACCOUNT CODE</span><strong data-card-code></strong></div>
@@ -262,13 +262,13 @@
      <div class="gtv-profile-detail"><span>Videos uploaded</span><strong id="gtvProfileVideoCount">0 videos</strong></div>
     </section>
     <section class="gtv-profile-videos" aria-labelledby="gtvProfileVideosTitle"><div class="gtv-profile-section-heading"><div><span class="gtv-modal-kicker">CREATOR LIBRARY</span><h3 id="gtvProfileVideosTitle">Videos</h3></div></div><div class="gtv-profile-video-grid" id="gtvProfileVideos"></div></section>
-    <footer class="gtv-profile-footer">GTV · GeneArt Video Theatre</footer>
+    <footer class="gtv-profile-footer">GTV BETA VERSION · FREE ON WEB · GENEART VIDEO THEATRE</footer>
    </main>
   </div>
   <div id="gtvVideoDetailView" class="gtv-video-detail-page" hidden>
    <header class="gtv-video-detail-header">
-    <a class="gtv-profile-brand" href="index.html"><span class="gtv-profile-brand-mark">G</span><span><strong>GTV</strong><small>GENEART VIDEO THEATRE</small></span></a>
-    <button class="gtv-video-detail-back" type="button" data-gtv-close>← Back to GTV</button>
+    <a class="gtv-profile-brand" href="index.html"><span class="gtv-profile-brand-mark">G</span><span><strong>GTV</strong><small>BETA VERSION · FREE ON WEB · GENEART VIDEO THEATRE</small></span></a>
+    <button class="gtv-video-detail-back" type="button" data-gtv-close>← Back to GTV Beta Version</button>
    </header>
    <main class="gtv-video-detail-layout">
     <section class="gtv-video-detail-main" id="gtvVideoDetailMain" aria-label="Selected video and related content">
@@ -281,7 +281,7 @@
       <p class="gtv-video-detail-meta" id="gtvVideoDetailMeta"></p>
       <div class="gtv-video-detail-creator">
        <div class="gtv-video-detail-creator-avatar" id="gtvVideoDetailCreatorAvatar"></div>
-       <strong id="gtvVideoDetailCreatorName">GTV creator</strong>
+       <strong id="gtvVideoDetailCreatorName">GTV Beta Version creator</strong>
        <button class="gtv-gtv-subscribe-button gtv-video-detail-subscribe" id="gtvVideoDetailSubscribe" type="button" hidden>Subscribe Me</button>
       </div>
       <p class="gtv-video-detail-description" id="gtvVideoDetailDescription" hidden></p>
@@ -319,6 +319,6 @@
 
 <div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
 <script src="data/test-feed.js?v=20261213-catalogue-01" defer></script>
-<script src="gtv.js?v=20261213-player-detail-layout-08" defer></script>
+<script src="gtv.js?v=20261213-gtv-beta-brand-01" defer></script>
 </body>
 </html>
