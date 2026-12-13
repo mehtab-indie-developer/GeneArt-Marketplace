@@ -6,7 +6,7 @@
  <filter id="soft"><feGaussianBlur stdDeviation="17"/></filter>
 </defs>
 <rect width="1200" height="675" fill="#080c13"/><rect x="12" y="12" width="1176" height="651" rx="13" fill="url(#bg)" stroke="#354052"/>
-<rect x="12" y="12" width="1176" height="42" rx="13" fill="#151d2b"/><text x="31" y="38" fill="#eaf0fb" font-family="Arial" font-size="12" font-weight="bold" letter-spacing="1.4">VIBEEDIT</text><text x="510" y="37" fill="#acbbd3" font-family="Arial" font-size="10">Crop &amp; colour workspace</text>
+<rect x="12" y="12" width="1176" height="42" rx="13" fill="#151d2b"/><text x="31" y="38" fill="#eaf0fb" font-family="Arial" font-size="12" font-weight="bold" letter-spacing="1.4">VIBEEDIT BETA VERSION</text><text x="510" y="37" fill="#acbbd3" font-family="Arial" font-size="10">Crop &amp; colour workspace</text>
 <rect x="28" y="70" width="245" height="570" rx="8" fill="#151f2e" stroke="#2c3a4e"/>
 <text x="48" y="98" fill="#9cb0cc" font-family="Arial" font-size="8" letter-spacing="1.6">CANVAS FORMAT</text>
 <text x="48" y="122" fill="#f0f4fc" font-family="Arial" font-size="15" font-weight="bold">Choose crop ratio</text>
