@@ -247,10 +247,11 @@ jobs:
           test "$(find GeneArt-Features-Button-Update/assets/materials -name '*_1k.zip' | wc -l)" -eq 10
           test "$(find GeneArt-Features-Button-Update/assets/materials -name '*_2k.png' | wc -l)" -eq 50
           test "$(find GeneArt-Features-Button-Update/assets/materials -name 'preview.webp' | wc -l)" -eq 10
+          test "$(grep -c '"mapDownloads2k":' GeneArt-Features-Button-Update/app.js)" -eq 10
           while IFS= read -r file; do
             size=$(stat -c%s "$file")
-            test "$size" -lt 26214400 || { echo "2K map exceeds Cloudflare 25 MiB limit: $file"; exit 1; }
-          done < <(find GeneArt-Features-Button-Update/assets/materials -name '*_2k.png')
+            test "$size" -lt 26214400 || { echo "Texture asset exceeds Cloudflare 25 MiB limit: $file"; exit 1; }
+          done < <(find GeneArt-Features-Button-Update/assets/materials -type f \( -name '*_2k.png' -o -name '*_1k.zip' \))
           test "$(find GeneArt-Features-Button-Update/assets/arts -name 'met-*.jpg' | wc -l)" -eq 4
           echo "New art and PBR texture assets:"
           find GeneArt-Features-Button-Update/assets/materials -type f -printf '%p %s bytes\n' | sort
