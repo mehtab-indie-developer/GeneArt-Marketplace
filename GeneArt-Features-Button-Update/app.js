@@ -3292,7 +3292,7 @@ const ASSETS = [
     vfxType: 'Light Cookie & Shader Mask Texture Library', vfxPipeline: 'PNG light cookies · streak, ring, cone, blur and noise variants',
     vfxQuality: 'Original source pack · static texture preview',
     description: 'A Kenney light-mask library for stylized spotlight cookies, 2D lighting overlays and shader-driven effects. Includes Default, Inverted and Transparent PNG variants.',
-    format: 'ZIP · 457 original PNG light-mask variants + license', fileSize: 'Original source textures · under 25 MB upload limit',
+    format: 'ZIP · 456 original PNG light-mask variants + license', fileSize: 'Original source textures · under 25 MB upload limit',
     compatibility: 'PNG texture masks only. Import them into any engine or DCC tool that supports PNG textures. No native Unreal material/Niagara projects, Unity VFX Graph assets, Godot scenes or Blender projects are included.',
     platforms: [{ name: 'PNG Texture Workflow', icon: 'PNG' }],
     license: 'CC0 1.0 — attribution is not required; credit to Kenney is appreciated.',
@@ -9627,3 +9627,5 @@ if (document.readyState === 'loading') {
 // Re-run CC0 source-pack importer after fixing source paths.
 
 // Trigger sparse-only VFX source import for the Kenney light and splat packs.
+
+// Retry CC0 import after confirming Light Masks PNG count.
