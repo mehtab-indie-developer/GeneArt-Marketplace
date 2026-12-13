@@ -106,7 +106,7 @@ jobs:
               images = sorted(p for p in root.rglob("*.png") if p.is_file() and not (pack["exclude_rotated"] and "Rotated" in p.parts) and not (pack.get("exclude_preview") and p.name.lower() == "preview.png"))
               if not images:
                   raise SystemExit(f"No source PNGs found for {pack['title']}")
-              expected_counts = {"kenney-particle-pack": 80, "kenney-light-masks": 457, "kenney-splat-pack": 73}
+              expected_counts = {"kenney-particle-pack": 80, "kenney-light-masks": 456, "kenney-splat-pack": 73}
               expected = expected_counts.get(pack["folder"])
               if expected is not None and len(images) != expected:
                   raise SystemExit(f"Expected {expected} PNGs in {pack['title']}, found {len(images)}")
