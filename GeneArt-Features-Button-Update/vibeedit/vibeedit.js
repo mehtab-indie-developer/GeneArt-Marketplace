@@ -1382,7 +1382,8 @@ function renderInspector(){
    event.preventDefault();const key=handle.dataset.bezierHandle,svg=handle.closest('svg');
    const move=e=>{
     const rect=svg.getBoundingClientRect();if(!rect.width||!rect.height)return;
-    const x=clamp((e.clientX-rect.left)/rect.width,0,1),y=clamp(1-(e.clientY-rect.top)/rect.height,0,1);
+    const svgX=(e.clientX-rect.left)/rect.width*240,svgY=(e.clientY-rect.top)/rect.height*160;
+    const x=clamp((svgX-20)/200,0,1),y=clamp((140-svgY)/120,0,1);
     updateBezier(key==='p1'?'x1':'x2',x);
     updateBezier(key==='p1'?'y1':'y2',y);
    };
