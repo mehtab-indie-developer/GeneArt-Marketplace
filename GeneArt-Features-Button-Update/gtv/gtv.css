@@ -332,3 +332,7 @@ body.gtv-modal-open{overflow:hidden}
 .gtv-preview-external-link{display:inline-flex;align-items:center;justify-content:center;min-height:43px;margin:18px 0;padding:0 20px;border:1px solid #b88a36;border-radius:24px;background:linear-gradient(135deg,#f3dfad,#c49a50);color:#463316;font-size:12px;font-weight:900;text-decoration:none;box-shadow:0 4px 12px rgba(137,99,33,.13)}
 .gtv-preview-external-link:hover{background:linear-gradient(135deg,#f8e8bf,#d0a65a)}
 .gtv-preview-external-link[hidden],.gtv-preview-player[hidden]{display:none!important}
+
+/* Clearly marked, non-subscribable GTV test catalogue cards */
+.gtv-test-content-tag{display:inline-flex;align-items:center;min-height:21px;padding:3px 8px;border:1px solid #e6d9bc;border-radius:7px;background:#fffaf0;color:#89672e;font-size:8px;font-weight:950;letter-spacing:.06em}
+.gtv-feed-creator-static{cursor:default!important;text-decoration:none!important}
