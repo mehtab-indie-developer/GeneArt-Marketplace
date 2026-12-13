@@ -140,18 +140,28 @@ jobs:
                 .toFile(previewPath);
               material.previewPath = 'assets/materials/' + material.slug + '/preview.webp';
               material.creator = Object.keys(metadata.authors || {}).join(', ') || 'Poly Haven Contributors';
-              material.resolutionDownloads = [];
-              for (const resolution of ['1k','2k']) {
-                const zipName = material.id + '_' + resolution + '.zip';
-                const zipPath = path.join(folder, zipName);
-                execFileSync('zip', ['-q', '-j', zipPath, ...mapFilesByResolution[resolution]]);
-                material.resolutionDownloads.push({
-                  label:resolution.toUpperCase() + ' PBR ZIP',
-                  size:resolution === '1k' ? '1024 × 1024 maps' : '2048 × 2048 maps',
-                  kind:'file',
-                  url:'assets/materials/' + material.slug + '/' + zipName
-                });
-                console.log('Packed local PBR bundle:', zipPath, fs.statSync(zipPath).size, 'bytes');
+              const zipName = material.id + '_1k.zip';
+              const zipPath = path.join(folder, zipName);
+              execFileSync('zip', ['-q', '-j', zipPath, ...mapFilesByResolution['1k']]);
+              material.resolutionDownloads = [{
+                label:'1K PBR ZIP',
+                size:'1024 × 1024 maps',
+                kind:'file',
+                url:'assets/materials/' + material.slug + '/' + zipName,
+                filename:zipName
+              }];
+              material.mapDownloads2k = maps.map(map => ({
+                label:map.key === 'nor_gl' ? 'Normal · 2K' :
+                  map.key === 'displacement' ? 'Displacement · 2K' :
+                  map.key.toUpperCase() + ' · 2K',
+                filename:material.id + '_' + map.suffix + '_2k.png',
+                url:'assets/materials/' + material.slug + '/' + material.id + '_' + map.suffix + '_2k.png'
+              }));
+              console.log('Packed local 1K PBR bundle:', zipPath, fs.statSync(zipPath).size, 'bytes');
+              for (const map of maps) {
+                const twoKFile = path.join(folder, material.id + '_' + map.suffix + '_2k.png');
+                const size = fs.statSync(twoKFile).size;
+                if (size >= 25 * 1024 * 1024) throw new Error('2K map exceeds Cloudflare 25 MiB per-file limit: ' + twoKFile + ' (' + size + ' bytes)');
               }
               const readme = [
                 material.name,
@@ -195,13 +205,14 @@ jobs:
               },
               description:'CC0 physically based ' + material.name.toLowerCase() + ' material from Poly Haven. Includes local 1K and 2K diffuse, OpenGL normal, packed ARM, ambient occlusion and displacement maps. The catalogue preview is optimized WebP.',
               format:'PNG · 1K / 2K PBR texture maps · WebP preview',
-              fileSize:'Five local maps per resolution · downloadable ZIP bundles',
+              fileSize:'1K PBR ZIP · 2K individual map downloads',
               compatibility:'Blender · Unreal Engine · Unity · Three.js',
               platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],
               license:'CC0 1.0 Universal · Poly Haven',
               creatorName:material.creator + ' · Poly Haven',
               creatorUrl:'https://polyhaven.com/a/' + material.id,
               resolutions:material.resolutionDownloads,
+              mapDownloads2k:material.mapDownloads2k,
               subcategories:[material.subcategory], tags:material.tags.concat(['PBR','CC0','Poly Haven']),
               featured:true, date:'2026-12-14', downloads:[]
             };
@@ -209,14 +220,9 @@ jobs:
           }
 
           (async () => {
-            const art = await importMetArt();
             const textures = await importPolyHaven();
             const appPath = path.join(root, 'app.js');
             let app = fs.readFileSync(appPath, 'utf8');
-            const artAnchor = "  {\n    id: 'motion-curves',";
-            if (!app.includes(artAnchor)) throw new Error('Could not locate Art catalogue insertion point');
-            const newArt = art.filter(item => !app.includes("id: '" + item.id + "'") && !app.includes('id: "' + item.id + '"') && !app.includes('"id": "' + item.id + '"'));
-            if (newArt.length) app = app.replace(artAnchor, newArt.map(artEntry).join('\n') + '\n' + artAnchor);
             const textureAnchor = "  {id:'clean-asphalt'";
             if (!app.includes(textureAnchor)) throw new Error('Could not locate texture catalogue insertion point');
             const newTextures = textures.filter(item => !app.includes('"id": "polyhaven-' + item.slug + '"') && !app.includes("id:'polyhaven-" + item.slug + "'") && !app.includes('id: "polyhaven-' + item.slug + '"'));
@@ -239,8 +245,12 @@ jobs:
         run: |
           node --check GeneArt-Features-Button-Update/app.js
           test "$(find GeneArt-Features-Button-Update/assets/materials -name '*_1k.zip' | wc -l)" -eq 10
-          test "$(find GeneArt-Features-Button-Update/assets/materials -name '*_2k.zip' | wc -l)" -eq 10
+          test "$(find GeneArt-Features-Button-Update/assets/materials -name '*_2k.png' | wc -l)" -eq 50
           test "$(find GeneArt-Features-Button-Update/assets/materials -name 'preview.webp' | wc -l)" -eq 10
+          while IFS= read -r file; do
+            size=$(stat -c%s "$file")
+            test "$size" -lt 26214400 || { echo "2K map exceeds Cloudflare 25 MiB limit: $file"; exit 1; }
+          done < <(find GeneArt-Features-Button-Update/assets/materials -name '*_2k.png')
           test "$(find GeneArt-Features-Button-Update/assets/arts -name 'met-*.jpg' | wc -l)" -eq 4
           echo "New art and PBR texture assets:"
           find GeneArt-Features-Button-Update/assets/materials -type f -printf '%p %s bytes\n' | sort
