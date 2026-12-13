@@ -525,7 +525,7 @@ body>.shell,.shell{display:block!important;min-height:100vh!important;height:aut
 }
 
 /* Texture Studio uses a compact header so its fixed editor starts immediately under the section navigation. */
-body.texture-mode .shell>.topbar{height:54px!important;min-height:54px!important;padding:0 16px!important}
+body.texture-mode .shell>.topbar{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:30!important;height:54px!important;min-height:54px!important;padding:0 16px!important}\nbody.texture-mode .shell>.studio-nav{position:fixed!important;top:54px!important;left:0!important;right:0!important;z-index:25!important;width:100%!important;margin:0!important}
 </style><style id="textureUvEditorStyles">
 .texture-uv-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);gap:12px;margin-top:10px}
 .texture-uv-preview-shell{min-width:0;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
