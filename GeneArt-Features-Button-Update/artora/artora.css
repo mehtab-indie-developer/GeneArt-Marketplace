@@ -5299,3 +5299,7 @@ html,body{
   .paint-wheel-brush i{font-size:16px}
   .paint-wheel-brush small{font-size:5px}
 }
+
+.app-shell.paint-mode .workspace{background:#edf0f2!important}
+.app-shell.paint-mode .editor{background:#edf0f2!important}
+.app-shell.paint-mode .stage-hint{color:#60737e!important;background:rgba(249,251,252,.94)!important;border:1px solid #c4d0d6!important}
