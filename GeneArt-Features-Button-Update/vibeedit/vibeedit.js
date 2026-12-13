@@ -116,7 +116,7 @@ const STICKER_CATALOG={
   'BOOM!','POW!','ZAP!','BANG!','POP!','WOW!','WHOOSH','SPARK','BLAST','GLOW UP','LEVEL UP','FLASH','HYPE!','EPIC!','SMASH','CLAP!','SWOOSH','CLICK!','DING!','KABOOM!','HIT!','ZOOM!'
  ]
 };
-const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],markers:[],selectedMarkerId:null,selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,graphSegmentId:null,graphEditorClipId:null,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
+const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],markers:[],selectedMarkerId:null,selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,graphSegmentId:null,graphEditorClipId:null,motionPathClipId:null,motionPathDrag:null,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
 let editorLoadingTimer=null;
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const tempCanvas=document.createElement('canvas'),tempCtx=tempCanvas.getContext('2d',{willReadFrequently:true});
@@ -1087,6 +1087,7 @@ function drawFrame(t){
  $('#timeReadout').textContent=fmt(target)+' / '+fmt(totalDuration());
  const playhead=$('#timelinePlayhead');if(playhead)playhead.style.left=(76+target*state.zoom)+'px';
  updatePreviewSelection();
+ updateMotionPathOverlay();
 }
 function syncMedia(t,play){
  const clips=state.clips.filter(c=>!['text','particle'].includes(c.track)&&t>=c.start&&t<c.start+c.duration);
@@ -1146,6 +1147,11 @@ function keyframePanelMarkup(clip,isText){
   '</div>'+
   '<div class="keyframe-actions keyframe-secondary"><button type="button" class="small-action danger" data-keyframe-action="remove" '+(current?'':'disabled')+'>Remove at playhead</button><small>Time '+fmt(local)+' / '+fmt(clip.duration)+'</small></div>'+
   '<div class="keyframe-list" aria-label="Clip keyframes">'+(chips||'<span class="keyframe-empty">No keyframes yet</span>')+'</div>'+
+  '<button type="button" class="motion-path-launch" data-motion-path-toggle aria-controls="motionPathOverlay" aria-expanded="'+(state.motionPathClipId===clip.id?'true':'false')+'" '+(frames.length>=2?'':'disabled')+'>'+
+   '<span class="motion-path-launch-icon" aria-hidden="true">⌁</span>'+
+   '<span class="motion-path-launch-copy"><strong>'+(state.motionPathClipId===clip.id?'Hide Motion Path':'Show Motion Path')+'</strong><small>'+(frames.length>=2?'View and drag numbered keyframe points on the preview':'Add 2 keyframes to create a motion path')+'</small></span>'+
+   '<span class="motion-path-launch-state">'+(state.motionPathClipId===clip.id?'HIDE':'SHOW')+'</span>'+
+  '</button>'+
   '<button type="button" class="graph-editor-launch" data-graph-editor-toggle aria-controls="keyframeGraphPanel" aria-expanded="'+(state.graphEditorClipId===clip.id?'true':'false')+'" '+(frames.length>=2?'':'disabled')+'>'+
    '<span class="graph-editor-launch-icon" aria-hidden="true">⌁</span>'+
    '<span class="graph-editor-launch-copy"><strong>'+(state.graphEditorClipId===clip.id?'Hide Graph Editor':'Open Graph Editor')+'</strong><small>'+(frames.length>=2?'Adjust animation speed and easing':'Add 2 keyframes to enable this tool')+'</small></span>'+
@@ -1354,6 +1360,12 @@ function renderInspector(){
   });
  });
  const graph=host.querySelector('[data-keyframe-graph]'),segment=selectedGraphSegment(clip);
+ host.querySelector('[data-motion-path-toggle]')?.addEventListener('click',()=>{
+  if(clipKeyframes(clip).length<2)return;
+  state.motionPathClipId=state.motionPathClipId===clip.id?null:clip.id;
+  renderInspector();drawFrame(state.playhead);
+  toast(state.motionPathClipId===clip.id?'Motion path visible · drag a numbered point to reshape the animation.':'Motion path hidden.');
+ });
  host.querySelector('[data-graph-editor-toggle]')?.addEventListener('click',()=>{
   if(clipKeyframes(clip).length<2)return;
   const shouldOpen=state.graphEditorClipId!==clip.id;
@@ -1656,6 +1668,69 @@ function updatePreviewSelection(){
  let w=82,h=25;
  if(!isText){const a=assetById(c.assetId),d=dimensions(a?.el);if(d){let base=c.fit==='contain'?Math.min(canvas.width/d.w,canvas.height/d.h):Math.max(canvas.width/d.w,canvas.height/d.h);base*=clamp(c.scale||1,.2,5);w=clamp(d.w*base/canvas.width*100,10,100);h=clamp(d.h*base/canvas.height*100,8,100);}else{w=60;h=60;}}
  box.hidden=false;box.style.left=x+'%';box.style.top=y+'%';box.style.width=w+'%';box.style.height=h+'%';box.style.transform='translate(-50%,-50%)';
+}
+function motionPathKeys(clip){
+ return clip?.track==='text'?['textX','textY']:['positionX','positionY'];
+}
+function motionPathPoints(clip){
+ const keys=motionPathKeys(clip);
+ return clipKeyframes(clip).map(frame=>({
+  frame,
+  x:clamp(Number(frame.values?.[keys[0]]??clip[keys[0]]??50),0,100),
+  y:clamp(Number(frame.values?.[keys[1]]??clip[keys[1]]??50),0,100)
+ }));
+}
+function updateMotionPathOverlay(){
+ const svg=$('#motionPathOverlay');if(!svg)return;
+ const clip=selectedClip(),frames=clip?clipKeyframes(clip):[];
+ const visible=!!clip&&state.motionPathClipId===clip.id&&!!keyframeType(clip)&&frames.length>=2;
+ svg.hidden=!visible;
+ const line=svg.querySelector('[data-motion-path-line]'),group=svg.querySelector('[data-motion-path-points]'),current=svg.querySelector('[data-motion-current]');
+ if(!visible){if(line)line.setAttribute('d','');if(group)group.innerHTML='';if(current)current.hidden=true;return;}
+ const points=motionPathPoints(clip),path=points.map((point,index)=>(index?'L':'M')+point.x.toFixed(2)+' '+point.y.toFixed(2)).join(' ');
+ if(line)line.setAttribute('d',path);
+ if(group)group.innerHTML=points.map((point,index)=>
+  '<g class="motion-path-node">'+
+   '<circle class="motion-path-point" data-motion-point="'+txt(point.frame.id)+'" data-keyframe-time="'+point.frame.time+'" cx="'+point.x.toFixed(2)+'" cy="'+point.y.toFixed(2)+'" r="1.45" tabindex="0" role="slider" aria-label="Motion path keyframe '+(index+1)+' at '+fmt(point.frame.time)+'"/>'+
+   '<text class="motion-path-number" x="'+point.x.toFixed(2)+'" y="'+point.y.toFixed(2)+'">'+(index+1)+'</text>'+
+  '</g>'
+ ).join('');
+ if(current){
+  const isInside=state.playhead>=clip.start-.001&&state.playhead<=clip.start+clip.duration+.001;
+  const animated=keyframeValuesAt(clip,state.playhead),keys=motionPathKeys(clip);
+  current.hidden=!isInside||!Number.isFinite(Number(animated[keys[0]]))||!Number.isFinite(Number(animated[keys[1]]));
+  if(!current.hidden){current.setAttribute('cx',clamp(animated[keys[0]],0,100));current.setAttribute('cy',clamp(animated[keys[1]],0,100));}
+ }
+}
+function startMotionPathDrag(event){
+ if(event.button!==0||state.exporting)return;
+ const point=event.target.closest?.('[data-motion-point]');if(!point)return;
+ const clip=selectedClip();if(!clip||state.motionPathClipId!==clip.id)return;
+ const frame=clip.keyframes?.find(item=>item.id===point.dataset.motionPoint);if(!frame)return;
+ const svg=$('#motionPathOverlay');if(!svg)return;
+ const pointerId=event.pointerId;
+ state.motionPathDrag={clipId:clip.id,frameId:frame.id,pointerId,svg};
+ try{svg.setPointerCapture(pointerId);}catch(_){}
+ event.preventDefault();
+}
+function moveMotionPathDrag(event){
+ const drag=state.motionPathDrag;if(!drag||event.pointerId!==drag.pointerId)return;
+ const clip=state.clips.find(item=>item.id===drag.clipId),frame=clip?.keyframes?.find(item=>item.id===drag.frameId);
+ if(!clip||!frame)return;
+ const rect=drag.svg.getBoundingClientRect();if(!rect.width||!rect.height)return;
+ const x=clamp((event.clientX-rect.left)/rect.width*100,0,100),y=clamp((event.clientY-rect.top)/rect.height*100,0,100);
+ const keys=motionPathKeys(clip);
+ if(!frame.values)frame.values={};
+ frame.values[keys[0]]=Math.round(x*100)/100;
+ frame.values[keys[1]]=Math.round(y*100)/100;
+ drawFrame(state.playhead);
+}
+function endMotionPathDrag(event){
+ const drag=state.motionPathDrag;if(!drag||(event?.pointerId!=null&&event.pointerId!==drag.pointerId))return;
+ state.motionPathDrag=null;
+ try{if(drag.svg.hasPointerCapture(drag.pointerId))drag.svg.releasePointerCapture(drag.pointerId);}catch(_){}
+ updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();
+ toast('Motion path point updated.');
 }
 function hitTestPreview(event){
  const rect=canvas.getBoundingClientRect();
@@ -1973,6 +2048,11 @@ function wireStudioEnhancements(){
  $('#timelineScroll').addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault();});
  $('#timelineScroll').addEventListener('drop',e=>{if(e.dataTransfer.files?.length){e.preventDefault();importFiles(e.dataTransfer.files);}});
  canvas.addEventListener('pointerdown',startCanvasDrag);
+ const motionPathSvg=$('#motionPathOverlay');
+ motionPathSvg?.addEventListener('pointerdown',startMotionPathDrag);
+ motionPathSvg?.addEventListener('pointermove',moveMotionPathDrag);
+ window.addEventListener('pointerup',endMotionPathDrag);
+ window.addEventListener('pointercancel',endMotionPathDrag);
  $('#previewStage').addEventListener('dblclick',beginInlineTextEdit);
  $('#previewStage').addEventListener('dblclick',beginInlineTextEdit);
  window.addEventListener('pointermove',moveCanvasDrag);
