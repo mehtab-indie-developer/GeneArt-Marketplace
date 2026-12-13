@@ -17,15 +17,16 @@ const API = 'https://api.polyhaven.com';
 const TARGET_NEW_ASSETS = 20;
 const MAX_STATIC_ZIP_BYTES = 24 * 1024 * 1024;
 const HEADERS = { 'User-Agent': 'GeneArtMarketplace/1.0 (Powered by Poly Haven)' };
+const REQUEST_TIMEOUT_MS = 30000;
 
 async function getJson(url) {
-  const response = await fetch(url, { headers: HEADERS });
+  const response = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
   return response.json();
 }
 
 async function getBuffer(url, minimumBytes = 400) {
-  const response = await fetch(url, { headers: HEADERS, redirect: 'follow' });
+  const response = await fetch(url, { headers: HEADERS, redirect: 'follow', signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   if (!response.ok) throw new Error('Download failed (' + response.status + '): ' + url);
   const buffer = Buffer.from(await response.arrayBuffer());
   if (buffer.length < minimumBytes) throw new Error('Downloaded file is too small: ' + url);
