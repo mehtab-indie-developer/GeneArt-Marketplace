@@ -1686,15 +1686,20 @@ function updateMotionPathOverlay(){
  const visible=!!clip&&state.motionPathClipId===clip.id&&!!keyframeType(clip)&&frames.length>=2;
  svg.hidden=!visible;
  const line=svg.querySelector('[data-motion-path-line]'),group=svg.querySelector('[data-motion-path-points]'),current=svg.querySelector('[data-motion-current]');
- if(!visible){if(line)line.setAttribute('d','');if(group)group.innerHTML='';if(current)current.hidden=true;return;}
- const points=motionPathPoints(clip),path=points.map((point,index)=>(index?'L':'M')+point.x.toFixed(2)+' '+point.y.toFixed(2)).join(' ');
- if(line)line.setAttribute('d',path);
- if(group)group.innerHTML=points.map((point,index)=>
-  '<g class="motion-path-node">'+
-   '<circle class="motion-path-point" data-motion-point="'+txt(point.frame.id)+'" data-keyframe-time="'+point.frame.time+'" cx="'+point.x.toFixed(2)+'" cy="'+point.y.toFixed(2)+'" r="1.45" tabindex="0" role="slider" aria-label="Motion path keyframe '+(index+1)+' at '+fmt(point.frame.time)+'"/>'+
-   '<text class="motion-path-number" x="'+point.x.toFixed(2)+'" y="'+point.y.toFixed(2)+'">'+(index+1)+'</text>'+
-  '</g>'
- ).join('');
+ if(!visible){if(line)line.setAttribute('d','');if(group)group.innerHTML='';svg.dataset.motionPathSignature='';if(current)current.hidden=true;return;}
+ const points=motionPathPoints(clip);
+ const signature=clip.id+'|'+points.map(point=>point.frame.id+':'+point.x.toFixed(2)+','+point.y.toFixed(2)).join('|');
+ if(svg.dataset.motionPathSignature!==signature){
+  const path=points.map((point,index)=>(index?'L':'M')+point.x.toFixed(2)+' '+point.y.toFixed(2)).join(' ');
+  if(line)line.setAttribute('d',path);
+  if(group)group.innerHTML=points.map((point,index)=>
+   '<g class="motion-path-node">'+
+    '<circle class="motion-path-point" data-motion-point="'+txt(point.frame.id)+'" data-keyframe-time="'+point.frame.time+'" cx="'+point.x.toFixed(2)+'" cy="'+point.y.toFixed(2)+'" r="1.45" tabindex="0" role="slider" aria-label="Motion path keyframe '+(index+1)+' at '+fmt(point.frame.time)+'"/>'+
+    '<text class="motion-path-number" x="'+point.x.toFixed(2)+'" y="'+point.y.toFixed(2)+'">'+(index+1)+'</text>'+
+   '</g>'
+  ).join('');
+  svg.dataset.motionPathSignature=signature;
+ }
  if(current){
   const isInside=state.playhead>=clip.start-.001&&state.playhead<=clip.start+clip.duration+.001;
   const animated=keyframeValuesAt(clip,state.playhead),keys=motionPathKeys(clip);
