@@ -417,18 +417,23 @@ function renderCreatorVideos(profile,isOwner){
   const imageUrl=validUrl(String(video.thumbnailUrl||video.thumbnail||''));
   if(imageUrl){const image=document.createElement('img');image.src=imageUrl;image.alt='';image.loading='lazy';thumb.append(image);}
   else thumb.textContent='▶';
+  const detailItem={video,profile,gCode:currentProfileCode,contentType:String(video.contentType||'video').toLowerCase()==='short'?'short':'video'};
+  const thumbLink=document.createElement('button');thumbLink.type='button';thumbLink.className='gtv-feed-video-thumb-link gtv-profile-video-detail-trigger';
+  thumbLink.setAttribute('aria-label','Open details for '+String(video.title||'video'));thumbLink.append(thumb);
+  thumbLink.addEventListener('click',()=>showVideoDetail(detailItem));
   const info=document.createElement('div');info.className='gtv-profile-video-info';
   const tags=document.createElement('div');tags.className='gtv-profile-video-tags';
   const typeTag=document.createElement('span');typeTag.className='gtv-video-type-tag';typeTag.textContent=(video.contentType||'video')==='short'?'SHORT':'VIDEO';tags.append(typeTag);
   (Array.isArray(video.categories)?video.categories:[]).forEach(category=>{const tag=document.createElement('span');tag.className='gtv-video-category-tag';tag.textContent=String(category);tags.append(tag);});
-  const title=document.createElement('strong');title.textContent=String(video.title||'Untitled upload');
+  const title=document.createElement('button');title.type='button';title.className='gtv-profile-video-title-button';title.textContent=String(video.title||'Untitled upload');
+  title.addEventListener('click',()=>showVideoDetail(detailItem));
   const meta=document.createElement('span');
   const status=String(video.status||(video.approved===true?'approved':'uploaded')).toLowerCase();
   const statusLabel=status==='approved'?'Approved':status==='pending'?'Pending review':status==='rejected'?'Not approved':'Uploaded';
   meta.textContent=(video.createdAt?new Date(video.createdAt).toLocaleDateString()+' · ':'')+statusLabel;
   info.append(tags,title,meta);
   if(video.description){const description=document.createElement('p');description.className='gtv-profile-video-description';description.textContent=String(video.description);info.append(description);}
-  card.append(thumb,info);
+  card.append(thumbLink,info);
   if(isOwner){
    const actions=document.createElement('div');actions.className='gtv-profile-video-actions';
    const remove=document.createElement('button');remove.type='button';remove.className='gtv-video-delete-button';remove.textContent='Delete from GTV';
