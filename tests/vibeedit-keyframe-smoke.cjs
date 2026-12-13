@@ -79,7 +79,12 @@ const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" hei
     await easing.waitFor({ state: 'visible' });
     await easing.selectOption('ease-in');
     assert.equal(await easing.inputValue(), 'ease-in', 'Ease In was not selected');
-    await easing.selectOption('custom');
+    await page.locator('#timelineScroll').click({ position: { x: 82, y: 10 } });
+    const easedScale = Number(await page.locator('#inspectorContent input[data-prop="scale"]').inputValue());
+    assert(easedScale < midpoint - 0.1,
+      'Ease In should interpolate more slowly at the start; linear=' + midpoint + ', eased=' + easedScale);
+    await page.locator('#inspectorContent [data-keyframe-action="previous"]').click();
+    await page.locator('#inspectorContent [data-graph-easing]').selectOption('custom');
     await setRange('#inspectorContent [data-bezier-prop="x1"]', 0.38);
     await setRange('#inspectorContent [data-bezier-prop="y1"]', 0.18);
     await setRange('#inspectorContent [data-bezier-prop="x2"]', 0.72);
@@ -97,12 +102,15 @@ const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" hei
     // Drag the first graph handle and verify its coordinate controls respond.
     const handle = page.locator('#inspectorContent [data-bezier-handle="p1"]');
     const handleBox = await handle.boundingBox();
+    const originalP1X = Number(await page.locator('#inspectorContent [data-bezier-prop="x1"]').inputValue());
     await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2);
     await page.mouse.down();
     await page.mouse.move(handleBox.x + handleBox.width / 2 + 8, handleBox.y + handleBox.height / 2 - 6);
     await page.mouse.up();
     assert.equal(await page.locator('#inspectorContent [data-graph-easing]').inputValue(), 'custom',
       'Dragging graph handles should keep Custom Bezier selected');
+    const movedP1X = Number(await page.locator('#inspectorContent [data-bezier-prop="x1"]').inputValue());
+    assert.notEqual(movedP1X, originalP1X, 'Dragging the SVG handle did not change the P1 X control');
 
     // Save, reopen, and verify keyframes and custom curve controls survive project persistence.
     await page.locator('#saveProjectButton').click();
