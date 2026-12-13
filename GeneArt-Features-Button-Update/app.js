@@ -4304,7 +4304,7 @@ function platformMarkup(platform) {
 }
 function downloadMarkup(asset) {
   if (asset && asset.id === 'orbit-game-kit' && Array.isArray(asset.uiComponents)) {
-    return '<div class="ga-ui-download-grid">' +
+    return '<div class="download-options ga-ui-download-grid">' +
       '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-format="svg"><span class="download-option-icon">SVG</span><span><strong>Editable SVG pack</strong><small>15 original vector components</small></span><b>↓</b></button>' +
       '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-format="png"><span class="download-option-icon">PNG</span><span><strong>PNG image pack</strong><small>Transparent background where supported</small></span><b>↓</b></button>' +
       '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-format="jpg"><span class="download-option-icon">JPG</span><span><strong>JPG image pack</strong><small>Dark background for compatibility</small></span><b>↓</b></button>' +
