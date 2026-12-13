@@ -863,8 +863,8 @@ function cubicBezierCoordinate(t,a,b){
  const mt=1-t;return 3*mt*mt*t*a+3*mt*t*t*b+t*t*t;
 }
 function cubicBezierEase(progress,bezier={}){
- const x1=clamp(bezier.x1??.25,0,1),y1=clamp(bezier.y1??.1,-.5,1.5);
- const x2=clamp(bezier.x2??.25,0,1),y2=clamp(bezier.y2??1, -.5,1.5);
+ const x1=clamp(bezier.x1??.25,0,1),y1=clamp(bezier.y1??.1,0,1);
+ const x2=clamp(bezier.x2??.25,0,1),y2=clamp(bezier.y2??1,0,1);
  let lo=0,hi=1,t=progress;
  for(let i=0;i<18;i++){
   t=(lo+hi)/2;const x=cubicBezierCoordinate(t,x1,x2);
@@ -889,7 +889,7 @@ function selectedGraphSegment(clip){
 }
 function graphCoordinate(bezier){
  const b=bezier||{x1:.25,y1:.1,x2:.25,y2:1};
- const point=(x,y)=>({x:20+200*clamp(x,0,1),y:140-120*clamp(y,-.5,1.5)/2});
+ const point=(x,y)=>({x:20+200*clamp(x,0,1),y:140-120*clamp(y,0,1)});
  return{p1:point(b.x1,b.y1),p2:point(b.x2,b.y2)};
 }
 function keyframeGraphMarkup(clip){
