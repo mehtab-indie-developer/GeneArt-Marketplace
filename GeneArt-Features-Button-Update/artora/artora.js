@@ -1046,8 +1046,29 @@ renderProperties=function(){
   button.type='button';button.id='openBackgroundRemover';button.className='primary-button';
   button.style.width='100%';button.style.marginTop='10px';button.textContent='Remove background';
   props.appendChild(button);
+  const hasSelection=!!activeSelectionMask;
+  props.insertAdjacentHTML('beforeend',
+   '<section class="image-layer-workbench" aria-label="Selected image actions">'+
+    '<div class="image-layer-workbench-title">IMAGE LAYER</div>'+
+    '<div class="image-layer-workbench-grid">'+
+     '<button type="button" id="imageLayerFit">Fit</button>'+
+     '<button type="button" id="imageLayerCenter">Center</button>'+
+     '<button type="button" id="imageLayerCrop" '+(hasSelection?'':'disabled')+'>Crop selection</button>'+
+     '<button type="button" id="imageLayerCut" '+(hasSelection?'':'disabled')+'>Cut to layer</button>'+
+     '<button type="button" id="imageLayerClear" '+(hasSelection?'':'disabled')+'>Clear pixels</button>'+
+    '</div>'+
+    '<p>Insert image adds another editable layer above the current artwork. Drag an edge or corner handle on the canvas to resize this image.</p>'+
+   '</section>');
  }
 };
+props.addEventListener('click',function(event){
+ const id=event.target&&event.target.id;
+ if(id==='imageLayerFit'){fitSelectedImageToCanvas();return;}
+ if(id==='imageLayerCenter'){centerSelectedImage();return;}
+ if(id==='imageLayerCrop'){cropSelectedImageToSelection();return;}
+ if(id==='imageLayerCut'){copySelectionToLayer(true);return;}
+ if(id==='imageLayerClear'){deleteImagePixelsInSelection();return;}
+});
 const previousRenderAssets=renderAssets;
 renderAssets=function(){
  previousRenderAssets();
@@ -2729,8 +2750,10 @@ function hideSelectionMarquee() {
  if(!selectionMarquee)return;
  selectionMarquee.hidden=true;selectionMarquee.style.display='none';
 }
-function updateSelectionMarquee(bounds) {
- if(!selectionMarquee||!canvasWrap||!bounds||!doc)return;
+function updateSelectionMarquee(bounds,mode) {
+ if(!selectionMarquee||!canvasWrap||!bounds||!doc||mode!=='rect'){
+   hideSelectionMarquee();return;
+ }
  const canvasRect=canvas.getBoundingClientRect(),wrapRect=canvasWrap.getBoundingClientRect();
  if(!canvasRect.width||!canvasRect.height)return;
  const sx=canvasRect.width/doc.width,sy=canvasRect.height/doc.height;
@@ -2746,12 +2769,12 @@ function setActiveSelection(mask,bounds,outline) {
   activeSelectionBounds=bounds;
   activeSelectionOutline=outline||{mode:'rect',x:bounds.x,y:bounds.y,w:bounds.w,h:bounds.h};
   selectionPreview=null;hideSelectionMarquee();
-  renderCanvas(true);
+  renderCanvas(true);renderProperties();
   say('Selection created. Blue shading marks the selected pixels. Use Delete, Copy to new layer or Crop to selection.');
 }
 function clearActiveSelection() {
   activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
-  hideSelectionMarquee();renderCanvas(true);
+  hideSelectionMarquee();renderCanvas(true);renderProperties();
 }
 function drawSelectionOutline(ctx2, outline) {
   if(!outline)return;
@@ -2815,14 +2838,14 @@ function beginRegionSelection(mode,point,event) {
   pointerAction={kind:'region-selection',mode,start:point,points:[point]};
   selectionPreview={mode,points:[point],bounds:{x:point.x,y:point.y,w:1,h:1}};
   activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;
-  $('#stageHint').hidden=true;updateSelectionMarquee(selectionPreview.bounds);renderCanvas(true);
+  $('#stageHint').hidden=true;updateSelectionMarquee(selectionPreview.bounds,mode);renderCanvas(true);
 }
 function updateRegionSelection(point) {
   const action=pointerAction;if(!action||action.kind!=='region-selection')return;
   if(action.mode==='lasso')action.points.push(point);
   const points=action.mode==='lasso'?action.points:[action.start,point];
   selectionPreview={mode:action.mode,points:points,bounds:pointBounds(points)};
-  updateSelectionMarquee(selectionPreview.bounds);
+  updateSelectionMarquee(selectionPreview.bounds,action.mode);
   renderCanvas(true);
 }
 function finishRegionSelection() {
@@ -2896,28 +2919,78 @@ function makeSelectionImage() {
   octx.globalCompositeOperation='source-over';
   return {canvas:out,x,y,w,h};
 }
+async function extractSelectedImageRegion(layer) {
+  if(!activeSelectionMask)throw new Error('Create a selection first.');
+  const image=await waitForImage(layer.src),width=image.naturalWidth,height=image.naturalHeight;
+  const mask=selectionMaskForImageLayer(layer,width,height);
+  const bounds=activeSelectionBounds||{x:layer.x,y:layer.y,w:layer.w,h:layer.h};
+  const sx0=Math.max(0,Math.min(width,Math.floor((bounds.x-layer.x)*width/Math.max(1,layer.w))));
+  const sy0=Math.max(0,Math.min(height,Math.floor((bounds.y-layer.y)*height/Math.max(1,layer.h))));
+  const sx1=Math.max(sx0+1,Math.min(width,Math.ceil((bounds.x+bounds.w-layer.x)*width/Math.max(1,layer.w))));
+  const sy1=Math.max(sy0+1,Math.min(height,Math.ceil((bounds.y+bounds.h-layer.y)*height/Math.max(1,layer.h))));
+  const selectedWidth=Math.max(1,sx1-sx0),selectedHeight=Math.max(1,sy1-sy0);
+  const masked=document.createElement('canvas');masked.width=width;masked.height=height;
+  const maskedContext=masked.getContext('2d');
+  maskedContext.drawImage(image,0,0);maskedContext.globalCompositeOperation='destination-in';
+  maskedContext.drawImage(mask,0,0);maskedContext.globalCompositeOperation='source-over';
+  const cropped=document.createElement('canvas');cropped.width=selectedWidth;cropped.height=selectedHeight;
+  cropped.getContext('2d').drawImage(masked,sx0,sy0,selectedWidth,selectedHeight,0,0,selectedWidth,selectedHeight);
+  const remaining=document.createElement('canvas');remaining.width=width;remaining.height=height;
+  const remainingContext=remaining.getContext('2d');
+  remainingContext.drawImage(image,0,0);remainingContext.globalCompositeOperation='destination-out';
+  remainingContext.drawImage(mask,0,0);remainingContext.globalCompositeOperation='source-over';
+  const scaleX=layer.w/Math.max(1,width),scaleY=layer.h/Math.max(1,height);
+  return {src:cropped.toDataURL('image/png'),remainingSrc:remaining.toDataURL('image/png'),
+    x:layer.x+sx0*scaleX,y:layer.y+sy0*scaleY,w:selectedWidth*scaleX,h:selectedHeight*scaleY,oldSrc:layer.src};
+}
+async function cropSelectedImageToSelection() {
+  const layer=selectedLayer();
+  if(!layer||layer.type!=='image'||layer.locked){say('Select an unlocked image layer first.');return;}
+  if(!activeSelectionMask){say('Make a rectangular, elliptical or lasso selection over the image first.');return;}
+  try{
+    const extracted=await extractSelectedImageRegion(layer);checkpoint('Crop image layer to selection');
+    layer.src=extracted.src;layer.x=extracted.x;layer.y=extracted.y;layer.w=extracted.w;layer.h=extracted.h;
+    imageCache.delete(extracted.oldSrc);clearActiveSelection();drawAll();scheduleSave();
+    say('Selected image layer cropped. Other image layers remain in place.');
+  }catch(error){say(error.message||'Could not crop this image layer.');}
+}
+function fitSelectedImageToCanvas() {
+  const layer=selectedLayer();
+  if(!layer||layer.type!=='image'||layer.locked){say('Select an unlocked image layer first.');return;}
+  waitForImage(layer.src).then(image=>{
+    const scale=Math.min(doc.width*.9/image.naturalWidth,doc.height*.9/image.naturalHeight);
+    checkpoint('Fit image layer to canvas');
+    layer.w=Math.max(1,Math.round(image.naturalWidth*scale));layer.h=Math.max(1,Math.round(image.naturalHeight*scale));
+    layer.x=Math.round((doc.width-layer.w)/2);layer.y=Math.round((doc.height-layer.h)/2);
+    drawAll();scheduleSave();say('Image fitted to canvas.');
+  }).catch(error=>say(error.message||'Could not fit this image.'));
+}
+function centerSelectedImage() {
+  const layer=selectedLayer();
+  if(!layer||layer.type!=='image'||layer.locked){say('Select an unlocked image layer first.');return;}
+  checkpoint('Center image layer');layer.x=Math.round((doc.width-layer.w)/2);layer.y=Math.round((doc.height-layer.h)/2);
+  drawAll();scheduleSave();say('Image layer centered.');
+}
 async function copySelectionToLayer(cut) {
+  if(!activeSelectionMask){say('Create a selection first.');return;}
+  const layer=selectedLayer();
+  if(layer&&layer.type==='image'&&!layer.locked){
+    try{
+      const extracted=await extractSelectedImageRegion(layer);
+      checkpoint(cut?'Cut image selection to new layer':'Copy image selection to new layer');
+      if(cut){layer.src=extracted.remainingSrc;imageCache.delete(extracted.oldSrc);}
+      const next=makeLayer('image',{name:cut?'Cut image selection':'Copied image selection',src:extracted.src,
+        x:extracted.x,y:extracted.y,w:extracted.w,h:extracted.h});
+      doc.layers.push(next);doc.selected=next.id;clearActiveSelection();drawAll();scheduleSave();
+      say(cut?'Selected pixels cut to a separate overlapping layer.':'Selected image pixels copied to a separate layer.');
+      return;
+    }catch(error){say(error.message||'Could not copy this image selection.');return;}
+  }
   const selection=makeSelectionImage();if(!selection)return;
-  const src=selection.canvas.toDataURL('image/png');
-  const layer=selectedImageLayer();
-  let cutImage=null;
-  if(cut&&layer) {
-    try {
-      const image=await waitForImage(layer.src);
-      const temp=document.createElement('canvas');temp.width=image.naturalWidth;temp.height=image.naturalHeight;
-      const tctx=temp.getContext('2d');tctx.drawImage(image,0,0);
-      const mask=selectionMaskForImageLayer(layer,temp.width,temp.height);
-      tctx.globalCompositeOperation='destination-out';tctx.drawImage(mask,0,0);tctx.globalCompositeOperation='source-over';
-      cutImage=temp.toDataURL('image/png');
-    } catch(error) { say(error.message||'Could not cut the selected pixels.');return; }
-  }
-  checkpoint(cut?'Cut selection to new layer':'Copy selection to new layer');
-  if(cut&&layer&&cutImage) {
-    const old=layer.src;layer.src=cutImage;imageCache.delete(old);
-  }
+  const src=selection.canvas.toDataURL('image/png');checkpoint(cut?'Cut selection to new layer':'Copy selection to new layer');
   const next=makeLayer('image',{name:cut?'Cut selection':'Copied selection',src,x:selection.x,y:selection.y,w:selection.w,h:selection.h});
-  doc.layers.push(next);doc.selected=next.id;
-  clearActiveSelection();drawAll();scheduleSave();say(cut?'Selection moved to a new layer.':'Selection copied to a new layer.');
+  doc.layers.push(next);doc.selected=next.id;clearActiveSelection();drawAll();scheduleSave();
+  say(cut?'Selection moved to a new layer.':'Selection copied to a new layer.');
 }
 function cropToActiveSelection() {
   const selection=makeSelectionImage();if(!selection)return;
@@ -3244,6 +3317,10 @@ $('#imageFile').addEventListener('change',event=>{
   openAsNewPage=false;event.target.value='';
   if(file)openImageAsNewPage(file);
 },true);
+$('#insertImageLayer').addEventListener('click',()=>{
+ openAsNewPage=false;
+ setTool('image');
+});
 $('#canvasStage').addEventListener('dragover',event=>event.preventDefault());
 $('#canvasStage').addEventListener('drop',event=>{
   if(event.target.closest&&event.target.closest('#startDropzone'))return;
