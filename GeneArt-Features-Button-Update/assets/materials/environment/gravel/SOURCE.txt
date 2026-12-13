@@ -1,0 +1,7 @@
+Gravel
+Source: https://polyhaven.com/a/gravel
+License: CC0 1.0 Universal (public domain dedication)
+Creator(s): Dimitrios Savva
+Powered by Poly Haven API; asset hosted locally by GeneArt Marketplace.
+Includes local 1K and 2K diffuse, OpenGL normal, packed AO/roughness/metallic, AO and displacement PBR maps.
+Preview: WebP generated from the locally downloaded 1K diffuse map.

@@ -3791,6 +3791,1528 @@ const ASSETS = [
   {id:'worn-asphalt',name:'worn_asphalt',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/worn_asphalt/worn_asphalt_diff_1k.webp',materialMaps:{base:'assets/worn_asphalt/worn_asphalt_diff_1k.webp',roughness:'assets/worn_asphalt/worn_asphalt_arm_1k.webp',metallic:'assets/worn_asphalt/worn_asphalt_arm_1k.webp',ao:'assets/worn_asphalt/worn_asphalt_ao_1k.webp',height:'assets/worn_asphalt/worn_asphalt_disp_1k.webp'},description:'worn_asphalt PBR road surface texture. Preview the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab.',format:'PNG',fileSize:'1K and 2K texture packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',kind:'file',url:'https://drive.usercontent.google.com/download?id=1cVo-POf5douFdwAZ9JiGtu1QTWrU5-Ar&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',kind:'file',url:'https://drive.usercontent.google.com/download?id=1pF-yvaxHcu-GKkDTROz5kEb2UorNdNo8&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['worn','asphalt','road','surface','PBR'],featured:true,date:'2026-12-08',downloads:[]},
   {id:'bitumen',name:'bitumen',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/bitumen/bitumen_diff_1k.webp',materialMaps:{base:'assets/bitumen/bitumen_diff_1k.webp',roughness:'assets/bitumen/bitumen_arm_1k.webp',metallic:'assets/bitumen/bitumen_arm_1k.webp',ao:'assets/bitumen/bitumen_ao_1k.webp',height:'assets/bitumen/bitumen_disp_1k.webp'},description:'bitumen PBR surface texture. Preview the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab.',format:'PNG',fileSize:'1K and 2K texture files linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=1NgRwNe4LUsa1AIFelQvQiA-PsjMy8feV&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1F7AJI1WWb0xkzEuf7ba1xeiRUn-Yhmts&export=download&confirm=t'}],subcategories:['Bitumen'],tags:['bitumen','asphalt','road','surface','PBR'],featured:true,date:'2026-12-08',downloads:[]},
   {id:'asphalt-floor',name:'asphalt_floor',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/asphalt_floor/asphalt_floor_diff_1k.webp',materialMaps:{base:'assets/asphalt_floor/asphalt_floor_diff_1k.webp',roughness:'assets/asphalt_floor/asphalt_floor_arm_1k.webp',metallic:'assets/asphalt_floor/asphalt_floor_arm_1k.webp',ao:'assets/asphalt_floor/asphalt_floor_ao_1k.webp',height:'assets/asphalt_floor/asphalt_floor_disp_1k.webp'},description:'asphalt_floor PBR floor surface texture. Preview the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab.',format:'PNG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',kind:'file',url:'https://drive.usercontent.google.com/download?id=15KyhuxD1oNoFLC_fw7xO0Ml_e4rM7-Vd&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',kind:'file',url:'https://drive.usercontent.google.com/download?id=1QErk0_nyRm9Og9zr6AMIbMH5fdgvRtyr&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','floor','surface','PBR'],featured:true,date:'2026-12-08',downloads:[]},
+  {
+  "id": "polyhaven-environment-forest-ground-01",
+  "name": "Forest Ground 01",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/forest-ground-01/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/forest-ground-01/forrest_ground_01_diff_1k.jpg",
+    "normal": "assets/materials/environment/forest-ground-01/forrest_ground_01_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/forest-ground-01/forrest_ground_01_arm_1k.jpg",
+    "metallic": "assets/materials/environment/forest-ground-01/forrest_ground_01_arm_1k.jpg",
+    "ao": "assets/materials/environment/forest-ground-01/forrest_ground_01_ao_1k.jpg",
+    "height": "assets/materials/environment/forest-ground-01/forrest_ground_01_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of forest floor with dry grass, leaf litter, scattered twigs and mossy soil, detailed surface relief and natural earthy tones. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 3.38 MB · 2K ZIP · 12.69 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/forrest_ground_01",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/forest-ground-01/forrest_ground_01_1k.zip",
+      "downloadName": "forrest_ground_01_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/forest-ground-01/forrest_ground_01_2k.zip",
+      "downloadName": "forrest_ground_01_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Forest Floor"
+  ],
+  "tags": [
+    "grass",
+    "twigs",
+    "forest",
+    "leaves",
+    "sticks",
+    "foliage",
+    "dead grass",
+    "plant litter",
+    "underbrush",
+    "underbrush",
+    "organic",
+    "dry grass",
+    "dry leaves",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-forest-ground-04",
+  "name": "Forest Ground 04",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/forest-ground-04/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/forest-ground-04/forest_ground_04_diff_1k.jpg",
+    "normal": "assets/materials/environment/forest-ground-04/forest_ground_04_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/forest-ground-04/forest_ground_04_arm_1k.jpg",
+    "metallic": "assets/materials/environment/forest-ground-04/forest_ground_04_arm_1k.jpg",
+    "ao": "assets/materials/environment/forest-ground-04/forest_ground_04_ao_1k.jpg",
+    "height": "assets/materials/environment/forest-ground-04/forest_ground_04_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of dry brown forest ground - rough, uneven dirt with scattered stones and gravel, high-detail rocky surface. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 4.16 MB · 2K ZIP · 16.04 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel & Rico Cilliers · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/forest_ground_04",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/forest-ground-04/forest_ground_04_1k.zip",
+      "downloadName": "forest_ground_04_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/forest-ground-04/forest_ground_04_2k.zip",
+      "downloadName": "forest_ground_04_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Forest Floor"
+  ],
+  "tags": [
+    "rough",
+    "uneven",
+    "stones",
+    "ground",
+    "forest",
+    "dry",
+    "brown",
+    "gravel",
+    "rock",
+    "debris",
+    "nature",
+    "dirt",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-leaves-forest-ground",
+  "name": "Leaves Forest Ground",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/leaves-forest-ground/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/leaves-forest-ground/leaves_forest_ground_diff_1k.jpg",
+    "normal": "assets/materials/environment/leaves-forest-ground/leaves_forest_ground_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/leaves-forest-ground/leaves_forest_ground_arm_1k.jpg",
+    "metallic": "assets/materials/environment/leaves-forest-ground/leaves_forest_ground_arm_1k.jpg",
+    "ao": "assets/materials/environment/leaves-forest-ground/leaves_forest_ground_ao_1k.jpg",
+    "height": "assets/materials/environment/leaves-forest-ground/leaves_forest_ground_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of dense autumn leaf litter: layered brown, yellow and green leaves, twigs and soil with rough, highly detailed surface and natural depth. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 4.74 MB · 2K ZIP · 17.24 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dario Barresi & Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/leaves_forest_ground",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/leaves-forest-ground/leaves_forest_ground_1k.zip",
+      "downloadName": "leaves_forest_ground_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/leaves-forest-ground/leaves_forest_ground_2k.zip",
+      "downloadName": "leaves_forest_ground_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Leaf Litter"
+  ],
+  "tags": [
+    "dirt",
+    "forest",
+    "leaves",
+    "twigs",
+    "yellow",
+    "green",
+    "sticks",
+    "autumn",
+    "nature",
+    "brown",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-brown-mud-leaves-01",
+  "name": "Brown Mud Leaves 01",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/brown-mud-leaves-01/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/brown-mud-leaves-01/brown_mud_leaves_01_diff_1k.jpg",
+    "normal": "assets/materials/environment/brown-mud-leaves-01/brown_mud_leaves_01_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/brown-mud-leaves-01/brown_mud_leaves_01_arm_1k.jpg",
+    "metallic": "assets/materials/environment/brown-mud-leaves-01/brown_mud_leaves_01_arm_1k.jpg",
+    "ao": "assets/materials/environment/brown-mud-leaves-01/brown_mud_leaves_01_ao_1k.jpg",
+    "height": "assets/materials/environment/brown-mud-leaves-01/brown_mud_leaves_01_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of brown muddy ground with scattered leaves, moss patches, small pebbles and a damp, rough surface with fine organic detail. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 4.99 MB · 2K ZIP · 18.56 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/brown_mud_leaves_01",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/brown-mud-leaves-01/brown_mud_leaves_01_1k.zip",
+      "downloadName": "brown_mud_leaves_01_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/brown-mud-leaves-01/brown_mud_leaves_01_2k.zip",
+      "downloadName": "brown_mud_leaves_01_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Soil & Mud"
+  ],
+  "tags": [
+    "grass",
+    "mud",
+    "moss",
+    "stones",
+    "orange",
+    "forest",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-farm-furrows",
+  "name": "Farm Furrows",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/farm-furrows/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/farm-furrows/farm_furrows_diff_1k.jpg",
+    "normal": "assets/materials/environment/farm-furrows/farm_furrows_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/farm-furrows/farm_furrows_arm_1k.jpg",
+    "metallic": "assets/materials/environment/farm-furrows/farm_furrows_arm_1k.jpg",
+    "ao": "assets/materials/environment/farm-furrows/farm_furrows_ao_1k.jpg",
+    "height": "assets/materials/environment/farm-furrows/farm_furrows_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of plowed farm soil with deep ridged furrows, damp brown earth, rough clods and scattered straw bits, rich micro detail and subtle sheen. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 3.75 MB · 2K ZIP · 14.37 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/farm_furrows",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/farm-furrows/farm_furrows_1k.zip",
+      "downloadName": "farm_furrows_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/farm-furrows/farm_furrows_2k.zip",
+      "downloadName": "farm_furrows_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Soil & Mud"
+  ],
+  "tags": [
+    "rough",
+    "uneven",
+    "dirt",
+    "dirty",
+    "dirt soil",
+    "soil",
+    "farm",
+    "sticks",
+    "twigs",
+    "small twigs",
+    "ploughed",
+    "furrows",
+    "rutted",
+    "earthy",
+    "cloddy",
+    "compacted earth",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-leafy-grass",
+  "name": "Leafy Grass",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/leafy-grass/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/leafy-grass/leafy_grass_diff_1k.jpg",
+    "normal": "assets/materials/environment/leafy-grass/leafy_grass_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/leafy-grass/leafy_grass_arm_1k.jpg",
+    "metallic": "assets/materials/environment/leafy-grass/leafy_grass_arm_1k.jpg",
+    "ao": "assets/materials/environment/leafy-grass/leafy_grass_ao_1k.jpg",
+    "height": "assets/materials/environment/leafy-grass/leafy_grass_disp_1k.jpg"
+  },
+  "description": "Free 8K leafy grass texture: trampled green blades with scattered brown leaves and twigs, low-relief rough soil surface with a natural matte finish. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 5.19 MB · 2K ZIP · 20.54 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/leafy_grass",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/leafy-grass/leafy_grass_1k.zip",
+      "downloadName": "leafy_grass_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/leafy-grass/leafy_grass_2k.zip",
+      "downloadName": "leafy_grass_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Grass & Vegetation"
+  ],
+  "tags": [
+    "grass",
+    "green",
+    "nature",
+    "ground",
+    "foliage",
+    "leaves",
+    "plants",
+    "outdoors",
+    "twigs",
+    "sticks",
+    "trampled",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-grass-ground",
+  "name": "Grass Ground",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/grass-ground/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/grass-ground/grass_ground_diff_1k.jpg",
+    "normal": "assets/materials/environment/grass-ground/grass_ground_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/grass-ground/grass_ground_arm_1k.jpg",
+    "metallic": "assets/materials/environment/grass-ground/grass_ground_arm_1k.jpg",
+    "ao": "assets/materials/environment/grass-ground/grass_ground_ao_1k.jpg",
+    "height": "assets/materials/environment/grass-ground/grass_ground_disp_1k.jpg"
+  },
+  "description": "Free 16K texture of worn grass on soil, matte and rough, with fine micro-bumps, subtle height, and natural brown-green variation. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 4.54 MB · 2K ZIP · 19.28 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/grass_ground",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/grass-ground/grass_ground_1k.zip",
+      "downloadName": "grass_ground_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/grass-ground/grass_ground_2k.zip",
+      "downloadName": "grass_ground_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Grass & Vegetation"
+  ],
+  "tags": [
+    "grass",
+    "dry grass",
+    "dirt",
+    "root",
+    "dead grass",
+    "turf",
+    "dry",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-rocky-trail",
+  "name": "Rocky Trail",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/rocky-trail/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/rocky-trail/rocky_trail_diff_1k.jpg",
+    "normal": "assets/materials/environment/rocky-trail/rocky_trail_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/rocky-trail/rocky_trail_arm_1k.jpg",
+    "metallic": "assets/materials/environment/rocky-trail/rocky_trail_arm_1k.jpg",
+    "ao": "assets/materials/environment/rocky-trail/rocky_trail_ao_1k.jpg",
+    "height": "assets/materials/environment/rocky-trail/rocky_trail_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of a rough, uneven rocky trail - compacted earth with mixed gravel, chipped stones and weathered rock in warm brown-gray tones, high detail. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 4.71 MB · 2K ZIP · 17.54 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rocky_trail",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rocky-trail/rocky_trail_1k.zip",
+      "downloadName": "rocky_trail_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rocky-trail/rocky_trail_2k.zip",
+      "downloadName": "rocky_trail_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Rocky Paths & Trails"
+  ],
+  "tags": [
+    "rough",
+    "uneven",
+    "stones",
+    "rock",
+    "gravel",
+    "chipped",
+    "rocks",
+    "nature",
+    "path",
+    "broken",
+    "cliff",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-rocky-trail-02",
+  "name": "Rocky Trail 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/rocky-trail-02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/rocky-trail-02/rocky_trail_02_diff_1k.jpg",
+    "normal": "assets/materials/environment/rocky-trail-02/rocky_trail_02_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/rocky-trail-02/rocky_trail_02_arm_1k.jpg",
+    "metallic": "assets/materials/environment/rocky-trail-02/rocky_trail_02_arm_1k.jpg",
+    "ao": "assets/materials/environment/rocky-trail-02/rocky_trail_02_ao_1k.jpg",
+    "height": "assets/materials/environment/rocky-trail-02/rocky_trail_02_disp_1k.jpg"
+  },
+  "description": "Free 16K texture: rugged, dusty rocky trail with mixed gravel and compacted dirt - gritty stones, fine sand and scattered pebbles on a dry, uneven surface. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 4.66 MB · 2K ZIP · 17.73 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rocky_trail_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rocky-trail-02/rocky_trail_02_1k.zip",
+      "downloadName": "rocky_trail_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rocky-trail-02/rocky_trail_02_2k.zip",
+      "downloadName": "rocky_trail_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Rocky Paths & Trails"
+  ],
+  "tags": [
+    "stones",
+    "earthy",
+    "rugged",
+    "rough",
+    "terrain",
+    "gravelly",
+    "pathway",
+    "gritty",
+    "dusty",
+    "rocky",
+    "outdoors",
+    "dirt",
+    "rocks",
+    "ground",
+    "sand",
+    "gravel",
+    "footprints",
+    "dusty",
+    "dry",
+    "stony",
+    "rocky",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-rocky-terrain",
+  "name": "Rocky Terrain",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/rocky-terrain/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/rocky-terrain/rocky_terrain_diff_1k.jpg",
+    "normal": "assets/materials/environment/rocky-terrain/rocky_terrain_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/rocky-terrain/rocky_terrain_arm_1k.jpg",
+    "metallic": "assets/materials/environment/rocky-terrain/rocky_terrain_arm_1k.jpg",
+    "ao": "assets/materials/environment/rocky-terrain/rocky_terrain_ao_1k.jpg",
+    "height": "assets/materials/environment/rocky-terrain/rocky_terrain_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of rugged rocky terrain with layered stone slabs, compacted soil and grass patches; detailed uneven terrain CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 3.28 MB · 2K ZIP · 12.14 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rocky_terrain",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rocky-terrain/rocky_terrain_1k.zip",
+      "downloadName": "rocky_terrain_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rocky-terrain/rocky_terrain_2k.zip",
+      "downloadName": "rocky_terrain_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Rocky Ground"
+  ],
+  "tags": [
+    "rock face",
+    "rocky",
+    "solid rock",
+    "nature",
+    "grass",
+    "terrain",
+    "wilderness",
+    "uneven terrain",
+    "mountain",
+    "rugged",
+    "landscape",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-rocks-ground-02",
+  "name": "Rocks Ground 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/rocks-ground-02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/rocks-ground-02/rocks_ground_02_diff_1k.jpg",
+    "normal": "assets/materials/environment/rocks-ground-02/rocks_ground_02_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/rocks-ground-02/rocks_ground_02_arm_1k.jpg",
+    "metallic": "assets/materials/environment/rocks-ground-02/rocks_ground_02_arm_1k.jpg",
+    "ao": "assets/materials/environment/rocks-ground-02/rocks_ground_02_ao_1k.jpg",
+    "height": "assets/materials/environment/rocks-ground-02/rocks_ground_02_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of rocky ground: earthy packed soil with exposed rock, scattered stones, gravel and mud, featuring uneven, highly detailed rough surface. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 3.18 MB · 2K ZIP · 11.75 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rocks_ground_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rocks-ground-02/rocks_ground_02_1k.zip",
+      "downloadName": "rocks_ground_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rocks-ground-02/rocks_ground_02_2k.zip",
+      "downloadName": "rocks_ground_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Rocky Ground"
+  ],
+  "tags": [
+    "rough",
+    "mud",
+    "rock",
+    "stones",
+    "uneven",
+    "rocks",
+    "scattered rocks",
+    "gravel",
+    "dirt",
+    "exposed rock",
+    "earthy",
+    "soil",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-rock-ground",
+  "name": "Rock Ground",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/rock-ground/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/rock-ground/rock_ground_diff_1k.jpg",
+    "normal": "assets/materials/environment/rock-ground/rock_ground_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/rock-ground/rock_ground_arm_1k.jpg",
+    "metallic": "assets/materials/environment/rock-ground/rock_ground_arm_1k.jpg",
+    "ao": "assets/materials/environment/rock-ground/rock_ground_ao_1k.jpg",
+    "height": "assets/materials/environment/rock-ground/rock_ground_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of rough, broken rock and gravel ground with varied pebbles, coarse soil and matte, rugged stone surfaces. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 3.37 MB · 2K ZIP · 12.66 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rock_ground",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rock-ground/rock_ground_1k.zip",
+      "downloadName": "rock_ground_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rock-ground/rock_ground_2k.zip",
+      "downloadName": "rock_ground_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Rocky Ground"
+  ],
+  "tags": [
+    "gravel",
+    "rough",
+    "broken",
+    "rock",
+    "ground",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-rocks-ground-01",
+  "name": "Rocks Ground 01",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/rocks-ground-01/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/rocks-ground-01/rocks_ground_01_diff_1k.jpg",
+    "normal": "assets/materials/environment/rocks-ground-01/rocks_ground_01_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/rocks-ground-01/rocks_ground_01_arm_1k.jpg",
+    "metallic": "assets/materials/environment/rocks-ground-01/rocks_ground_01_arm_1k.jpg",
+    "ao": "assets/materials/environment/rocks-ground-01/rocks_ground_01_ao_1k.jpg",
+    "height": "assets/materials/environment/rocks-ground-01/rocks_ground_01_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of rough, cracked rocky ground with dense angular stones and gravel. Neutral gray-brown tones, deep cavities and gritty soil between rocks. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 2.93 MB · 2K ZIP · 10.49 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rocks_ground_01",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rocks-ground-01/rocks_ground_01_1k.zip",
+      "downloadName": "rocks_ground_01_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/rocks-ground-01/rocks_ground_01_2k.zip",
+      "downloadName": "rocks_ground_01_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Rocky Ground"
+  ],
+  "tags": [
+    "rough",
+    "rock",
+    "cracked",
+    "stones",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-gravel",
+  "name": "Gravel",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/gravel/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/gravel/gravel_diff_1k.jpg",
+    "normal": "assets/materials/environment/gravel/gravel_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/gravel/gravel_arm_1k.jpg",
+    "metallic": "assets/materials/environment/gravel/gravel_arm_1k.jpg",
+    "ao": "assets/materials/environment/gravel/gravel_ao_1k.jpg",
+    "height": "assets/materials/environment/gravel/gravel_disp_1k.jpg"
+  },
+  "description": "Free 8k gravel texture of dark, compacted driveway stones with mixed pebbles, dirt, scattered leaves and bits of plant debris. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 4.83 MB · 2K ZIP · 17.40 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/gravel",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/gravel/gravel_1k.zip",
+      "downloadName": "gravel_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/gravel/gravel_2k.zip",
+      "downloadName": "gravel_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Gravel & Pebbles"
+  ],
+  "tags": [
+    "rock",
+    "stones",
+    "driveway gravel",
+    "gravel",
+    "gravelly",
+    "gravelly ground",
+    "stony",
+    "scattered leaves",
+    "plant debris",
+    "dirt",
+    "fallen leaves",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-dry-river-pebbles",
+  "name": "Dry River Pebbles",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/dry-river-pebbles/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/dry-river-pebbles/dry_river_pebbles_diff_1k.jpg",
+    "normal": "assets/materials/environment/dry-river-pebbles/dry_river_pebbles_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/dry-river-pebbles/dry_river_pebbles_arm_1k.jpg",
+    "metallic": "assets/materials/environment/dry-river-pebbles/dry_river_pebbles_arm_1k.jpg",
+    "ao": "assets/materials/environment/dry-river-pebbles/dry_river_pebbles_ao_1k.jpg",
+    "height": "assets/materials/environment/dry-river-pebbles/dry_river_pebbles_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of dry river pebbles: rounded stones and gravel in beige to charcoal tones, dusty matte surface with worn edges and crisp, varied sizes. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 3.75 MB · 2K ZIP · 13.31 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/dry_river_pebbles",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/dry-river-pebbles/dry_river_pebbles_1k.zip",
+      "downloadName": "dry_river_pebbles_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/dry-river-pebbles/dry_river_pebbles_2k.zip",
+      "downloadName": "dry_river_pebbles_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Gravel & Pebbles"
+  ],
+  "tags": [
+    "river",
+    "rocks",
+    "pebbles",
+    "loose stones",
+    "loose rocks",
+    "rounded rocks",
+    "rounded pebbles",
+    "debris",
+    "riverbed",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-leaf-scattered-gravel",
+  "name": "Leaf Scattered Gravel",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/leaf-scattered-gravel/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/leaf-scattered-gravel/leaf_scattered_gravel_diff_1k.jpg",
+    "normal": "assets/materials/environment/leaf-scattered-gravel/leaf_scattered_gravel_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/leaf-scattered-gravel/leaf_scattered_gravel_arm_1k.jpg",
+    "metallic": "assets/materials/environment/leaf-scattered-gravel/leaf_scattered_gravel_arm_1k.jpg",
+    "ao": "assets/materials/environment/leaf-scattered-gravel/leaf_scattered_gravel_ao_1k.jpg",
+    "height": "assets/materials/environment/leaf-scattered-gravel/leaf_scattered_gravel_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of leaf-littered gravel: dark stones mixed with dried brown leaves and twigs, damp, rough and uneven surface with rich micro detail. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 4.70 MB · 2K ZIP · 17.18 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/leaf_scattered_gravel",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/leaf-scattered-gravel/leaf_scattered_gravel_1k.zip",
+      "downloadName": "leaf_scattered_gravel_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/leaf-scattered-gravel/leaf_scattered_gravel_2k.zip",
+      "downloadName": "leaf_scattered_gravel_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Gravel & Pebbles"
+  ],
+  "tags": [
+    "forest",
+    "nature",
+    "stones",
+    "autumn",
+    "leaves",
+    "stone-fragments",
+    "organic-debris",
+    "organic-debris",
+    "loose pebbles",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-snow-01",
+  "name": "Snow 01",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/snow-01/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/snow-01/snow_01_diff_1k.jpg",
+    "normal": "assets/materials/environment/snow-01/snow_01_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/snow-01/snow_01_arm_1k.jpg",
+    "metallic": "assets/materials/environment/snow-01/snow_01_arm_1k.jpg",
+    "ao": "assets/materials/environment/snow-01/snow_01_ao_1k.jpg",
+    "height": "assets/materials/environment/snow-01/snow_01_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of powdery, uneven snow with footprints and trail ruts, showing rough granular surface, compacted furrows, and subtle wind-blown detail. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 2.40 MB · 2K ZIP · 9.32 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/snow_01",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/snow-01/snow_01_1k.zip",
+      "downloadName": "snow_01_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/snow-01/snow_01_2k.zip",
+      "downloadName": "snow_01_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Snow"
+  ],
+  "tags": [
+    "snow",
+    "rough",
+    "uneven",
+    "footprints",
+    "powdery",
+    "trail",
+    "snowfield",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-snow-02",
+  "name": "Snow 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/snow-02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/snow-02/snow_02_diff_1k.jpg",
+    "normal": "assets/materials/environment/snow-02/snow_02_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/snow-02/snow_02_arm_1k.jpg",
+    "metallic": "assets/materials/environment/snow-02/snow_02_arm_1k.jpg",
+    "ao": "assets/materials/environment/snow-02/snow_02_ao_1k.jpg",
+    "height": "assets/materials/environment/snow-02/snow_02_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of soft, powdery snow: smooth yet uneven drifts, frosty fine granularity, subtle ridges and sparse dark specks. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 1.84 MB · 2K ZIP · 7.87 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/snow_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/snow-02/snow_02_1k.zip",
+      "downloadName": "snow_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/snow-02/snow_02_2k.zip",
+      "downloadName": "snow_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Snow"
+  ],
+  "tags": [
+    "snow",
+    "uneven",
+    "smooth",
+    "powdery",
+    "frosty",
+    "snowfield",
+    "soft",
+    "wintery",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-dense-sand",
+  "name": "Dense Sand",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/dense-sand/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/dense-sand/dense_sand_diff_1k.jpg",
+    "normal": "assets/materials/environment/dense-sand/dense_sand_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/dense-sand/dense_sand_arm_1k.jpg",
+    "metallic": "assets/materials/environment/dense-sand/dense_sand_arm_1k.jpg",
+    "ao": "assets/materials/environment/dense-sand/dense_sand_ao_1k.jpg",
+    "height": "assets/materials/environment/dense-sand/dense_sand_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of compacted tan sand with crusted clumps, shallow pits and subtle granular detail. Dry, matte roughness with slight color variation. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 3.13 MB · 2K ZIP · 12.09 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/dense_sand",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/dense-sand/dense_sand_1k.zip",
+      "downloadName": "dense_sand_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/dense-sand/dense_sand_2k.zip",
+      "downloadName": "dense_sand_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Sand"
+  ],
+  "tags": [
+    "rough",
+    "sand",
+    "sandy",
+    "sandpit",
+    "granular",
+    "coarse",
+    "gritty",
+    "compact",
+    "footprints",
+    "tan",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-environment-damp-beach-sand",
+  "name": "Damp Beach Sand",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/environment/damp-beach-sand/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/environment/damp-beach-sand/damp_beach_sand_diff_1k.jpg",
+    "normal": "assets/materials/environment/damp-beach-sand/damp_beach_sand_nor_gl_1k.jpg",
+    "roughness": "assets/materials/environment/damp-beach-sand/damp_beach_sand_arm_1k.jpg",
+    "metallic": "assets/materials/environment/damp-beach-sand/damp_beach_sand_arm_1k.jpg",
+    "ao": "assets/materials/environment/damp-beach-sand/damp_beach_sand_ao_1k.jpg",
+    "height": "assets/materials/environment/damp-beach-sand/damp_beach_sand_disp_1k.jpg"
+  },
+  "description": "Free 8K texture of damp beach sand: compacted fine grains with subtle ripples, tiny pits and dark speckling, soft sheen and gentle color variation. CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.",
+  "format": "WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles",
+  "fileSize": "1K ZIP · 2.99 MB · 2K ZIP · 13.77 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/damp_beach_sand",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/damp-beach-sand/damp_beach_sand_1k.zip",
+      "downloadName": "damp_beach_sand_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 maps",
+      "kind": "file",
+      "url": "assets/materials/environment/damp-beach-sand/damp_beach_sand_2k.zip",
+      "downloadName": "damp_beach_sand_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Environment",
+    "Sand"
+  ],
+  "tags": [
+    "wet",
+    "beach",
+    "sandy",
+    "sandy beach",
+    "compact soil",
+    "beach sediment",
+    "gritty",
+    "pitted",
+    "imprinted",
+    "Environment",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
 
 ];
  
