@@ -40,6 +40,11 @@ const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" hei
 
     // First keyframe at the clip start; update scale on this frame.
     await page.locator('#inspectorContent [data-keyframe-action="add"]').click();
+    const graphLaunch = page.locator('#inspectorContent [data-graph-editor-toggle]');
+    assert.equal(await graphLaunch.isDisabled(), true,
+      'Graph Editor should explain that two keyframes are required before opening');
+    assert.match(await graphLaunch.innerText(), /Add 2 keyframes/,
+      'Graph Editor entry button should explain how to enable it');
     const setRange = async (selector, value) => {
       const input = page.locator(selector);
       await input.evaluate((element, next) => {
@@ -59,6 +64,22 @@ const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" hei
       'Editing a keyframed property at a new time should create a second keyframe');
     assert.equal(await page.locator('[data-track-lane="overlay"] .clip-keyframe-dots i').count(), 2,
       'Keyframe diamonds should appear on the timeline clip');
+
+    // The Graph Editor must be easy to find, then expand only after the user opens it.
+    assert.equal(await graphLaunch.isEnabled(), true, 'Graph Editor launch button did not enable after the second keyframe');
+    assert.equal(await page.locator('#inspectorContent [data-keyframe-graph]').isVisible(), false,
+      'Graph Editor should remain collapsed until the launch button is clicked');
+    await graphLaunch.click();
+    await page.locator('#inspectorContent [data-keyframe-graph]').waitFor({ state: 'visible' });
+    assert.equal(await graphLaunch.getAttribute('aria-expanded'), 'true',
+      'Graph Editor launch button did not expose its expanded state');
+    assert.match(await graphLaunch.innerText(), /Hide Graph Editor/,
+      'Graph Editor button should clearly offer a way to close the panel');
+    await graphLaunch.click();
+    assert.equal(await page.locator('#inspectorContent [data-keyframe-graph]').isVisible(), false,
+      'Graph Editor close button did not collapse the curve panel');
+    await graphLaunch.click();
+    await page.locator('#inspectorContent [data-keyframe-graph]').waitFor({ state: 'visible' });
 
     // Midpoint scrubbing should show an interpolated scale value in Properties.
     await page.locator('#timelineScroll').click({ position: { x: 82, y: 10 } });
