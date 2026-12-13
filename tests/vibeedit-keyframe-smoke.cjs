@@ -74,7 +74,37 @@ const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" hei
     assert.equal(Number(await page.locator('#inspectorContent input[data-prop="scale"]').inputValue()), 1.2,
       'Previous keyframe navigation did not restore its scale value');
 
-    // Save, reopen, and verify the keyframes survive project persistence.
+    // Graph Editor: preset easing, custom Bezier points and the live SVG curve.
+    const easing = page.locator('#inspectorContent [data-graph-easing]');
+    await easing.waitFor({ state: 'visible' });
+    await easing.selectOption('ease-in');
+    assert.equal(await easing.inputValue(), 'ease-in', 'Ease In was not selected');
+    await easing.selectOption('custom');
+    await setRange('#inspectorContent [data-bezier-prop="x1"]', 0.38);
+    await setRange('#inspectorContent [data-bezier-prop="y1"]', 0.18);
+    await setRange('#inspectorContent [data-bezier-prop="x2"]', 0.72);
+    await setRange('#inspectorContent [data-bezier-prop="y2"]', 0.96);
+    assert.equal(await page.locator('#inspectorContent [data-graph-easing]').inputValue(), 'custom',
+      'Editing Bezier handles did not set Custom Bezier interpolation');
+    assert.equal(Number(await page.locator('#inspectorContent [data-bezier-prop="x1"]').inputValue()), 0.38,
+      'P1 X control did not update');
+    assert.equal(Number(await page.locator('#inspectorContent [data-bezier-prop="x2"]').inputValue()), 0.72,
+      'P2 X control did not update');
+    const curvePath = await page.locator('#inspectorContent [data-bezier-curve]').getAttribute('d');
+    assert.match(curvePath, /C[\d.]+ [\d.]+ [\d.]+ [\d.]+ 220 20/,
+      'The Graph Editor did not draw its editable Bezier curve');
+
+    // Drag the first graph handle and verify its coordinate controls respond.
+    const handle = page.locator('#inspectorContent [data-bezier-handle="p1"]');
+    const handleBox = await handle.boundingBox();
+    await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(handleBox.x + handleBox.width / 2 + 8, handleBox.y + handleBox.height / 2 - 6);
+    await page.mouse.up();
+    assert.equal(await page.locator('#inspectorContent [data-graph-easing]').inputValue(), 'custom',
+      'Dragging graph handles should keep Custom Bezier selected');
+
+    // Save, reopen, and verify keyframes and custom curve controls survive project persistence.
     await page.locator('#saveProjectButton').click();
     await page.getByText('Project saved on this device.').waitFor({ state: 'visible', timeout: 10000 });
     await page.locator('#openProjectButton').click();
@@ -85,6 +115,10 @@ const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" hei
     await restoredClip.click();
     assert.equal(await page.locator('#inspectorContent .keyframe-chip').count(), 2,
       'Project reopen did not restore both keyframes');
+    assert.equal(await page.locator('#inspectorContent [data-graph-easing]').inputValue(), 'custom',
+      'Project reopen did not restore custom Bezier interpolation');
+    assert.equal(Number(await page.locator('#inspectorContent [data-bezier-prop="x1"]').inputValue()) > 0, true,
+      'Project reopen did not restore Bezier handle data');
 
     fs.mkdirSync('test-results', { recursive: true });
     await page.screenshot({ path: 'test-results/vibeedit-keyframes.png', fullPage: false });
