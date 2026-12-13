@@ -353,17 +353,14 @@ body.gtv-modal-open{overflow:hidden}
 .gtv-video-detail-social-area{margin:52px auto 0;padding-top:27px;border-top:1px solid #eeeae2}
 .gtv-video-detail-social-area h2{margin:0;color:#514a3e;font-size:clamp(15px,2vw,19px);font-weight:850}
 .gtv-video-detail-socials{justify-content:center;margin-top:22px}
-.gtv-feed-video-thumb-link{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
-.gtv-feed-video-thumb-link:focus-visible,.gtv-feed-video-title-button:focus-visible{outline:3px solid #b88a36;outline-offset:3px}
-.gtv-feed-video-title-button{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
-.gtv-feed-video-title-button:hover{text-decoration:underline;text-decoration-color:#b88a36;text-underline-offset:3px}
+.gtv-feed-video-thumb-link{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:default}
+.gtv-feed-video-title-display{display:block;margin:0;color:#2f2b24;font-family:inherit;font-size:13px;font-weight:850;line-height:1.45;cursor:default}
 @media(max-width:600px){.gtv-video-detail-header{min-height:60px;padding:10px 13px}.gtv-video-detail-back{min-height:34px;padding:0 10px;font-size:10px}.gtv-video-detail-content{padding:46px 18px}.gtv-video-detail-social-area{margin-top:38px}}
 
-.gtv-profile-video-title-button{display:inline-block;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;text-align:left;cursor:pointer}
-.gtv-profile-video-title-button:hover{text-decoration:underline;text-decoration-color:#b88a36;text-underline-offset:3px}
+.gtv-profile-video-title-text{display:block;margin:0;color:#373229;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;text-align:left;cursor:default}
 
 .gtv-feed-video-title-button{font-family:inherit;font-size:13px;font-weight:850;line-height:1.45;color:#2f2b24}
-.gtv-profile-video-title-button{display:block;width:100%;padding:0;border:0;background:transparent;color:#373229;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;text-align:left;cursor:pointer}
+.gtv-profile-video-title-text{display:block;width:100%;margin:0;color:#373229;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;text-align:left;cursor:default}
 
 /* Keep the video/Short preview thumbnail above its title on the detail screen */
 .gtv-video-detail-content{width:min(820px,100%);padding:clamp(28px,5vw,58px) 24px}
