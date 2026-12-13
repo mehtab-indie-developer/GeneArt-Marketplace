@@ -283,3 +283,17 @@ html[data-theme="sky-blue"] .brand-wordmark,html[data-theme="sky-blue"] .project
 .keyframe-graph [data-graph-preset]{font-size:10px}
 .keyframe-graph [data-graph-preset="smooth"]{border-color:var(--accent)}
 @media(max-width:700px){.bezier-graph{max-height:160px}.keyframe-graph .field-grid{gap:6px}}
+/* Clear Graph Editor entry point inside Keyframe Animation */
+.graph-editor-launch{width:100%;min-height:64px;display:flex;align-items:center;gap:11px;margin-top:12px;padding:10px 12px;border:1px solid var(--accent);border-radius:9px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 20%,var(--surface-raised)),var(--surface-raised));color:var(--text);text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.graph-editor-launch:hover{border-color:var(--accent);background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 30%,var(--surface-raised)),var(--surface-hover));transform:translateY(-1px)}
+.graph-editor-launch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.graph-editor-launch:disabled{opacity:.72;cursor:not-allowed;transform:none;filter:saturate(.55)}
+.graph-editor-launch-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--accent);color:var(--accent-contrast);font-size:27px;font-weight:800;line-height:1}
+.graph-editor-launch-copy{display:grid;gap:4px;min-width:0;flex:1}
+.graph-editor-launch-copy strong{font-size:12px;font-weight:850;letter-spacing:.01em}
+.graph-editor-launch-copy small{font-size:10px;line-height:1.35;color:var(--muted)}
+.graph-editor-launch-state{flex:none;padding:5px 8px;border:1px solid var(--accent);border-radius:5px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.08em}
+.graph-editor-launch:disabled .graph-editor-launch-state{border-color:var(--line-strong);color:var(--muted)}
+.keyframe-graph[hidden]{display:none!important}
+@media(max-width:700px){.graph-editor-launch{min-height:60px;padding:9px;gap:8px}.graph-editor-launch-icon{width:34px;height:34px;font-size:24px}.graph-editor-launch-copy strong{font-size:11px}.graph-editor-launch-copy small{font-size:9px}.graph-editor-launch-state{font-size:8px;padding:4px 6px}}
+
