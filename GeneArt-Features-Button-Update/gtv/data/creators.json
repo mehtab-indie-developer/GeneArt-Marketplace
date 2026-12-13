@@ -1,5 +1,5 @@
 {
   "schemaVersion": 13,
-  "description": "GTV creator registry schema. The separate data/test-feed.js asset loads 100 regular video links and 100 Shorts as clearly labelled test feed entries for category, search, and format-filter testing. Demo entries are separate from real creator profiles, membership cards, and subscription lists. Real creator profiles remain browser-local; shared cross-device discovery and moderation require a central backend.",
+  "description": "GTV Beta Version creator registry schema. The separate data/test-feed.js asset loads 100 regular video links and 100 Shorts as clearly labelled test feed entries for category, search, and format-filter testing. Demo entries are separate from real creator profiles, membership cards, and subscription lists. Real creator profiles remain browser-local; shared cross-device discovery and moderation require a central backend.",
   "profiles": {}
 }
