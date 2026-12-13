@@ -1,0 +1,31 @@
+name: Deploy GeneArt Wallpaper Storefront
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/deploy-geneart-wallpapers.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geneart-cloudflare-wallpaper-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy wallpaper updates
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out latest main
+        uses: actions/checkout@v6
+
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.jsonc
