@@ -101,6 +101,7 @@ const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" hei
 
     // Drag the first graph handle and verify its coordinate controls respond.
     const handle = page.locator('#inspectorContent [data-bezier-handle="p1"]');
+    await handle.scrollIntoViewIfNeeded();
     const handleBox = await handle.boundingBox();
     const originalP1X = Number(await page.locator('#inspectorContent [data-bezier-prop="x1"]').inputValue());
     await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2);
