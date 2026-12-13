@@ -307,16 +307,15 @@ jobs:
           const fs = require('node:fs');
           const path = require('node:path');
           const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js','utf8');
-          const ids = [
-            'forrest_ground_01','forest_ground_04','leaves_forest_ground','brown_mud_leaves_01',
-            'farm_furrows','leafy_grass','grass_ground','rocky_trail','rocky_trail_02',
-            'rocky_terrain','rocks_ground_02','rock_ground','rocks_ground_01','gravel',
-            'dry_river_pebbles','leaf_scattered_gravel','snow_01','snow_02','dense_sand','damp_beach_sand'
+          const slugs = [
+            'forest-ground-01','forest-ground-04','leaves-forest-ground','brown-mud-leaves-01',
+            'farm-furrows','leafy-grass','grass-ground','rocky-trail','rocky-trail-02',
+            'rocky-terrain','rocks-ground-02','rock-ground','rocks-ground-01','gravel',
+            'dry-river-pebbles','leaf-scattered-gravel','snow-01','snow-02','dense-sand','damp-beach-sand'
           ];
-          for (const id of ids) {
-            const slug=id.replaceAll('_','-');
+          for (const slug of slugs) {
             if (!app.includes('polyhaven-environment-' + slug)) {
-              throw new Error('Catalogue record missing: ' + id);
+              throw new Error('Catalogue record missing: ' + slug);
             }
           }
           const root='GeneArt-Features-Button-Update/assets/materials/environment';
