@@ -602,12 +602,13 @@ const BASE = 'http://127.0.0.1:8787';
     await page.context().setOffline(true);
     await page.goto(BASE + '/artora/welcome', { waitUntil: 'domcontentloaded' });
     await page.locator('#artoraSplash').waitFor({ state: 'visible', timeout: 10000 });
+    await page.waitForFunction(() => document.querySelector('#splashArtwork')?.dataset.handpaintedReady === 'true', null, { timeout: 12000 });
     const offlineArtwork = await page.locator('#splashArtwork').evaluate(async img => {
       await img.decode();
       return { width: img.naturalWidth, height: img.naturalHeight };
     });
-    assert.equal(offlineArtwork.width, 1600, 'The hand-painted splash image was not available offline');
-    assert.equal(offlineArtwork.height, 900, 'The hand-painted splash dimensions were not preserved offline');
+    assert.equal(offlineArtwork.width, 800, 'The second hand-painted splash image was not available offline');
+    assert.equal(offlineArtwork.height, 450, 'The second hand-painted splash dimensions were not preserved offline');
     await page.waitForURL(url =>
       url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html'),
       { timeout: 12000 });
