@@ -9629,3 +9629,5 @@ if (document.readyState === 'loading') {
 // Trigger sparse-only VFX source import for the Kenney light and splat packs.
 
 // Retry CC0 import after confirming Light Masks PNG count.
+
+// Retry source ZIP build after including uppercase PNG extensions.
