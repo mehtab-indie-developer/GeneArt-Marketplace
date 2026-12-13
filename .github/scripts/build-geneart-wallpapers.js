@@ -1,3 +1,4 @@
+// GeneArt workflow source: builds actual hosted wallpaper images and validates each WebP output.
 'use strict';
 
 const fs = require('node:fs');
