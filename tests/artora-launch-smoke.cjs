@@ -33,6 +33,11 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#modalBackdrop:not([hidden])').waitFor({ state: 'visible', timeout: 10000 });
     await page.locator('[data-feature-id="artora"]').click();
 
+    const paintLaunch=page.locator('#modalContent [data-launch-artora-paint]');
+    await paintLaunch.waitFor({state:'visible',timeout:10000});
+    assert.equal(await paintLaunch.getAttribute('href'),'/artora/?launch=1&mode=paint',
+      'The GeneArt Features button must expose a direct Paint Mode launch.');
+
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible', timeout: 10000 });
     const launchHref = await launch.getAttribute('href');
@@ -105,6 +110,8 @@ const BASE = 'http://127.0.0.1:8787';
         stageHeight: Math.round(stage?.getBoundingClientRect().height || 0),
         workspaceHeight: Math.round(workspace?.getBoundingClientRect().height || 0),
         brushPresent: !!document.querySelector('.tool-button[data-tool="brush"]'),
+      paintModeTogglePresent: !!document.querySelector('#paintModeToggle'),
+      brushPresetCount: document.querySelectorAll('#brushPresetGrid [data-brush-preset-value]').length,
         undoPresent: !!document.querySelector('#undoAction'),
         cssLoaded: Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('artora.css'))
       };
@@ -401,6 +408,41 @@ const BASE = 'http://127.0.0.1:8787';
     await page.waitForFunction(()=>{const label=document.querySelector('#documentDimensions')?.textContent||'';return label.replace(/[^0-9×]/g,'')!=='320×220';});
     assert.equal(errors.length, 0, 'Artora browser errors: ' + errors.join(' | '));
     assert.equal(failedRequests.length, 0, 'Artora failed requests: ' + failedRequests.join(' | '));
+
+    const paintToggle=page.locator('#paintModeToggle');
+    await paintToggle.waitFor({state:'visible',timeout:10000});
+    await paintToggle.click();
+    assert.equal(await paintToggle.getAttribute('aria-pressed'),'true','Paint Mode toggle did not turn on.');
+    assert.equal(await page.locator('.app-shell').evaluate(el=>el.classList.contains('paint-mode')),true,'Paint Mode class was not applied to the full editor.');
+    const paintWorkspace=await page.locator('.workspace').evaluate(el=>getComputedStyle(el).backgroundColor);
+    assert.equal(paintWorkspace,'rgb(237, 240, 242)','Paint Mode workspace is not the requested light grey: '+paintWorkspace);
+    assert.equal(await page.locator('#brushPresetGrid [data-brush-preset-value]').count(),16,'Paint Mode must expose sixteen brush presets.');
+    assert.equal(await page.locator('#paintBrushWheelOpen').isVisible(),true,'Paint Mode brush-wheel launcher is not visible.');
+    await page.locator('#paintBrushWheelOpen').click();
+    assert.equal(await page.locator('#paintBrushWheel').isVisible(),true,'Radial brush and colour wheel did not open.');
+    const hueRing=page.locator('.paint-wheel-hue-ring');
+    await hueRing.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerId:1,pointerType:'mouse',clientX:r.right-2,clientY:r.top+r.height/2}));
+    });
+    const hueColour=await page.locator('#activeColor').inputValue();
+    assert.notEqual(hueColour,'#236fce','The hue ring did not change the active paint colour.');
+    await page.locator('#paintBrushWheel [data-brush-wheel-value="watercolor"]').click();
+    assert.equal(await page.locator('#brushPreset').inputValue(),'watercolor','The radial wheel did not activate Watercolor.');
+    assert.match(await page.locator('#paintWheelActiveBrush').textContent(),/Watercolor/i,'The wheel active brush label did not update.');
+    assert.equal(await page.locator('#paintBrushWheel').isVisible(),false,'The brush wheel did not close after a brush was selected.');
+    for(const value of ['hard','soft','marker','pencil','ink','airbrush','charcoal','chalk','watercolor','oil','pastel','crayon','dry','stipple','calligraphy','flat']){
+      await page.locator('#brushPresetGrid [data-brush-preset-value="'+value+'"]').click();
+      assert.equal(await page.locator('#brushPreset').inputValue(),value,'Brush preset is not selectable: '+value);
+    }
+    await paintToggle.click();
+    assert.equal(await paintToggle.getAttribute('aria-pressed'),'false','Paint Mode did not exit.');
+    assert.equal(await page.locator('.app-shell').evaluate(el=>el.classList.contains('paint-mode')),false,'Standard Artora theme did not return.');
+
+    await page.goto(BASE+'/artora/?launch=1&mode=paint',{waitUntil:'domcontentloaded',timeout:30000});
+    await page.locator('#artboard').waitFor({state:'visible',timeout:10000});
+    await page.waitForFunction(()=>document.querySelector('.app-shell')?.classList.contains('paint-mode'),{timeout:10000});
+    assert.equal(await page.locator('#paintModeToggle').getAttribute('aria-pressed'),'true','Direct Paint Mode launch did not activate the workspace.');
 
     await page.screenshot({ path: 'test-results/artora-launch-smoke.png', fullPage: true });
     console.log('PASS Artora direct launch:', JSON.stringify({ totalMs: total, state }));
