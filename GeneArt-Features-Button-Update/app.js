@@ -3310,7 +3310,7 @@ const ASSETS = [
     vfxType: 'Impact & Splat Texture Library', vfxPipeline: 'PNG splat sprites · 256 px and 512 px variants',
     vfxQuality: 'Original source pack · static texture preview',
     description: 'Kenney’s Splat Pack contains splat, slime, mud and impact textures for game effects, decals and UI feedback. Includes the original PNG variants and license.',
-    format: 'ZIP · 73 original PNG textures + license', fileSize: 'Original source textures · under 25 MB upload limit',
+    format: 'ZIP · 72 original PNG textures + license', fileSize: 'Original source textures · under 25 MB upload limit',
     compatibility: 'PNG texture assets only. Import them into engines and tools that support PNG textures. No native engine project or effect simulation is included.',
     platforms: [{ name: 'PNG Texture Workflow', icon: 'PNG' }],
     license: 'CC0 1.0 — attribution is not required; credit to Kenney is appreciated.',
@@ -9631,3 +9631,5 @@ if (document.readyState === 'loading') {
 // Retry CC0 import after confirming Light Masks PNG count.
 
 // Retry source ZIP build after including uppercase PNG extensions.
+
+// Retry CC0 import with correct Splat Pack source PNG count.
