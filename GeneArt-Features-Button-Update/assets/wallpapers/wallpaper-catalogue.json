@@ -1,0 +1,402 @@
+[
+  {
+    "id": "art-gothic-space-garden",
+    "category": "Images",
+    "creator": "ZGene Network Studio",
+    "source": "GeneArt original artwork",
+    "license": "ZGene Network Studio — usage terms to be published",
+    "width": 1400,
+    "height": 788,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/gothic-space-garden.webp",
+    "previewWebP": "assets/wallpapers/gothic-space-garden-preview.webp",
+    "wallpaperBytes": 430444,
+    "previewBytes": 329372,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-haunted-memories-amid-ruins",
+    "category": "Images",
+    "creator": "ZGene Network Studio",
+    "source": "GeneArt original artwork",
+    "license": "ZGene Network Studio — usage terms to be published",
+    "width": 1400,
+    "height": 933,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/haunted-memories-amid-ruins.webp",
+    "previewWebP": "assets/wallpapers/haunted-memories-amid-ruins-preview.webp",
+    "wallpaperBytes": 197036,
+    "previewBytes": 126986,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-ethereal-blue-moon-serenade",
+    "category": "Images",
+    "creator": "ZGene Network Studio",
+    "source": "GeneArt original artwork",
+    "license": "ZGene Network Studio — usage terms to be published",
+    "width": 933,
+    "height": 1400,
+    "orientation": "Portrait",
+    "wallpaperWebP": "assets/wallpapers/ethereal-blue-moon-serenade.webp",
+    "previewWebP": "assets/wallpapers/ethereal-blue-moon-serenade-preview.webp",
+    "wallpaperBytes": 171462,
+    "previewBytes": 108922,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-stormbound-gaze-at-sunset",
+    "category": "Images",
+    "creator": "ZGene Network Studio",
+    "source": "GeneArt original artwork",
+    "license": "ZGene Network Studio — usage terms to be published",
+    "width": 1400,
+    "height": 1050,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/stormbound-gaze-at-sunset.webp",
+    "previewWebP": "assets/wallpapers/stormbound-gaze-at-sunset-preview.webp",
+    "wallpaperBytes": 171314,
+    "previewBytes": 117592,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-bloodstained-warrior-at-sunset",
+    "category": "Images",
+    "creator": "ZGene Network Studio",
+    "source": "GeneArt original artwork",
+    "license": "ZGene Network Studio — usage terms to be published",
+    "width": 1400,
+    "height": 933,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/bloodstained-warrior-at-sunset.webp",
+    "previewWebP": "assets/wallpapers/bloodstained-warrior-at-sunset-preview.webp",
+    "wallpaperBytes": 151178,
+    "previewBytes": 98460,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-allegory-life-death",
+    "category": "Paintings",
+    "creator": "ZGene Network Studio",
+    "source": "GeneArt original artwork",
+    "license": "ZGene Network Studio — usage terms to be published",
+    "width": 1400,
+    "height": 788,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/allegory-life-death.webp",
+    "previewWebP": "assets/wallpapers/allegory-life-death-preview.webp",
+    "wallpaperBytes": 244634,
+    "previewBytes": 166848,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-great-wave",
+    "category": "Images",
+    "creator": "Katsushika Hokusai",
+    "source": "https://www.metmuseum.org/art/collection/search/45434",
+    "license": "CC0 1.0 Public Domain · The Metropolitan Museum of Art Open Access",
+    "width": 3840,
+    "height": 2581,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/met-great-wave.webp",
+    "previewWebP": "assets/wallpapers/met-great-wave-preview.webp",
+    "wallpaperBytes": 3037074,
+    "previewBytes": 227022,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-van-gogh-self-portrait",
+    "category": "Images",
+    "creator": "Vincent van Gogh",
+    "source": "https://www.metmuseum.org/art/collection/search/436532",
+    "license": "CC0 1.0 Public Domain · The Metropolitan Museum of Art Open Access",
+    "width": 2829,
+    "height": 3520,
+    "orientation": "Portrait",
+    "wallpaperWebP": "assets/wallpapers/met-van-gogh-self-portrait.webp",
+    "previewWebP": "assets/wallpapers/met-van-gogh-self-portrait-preview.webp",
+    "wallpaperBytes": 3836652,
+    "previewBytes": 475410,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-wheat-field-cypresses",
+    "category": "Paintings",
+    "creator": "Vincent van Gogh",
+    "source": "https://www.metmuseum.org/art/collection/search/436535",
+    "license": "CC0 1.0 Public Domain · The Metropolitan Museum of Art Open Access",
+    "width": 3840,
+    "height": 3057,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/met-wheat-field-with-cypresses.webp",
+    "previewWebP": "assets/wallpapers/met-wheat-field-with-cypresses-preview.webp",
+    "wallpaperBytes": 5870334,
+    "previewBytes": 388592,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-harvesters",
+    "category": "Paintings",
+    "creator": "Pieter Bruegel the Elder",
+    "source": "https://www.metmuseum.org/art/collection/search/435809",
+    "license": "CC0 1.0 Public Domain · The Metropolitan Museum of Art Open Access",
+    "width": 3811,
+    "height": 2809,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/met-the-harvesters.webp",
+    "previewWebP": "assets/wallpapers/met-the-harvesters-preview.webp",
+    "wallpaperBytes": 2716940,
+    "previewBytes": 240522,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-unsplash-desert-dune",
+    "category": "Images",
+    "creator": "Liu Guangxi · Unsplash",
+    "source": "https://unsplash.com/pt-br/fotografias/uma-grande-duna-de-areia-no-meio-de-um-deserto-OSfQ7JI1Ppc",
+    "license": "Unsplash License — free use under Unsplash terms",
+    "width": 3840,
+    "height": 2560,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/unsplash-desert-dune.webp",
+    "previewWebP": "assets/wallpapers/unsplash-desert-dune-preview.webp",
+    "wallpaperBytes": 2054604,
+    "previewBytes": 95118,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-unsplash-tokyo-night",
+    "category": "Images",
+    "creator": "Elton Sa · Unsplash",
+    "source": "https://unsplash.com/photos/photography-of-high-rise-buildings-during-nighttime-tawcVvhXDjE",
+    "license": "Unsplash License — free use under Unsplash terms",
+    "width": 2930,
+    "height": 3662,
+    "orientation": "Portrait",
+    "wallpaperWebP": "assets/wallpapers/unsplash-tokyo-night.webp",
+    "previewWebP": "assets/wallpapers/unsplash-tokyo-night-preview.webp",
+    "wallpaperBytes": 1972882,
+    "previewBytes": 212402,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-unsplash-modern-facade",
+    "category": "Images",
+    "creator": "Arno Senoner · Unsplash",
+    "source": "https://unsplash.com/photos/modern-building-facade-with-curved-balconies-and-windows-CfjrI8mpefk",
+    "license": "Unsplash License — free use under Unsplash terms",
+    "width": 3292,
+    "height": 3840,
+    "orientation": "Portrait",
+    "wallpaperWebP": "assets/wallpapers/unsplash-modern-facade.webp",
+    "previewWebP": "assets/wallpapers/unsplash-modern-facade-preview.webp",
+    "wallpaperBytes": 999342,
+    "previewBytes": 81752,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-card-players",
+    "category": "Paintings",
+    "creator": "Paul Cézanne · The Metropolitan Museum of Art",
+    "source": "https://www.metmuseum.org/art/collection/search/435868",
+    "license": "CC0 1.0 Universal — The Metropolitan Museum of Art Open Access",
+    "width": 3840,
+    "height": 3057,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/met-card-players.webp",
+    "previewWebP": "assets/wallpapers/met-card-players-preview.webp",
+    "wallpaperBytes": 2518676,
+    "previewBytes": 132368,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-dance-class",
+    "category": "Paintings",
+    "creator": "Edgar Degas · The Metropolitan Museum of Art",
+    "source": "https://www.metmuseum.org/art/collection/search/438817",
+    "license": "CC0 1.0 Universal — The Metropolitan Museum of Art Open Access",
+    "width": 3562,
+    "height": 3840,
+    "orientation": "Portrait",
+    "wallpaperWebP": "assets/wallpapers/met-dance-class.webp",
+    "previewWebP": "assets/wallpapers/met-dance-class-preview.webp",
+    "wallpaperBytes": 3742224,
+    "previewBytes": 101608,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-gulf-stream",
+    "category": "Paintings",
+    "creator": "Winslow Homer · The Metropolitan Museum of Art",
+    "source": "https://www.metmuseum.org/art/collection/search/11122",
+    "license": "CC0 1.0 Universal — The Metropolitan Museum of Art Open Access",
+    "width": 3840,
+    "height": 2369,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/met-gulf-stream.webp",
+    "previewWebP": "assets/wallpapers/met-gulf-stream-preview.webp",
+    "wallpaperBytes": 2653616,
+    "previewBytes": 121230,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-dead-christ-with-angels",
+    "category": "Paintings",
+    "creator": "Édouard Manet · The Metropolitan Museum of Art",
+    "source": "https://www.metmuseum.org/art/collection/search/436950",
+    "license": "CC0 1.0 Universal — The Metropolitan Museum of Art Open Access",
+    "width": 3201,
+    "height": 3840,
+    "orientation": "Portrait",
+    "wallpaperWebP": "assets/wallpapers/met-dead-christ-with-angels.webp",
+    "previewWebP": "assets/wallpapers/met-dead-christ-with-angels-preview.webp",
+    "wallpaperBytes": 2120692,
+    "previewBytes": 88686,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-mont-sainte-victoire",
+    "category": "Paintings",
+    "creator": "Paul Cézanne · The Metropolitan Museum of Art",
+    "source": "https://www.metmuseum.org/art/collection/search/435877",
+    "license": "CC0 1.0 Universal — The Metropolitan Museum of Art Open Access",
+    "width": 3840,
+    "height": 3096,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/met-mont-sainte-victoire.webp",
+    "previewWebP": "assets/wallpapers/met-mont-sainte-victoire-preview.webp",
+    "wallpaperBytes": 4645130,
+    "previewBytes": 189604,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-madame-georges-charpentier",
+    "category": "Paintings",
+    "creator": "Auguste Renoir · The Metropolitan Museum of Art",
+    "source": "https://www.metmuseum.org/art/collection/search/438815",
+    "license": "CC0 1.0 Universal — The Metropolitan Museum of Art Open Access",
+    "width": 3840,
+    "height": 3124,
+    "orientation": "Landscape",
+    "wallpaperWebP": "assets/wallpapers/met-madame-georges-charpentier.webp",
+    "previewWebP": "assets/wallpapers/met-madame-georges-charpentier-preview.webp",
+    "wallpaperBytes": 2780710,
+    "previewBytes": 124760,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  },
+  {
+    "id": "art-met-cypresses",
+    "category": "Paintings",
+    "creator": "Vincent van Gogh · The Metropolitan Museum of Art",
+    "source": "https://www.metmuseum.org/art/collection/search/437980",
+    "license": "CC0 1.0 Universal — The Metropolitan Museum of Art Open Access",
+    "width": 1476,
+    "height": 1861,
+    "orientation": "Portrait",
+    "wallpaperWebP": "assets/wallpapers/met-cypresses.webp",
+    "previewWebP": "assets/wallpapers/met-cypresses-preview.webp",
+    "wallpaperBytes": 1249124,
+    "previewBytes": 402956,
+    "downloadFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "note": "PNG and JPG are generated in-browser from this full-resolution local WebP master to avoid storing duplicate binaries."
+  }
+]
