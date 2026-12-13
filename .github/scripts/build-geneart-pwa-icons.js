@@ -50,6 +50,47 @@ async function main() {
     .png({ compressionLevel: 9 })
     .toFile(path.join(output, 'apple-touch-icon.png'));
 
+  // Multi-resolution Windows ICO for browser chrome and manual taskbar shortcuts.
+  const icoSizes = [16, 32, 48, 64, 128, 256];
+  const icoImages = await Promise.all(icoSizes.map(size =>
+    sharp(source)
+      .resize(size, size, { fit: 'contain', background })
+      .png({ compressionLevel: 9 })
+      .toBuffer()
+  ));
+
+  const icoHeader = Buffer.alloc(6);
+  icoHeader.writeUInt16LE(0, 0);
+  icoHeader.writeUInt16LE(1, 2);
+  icoHeader.writeUInt16LE(icoImages.length, 4);
+
+  let icoOffset = 6 + icoImages.length * 16;
+  const icoEntries = icoImages.map((image, index) => {
+    const size = icoSizes[index];
+    const entry = Buffer.alloc(16);
+    entry[0] = size === 256 ? 0 : size;
+    entry[1] = size === 256 ? 0 : size;
+    entry[2] = 0;
+    entry[3] = 0;
+    entry.writeUInt16LE(1, 4);
+    entry.writeUInt16LE(32, 6);
+    entry.writeUInt32LE(image.length, 8);
+    entry.writeUInt32LE(icoOffset, 12);
+    icoOffset += image.length;
+    return entry;
+  });
+
+  const icoFile = Buffer.concat([icoHeader, ...icoEntries, ...icoImages]);
+  const icoPath = path.join(output, 'geneart-taskbar-20261214.ico');
+  fs.writeFileSync(icoPath, icoFile);
+
+  const icoCheck = fs.readFileSync(icoPath);
+  if (icoCheck.readUInt16LE(0) !== 0 || icoCheck.readUInt16LE(2) !== 1 ||
+      icoCheck.readUInt16LE(4) !== icoSizes.length) {
+    throw new Error('Invalid GeneArt multi-resolution Windows icon.');
+  }
+  console.log('geneart-taskbar-20261214.ico: ' + icoSizes.join(', ') + ' px');
+  
   // Browser favicon and legacy Windows Start-menu tile sizes.
   for (const size of [16, 32, 48]) {
     await sharp(source)
