@@ -6923,8 +6923,7 @@ const renderFeatureDetail = item => `
 
         <div class="feature-app-actions">
           ${item.id === 'converthub' ? '<button class="feature-app-use" type="button" data-launch-converthub>Use Now <span aria-hidden="true">↗</span></button>' : item.id === 'artora' ? '<a class="feature-app-use" href="/artora/" data-launch-artora>Open Artora Beta Version <span aria-hidden="true">↗</span></a>' : item.id === 'vtuber-kit' ? '<a class="feature-app-use" href="vtuber-kit/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open VTube Kit studio demo in a new tab">Open Editor <span aria-hidden="true">↗</span></a>' : item.id === 'vibeedit' ? '<a class="feature-app-use" href="vibeedit/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open VibeEdit Beta Version video editor in a new tab">Open VibeEdit Beta Version <span aria-hidden="true">↗</span></a>' : item.id === '3d-clone-studio' ? '<a class="feature-app-use" href="3d-clone-studio/index.html">Open 3D Clone Studio <span aria-hidden="true">↗</span></a>' : item.id === 'gtv' ? '<a class="feature-app-use" href="gtv/index.html">Open GTV Beta Version <span aria-hidden="true">↗</span></a>' : '<button class="feature-app-use" type="button" disabled aria-disabled="true">Use Now <span aria-hidden="true">↗</span></button>'}
-          ${item.id === 'artora' ? '<a class="feature-app-download" data-download-artora href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/artora-source-download.zip" download="Artora-Beta-Version-Source-Package.zip" rel="noopener">Download Source ZIP <span aria-hidden="true">↓</span></a>' : item.id === 'converthub' ? '<button class="feature-app-download" type="button" data-launch-converthub-install aria-label="Open ConvertHub app installation">Install ConvertHub <span aria-hidden="true">↓</span></button>' : item.id === 'vibeedit' ? '<a class="feature-app-download" href="https://github.com/mehtab-indie-developer/GeneArt-Marketplace/archive/refs/heads/vibeedit-download.zip" download="VibeEdit-Beta-Version-Source-Package.zip">Download VibeEdit Beta Version ZIP <span aria-hidden="true">↓</span></a>' : item.id === '3d-clone-studio' ? '<a class="feature-app-download" href="3d-clone-studio/index.html#exportGlb">Open model export controls <span aria-hidden="true">↗</span></a>' : item.id === 'gtv' ? '' : '<button class="feature-app-download" type="button" disabled aria-disabled="true">Download unavailable <span aria-hidden="true">·</span></button>'}
-          <small>${item.id === 'converthub' ? 'Open ConvertHub installation. Use the Install app control there to add it to your device; a compatible browser is required.' : item.id === 'artora' ? 'Download the Artora Beta Version source package with editor files, 15 SVG starter templates and preview artwork. Requires a local web server; this is not a Windows installer.' : item.id === 'vtuber-kit' ? 'Open the interactive VTube Kit interface demo in a new tab. Browser camera and screen-share testing require HTTPS or localhost.' : item.id === 'vibeedit' ? 'Open the browser editor, or download the complete VibeEdit Beta Version source package. The ZIP is source code, not a Windows installer.' : item.id === '3d-clone-studio' ? 'Import your reference, generate an independently editable mesh variant, tune the clone materials and export the result from the workspace.' : item.id === 'gtv' ? 'Try GTV Beta Version free in your browser. Creator data is currently stored locally in this browser.' : 'Buttons will activate when a working web version or standalone app is ready.'}</small>
+          <small>Open this feature directly through GeneArt. No separate app download is provided.</small>
         </div>
       </section>
     </section>`;
@@ -7504,12 +7503,6 @@ function initEvents() {
       event.preventDefault();
       // Show the full-screen Artora Beta Version opening screen first; it then launches the editor.
       window.location.assign(new URL('/artora/', window.location.origin).href);
-      return;
-    }
-    const installConvertHub = event.target.closest?.('[data-launch-converthub-install]');
-    if (installConvertHub) {
-      event.preventDefault();
-      window.location.href = 'converthub/index.html?install=1#install';
       return;
     }
     const launchConvertHub = event.target.closest?.('[data-launch-converthub]');
