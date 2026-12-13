@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="paper" x2="0.9" y2="1"><stop stop-color="#e9d8b7"/><stop offset=".52" stop-color="#c9bfa7"/><stop offset="1" stop-color="#aa9b83"/></linearGradient>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#d9c9ae"/><stop offset="1" stop-color="#847b70"/></linearGradient>
+  <linearGradient id="windowSky" x2="0" y2="1"><stop stop-color="#6b7991"/><stop offset=".44" stop-color="#d58c70"/><stop offset="1" stop-color="#efc18c"/></linearGradient>
+  <linearGradient id="sunwash" x2="0" y2="1"><stop stop-color="#ffdf9a" stop-opacity=".85"/><stop offset="1" stop-color="#d98465" stop-opacity="0"/></linearGradient>
+  <linearGradient id="wood" x2=".12" y2="1"><stop stop-color="#866047"/><stop offset=".42" stop-color="#684b3b"/><stop offset="1" stop-color="#382f2c"/></linearGradient>
+  <linearGradient id="canvas" x2="0" y2="1"><stop stop-color="#e9d8b6"/><stop offset="1" stop-color="#f0e8d3"/></linearGradient>
+  <linearGradient id="paintBlue" x2="1" y2="1"><stop stop-color="#597c9b"/><stop offset="1" stop-color="#9ab2b5"/></linearGradient>
+  <filter id="paperTexture" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="18" result="grain"/>
+    <feColorMatrix in="grain" type="saturate" values="0" result="mono"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 .13"/></feComponentTransfer>
+    <feBlend in="SourceGraphic" mode="multiply"/>
+  </filter>
+  <filter id="washEdges" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <pattern id="canvasWeave" width="11" height="11" patternUnits="userSpaceOnUse">
+    <path d="M0 1H11M1 0V11" stroke="#9c8c70" stroke-opacity=".14" stroke-width=".65"/>
+  </pattern>
+  <pattern id="floorLines" width="90" height="32" patternUnits="userSpaceOnUse">
+    <path d="M0 31H90M12 0L0 31M71 0L90 31" stroke="#d0ad84" stroke-opacity=".18" stroke-width="2"/>
+  </pattern>
+</defs>
+<!-- Warm, fibrous paper and a studio wall, painted in loose washes. -->
+<rect width="1600" height="900" fill="url(#paper)"/>
+<path d="M0 0H1600V710Q1350 681 1120 723Q820 672 560 725Q260 681 0 728Z" fill="url(#wall)"/>
+<g opacity=".34" filter="url(#washEdges)">
+  <path d="M0 0H620Q590 120 705 250Q486 344 0 292Z" fill="#ead4ad"/>
+  <path d="M920 0H1600V380Q1390 306 1222 415Q1040 283 920 0Z" fill="#b6a78d"/>
+  <path d="M80 260Q270 180 440 315T820 270L900 560Q620 492 455 570T70 500Z" fill="#c1b197"/>
+</g>
+<!-- Tall window onto a dusk landscape. -->
+<g>
+  <path d="M865 66Q1080 34 1534 66L1515 631Q1170 604 873 644Z" fill="#57483d" opacity=".45"/>
+  <path d="M884 76Q1100 48 1512 82L1498 601Q1172 576 892 615Z" fill="#e5d5b8" stroke="#594c42" stroke-width="21"/>
+  <path d="M906 96Q1114 70 1490 102L1478 579Q1164 556 914 592Z" fill="url(#windowSky)"/>
+  <path d="M906 96Q1190 80 1490 102L1478 260Q1240 234 915 284Z" fill="url(#sunwash)" opacity=".7"/>
+  <circle cx="1312" cy="292" r="65" fill="#f6d39a" opacity=".84"/>
+  <path d="M900 438Q1000 360 1087 408Q1153 327 1245 408Q1327 340 1394 405Q1440 366 1484 408V579Q1160 553 914 592Z" fill="#6e756d" opacity=".92"/>
+  <path d="M900 478Q1015 397 1103 460Q1198 360 1290 453Q1360 390 1486 462V581Q1190 553 914 593Z" fill="#586d68"/>
+  <path d="M916 497Q1022 459 1091 501Q1175 427 1264 500Q1375 454 1480 497" fill="none" stroke="#d6a57b" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+  <path d="M1190 464L1223 398L1251 464Z" fill="#594d48"/>
+  <path d="M1212 413L1223 372L1236 415Z" fill="#594d48"/>
+  <path d="M1198 434H1245V470H1198Z" fill="#7e6050"/>
+  <path d="M1209 443V466M1227 443V466" stroke="#e7bd85" stroke-width="5"/>
+  <path d="M921 573Q1080 540 1185 577T1476 567" fill="none" stroke="#e2b487" stroke-width="7" opacity=".55"/>
+  <path d="M1110 102V580M1311 91V576" stroke="#6c5548" stroke-width="15"/>
+  <path d="M896 309Q1190 284 1484 311" fill="none" stroke="#6c5548" stroke-width="13"/>
+  <path d="M880 614Q1169 582 1515 610" fill="none" stroke="#473c35" stroke-width="24"/>
+  <path d="M910 590Q1132 557 1484 583" fill="none" stroke="#e7c8a0" stroke-width="5" opacity=".8"/>
+</g>
+<!-- Loose watercolor landscape studies pinned around the room. -->
+<g opacity=".84">
+  <path d="M122 140Q230 116 376 142L370 339Q240 324 128 347Z" fill="#e7dbbf" stroke="#6d5a49" stroke-width="8"/>
+  <path d="M148 168Q242 150 351 169L345 311Q241 300 151 322Z" fill="#d7c8a4"/>
+  <path d="M150 262Q209 196 256 250Q293 195 350 253V313Q258 298 151 320Z" fill="#718f85"/>
+  <path d="M150 278Q226 246 350 280V316Q252 300 151 321Z" fill="#8e9b8a"/>
+  <path d="M160 287Q230 276 336 296" stroke="#e2ac7c" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M161 192Q222 177 298 189" stroke="#f2e3c3" stroke-width="5" fill="none" opacity=".8"/>
+  <path d="M418 112Q506 98 600 117L598 260Q500 248 419 269Z" fill="#f0e2c9" stroke="#8d7560" stroke-width="7"/>
+  <path d="M440 140Q498 126 579 146L576 232Q508 219 442 243Z" fill="#b5bba5"/>
+  <path d="M442 207Q490 151 523 205Q557 157 579 206V235Q515 221 442 246Z" fill="#71818a"/>
+  <path d="M446 226Q517 210 574 230" stroke="#cf9a72" stroke-width="9" fill="none"/>
+</g>
+<!-- Easel and fresh canvas. -->
+<g>
+  <path d="M605 811L690 274L746 276L831 811" fill="none" stroke="#594333" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M655 426L785 431" stroke="#98714c" stroke-width="18" stroke-linecap="round"/>
+  <path d="M650 785L596 866M795 785L859 866" stroke="#5b4434" stroke-width="22" stroke-linecap="round"/>
+  <path d="M618 202Q729 177 839 204L833 602Q721 584 622 610Z" fill="url(#canvas)" stroke="#765a43" stroke-width="15"/>
+  <path d="M632 221Q720 203 825 222L819 582Q712 568 634 590Z" fill="url(#canvasWeave)" opacity=".75"/>
+  <g filter="url(#washEdges)">
+    <path d="M636 435Q689 350 735 399Q781 335 824 409L819 580Q718 565 635 588Z" fill="url(#paintBlue)" opacity=".92"/>
+    <path d="M635 453Q691 409 735 447Q781 383 822 442V506Q732 483 637 523Z" fill="#d39a70" opacity=".8"/>
+    <path d="M635 500Q706 440 758 502Q793 470 822 493V582Q719 567 635 588Z" fill="#536d66" opacity=".9"/>
+    <path d="M640 515Q713 487 819 528" stroke="#f2d5a5" stroke-width="13" fill="none" stroke-linecap="round" opacity=".86"/>
+    <path d="M654 358Q701 303 739 360Q785 313 817 366" fill="none" stroke="#7d7d72" stroke-width="20" stroke-linecap="round" opacity=".65"/>
+    <path d="M659 334Q719 287 789 326" fill="none" stroke="#e3b37d" stroke-width="15" stroke-linecap="round" opacity=".84"/>
+    <path d="M677 548Q726 519 792 552" fill="none" stroke="#a8b6ad" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <path d="M638 240Q725 224 816 242M641 594Q723 579 814 594" stroke="#8b7055" stroke-width="3" fill="none" opacity=".6"/>
+</g>
+<!-- Artist, shown in an expressive loose sketch rather than a photographic finish. -->
+<g>
+  <path d="M426 719Q429 625 482 585Q530 549 576 592Q615 625 618 735L602 842H402Z" fill="#35434a"/>
+  <path d="M445 628Q470 566 528 567Q574 572 597 636Q554 671 488 679Z" fill="#6d4d3d"/>
+  <path d="M475 573Q467 506 523 483Q574 470 596 520Q617 565 576 608Q516 625 475 573Z" fill="#be8f6b"/>
+  <path d="M476 540Q480 479 538 478Q584 482 600 532Q556 505 526 530Q505 548 476 540Z" fill="#43372f"/>
+  <path d="M490 561Q516 570 534 557" stroke="#6b4437" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M540 557Q557 565 571 552" stroke="#6b4437" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M487 588Q517 614 564 593" stroke="#8e6450" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M455 651Q488 689 526 703Q553 673 598 649" stroke="#93a2a1" stroke-width="11" fill="none" opacity=".52"/>
+  <path d="M504 690Q571 672 636 587" stroke="#b98356" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M628 585L658 553" stroke="#ead1a6" stroke-width="7" stroke-linecap="round"/>
+</g>
+<!-- Table, sketchbook and hand-painted tools in the foreground. -->
+<path d="M0 718Q286 700 515 734Q763 692 1005 724Q1280 682 1600 713V900H0Z" fill="url(#wood)"/>
+<path d="M0 760Q315 738 560 773T1080 751T1600 765V900H0Z" fill="url(#floorLines)" opacity=".85"/>
+<path d="M0 755Q318 730 592 766T1104 743T1600 760" fill="none" stroke="#c29b72" stroke-width="9" opacity=".55"/>
+<g transform="translate(90 708) rotate(-6)">
+  <path d="M0 18Q132 -4 263 26L276 178Q128 145 9 184Z" fill="#d5c09b" stroke="#493e35" stroke-width="9"/>
+  <path d="M19 37Q135 13 250 42L259 160Q134 132 27 163Z" fill="#f0e3c8"/>
+  <path d="M26 110Q65 64 103 106Q151 56 189 108Q224 83 254 117" fill="none" stroke="#6e8790" stroke-width="10" stroke-linecap="round"/>
+  <path d="M26 128Q95 118 150 141T254 139" fill="none" stroke="#c78f65" stroke-width="9" stroke-linecap="round"/>
+  <path d="M42 50L95 47M42 61L122 56M43 72L82 70" stroke="#b2a18a" stroke-width="4" stroke-linecap="round"/>
+</g>
+<!-- Palette with visible paint dabs. -->
+<g transform="translate(390 762) rotate(8)">
+  <path d="M20 8Q-2 47 27 102Q66 166 157 128Q221 98 193 46Q169 -5 87 0Q42 -2 20 8Z" fill="#c7a77e" stroke="#46372f" stroke-width="9"/>
+  <path d="M85 34Q58 45 67 68Q80 87 100 73Q118 58 101 42Z" fill="#eee1c8"/>
+  <circle cx="43" cy="45" r="12" fill="#6f8792"/>
+  <circle cx="67" cy="113" r="13" fill="#b65f4a"/>
+  <circle cx="125" cy="117" r="14" fill="#d5a34e"/>
+  <circle cx="165" cy="79" r="13" fill="#647f68"/>
+  <circle cx="157" cy="34" r="12" fill="#7a658d"/>
+  <path d="M29 45Q36 29 51 36M63 113Q70 96 82 104M124 117Q138 99 146 111" fill="none" stroke="#fff0d1" stroke-width="4" opacity=".7"/>
+</g>
+<!-- Brush jar and a fan of wooden brushes. -->
+<g>
+  <path d="M1040 702L1154 702L1144 860Q1102 884 1053 858Z" fill="#9b8e7b" stroke="#3f3832" stroke-width="9"/>
+  <path d="M1050 725L1146 725" stroke="#ded0b4" stroke-width="9" opacity=".65"/>
+  <path d="M1060 710L1022 448M1085 710L1083 398M1110 712L1156 456M1130 710L1204 492" stroke="#614c3c" stroke-width="11" stroke-linecap="round"/>
+  <path d="M1014 452Q1002 414 1022 392Q1044 423 1030 460Z" fill="#d3b18b"/>
+  <path d="M1070 402Q1070 357 1090 337Q1111 365 1095 408Z" fill="#a77755"/>
+  <path d="M1141 459Q1145 421 1170 405Q1184 438 1160 463Z" fill="#c8aa81"/>
+  <path d="M1190 498Q1205 454 1230 449Q1234 484 1208 507Z" fill="#6c7e79"/>
+</g>
+<!-- A cup, pencils, loose brush marks and a trailing plant. -->
+<g>
+  <path d="M1270 760Q1328 747 1389 761L1373 866Q1327 883 1284 861Z" fill="#d6c9b3" stroke="#57483b" stroke-width="8"/>
+  <path d="M1277 781Q1334 798 1382 781" fill="none" stroke="#7e6d5e" stroke-width="6"/>
+  <path d="M1300 758L1287 621M1324 758L1334 604M1350 760L1378 633" stroke="#c89b68" stroke-width="9" stroke-linecap="round"/>
+  <path d="M1283 624L1287 601L1294 621M1329 607L1333 580L1341 604M1371 636L1380 612L1386 632" fill="#655044"/>
+  <path d="M1470 760Q1432 674 1485 593Q1511 546 1570 543" fill="none" stroke="#435a48" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1470 688Q1413 657 1401 612Q1451 611 1470 688M1491 634Q1514 579 1568 570Q1550 621 1491 634M1455 730Q1398 705 1380 670Q1426 662 1455 730" fill="#607b5d" stroke="#405845" stroke-width="5"/>
+</g>
+<!-- Loose brush strokes and pencil contours, intentionally irregular. -->
+<g fill="none" stroke-linecap="round" opacity=".65">
+  <path d="M45 404Q132 381 209 400T374 394" stroke="#9e7056" stroke-width="9"/>
+  <path d="M70 426Q169 408 256 423" stroke="#e8d0a9" stroke-width="5"/>
+  <path d="M220 490Q298 459 367 486T478 480" stroke="#5f7978" stroke-width="8"/>
+  <path d="M856 682Q967 648 1054 677" stroke="#e0b88b" stroke-width="8"/>
+  <path d="M915 695Q1000 684 1078 696" stroke="#8b6e54" stroke-width="4"/>
+  <path d="M1435 364Q1477 351 1512 364" stroke="#e7bd91" stroke-width="7"/>
+  <path d="M1444 383Q1478 374 1500 383" stroke="#65756c" stroke-width="5"/>
+</g>
+<!-- Paper grain overpaint, never a blur. -->
+<rect width="1600" height="900" fill="#e8d9be" opacity=".09" filter="url(#paperTexture)"/>
+<g opacity=".32" fill="none" stroke="#473e35" stroke-linecap="round">
+  <path d="M15 94Q121 76 231 88M30 110Q120 98 205 109" stroke-width="2"/>
+  <path d="M48 665Q180 643 302 658M1270 124Q1384 115 1504 128" stroke-width="2"/>
+</g>
+</svg>

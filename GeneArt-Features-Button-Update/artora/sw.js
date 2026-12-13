@@ -1,8 +1,8 @@
 'use strict';
-const CACHE_NAME='artora-offline-shell-v21';
+const CACHE_NAME='artora-offline-shell-v22';
 const APP_SHELL=[
  './welcome.html','./welcome.css','./index.html','./artora.css','./artora.js',
- './artora-ai.js','./manifest.webmanifest','./assets/artora-handpainted-splash.webp',
+ './artora-ai.js','./manifest.webmanifest','./assets/artora-handpainted-splash.svg',
  '../assets/features/cards/artora.svg?v=20261212-neon-brand-05',
  './templates/artora-tools-showcase.svg','./templates/channel-banner.svg',
  './templates/poster-a4.svg','./templates/product-ad.svg','./templates/social-post.svg',
