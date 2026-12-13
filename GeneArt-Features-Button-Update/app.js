@@ -4706,7 +4706,7 @@ async function downloadOrbitUiPack(format, button) {
       '',
       'Free for use in your own projects. Do not resell or redistribute this pack as a standalone asset.',
       'Original GeneArt artwork by ZGene Network Studio.'
-    ].join('\\n')
+    ].join('\n');
     entries.push({ name: folder + '/README.txt', bytes: new TextEncoder().encode(readme) });
     const zip = createOrbitZip(entries);
     const url = URL.createObjectURL(zip);
