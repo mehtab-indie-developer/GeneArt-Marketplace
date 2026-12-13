@@ -105,12 +105,12 @@ The repository keeps the deployable website inside `GeneArt-Features-Button-Upda
 
 ## Features popup
 - A **Features** button is available in desktop and mobile navigation.
-- It opens six GeneArt application entries: Artora, ConvertHub, VTuber Kit, VibeEdit Beta Version Beta Version, GTV Beta Version and 3D Clone Studio.
+- It opens six GeneArt application entries: Artora, ConvertHub, VTuber Kit, VibeEdit Beta Version, GTV Beta Version and 3D Clone Studio.
 - Individual feature artworks are stored in `assets/features/cards/`.
 - Artora opens the Photoshop-inspired image, UI and creator design workspace at `artora/`. Its workspace includes Image, UI Design and dedicated YouTube Thumbnail modes; original free templates for social/video/print/marketing, UI/UX and YouTube; and a draggable UI component palette.
 - Artora includes a Signature Studio for mouse/touch-drawn or typed signatures, plus a Tick Library of decorative Blue, CCO, Golden, Creator, Official, Partner, Premium, Staff and other creator badge designs. These are editable artwork elements and do not provide platform verification.
 - The background-removal engine is retained as a planned Artora capability; it will be integrated into the image-editing workspace rather than listed as a separate GeneArt feature.
-- VibeEdit Beta Version Beta Version opens a browser-based single-clip video editor starter with three creator presets, trim points, title/subtitle overlays, aspect ratios, colour looks and WebM export where supported.
+- VibeEdit Beta Version opens a browser-based single-clip video editor starter with three creator presets, trim points, title/subtitle overlays, aspect ratios, colour looks and WebM export where supported.
 - The popup can be closed with the close control, backdrop click, or Escape.
 
 
@@ -118,8 +118,8 @@ The repository keeps the deployable website inside `GeneArt-Features-Button-Upda
 
 - The Apps & Games creator submission form accepts one app icon and 2–8 genuine screenshots (PNG, JPG or WebP), previews the selected images, allows screenshots to be removed and includes a required feature list in the generated details file.
 - Image selection is local to the browser. After the details file is prepared, creators still need to upload the original image files and app package to the linked GeneArt upload destination.
-- Feature detail pages show verified feature lists for Artora, ConvertHub and VibeEdit Beta Version Beta Version. Apps without a connected working preview are labelled as in development.
-- VibeEdit Beta Version Beta Version includes a standalone source ZIP download. The ZIP is source code, not a native Windows installer.
+- Feature detail pages show verified feature lists for Artora, ConvertHub and VibeEdit Beta Version. Apps without a connected working preview are labelled as in development.
+- VibeEdit Beta Version includes a standalone source ZIP download. The ZIP is source code, not a native Windows installer.
 
 
 ## GTV Beta Version — Free on the Web
