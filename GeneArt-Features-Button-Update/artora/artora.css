@@ -5043,3 +5043,17 @@ html,body{
     grid-template-rows:minmax(170px,.9fr) 46px minmax(190px,1.1fr)!important;
   }
 }
+
+
+/* SELECTION + TRANSFORM FEEDBACK: crisp Windows-style marquee and usable image grips. */
+.canvas-wrap{isolation:isolate!important}
+#selectionMarquee{
+ position:absolute!important;display:none;box-sizing:border-box!important;
+ border:1px solid #0878d1!important;background:rgba(0,120,215,.25)!important;
+ outline:1px solid rgba(244,250,255,.92)!important;
+ box-shadow:0 0 0 1px rgba(0,55,110,.38)!important;
+ pointer-events:none!important;z-index:7!important;
+}
+#selectionMarquee[hidden]{display:none!important}
+#selectionOverlay{z-index:3!important;pointer-events:none!important}
+#brushCursor{z-index:8!important;pointer-events:none!important}
