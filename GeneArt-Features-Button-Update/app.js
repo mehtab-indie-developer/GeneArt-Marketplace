@@ -1059,6 +1059,627 @@ const ASSETS = [
     "downloads": []
   },
   {
+    "id": "ccby-stylised-glowing-mushrooms",
+    "name": "Stylised Glowing Mushrooms",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/stylised-mushrooms.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "0.5 MB · GLB",
+        "url": "https://renderlyst.site/library/models/stylised-mushrooms.glb",
+        "direct": true,
+        "downloadName": "Stylised_Glowing_Mushrooms_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Trees & Nature"
+    ],
+    "description": "A vivid fantasy forest centrepiece: a giant purple toadstool with bright orange spots surrounded by smaller glowing mushrooms on a grassy mound. Its emissive textures benefit from bloom or a glow pass in your renderer.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "0.5 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "QumoDone",
+    "creatorUrl": "https://sketchfab.com/QumoDone",
+    "sourcePageUrl": "https://renderlyst.site/models/stylised-mushrooms",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/9d22e02ce2a548959b1c4c4c1d546842",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"Stylized mushrooms\" by QumoDone (https://sketchfab.com/QumoDone), https://sketchfab.com/3d-models/9d22e02ce2a548959b1c4c4c1d546842, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 12057,
+    "vertexCount": 6635,
+    "tags": [
+      "mushrooms",
+      "fantasy",
+      "glowing",
+      "forest",
+      "stylised",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-neon-arcade-cabinet",
+    "name": "Neon Arcade Cabinet",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/arcade-cabinet.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "0.8 MB · GLB",
+        "url": "https://renderlyst.site/library/models/arcade-cabinet.glb",
+        "direct": true,
+        "downloadName": "Neon_Arcade_Cabinet_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Props & Objects"
+    ],
+    "description": "A full-size retro arcade cabinet with vivid neon side art, a marquee, screen and control panel. The original screen and side art contain third-party game logos; replace those textures with your own artwork before commercial release.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "0.8 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Logotyp",
+    "creatorUrl": "https://sketchfab.com/Logotyp",
+    "sourcePageUrl": "https://renderlyst.site/models/arcade-cabinet",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/a914bf3651e3496ea708dc0782eca212",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"arcade machine\" by Logotyp (https://sketchfab.com/Logotyp), https://sketchfab.com/3d-models/a914bf3651e3496ea708dc0782eca212, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 12894,
+    "vertexCount": 7204,
+    "tags": [
+      "arcade",
+      "neon",
+      "retro",
+      "game prop",
+      "cabinet",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-low-poly-forest-scene",
+    "name": "Low-Poly Forest Scene",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/forest-scene.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "0.76 MB · GLB",
+        "url": "https://renderlyst.site/library/models/forest-scene.glb",
+        "direct": true,
+        "downloadName": "Low_Poly_Forest_Scene_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Buildings & Dioramas"
+    ],
+    "description": "A complete miniature forest scene with pine trees, rocks and plants on a round diorama base. The light geometry makes it useful for game levels, scene dressing and stylised environment studies; remove the base to blend it into terrain.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "0.76 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Bram Nicaise",
+    "creatorUrl": "https://sketchfab.com/fenyr",
+    "sourcePageUrl": "https://renderlyst.site/models/forest-scene",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/043c130b27204739a08526cfd25a8f53",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"Forestscene\" by Bram Nicaise (https://sketchfab.com/fenyr), https://sketchfab.com/3d-models/043c130b27204739a08526cfd25a8f53, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 6787,
+    "vertexCount": 4944,
+    "tags": [
+      "forest",
+      "pine trees",
+      "nature",
+      "diorama",
+      "low poly",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-crystal-golem-heart",
+    "name": "Crystal Golem Heart",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/crystal-golem-heart.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "1.31 MB · GLB",
+        "url": "https://renderlyst.site/library/models/crystal-golem-heart.glb",
+        "direct": true,
+        "downloadName": "Crystal_Golem_Heart_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Fantasy & Horror"
+    ],
+    "description": "A faceted ruby-red crystal heart crowned with jagged golden prongs. A striking fantasy quest object, altar centrepiece or magical power source; it looks best with a point light placed inside or behind it.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "1.31 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Artsem Kalitsenya",
+    "creatorUrl": "https://sketchfab.com/DonKalishman",
+    "sourcePageUrl": "https://renderlyst.site/models/crystal-golem-heart",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/53d0e4d69acc413e99d27680cddd11ac",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"Crystal Golem Heart\" by Artsem Kalitsenya (https://sketchfab.com/DonKalishman), https://sketchfab.com/3d-models/53d0e4d69acc413e99d27680cddd11ac, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 14507,
+    "vertexCount": 7537,
+    "tags": [
+      "crystal",
+      "heart",
+      "fantasy",
+      "magic",
+      "quest item",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-shipwrecked-supply-store",
+    "name": "Shipwrecked Supply Store",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/shipwrecked-supply-store.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "2.07 MB · GLB",
+        "url": "https://renderlyst.site/library/models/shipwrecked-supply-store.glb",
+        "direct": true,
+        "downloadName": "Shipwrecked_Supply_Store_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Buildings & Dioramas"
+    ],
+    "description": "A hand-painted dockside shop built from a wrecked Chinese junk, with patched sails, lanterns, supplies and a tiny island base. A distinctive environment diorama for pirate adventures and stylised world-building. It uses several materials, so merge them when reducing draw calls.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "2.07 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "kennethtzh",
+    "creatorUrl": "https://sketchfab.com/kennethtzh",
+    "sourcePageUrl": "https://renderlyst.site/models/shipwrecked-supply-store",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/af2da248227c4dac96fc2570e58e26da",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"DAE Villages | Shipwrecked Chinese Supply Store\" by kennethtzh (https://sketchfab.com/kennethtzh), https://sketchfab.com/3d-models/af2da248227c4dac96fc2570e58e26da, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 24417,
+    "vertexCount": 15920,
+    "tags": [
+      "shipwreck",
+      "supply store",
+      "island",
+      "pirate",
+      "environment",
+      "diorama",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-sky-island-diorama",
+    "name": "Sky Island Diorama",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/sky-island-diorama.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "2.15 MB · GLB",
+        "url": "https://renderlyst.site/library/models/sky-island-diorama.glb",
+        "direct": true,
+        "downloadName": "Sky_Island_Diorama_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Buildings & Dioramas"
+    ],
+    "description": "A stone tower with a blue roof rises from a floating island of rock, with greenery spilling over its edges. A detailed fantasy landmark for a floating hub world, menu background or fairy-tale environment; the underside is simpler than the top.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "2.15 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Sander Vander Meiren",
+    "creatorUrl": "https://sketchfab.com/Sander.Vander.Meiren",
+    "sourcePageUrl": "https://renderlyst.site/models/sky-island-diorama",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/6597e6c9a5184f07a638ac33c08c2ad5",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"stylised sky player home dioroma\" by Sander Vander Meiren (https://sketchfab.com/Sander.Vander.Meiren), https://sketchfab.com/3d-models/6597e6c9a5184f07a638ac33c08c2ad5, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 23379,
+    "vertexCount": 26669,
+    "tags": [
+      "floating island",
+      "tower",
+      "fantasy",
+      "diorama",
+      "environment",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-cyberpunk-motorbike",
+    "name": "Cyberpunk Motorbike",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/cyberpunk-bike.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "4.95 MB · GLB",
+        "url": "https://renderlyst.site/library/models/cyberpunk-bike.glb",
+        "direct": true,
+        "downloadName": "Cyberpunk_Motorbike_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Vehicles"
+    ],
+    "description": "An aggressive futuristic motorcycle concept with oversized tyres, exposed mechanics and detailed hard-surface panels. Modelled in Blender and textured in Substance Painter. This is a high-detail asset at 82,926 triangles; decimate it for real-time scenes with many vehicles.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "4.95 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Berk Gedik",
+    "creatorUrl": "https://sketchfab.com/berkgedik",
+    "sourcePageUrl": "https://renderlyst.site/models/cyberpunk-bike",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/99290272e69d4cd8a56af2d2e1274e0d",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"Cyberpunk Bike Concept Design\" by Berk Gedik (https://sketchfab.com/berkgedik), https://sketchfab.com/3d-models/99290272e69d4cd8a56af2d2e1274e0d, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 82926,
+    "vertexCount": 41994,
+    "tags": [
+      "cyberpunk",
+      "motorbike",
+      "motorcycle",
+      "vehicle",
+      "hard surface",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-brunhilda-viking",
+    "name": "Brunhilda the Viking",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/brunhilda-viking.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "1.2 MB · GLB",
+        "url": "https://renderlyst.site/library/models/brunhilda-viking.glb",
+        "direct": true,
+        "downloadName": "Brunhilda_the_Viking_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Characters & Creatures"
+    ],
+    "description": "A stylised Norse warrior queen wearing fur, layered leather and metal armour, with a long braid. The costume detail is carried largely by the textures, keeping the model light at 8,331 triangles. It is not rigged; add a character rig before animating.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "1.2 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Rebecca",
+    "creatorUrl": "https://sketchfab.com/rebecca",
+    "sourcePageUrl": "https://renderlyst.site/models/brunhilda-viking",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/eb9ca49ef3154206b314d41206b0ab79",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"Brunhilda\" by Rebecca (https://sketchfab.com/rebecca), https://sketchfab.com/3d-models/eb9ca49ef3154206b314d41206b0ab79, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 8331,
+    "vertexCount": 8590,
+    "tags": [
+      "viking",
+      "warrior",
+      "woman",
+      "norse",
+      "character",
+      "fantasy",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-autumn-house-diorama",
+    "name": "Autumn House Diorama",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/autumn-house.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "0.76 MB · GLB",
+        "url": "https://renderlyst.site/library/models/autumn-house.glb",
+        "direct": true,
+        "downloadName": "Autumn_House_Diorama_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Buildings & Dioramas"
+    ],
+    "description": "A charming low-poly suburban house scene with a porch, chimney, autumn-coloured tree and a small car, arranged on a round base. Great for level-select art, cosy environments and architectural illustration; the foliage is best viewed from a little distance.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "0.76 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Zhenya",
+    "creatorUrl": "https://sketchfab.com/evgeniya93svg",
+    "sourcePageUrl": "https://renderlyst.site/models/autumn-house",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/52772448c62348e0a4951b51758d5587",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"Autumn House\" by Zhenya (https://sketchfab.com/evgeniya93svg), https://sketchfab.com/3d-models/52772448c62348e0a4951b51758d5587, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 7991,
+    "vertexCount": 6813,
+    "tags": [
+      "autumn",
+      "house",
+      "diorama",
+      "suburban",
+      "car",
+      "low poly",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-desert-motel-sign",
+    "name": "Desert Motel Sign",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/desert-motel-sign.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "1.29 MB · GLB",
+        "url": "https://renderlyst.site/library/models/desert-motel-sign.glb",
+        "direct": true,
+        "downloadName": "Desert_Motel_Sign_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Buildings & Dioramas"
+    ],
+    "description": "A tall, weathered Route 66 motel sign on a steel post, sun-bleached with rust around the edges. An atmospheric landmark for desert roads, Americana scenes and open-world driving environments; zoom in to inspect the lettering and surface detail.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "1.29 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "aocrisan",
+    "creatorUrl": "https://sketchfab.com/aocrisan",
+    "sourcePageUrl": "https://renderlyst.site/models/desert-motel-sign",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/c64f69ab7a6e4674826de6600f1a61d6",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"Mojave Motel Sign\" by aocrisan (https://sketchfab.com/aocrisan), https://sketchfab.com/3d-models/c64f69ab7a6e4674826de6600f1a61d6, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 11930,
+    "vertexCount": 6930,
+    "tags": [
+      "motel",
+      "sign",
+      "desert",
+      "route 66",
+      "americana",
+      "environment prop",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": false,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-retro-1980s-television",
+    "name": "Retro 1980s Television",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/retro-television.glb",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "0.38 MB · GLB",
+        "url": "https://renderlyst.site/library/models/retro-television.glb",
+        "direct": true,
+        "downloadName": "Retro_1980s_Television_CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Props & Objects"
+    ],
+    "description": "A nostalgic CRT television with a wood-effect cabinet, curved glass screen and a column of dials. The compact 4,705-triangle model has PBR textures and works well as period interior set dressing. The screen is part of the main mesh; separate its faces and assign a new material to use video.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "0.38 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Tom Seddon",
+    "creatorUrl": "https://sketchfab.com/bloodmeat08",
+    "sourcePageUrl": "https://renderlyst.site/models/retro-television",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/e938241a182a4229ad48a1fc589e676e",
+    "sourcePlatform": "Sketchfab original · Objaverse distribution · optimised GLB mirror",
+    "attributionText": "\"Retro Television\" by Tom Seddon (https://sketchfab.com/bloodmeat08), https://sketchfab.com/3d-models/e938241a182a4229ad48a1fc589e676e, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 4705,
+    "vertexCount": 2775,
+    "tags": [
+      "retro",
+      "1980s",
+      "television",
+      "CRT",
+      "electronics",
+      "furniture",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": false,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
     id: 'orbit-game-kit', name: 'Orbit HUD - Sci-Fi Game UI Kit', category: 'UI', type: 'tool', price: 'Free',
     image: 'assets/previews/pulse-ui.svg',
     previewImages: [
@@ -4276,7 +4897,7 @@ function bootGeneArtModelCardPreviews(root) {
       viewer.addEventListener('progress', event => {
         if (!loading || captured) return;
         const percent = Math.round(((event.detail && event.detail.totalProgress) || 0) * 100);
-        loading.textContent = 'LOADING CHARACTER PREVIEW ' + percent + '%';
+        loading.textContent = 'LOADING 3D MODEL PREVIEW ' + percent + '%';
       });
       viewer.addEventListener('load', () => {
         if (loading) loading.classList.add('is-hidden');
