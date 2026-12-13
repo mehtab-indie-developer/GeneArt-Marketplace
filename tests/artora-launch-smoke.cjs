@@ -334,6 +334,7 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#insertImageLayer').click();
     const overlayChooser=await overlayChooserPromise;
     await overlayChooser.setFiles({name:'artora-overlay-test.png',mimeType:'image/png',buffer:overlayBuffer});
+    await page.waitForFunction(before=>document.querySelectorAll('#layersPanel .layer-item').length===before+1,layerCountBefore,{timeout:10000});
     await page.waitForFunction(()=>document.querySelector('#propertiesPanel #imageLayerCrop')!==null);
     const layerCountAfter=await page.locator('#layersPanel .layer-item').count();
     assert.equal(layerCountAfter,layerCountBefore+1,'Insert image did not create a separate layer.');
