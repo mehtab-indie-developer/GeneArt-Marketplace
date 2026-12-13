@@ -9527,3 +9527,17 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
 .ga-animation-platform-symbol.is-phaser svg,.ga-animation-platform-symbol.is-pixi svg,.ga-animation-platform-symbol.is-texturepacker svg{width:25px;height:25px}
 @media(max-width:540px){.ga-animation-spec-strip{padding:11px}.ga-animation-spec-facts{gap:6px}.ga-animation-spec-facts span{font-size:8px;padding:0 7px}}
 
+
+/* Animation hard lock: always show WebP image previews and never a 3D canvas/model. */
+.ga-animation-detail-page .ga-animation-model-stage,
+.ga-animation-detail-page model-viewer,
+.ga-animation-detail-page [data-animation-model-viewer],
+.ga-animation-detail-page canvas.ga-animation-model-viewer,
+.ga-animation-detail-page .ga-animation-model-controls,
+.ga-animation-detail-page .ga-animation-model-hud{display:none!important}
+.ga-animation-detail-page .ga-animation-viewport{display:block!important;min-height:clamp(340px,48vh,680px)!important;height:auto!important;background:#edf6ef!important}
+.ga-animation-detail-page .ga-animation-image-stage{display:flex!important;position:relative!important;width:100%!important;height:clamp(340px,48vh,680px)!important;min-height:clamp(340px,48vh,680px)!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:#edf6ef!important}
+.ga-animation-detail-page .ga-animation-image-stage>img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-height:0!important;object-fit:contain!important;object-position:center!important;opacity:1!important;visibility:visible!important}
+.ga-animation-detail-page .ga-animation-image-stage.is-image-error:after{content:"WebP preview could not load";position:absolute;z-index:2;inset:auto 12px 12px;padding:9px 12px;border-radius:8px;background:rgba(255,255,255,.94);color:#9b3d3d;font-size:11px;text-align:center}
+.ga-animation-detail-page .ga-animation-icon img{display:block!important;width:100%;height:100%;object-fit:contain}
+@media(max-width:650px){.ga-animation-detail-page .ga-animation-image-stage{height:clamp(230px,42vh,390px)!important;min-height:clamp(230px,42vh,390px)!important}}
