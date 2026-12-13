@@ -181,7 +181,7 @@ function appendAsset(asset,autoAdd=true){
  const thumb=row.querySelector('.media-thumb');
  if(asset.type==='image'&&asset.url){thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+asset.url+'")';}
  if(asset.type==='video'&&asset.el){
-  const renderVideoThumbnail=()=>{try{if(asset.el.readyState<2)return;const preview=document.createElement('canvas');preview.width=320;preview.height=180;preview.getContext('2d').drawImage(asset.el,0,0,320,180);asset.thumbnail=preview.toDataURL('image/jpeg',.72);thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+asset.thumbnail+'")';updateTimeline();}catch(error){console.debug('[VibeEdit] timeline preview unavailable',error);}};
+  const renderVideoThumbnail=()=>{try{if(asset.el.readyState<2)return;const preview=document.createElement('canvas');preview.width=320;preview.height=180;preview.getContext('2d').drawImage(asset.el,0,0,320,180);asset.thumbnail=preview.toDataURL('image/jpeg',.72);thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+asset.thumbnail+'")';updateTimeline();}catch(error){console.debug('[VibeEdit Beta Version] timeline preview unavailable',error);}};
   if(asset.el.readyState>=2)renderVideoThumbnail();else asset.el.addEventListener('loadeddata',renderVideoThumbnail,{once:true});
  }
  const list=$('#mediaList');if(list.querySelector('.empty-media'))list.innerHTML='';list.appendChild(row);
@@ -193,7 +193,7 @@ function appendAsset(asset,autoAdd=true){
  });
  row.addEventListener('dblclick',event=>{if(event.target.closest('button'))return;addAssetToTimeline(asset);});
  if(asset.type==='video'&&asset.el){
-  const makeThumb=()=>{try{if(asset.el.readyState<2)return;const thumbCanvas=document.createElement('canvas');thumbCanvas.width=320;thumbCanvas.height=180;thumbCanvas.getContext('2d').drawImage(asset.el,0,0,320,180);thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+thumbCanvas.toDataURL('image/jpeg',.72)+'")';}catch(error){console.debug('[VibeEdit] video thumbnail unavailable',error);}};
+  const makeThumb=()=>{try{if(asset.el.readyState<2)return;const thumbCanvas=document.createElement('canvas');thumbCanvas.width=320;thumbCanvas.height=180;thumbCanvas.getContext('2d').drawImage(asset.el,0,0,320,180);thumb.classList.add('has-preview');thumb.style.backgroundImage='url("'+thumbCanvas.toDataURL('image/jpeg',.72)+'")';}catch(error){console.debug('[VibeEdit Beta Version] video thumbnail unavailable',error);}};
   if(asset.el.readyState>=2)makeThumb();else asset.el.addEventListener('loadeddata',makeThumb,{once:true});
  }
  $('#mediaCount').textContent=String(state.assets.length).padStart(2,'0');
@@ -217,7 +217,7 @@ async function importFiles(files){
   catch(e){toast('Imported for this session, but could not save locally: '+e.message);}
   appendAsset(asset,true);
   if(asset.type==='video'&&asset.duration>1800)toast('This source is longer than 30 minutes. It is allowed, but preview/export load depends on device power.');
-  else if(asset.type==='video'&&asset.duration>=1500)toast('Long video detected. VibeEdit supports long timelines; use a desktop for heavier exports.');
+  else if(asset.type==='video'&&asset.duration>=1500)toast('Long video detected. VibeEdit Beta Version supports long timelines; use a desktop for heavier exports.');
  }
  sortMediaItems();
  const mediaInput=$('#mediaInput'),startMediaInput=$('#startMediaInput'),startScreen=$('#startScreen');
@@ -321,7 +321,7 @@ function renderStickerLibrary(category=state.stickerCategory||'YouTube'){
  const total=Object.values(STICKER_CATALOG).reduce((sum,list)=>sum+list.length,0);
  const categories=Object.keys(STICKER_CATALOG).map(name=>'<button type="button" class="sticker-category-button '+(name===state.stickerCategory?'active':'')+'" data-sticker-category="'+name+'">'+name+'</button>').join('');
  const cards=items.map(item=>'<button type="button" class="sticker-library-card" data-sticker="'+txt(item)+'" title="Add '+txt(item)+' to the timeline"><span>'+txt(item)+'</span><small>FREE</small></button>').join('');
- host.innerHTML='<div class="tool-shelf-head"><span class="eyebrow">VIBEEDIT CREATOR STICKERS · ALL FREE</span><strong>Creator sticker library</strong><small>'+total+' free stickers for YouTube, creators, gaming, social posts, emojis and shapes.</small></div>'+
+ host.innerHTML='<div class="tool-shelf-head"><span class="eyebrow">VIBEEDIT BETA VERSION CREATOR STICKERS · ALL FREE</span><strong>Creator sticker library</strong><small>'+total+' free stickers for YouTube, creators, gaming, social posts, emojis and shapes.</small></div>'+
  '<div class="sticker-library-toolbar"><span class="sticker-total">'+total+' FREE STICKERS</span><button type="button" class="button button-primary" data-import-stickers>＋ Import my stickers</button></div>'+
  '<input id="stickerInput" type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" multiple hidden>'+
  '<nav class="sticker-category-tabs">'+categories+'</nav><div class="sticker-library-grid">'+cards+'</div>'+
@@ -1139,7 +1139,7 @@ function keyframePanelMarkup(clip,isText){
  const chips=frames.map(frame=>'<button type="button" class="keyframe-chip'+(Math.abs(frame.time-local)<=.08?' active':'')+'" data-keyframe-jump="'+frame.time.toFixed(2)+'" title="Jump to '+fmt(clip.start+frame.time)+'">'+fmt(frame.time)+'</button>').join('');
  return '<section class="inspector-section keyframe-panel" data-keyframe-type="'+type+'">'+
   '<div class="section-title"><strong>Keyframe animation</strong><span>'+frames.length+' KEYFRAMES</span></div>'+
-  '<p class="keyframe-help">Move the playhead, adjust the transform, then add a keyframe. VibeEdit animates smoothly between saved points.</p>'+
+  '<p class="keyframe-help">Move the playhead, adjust the transform, then add a keyframe. VibeEdit Beta Version animates smoothly between saved points.</p>'+
   '<div class="keyframe-actions">'+
    '<button type="button" class="small-action" data-keyframe-action="previous" '+(hasPrevious?'':'disabled')+' aria-label="Previous keyframe">◀ Prev</button>'+
    '<button type="button" class="small-action keyframe-add" data-keyframe-action="add">'+(current?'◆ Update keyframe':'＋ Add keyframe')+'</button>'+
@@ -1505,7 +1505,7 @@ async function createTemplateSceneAsset(key,index,accent){
  const svg=templateSceneSVG(key,index,accent),blob=new Blob([svg],{type:'image/svg+xml'});
  const asset={id:uid(),name:PRESETS[key].name+' · Scene '+(index+1),type:'image',size:blob.size,duration:6,blob,url:URL.createObjectURL(blob),el:null};
  makeElement(asset);if(asset.metadata)await asset.metadata;
- if(state.db){try{await dbPut('assets',{id:asset.id,name:asset.name,type:'image',size:asset.size,duration:asset.duration,blob,updatedAt:Date.now()});}catch(error){console.warn('[VibeEdit] template asset local save failed',error);}}
+ if(state.db){try{await dbPut('assets',{id:asset.id,name:asset.name,type:'image',size:asset.size,duration:asset.duration,blob,updatedAt:Date.now()});}catch(error){console.warn('[VibeEdit Beta Version] template asset local save failed',error);}}
  appendAsset(asset,false);return asset;
 }
 function chooseTemplate(key){
@@ -1561,7 +1561,7 @@ async function applyTemplate(key,config={}){
   const title=clipDefaultText(settings.title,settings.subtitle);title.start=0;title.duration=Math.max(2.2,clipLength-overlap*.7);
   title.fontFamily='Inter';title.fontSize=settings.ratio==='portrait'?62:86;title.textY=47;title.textEffect='shadow';title.animation='slide-up';title.animationDuration=.7;title.strokeWidth=1.5;title.strokeColor='#15101e';title.shadowBlur=22;
   const chapter=clipDefaultText('SCENE 02',p.name.toUpperCase());chapter.start=starts[1]+.3;chapter.duration=clipLength-overlap*.6;chapter.fontSize=settings.ratio==='portrait'?40:54;chapter.textY=82;chapter.animation='fade';chapter.animationDuration=.55;chapter.textEffect='panel';chapter.backgroundOpacity=52;chapter.textBackground='#070b14';
-  const outro=clipDefaultText('THE STORY CONTINUES','MADE WITH VIBEEDIT');outro.start=starts[2]+.25;outro.duration=clipLength-overlap*.25;outro.fontSize=settings.ratio==='portrait'?49:66;outro.textY=50;outro.animation='zoom';outro.animationDuration=.8;outro.textEffect='shadow';outro.textColor='#ffffff';
+  const outro=clipDefaultText('THE STORY CONTINUES','MADE WITH VIBEEDIT BETA VERSION');outro.start=starts[2]+.25;outro.duration=clipLength-overlap*.25;outro.fontSize=settings.ratio==='portrait'?49:66;outro.textY=50;outro.animation='zoom';outro.animationDuration=.8;outro.textEffect='shadow';outro.textColor='#ffffff';
   state.clips.push(title,chapter,outro);state.selectedId=title.id;state.playhead=0;
   setCanvasSize(Number($('#previewQuality').value)||540);updateBackgroundUI();updateTimeline();renderInspector();drawFrame(0);
   const startScreen=$('#startScreen');if(startScreen)startScreen.hidden=true;$('#editorApp').hidden=false;$('#templateModal').hidden=true;$('#templateSetup').hidden=true;
@@ -1569,7 +1569,7 @@ async function applyTemplate(key,config={}){
   showStatus('TEMPLATE LOADED · '+p.name.toUpperCase());setToolTab('media');resetHistory();scheduleSave();
   requestAnimationFrame(()=>{setCanvasSize(Number($('#previewQuality')?.value)||540);updateTimeline();drawFrame(0);});
   toast(p.name+' loaded with three editable scenes, text layers and transitions.');
- }catch(error){console.error('[VibeEdit template]',error);toast('Template could not be created: '+(error.message||'unknown error'));}
+ }catch(error){console.error('[VibeEdit Beta Version template]',error);toast('Template could not be created: '+(error.message||'unknown error'));}
 }
 function clipDefaultText(text,subtitle){return{id:uid(),assetId:null,track:'text',start:0,duration:8,inPoint:0,volume:1,muted:false,speed:1,opacity:1,text,subtitle,fontSize:70,fontFamily:'Arial',textColor:'#ffffff',subtitleColor:'#e0e5e5',outline:true,bold:true,italic:false,textAlign:'center',textX:50,textY:50,textEffect:'shadow',textPosition:'center',fadeIn:.4,fadeOut:.4};}
 async function openProjects(){
@@ -1828,8 +1828,8 @@ function revealEditorNow(){
  document.body.classList.remove('vibeedit-intro-open','vibeedit-loading-open');
  document.body.classList.add('vibeedit-editor-open');
  try{setToolTab('media');showStatus('EDITOR READY · IMPORT MEDIA TO BEGIN');}
- catch(error){console.error('[VibeEdit] editor initialization failed',error);showStatus('EDITOR OPENED · INITIALIZATION ERROR — CHECK CONSOLE');}
- requestAnimationFrame(()=>{try{setCanvasSize(Number($('#previewQuality')?.value)||540);updateTimeline();drawFrame(state.playhead||0);}catch(error){console.error('[VibeEdit] editor view refresh failed',error);}});
+ catch(error){console.error('[VibeEdit Beta Version] editor initialization failed',error);showStatus('EDITOR OPENED · INITIALIZATION ERROR — CHECK CONSOLE');}
+ requestAnimationFrame(()=>{try{setCanvasSize(Number($('#previewQuality')?.value)||540);updateTimeline();drawFrame(state.playhead||0);}catch(error){console.error('[VibeEdit Beta Version] editor view refresh failed',error);}});
 }
 function showEditor(options={}){
  const loader=$('#editorLoadingScreen'),intro=$('#startScreen'),app=$('#editorApp');
@@ -1896,7 +1896,7 @@ function wireStudioEnhancements(){
  const setTheme=theme=>{
   const allowed=['dark','light','sky-blue','green-light'],next=allowed.includes(theme)?theme:'dark';
   document.documentElement.dataset.theme=next;$('#themeToggleButton').value=next;
-  $('#themeToggleButton').setAttribute('aria-label','Choose VibeEdit colour theme');
+  $('#themeToggleButton').setAttribute('aria-label','Choose VibeEdit Beta Version colour theme');
   const colors={'dark':'#172433','light':'#f4f7fb','sky-blue':'#0b1d33','green-light':'#eaf4eb'};
   const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[next];
  };
@@ -2143,14 +2143,14 @@ function init(){
 }
 async function boot(){
  init();state.db=await dbOpen();resetHistory();requestPersistentStorage();registerPWA();
- if(state.db){try{await dbAll('projects');}catch(error){console.warn('[VibeEdit] saved project list unavailable',error);}}
+ if(state.db){try{await dbAll('projects');}catch(error){console.warn('[VibeEdit Beta Version] saved project list unavailable',error);}}
  refreshBackgroundOptions();setCanvasSize();updateTimeline();drawFrame(0);
  if(navigator.storage?.estimate){try{const q=await navigator.storage.estimate();if(q.quota)$('#storageStatus').textContent='LOCAL STORAGE · '+formatBytes(q.usage||0)+' USED';}catch(_){}}
 }
 boot().catch(e=>{
- console.error('[VibeEdit startup]',e);
+ console.error('[VibeEdit Beta Version startup]',e);
  const status=$('#statusMessage');
  if(status)status.textContent='STARTUP ERROR · OPEN BROWSER CONSOLE';
- toast('VibeEdit could not finish loading: '+(e?.message||'unknown error'));
+ toast('VibeEdit Beta Version could not finish loading: '+(e?.message||'unknown error'));
 });
 })();
