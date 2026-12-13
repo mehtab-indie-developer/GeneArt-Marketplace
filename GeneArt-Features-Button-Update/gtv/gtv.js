@@ -137,7 +137,7 @@ function isSubscribed(code){return readSubscriptions().includes(String(code||'')
 function updateSubscriptionButton(button,code){
  if(!button)return;
  const subscribed=isSubscribed(code);
- button.textContent=subscribed?'Subscribed ✓':'Subscribe';
+ button.textContent=subscribed?'Subscribed ✓':'Subscribe Me';
  button.classList.toggle('is-subscribed',subscribed);
  button.setAttribute('aria-pressed',String(subscribed));
  button.dataset.creatorCode=String(code||'').trim().toUpperCase();
@@ -787,13 +787,23 @@ function createFeedVideoCard(item){
  const date=video.createdAt?new Date(video.createdAt):null;meta.textContent=date&&!Number.isNaN(date.getTime())?date.toLocaleDateString():'';
  info.append(title,creatorRow,tags);if(description.textContent)info.append(description);if(meta.textContent)info.append(meta);
  const actions=document.createElement('div');actions.className='gtv-feed-video-actions';
- if(!item.isTest){
-  const gtvSubscribe=document.createElement('button');gtvSubscribe.type='button';gtvSubscribe.className='gtv-gtv-subscribe-button';
+ const gtvSubscribe=document.createElement('button');gtvSubscribe.type='button';gtvSubscribe.className='gtv-gtv-subscribe-button';
+ if(item.isTest){
+  gtvSubscribe.textContent='Subscribe Me';gtvSubscribe.disabled=true;
+  gtvSubscribe.title='Test catalogue content does not represent a real creator account.';
+  gtvSubscribe.setAttribute('aria-disabled','true');
+  gtvSubscribe.classList.add('gtv-test-subscribe-button');
+ }else{
   updateSubscriptionButton(gtvSubscribe,item.gCode);
   gtvSubscribe.addEventListener('click',()=>setCreatorSubscription(item.gCode,!isSubscribed(item.gCode)));
-  actions.append(gtvSubscribe);
  }
- if(actions.childElementCount)info.append(actions);
+ actions.append(gtvSubscribe);info.append(actions);
+
+ const followArea=document.createElement('section');followArea.className='gtv-feed-creator-follow-area';
+ const followHeading=document.createElement('h4');followHeading.className='gtv-feed-creator-follow-heading';followHeading.textContent='Follow Me';
+ const followLinks=document.createElement('div');followLinks.className='gtv-profile-platform-links gtv-feed-creator-socials';
+ renderCreatorPlatformLinks(profile,followLinks);
+ followArea.append(followHeading,followLinks);info.append(followArea);
  card.append(info);return card;
 }
 function renderPublicFeed(){
