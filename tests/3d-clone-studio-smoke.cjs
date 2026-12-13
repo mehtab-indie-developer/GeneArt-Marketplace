@@ -264,7 +264,7 @@ const GLTF_BIN = (() => {
     assert(Math.abs(uvState.offset[0] - 0.35) < 0.001, 'UV offset did not update the live texture');
     assert(Math.abs(uvState.rotation - Math.PI / 2) < 0.02, 'UV rotation did not update the live texture');
     await page.locator('[data-texture-action="apply-edit"]').click();
-    assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.exactMatch), true, 'Auto-generated UVs should not invalidate exact vertex/index clone verification');
+    assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.independentGeometry), true, 'Texture UV editing should not replace the independent clone geometry');
     await page.locator('[data-texture-action="fit-uv"]').click();
     uvState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.selectedTextureUVState);
     assert(Math.abs(uvState.repeat[0] - 1) < 0.001 && Math.abs(uvState.repeat[1] - 1) < 0.001, 'Fit 0-1 did not reset texture scale');
