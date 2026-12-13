@@ -1659,16 +1659,54 @@ function showBackgroundFailure(error, mode) {
   $('#bgFooterMessage').textContent = info.next;
   say(info.toast);
 }
+let artoraAIPromise=null;
 async function waitForArtoraAI() {
   if (window.ArtoraAI) return window.ArtoraAI;
   if (window.ArtoraAIError) throw new Error(window.ArtoraAIError);
-  await Promise.race([
-    new Promise(resolve => window.addEventListener('artora-ai-ready',resolve,{once:true})),
-    new Promise((_,reject) => window.addEventListener('artora-ai-error',event=>reject(new Error(event.detail&&event.detail.message?event.detail.message:(window.ArtoraAIError||'AI library failed to load.'))), {once:true})),
-    new Promise((_,reject) => setTimeout(()=>reject(new Error('AI engine did not load. Check your internet connection and refresh Artora.')),15000))
-  ]);
-  if (!window.ArtoraAI) throw new Error(window.ArtoraAIError||'AI background removal is unavailable.');
-  return window.ArtoraAI;
+  if (!artoraAIPromise) {
+    artoraAIPromise=new Promise((resolve,reject)=>{
+      let settled=false,timeout=0;
+      const cleanup=()=>{
+        window.clearTimeout(timeout);
+        window.removeEventListener('artora-ai-ready',ready);
+        window.removeEventListener('artora-ai-error',failed);
+      };
+      const succeed=()=>{
+        if (settled) return;
+        if (!window.ArtoraAI) {
+          fail(new Error(window.ArtoraAIError||'AI background removal is unavailable.'));
+          return;
+        }
+        settled=true;cleanup();resolve(window.ArtoraAI);
+      };
+      const fail=error=>{
+        if (settled) return;
+        settled=true;cleanup();reject(error instanceof Error?error:new Error(String(error||'AI library failed to load.')));
+      };
+      const ready=()=>succeed();
+      const failed=event=>fail(new Error(event.detail&&event.detail.message
+        ?event.detail.message
+        :(window.ArtoraAIError||'AI library failed to load.')));
+      window.addEventListener('artora-ai-ready',ready);
+      window.addEventListener('artora-ai-error',failed);
+      const script=document.createElement('script');
+      script.id='artoraAiModule';
+      script.type='module';
+      script.src=new URL('./artora-ai.js?v=20261213-lazy-start-01',document.baseURI).href;
+      script.addEventListener('load',succeed,{once:true});
+      script.addEventListener('error',()=>fail(new Error(
+        'Artora could not load the AI module file (artora-ai.js). Check your internet connection and reload the Background Remover.'
+      )),{once:true});
+      timeout=window.setTimeout(()=>fail(new Error(
+        'AI engine did not load. Check your internet connection and try Background Remover again.'
+      )),15000);
+      document.head.appendChild(script);
+    }).catch(error=>{
+      artoraAIPromise=null;
+      throw error;
+    });
+  }
+  return artoraAIPromise;
 }
 function revokeBackgroundPreviewUrls() {
   if (backgroundOriginalUrl) URL.revokeObjectURL(backgroundOriginalUrl);
