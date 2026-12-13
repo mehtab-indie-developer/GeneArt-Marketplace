@@ -502,3 +502,26 @@ body.gtv-modal-open{overflow:hidden}
 @media(max-width:420px){
  .gtv-video-detail-creator-videos,.gtv-video-detail-related{grid-template-columns:1fr}
 }
+
+
+/* GTV detail layout revision 08: show the same creator library below the player and in a right-side list. */
+.gtv-video-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:0;flex:1;min-height:0;overflow:hidden}
+.gtv-video-detail-main{width:auto;height:100%;min-width:0;min-height:0;overflow-y:auto;padding:22px clamp(18px,3vw,42px) 54px;scrollbar-gutter:stable}
+.gtv-video-detail-side-library{min-width:0;height:100%;overflow-y:auto;padding:20px 14px 35px;border-left:1px solid #eeeae2;background:#fffdfa;scrollbar-gutter:stable}
+.gtv-video-detail-sidebar-heading{position:sticky;top:-20px;z-index:2;margin:-20px -14px 10px;padding:20px 14px 13px;border-bottom:1px solid #eee8dc;background:#fffdfa}
+.gtv-video-detail-sidebar-heading .gtv-modal-kicker{margin:0 0 6px}
+.gtv-video-detail-sidebar-heading h2{margin:0;color:#302b23;font-size:17px;font-weight:900;line-height:1.25}
+.gtv-video-detail-sidebar-heading p{margin:6px 0 0;color:#8a8173;font-size:10px}
+.gtv-video-detail-creator-videos-side{display:grid;grid-template-columns:1fr;gap:9px}
+.gtv-video-detail-creator-videos-side .gtv-detail-creator-video{grid-template-columns:124px minmax(0,1fr);align-items:center;gap:9px;padding:6px;border:1px solid transparent;border-radius:10px;background:transparent}
+.gtv-video-detail-creator-videos-side .gtv-detail-creator-video .gtv-detail-list-thumb{border-radius:6px}
+.gtv-video-detail-creator-videos-side .gtv-detail-creator-video .gtv-detail-list-copy{padding:3px 0}
+@media(max-width:960px){
+ .gtv-video-detail-layout{grid-template-columns:minmax(0,1fr) 300px}
+ .gtv-video-detail-creator-videos-side .gtv-detail-creator-video{grid-template-columns:100px minmax(0,1fr)}
+}
+@media(max-width:720px){
+ .gtv-video-detail-layout{display:block;overflow:hidden}
+ .gtv-video-detail-main{height:100%;overflow-y:auto;padding:13px 12px 30px}
+ .gtv-video-detail-side-library{display:none}
+}
