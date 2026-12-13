@@ -663,7 +663,7 @@ function addTimelineMarker(){
 function seekTimelineMarker(id){
  const marker=state.markers.find(item=>item.id===id);if(!marker)return;
  pausePlayback();state.selectedMarkerId=id;state.playhead=clamp(Number(marker.time)||0,0,totalDuration());
- syncMedia(state.playhead,false);drawFrame(state.playhead);
+ syncMedia(state.playhead,false);drawFrame(state.playhead);renderInspector();
  const playhead=$('#timelinePlayhead');if(playhead)playhead.style.left=(76+state.playhead*state.zoom)+'px';
  $('.timeline-marker').forEach(button=>button.classList.toggle('selected',button.dataset.markerId===id));
 }
@@ -1875,7 +1875,7 @@ function init(){
   state.scrubbing=true;pausePlayback();timeline.setPointerCapture?.(event.pointerId);seekTimelineAt(event);
  });
  window.addEventListener('pointermove',event=>{if(state.scrubbing)seekTimelineAt(event);});
- window.addEventListener('pointerup',()=>{state.scrubbing=false;});
+ window.addEventListener('pointerup',()=>{if(state.scrubbing){state.scrubbing=false;renderInspector();}});
  window.addEventListener('pointercancel',()=>{state.scrubbing=false;});
  $('#masterVolume').addEventListener('input',e=>{if(state.masterGain)state.masterGain.gain.value=Number(e.target.value)/100;});
  $('#fullscreenButton').addEventListener('click',()=>{const el=$('#previewStage');if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});});
