@@ -9925,3 +9925,14 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
 .ga-vfx-source-download:hover{border-color:#b7f2ff;color:#fff;box-shadow:0 0 26px rgba(81,194,255,.25);transform:translateY(-1px)}
 .ga-vfx-source-page-link a{color:#91dfff;font-size:10px;font-weight:900;letter-spacing:.09em;text-decoration:none}
 .ga-vfx-source-page-link a:hover{color:#fff;text-decoration:underline}
+
+
+/* Poly Haven 2K PBR map downloads. Keep the 1K archive as one ZIP and expose 2K maps individually. */
+.mat-download-column{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.mat-download-primary-row{display:flex;align-items:center;gap:9px;width:100%}
+.mat-download-primary-row select{flex:1;min-width:0}
+.mat-download-2k-label{font-size:9px;font-weight:900;letter-spacing:.1em;color:#a9d8e5}
+.mat-download-2k-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mat-download-map-link{min-height:36px;padding:8px 9px;font-size:9px;letter-spacing:.035em;text-align:center;text-decoration:none;white-space:normal}
+@media(max-width:850px){.mat-download-column{max-width:100%;width:100%}}
+@media(max-width:560px){.mat-download-primary-row{flex-direction:column;align-items:stretch}.mat-download-primary-row select,.mat-download-primary-row button{width:100%}.mat-download-2k-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
