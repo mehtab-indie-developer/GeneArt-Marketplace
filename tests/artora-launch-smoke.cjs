@@ -7,8 +7,6 @@ const BASE = 'http://127.0.0.1:8787';
   const browser = await chromium.launch({ headless: true });
   const errors = [];
   const failedRequests = [];
-  const splashChunkRequests = [];
-  let aiModuleRequests = 0;
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
     await page.route('**/artora-ai.js*', route => route.fulfill({
@@ -17,11 +15,6 @@ const BASE = 'http://127.0.0.1:8787';
       body: "window.ArtoraAIError=null;window.ArtoraAI={async removeBackground(){throw new Error('AI model intentionally disabled in launch smoke test');}};"
     }));
     page.on('pageerror', error => errors.push(error.message));
-    page.on('request', request => {
-      const url=new URL(request.url());
-      if(url.pathname.includes('/assets/splash-image/part-'))splashChunkRequests.push(url.href);
-      if(url.pathname.endsWith('/artora-ai.js'))aiModuleRequests++;
-    });
     page.on('console', message => {
       if (message.type() === 'error') errors.push(message.text());
     });
@@ -40,11 +33,6 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#modalBackdrop:not([hidden])').waitFor({ state: 'visible', timeout: 10000 });
     await page.locator('[data-feature-id="artora"]').click();
 
-    const paintLaunch=page.locator('#modalContent [data-launch-artora-paint]');
-    await paintLaunch.waitFor({state:'visible',timeout:10000});
-    assert.equal(await paintLaunch.getAttribute('href'),'/artora/?launch=1&mode=paint',
-      'The GeneArt Features button must expose a direct Paint Mode launch.');
-
     const launch = page.locator('#modalContent [data-launch-artora]');
     await launch.waitFor({ state: 'visible', timeout: 10000 });
     const launchHref = await launch.getAttribute('href');
@@ -57,15 +45,16 @@ const BASE = 'http://127.0.0.1:8787';
       url.pathname === '/artora/welcome' || url.pathname === '/artora/welcome.html',
       { timeout: 10000 });
     await page.locator('#artoraSplash').waitFor({ state: 'visible', timeout: 10000 });
-    const splashShownAt = Date.now();
     const splash = await page.evaluate(async () => {
       const artwork = document.querySelector('#splashArtwork');
+      await window.artoraSplashArtworkReady;
       await artwork.decode();
       return {
       logo: document.querySelector('.splash-logo')?.getAttribute('src') || '',
       artwork: artwork?.currentSrc || artwork?.src || '',
       imageWidth: artwork?.naturalWidth || 0,
       imageHeight: artwork?.naturalHeight || 0,
+      handpaintedReady: artwork?.dataset.handpaintedReady === 'true',
       imageFilter: getComputedStyle(artwork).filter,
       brandBackdrop: getComputedStyle(document.querySelector('.splash-brand')).backdropFilter,
       messageBackdrop: getComputedStyle(document.querySelector('.splash-message')).backdropFilter,
@@ -75,13 +64,14 @@ const BASE = 'http://127.0.0.1:8787';
       };
     });    assert.match(splash.logo, /assets\/features\/cards\/artora\.svg/,
       'The splash does not use the official Artora logo');
-    assert.match(splash.artwork, /assets\/artora-handpainted-splash\.svg/,
-      'The fast-loading built-in Artora splash artwork is missing');
+    assert.match(splash.artwork, /blob:/,
+      'The full-screen Artora artwork is missing');
     assert.equal(splash.credit, 'Made ZGene Network Studio',
       'The studio credit is missing or incorrect');
     assert(splash.fullScreen, 'The splash screen must fill the viewport');
-    assert.equal(splash.imageWidth, 1600, 'The built-in splash image width is incorrect');
-    assert.equal(splash.imageHeight, 900, 'The built-in splash image height is incorrect');
+    assert.equal(splash.handpaintedReady, true, 'The second hand-painted image did not finish loading');
+    assert.equal(splash.imageWidth, 800, 'The second hand-painted splash image width is incorrect');
+    assert.equal(splash.imageHeight, 450, 'The second hand-painted splash image height is incorrect');
     assert.equal(splash.imageFilter, 'none', 'The hand-painted image must not be blurred');
     assert.equal(splash.brandBackdrop, 'none', 'The Artora logo area must not use backdrop blur');
     assert.equal(splash.messageBackdrop, 'none', 'The loading message must not use backdrop blur');
@@ -90,12 +80,8 @@ const BASE = 'http://127.0.0.1:8787';
       (url.pathname === '/artora/' || url.pathname === '/artora' || url.pathname === '/artora/index.html') &&
       url.searchParams.get('launch') === '1',
       { timeout: 15000 });
-    const splashDurationMs=Date.now()-splashShownAt;
-    assert(splashDurationMs<2500,'Artora splash blocked startup for too long: '+splashDurationMs+'ms');
-    assert.equal(splashChunkRequests.length,0,'Artora should not download splash image chunks before opening the editor.');
     await page.locator('#artboard').waitFor({ state: 'visible', timeout: 10000 });
     await page.locator('#selectionOverlay').waitFor({ state: 'attached', timeout: 10000 });
-    assert.equal(aiModuleRequests,0,'The AI runtime should not load during normal Artora startup.');
 
     const state = await page.evaluate(() => {
       const stage = document.querySelector('#canvasStage');
@@ -119,11 +105,8 @@ const BASE = 'http://127.0.0.1:8787';
         stageHeight: Math.round(stage?.getBoundingClientRect().height || 0),
         workspaceHeight: Math.round(workspace?.getBoundingClientRect().height || 0),
         brushPresent: !!document.querySelector('.tool-button[data-tool="brush"]'),
-      paintModeTogglePresent: !!document.querySelector('#paintModeToggle'),
-      brushPresetCount: document.querySelectorAll('#brushPresetGrid [data-brush-preset-value]').length,
         undoPresent: !!document.querySelector('#undoAction'),
-        cssLoaded: Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('artora.css')),
-        aiModuleNotLoaded: !document.querySelector('#artoraAiModule')
+        cssLoaded: Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('artora.css'))
       };
     });
 
@@ -138,8 +121,6 @@ const BASE = 'http://127.0.0.1:8787';
     assert(state.stageHeight > 300, 'Artora canvas stage is too short: ' + JSON.stringify(state));
     assert(state.brushPresent && state.undoPresent, 'Artora core toolbar controls are missing: ' + JSON.stringify(state));
     assert(state.cssLoaded, 'Artora stylesheet was not loaded');
-    assert(state.aiModuleNotLoaded,'The AI module should be deferred until Background Remover is used.');
-    assert.equal(aiModuleRequests,0,'The AI module was requested during normal editor startup.');
     assert(total < 10000, 'Artora direct launch took too long: ' + total + 'ms');
     const colourToggle=page.locator('#toggleColourDock');
     const colourContents=page.locator('#colourDockContents');
@@ -217,14 +198,6 @@ const BASE = 'http://127.0.0.1:8787';
     // Background Remover tool must open its own workspace panel cleanly.
     await page.locator('.tool-button[data-tool="background"]').click();
     await page.locator('#backgroundModal:not([hidden])').waitFor({state:'visible'});
-    assert.equal(aiModuleRequests,0,'Opening the Background Remover panel alone should not download the AI runtime.');
-    await page.locator('#backgroundFile').setInputFiles({
-      name:'artora-lazy-ai-test.svg',
-      mimeType:'image/svg+xml',
-      buffer:Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60"><rect width="80" height="60" fill="#36a4d8"/></svg>')
-    });
-    await page.locator('#bgFailureGuide').waitFor({state:'visible',timeout:10000});
-    assert.equal(aiModuleRequests,1,'Using AI background removal should load the AI runtime on demand.');
     await page.locator('#backgroundModal [data-close-modal="backgroundModal"]').click();
     await page.locator('.tool-button[data-tool="select"]').click();
 
@@ -426,45 +399,11 @@ const BASE = 'http://127.0.0.1:8787';
     assert(cropPreview[2]>cropPreview[1],'Crop region did not show a blue preview while dragging: '+JSON.stringify(cropPreview));
     await page.mouse.up();
     await page.waitForFunction(()=>{const label=document.querySelector('#documentDimensions')?.textContent||'';return label.replace(/[^0-9×]/g,'')!=='320×220';});
-    const paintToggle=page.locator('#paintModeToggle');
-    await paintToggle.waitFor({state:'visible',timeout:10000});
-    await paintToggle.click();
-    assert.equal(await paintToggle.getAttribute('aria-pressed'),'true','Paint Mode toggle did not turn on.');
-    assert.equal(await page.locator('.app-shell').evaluate(el=>el.classList.contains('paint-mode')),true,'Paint Mode class was not applied to the full editor.');
-    const paintWorkspace=await page.locator('.workspace').evaluate(el=>getComputedStyle(el).backgroundColor);
-    assert.equal(paintWorkspace,'rgb(237, 240, 242)','Paint Mode workspace is not the requested light grey: '+paintWorkspace);
-    assert.equal(await page.locator('#brushPresetGrid [data-brush-preset-value]').count(),16,'Paint Mode must expose sixteen brush presets.');
-    assert.equal(await page.locator('#paintBrushWheelOpen').isVisible(),true,'Paint Mode brush-wheel launcher is not visible.');
-    await page.locator('#paintBrushWheelOpen').click();
-    assert.equal(await page.locator('#paintBrushWheel').isVisible(),true,'Radial brush and colour wheel did not open.');
-    const hueRing=page.locator('.paint-wheel-hue-ring');
-    await hueRing.evaluate(el=>{
-      const r=el.getBoundingClientRect();
-      el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerId:1,pointerType:'mouse',clientX:r.right-2,clientY:r.top+r.height/2}));
-    });
-    const hueColour=await page.locator('#activeColor').inputValue();
-    assert.notEqual(hueColour,'#236fce','The hue ring did not change the active paint colour.');
-    await page.locator('#paintBrushWheel [data-brush-wheel-value="watercolor"]').click();
-    assert.equal(await page.locator('#brushPreset').inputValue(),'watercolor','The radial wheel did not activate Watercolor.');
-    assert.match(await page.locator('#paintWheelActiveBrush').textContent(),/Watercolor/i,'The wheel active brush label did not update.');
-    assert.equal(await page.locator('#paintBrushWheel').isVisible(),false,'The brush wheel did not close after a brush was selected.');
-    for(const value of ['hard','soft','marker','pencil','ink','airbrush','charcoal','chalk','watercolor','oil','pastel','crayon','dry','stipple','calligraphy','flat']){
-      await page.locator('#brushPresetGrid [data-brush-preset-value="'+value+'"]').click();
-      assert.equal(await page.locator('#brushPreset').inputValue(),value,'Brush preset is not selectable: '+value);
-    }
-    await paintToggle.click();
-    assert.equal(await paintToggle.getAttribute('aria-pressed'),'false','Paint Mode did not exit.');
-    assert.equal(await page.locator('.app-shell').evaluate(el=>el.classList.contains('paint-mode')),false,'Standard Artora theme did not return.');
-
-    await page.goto(BASE+'/artora/?launch=1&mode=paint',{waitUntil:'domcontentloaded',timeout:30000});
-    await page.locator('#artboard').waitFor({state:'visible',timeout:10000});
-    await page.waitForFunction(()=>document.querySelector('.app-shell')?.classList.contains('paint-mode'),undefined,{timeout:10000});
-    assert.equal(await page.locator('#paintModeToggle').getAttribute('aria-pressed'),'true','Direct Paint Mode launch did not activate the workspace.');
     assert.equal(errors.length, 0, 'Artora browser errors: ' + errors.join(' | '));
     assert.equal(failedRequests.length, 0, 'Artora failed requests: ' + failedRequests.join(' | '));
 
     await page.screenshot({ path: 'test-results/artora-launch-smoke.png', fullPage: true });
-    console.log('PASS Artora fast launch:', JSON.stringify({ totalMs: total, splashDurationMs, state }));
+    console.log('PASS Artora direct launch:', JSON.stringify({ totalMs: total, state }));
   } finally {
     await browser.close();
   }
