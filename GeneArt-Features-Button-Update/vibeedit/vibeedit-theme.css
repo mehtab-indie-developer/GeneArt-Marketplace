@@ -243,3 +243,21 @@ html[data-theme="sky-blue"] .brand-wordmark,html[data-theme="sky-blue"] .project
 .timeline-marker:hover span,.timeline-marker.selected span{color:var(--text);transform:scale(1.3)}
 .timeline-marker.selected:before{width:3px;opacity:1;box-shadow:0 0 8px color-mix(in srgb,var(--accent) 65%,transparent)}
 @media(max-width:420px){.theme-select{min-width:98px!important;padding-left:7px!important;font-size:10px!important}}
+
+
+/* Phase 2 — clip keyframe animation controls */
+.keyframe-help{margin:0 0 10px;color:var(--muted);font-size:10px;line-height:1.55}
+.keyframe-actions{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:5px;margin:8px 0}
+.keyframe-actions .small-action{min-width:0;padding:6px 5px;font-size:10px;white-space:nowrap}
+.keyframe-actions .keyframe-add{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast);font-weight:850}
+.keyframe-actions .keyframe-add:hover{filter:brightness(1.08)}
+.keyframe-secondary{grid-template-columns:1fr auto;align-items:center}
+.keyframe-secondary small{color:var(--subtle);font-size:9px;text-align:right}
+.keyframe-list{display:flex;flex-wrap:wrap;gap:5px;max-height:84px;overflow:auto;padding:3px 1px}
+.keyframe-chip{min-height:25px;padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:var(--surface-raised);color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums;cursor:pointer}
+.keyframe-chip:before{content:"◆";margin-right:5px;color:var(--accent);font-size:8px}
+.keyframe-chip:hover,.keyframe-chip.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--text)}
+.keyframe-empty{padding:5px 2px;color:var(--subtle);font-size:10px}
+.clip-keyframe-dots{position:absolute;z-index:3;left:8px;right:8px;bottom:1px;height:8px;pointer-events:none}
+.clip-keyframe-dots i{position:absolute;top:0;width:7px;height:7px;margin-left:-3px;transform:rotate(45deg);border:1px solid #fff;background:#ffe27a;box-shadow:0 0 4px #0009}
+@media(max-width:700px){.keyframe-actions .small-action{font-size:9px}.keyframe-panel{padding-top:10px;padding-bottom:10px}}
