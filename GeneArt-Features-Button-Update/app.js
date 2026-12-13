@@ -9623,3 +9623,5 @@ if (document.readyState === 'loading') {
 // VFX CC0 source-pack import trigger — 2026-12-14.
 
 // VFX source-pack files committed; redeploy static site with real downloads.
+
+// Re-run CC0 source-pack importer after fixing source paths.
