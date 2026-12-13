@@ -4462,17 +4462,17 @@ function createOrbitZip(entries) {
     const flags = 0x0800;
     const localHeader = new Uint8Array([
       ...orbitZipNumber(0x04034b50,4), ...orbitZipNumber(20,2), ...orbitZipNumber(flags,2),
-      ...orbitZipNumber(0,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0,2),
+      ...orbitZipNumber(0,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0x21,2),
       ...orbitZipNumber(crc,4), ...orbitZipNumber(data.length,4), ...orbitZipNumber(data.length,4),
       ...orbitZipNumber(name.length,2), ...orbitZipNumber(0,2), ...name, ...data
     ]);
     localParts.push(localHeader);
     const centralHeader = new Uint8Array([
       ...orbitZipNumber(0x02014b50,4), ...orbitZipNumber(20,2), ...orbitZipNumber(20,2),
-      ...orbitZipNumber(flags,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0,2),
+      ...orbitZipNumber(flags,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0x21,2),
       ...orbitZipNumber(crc,4), ...orbitZipNumber(data.length,4), ...orbitZipNumber(data.length,4),
       ...orbitZipNumber(name.length,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0,2),
-      ...orbitZipNumber(0,2), ...orbitZipNumber(0,4), ...orbitZipNumber(offset,4), ...name
+      ...orbitZipNumber(0,2), ...orbitZipNumber(0,2), ...orbitZipNumber(0,4), ...orbitZipNumber(offset,4), ...name
     ]);
     centralParts.push(centralHeader);
     offset += localHeader.length;
