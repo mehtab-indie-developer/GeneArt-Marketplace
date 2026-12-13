@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "VibeEdit by GeneArt",
-  "short_name": "VibeEdit",
+  "name": "VibeEdit Beta Version by GeneArt",
+  "short_name": "VibeEdit Beta",
   "description": "Free offline-ready video editing workspace",
   "start_url": "./index.html",
   "scope": "./",
