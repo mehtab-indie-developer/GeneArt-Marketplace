@@ -9,6 +9,16 @@ VibeEdit is a free, local-first browser editing workspace.
 - Timeline markers can be added at the playhead with the Marker button or the M shortcut. Click a marker to jump to its time, double-click to rename it, right-click or select it and press Delete to remove it.
 - Markers are stored with local projects and included in undo/redo history. Older projects without marker data continue to open normally.
 
+
+## Phase 2 — Professional creative tools (first delivery)
+
+- Added editable keyframe animation for video, image and text clips. Supported animated properties are position X/Y, scale, rotation and opacity.
+- Keyframes are stored relative to the clip, so moving a clip on the timeline keeps its animation aligned with it.
+- Scrub the playhead and use Add / Update Keyframe in Properties. The editor interpolates values between keyframes during preview and export.
+- Use Prev / Next, click a keyframe time to jump to it, or remove a keyframe at the playhead. Keyframe diamonds appear on the timeline clip.
+- Once keyframes exist, changing an animated transform property at a new playhead position creates a keyframe there. Canvas dragging also edits the keyframed position.
+- Keyframe data is part of the clip and is preserved in local project saves and undo/redo history.
+
 ## Workspace and controls
 
 - A balanced medium-dark slate theme with bright sky-blue accents, high-contrast text and a separate light theme.
