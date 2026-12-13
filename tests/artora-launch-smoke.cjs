@@ -191,6 +191,44 @@ const BASE = 'http://127.0.0.1:8787';
     }
     await page.locator('.tool-button[data-tool="select"]').click();
 
+    // Background Remover tool must open its own workspace panel cleanly.
+    await page.locator('.tool-button[data-tool="background"]').click();
+    await page.locator('#backgroundModal:not([hidden])').waitFor({state:'visible'});
+    await page.locator('#backgroundModal [data-close-modal="backgroundModal"]').click();
+    await page.locator('.tool-button[data-tool="select"]').click();
+
+    // Lasso selection should preserve a freeform triangular path.
+    const lassoBox=await page.locator('#artboard').boundingBox();
+    await page.locator('.tool-button[data-tool="lasso"]').click();
+    await page.mouse.move(lassoBox.x+lassoBox.width*.30,lassoBox.y+lassoBox.height*.30);
+    await page.mouse.down();
+    await page.mouse.move(lassoBox.x+lassoBox.width*.70,lassoBox.y+lassoBox.height*.30,{steps:4});
+    await page.mouse.move(lassoBox.x+lassoBox.width*.50,lassoBox.y+lassoBox.height*.70,{steps:4});
+    await page.mouse.move(lassoBox.x+lassoBox.width*.30,lassoBox.y+lassoBox.height*.30,{steps:4});
+    const lassoPreview=await page.locator('#selectionOverlay').evaluate(overlay=>{
+      const ctx=overlay.getContext('2d');
+      return {
+        inside:Array.from(ctx.getImageData(Math.floor(overlay.width*.50),Math.floor(overlay.height*.43),1,1).data),
+        outside:Array.from(ctx.getImageData(Math.floor(overlay.width*.68),Math.floor(overlay.height*.66),1,1).data),
+        marqueeVisible:!document.querySelector('#selectionMarquee').hidden
+      };
+    });
+    assert(lassoPreview.inside[3]>20&&lassoPreview.inside[2]>lassoPreview.inside[0],
+      'Lasso preview did not fill the freeform path: '+JSON.stringify(lassoPreview));
+    assert.equal(lassoPreview.outside[3],0,'Lasso preview was incorrectly drawn as a rectangle.');
+    assert.equal(lassoPreview.marqueeVisible,false,'Lasso should not display a rectangular marquee.');
+    await page.mouse.up();
+    const lassoFinal=await page.locator('#selectionOverlay').evaluate(overlay=>{
+      const ctx=overlay.getContext('2d');
+      return {
+        inside:Array.from(ctx.getImageData(Math.floor(overlay.width*.50),Math.floor(overlay.height*.43),1,1).data),
+        outside:Array.from(ctx.getImageData(Math.floor(overlay.width*.68),Math.floor(overlay.height*.66),1,1).data)
+      };
+    });
+    assert(lassoFinal.inside[3]>20&&lassoFinal.outside[3]===0,
+      'Completed lasso selection mask is not freeform: '+JSON.stringify(lassoFinal));
+    await page.locator('#clearSelection').click();
+
     // Ellipse drawing creates an oval, not a rectangular fill.
     const shapeCanvasBox=await page.locator('#artboard').boundingBox();
     await page.locator('.tool-button[data-tool="ellipse"]').click();
@@ -209,6 +247,42 @@ const BASE = 'http://127.0.0.1:8787';
       'Ellipse tool did not fill its interior: '+JSON.stringify(ellipseShapePixels));
     assert(ellipseShapePixels.corner[0]>180,
       'Ellipse tool drew a rectangular corner outside the oval: '+JSON.stringify(ellipseShapePixels));
+    // Rectangle Shape creates its own editable rectangle layer.
+    const rectangleLayerCount=await page.locator('#layersPanel .layer-item').count();
+    await page.locator('.tool-button[data-tool="shape"]').click();
+    await page.mouse.move(shapeCanvasBox.x+shapeCanvasBox.width*.22,shapeCanvasBox.y+shapeCanvasBox.height*.22);
+    await page.mouse.down();
+    await page.mouse.move(shapeCanvasBox.x+shapeCanvasBox.width*.42,shapeCanvasBox.y+shapeCanvasBox.height*.42,{steps:6});
+    await page.mouse.up();
+    assert.equal(await page.locator('#layersPanel .layer-item').count(),rectangleLayerCount+1,
+      'Rectangle Shape did not create an editable layer.');
+
+    // Line tool draws a stroke between its endpoints.
+    const lineBox=await page.locator('#artboard').boundingBox();
+    await page.locator('.tool-button[data-tool="line"]').click();
+    await page.mouse.move(lineBox.x+lineBox.width*.20,lineBox.y+lineBox.height*.78);
+    await page.mouse.down();
+    await page.mouse.move(lineBox.x+lineBox.width*.78,lineBox.y+lineBox.height*.22,{steps:8});
+    await page.mouse.up();
+    const linePixel=await page.locator('#artboard').evaluate(canvas=>Array.from(canvas.getContext('2d').getImageData(Math.floor(canvas.width*.49),Math.floor(canvas.height*.49),1,1).data));
+    assert(linePixel[2]>linePixel[0]+40,'Line tool did not paint its diagonal stroke: '+JSON.stringify(linePixel));
+
+    // Gradient tool blends primary into secondary colour across its dragged area.
+    const gradientBox=await page.locator('#artboard').boundingBox();
+    await page.locator('.tool-button[data-tool="gradient"]').click();
+    await page.mouse.move(gradientBox.x+gradientBox.width*.12,gradientBox.y+gradientBox.height*.12);
+    await page.mouse.down();
+    await page.mouse.move(gradientBox.x+gradientBox.width*.88,gradientBox.y+gradientBox.height*.88,{steps:8});
+    await page.mouse.up();
+    const gradientPixels=await page.locator('#artboard').evaluate(canvas=>{
+      const ctx=canvas.getContext('2d');
+      return {
+        start:Array.from(ctx.getImageData(Math.floor(canvas.width*.16),Math.floor(canvas.height*.16),1,1).data),
+        end:Array.from(ctx.getImageData(Math.floor(canvas.width*.84),Math.floor(canvas.height*.84),1,1).data)
+      };
+    });
+    assert(gradientPixels.start[0]<gradientPixels.end[0]-80,
+      'Gradient tool did not interpolate primary and secondary colours: '+JSON.stringify(gradientPixels));
     await page.locator('.tool-button[data-tool="select"]').click();
 
     // Import an image page, resize its right edge, then add another image layer.
