@@ -9518,3 +9518,44 @@ body.ga-preview-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .ga-animation-model-viewer{--progress-bar-height:0}
 }
+
+
+/* VFX full-screen detail: the viewer itself must scroll so related examples stay reachable. */
+.modal-backdrop.ga-fullscreen-detail-open:has(.ga-vfx-detail-page) {
+  display:block!important;
+  width:100vw!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  padding:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+}
+.modal-backdrop.ga-fullscreen-detail-open:has(.ga-vfx-detail-page) .modal-panel.ga-vfx-modal-panel {
+  position:relative!important;
+  inset:auto!important;
+  width:min(1540px,100vw)!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+.ga-vfx-detail-page {
+  min-height:100dvh;
+  overflow:visible!important;
+}
+.ga-vfx-related-wrap,
+.ga-vfx-detail-page .ga-vfx-related-wrap {
+  display:block!important;
+  position:relative;
+  visibility:visible!important;
+  opacity:1!important;
+}
+@media(max-width:540px) {
+  .modal-backdrop.ga-fullscreen-detail-open:has(.ga-vfx-detail-page) .modal-panel.ga-vfx-modal-panel {
+    width:100vw!important;
+  }
+}
