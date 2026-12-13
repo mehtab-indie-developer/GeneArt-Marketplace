@@ -47,7 +47,7 @@ const BASE = 'http://127.0.0.1:8787';
       await artwork.decode();
       return {
       logo: document.querySelector('.splash-logo')?.getAttribute('src') || '',
-      artwork: artwork?.getAttribute('src') || '',
+      artwork: artwork?.currentSrc || artwork?.src || '',
       imageWidth: artwork?.naturalWidth || 0,
       imageHeight: artwork?.naturalHeight || 0,
       handpaintedReady: artwork?.dataset.handpaintedReady === 'true',
