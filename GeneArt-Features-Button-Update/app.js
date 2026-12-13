@@ -3842,12 +3842,13 @@ function restoreHomeScroll() {
   const backdrop = $('#modalBackdrop');
   const panel = $('.modal-panel');
 
-  // Release modal state and remove inline scroll locks instead of creating
-  // a second scroll container on BODY.
-  body.classList.remove('modal-open', 'about-open');
-  html.classList.remove('modal-open', 'audio-viewer-open');
+  // Clear every page-level scroll lock used by modal and image-preview viewers.
+  body.classList.remove('modal-open', 'about-open', 'ga-preview-open');
+  html.classList.remove('modal-open', 'audio-viewer-open', 'ga-preview-open');
+
   [body, html].forEach(element => {
     element.style.removeProperty('overflow');
+    element.style.removeProperty('overflow-x');
     element.style.removeProperty('overflow-y');
     element.style.removeProperty('position');
     element.style.removeProperty('top');
@@ -3857,28 +3858,24 @@ function restoreHomeScroll() {
 
   if (panel) {
     panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel','ga-vfx-modal-panel');
-    panel.style.removeProperty('position');
-    panel.style.removeProperty('overflow');
-    panel.style.removeProperty('overflow-y');
-    panel.style.removeProperty('max-height');
-    panel.style.removeProperty('height');
+    panel.removeAttribute('style');
   }
   if (backdrop) {
     backdrop.classList.remove('ga-fullscreen-detail-open', 'ga-art-fullscreen-backdrop');
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
-    backdrop.style.removeProperty('display');
-    backdrop.style.removeProperty('overflow');
-    backdrop.style.removeProperty('overflow-y');
-    backdrop.style.removeProperty('position');
-    backdrop.style.removeProperty('height');
-    backdrop.style.removeProperty('max-height');
+    backdrop.removeAttribute('style');
   }
 
-  const scrolling = document.scrollingElement || html;
-  scrolling.style.removeProperty('overflow');
-  scrolling.style.removeProperty('overflow-y');
+  // The homepage must scroll on the document, never on BODY or a hidden modal.
+  html.style.setProperty('overflow-y', 'auto', 'important');
+  html.style.setProperty('overflow-x', 'clip', 'important');
+  body.style.setProperty('overflow', 'visible', 'important');
+  body.style.removeProperty('position');
+  body.style.removeProperty('top');
+  body.style.removeProperty('height');
 
+  const scrolling = document.scrollingElement || html;
   const anchor = geneArtHomeScrollAnchor;
   let returnToY = Math.max(0, Number(geneArtHomeScrollY) || 0);
   if (anchor && anchor.isConnected) {
@@ -3891,12 +3888,14 @@ function restoreHomeScroll() {
   body.style.scrollBehavior = 'auto';
 
   const applyReturnPosition = () => {
-    // Let the browser clamp naturally if the page height changed while the
-    // modal was open. Reapply after layout has returned to the homepage.
-    scrolling.scrollTop = returnToY;
-    html.scrollTop = returnToY;
-    window.scrollTo(0, returnToY);
+    // Explicitly restore the root scroller after the modal has left the DOM.
+    const maxScroll = Math.max(0, scrolling.scrollHeight - html.clientHeight);
+    const safeY = Math.max(0, Math.min(maxScroll, returnToY));
+    scrolling.scrollTop = safeY;
+    html.scrollTop = safeY;
+    window.scrollTo(0, safeY);
   };
+
   applyReturnPosition();
   window.requestAnimationFrame(() => {
     applyReturnPosition();
@@ -3915,6 +3914,8 @@ function restoreHomeScroll() {
 function closeModal() {
   cleanupGeneArtArtRuntime();
   cleanupGeneArtVFXRuntime();
+  document.body.classList.remove('ga-preview-open', 'modal-open', 'about-open');
+  document.documentElement.classList.remove('ga-preview-open', 'modal-open', 'audio-viewer-open');
   $('#modalBackdrop')?.classList.remove('ga-art-fullscreen-backdrop');
   window.clearInterval(geneArtToolGalleryTimer);
   geneArtToolGalleryTimer = null;
