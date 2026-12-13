@@ -44,7 +44,7 @@ const BASE = 'http://127.0.0.1:8787';
     const splash = await page.evaluate(async () => {
       const artwork = document.querySelector('#splashArtwork');
       await artwork.decode();
-      return ({
+      return {
       logo: document.querySelector('.splash-logo')?.getAttribute('src') || '',
       artwork: artwork?.getAttribute('src') || '',
       imageWidth: artwork?.naturalWidth || 0,
@@ -55,8 +55,8 @@ const BASE = 'http://127.0.0.1:8787';
       creditBackdrop: getComputedStyle(document.querySelector('.splash-studio-credit')).backdropFilter,
       credit: document.querySelector('.splash-studio-credit')?.textContent?.trim() || '',
       fullScreen: Math.abs((document.querySelector('#artoraSplash')?.getBoundingClientRect().height || 0) - innerHeight) <= 2
-    });
-    assert.match(splash.logo, /assets\/features\/cards\/artora\.svg/,
+      };
+    });    assert.match(splash.logo, /assets\/features\/cards\/artora\.svg/,
       'The splash does not use the official Artora logo');
     assert.match(splash.artwork, /assets\/artora-handpainted-splash\.svg/,
       'The full-screen Artora artwork is missing');
