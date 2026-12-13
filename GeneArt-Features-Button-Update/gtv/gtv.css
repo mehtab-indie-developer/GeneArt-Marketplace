@@ -469,3 +469,36 @@ body.gtv-modal-open{overflow:hidden}
 /* Preserve portrait viewing for Shorts in the large detail player */
 .gtv-video-detail-player.is-short{width:min(100%,440px);aspect-ratio:9/16;max-height:calc(100vh - 135px);margin-inline:auto}
 @media(max-width:720px){.gtv-video-detail-player.is-short{width:min(100%,420px);max-height:none}}
+
+
+/* GTV detail layout revision 07: selected player first, creator library below it, related library last. */
+.gtv-video-detail-layout{display:block;flex:1;min-height:0;overflow:hidden}
+.gtv-video-detail-main{width:100%;height:100%;min-width:0;overflow-y:auto;padding:22px clamp(18px,3vw,42px) 54px;scrollbar-gutter:stable}
+.gtv-video-detail-player-wrap,.gtv-video-detail-information,.gtv-video-detail-creator-library-area,.gtv-video-detail-related-area{width:100%;max-width:1180px;margin-left:0;margin-right:auto}
+.gtv-video-detail-player-wrap{margin-top:0}
+.gtv-video-detail-player{max-height:calc(100vh - 145px)}
+.gtv-video-detail-information{margin-top:19px}
+.gtv-video-detail-creator-library-area{margin-top:32px;padding-top:21px;border-top:1px solid #eeeae2}
+.gtv-video-detail-library-heading{margin:0 0 13px}
+.gtv-video-detail-library-heading h2{margin:5px 0 0;color:#393329;font-size:18px;font-weight:900}
+.gtv-video-detail-library-heading p{margin:6px 0 0;color:#8a8173;font-size:11px}
+.gtv-video-detail-creator-videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));align-items:start;gap:14px}
+.gtv-detail-creator-video{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:0;width:100%;padding:0;overflow:hidden;border:1px solid #eee9df;border-radius:11px;background:#fff;text-align:left}
+.gtv-detail-creator-video .gtv-detail-list-thumb{width:100%;aspect-ratio:16/9;border-radius:0}
+.gtv-detail-creator-video .gtv-detail-list-copy{gap:6px;padding:10px 11px}
+.gtv-detail-creator-video.is-current{border-color:#d7c49d;background:#f9f3e7;box-shadow:0 0 0 1px #d7c49d}
+.gtv-video-detail-related-area{margin-top:32px;padding-top:21px;border-top:1px solid #eeeae2}
+.gtv-video-detail-related{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+@media(max-width:720px){
+ .gtv-video-detail-page{height:100vh;overflow:hidden}
+ .gtv-video-detail-layout{display:block;flex:1;min-height:0;overflow:hidden}
+ .gtv-video-detail-main{height:100%;overflow-y:auto;padding:13px 12px 30px}
+ .gtv-video-detail-player{max-height:none}
+ .gtv-video-detail-creator-library-area,.gtv-video-detail-related-area{margin-top:25px;padding-top:17px}
+ .gtv-video-detail-creator-videos{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .gtv-detail-creator-video .gtv-detail-list-copy{padding:8px}
+ .gtv-video-detail-related{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .gtv-video-detail-creator-videos,.gtv-video-detail-related{grid-template-columns:1fr}
+}
