@@ -32,10 +32,12 @@ jobs:
       - name: Download verified public-domain art and CC0 PBR materials
         shell: bash
         run: |
+          npm install --prefix "$RUNNER_TEMP/geneart-texture-tools" sharp@0.34.5
           node <<'NODE'
           const fs = require('node:fs');
           const path = require('node:path');
           const { execFileSync } = require('node:child_process');
+          const sharp = require(require('node:path').join(process.env.RUNNER_TEMP, 'geneart-texture-tools', 'node_modules', 'sharp'));
 
           const root = 'GeneArt-Features-Button-Update';
           const artDir = path.join(root, 'assets', 'arts');
@@ -76,14 +78,14 @@ jobs:
             return works;
           }
 
-          function findImageUrl(fileInfo, aliases, assetId) {
+          function findImageUrl(fileInfo, aliases, assetId, resolution) {
             const key = Object.keys(fileInfo || {}).find(k => aliases.includes(k.toLowerCase()));
             if (!key) throw new Error('Missing map "' + aliases.join('/') + '" for ' + assetId + '. Available maps: ' + Object.keys(fileInfo || {}).join(', '));
             let formats = fileInfo[key];
-            const qualityKey = Object.keys(formats || {}).find(k => k.toLowerCase() === '1k');
+            const qualityKey = Object.keys(formats || {}).find(k => k.toLowerCase() === resolution.toLowerCase());
             if (qualityKey) formats = formats[qualityKey];
             const pngKey = Object.keys(formats || {}).find(k => k.toLowerCase() === 'png');
-            if (!pngKey) throw new Error('No PNG 1K format for ' + assetId + ' map ' + key + '. Available entries: ' + Object.keys(formats || {}).join(', '));
+            if (!pngKey) throw new Error('No PNG ' + resolution.toUpperCase() + ' format for ' + assetId + ' map ' + key + '. Available entries: ' + Object.keys(formats || {}).join(', '));
             const item = formats[pngKey];
             const url = typeof item === 'string' ? item : item.url;
             if (!url) throw new Error('Missing PNG URL for ' + assetId + ' map ' + key);
@@ -93,12 +95,16 @@ jobs:
           async function importPolyHaven() {
             const allAssets = await getJson('https://api.polyhaven.com/assets');
             const materials = [
-              { id:'brick_floor', slug:'brick-floor', name:'Brick Floor', subcategory:'Brick', creator:'Rob Tuytel', tags:['brick','floor','masonry','paving'] },
-              { id:'concrete_floor_02', slug:'concrete-floor-02', name:'Concrete Floor 02', subcategory:'Concrete', creator:'eye-candy.xyz', tags:['concrete','floor','industrial','cement'] },
-              { id:'stone_tiles', slug:'stone-tiles', name:'Stone Tiles', subcategory:'Stone', creator:'Christopher Melani', tags:['stone','tiles','masonry','floor'] },
-              { id:'wooden_planks', slug:'wooden-planks', name:'Wooden Planks', subcategory:'Wood', creator:'Charlotte Baglioni & Dario Barresi', tags:['wood','planks','timber','floor'] },
-              { id:'metal_plate', slug:'metal-plate', name:'Metal Plate', subcategory:'Metal', creator:'Rob Tuytel', tags:['metal','steel','plate','industrial'] },
-              { id:'wood_chips', slug:'wood-chips', name:'Wood Chips', subcategory:'Ground', creator:'eye-candy.xyz', tags:['wood chips','mulch','ground','organic'] }
+              { id:'brick_floor', slug:'brick-floor', name:'Brick Floor', subcategory:'Brick', tags:['brick','floor','masonry','paving'] },
+              { id:'concrete_floor_02', slug:'concrete-floor-02', name:'Concrete Floor 02', subcategory:'Concrete', tags:['concrete','floor','industrial','cement'] },
+              { id:'stone_tiles', slug:'stone-tiles', name:'Stone Tiles', subcategory:'Stone', tags:['stone','tiles','masonry','floor'] },
+              { id:'wooden_planks', slug:'wooden-planks', name:'Wooden Planks', subcategory:'Wood', tags:['wood','planks','timber','floor'] },
+              { id:'metal_plate', slug:'metal-plate', name:'Metal Plate', subcategory:'Metal', tags:['metal','steel','plate','industrial'] },
+              { id:'wood_chips', slug:'wood-chips', name:'Wood Chips', subcategory:'Ground', tags:['wood chips','mulch','ground','organic'] },
+              { id:'beige_wall_002', slug:'beige-wall-002', name:'Beige Wall 002', subcategory:'Concrete & Plaster', tags:['wall','plaster','paint','interior'] },
+              { id:'bicolour_gravel', slug:'bicolour-gravel', name:'Bicolour Gravel', subcategory:'Gravel', tags:['gravel','pebbles','ground','landscape'] },
+              { id:'black_painted_planks', slug:'black-painted-planks', name:'Black Painted Planks', subcategory:'Wood', tags:['wood','painted','planks','timber'] },
+              { id:'bitumen', slug:'bitumen', name:'Bitumen', subcategory:'Asphalt & Bitumen', tags:['bitumen','asphalt','roofing','rough'] }
             ];
             for (const material of materials) {
               const metadata = allAssets[material.id];
@@ -113,35 +119,50 @@ jobs:
                 { key:'ao', aliases:['ao','ambient_occlusion'], suffix:'ao' },
                 { key:'displacement', aliases:['displacement','disp','height'], suffix:'disp' }
               ];
-              for (const map of maps) {
-                const url = findImageUrl(fileInfo, map.aliases, material.id);
-                const filename = material.id + '_' + map.suffix + '_1k.png';
-                const bytes = await saveUrl(url, path.join(folder, filename), 1000);
-                material[map.key + 'Path'] = 'assets/materials/' + material.slug + '/' + filename;
-                if (map.key === 'diffuse') material.basePath = material[map.key + 'Path'];
-                console.log('Imported', material.id, map.suffix, bytes, 'bytes');
+              const mapFilesByResolution = { '1k':[], '2k':[] };
+              for (const resolution of ['1k','2k']) {
+                for (const map of maps) {
+                  const url = findImageUrl(fileInfo, map.aliases, material.id, resolution);
+                  const filename = material.id + '_' + map.suffix + '_' + resolution + '.png';
+                  const bytes = await saveUrl(url, path.join(folder, filename), 1000);
+                  mapFilesByResolution[resolution].push(path.join(folder, filename));
+                  if (resolution === '1k') {
+                    material[map.key + 'Path'] = 'assets/materials/' + material.slug + '/' + filename;
+                    if (map.key === 'diffuse') material.basePath = material[map.key + 'Path'];
+                  }
+                  console.log('Imported', material.id, map.suffix, resolution.toUpperCase(), bytes, 'bytes');
+                }
               }
-              const previewUrl = metadata.thumbnail_url || metadata.thumbnail || null;
-              if (previewUrl) {
-                await saveUrl(previewUrl, path.join(folder, 'preview.webp'), 500);
-                material.previewPath = 'assets/materials/' + material.slug + '/preview.webp';
-              } else {
-                material.previewPath = material.basePath;
+              const previewPath = path.join(folder, 'preview.webp');
+              await sharp(path.join(folder, material.id + '_diff_1k.png'))
+                .resize({width:720,height:720,fit:'inside',withoutEnlargement:true})
+                .webp({quality:72,effort:6,smartSubsample:true})
+                .toFile(previewPath);
+              material.previewPath = 'assets/materials/' + material.slug + '/preview.webp';
+              material.creator = Object.keys(metadata.authors || {}).join(', ') || 'Poly Haven Contributors';
+              material.resolutionDownloads = [];
+              for (const resolution of ['1k','2k']) {
+                const zipName = material.id + '_' + resolution + '.zip';
+                const zipPath = path.join(folder, zipName);
+                execFileSync('zip', ['-q', '-j', zipPath, ...mapFilesByResolution[resolution]]);
+                material.resolutionDownloads.push({
+                  label:resolution.toUpperCase() + ' PBR ZIP',
+                  size:resolution === '1k' ? '1024 × 1024 maps' : '2048 × 2048 maps',
+                  kind:'file',
+                  url:'assets/materials/' + material.slug + '/' + zipName
+                });
+                console.log('Packed local PBR bundle:', zipPath, fs.statSync(zipPath).size, 'bytes');
               }
               const readme = [
                 material.name,
                 'Source: https://polyhaven.com/a/' + material.id,
                 'License: CC0 1.0 Universal (public domain dedication)',
                 'Creator: ' + material.creator,
-                'Includes 1K diffuse, OpenGL normal, packed ARM, AO and displacement maps.',
+                'Includes 1K and 2K diffuse, OpenGL normal, packed ARM, AO and displacement maps.',
+                'Preview: locally optimized WebP.',
                 'Downloaded and hosted locally by GeneArt Marketplace.'
               ].join('\n') + '\n';
               fs.writeFileSync(path.join(folder, 'SOURCE.txt'), readme);
-              const zipPath = path.join(folder, material.id + '_1k.zip');
-              const mapFiles = maps.map(map => path.join(folder, material.id + '_' + map.suffix + '_1k.png'));
-              execFileSync('zip', ['-q', '-j', zipPath, ...mapFiles]);
-              material.zipPath = 'assets/materials/' + material.slug + '/' + material.id + '_1k.zip';
-              console.log('Packed local PBR bundle:', zipPath, fs.statSync(zipPath).size, 'bytes');
             }
             return materials;
           }
@@ -172,16 +193,17 @@ jobs:
                 roughness:material.armPath, metallic:material.armPath,
                 ao:material.aoPath, height:material.displacementPath
               },
-              description:'CC0 1K physically based ' + material.name.toLowerCase() + ' material from Poly Haven. Includes local diffuse, OpenGL normal, packed ARM, ambient occlusion and displacement maps for real-time material workflows.',
-              format:'PNG · 1K PBR texture maps', fileSize:'Five local 1K maps · downloadable ZIP bundle',
+              description:'CC0 physically based ' + material.name.toLowerCase() + ' material from Poly Haven. Includes local 1K and 2K diffuse, OpenGL normal, packed ARM, ambient occlusion and displacement maps. The catalogue preview is optimized WebP.',
+              format:'PNG · 1K / 2K PBR texture maps · WebP preview',
+              fileSize:'Five local maps per resolution · downloadable ZIP bundles',
               compatibility:'Blender · Unreal Engine · Unity · Three.js',
               platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],
               license:'CC0 1.0 Universal · Poly Haven',
               creatorName:material.creator + ' · Poly Haven',
               creatorUrl:'https://polyhaven.com/a/' + material.id,
-              resolutions:[{label:'1K PBR ZIP',size:'1024 × 1024 maps',kind:'file',url:material.zipPath}],
+              resolutions:material.resolutionDownloads,
               subcategories:[material.subcategory], tags:material.tags.concat(['PBR','CC0','Poly Haven']),
-              featured:true, date:'2026-12-12', downloads:[]
+              featured:true, date:'2026-12-14', downloads:[]
             };
             return '  ' + JSON.stringify(entry, null, 2) + ',';
           }
@@ -197,23 +219,18 @@ jobs:
             if (newArt.length) app = app.replace(artAnchor, newArt.map(artEntry).join('\n') + '\n' + artAnchor);
             const textureAnchor = "  {id:'clean-asphalt'";
             if (!app.includes(textureAnchor)) throw new Error('Could not locate texture catalogue insertion point');
-            const newTextures = textures.filter(item => !app.includes("id:'polyhaven-" + item.slug + "'") && !app.includes('id: "polyhaven-' + item.slug + '"') && !app.includes('"id": "polyhaven-' + item.slug + '"'));
+            const newTextures = textures.filter(item => !app.includes('"id": "polyhaven-' + item.slug + '"') && !app.includes("id:'polyhaven-" + item.slug + "'") && !app.includes('id: "polyhaven-' + item.slug + '"'));
             if (newTextures.length) app = app.replace(textureAnchor, newTextures.map(textureEntry).join('\n') + '\n' + textureAnchor);
             for (const material of textures) {
-              const entryStart = app.indexOf('"id": "polyhaven-' + material.slug + '"');
-              const mapStart = entryStart >= 0 ? app.indexOf('"materialMaps": {', entryStart) : -1;
-              const normalPos = mapStart >= 0 ? app.indexOf('"normal":', mapStart) : -1;
-              if (normalPos < 0) throw new Error('Could not locate material map block for ' + material.id);
-              const baseLineStart = app.lastIndexOf('\n', normalPos) + 1;
-              const mapBlockBeforeNormal = app.slice(mapStart, normalPos);
-              if (!mapBlockBeforeNormal.includes('"base":')) {
-                app = app.slice(0, baseLineStart) + '    "base": ' + JSON.stringify(material.basePath) + ',\n' + app.slice(baseLineStart);
-              }
+              const pattern = new RegExp('  \\{\\n    "id": "polyhaven-' + material.slug + '"[\\s\\S]*?\\n  \\},');
+              const matches = app.match(pattern);
+              if (!matches || matches.length !== 1) throw new Error('Expected one catalogue entry for ' + material.id + ', found ' + (matches ? matches.length : 0));
+              app = app.replace(pattern, textureEntry(material));
             }
             fs.writeFileSync(appPath, app);
             const indexPath = path.join(root, 'index.html');
             let html = fs.readFileSync(indexPath, 'utf8');
-            html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-art-texture-library-20261212-04');
+            html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-polyhaven-textures-20261214-01');
             fs.writeFileSync(indexPath, html);
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
@@ -221,7 +238,9 @@ jobs:
       - name: Validate assets and JavaScript
         run: |
           node --check GeneArt-Features-Button-Update/app.js
-          test "$(find GeneArt-Features-Button-Update/assets/materials -name '*_1k.zip' | wc -l)" -eq 6
+          test "$(find GeneArt-Features-Button-Update/assets/materials -name '*_1k.zip' | wc -l)" -eq 10
+          test "$(find GeneArt-Features-Button-Update/assets/materials -name '*_2k.zip' | wc -l)" -eq 10
+          test "$(find GeneArt-Features-Button-Update/assets/materials -name 'preview.webp' | wc -l)" -eq 10
           test "$(find GeneArt-Features-Button-Update/assets/arts -name 'met-*.jpg' | wc -l)" -eq 4
           echo "New art and PBR texture assets:"
           find GeneArt-Features-Button-Update/assets/materials -type f -printf '%p %s bytes\n' | sort
