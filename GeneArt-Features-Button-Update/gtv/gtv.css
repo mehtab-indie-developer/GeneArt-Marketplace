@@ -368,3 +368,20 @@ body.gtv-modal-open{overflow:hidden}
 .gtv-video-detail-thumbnail img{display:block;width:100%;height:100%;object-fit:cover}
 .gtv-video-detail-thumbnail-placeholder{color:#a88750;font-size:clamp(34px,6vw,64px)}
 .gtv-video-detail-content h1{margin:0 auto 22px}
+
+
+/* Per-card creator actions: GTV subscription, then creator social links */
+.gtv-feed-video-actions{margin-top:13px}
+.gtv-feed-video-actions .gtv-gtv-subscribe-button{width:100%;min-height:38px}
+.gtv-feed-video-actions .gtv-test-subscribe-button:disabled{opacity:.68;cursor:not-allowed;box-shadow:none}
+.gtv-feed-creator-follow-area{margin-top:13px;padding-top:12px;border-top:1px solid #eee9df}
+.gtv-feed-creator-follow-heading{margin:0;color:#514a3e;font-size:11px;font-weight:900;letter-spacing:.01em}
+.gtv-feed-creator-socials{justify-content:flex-start;gap:10px;margin-top:10px}
+.gtv-feed-creator-socials .gtv-platform-icon-link{min-width:48px;gap:4px}
+.gtv-feed-creator-socials .gtv-platform-icon{width:36px;height:36px;border-radius:11px;font-size:18px}
+.gtv-feed-creator-socials .gtv-platform-icon-label{font-size:8px}
+.gtv-feed-creator-socials .gtv-platform-empty{margin:0;color:#898174;font-size:9px}
+@media(max-width:650px){
+ .gtv-feed-creator-follow-area{margin-top:11px;padding-top:10px}
+ .gtv-feed-creator-socials{gap:8px}
+}
