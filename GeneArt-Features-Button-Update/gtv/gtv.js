@@ -520,6 +520,16 @@ function showProfile(rawCode){
 function showVideoDetail(item){
  const video=item&&item.video||{},profile=item&&item.profile||{};
  const code=String(item&&item.gCode||'').trim().toUpperCase();
+ const thumbnailHost=$('#gtvVideoDetailThumbnail');thumbnailHost.replaceChildren();
+ const platformKey=String(video.platform||'youtube').toLowerCase();
+ const videoId=platformKey==='youtube'?String(video.youtubeVideoId||youtubeVideoId(video.youtubeUrl||video.platformVideoUrl||video.url||'')):'';
+ const thumbnailUrl=validUrl(String(video.thumbnailUrl||video.thumbnail||''))||(videoId?'https://img.youtube.com/vi/'+encodeURIComponent(videoId)+'/hqdefault.jpg':'');
+ if(thumbnailUrl){
+  const image=document.createElement('img');image.src=thumbnailUrl;image.alt=String(video.title||'Video or Short')+' thumbnail';image.loading='eager';
+  thumbnailHost.append(image);
+ }else{
+  const placeholder=document.createElement('span');placeholder.className='gtv-video-detail-thumbnail-placeholder';placeholder.textContent='▶';placeholder.setAttribute('aria-hidden','true');thumbnailHost.append(placeholder);
+ }
  $('#gtvVideoDetailTitle').textContent=String(video.title||'Untitled video');
  const subscribe=$('#gtvVideoDetailSubscribe');
  const canSubscribe=Boolean(code&&!item.isTest&&code!==getRememberedProfileCode());
