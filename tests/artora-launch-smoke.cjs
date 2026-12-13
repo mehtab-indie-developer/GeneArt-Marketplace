@@ -41,19 +41,34 @@ const BASE = 'http://127.0.0.1:8787';
       url.pathname === '/artora/welcome' || url.pathname === '/artora/welcome.html',
       { timeout: 10000 });
     await page.locator('#artoraSplash').waitFor({ state: 'visible', timeout: 10000 });
-    const splash = await page.evaluate(() => ({
+    const splash = await page.evaluate(async () => {
+      const artwork = document.querySelector('#splashArtwork');
+      await artwork.decode();
+      return ({
       logo: document.querySelector('.splash-logo')?.getAttribute('src') || '',
-      artwork: document.querySelector('#splashArtwork')?.getAttribute('src') || '',
+      artwork: artwork?.getAttribute('src') || '',
+      imageWidth: artwork?.naturalWidth || 0,
+      imageHeight: artwork?.naturalHeight || 0,
+      imageFilter: getComputedStyle(artwork).filter,
+      brandBackdrop: getComputedStyle(document.querySelector('.splash-brand')).backdropFilter,
+      messageBackdrop: getComputedStyle(document.querySelector('.splash-message')).backdropFilter,
+      creditBackdrop: getComputedStyle(document.querySelector('.splash-studio-credit')).backdropFilter,
       credit: document.querySelector('.splash-studio-credit')?.textContent?.trim() || '',
       fullScreen: Math.abs((document.querySelector('#artoraSplash')?.getBoundingClientRect().height || 0) - innerHeight) <= 2
-    }));
+    });
     assert.match(splash.logo, /assets\/features\/cards\/artora\.svg/,
       'The splash does not use the official Artora logo');
-    assert.match(splash.artwork, /assets\/artora-showcase\.webp/,
+    assert.match(splash.artwork, /assets\/artora-handpainted-splash\.svg/,
       'The full-screen Artora artwork is missing');
     assert.equal(splash.credit, 'Made ZGene Network Studio',
       'The studio credit is missing or incorrect');
     assert(splash.fullScreen, 'The splash screen must fill the viewport');
+    assert.equal(splash.imageWidth, 1600, 'The hand-painted splash image width is incorrect');
+    assert.equal(splash.imageHeight, 900, 'The hand-painted splash image height is incorrect');
+    assert.equal(splash.imageFilter, 'none', 'The hand-painted image must not be blurred');
+    assert.equal(splash.brandBackdrop, 'none', 'The Artora logo area must not use backdrop blur');
+    assert.equal(splash.messageBackdrop, 'none', 'The loading message must not use backdrop blur');
+    assert.equal(splash.creditBackdrop, 'none', 'The studio credit must not use backdrop blur');
     await page.waitForURL(url =>
       (url.pathname === '/artora/' || url.pathname === '/artora' || url.pathname === '/artora/index.html') &&
       url.searchParams.get('launch') === '1',

@@ -161,7 +161,7 @@ const BASE = 'http://127.0.0.1:8787';
     }));
     assert.match(splashDetails.logo, /assets\/features\/cards\/artora\.svg/,
       'Opening screen is not using the original Artora logo: ' + JSON.stringify(splashDetails));
-    assert.match(splashDetails.artwork, /assets\/artora-showcase\.webp/,
+    assert.match(splashDetails.artwork, /assets\/artora-handpainted-splash\.svg/,
       'Full-screen splash artwork is missing: ' + JSON.stringify(splashDetails));
     assert.equal(splashDetails.studioCredit, 'Made ZGene Network Studio',
       'ZGene Network Studio credit is missing from the opening screen');
@@ -606,7 +606,8 @@ const BASE = 'http://127.0.0.1:8787';
       await img.decode();
       return { width: img.naturalWidth, height: img.naturalHeight };
     });
-    assert.equal(offlineArtwork.width, 448, 'The splash painting was not available offline');
+    assert.equal(offlineArtwork.width, 1600, 'The hand-painted splash image was not available offline');
+    assert.equal(offlineArtwork.height, 900, 'The hand-painted splash dimensions were not preserved offline');
     await page.waitForURL(url =>
       url.pathname.endsWith('/artora/') || url.pathname.endsWith('/artora') || url.pathname.endsWith('/artora/index.html'),
       { timeout: 12000 });
