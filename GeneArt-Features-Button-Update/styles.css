@@ -9664,3 +9664,10 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
   .features-ip-notice,.features-ip-notice::before,.features-ip-live-dot{animation:none!important}
   .features-ip-notice::before{display:none}
 }
+
+/* Orbit HUD UI pack format exports */
+.ga-ui-download-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ga-ui-pack-button{width:100%;min-width:0;appearance:none;font:inherit;text-align:left;cursor:pointer}
+.ga-ui-pack-button:disabled{opacity:.58;cursor:progress;transform:none;box-shadow:none}
+.ga-ui-pack-status{margin:9px 2px 0;color:#a9b4c9;font-size:9px;line-height:1.5}
+@media(max-width:620px){.ga-ui-download-grid{grid-template-columns:1fr}}
