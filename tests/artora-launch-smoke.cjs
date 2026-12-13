@@ -406,9 +406,6 @@ const BASE = 'http://127.0.0.1:8787';
     assert(cropPreview[2]>cropPreview[1],'Crop region did not show a blue preview while dragging: '+JSON.stringify(cropPreview));
     await page.mouse.up();
     await page.waitForFunction(()=>{const label=document.querySelector('#documentDimensions')?.textContent||'';return label.replace(/[^0-9×]/g,'')!=='320×220';});
-    assert.equal(errors.length, 0, 'Artora browser errors: ' + errors.join(' | '));
-    assert.equal(failedRequests.length, 0, 'Artora failed requests: ' + failedRequests.join(' | '));
-
     const paintToggle=page.locator('#paintModeToggle');
     await paintToggle.waitFor({state:'visible',timeout:10000});
     await paintToggle.click();
@@ -441,8 +438,10 @@ const BASE = 'http://127.0.0.1:8787';
 
     await page.goto(BASE+'/artora/?launch=1&mode=paint',{waitUntil:'domcontentloaded',timeout:30000});
     await page.locator('#artboard').waitFor({state:'visible',timeout:10000});
-    await page.waitForFunction(()=>document.querySelector('.app-shell')?.classList.contains('paint-mode'),{timeout:10000});
+    await page.waitForFunction(()=>document.querySelector('.app-shell')?.classList.contains('paint-mode'),undefined,{timeout:10000});
     assert.equal(await page.locator('#paintModeToggle').getAttribute('aria-pressed'),'true','Direct Paint Mode launch did not activate the workspace.');
+    assert.equal(errors.length, 0, 'Artora browser errors: ' + errors.join(' | '));
+    assert.equal(failedRequests.length, 0, 'Artora failed requests: ' + failedRequests.join(' | '));
 
     await page.screenshot({ path: 'test-results/artora-launch-smoke.png', fullPage: true });
     console.log('PASS Artora direct launch:', JSON.stringify({ totalMs: total, state }));
