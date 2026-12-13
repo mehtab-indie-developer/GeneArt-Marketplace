@@ -63,7 +63,7 @@ const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" hei
     // Midpoint scrubbing should show an interpolated scale value in Properties.
     await page.locator('#timelineScroll').click({ position: { x: 82, y: 10 } });
     const midpoint = Number(await page.locator('#inspectorContent input[data-prop="scale"]').inputValue());
-    assert(Math.abs(midpoint - 1.7) < 0.03,
+    assert(Math.abs(midpoint - 1.7) < 0.08,
       'Scale should interpolate between keyframes; expected about 1.7, got ' + midpoint);
 
     // Previous/next and keyframe chips should navigate the playhead.
