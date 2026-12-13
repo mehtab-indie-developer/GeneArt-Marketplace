@@ -437,7 +437,7 @@ const ASSETS = [
     "price": "Free",
     "image": "assets/categories/3d-models.webp",
     "modelViewer": "drive-gltf",
-    "modelViewerUrl": "https://renderlyst.site/library/models/antique-cash-register",
+    "modelViewerUrl": "https://renderlyst.site/library/models/antique-cash-register.glb",
     "modelModes": [
       "original",
       "clay",
@@ -448,9 +448,9 @@ const ASSETS = [
       {
         "label": "GLB",
         "size": "2.71 MB · GLB",
-        "url": "https://renderlyst.site/library/models/antique-cash-register",
+        "url": "https://renderlyst.site/library/models/antique-cash-register.glb",
         "direct": true,
-        "downloadName": "Antique_Cash_Register_ CC0.glb",
+        "downloadName": "Antique_Cash_Register_CC0.glb",
         "downloadLabel": "GLB"
       }
     ],
@@ -493,7 +493,7 @@ const ASSETS = [
     "price": "Free",
     "image": "assets/categories/3d-models.webp",
     "modelViewer": "drive-gltf",
-    "modelViewerUrl": "https://renderlyst.site/library/models/upright-piano",
+    "modelViewerUrl": "https://renderlyst.site/library/models/upright-piano.glb",
     "modelModes": [
       "original",
       "clay",
@@ -504,9 +504,9 @@ const ASSETS = [
       {
         "label": "GLB",
         "size": "0.24 MB · GLB",
-        "url": "https://renderlyst.site/library/models/upright-piano",
+        "url": "https://renderlyst.site/library/models/upright-piano.glb",
         "direct": true,
-        "downloadName": "Low_Poly_Upright_Piano_ CC_BY_4.0.glb",
+        "downloadName": "Low_Poly_Upright_Piano_CC_BY_4.0.glb",
         "downloadLabel": "GLB"
       }
     ],
@@ -548,7 +548,7 @@ const ASSETS = [
     "price": "Free",
     "image": "assets/categories/3d-models.webp",
     "modelViewer": "drive-gltf",
-    "modelViewerUrl": "https://renderlyst.site/library/models/cute-milkshake",
+    "modelViewerUrl": "https://renderlyst.site/library/models/cute-milkshake.glb",
     "modelModes": [
       "original",
       "clay",
@@ -559,9 +559,9 @@ const ASSETS = [
       {
         "label": "GLB",
         "size": "0.42 MB · GLB",
-        "url": "https://renderlyst.site/library/models/cute-milkshake",
+        "url": "https://renderlyst.site/library/models/cute-milkshake.glb",
         "direct": true,
-        "downloadName": "Strawberry_Milkshake_ CC_BY_4.0.glb",
+        "downloadName": "Strawberry_Milkshake_CC_BY_4.0.glb",
         "downloadLabel": "GLB"
       }
     ],
@@ -604,7 +604,7 @@ const ASSETS = [
     "price": "Free",
     "image": "assets/categories/3d-models.webp",
     "modelViewer": "drive-gltf",
-    "modelViewerUrl": "https://renderlyst.site/library/models/axolotl-friend",
+    "modelViewerUrl": "https://renderlyst.site/library/models/axolotl-friend.glb",
     "modelModes": [
       "original",
       "clay",
@@ -615,9 +615,9 @@ const ASSETS = [
       {
         "label": "GLB",
         "size": "0.44 MB · GLB",
-        "url": "https://renderlyst.site/library/models/axolotl-friend",
+        "url": "https://renderlyst.site/library/models/axolotl-friend.glb",
         "direct": true,
-        "downloadName": "Axolotl_in_a_Magic_Flask_ CC_BY_4.0.glb",
+        "downloadName": "Axolotl_in_a_Magic_Flask_CC_BY_4.0.glb",
         "downloadLabel": "GLB"
       }
     ],
@@ -659,7 +659,7 @@ const ASSETS = [
     "price": "Free",
     "image": "assets/categories/3d-models.webp",
     "modelViewer": "drive-gltf",
-    "modelViewerUrl": "https://renderlyst.site/library/models/gas-stove",
+    "modelViewerUrl": "https://renderlyst.site/library/models/gas-stove.glb",
     "modelModes": [
       "original",
       "clay",
@@ -670,9 +670,9 @@ const ASSETS = [
       {
         "label": "GLB",
         "size": "0.65 MB · GLB",
-        "url": "https://renderlyst.site/library/models/gas-stove",
+        "url": "https://renderlyst.site/library/models/gas-stove.glb",
         "direct": true,
-        "downloadName": "Old_Gas_Stove_ CC_BY_4.0.glb",
+        "downloadName": "Old_Gas_Stove_CC_BY_4.0.glb",
         "downloadLabel": "GLB"
       }
     ],
@@ -715,7 +715,7 @@ const ASSETS = [
     "price": "Free",
     "image": "assets/categories/3d-models.webp",
     "modelViewer": "drive-gltf",
-    "modelViewerUrl": "https://renderlyst.site/library/models/park-bench",
+    "modelViewerUrl": "https://renderlyst.site/library/models/park-bench.glb",
     "modelModes": [
       "original",
       "clay",
@@ -726,9 +726,9 @@ const ASSETS = [
       {
         "label": "GLB",
         "size": "0.57 MB · GLB",
-        "url": "https://renderlyst.site/library/models/park-bench",
+        "url": "https://renderlyst.site/library/models/park-bench.glb",
         "direct": true,
-        "downloadName": "Wood_and_Steel_Park_Bench_ CC_BY_4.0.glb",
+        "downloadName": "Wood_and_Steel_Park_Bench_CC_BY_4.0.glb",
         "downloadLabel": "GLB"
       }
     ],
@@ -770,7 +770,7 @@ const ASSETS = [
     "price": "Free",
     "image": "assets/categories/3d-models.webp",
     "modelViewer": "drive-gltf",
-    "modelViewerUrl": "https://renderlyst.site/library/models/unitron-spaceship",
+    "modelViewerUrl": "https://renderlyst.site/library/models/unitron-spaceship.glb",
     "modelModes": [
       "original",
       "clay",
@@ -781,9 +781,9 @@ const ASSETS = [
       {
         "label": "GLB",
         "size": "2.26 MB · GLB",
-        "url": "https://renderlyst.site/library/models/unitron-spaceship",
+        "url": "https://renderlyst.site/library/models/unitron-spaceship.glb",
         "direct": true,
-        "downloadName": "Unitron_Sci_Fi_Spaceship_ CC_BY_4.0.glb",
+        "downloadName": "Unitron_Sci_Fi_Spaceship_CC_BY_4.0.glb",
         "downloadLabel": "GLB"
       }
     ],
@@ -825,7 +825,7 @@ const ASSETS = [
     "price": "Free",
     "image": "assets/categories/3d-models.webp",
     "modelViewer": "drive-gltf",
-    "modelViewerUrl": "https://renderlyst.site/library/models/blue-door-diorama",
+    "modelViewerUrl": "https://renderlyst.site/library/models/blue-door-diorama.glb",
     "modelModes": [
       "original",
       "clay",
@@ -836,9 +836,9 @@ const ASSETS = [
       {
         "label": "GLB",
         "size": "1.5 MB · GLB",
-        "url": "https://renderlyst.site/library/models/blue-door-diorama",
+        "url": "https://renderlyst.site/library/models/blue-door-diorama.glb",
         "direct": true,
-        "downloadName": "Blue_Door_House_Diorama_ CC_BY_4.0.glb",
+        "downloadName": "Blue_Door_House_Diorama_CC_BY_4.0.glb",
         "downloadLabel": "GLB"
       }
     ],
