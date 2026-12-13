@@ -9913,3 +9913,15 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
 .ga-animation-icon-static{background-repeat:no-repeat;background-color:#edf6ef;background-size:600% 400%}
 .asset-card .ga-animation-card-static{position:absolute;inset:0;width:100%;height:100%;background-repeat:no-repeat;background-color:#edf6ef;background-size:600% 400%}
 @media(max-width:650px){.ga-animation-detail-page .ga-animation-static-stage{height:clamp(230px,42vh,390px)!important;min-height:clamp(230px,42vh,390px)!important}}
+
+/* Original CC0 source-pack previews and direct ZIP downloads */
+.ga-vfx-card-pack-cover{position:absolute;inset:0;display:block;width:100%;height:100%;padding:14px;object-fit:contain;background:radial-gradient(ellipse at center,rgba(58,93,139,.28),rgba(5,9,18,.96) 74%)}
+.ga-vfx-source-pack-screen{display:grid;place-items:center;cursor:default;background:radial-gradient(ellipse at center,rgba(50,86,135,.22),#050812 76%)}
+.ga-vfx-source-pack-screen img{display:block;max-width:92%;max-height:86%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(0,0,0,.38))}
+.ga-vfx-source-pack-label{position:absolute;left:16px;right:16px;bottom:14px;color:rgba(188,224,248,.75);font:900 8px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.13em;text-align:center;pointer-events:none}
+.ga-vfx-source-pack-screen[hidden],.ga-vfx-screen-shell[hidden],.ga-vfx-transport[hidden],.ga-vfx-control-deck[hidden]{display:none!important}
+.ga-vfx-source-pack-transport{justify-content:flex-start;flex-wrap:wrap;min-height:66px}
+.ga-vfx-source-download{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 17px;border:1px solid rgba(113,221,255,.64);border-radius:8px;color:#eafaff;background:linear-gradient(115deg,rgba(31,139,190,.3),rgba(105,88,202,.27));font:950 9px/1 inherit;letter-spacing:.1em;text-decoration:none;box-shadow:0 0 20px rgba(81,194,255,.12);transition:.2s}
+.ga-vfx-source-download:hover{border-color:#b7f2ff;color:#fff;box-shadow:0 0 26px rgba(81,194,255,.25);transform:translateY(-1px)}
+.ga-vfx-source-page-link a{color:#91dfff;font-size:10px;font-weight:900;letter-spacing:.09em;text-decoration:none}
+.ga-vfx-source-page-link a:hover{color:#fff;text-decoration:underline}
