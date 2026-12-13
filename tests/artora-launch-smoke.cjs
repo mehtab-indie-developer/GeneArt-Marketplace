@@ -19,7 +19,11 @@ const BASE = 'http://127.0.0.1:8787';
       if (message.type() === 'error') errors.push(message.text());
     });
     page.on('requestfailed', request => {
-      failedRequests.push(request.url() + ' :: ' + (request.failure()?.errorText || 'failed'));
+      const reason=request.failure()?.errorText||'failed';
+      // Browser cancels old stylesheet/script/logo requests during normal document navigation.
+      // These are not broken assets; retain genuine network errors for the final assertion.
+      if(reason==='net::ERR_ABORTED')return;
+      failedRequests.push(request.url() + ' :: ' + reason);
     });
 
     const home = await page.goto(BASE + '/', { waitUntil: 'domcontentloaded', timeout: 30000 });
