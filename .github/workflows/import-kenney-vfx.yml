@@ -1,0 +1,101 @@
+name: Import Kenney CC0 VFX source packs
+
+on:
+  push:
+    paths:
+      - 'GeneArt-Features-Button-Update/app.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-source-packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout GeneArt
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Download and verify official Kenney ZIPs
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="GeneArt-Features-Button-Update/assets/vfx"
+          mkdir -p "$ROOT/kenney-particle-pack" "$ROOT/kenney-smoke-particles"
+
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://kenney.nl/media/pages/assets/particle-pack/f8fe0f8cb8-1677578741/kenney_particle-pack.zip" \
+            -o "$ROOT/kenney-particle-pack/kenney_particle-pack.zip"
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://kenney.nl/media/pages/assets/smoke-particles/23249a0d35-1677695171/kenney_smoke-particles.zip" \
+            -o "$ROOT/kenney-smoke-particles/kenney_smoke-particles.zip"
+
+          for archive in "$ROOT"/kenney-*/kenney_*.zip; do
+            size="$(stat -c%s "$archive")"
+            echo "$archive = $size bytes"
+            if [ "$size" -gt 26214400 ]; then
+              echo "::error::Archive exceeds 25 MB upload rule: $archive ($size bytes)"
+              exit 1
+            fi
+            python3 -m zipfile -t "$archive"
+          done
+
+      - name: Extract previews and license records
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          root = Path("GeneArt-Features-Button-Update/assets/vfx")
+          packs = [
+              ("kenney-particle-pack", "kenney_particle-pack.zip", "https://kenney.nl/assets/particle-pack",
+               "Kenney Particle Pack", "80 transparent 512x512 particle PNG textures"),
+              ("kenney-smoke-particles", "kenney_smoke-particles.zip", "https://kenney.nl/assets/smoke-particles",
+               "Kenney Smoke Particles", "smoke, puff, flash and explosion PNG textures"),
+          ]
+          for folder, archive_name, source, title, contents in packs:
+              out = root / folder
+              archive = out / archive_name
+              with ZipFile(archive) as z:
+                  names = [n for n in z.namelist() if not n.endswith("/")]
+                  images = [n for n in names if n.lower().endswith((".png", ".webp", ".jpg", ".jpeg"))]
+                  if not images:
+                      raise SystemExit(f"No image preview found in {archive}")
+                  preview = next((n for n in images if "preview" in Path(n).name.lower() or "cover" in Path(n).name.lower()), images[0])
+                  (out / "preview.png").write_bytes(z.read(preview))
+                  licenses = [n for n in names if "license" in Path(n).name.lower() and not n.lower().endswith((".png", ".webp", ".jpg", ".jpeg"))]
+                  if licenses:
+                      (out / "LICENSE.txt").write_bytes(z.read(licenses[0]))
+                  else:
+                      (out / "LICENSE.txt").write_text(
+                          f"{title} by Kenney Vleugels (Kenney.nl)\n"
+                          f"License: Creative Commons Zero 1.0 (CC0 1.0)\n"
+                          f"Official source: {source}\n"
+                          "The official Kenney source page labels this pack CC0. Attribution is not required; credit is appreciated.\n"
+                          "License text: https://creativecommons.org/publicdomain/zero/1.0/\n",
+                          encoding="utf-8")
+                  meta = {
+                      "name": title, "creator": "Kenney Vleugels (Kenney.nl)",
+                      "source": source, "license": "CC0-1.0",
+                      "archive": archive_name, "archive_bytes": archive.stat().st_size,
+                      "image_files_in_archive": len(images), "preview_from_archive": preview,
+                      "contents": contents
+                  }
+                  (out / "source-info.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+                  print(f"{title}: {archive.stat().st_size} bytes; {len(images)} images; preview={preview}")
+          PY
+
+      - name: Commit source archives and previews
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/assets/vfx/kenney-particle-pack GeneArt-Features-Button-Update/assets/vfx/kenney-smoke-particles
+          git commit -m "Add official Kenney CC0 VFX source packs" || { echo "No source pack changes to commit"; exit 0; }
+          git push origin HEAD:main
