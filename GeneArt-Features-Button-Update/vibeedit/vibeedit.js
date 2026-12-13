@@ -220,8 +220,10 @@ async function importFiles(files){
   else if(asset.type==='video'&&asset.duration>=1500)toast('Long video detected. VibeEdit supports long timelines; use a desktop for heavier exports.');
  }
  sortMediaItems();
- $('#mediaInput').value='';$('#startMediaInput').value='';
- $('#startScreen').hidden=true;$('#editorApp').hidden=false;
+ const mediaInput=$('#mediaInput'),startMediaInput=$('#startMediaInput'),startScreen=$('#startScreen');
+ if(mediaInput)mediaInput.value='';if(startMediaInput)startMediaInput.value='';
+ if(startScreen)startScreen.hidden=true;
+ if($('#editorApp'))$('#editorApp').hidden=false;
  updateTimeline();drawFrame(state.playhead);renderInspector();scheduleSave();
  showStatus('MEDIA IMPORTED · LOCAL PROJECT');
  const newImages=chosen.filter(file=>file.type.startsWith('image/')).length;
@@ -1323,7 +1325,7 @@ async function createProjectFromRecord(rec){
  for(const id of rec.assetIds||[]){const item=await dbGet('assets',id);if(!item)continue;const a={id:item.id,name:item.name,type:item.type,size:item.size,duration:item.duration||0,blob:item.blob,url:URL.createObjectURL(item.blob)};makeElement(a);state.assets.push(a);const row=document.createElement('div');row.className='media-item';row.dataset.order=String(state.assets.length-1);row.dataset.assetId=a.id;row.dataset.mediaType=a.type;row.innerHTML='<div class="media-thumb">'+(a.type==='video'?'▶':a.type==='audio'?'♫':'▧')+'</div><div class="media-meta"><strong>'+txt(a.name)+'</strong><small>'+a.type.toUpperCase()+' · '+formatBytes(a.size)+'</small></div><div class="media-buttons"><button data-media-add="'+a.id+'" type="button">＋ Timeline</button><button data-media-bg="'+a.id+'" type="button">Background</button></div>';$('#mediaList').appendChild(row);}
  $('#mediaCount').textContent=String(state.assets.length).padStart(2,'0');if(!state.assets.length)$('#mediaList').innerHTML='<div class="empty-media"><span>▧</span><strong>No media found</strong><small>Import the original media again if it is missing.</small></div>';
  $('#projectName').value=state.projectName;$('#aspectRatio').value=state.ratio;$('#frameRate').value=String(state.fps);updateBackgroundUI();refreshBackgroundOptions();setCanvasSize();updateTimeline();renderInspector();drawFrame(0);
- state.restoring=false;setToolTab('media');resetHistory();$('#startScreen').hidden=true;$('#editorApp').hidden=false;showStatus('PROJECT OPENED · LOCAL FILES');
+ state.restoring=false;setToolTab('media');resetHistory();const startScreen=$('#startScreen');if(startScreen)startScreen.hidden=true;$('#editorApp').hidden=false;showStatus('PROJECT OPENED · LOCAL FILES');
  requestAnimationFrame(()=>{setCanvasSize(Number($('#previewQuality')?.value)||540);updateTimeline();drawFrame(state.playhead||0);});
 }
 function templateSceneSVG(key,index,accent){
@@ -1412,7 +1414,7 @@ async function applyTemplate(key,config={}){
   const outro=clipDefaultText('THE STORY CONTINUES','MADE WITH VIBEEDIT');outro.start=starts[2]+.25;outro.duration=clipLength-overlap*.25;outro.fontSize=settings.ratio==='portrait'?49:66;outro.textY=50;outro.animation='zoom';outro.animationDuration=.8;outro.textEffect='shadow';outro.textColor='#ffffff';
   state.clips.push(title,chapter,outro);state.selectedId=title.id;state.playhead=0;
   setCanvasSize(Number($('#previewQuality').value)||540);updateBackgroundUI();updateTimeline();renderInspector();drawFrame(0);
-  $('#startScreen').hidden=true;$('#editorApp').hidden=false;$('#templateModal').hidden=true;$('#templateSetup').hidden=true;
+  const startScreen=$('#startScreen');if(startScreen)startScreen.hidden=true;$('#editorApp').hidden=false;$('#templateModal').hidden=true;$('#templateSetup').hidden=true;
   $('#previewMessage').textContent='EDITABLE TEMPLATE · 3 VISUAL SCENES · TITLES · TRANSITIONS';
   showStatus('TEMPLATE LOADED · '+p.name.toUpperCase());setToolTab('media');resetHistory();scheduleSave();
   requestAnimationFrame(()=>{setCanvasSize(Number($('#previewQuality')?.value)||540);updateTimeline();drawFrame(0);});
