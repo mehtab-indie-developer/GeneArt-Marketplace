@@ -126,6 +126,90 @@ function buildOrbitHudComponents() {
 }
 const orbitHudComponents = buildOrbitHudComponents();
 
+function geneArtUiXml(value){return String(value??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function geneArtUiSvg(width,height,palette,body,background){
+ const [bg,a,b,c]=palette;
+ const back=background===false?'':'<rect width="100%" height="100%" fill="url(#ga-ui-bg)"/>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><defs><linearGradient id="ga-ui-bg" x2="1" y2="1"><stop stop-color="'+bg+'"/><stop offset="1" stop-color="#070b15"/></linearGradient><linearGradient id="ga-ui-panel" x2="0" y2="1"><stop stop-color="#1b2a40"/><stop offset="1" stop-color="#0a1422"/></linearGradient><filter id="ga-ui-glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+back+body+'</svg>';
+}
+function geneArtUiText(x,y,label,size,color,weight){
+ return '<text x="'+x+'" y="'+y+'" fill="'+(color||'#edf6ff')+'" font-family="Arial,sans-serif" font-size="'+(size||15)+'" font-weight="'+(weight||700)+'" letter-spacing=".7">'+geneArtUiXml(label)+'</text>';
+}
+function geneArtUiPanel(x,y,w,h,color,r){
+ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||16)+'" fill="url(#ga-ui-panel)" stroke="'+(color||'#5e829c')+'" stroke-opacity=".78" stroke-width="2"/><path d="M'+(x+16)+' '+(y+2)+'H'+(x+w-16)+'" stroke="#fff" stroke-opacity=".12"/>';
+}
+function geneArtUiBar(x,y,w,h,ratio,color){
+ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+h/2+'" fill="#07111d" stroke="#31445b"/><rect x="'+x+'" y="'+y+'" width="'+Math.round(w*ratio)+'" height="'+h+'" rx="'+h/2+'" fill="'+color+'"/>';
+}
+function geneArtUiThemeArt(pack,x,y){
+ const a=pack.palette[1],b=pack.palette[2],c=pack.palette[3],theme=pack.theme;
+ if(theme==='loot')return [0,1,2,3].map((n)=>{const px=x+n%2*180,py=y+Math.floor(n/2)*150,co=[a,b,c,'#d9a6ff'][n];return '<rect x="'+px+'" y="'+py+'" width="156" height="132" rx="13" fill="#091423" stroke="'+co+'"/><path d="M'+(px+78)+' '+(py+20)+'l37 45 -37 45 -37 -45z" fill="'+co+'" fill-opacity=".28" stroke="'+co+'" stroke-width="3"/>'+geneArtUiText(px+18,py+118,['EPIC','RARE','MYTHIC','UNCOMMON'][n],10,'#fff',800);}).join('')+'<rect x="'+(x+385)+'" y="'+(y+15)+'" width="205" height="260" rx="14" fill="#0a1525" stroke="'+a+'"/>'+geneArtUiText(x+408,y+58,'VOID SPEAR',19,'#fff',900)+geneArtUiText(x+408,y+92,'LEGENDARY / LV 42',10,c,800)+geneArtUiBar(x+408,y+130,160,12,.87,a)+geneArtUiText(x+408,y+185,'DAMAGE +184',12,'#dceaff',700);
+ if(theme==='shooter')return '<circle cx="'+(x+155)+'" cy="'+(y+145)+'" r="125" fill="#07121f" stroke="'+a+'" stroke-width="3"/><circle cx="'+(x+155)+'" cy="'+(y+145)+'" r="85" fill="none" stroke="'+b+'" stroke-dasharray="6 10"/><circle cx="'+(x+155)+'" cy="'+(y+145)+'" r="42" fill="none" stroke="'+c+'" stroke-width="2"/><path d="M'+(x+155)+' '+(y+2)+'v100m0 86v100m-143-143h100m86 0h100" stroke="'+a+'" stroke-width="4"/>'+geneArtUiText(x+340,y+70,'24 / 180',32,'#fff',900)+geneArtUiText(x+340,y+105,'RIFLE AMMO',11,b,800)+geneArtUiBar(x+340,y+140,200,12,.72,a)+geneArtUiText(x+340,y+215,'ARMOR 86%',14,'#fff',800);
+ if(theme==='fantasy')return '<circle cx="'+(x+145)+'" cy="'+(y+145)+'" r="124" fill="#261d1b" stroke="'+c+'" stroke-width="4"/><circle cx="'+(x+145)+'" cy="'+(y+145)+'" r="96" fill="none" stroke="'+a+'" stroke-dasharray="4 8"/><path d="M'+(x+145)+' '+(y+42)+'l49 78 -49 109 -49 -109z" fill="'+b+'" fill-opacity=".3" stroke="'+c+'" stroke-width="3"/>'+geneArtUiPanel(x+330,y+20,280,250,c)+geneArtUiText(x+355,y+65,'THE ASHEN CROWN',16,'#fff0d1',900)+geneArtUiText(x+355,y+115,'Find the lost relic',13,'#f5e4c9',700)+geneArtUiText(x+355,y+145,'beneath the old chapel.',13,'#f5e4c9',700)+geneArtUiBar(x+355,y+195,220,11,.7,a);
+ if(theme==='touch')return '<circle cx="'+(x+145)+'" cy="'+(y+145)+'" r="120" fill="#0b1826" stroke="'+a+'" stroke-width="3"/><circle cx="'+(x+145)+'" cy="'+(y+145)+'" r="78" fill="#10273b" stroke="'+b+'" stroke-width="2"/><circle cx="'+(x+145)+'" cy="'+(y+145)+'" r="38" fill="'+a+'" fill-opacity=".24" stroke="'+c+'" stroke-width="3"/>'+['A','B','X','Y'].map((v,i)=>'<circle cx="'+(x+385+i%2*105)+'" cy="'+(y+62+Math.floor(i/2)*110)+'" r="39" fill="#10243a" stroke="'+[a,b,c,a][i]+'" stroke-width="3"/>'+geneArtUiText(x+377+i%2*105,y+70+Math.floor(i/2)*110,v,21,'#fff',900)).join('');
+ if(theme==='farm')return [0,1,2].map((n)=>{const px=x+n*190,co=[a,b,c][n];return '<rect x="'+px+'" y="'+(y+28)+'" width="168" height="205" rx="15" fill="#10251f" stroke="'+co+'" stroke-width="2"/><path d="M'+(px+84)+' '+(y+185)+'q-5-72 -42-101q56 2 56 66q22-50 50-43q-12 62-64 82" fill="'+co+'" fill-opacity=".84"/><path d="M'+(px+84)+' '+(y+185)+'v-74" stroke="#d5efc6" stroke-width="4"/>'+geneArtUiText(px+18,y+219,['SUNBERRY','MOON MELON','STAR BLOOM'][n],10,'#f2f6df',800);}).join('');
+ if(theme==='dashboard')return geneArtUiPanel(x,y+4,650,240,a)+Array.from({length:8},(_,i)=>'<rect x="'+(x+40+i*72)+'" y="'+(y+198-(i*17%108))+'" width="34" height="'+(i*17%108+25)+'" rx="5" fill="'+(i%2?a:b)+'" fill-opacity=".8"/>').join('')+'<path d="M'+(x+25)+' '+(y+200)+'L'+Array.from({length:8},(_,i)=>(x+57+i*72)+' '+(y+158-Math.sin(i*1.1)*60)).join('L')+'" fill="none" stroke="'+c+'" stroke-width="4"/>'+geneArtUiText(x+24,y+42,'PERFORMANCE ANALYTICS',12,'#fff',900);
+ if(theme==='stream')return geneArtUiPanel(x,y+5,435,230,a)+geneArtUiText(x+24,y+42,'LIVE CAMERA FRAME',11,'#b8d7f3',900)+'<rect x="'+(x+28)+'" y="'+(y+60)+'" width="378" height="155" rx="10" fill="#090f1b" stroke="'+c+'" stroke-width="3"/>'+geneArtUiPanel(x+465,y+5,250,230,c)+geneArtUiText(x+490,y+42,'LIVE CHAT',11,'#b8d7f3',900)+['NOVA: hello!','WELCOME BACK','GG / LETS GO'].map((v,i)=>geneArtUiText(x+490,y+100+i*40,v,11,i===1?c:'#eef6ff',700)).join('');
+ if(theme==='health')return '<circle cx="'+(x+140)+'" cy="'+(y+140)+'" r="116" fill="none" stroke="#1a3547" stroke-width="23"/><circle cx="'+(x+140)+'" cy="'+(y+140)+'" r="116" fill="none" stroke="'+a+'" stroke-width="23" stroke-dasharray="500 730" transform="rotate(-90 '+(x+140)+' '+(y+140)+')"/>'+geneArtUiText(x+106,y+155,'82',38,'#fff',900)+'<path d="M'+(x+310)+' '+(y+148)+'h53l24-45 31 90 28-58 20 13h145" fill="none" stroke="'+c+'" stroke-width="5"/>'+geneArtUiText(x+310,y+64,'HEART RATE / LIVE',11,'#b8d7f3',900);
+ return '<circle cx="'+(x+340)+'" cy="'+(y+140)+'" r="130" fill="#081827" stroke="'+a+'" stroke-width="3"/><circle cx="'+(x+340)+'" cy="'+(y+140)+'" r="82" fill="none" stroke="'+b+'" stroke-dasharray="4 10"/><path d="M'+(x+25)+' '+(y+140)+'H'+(x+650)+'" stroke="'+c+'" stroke-dasharray="6 12"/>'+Array.from({length:16},(_,i)=>'<circle cx="'+(x+75+i*35)+'" cy="'+(y+45+(i*43%185))+'" r="'+(i%4===0?6:3)+'" fill="'+(i%2?a:b)+'"/>').join('')+geneArtUiText(x+610,y+78,'FLEET 07',13,'#fff',900);
+}
+function geneArtUiPreviewSvg(pack,slide){
+ const [bg,a,b,c]=pack.palette;
+ const header='<rect x="42" y="34" width="1316" height="72" rx="14" fill="#0b1422" stroke="'+a+'" stroke-opacity=".6"/>'+geneArtUiText(75,78,'GENEART / FREE UI COLLECTION',14,'#a9bfd5',900)+geneArtUiText(1080,78,'SVG / PNG / JPG',13,c,900);
+ const heading=geneArtUiText(58,170,pack.name.toUpperCase(),27,'#f4f8ff',900)+geneArtUiText(60,204,pack.subtitle.toUpperCase(),11,b,800);
+ let body='';
+ if(slide===0){
+  body=geneArtUiPanel(48,232,900,522,a,22)+geneArtUiText(80,280,pack.heroTitle.toUpperCase(),13,'#dbeaff',900)+geneArtUiThemeArt(pack,90,310)+geneArtUiPanel(980,232,370,235,b,18)+geneArtUiText(1010,273,'SYSTEM STATUS',12,'#a9bfd5',900)+['PLAYER / LEVEL 42','MISSION / ACTIVE','SYNC / ONLINE','PROFILE / VERIFIED'].map((v,i)=>geneArtUiText(1010,325+i*36,v,11,i===1?c:'#e7f1ff',800)).join('')+geneArtUiPanel(980,492,370,262,c,18)+geneArtUiText(1010,535,'QUICK CONTROLS',12,'#a9bfd5',900)+['ACTION / CONFIRM','NAVIGATION / MAP','INVENTORY / OPEN','SETTINGS / SYSTEM'].map((v,i)=>'<rect x="1010" y="'+(562+i*39)+'" width="305" height="28" rx="6" fill="#102038" stroke="'+a+'" stroke-opacity=".55"/>'+geneArtUiText(1025,581+i*39,v,10,'#e5efff',800)).join('');
+ }else if(slide===1){
+  body=geneArtUiText(60,264,'COMPONENT PREVIEW / INCLUDED IN THIS PACK',12,b,900)+pack.modules.map((m,i)=>{const x=48+(i%3)*444,y=290+Math.floor(i/3)*220;return geneArtUiPanel(x,y,420,192,[a,b,c][i%3],15)+geneArtUiText(x+22,y+39,String(i+1).padStart(2,'0')+' / '+m.toUpperCase(),11,'#f0f6ff',900)+'<rect x="'+(x+24)+'" y="'+(y+58)+'" width="370" height="96" rx="10" fill="#081321" stroke="#2e435b"/>'+Array.from({length:4},(_,j)=>'<rect x="'+(x+42+j*86)+'" y="'+(y+77+(j%2)*12)+'" width="66" height="56" rx="8" fill="'+[a,b,c][j%3]+'" fill-opacity=".28" stroke="'+[a,b,c][j%3]+'"/>').join('')+geneArtUiText(x+24,y+180,'EDITABLE VECTOR COMPONENT',9,'#8ea8c5',800);}).join('');
+ }else{
+  body=geneArtUiText(60,264,'RESPONSIVE / DESKTOP + MOBILE PREVIEW',12,b,900)+geneArtUiPanel(82,292,500,474,a,26)+'<rect x="105" y="315" width="454" height="428" rx="18" fill="#07111e" stroke="'+b+'"/>'+geneArtUiText(136,362,pack.heroTitle.toUpperCase(),12,'#fff',900)+geneArtUiThemeArt(pack,125,390)+geneArtUiPanel(660,292,286,474,c,24)+'<rect x="680" y="315" width="246" height="428" rx="18" fill="#07111e" stroke="'+a+'"/>'+geneArtUiText(706,362,'QUICK PANEL',12,'#fff',900)+['STATUS','INVENTORY','QUESTS','MAP','SETTINGS'].map((v,i)=>'<rect x="706" y="'+(395+i*62)+'" width="195" height="43" rx="8" fill="#14243a" stroke="'+[a,b,c][i%3]+'"/>'+geneArtUiText(721,422+i*62,v,9,'#e9f3ff',900)).join('')+geneArtUiPanel(980,292,320,474,b,20)+geneArtUiText(1010,342,'TOUCH INPUT',12,'#fff',900)+'<circle cx="1140" cy="500" r="86" fill="#10243a" stroke="'+a+'" stroke-width="3"/><circle cx="1140" cy="500" r="36" fill="'+a+'" fill-opacity=".2" stroke="'+c+'" stroke-width="3"/>'+['A','B','X','Y'].map((v,i)=>'<circle cx="'+(1060+i%2*160)+'" cy="'+(650+Math.floor(i/2)*58)+'" r="22" fill="#11243b" stroke="'+[a,b,c][i%3]+'"/>'+geneArtUiText(1054+i%2*160,655+Math.floor(i/2)*58,v,13,'#fff',900)).join('');
+ }
+ const footer='<path d="M48 820H1350" stroke="'+a+'" stroke-opacity=".5"/>'+geneArtUiText(58,855,'ORIGINAL GENEART UI ASSET / FREE DOWNLOAD',10,'#a7bfd5',900)+geneArtUiText(1150,855,'PREVIEW 0'+(slide+1)+' / 03',10,c,900);
+ const grid='<defs><pattern id="ga-preview-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8ba5c5" stroke-opacity=".09"/></pattern></defs><rect width="1400" height="900" fill="url(#ga-preview-grid)"/>';
+ return geneArtUiSvg(1400,900,pack.palette,grid+header+heading+body+footer,true);
+}
+function geneArtUiPreviewDataUrl(pack,slide){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(geneArtUiPreviewSvg(pack,slide));}
+function buildGeneArtUiComponents(pack){
+ return pack.modules.map((module,index)=>{
+  const [bg,a,b,c]=pack.palette,w=1000,h=660;
+  const title=geneArtUiText(65,86,pack.name.toUpperCase(),13,'#9eb4cb',800)+geneArtUiText(790,86,'GENEART / UI',10,c,800)+geneArtUiText(65,148,module.toUpperCase(),18,'#eef6ff',900);
+  let visual='';
+  if(index===0)visual=Array.from({length:6},(_,i)=>{const x=65+i%3*295,y=192+Math.floor(i/3)*190;return '<rect x="'+x+'" y="'+y+'" width="265" height="155" rx="13" fill="#0a1423" stroke="'+[a,b,c][i%3]+'" stroke-width="2"/><circle cx="'+(x+132)+'" cy="'+(y+58)+'" r="33" fill="'+[a,b,c][i%3]+'" fill-opacity=".2" stroke="'+[a,b,c][i%3]+'"/>'+geneArtUiText(x+22,y+130,['PRIMARY','SECONDARY','UTILITY','SPECIAL','PROFILE','SYSTEM'][i],10,'#dbeaff',800);}).join('');
+  else if(index===1)visual=Array.from({length:12},(_,i)=>{const x=65+i%4*222,y=193+Math.floor(i/4)*130;return '<rect x="'+x+'" y="'+y+'" width="190" height="108" rx="12" fill="#0a1423" stroke="'+[a,b,c][i%3]+'"/><path d="M'+(x+95)+' '+(y+18)+'l30 35 -30 35 -30 -35z" fill="'+[a,b,c][i%3]+'" fill-opacity=".7"/>'+geneArtUiText(x+22,y+97,'SLOT '+String(i+1).padStart(2,'0'),9,'#dbeaff',700);}).join('');
+  else if(index===2)visual=['HEALTH','SHIELD','ENERGY','EXPERIENCE'].map((v,i)=>geneArtUiText(75,240+i*92,v,13,'#b7c9dc',800)+geneArtUiBar(230,218+i*92,660,24,[.9,.72,.83,.55][i],[a,b,c,a][i])).join('');
+  else if(index===3)visual=['PRIMARY ACTION','SECONDARY','TERTIARY','DISABLED'].map((v,i)=>'<rect x="70" y="'+(200+i*94)+'" width="860" height="64" rx="13" fill="'+(i===0?a:'#13243a')+'" fill-opacity="'+(i===0?'.28':'1')+'" stroke="'+[a,b,c,'#52647a'][i]+'" stroke-width="2"/>'+geneArtUiText(104,240+i*94,v,13,'#edf6ff',800)).join('');
+  else if(index===4)visual=geneArtUiThemeArt(pack,1,210);
+  else visual=['NEW OBJECTIVE','SYSTEM READY','ITEM ACQUIRED'].map((v,i)=>geneArtUiPanel(70,205+i*132,860,106,[a,b,c][i],13)+geneArtUiText(105,265+i*132,v,15,'#fff',900)+geneArtUiText(105,292+i*132,'Notification details and supporting information',11,'#9bb3c9',700)).join('');
+  const body='<rect x="25" y="25" width="950" height="610" rx="24" fill="none" stroke="'+a+'" stroke-opacity=".55" stroke-width="2"/>'+geneArtUiPanel(45,45,910,570,a,20)+title+visual;
+  return {name:String(index+1).padStart(2,'0')+'-'+module.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),width:w,height:h,svg:geneArtUiSvg(w,h,pack.palette,body,false)};
+ });
+}
+const geneArtUiPackDefinitions=[
+ {id:'neon-rpg-inventory',name:'Neon RPG Inventory & Loot UI',subtitle:'A neon item system for action RPGs',theme:'loot',palette:['#13122c','#32e6cf','#9c76ff','#ffc76b'],heroTitle:'Vault / item collection',modules:['Inventory grid','Rarity loot cards','Equipment profile','Item stat sheet','Shop & currency','Crafting panel'],tags:['RPG','inventory','loot','rarity','neon','game UI']},
+ {id:'tactical-fps-hud',name:'Tactical FPS HUD & Combat UI',subtitle:'Precision combat overlays and tactical readouts',theme:'shooter',palette:['#101b25','#55d6bf','#edb75e','#9bb8ce'],heroTitle:'Combat / tactical display',modules:['Combat HUD frame','Ammo & weapon panel','Health armor bars','Target reticle set','Squad status panel','Hit & warning alerts'],tags:['FPS','tactical','HUD','crosshair','combat','shooter']},
+ {id:'fantasy-quest-journal',name:'Fantasy Quest Journal & Dialogue UI',subtitle:'A storybook interface for fantasy adventures',theme:'fantasy',palette:['#241b1a','#d5ae6c','#b5a0d8','#f3dca6'],heroTitle:'Quest log / royal archives',modules:['Quest journal','Dialogue window','Fantasy map panel','Character portrait card','Reward & item card','Lore notification'],tags:['fantasy','quest','dialogue','journal','RPG','story']},
+ {id:'mobile-game-controls',name:'Mobile Game Controls & HUD UI',subtitle:'Touch-first controls for mobile games',theme:'touch',palette:['#0c2030','#42d3e8','#7d92ff','#a4f3d2'],heroTitle:'Touch layout / player controls',modules:['Virtual joystick','Action button set','Mobile HUD frame','Touch settings panel','Quick inventory wheel','Gesture hint cards'],tags:['mobile','touch controls','joystick','buttons','HUD','responsive']},
+ {id:'cozy-farm-sim-ui',name:'Cozy Farm Sim & Life Game UI',subtitle:'Warm, friendly panels for cozy simulation games',theme:'farm',palette:['#183329','#9fd18c','#e7c77d','#f3a77c'],heroTitle:'Farm day / seasonal dashboard',modules:['Crop status cards','Seed inventory','Harvest progress','Animal care panel','Daily task board','Market stall menu'],tags:['cozy','farm','simulation','farming','life sim','game UI']},
+ {id:'cyber-analytics-dashboard',name:'Cyber Analytics Dashboard UI',subtitle:'A polished control room for data-heavy apps',theme:'dashboard',palette:['#11152f','#53c6ff','#8f79ff','#65e4c2'],heroTitle:'Command analytics / live metrics',modules:['KPI overview cards','Performance chart','Activity timeline','Network monitor','Data table panel','Alert & filter controls'],tags:['dashboard','analytics','data UI','charts','cyber','admin']},
+ {id:'streamer-overlay-kit',name:'Streamer Overlay & Alerts UI',subtitle:'A clean streaming layout for creators',theme:'stream',palette:['#17152c','#4fe0e0','#a77bff','#ffb66f'],heroTitle:'Broadcast studio / live stream',modules:['Camera frame overlay','Live chat panel','Follower alert card','Stream status bar','Recent events list','Starting soon screen'],tags:['streamer','overlay','streaming','alerts','creator','OBS']},
+ {id:'fitness-health-hud',name:'Fitness & Health Tracking UI',subtitle:'Readable activity, wellness and performance screens',theme:'health',palette:['#102932','#4ee0bc','#69b8ff','#f18eaa'],heroTitle:'Activity / daily performance',modules:['Activity rings','Heart rate panel','Workout summary','Goal progress cards','Sleep stats panel','Training notification'],tags:['fitness','health','tracking','sports','activity','mobile app']},
+ {id:'space-strategy-command-ui',name:'Space Strategy Command UI',subtitle:'A strategic interface for fleets and star systems',theme:'space',palette:['#10172e','#71c8ff','#b69aff','#f1c56e'],heroTitle:'Fleet command / star chart',modules:['Star map panel','Fleet roster','Planet profile card','Mission objectives','Resource counters','Transmission window'],tags:['space','strategy','sci-fi','fleet','star map','command UI']}
+];
+const geneArtUiAssets=geneArtUiPackDefinitions.map(pack=>({
+ id:pack.id,name:pack.name,category:'UI',type:'ui',price:'Free',
+ image:geneArtUiPreviewDataUrl(pack,0),
+ previewImages:[geneArtUiPreviewDataUrl(pack,1),geneArtUiPreviewDataUrl(pack,2)],
+ description:pack.subtitle+'. This original GeneArt vector collection includes '+pack.modules.length+' editable interface components. Download the complete pack as SVG, PNG or JPG. PNG keeps transparency; JPG uses a dark background.',
+ format:pack.modules.length+' editable components / SVG / PNG / JPG / 3 preview slides',
+ fileSize:'ZIP package generated locally on download',
+ compatibility:'Figma · Adobe Illustrator · Inkscape · Affinity Designer · Unity · Unreal Engine',
+ platforms:[{name:'Figma',icon:'F'},{name:'Illustrator',icon:'Ai'},{name:'Inkscape',icon:'I'},{name:'Unity',icon:'◈'},{name:'Unreal Engine',icon:'U'}],
+ license:'Free to use in your own projects. Do not resell or redistribute this pack as a standalone asset.',
+ creatorName:'ZGene Network Studio',tags:pack.tags,featured:true,date:'2026-12-13',downloads:[],
+ uiComponents:buildGeneArtUiComponents(pack)
+}));
+
 // Demo entries show how a finished listing will look. Add real URLs before publishing.
 const ASSETS = [
   ,
@@ -179,6 +263,7 @@ const ASSETS = [
     tags: ['UI', 'HUD', 'game interface', 'sci-fi', 'inventory', 'buttons', 'mobile UI', 'SVG', 'PNG', 'JPG'],
     featured: true, date: '2026-12-13', downloads: [], uiComponents: orbitHudComponents
   },
+  ...geneArtUiAssets,
 
   {
     id: "art-gothic-space-garden",
@@ -3761,6 +3846,7 @@ function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const isAudioAsset = asset.category === 'Audio';
   const isArtAsset = asset.category === 'Art';
+  const isUiAsset = asset.category === 'UI' && Array.isArray(asset.uiComponents);
   const isArtPainting = isArtAsset && asset.artViewerMode === 'slideshow';
   if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
   const showsCreatorOrigin = asset.category === '3D Models' || isAudioAsset;
@@ -3770,10 +3856,10 @@ function assetCard(asset) {
     : asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
       ? modelCardPreviewMarkup(asset)
       : '<img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" onerror="this.style.opacity=.18;this.alt=\'Preview unavailable\'">';
-  return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + '">' +
+  return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + (isUiAsset ? ' asset-card-ui' : '') + '">' +
     '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
-      '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + '">' +
-        previewContent + textureBadgeMarkup(asset) +
+      '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + (isUiAsset ? ' asset-preview-ui' : '') + '">' +
+        previewContent + (isUiAsset ? '<span class="ga-ui-card-stamp">FREE UI PACK</span><span class="ga-ui-card-formats">SVG · PNG · JPG</span>' : '') + textureBadgeMarkup(asset) +
         '<span class="asset-kind">' + escapeHTML(asset.category) + '</span>' +
         '<span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span>' +
       '</div>' +
@@ -3789,8 +3875,11 @@ function assetCard(asset) {
 }
 function filteredAssets() {
   let list = ASSETS.filter(asset => {
-    const searchable = `${asset.name} ${asset.category} ${asset.description} ${asset.tags.join(' ')} ${asset.platforms.map(platform => platform.name).join(' ')}`.toLowerCase();
-    const matchesSearch = !state.search || searchable.includes(state.search.toLowerCase());
+    if (!asset) return false;
+    const tagText = Array.isArray(asset.tags) ? asset.tags.join(' ') : '';
+    const platformText = Array.isArray(asset.platforms) ? asset.platforms.map(platform => platform && platform.name || '').join(' ') : '';
+    const searchable = String(asset.name || '') + ' ' + String(asset.category || '') + ' ' + String(asset.description || '') + ' ' + tagText + ' ' + platformText;
+    const matchesSearch = !state.search || searchable.toLowerCase().includes(state.search.toLowerCase());
     const matchesCategory = state.category === 'all' || asset.category === state.category;
     // UI Audio subcategories are intentionally combined in one shared sound-pack detail page.
     const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Art' || state.category === 'VFX';
@@ -4303,20 +4392,22 @@ function platformMarkup(platform) {
   return `<span class="platform-chip"><i>${escapeHTML(platform.icon || '•')}</i><span>${escapeHTML(platform.name)}</span></span>`;
 }
 function downloadMarkup(asset) {
-  if (asset && asset.id === 'orbit-game-kit' && Array.isArray(asset.uiComponents)) {
+  if (asset && Array.isArray(asset.uiComponents) && asset.uiComponents.length) {
+    const count = asset.uiComponents.length;
+    const packId = escapeHTML(asset.id);
     return '<div class="download-options ga-ui-download-grid">' +
-      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-format="svg"><span class="download-option-icon">SVG</span><span><strong>Editable SVG pack</strong><small>15 original vector components</small></span><b>↓</b></button>' +
-      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-format="png"><span class="download-option-icon">PNG</span><span><strong>PNG image pack</strong><small>Transparent background where supported</small></span><b>↓</b></button>' +
-      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-format="jpg"><span class="download-option-icon">JPG</span><span><strong>JPG image pack</strong><small>Dark background for compatibility</small></span><b>↓</b></button>' +
-      '</div><p class="ga-ui-pack-status" data-ga-ui-pack-status aria-live="polite">Choose a format. Your ZIP package is generated on this device.</p>';
+      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="svg"><span class="download-option-icon">SVG</span><span><strong>Editable SVG pack</strong><small>' + count + ' vector components</small></span><b>↓</b></button>' +
+      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="png"><span class="download-option-icon">PNG</span><span><strong>PNG image pack</strong><small>Transparent backgrounds</small></span><b>↓</b></button>' +
+      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="jpg"><span class="download-option-icon">JPG</span><span><strong>JPG image pack</strong><small>Dark background included</small></span><b>↓</b></button>' +
+      '</div><p class="ga-ui-pack-status" data-ga-ui-pack-status aria-live="polite">Choose a format. Your free ZIP package is generated on this device.</p>';
   }
   const validDownloads = (Array.isArray(asset.downloads) ? asset.downloads : [])
     .map(item => ({ ...item, safeUrl: safeDownloadURL(item.url) }))
     .filter(item => item.safeUrl);
   if (!validDownloads.length) {
-    return `<div class="download-unavailable"><div class="download-state-icon">↓</div><div><strong>Download not connected yet</strong><small>This is a demonstration listing. Add the real file URL in the ASSETS section of app.js to activate downloads.</small></div><button class="download-disabled" type="button" disabled>Unavailable</button></div>`;
+    return '<div class="download-unavailable"><div class="download-state-icon">↓</div><div><strong>Download not connected yet</strong><small>This is a demonstration listing. Add the real file URL in the ASSETS section of app.js to activate downloads.</small></div><button class="download-disabled" type="button" disabled>Unavailable</button></div>';
   }
-  return `<div class="download-options">${validDownloads.map(item => `<a class="download-option" href="${escapeHTML(item.safeUrl)}" target="_blank" rel="noopener noreferrer" download><span class="download-option-icon">${escapeHTML(item.icon || '↓')}</span><span><strong>${escapeHTML(item.label || 'Download')}</strong><small>${escapeHTML(item.platform || item.format || 'File')}</small></span><b>↓</b></a>`).join('')}</div>`;
+  return '<div class="download-options">' + validDownloads.map(item => '<a class="download-option" href="' + escapeHTML(item.safeUrl) + '" target="_blank" rel="noopener noreferrer" download><span class="download-option-icon">' + escapeHTML(item.icon || '↓') + '</span><span><strong>' + escapeHTML(item.label || 'Download') + '</strong><small>' + escapeHTML(item.platform || item.format || 'File') + '</small></span><b>↓</b></a>').join('') + '</div>';
 }
 
 
@@ -4395,47 +4486,35 @@ function createOrbitZip(entries) {
   return new Blob([...localParts,...centralParts,end], { type: 'application/zip' });
 }
 async function downloadOrbitUiPack(format, button) {
-  const asset = ASSETS.find(item => item && item.id === 'orbit-game-kit');
-  if (!asset || !Array.isArray(asset.uiComponents)) return;
+  const assetId = button.dataset.gaUiPackAsset || 'orbit-game-kit';
+  const asset = ASSETS.find(item => item && item.id === assetId);
+  if (!asset || !Array.isArray(asset.uiComponents) || !asset.uiComponents.length) return;
   const status = button.closest('.detail-download-panel')?.querySelector('[data-ga-ui-pack-status]');
   const buttons = Array.from(button.closest('.ga-ui-download-grid')?.querySelectorAll('button') || []);
   buttons.forEach(item => { item.disabled = true; });
   if (status) status.textContent = 'Preparing ' + format.toUpperCase() + ' files locally...';
+  const folder = asset.id.replace(/[^a-z0-9-]+/gi,'-');
   try {
     const entries = [];
     for (let index = 0; index < asset.uiComponents.length; index += 1) {
       const component = asset.uiComponents[index];
-      const bytes = format === 'svg'
-        ? new TextEncoder().encode(component.svg)
-        : await rasterizeOrbitComponent(component, format);
-      entries.push({ name: 'Orbit-HUD-UI-Kit/' + component.name + '.' + format, bytes });
+      const bytes = format === 'svg' ? new TextEncoder().encode(component.svg) : await rasterizeOrbitComponent(component, format);
+      entries.push({ name: folder + '/' + component.name + '.' + format, bytes });
       if (status) status.textContent = 'Preparing ' + format.toUpperCase() + ' files... ' + (index + 1) + ' / ' + asset.uiComponents.length;
     }
-    const readme = [
-      'ORBIT HUD - SCI-FI GAME UI KIT',
-      'GeneArt / ZGene Network Studio',
-      '',
-      '15 UI components. SVG is editable vector source. PNG is raster export with transparency where supported. JPG uses a dark background because JPG does not support transparency.',
-      'Open SVG in Figma, Illustrator, Inkscape, Affinity Designer or other SVG-compatible software.',
-      'Contact ZGene Network Studio for redistribution, resale or commercial licensing terms.',
-      'No third-party stock assets are included.'
-    ].join('\n');
-    entries.push({ name: 'Orbit-HUD-UI-Kit/README.txt', bytes: new TextEncoder().encode(readme) });
+    const readme = [asset.name.toUpperCase(),'GeneArt / ZGene Network Studio','',asset.uiComponents.length + ' editable UI components.','SVG contains editable vector artwork. PNG preserves transparent canvas areas. JPG uses a dark background because JPG does not support transparency.','Free for use in your own projects. Do not resell or redistribute this pack as a standalone asset.','No third-party stock assets are included.'].join('\n');
+    entries.push({ name: folder + '/README.txt', bytes: new TextEncoder().encode(readme) });
     const zip = createOrbitZip(entries);
     const url = URL.createObjectURL(zip);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'Orbit-HUD-UI-Kit-' + format.toUpperCase() + '.zip';
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
+    anchor.download = folder + '-' + format.toUpperCase() + '.zip';
+    document.body.appendChild(anchor); anchor.click(); anchor.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     if (status) status.textContent = format.toUpperCase() + ' package downloaded. ' + asset.uiComponents.length + ' components included.';
   } catch (error) {
-    if (status) status.textContent = 'Could not create the ' + format.toUpperCase() + ' pack: ' + (error && error.message ? error.message : 'browser export failed') + '.';
-  } finally {
-    buttons.forEach(item => { item.disabled = false; });
-  }
+    if (status) status.textContent = 'Export failed. ' + (error && error.message ? error.message : 'Please try again in a modern browser') + '.';
+  } finally { buttons.forEach(item => { item.disabled = false; }); }
 }
 document.addEventListener('click', event => {
   const button = event.target.closest && event.target.closest('[data-ga-ui-pack-format]');
@@ -6362,7 +6441,7 @@ function showAsset(id) {
   markup += '<div class="detail-heading"><div class="detail-category-line">' + escapeHTML(asset.category || "Digital asset") + ' <span>·</span> ' + escapeHTML(String(asset.type || "ASSET").toUpperCase()) + '</div>';
   markup += '<h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><div class="detail-price-line"><strong class="free">FREE RESOURCE</strong><span>AVAILABLE TO EVERYONE</span></div>';
   markup += '<p class="detail-description">' + escapeHTML(asset.description || "Explore this GeneArt digital resource and its available details.") + '</p>';
-  markup += '<div class="ga-asset-quick-facts"><span><i>✓</i> Preview available</span><span><i>◇</i> ' + escapeHTML(asset.format || "Digital file") + '</span><span><i>↓</i> ' + (asset.id === 'orbit-game-kit' ? '3 download formats' : (Array.isArray(asset.downloads) && asset.downloads.length ? asset.downloads.length + " download options" : "Details and preview")) + '</span></div>';
+  markup += '<div class="ga-asset-quick-facts"><span><i>✓</i> Preview available</span><span><i>◇</i> ' + escapeHTML(asset.format || "Digital file") + '</span><span><i>↓</i> ' + (Array.isArray(asset.uiComponents) ? '3 download formats' : (Array.isArray(asset.downloads) && asset.downloads.length ? asset.downloads.length + " download options" : "Details and preview")) + '</span></div>';
   markup += '<div class="detail-heading-actions"><button class="button button-dark" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? "♥ Saved to library" : "♡ Save to library") + '</button><button class="ga-asset-share-button" type="button" data-ga-share-asset>SHARE ASSET ↗</button><button class="ga-asset-copy-link" type="button" data-ga-copy-asset-link>COPY LINK</button><button class="ga-asset-copy-details" type="button" data-ga-copy-details>COPY DETAILS</button><span class="detail-live-note"><i></i> PREVIEW AVAILABLE</span></div><div class="detail-download-panel ga-hero-download-panel" id="gaAssetDownloads"><div class="ga-hero-download-heading">DOWNLOAD OPTIONS <span>FILES &amp; FORMATS</span></div>' + downloadMarkup(asset) + '</div></div></div>';
   markup += '<nav class="ga-asset-section-nav" aria-label="Asset details sections"><button type="button" class="is-active" data-ga-detail-jump="gaAssetOverview">Overview</button><button type="button" data-ga-detail-jump="gaAssetSpecs">Specifications</button><button type="button" data-ga-detail-jump="gaAssetCompatibility">Compatibility</button><button type="button" data-ga-detail-jump="gaAssetCreator">Creator &amp; License</button><button type="button" data-ga-detail-jump="gaAssetDownloads">Downloads</button><button type="button" data-ga-detail-jump="gaAssetRelated">Related assets</button></nav>';
   markup += '<div class="detail-section-heading" id="gaAssetSpecs"><span>01 / SPECIFICATIONS</span><i></i></div><div class="detail-spec-grid">';
