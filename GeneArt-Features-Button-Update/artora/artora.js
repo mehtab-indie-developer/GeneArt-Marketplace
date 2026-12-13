@@ -679,7 +679,10 @@ $('#zoomIn').addEventListener('click',()=>{zoom=Math.min(2.5,zoom*1.15);fitCanva
 $('#zoomOut').addEventListener('click',()=>{zoom=Math.max(.35,zoom/1.15);fitCanvas();});
 $('#fitCanvas').addEventListener('click',()=>{zoom=1;fitCanvas();});
 $('#clearSelection').addEventListener('click',()=>{doc.selected=null;renderCanvas();renderProperties();renderLayers();});
-$('#activeColor').addEventListener('input',ev=>activeColor=ev.target.value);
+$('#activeColor').addEventListener('input',ev=>{
+  activeColor=ev.target.value;
+  if(paintWheelColor&&paintWheelColor.value!==activeColor)paintWheelColor.value=activeColor;
+});
 $('#brushSize').addEventListener('input',ev=>{brushSize=Number(ev.target.value);$('#brushSizeValue').textContent=brushSize+' px';});
 $('#toggleInspector').addEventListener('click',()=>document.body.classList.toggle('mobile-inspector-open'));
 document.addEventListener('pointerdown',ev=>{
@@ -3572,7 +3575,8 @@ $('#brushPreset').addEventListener('change',event=>{
   if(brushPreset==='hard')$('#brushHardness').value='100';
   brushHardness=Number($('#brushHardness').value);
   $('#brushHardnessValue').textContent=brushHardness+'%';
-  say(brushPreset==='soft'?'Soft round brush selected.':brushPreset==='marker'?'Marker preset selected.':brushPreset==='pencil'?'Fine pencil preset selected.':'Hard round brush selected.');
+  const brushNames={hard:'Hard Round',soft:'Soft Round',marker:'Marker',pencil:'Pencil',ink:'Fine Ink',airbrush:'Airbrush',charcoal:'Charcoal',chalk:'Chalk',watercolor:'Watercolor',oil:'Oil Paint',pastel:'Pastel',crayon:'Crayon',dry:'Dry Brush',stipple:'Stipple',calligraphy:'Calligraphy',flat:'Flat Brush'};
+  say((brushNames[brushPreset]||'Brush')+' selected.');
 });
 $('#brushOpacity').addEventListener('input',event=>{
   brushOpacity=Number(event.target.value)/100;
@@ -3592,6 +3596,16 @@ function syncRightBrushDock() {
     button.classList.toggle('active',active);
     button.setAttribute('aria-pressed',active?'true':'false');
   });
+  const wheel=$('#paintWheelStage');
+  if(wheel)wheel.querySelectorAll('[data-brush-wheel-value]').forEach(button=>{
+    const active=button.dataset.brushWheelValue===brushPreset;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',active?'true':'false');
+  });
+  const select=$('#brushPreset');
+  const label=select&&select.selectedOptions[0]?select.selectedOptions[0].textContent:'Hard Round';
+  const wheelLabel=$('#paintWheelActiveBrush');
+  if(wheelLabel)wheelLabel.textContent=label;
 }
 $('#brushPresetGrid').addEventListener('click',event=>{
   const button=event.target.closest('[data-brush-preset-value]');
@@ -3619,6 +3633,54 @@ syncToolOptions=function(name){
 };
 
 const appShell=$('.app-shell');
+const paintModeToggle=$('#paintModeToggle');
+const paintBrushWheelOpen=$('#paintBrushWheelOpen');
+const paintBrushWheel=$('#paintBrushWheel');
+const paintWheelColor=$('#paintWheelColor');
+function setPaintMode(enabled,announce=true){
+  const active=!!enabled;
+  appShell.classList.toggle('paint-mode',active);
+  if(paintModeToggle){
+    paintModeToggle.setAttribute('aria-pressed',active?'true':'false');
+    paintModeToggle.classList.toggle('active',active);
+    paintModeToggle.textContent=active?'× Exit Paint':'✦ Paint Mode';
+    paintModeToggle.title=active?'Return to the standard Artora workspace':'Switch the entire Artora workspace to Paint Mode';
+  }
+  if(paintBrushWheelOpen)paintBrushWheelOpen.hidden=!active;
+  if(!active&&paintBrushWheel)paintBrushWheel.hidden=true;
+  if(active){
+    setTool('brush');
+    syncRightBrushDock();
+  }
+  if(announce)say(active?'Paint Mode is ready. Choose a brush and start painting.':'Returned to the standard Artora workspace.');
+  requestAnimationFrame(()=>{fitCanvas();drawAll();});
+}
+if(paintModeToggle)paintModeToggle.addEventListener('click',()=>setPaintMode(!appShell.classList.contains('paint-mode')));
+if(paintBrushWheelOpen)paintBrushWheelOpen.addEventListener('click',()=>{
+  if(paintBrushWheel){paintBrushWheel.hidden=false;syncRightBrushDock();}
+});
+const paintWheelClose=$('#paintBrushWheelClose');
+if(paintWheelClose)paintWheelClose.addEventListener('click',()=>{if(paintBrushWheel)paintBrushWheel.hidden=true;});
+if(paintBrushWheel)paintBrushWheel.addEventListener('click',event=>{
+  if(event.target===paintBrushWheel)paintBrushWheel.hidden=true;
+});
+const paintWheelStage=$('#paintWheelStage');
+if(paintWheelStage)paintWheelStage.addEventListener('click',event=>{
+  const button=event.target.closest('[data-brush-wheel-value]');
+  if(!button)return;
+  setTool('brush');
+  $('#brushPreset').value=button.dataset.brushWheelValue;
+  $('#brushPreset').dispatchEvent(new Event('change',{bubbles:true}));
+  syncRightBrushDock();
+  if(paintBrushWheel)paintBrushWheel.hidden=true;
+});
+if(paintWheelColor)paintWheelColor.addEventListener('input',event=>{
+  $('#activeColor').value=event.target.value;
+  $('#activeColor').dispatchEvent(new Event('input',{bubbles:true}));
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&paintBrushWheel&&!paintBrushWheel.hidden)paintBrushWheel.hidden=true;
+});
 function syncFullscreenButton(){
   const active=!!document.fullscreenElement;
   $('#toggleFullscreen').setAttribute('aria-label',active?'Exit full screen':'Enter full screen');
@@ -3742,31 +3804,69 @@ const paintLayerCache = new WeakMap();
 function paintStrokeSegment(ctx2, stroke, startIndex) {
   const points=Array.isArray(stroke.points)?stroke.points:[];
   if(!points.length)return;
+  const preset=stroke.preset||'hard';
+  const sizeBase=Math.max(.5,Number(stroke.size)||1);
+  const widthScale={pencil:.72,ink:.82,marker:1.12,airbrush:1.45,charcoal:1.18,chalk:1.05,watercolor:1.35,oil:1.32,pastel:1.12,crayon:1.08,dry:1.14,stipple:1.05,calligraphy:1.65,flat:1.5}[preset]||1;
+  const size=sizeBase*widthScale;
+  const opacityScale={marker:.58,airbrush:.23,watercolor:.42,pastel:.68,chalk:.76,charcoal:.78,dry:.83}[preset]||1;
+  const hardness=Math.max(0,Math.min(100,Number(stroke.hardness==null?100:stroke.hardness)));
+  const blurScale={soft:.35,airbrush:.95,watercolor:.72,pastel:.20}[preset]||0;
+  const blur=Math.max(0,((100-hardness)/100*.18+blurScale)*size);
+  const dashStyles={
+    charcoal:[size*.58,size*.16],chalk:[size*.42,size*.25],pastel:[size*.72,size*.2],
+    crayon:[size*.9,size*.14],dry:[size*.5,size*.35]
+  };
   ctx2.save();
   ctx2.globalCompositeOperation=stroke.erase?'destination-out':'source-over';
-  ctx2.globalAlpha=Math.max(0,Math.min(1,Number(stroke.opacity==null?1:stroke.opacity)));
+  ctx2.globalAlpha=Math.max(0,Math.min(1,Number(stroke.opacity==null?1:stroke.opacity)))*opacityScale;
   ctx2.strokeStyle=stroke.color||'#111111';
   ctx2.fillStyle=stroke.color||'#111111';
-  ctx2.lineCap='round';
-  ctx2.lineJoin='round';
-  const size=Math.max(.5,Number(stroke.size)||1);
-  const hardness=Math.max(0,Math.min(100,Number(stroke.hardness==null?100:stroke.hardness)));
-  const blur=Math.max(0,(100-hardness)/100*size*.18);
+  ctx2.lineCap=['marker','calligraphy','flat'].includes(preset)?'butt':'round';
+  ctx2.lineJoin=preset==='calligraphy'?'miter':'round';
   ctx2.filter=blur>0?'blur('+blur+'px)':'none';
+  if(preset==='oil'){
+    ctx2.shadowColor=stroke.color||'#111111';
+    ctx2.shadowBlur=Math.max(1,size*.16);
+  }
+  const dab=(point,index)=>{
+    const pressure=stroke.pressureAware?(.2+.8*(Number(point.pressure)||1)):1;
+    const radius=Math.max(.45,size*pressure/2);
+    if(preset==='airbrush'||preset==='stipple'){
+      const count=preset==='airbrush'?22:9;
+      for(let n=0;n<count;n++){
+        const seed=(index+1)*71.17+(n+3)*19.31;
+        const angle=(Math.sin(seed)*.5+.5)*Math.PI*2;
+        const spread=(Math.cos(seed*1.31)*.5+.5)*(preset==='airbrush'?1.08:.92);
+        const dotRadius=preset==='airbrush'?Math.max(.35,radius*(.025+(.11*spread))):Math.max(.5,radius*(.075+(.13*spread)));
+        ctx2.beginPath();
+        ctx2.arc(point.x+Math.cos(angle)*radius*spread,point.y+Math.sin(angle)*radius*spread,dotRadius,0,Math.PI*2);
+        ctx2.fill();
+      }
+      if(preset==='airbrush')return;
+      return;
+    }
+    ctx2.beginPath();ctx2.arc(point.x,point.y,radius,0,Math.PI*2);ctx2.fill();
+  };
   if(points.length===1&&startIndex===0){
-    const p=points[0];
-    const pressure=stroke.pressureAware?(.2+.8*(Number(p.pressure)||1)):1;
-    ctx2.beginPath();
-    ctx2.arc(p.x,p.y,Math.max(.5,size*pressure/2),0,Math.PI*2);
-    ctx2.fill();
+    dab(points[0],0);
   }else{
     const first=Math.max(1,startIndex||1);
+    const dashes=dashStyles[preset];
+    if(dashes&&ctx2.setLineDash)ctx2.setLineDash(dashes);
     for(let i=first;i<points.length;i++){
       const a=points[i-1],b=points[i];
       const pressure=stroke.pressureAware?(.2+.8*(Number(b.pressure)||1)):1;
       ctx2.lineWidth=size*pressure;
       ctx2.beginPath();ctx2.moveTo(a.x,a.y);ctx2.lineTo(b.x,b.y);ctx2.stroke();
+      if(preset==='airbrush'||preset==='stipple')dab(b,i);
+      if(['charcoal','chalk','pastel','crayon','dry'].includes(preset)){
+        ctx2.globalAlpha*=.22;
+        ctx2.lineWidth=Math.max(.5,size*.18);
+        ctx2.beginPath();ctx2.moveTo(a.x+size*.14,a.y-size*.12);ctx2.lineTo(b.x-size*.12,b.y+size*.1);ctx2.stroke();
+        ctx2.globalAlpha/=.22;
+      }
     }
+    if(dashes&&ctx2.setLineDash)ctx2.setLineDash([]);
   }
   ctx2.restore();
 }
@@ -3907,8 +4007,9 @@ function beginPaintLayerStroke(event,point) {
     points:[Object.assign({},localPoint,{pressure})],
     color:activeColor,
     size:size,
-    opacity:isErase?brushOpacity:(preset==='marker'?Math.min(brushOpacity,.58):brushOpacity),
-    hardness:preset==='soft'?Math.min(brushHardness,48):brushHardness,
+    opacity:brushOpacity,
+    hardness:['soft','airbrush','watercolor'].includes(preset)?Math.min(brushHardness,48):brushHardness,
+    preset:isErase?'hard':preset,
     pressureAware:isPencil||event.pointerType==='pen',
     erase:isErase
   };
@@ -4351,5 +4452,8 @@ if(artoraTextureSource){
       console.error(error);say('Could not load the texture from 3D Clone Studio: '+error.message);
     }
   })();
+}
+if(new URLSearchParams(window.location.search).get('mode')==='paint'){
+  setPaintMode(true,false);
 }
 })();
