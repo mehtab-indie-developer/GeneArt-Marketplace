@@ -9902,3 +9902,14 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
     min-height:clamp(460px,68svh,720px)!important;
   }
 }
+
+
+/* Animation pages: still-image slideshow only. No animated WebP, video, canvas or 3D playback. */
+.ga-animation-detail-page .ga-animation-static-stage{background-repeat:no-repeat!important;background-color:#edf6ef!important;min-height:clamp(340px,48vh,680px)!important;height:clamp(340px,48vh,680px)!important;transition:none!important;animation:none!important}
+.ga-animation-detail-page .ga-animation-static-stage *{animation:none!important;transition:none!important}
+.ga-animation-detail-page .ga-animation-static-thumbnails button{aspect-ratio:16/10;background-repeat:no-repeat;background-color:#edf6ef;background-size:600% 400%;transition:none!important}
+.ga-animation-detail-page .ga-animation-static-thumbnails button span{position:absolute;right:5px;bottom:4px;padding:3px 5px;border-radius:4px;background:rgba(4,12,22,.78);color:#fff;font-size:8px}
+.ga-animation-detail-page .ga-animation-static-thumbnails button.is-active{border-color:#229b59;opacity:1}
+.ga-animation-icon-static{background-repeat:no-repeat;background-color:#edf6ef;background-size:600% 400%}
+.asset-card .ga-animation-card-static{position:absolute;inset:0;width:100%;height:100%;background-repeat:no-repeat;background-color:#edf6ef;background-size:600% 400%}
+@media(max-width:650px){.ga-animation-detail-page .ga-animation-static-stage{height:clamp(230px,42vh,390px)!important;min-height:clamp(230px,42vh,390px)!important}}
