@@ -74,7 +74,7 @@ function setProperty(block, key, value) {
   const pattern = new RegExp('^(\\s*)' + keyName + '\\s*:\\s*[^\\n]*$', 'm');
   const serialized = JSON.stringify(value);
   if (pattern.test(block)) return block.replace(pattern, '$1' + key + ': ' + serialized + ',');
-  const imageLine = /^(\\s*)(?:image|"image"|'image')\\s*:\\s*[^\\n]*$/m;
+  const imageLine = /^(\s*)(?:image|"image"|'image')\s*:\s*[^\n]*$/m;
   if (!imageLine.test(block)) throw new Error('Cannot insert ' + key + ' into art asset.');
   return block.replace(imageLine, function(line, indent) {
     return line + '\n' + indent + key + ': ' + serialized + ',';
