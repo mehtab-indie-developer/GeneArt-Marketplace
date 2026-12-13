@@ -185,6 +185,190 @@ function buildGeneArtUiComponents(pack){
   return {name:String(index+1).padStart(2,'0')+'-'+module.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),width:w,height:h,svg:geneArtUiSvg(w,h,pack.palette,body,false)};
  });
 }
+
+/* ==========================================================
+   GENEART PROFESSIONAL UI COLLECTION — INDIVIDUAL CUT-OUTS
+   Each download file is a separate transparent vector object.
+   PNG preserves transparency; JPG uses a dark matte.
+   ========================================================== */
+function geneArtUiCutoutSvg(pack,width,height,body){
+ const p=pack.palette;
+ const defs='<defs>'+
+  '<linearGradient id="cut-plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#26364b"/><stop offset=".48" stop-color="#152437"/><stop offset="1" stop-color="#0a1422"/></linearGradient>'+
+  '<linearGradient id="cut-accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p[1]+'"/><stop offset="1" stop-color="'+p[2]+'"/></linearGradient>'+
+  '<linearGradient id="cut-accent-soft" x1="0" y1="0" x2="1" y2="0"><stop stop-color="'+p[1]+'" stop-opacity=".32"/><stop offset="1" stop-color="'+p[2]+'" stop-opacity=".12"/></linearGradient>'+
+  '<linearGradient id="cut-metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7fbff" stop-opacity=".25"/><stop offset=".5" stop-color="#91a7c0" stop-opacity=".06"/><stop offset="1" stop-color="#050a12" stop-opacity=".4"/></linearGradient>'+
+  '<filter id="cut-shadow" x="-30%" y="-40%" width="160%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/><feOffset dy="5" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+  '<filter id="cut-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+  '</defs>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'">'+defs+body+'</svg>';
+}
+function geneArtUiCutoutGlyph(x,y,size,kind,pack){
+ const p=pack.palette;
+ const shapes={
+  shard:'<path d="M50 9 79 39 63 86 37 86 21 39z" fill="url(#cut-accent-soft)" stroke="'+p[1]+'" stroke-width="4"/><path d="m50 9 0 77 29-47z" fill="'+p[2]+'" fill-opacity=".42"/>',
+  shield:'<path d="M50 9 82 22 78 57Q72 78 50 91 28 78 22 57L18 22z" fill="url(#cut-accent-soft)" stroke="'+p[1]+'" stroke-width="4"/><path d="m34 49 11 11 23-26" fill="none" stroke="#f7fbff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  leaf:'<path d="M18 75Q15 20 82 14 84 77 29 84z" fill="url(#cut-accent-soft)" stroke="'+p[1]+'" stroke-width="4"/><path d="M25 77Q43 52 76 22M43 58l-2-21M55 47l19 1" fill="none" stroke="'+p[2]+'" stroke-width="4" stroke-linecap="round"/>',
+  bolt:'<path d="M57 7 25 54h22l-5 39 35-54H53z" fill="url(#cut-accent)" stroke="#f4fbff" stroke-opacity=".7" stroke-width="3" stroke-linejoin="round"/>',
+  orbit:'<circle cx="50" cy="50" r="14" fill="'+p[1]+'"/><ellipse cx="50" cy="50" rx="42" ry="17" fill="none" stroke="'+p[1]+'" stroke-width="4" transform="rotate(-32 50 50)"/><ellipse cx="50" cy="50" rx="42" ry="17" fill="none" stroke="'+p[2]+'" stroke-width="3" transform="rotate(48 50 50)"/><circle cx="79" cy="24" r="6" fill="'+p[3]+'"/>',
+  petal:'<path d="M50 12Q82 22 50 50Q18 22 50 12ZM88 50Q78 82 50 50Q78 18 88 50ZM50 88Q18 78 50 50Q82 78 50 88ZM12 50Q22 18 50 50Q22 82 12 50Z" fill="url(#cut-accent-soft)" stroke="'+p[1]+'" stroke-width="3"/><circle cx="50" cy="50" r="8" fill="'+p[3]+'"/>',
+  star:'<path d="m50 5 12 30 32 2-25 21 8 32-27-18-27 18 8-32L6 37l32-2z" fill="url(#cut-accent-soft)" stroke="'+p[1]+'" stroke-width="4" stroke-linejoin="round"/>',
+  wing:'<path d="M15 78Q17 22 85 14 80 71 15 78ZM15 78Q42 68 71 30" fill="url(#cut-accent-soft)" stroke="'+p[1]+'" stroke-width="4"/><path d="M27 66 43 44M42 58 57 38M57 48 70 31" stroke="'+p[2]+'" stroke-width="3" stroke-linecap="round"/>',
+  crown:'<path d="m12 72 8-43 22 20 8-35 9 35 21-20 8 43z" fill="url(#cut-accent-soft)" stroke="'+p[1]+'" stroke-width="4" stroke-linejoin="round"/><path d="M17 82h66" stroke="'+p[3]+'" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="25" r="5" fill="'+p[3]+'"/><circle cx="50" cy="12" r="5" fill="'+p[3]+'"/><circle cx="80" cy="25" r="5" fill="'+p[3]+'"/>',
+  wave:'<path d="M8 60Q22 22 36 60T64 60 92 60" fill="none" stroke="'+p[1]+'" stroke-width="8" stroke-linecap="round"/><path d="M8 78Q22 40 36 78T64 78 92 78" fill="none" stroke="'+p[2]+'" stroke-width="4" stroke-linecap="round"/>'
+ };
+ const shape=shapes[kind]||shapes.shard;
+ return '<g transform="translate('+x+' '+y+') scale('+(size/100)+')" filter="url(#cut-glow)">'+shape+'</g>';
+}
+function buildGeneArtUiCutoutComponents(pack){
+ const p=pack.palette,a=p[1],b=p[2],c=p[3],items=[];
+ const panel=(x,y,w,h,edge,r)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||14)+'" fill="url(#cut-plate)" stroke="'+(edge||a)+'" stroke-opacity=".82" stroke-width="2"/><path d="M'+(x+15)+' '+(y+2)+'H'+(x+w-15)+'" stroke="#fff" stroke-opacity=".17" stroke-width="2"/>';
+ const text=(x,y,label,size,color,weight)=>geneArtUiText(x,y,label,size,color,weight);
+ const glyph=(x,y,size,kind)=>geneArtUiCutoutGlyph(x,y,size,kind,pack);
+ const bar=(x,y,w,h,rate,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(h/2)+'" fill="#060d17" stroke="#34475d"/><rect x="'+x+'" y="'+y+'" width="'+Math.round(w*rate)+'" height="'+h+'" rx="'+(h/2)+'" fill="'+(color||a)+'"/>';
+ const add=(name,w,h,body)=>items.push({name:name,width:w,height:h,svg:geneArtUiCutoutSvg(pack,w,h,body)});
+ add('01-primary-action-button',390,124,
+  '<rect x="9" y="9" width="372" height="106" rx="17" fill="#030812" fill-opacity=".72" stroke="'+a+'" stroke-opacity=".55" filter="url(#cut-shadow)"/><rect x="14" y="5" width="362" height="100" rx="15" fill="url(#cut-accent)" stroke="#f2fbff" stroke-opacity=".72" stroke-width="2"/><rect x="21" y="12" width="348" height="86" rx="11" fill="#071321" fill-opacity=".78"/>'+glyph(34,25,58,pack.glyph)+text(112,47,'PRIMARY ACTION',11,'#a8c3d8',800)+text(112,77,'START / CONFIRM',20,'#ffffff',900)+ '<path d="m328 46 12 12-12 12" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+ );
+ add('02-secondary-outline-button',340,112,
+  '<rect x="7" y="7" width="326" height="98" rx="14" fill="#0b1421" stroke="'+a+'" stroke-width="2"/><rect x="13" y="13" width="314" height="86" rx="10" fill="none" stroke="'+b+'" stroke-opacity=".7"/>'+glyph(32,27,54,'shield')+text(102,46,'SECONDARY',10,'#9eb4c9',800)+text(102,76,'VIEW DETAILS',18,'#f1f7ff',850)+'<path d="M288 55h23m-8-8 8 8-8 8" fill="none" stroke="'+a+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+ );
+ add('03-icon-action-button-set',590,164,
+  [0,1,2,3].map((i)=>{const x=12+i*145;return '<rect x="'+x+'" y="8" width="130" height="130" rx="'+(pack.radius||18)+'" fill="url(#cut-plate)" stroke="'+[a,b,c,a][i]+'" stroke-width="2"/><rect x="'+(x+7)+'" y="15" width="116" height="116" rx="'+Math.max(8,(pack.radius||18)-6)+'" fill="url(#cut-accent-soft)"/>'+glyph(x+34,38,62,['orbit','bolt','shield','star'][i])+text(x+34,155,['MAP','SKILL','GUARD','QUEST'][i],9,'#d6e4f4',800);}).join('')
+ );
+ add('04-avatar-portrait-frame',270,270,
+  '<circle cx="135" cy="135" r="120" fill="#06101b" stroke="'+a+'" stroke-width="5"/><circle cx="135" cy="135" r="105" fill="none" stroke="'+b+'" stroke-width="2" stroke-dasharray="4 8"/><circle cx="135" cy="126" r="50" fill="url(#cut-accent-soft)" stroke="'+c+'" stroke-width="3"/><path d="M51 226Q60 168 135 168Q210 168 219 226" fill="#14283a" stroke="'+a+'" stroke-width="4"/><path d="M91 118Q95 57 155 67Q190 80 178 125Q164 94 131 92Q112 112 91 118Z" fill="'+b+'" fill-opacity=".9"/><circle cx="135" cy="135" r="7" fill="'+c+'" filter="url(#cut-glow)"/><path d="M135 5v22M135 243v22M5 135h22M243 135h22" stroke="'+a+'" stroke-width="4" stroke-linecap="round"/>'
+ );
+ add('05-player-identity-card',540,210,
+  panel(8,8,524,194,a,18)+'<circle cx="88" cy="104" r="55" fill="#081321" stroke="'+a+'" stroke-width="3"/>'+glyph(48,64,80,pack.glyph)+text(164,66,'PLAYER / OPERATIVE',10,'#9db9d2',850)+text(164,103,'NOVA / 07',25,'#f5f9ff',900)+text(164,128,'LEVEL 42  ·  ELITE RANK',11,c,800)+bar(164,147,300,12,.76,a)+text(164,180,'XP 18,450 / 24,000',10,'#b3c6d9',700)
+ );
+ add('06-status-meter-widget',600,206,
+  panel(8,8,584,190,a,18)+text(34,44,'STATUS / PERFORMANCE',12,'#c6d8e8',850)+
+  [['HEALTH',.86,a],['SHIELD',.68,b],['ENERGY',.94,c]].map((row,i)=>text(34,86+i*43,row[0],10,'#aabed1',800)+bar(148,69+i*43,340,13,row[1],row[2])+text(510,86+i*43,Math.round(row[1]*100)+'%',10,'#f5f9ff',850)).join('')
+ );
+ add('07-navigation-tabs',660,130,
+  '<rect x="8" y="8" width="644" height="114" rx="16" fill="#091321" stroke="'+a+'" stroke-width="2"/>'+
+  ['OVERVIEW','INVENTORY','MISSIONS','PROFILE'].map((v,i)=>'<rect x="'+(18+i*158)+'" y="18" width="150" height="94" rx="11" fill="'+(i===0?'url(#cut-accent-soft)':'#101e2e')+'" stroke="'+[a,b,c,a][i]+'" stroke-opacity="'+(i===0?'.95':'.42')+'"/>'+glyph(68+i*158,30,42,['orbit','shard','star','shield'][i])+text(45+i*158,94,v,9,i===0?'#fff':'#b7c9dc',850)).join('')
+ );
+ add('08-inventory-slot-grid',580,250,
+  panel(8,8,564,234,a,18)+text(28,43,'INVENTORY / EQUIPPED ITEMS',11,'#d9e5f1',850)+
+  Array.from({length:6},(_,i)=>{const x=28+i*88,co=[a,b,c,a,b,c][i];return '<rect x="'+x+'" y="62" width="76" height="112" rx="10" fill="#07111d" stroke="'+co+'" stroke-width="2"/><rect x="'+(x+6)+'" y="68" width="64" height="100" rx="7" fill="url(#cut-accent-soft)"/>'+glyph(x+16,80,44,['shard','shield','star','bolt','leaf','crown'][i])+text(x+25,193,'0'+(i+1),10,'#e8f2ff',850);}).join('')+
+  text(28,226,'SELECTED  /  RARITY-CODED SLOTS',9,'#91a8bf',750)
+ );
+ add('09-item-tooltip-card',450,222,
+  panel(8,8,434,206,b,18)+glyph(30,32,78,'shard')+text(132,55,'ITEM INSPECTOR',10,'#9eb8ce',800)+text(132,88,'AETHER RELIC',21,'#fff',900)+text(132,113,'EPIC / LEVEL 40+',10,c,850)+
+  '<path d="M28 133H418" stroke="'+a+'" stroke-opacity=".4"/>'+text(30,164,'POWER',10,'#9fb3c6',750)+text(160,164,'+184',12,'#f1f7ff',850)+text(250,164,'COOLDOWN',10,'#9fb3c6',750)+text(360,164,'08s',12,'#f1f7ff',850)+text(30,192,'A crafted component for advanced builds.',10,'#c5d4e2',700)
+ );
+ add('10-system-notification-toast',550,158,
+  panel(8,8,534,142,a,16)+ '<rect x="20" y="21" width="6" height="116" rx="3" fill="url(#cut-accent)"/>'+glyph(42,45,64,'star')+text(132,50,'SYSTEM NOTIFICATION',10,c,850)+text(132,83,'NEW OBJECTIVE UNLOCKED',17,'#f4f8ff',900)+text(132,110,'A new task has been added to your log.',11,'#afc3d6',700)+text(468,42,'NOW',9,'#8fa8bd',800)
+ );
+ add('11-quest-objective-card',560,230,
+  panel(8,8,544,214,b,18)+text(32,46,'ACTIVE MISSION / 07',10,c,850)+glyph(36,69,72,'crown')+text(132,92,'THE SILENT ARCHIVE',18,'#f8f3e7',900)+text(132,120,'Recover the key from the ancient chamber.',11,'#d8cdb7',700)+bar(32,164,478,12,.72,a)+text(32,199,'OBJECTIVE PROGRESS',9,'#b7c9d7',800)+text(432,199,'72%',10,c,900)
+ );
+ add('12-modal-panel-frame',660,390,
+  panel(8,8,644,374,a,20)+'<path d="M22 73H638" stroke="'+a+'" stroke-opacity=".6"/>'+glyph(32,25,38,pack.glyph)+text(88,51,'CONFIRM ACTION',15,'#f2f7ff',900)+'<circle cx="610" cy="39" r="14" fill="#101e2e" stroke="'+b+'"/>'+text(606,44,'×',15,'#f5f8ff',900)+text(36,126,'Are you sure you want to continue?',19,'#f6f9ff',850)+text(36,158,'This action will update the current mission state.',11,'#a9bdcf',700)+'<rect x="36" y="202" width="588" height="1" fill="'+a+'" fill-opacity=".3"/>'+text(36,240,'ACTION CANNOT BE UNDONE',9,'#91a9be',800)+'<rect x="36" y="280" width="250" height="62" rx="10" fill="url(#cut-accent)" stroke="'+c+'"/>'+text(76,318,'CONFIRM',14,'#07121c',900)+'<rect x="304" y="280" width="320" height="62" rx="10" fill="#0b1928" stroke="'+b+'"/>'+text(405,318,'CANCEL',14,'#edf5ff',850)
+ );
+ add('13-rarity-badge-set',600,188,
+  [0,1,2,3].map((i)=>{const x=10+i*148,co=[a,b,c,'#e8d5a6'][i];return '<path d="M'+(x+12)+' 28h112l10 24-10 78H'+(x+12)+'L2 52z" fill="url(#cut-plate)" stroke="'+co+'" stroke-width="2"/>'+glyph(x+42,38,56,['shard','star','crown','petal'][i])+text(x+28,151,['COMMON','RARE','EPIC','MYTHIC'][i],9,co,900);}).join('')
+ );
+ add('14-circular-stat-gauge',270,270,
+  '<circle cx="135" cy="135" r="112" fill="#081321" stroke="#31485f" stroke-width="16"/><circle cx="135" cy="135" r="112" fill="none" stroke="'+a+'" stroke-width="16" stroke-dasharray="500 704" stroke-linecap="round" transform="rotate(-90 135 135)" filter="url(#cut-glow)"/><circle cx="135" cy="135" r="86" fill="none" stroke="'+b+'" stroke-opacity=".25" stroke-width="2"/>'+text(87,121,'POWER',11,'#9fb5ca',850)+text(83,165,'82',45,'#f6fbff',900)+text(160,165,'%',14,c,850)+text(85,194,'OPTIMAL',9,'#b7c9d8',850)
+ );
+ add('15-circular-minimap-widget',310,310,
+  '<circle cx="155" cy="155" r="142" fill="#081523" stroke="'+a+'" stroke-width="4"/><circle cx="155" cy="155" r="119" fill="#10283a" stroke="'+b+'" stroke-opacity=".55" stroke-width="2"/><circle cx="155" cy="155" r="82" fill="none" stroke="'+a+'" stroke-opacity=".4" stroke-dasharray="5 9"/><path d="M155 20V290M20 155H290M60 60 250 250M250 60 60 250" stroke="#8eb1cb" stroke-opacity=".16" stroke-width="2"/><path d="M62 219 101 168 149 185 198 108 250 86" fill="none" stroke="'+c+'" stroke-width="5" stroke-dasharray="8 7"/><circle cx="155" cy="155" r="12" fill="'+a+'" stroke="#fff" stroke-width="3"/><circle cx="250" cy="86" r="9" fill="'+c+'" filter="url(#cut-glow)"/>'
+ );
+ add('16-mobile-touch-control-cluster',560,330,
+  '<circle cx="150" cy="165" r="124" fill="#07111e" stroke="'+a+'" stroke-width="4"/><circle cx="150" cy="165" r="91" fill="#14283a" stroke="'+b+'" stroke-width="2"/><circle cx="150" cy="165" r="44" fill="url(#cut-accent-soft)" stroke="'+c+'" stroke-width="3"/><path d="M150 75v44m0 92v44M60 165h44m92 0h44" stroke="'+a+'" stroke-width="5" stroke-linecap="round"/>'+
+  [['A',385,103,a],['B',465,174,b],['X',385,245,c],['Y',465,103,a]].map((v)=>'<circle cx="'+v[1]+'" cy="'+v[2]+'" r="42" fill="#102034" stroke="'+v[3]+'" stroke-width="3"/>'+text(v[1]-9,v[2]+8,v[0],24,'#f5f9ff',900)).join('')
+ );
+ add('17-currency-counter-strip',460,128,
+  panel(8,8,444,112,a,16)+glyph(28,33,58,'star')+text(110,50,'CREDITS',9,'#a9bdcf',800)+text(110,88,'084,920',25,'#ffffff',900)+'<path d="M286 24V103" stroke="'+a+'" stroke-opacity=".35"/>'+glyph(305,36,48,'shard')+text(365,79,'240',19,c,900)
+ );
+ add('18-dialogue-message-bubble',560,170,
+  '<path d="M26 12H534Q546 12 546 26V120Q546 134 532 134H112L66 160 73 134H26Q12 134 12 120V26Q12 12 26 12Z" fill="url(#cut-plate)" stroke="'+a+'" stroke-width="2"/>'+glyph(32,40,54,pack.glyph)+text(112,52,'COMMANDER / INCOMING',10,c,850)+text(112,88,'We have a signal. Check the map.',17,'#f4f8ff',850)+text(112,112,'Transmission encrypted · just now',9,'#9eb4c9',700)
+ );
+ add('19-section-header-and-status',600,116,
+  '<path d="M10 22H590" stroke="'+a+'" stroke-width="2"/><path d="M10 96H590" stroke="'+b+'" stroke-opacity=".32"/>'+glyph(18,30,46,pack.glyph)+text(92,57,'MISSION CONTROL',18,'#f4f8ff',900)+'<rect x="412" y="35" width="156" height="34" rx="17" fill="url(#cut-accent-soft)" stroke="'+c+'"/><circle cx="433" cy="52" r="5" fill="'+c+'"/>'+text(446,56,'SYSTEM ONLINE',9,'#ecf6ff',850)
+ );
+ add('20-decorative-hud-corner-set',260,260,
+  '<path d="M16 104V18H104M156 18H244V104M16 156V244H104M156 244H244V156" fill="none" stroke="'+a+'" stroke-width="5" stroke-linecap="square"/><path d="M16 55H60M200 55H244M16 205H60M200 205H244" stroke="'+b+'" stroke-width="3"/>'+glyph(88,88,84,pack.glyph)+'<circle cx="130" cy="130" r="108" fill="none" stroke="'+c+'" stroke-opacity=".24" stroke-width="2" stroke-dasharray="3 10"/>'
+ );
+ return items;
+}
+function geneArtUiCutoutPreviewSvg(pack,slide){
+ const p=pack.palette,a=p[1],b=p[2],c=p[3];
+ const bg='<defs><linearGradient id="cut-preview-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="#070b14"/></linearGradient><pattern id="cut-preview-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#a7bfd8" stroke-opacity=".075"/></pattern><radialGradient id="cut-preview-glow"><stop stop-color="'+a+'" stop-opacity=".22"/><stop offset="1" stop-color="'+a+'" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#cut-preview-bg)"/><rect width="1600" height="1000" fill="url(#cut-preview-grid)"/><circle cx="1220" cy="220" r="460" fill="url(#cut-preview-glow)"/>';
+ const panel=(x,y,w,h,edge,r)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||18)+'" fill="#0b1726" stroke="'+(edge||a)+'" stroke-opacity=".72" stroke-width="2"/><path d="M'+(x+18)+' '+(y+2)+'H'+(x+w-18)+'" stroke="#fff" stroke-opacity=".14"/>';
+ const title=(x,y,t,size,col)=>geneArtUiText(x,y,t,size||16,col||'#f3f7ff',900);
+ const top=panel(38,28,1524,78,a,18)+title(72,73,'GENEART  /  PROFESSIONAL UI COLLECTION',15,'#c5d8e8')+title(1090,73,'20 INDIVIDUAL CUT-OUT ASSETS',12,c);
+ let body='';
+ if(slide===0){
+  body=panel(38,130,220,810,a,20)+title(70,184,'WORKSPACE',12,'#9eb5ca')+
+   ['OVERVIEW','INVENTORY','MISSIONS','CHARACTER','SETTINGS'].map((v,i)=>'<rect x="58" y="'+(218+i*76)+'" width="180" height="56" rx="10" fill="'+(i===0?'url(#cut-accent-soft)':'#101f30')+'" stroke="'+[a,b,c,a,b][i]+'" stroke-opacity="'+(i===0?'.92':'.3')+'"/>'+title(86,252+i*76,v,10,i===0?'#fff':'#b6c8d8')).join('')+
+   panel(284,130,922,560,b,22)+title(322,180,pack.heroTitle.toUpperCase(),16,'#edf5ff')+title(322,213,'A complete interface direction with reusable, separate elements.',12,'#9eb5c8')+
+   '<circle cx="747" cy="420" r="198" fill="#10253a" stroke="'+a+'" stroke-width="2"/><circle cx="747" cy="420" r="158" fill="none" stroke="'+b+'" stroke-opacity=".48" stroke-width="2" stroke-dasharray="5 11"/><circle cx="747" cy="420" r="112" fill="none" stroke="'+c+'" stroke-opacity=".55" stroke-width="2"/><path d="M560 520 647 408 736 448 824 315 936 285" fill="none" stroke="'+a+'" stroke-width="5" stroke-linecap="round"/>'+title(680,405,'SECTOR',12,'#a9bfd0')+title(690,442,'07',34,'#f8fbff')+
+   panel(1230,130,332,360,b,20)+title(1260,176,'PLAYER STATUS',12,'#c1d5e6')+
+   [['VITALITY',.86,a],['SHIELD',.72,b],['ENERGY',.94,c]].map((v,i)=>title(1260,230+i*75,v[0],10,'#a9bdcf')+'<rect x="1260" y="'+(246+i*75)+'" width="268" height="12" rx="6" fill="#07111d"/><rect x="1260" y="'+(246+i*75)+'" width="'+Math.round(268*v[1])+'" height="12" rx="6" fill="'+v[2]+'"/>').join('')+
+   panel(1230,510,332,180,c,20)+title(1260,556,'ACTIVE OBJECTIVE',11,'#a9bdcf')+title(1260,595,'Recover the signal core',15,'#fff')+title(1260,632,'PROGRESS / 72%',10,c)+
+   panel(284,712,1278,228,a,20)+title(322,758,'EQUIPPED / QUICK ACCESS',12,'#9eb4c8')+
+   Array.from({length:6},(_,i)=>{const x=322+i*196;return '<rect x="'+x+'" y="786" width="164" height="112" rx="12" fill="#0a1422" stroke="'+[a,b,c][i%3]+'" stroke-width="2"/><circle cx="'+(x+82)+'" cy="832" r="28" fill="'+[a,b,c][i%3]+'" fill-opacity=".16" stroke="'+[a,b,c][i%3]+'"/><path d="M'+(x+82)+' 808l18 24-18 24-18-24z" fill="'+[a,b,c][i%3]+'"/>'+title(x+56,880,['SLOT 01','SLOT 02','SLOT 03','SLOT 04','SLOT 05','SLOT 06'][i],9,'#dbe8f4');}).join('');
+ }else if(slide===1){
+  body=title(54,166,'CUT-OUT COMPONENT LIBRARY',19,'#f4f8ff')+title(56,198,'Each element is exported separately. PNG files retain transparent edges.',12,'#a7bdd1')+
+   Array.from({length:16},(_,i)=>{const x=48+(i%4)*382,y=230+Math.floor(i/4)*174,co=[a,b,c][i%3],labels=['PRIMARY ACTION','OUTLINE BUTTON','ICON CONTROLS','AVATAR FRAME','PLAYER PROFILE','STATUS METERS','NAVIGATION TABS','INVENTORY SLOTS','ITEM TOOLTIP','SYSTEM TOAST','QUEST CARD','MODAL FRAME','RARITY BADGES','STAT GAUGE','MINIMAP WIDGET','MOBILE CONTROLS'];let art='';
+    if(i%4===0)art='<rect x="'+(x+24)+'" y="'+(y+58)+'" width="326" height="56" rx="12" fill="url(#cut-accent-soft)" stroke="'+co+'" stroke-width="2"/><circle cx="'+(x+57)+'" cy="'+(y+86)+'" r="15" fill="'+co+'"/>'+title(x+91,y+93,'CONFIRM / CONTINUE',11,'#fff');
+    else if(i%4===1)art='<rect x="'+(x+28)+'" y="'+(y+52)+'" width="92" height="70" rx="12" fill="#091625" stroke="'+co+'" stroke-width="2"/><rect x="'+(x+139)+'" y="'+(y+52)+'" width="92" height="70" rx="12" fill="#091625" stroke="'+b+'" stroke-width="2"/><rect x="'+(x+250)+'" y="'+(y+52)+'" width="92" height="70" rx="12" fill="#091625" stroke="'+c+'" stroke-width="2"/>';
+    else if(i%4===2)art='<circle cx="'+(x+82)+'" cy="'+(y+88)+'" r="33" fill="none" stroke="'+co+'" stroke-width="8"/><path d="M'+(x+82)+' '+(y+52)+'v72" stroke="'+b+'" stroke-width="3"/><rect x="'+(x+150)+'" y="'+(y+60)+'" width="186" height="16" rx="8" fill="#20344a"/><rect x="'+(x+150)+'" y="'+(y+60)+'" width="143" height="16" rx="8" fill="'+co+'"/><rect x="'+(x+150)+'" y="'+(y+92)+'" width="186" height="16" rx="8" fill="#20344a"/><rect x="'+(x+150)+'" y="'+(y+92)+'" width="116" height="16" rx="8" fill="'+b+'"/>';
+    else art='<path d="M'+(x+40)+' '+(y+98)+'Q'+(x+70)+' '+(y+38)+' '+(x+130)+' '+(y+76)+'T'+(x+228)+' '+(y+67)+'" fill="none" stroke="'+co+'" stroke-width="5"/><circle cx="'+(x+228)+'" cy="'+(y+67)+'" r="10" fill="'+b+'"/><rect x="'+(x+260)+'" y="'+(y+50)+'" width="78" height="72" rx="12" fill="url(#cut-accent-soft)" stroke="'+co+'"/>';
+    return panel(x,y,364,154,co,14)+title(x+22,y+31,String(i+1).padStart(2,'0')+'  /  '+labels[i],10,'#d6e3f0')+art;
+   }).join('');
+ }else{
+  body=title(56,166,'RESPONSIVE / DESKTOP + MOBILE',19,'#f4f8ff')+title(58,198,'A consistent design language across screen sizes.',12,'#a7bdd1')+
+   panel(66,238,930,674,a,24)+'<rect x="88" y="260" width="886" height="628" rx="18" fill="#081320" stroke="'+b+'"/>'+panel(112,282,838,68,a,12)+title(144,326,'COMMAND / OVERVIEW',13,'#f2f8ff')+
+   panel(112,374,520,318,b,18)+title(144,419,'MAIN WORKSPACE',12,'#aec1d4')+'<circle cx="370" cy="540" r="105" fill="#102a3b" stroke="'+a+'" stroke-width="3"/><circle cx="370" cy="540" r="72" fill="none" stroke="'+c+'" stroke-width="2" stroke-dasharray="6 8"/>'+title(341,547,'CORE',18,'#fff')+
+   panel(652,374,298,318,c,18)+title(680,419,'STATUS',12,'#aec1d4')+
+   ['HEALTH','POWER','SYNC'].map((v,i)=>title(680,473+i*62,v,10,'#b9cbd9')+'<rect x="680" y="'+(489+i*62)+'" width="235" height="11" rx="5" fill="#07111d"/><rect x="680" y="'+(489+i*62)+'" width="'+[205,155,225][i]+'" height="11" rx="5" fill="'+[a,b,c][i]+'"/>').join('')+
+   panel(112,712,838,146,a,14)+title(144,754,'QUICK ACCESS',11,'#adc3d4')+
+   Array.from({length:5},(_,i)=>'<rect x="'+(146+i*152)+'" y="777" width="124" height="60" rx="10" fill="#0c1b2a" stroke="'+[a,b,c][i%3]+'"/>'+title(178+i*152,813,['MAP','ITEMS','QUEST','SKILLS','MENU'][i],9,'#eaf3fa')).join('')+
+   panel(1060,238,474,674,b,26)+'<rect x="1080" y="270" width="434" height="610" rx="46" fill="#050d17" stroke="#70839b" stroke-width="3"/><rect x="1096" y="298" width="402" height="552" rx="32" fill="#0c1929" stroke="'+a+'" stroke-width="2"/><rect x="1210" y="311" width="174" height="9" rx="4" fill="#56697e"/>'+title(1130,372,'MOBILE HUD',14,'#f1f7ff')+
+   '<circle cx="1198" cy="660" r="82" fill="#11283a" stroke="'+a+'" stroke-width="3"/><circle cx="1198" cy="660" r="40" fill="url(#cut-accent-soft)" stroke="'+b+'" stroke-width="3"/>'+
+   [['A',1390,612,a],['B',1450,690,b],['X',1386,766,c]].map(v=>'<circle cx="'+v[1]+'" cy="'+v[2]+'" r="28" fill="#11263a" stroke="'+v[3]+'" stroke-width="3"/>'+title(v[1]-5,v[2]+5,v[0],14,'#fff')).join('')+
+   title(1130,805,'TAP / HOLD / DRAG',9,'#9fb4c7');
+ }
+ const foot=panel(38,944,1524,36,a,10)+title(62,968,'ZGENE NETWORK STUDIO  /  ORIGINAL UI ARTWORK  /  FREE TO USE',9,'#b7c8d9')+title(1288,968,'PREVIEW 0'+(slide+1)+' / 03',9,c);
+ return geneArtUiSvg(1600,1000,pack.palette,bg+top+body+foot,true);
+}
+function geneArtUiCutoutPreviewDataUrl(pack,slide){
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(geneArtUiCutoutPreviewSvg(pack,slide));
+}
+const geneArtUiCutoutPackDefinitions=[
+ {id:'aurora-fantasy-rpg-ui',name:'Aurora Fantasy RPG Interface Kit',subtitle:'A refined fantasy RPG interface with ornate status panels, quest widgets and item controls.',theme:'fantasy',glyph:'crown',radius:16,palette:['#15212d','#c9a86a','#6fb8b1','#e9d7ac'],heroTitle:'The Aurora Chronicle',tags:['fantasy','RPG','quest','inventory','ornate UI','game interface']},
+ {id:'obsidian-tactical-ui',name:'Obsidian Tactical Combat UI Kit',subtitle:'A disciplined military interface for tactical games, squad status, map controls and combat feedback.',theme:'tactical',glyph:'shield',radius:8,palette:['#171d23','#b7c3c5','#d25e55','#b0c486'],heroTitle:'Tactical operations',tags:['tactical','FPS','combat','squad','HUD','military interface']},
+ {id:'solstice-cozy-life-ui',name:'Solstice Cozy Life Sim UI Kit',subtitle:'A warm, polished life-simulation interface with friendly cards, garden progress and collection elements.',theme:'cozy',glyph:'leaf',radius:22,palette:['#23352c','#a7c38b','#dfa77c','#f0dfb9'],heroTitle:'Solstice valley / daily life',tags:['cozy','life sim','farming','collection','friendly UI','simulation']},
+ {id:'vertex-neon-racing-ui',name:'Vertex Neon Racing UI Kit',subtitle:'A premium motorsport HUD with telemetry, lap status, race controls and performance widgets.',theme:'racing',glyph:'bolt',radius:10,palette:['#111b2b','#42b9f1','#ff8c49','#d4e8f4'],heroTitle:'Vertex racing / circuit 07',tags:['racing','motorsport','telemetry','speedometer','HUD','sports UI']},
+ {id:'monolith-saas-dashboard-ui',name:'Monolith Premium Dashboard UI Kit',subtitle:'A clean enterprise dashboard system with metric cards, navigation, activity states and data widgets.',theme:'dashboard',glyph:'orbit',radius:14,palette:['#151a2b','#718ef2','#51c5bd','#e3eaff'],heroTitle:'Monolith / analytics overview',tags:['dashboard','SaaS','admin','analytics','web app','data visualization']},
+ {id:'atelier-creator-studio-ui',name:'Atelier Creator Studio UI Kit',subtitle:'A modern creator workspace with editorial panels, asset controls, toolbars and polished notifications.',theme:'creator',glyph:'petal',radius:18,palette:['#25232a','#e59b78','#b6c7ac','#f0e7d9'],heroTitle:'Atelier / creator workspace',tags:['creator','design tool','editor','toolbar','creative app','studio UI']},
+ {id:'etherpunk-inventory-ui',name:'Etherpunk Inventory & Crafting UI Kit',subtitle:'A distinctive arcane-tech inventory with crafted item slots, rarity markers and stat modules.',theme:'ether',glyph:'shard',radius:13,palette:['#211b35','#c18af0','#58d5d1','#f0c477'],heroTitle:'Etherpunk / relic vault',tags:['inventory','crafting','RPG','loot','etherpunk','fantasy tech']},
+ {id:'celestial-space-command-ui',name:'Celestial Space Command UI Kit',subtitle:'A high-contrast space strategy interface for fleets, star maps, resources and mission control.',theme:'space',glyph:'orbit',radius:12,palette:['#111a32','#79bfff','#a99af2','#f1d38a'],heroTitle:'Celestial fleet command',tags:['space','strategy','fleet','star map','sci-fi','command UI']},
+ {id:'sakura-character-collection-ui',name:'Sakura Character Collection UI Kit',subtitle:'A premium character-collection and gacha interface with rarity cards, profile frames and reward states.',theme:'sakura',glyph:'petal',radius:20,palette:['#2a1c32','#e99bbd','#b99ce8','#f5d9a4'],heroTitle:'Sakura archive / collection',tags:['character collection','gacha','anime game','rarity','profile','reward UI']},
+ {id:'kinetic-mobile-rpg-ui',name:'Kinetic Mobile RPG Touch UI Kit',subtitle:'A touch-first action RPG interface with mobile controls, compact status widgets and responsive panels.',theme:'mobile',glyph:'bolt',radius:24,palette:['#12222b','#a8d95e','#48c8df','#e7f2dc'],heroTitle:'Kinetic / mobile combat HUD',tags:['mobile','touch controls','RPG','joystick','responsive','action game']}
+];
+const geneArtUiCutoutAssets=geneArtUiCutoutPackDefinitions.map(pack=>{
+ const components=buildGeneArtUiCutoutComponents(pack);
+ return {
+  id:pack.id,name:pack.name,category:'UI',type:'ui',price:'Free',
+  image:geneArtUiCutoutPreviewDataUrl(pack,0),
+  previewImages:[geneArtUiCutoutPreviewDataUrl(pack,1),geneArtUiCutoutPreviewDataUrl(pack,2)],
+  description:pack.subtitle+' Includes '+components.length+' individually cut-out, reusable UI components as separate files. PNG exports have transparent backgrounds; JPG exports use a dark matte. Also includes editable SVG vectors.',
+  format:components.length+' separate cut-out components / transparent PNG / JPG / SVG / 3 preview slides',
+  fileSize:'Individual components packaged in a ZIP generated on download',
+  compatibility:'Figma · Adobe Illustrator · Inkscape · Affinity Designer · Unity · Unreal Engine · Godot',
+  platforms:[{name:'Figma',icon:'F'},{name:'Illustrator',icon:'Ai'},{name:'Inkscape',icon:'I'},{name:'Unity',icon:'◈'},{name:'Unreal Engine',icon:'U'},{name:'Godot',icon:'G'}],
+  license:'Free for use in your own projects. Do not resell or redistribute this pack as a standalone asset.',
+  creatorName:'ZGene Network Studio',tags:pack.tags,featured:true,date:'2026-12-14',downloads:[],uiComponents:components,
+  uiPackKind:'cutout'
+ };
+});
+
 const geneArtUiPackDefinitions=[
  {id:'neon-rpg-inventory',name:'Neon RPG Inventory & Loot UI',subtitle:'A neon item system for action RPGs',theme:'loot',palette:['#13122c','#32e6cf','#9c76ff','#ffc76b'],heroTitle:'Vault / item collection',modules:['Inventory grid','Rarity loot cards','Equipment profile','Item stat sheet','Shop & currency','Crafting panel'],tags:['RPG','inventory','loot','rarity','neon','game UI']},
  {id:'tactical-fps-hud',name:'Tactical FPS HUD & Combat UI',subtitle:'Precision combat overlays and tactical readouts',theme:'shooter',palette:['#101b25','#55d6bf','#edb75e','#9bb8ce'],heroTitle:'Combat / tactical display',modules:['Combat HUD frame','Ammo & weapon panel','Health armor bars','Target reticle set','Squad status panel','Hit & warning alerts'],tags:['FPS','tactical','HUD','crosshair','combat','shooter']},
@@ -211,6 +395,7 @@ const geneArtUiAssets=geneArtUiPackDefinitions.map(pack=>({
 }));
 
 // Demo entries show how a finished listing will look. Add real URLs before publishing.
+
 const ASSETS = [
   ,
   {
@@ -264,6 +449,7 @@ const ASSETS = [
     featured: true, date: '2026-12-13', downloads: [], uiComponents: orbitHudComponents
   },
   ...geneArtUiAssets,
+  ...geneArtUiCutoutAssets,
 
   {
     id: "art-gothic-space-garden",
