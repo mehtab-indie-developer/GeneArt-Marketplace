@@ -14,11 +14,11 @@
 <link rel="apple-touch-icon" href="../assets/features/cards/vibeedit.webp">
 <link rel="preload" as="image" href="vibeedit-loader-art.svg" fetchpriority="high">
 <link rel="stylesheet" href="vibeedit.css?v=31">
-<link rel="stylesheet" href="vibeedit-theme.css?v=2">
+<link rel="stylesheet" href="vibeedit-theme.css?v=3">
 <script>try{if(localStorage.getItem("vibeedit-theme-version")!=="2"){localStorage.setItem("vibeedit-theme","dark");localStorage.setItem("vibeedit-theme-version","2");}}catch(_){}</script>
-<script src="vibeedit.js?v=34" defer></script>
+<script src="vibeedit.js?v=35" defer></script>
 <style id="vibeedit-slate-sky-theme">
-:root{color-scheme:dark;--app-bg:#172433;--surface:#1e2d3d;--surface-raised:#293b4e;--surface-soft:#334a60;--surface-hover:#3d5871;--line:#465e75;--line-strong:#63809a;--text:#f2f7fc;--muted:#c0cedb;--subtle:#9fb2c5;--accent:#69c7ff;--accent-contrast:#092237;--good:#85e0b1;--danger:#ff929d}
+:root[data-theme="dark"]{color-scheme:dark;--app-bg:#172433;--surface:#1e2d3d;--surface-raised:#293b4e;--surface-soft:#334a60;--surface-hover:#3d5871;--line:#465e75;--line-strong:#63809a;--text:#f2f7fc;--muted:#c0cedb;--subtle:#9fb2c5;--accent:#69c7ff;--accent-contrast:#092237;--good:#85e0b1;--danger:#ff929d}
 html[data-theme="dark"] body,html[data-theme="dark"] .app-shell#editorApp{background:#172433!important;color:#f2f7fc!important}
 html[data-theme="dark"] .topbar,html[data-theme="dark"] .workspace-bar,html[data-theme="dark"] .media-panel,html[data-theme="dark"] .inspector-panel,html[data-theme="dark"] .preview-toolbar,html[data-theme="dark"] .transport-bar,html[data-theme="dark"] .timeline-panel,html[data-theme="dark"] .statusbar{background:#1e2d3d!important;color:#f2f7fc!important;border-color:#465e75!important}
 html[data-theme="dark"] .panel,html[data-theme="dark"] .tool-card,html[data-theme="dark"] .media-item,html[data-theme="dark"] .field-label input:not([type="range"]):not([type="color"]),html[data-theme="dark"] .field-label select,html[data-theme="dark"] .field-label textarea,html[data-theme="dark"] .media-search{background:#293b4e!important;color:#f2f7fc!important;border-color:#536d85!important}
@@ -46,7 +46,7 @@ html[data-theme="dark"] :focus-visible{outline-color:#69c7ff!important}
   <button class="button button-subtle" id="newProjectButton" type="button">New</button>
   <button class="button button-subtle" id="saveProjectButton" type="button">Save</button>
   <button class="button button-subtle" id="openProjectButton" type="button">Projects</button>
-  <button class="button button-subtle theme-button" id="themeToggleButton" type="button" aria-label="Switch colour theme">☼ Light</button>
+  <select class="button button-subtle theme-button theme-select" id="themeToggleButton" aria-label="Choose VibeEdit colour theme" title="Colour theme"><option value="dark">Dark</option><option value="light">Light</option><option value="sky-blue">Sky Blue</option><option value="green-light">Green Light</option></select>
   <button class="button button-primary" id="exportButton" type="button" disabled>Export video ↗</button>
  </div>
 </header>
@@ -166,7 +166,7 @@ html[data-theme="dark"] :focus-visible{outline-color:#69c7ff!important}
    <button type="button" data-editor-tool="effect" title="Fade and transitions"><span>◌</span> Effect</button>
   </div>
   <section class="timeline-panel" id="timelinePanel">
-   <div class="timeline-heading"><div><span class="eyebrow">SEQUENCE 01</span><strong>Sequence timeline</strong><small>Drag clips to arrange · select a clip to edit</small></div><div class="timeline-actions"><button class="small-action" id="splitButton" type="button" disabled>Split</button><button class="small-action" id="duplicateButton" type="button" disabled>Duplicate</button><button class="small-action danger" id="deleteButton" type="button" disabled>Delete</button><button class="small-action" id="fitTimelineButton" type="button" title="Fit all clips in the timeline">Fit</button><button class="small-action snap-active" id="snapTimelineButton" type="button" aria-pressed="true" title="Toggle timeline snapping">⌁ Snap</button><label class="zoom-control">ZOOM<input id="timelineZoom" type="range" min="2" max="36" value="8"></label></div></div>
+   <div class="timeline-heading"><div><span class="eyebrow">SEQUENCE 01</span><strong>Sequence timeline</strong><small>Drag clips to arrange · select a clip to edit</small></div><div class="timeline-actions"><button class="small-action" id="addMarkerButton" type="button" title="Add a marker at the playhead · M">＋ Marker</button><button class="small-action" id="splitButton" type="button" disabled>Split</button><button class="small-action" id="duplicateButton" type="button" disabled>Duplicate</button><button class="small-action danger" id="deleteButton" type="button" disabled>Delete</button><button class="small-action" id="fitTimelineButton" type="button" title="Fit all clips in the timeline">Fit</button><button class="small-action snap-active" id="snapTimelineButton" type="button" aria-pressed="true" title="Toggle timeline snapping">⌁ Snap</button><label class="zoom-control">ZOOM<input id="timelineZoom" type="range" min="2" max="36" value="8"></label></div></div>
    <div class="timeline-scroll" id="timelineScroll">
     <div class="ruler-row"><div class="track-label ruler-label">TIME</div><div class="ruler" id="ruler"><span>00:00</span></div></div>
     <div class="track-row"><div class="track-label"><b>V1</b><span>VIDEO 1</span><button type="button" data-add-track="video" aria-label="Add video">＋</button></div><div class="track-lane" data-track-lane="video"></div></div>
