@@ -233,8 +233,8 @@ jobs:
               if (idPosition < 0 || app.indexOf(idNeedle, idPosition + idNeedle.length) >= 0) {
                 throw new Error('Expected exactly one catalogue entry for ' + material.slug);
               }
-              const objectStart = app.lastIndexOf('\\n  {', idPosition);
-              const objectEndMarker = '\\n  },';
+              const objectStart = app.lastIndexOf('\n  {', idPosition);
+              const objectEndMarker = '\n  },';
               const objectEnd = app.indexOf(objectEndMarker, idPosition);
               if (objectStart < 0 || objectEnd < 0) {
                 throw new Error('Could not delimit top-level catalogue entry for ' + material.slug);
