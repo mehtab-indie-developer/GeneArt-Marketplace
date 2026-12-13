@@ -697,6 +697,8 @@ function showVideoDetail(item){
  const video=item&&item.video||{};
  const code=String(item&&item.gCode||'').trim().toUpperCase();
  const profile=(item&&item.profile&&Array.isArray(item.profile.videos)?item.profile:null)||getCreatorProfileByCode(code)||item.profile||{};
+ const contentType=String(item&&item.contentType||video.contentType||'video').toLowerCase();
+ $('#gtvVideoDetailPlayer').classList.toggle('is-short',contentType==='short'||contentType==='shorts');
  renderVideoDetailPlayer(video);
  $('#gtvVideoDetailTitle').textContent=String(video.title||'Untitled video');
  $('#gtvVideoDetailCreatorName').textContent=String(profile.name||'GTV creator');
