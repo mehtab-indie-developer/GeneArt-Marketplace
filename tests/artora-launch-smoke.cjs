@@ -7,6 +7,8 @@ const BASE = 'http://127.0.0.1:8787';
   const browser = await chromium.launch({ headless: true });
   const errors = [];
   const failedRequests = [];
+  const splashChunkRequests = [];
+  let aiModuleRequests = 0;
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
     await page.route('**/artora-ai.js*', route => route.fulfill({
@@ -15,6 +17,11 @@ const BASE = 'http://127.0.0.1:8787';
       body: "window.ArtoraAIError=null;window.ArtoraAI={async removeBackground(){throw new Error('AI model intentionally disabled in launch smoke test');}};"
     }));
     page.on('pageerror', error => errors.push(error.message));
+    page.on('request', request => {
+      const url=new URL(request.url());
+      if(url.pathname.includes('/assets/splash-image/part-'))splashChunkRequests.push(url.href);
+      if(url.pathname.endsWith('/artora-ai.js'))aiModuleRequests++;
+    });
     page.on('console', message => {
       if (message.type() === 'error') errors.push(message.text());
     });
@@ -50,16 +57,15 @@ const BASE = 'http://127.0.0.1:8787';
       url.pathname === '/artora/welcome' || url.pathname === '/artora/welcome.html',
       { timeout: 10000 });
     await page.locator('#artoraSplash').waitFor({ state: 'visible', timeout: 10000 });
+    const splashShownAt = Date.now();
     const splash = await page.evaluate(async () => {
       const artwork = document.querySelector('#splashArtwork');
-      await window.artoraSplashArtworkReady;
       await artwork.decode();
       return {
       logo: document.querySelector('.splash-logo')?.getAttribute('src') || '',
       artwork: artwork?.currentSrc || artwork?.src || '',
       imageWidth: artwork?.naturalWidth || 0,
       imageHeight: artwork?.naturalHeight || 0,
-      handpaintedReady: artwork?.dataset.handpaintedReady === 'true',
       imageFilter: getComputedStyle(artwork).filter,
       brandBackdrop: getComputedStyle(document.querySelector('.splash-brand')).backdropFilter,
       messageBackdrop: getComputedStyle(document.querySelector('.splash-message')).backdropFilter,
@@ -69,14 +75,13 @@ const BASE = 'http://127.0.0.1:8787';
       };
     });    assert.match(splash.logo, /assets\/features\/cards\/artora\.svg/,
       'The splash does not use the official Artora logo');
-    assert.match(splash.artwork, /blob:/,
-      'The full-screen Artora artwork is missing');
+    assert.match(splash.artwork, /assets\/artora-handpainted-splash\.svg/,
+      'The fast-loading built-in Artora splash artwork is missing');
     assert.equal(splash.credit, 'Made ZGene Network Studio',
       'The studio credit is missing or incorrect');
     assert(splash.fullScreen, 'The splash screen must fill the viewport');
-    assert.equal(splash.handpaintedReady, true, 'The second hand-painted image did not finish loading');
-    assert.equal(splash.imageWidth, 800, 'The second hand-painted splash image width is incorrect');
-    assert.equal(splash.imageHeight, 450, 'The second hand-painted splash image height is incorrect');
+    assert.equal(splash.imageWidth, 1600, 'The built-in splash image width is incorrect');
+    assert.equal(splash.imageHeight, 900, 'The built-in splash image height is incorrect');
     assert.equal(splash.imageFilter, 'none', 'The hand-painted image must not be blurred');
     assert.equal(splash.brandBackdrop, 'none', 'The Artora logo area must not use backdrop blur');
     assert.equal(splash.messageBackdrop, 'none', 'The loading message must not use backdrop blur');
@@ -87,6 +92,10 @@ const BASE = 'http://127.0.0.1:8787';
       { timeout: 15000 });
     await page.locator('#artboard').waitFor({ state: 'visible', timeout: 10000 });
     await page.locator('#selectionOverlay').waitFor({ state: 'attached', timeout: 10000 });
+    const splashDurationMs=Date.now()-splashShownAt;
+    assert(splashDurationMs<2500,'Artora splash blocked startup for too long: '+splashDurationMs+'ms');
+    assert.equal(splashChunkRequests.length,0,'Artora should not download splash image chunks before opening the editor.');
+    assert.equal(aiModuleRequests,0,'The AI runtime should not load during normal Artora startup.');
 
     const state = await page.evaluate(() => {
       const stage = document.querySelector('#canvasStage');
@@ -113,7 +122,8 @@ const BASE = 'http://127.0.0.1:8787';
       paintModeTogglePresent: !!document.querySelector('#paintModeToggle'),
       brushPresetCount: document.querySelectorAll('#brushPresetGrid [data-brush-preset-value]').length,
         undoPresent: !!document.querySelector('#undoAction'),
-        cssLoaded: Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('artora.css'))
+        cssLoaded: Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('artora.css')),
+        aiModuleNotLoaded: !document.querySelector('#artoraAiModule')
       };
     });
 
@@ -128,6 +138,8 @@ const BASE = 'http://127.0.0.1:8787';
     assert(state.stageHeight > 300, 'Artora canvas stage is too short: ' + JSON.stringify(state));
     assert(state.brushPresent && state.undoPresent, 'Artora core toolbar controls are missing: ' + JSON.stringify(state));
     assert(state.cssLoaded, 'Artora stylesheet was not loaded');
+    assert(state.aiModuleNotLoaded,'The AI module should be deferred until Background Remover is used.');
+    assert.equal(aiModuleRequests,0,'The AI module was requested during normal editor startup.');
     assert(total < 10000, 'Artora direct launch took too long: ' + total + 'ms');
     const colourToggle=page.locator('#toggleColourDock');
     const colourContents=page.locator('#colourDockContents');
@@ -444,7 +456,7 @@ const BASE = 'http://127.0.0.1:8787';
     assert.equal(failedRequests.length, 0, 'Artora failed requests: ' + failedRequests.join(' | '));
 
     await page.screenshot({ path: 'test-results/artora-launch-smoke.png', fullPage: true });
-    console.log('PASS Artora direct launch:', JSON.stringify({ totalMs: total, state }));
+    console.log('PASS Artora fast launch:', JSON.stringify({ totalMs: total, splashDurationMs, state }));
   } finally {
     await browser.close();
   }
