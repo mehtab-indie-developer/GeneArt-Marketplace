@@ -1684,7 +1684,7 @@ function updateMotionPathOverlay(){
  const svg=$('#motionPathOverlay');if(!svg)return;
  const clip=selectedClip(),frames=clip?clipKeyframes(clip):[];
  const visible=!!clip&&state.motionPathClipId===clip.id&&!!keyframeType(clip)&&frames.length>=2;
- svg.hidden=!visible;
+ svg.toggleAttribute('hidden',!visible);
  const line=svg.querySelector('[data-motion-path-line]'),group=svg.querySelector('[data-motion-path-points]'),current=svg.querySelector('[data-motion-current]');
  if(!visible){if(line)line.setAttribute('d','');if(group)group.innerHTML='';svg.dataset.motionPathSignature='';if(current)current.hidden=true;return;}
  const points=motionPathPoints(clip);
@@ -1703,8 +1703,9 @@ function updateMotionPathOverlay(){
  if(current){
   const isInside=state.playhead>=clip.start-.001&&state.playhead<=clip.start+clip.duration+.001;
   const animated=keyframeValuesAt(clip,state.playhead),keys=motionPathKeys(clip);
-  current.hidden=!isInside||!Number.isFinite(Number(animated[keys[0]]))||!Number.isFinite(Number(animated[keys[1]]));
-  if(!current.hidden){current.setAttribute('cx',clamp(animated[keys[0]],0,100));current.setAttribute('cy',clamp(animated[keys[1]],0,100));}
+  const currentVisible=isInside&&Number.isFinite(Number(animated[keys[0]]))&&Number.isFinite(Number(animated[keys[1]]));
+  current.toggleAttribute('hidden',!currentVisible);
+  if(currentVisible){current.setAttribute('cx',clamp(animated[keys[0]],0,100));current.setAttribute('cy',clamp(animated[keys[1]],0,100));}
  }
 }
 function startMotionPathDrag(event){
