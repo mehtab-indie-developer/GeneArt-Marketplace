@@ -385,3 +385,9 @@ body.gtv-modal-open{overflow:hidden}
  .gtv-feed-creator-follow-area{margin-top:11px;padding-top:10px}
  .gtv-feed-creator-socials{gap:8px}
 }
+
+
+/* Demo creator subscription and visible creator content counts */
+.gtv-test-subscribe-button{border-style:solid}
+.gtv-test-subscribe-button:disabled{opacity:1;cursor:pointer}
+.gtv-subscription-content-count{display:block;margin-top:6px;color:#9a742e;font-size:9px;font-weight:850;letter-spacing:.01em}
