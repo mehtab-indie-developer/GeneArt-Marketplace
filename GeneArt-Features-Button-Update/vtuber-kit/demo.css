@@ -11,3 +11,18 @@ body.preview-mode .sidebar,body.preview-mode .inspector{display:none}body.previe
 @media(max-width:560px){.topbar{padding:0 13px;height:58px}.brand-divider,.product-name,.demo-pill,.top-action{display:none}.topbar-right{gap:6px}.workspace{grid-template-columns:54px minmax(0,1fr);min-height:calc(100vh - 58px)}.sidebar{min-height:calc(100vh - 58px);padding:13px 5px}.main-workspace{padding:20px 12px}.page-heading p{font-size:10px}.heading-actions>*{flex:1}.stage-wrap{padding:7px;min-height:160px}.stage-footer{font-size:8px}.template-grid{gap:7px}.template-art{height:60px}.template-copy strong{font-size:9px}.template-copy small{font-size:7px}.inspector-heading{padding:14px}.inspector-panel{padding:12px}.exit-link{font-size:0}.exit-link span{font-size:14px}}
 
 .avatar-thumb img{width:100%;height:100%;object-fit:cover;border-radius:12px}.avatar-thumb img+i{z-index:1}
+
+
+/* Three primary workspaces */
+.workspace-tabs{display:flex;align-items:center;gap:5px;padding:4px;border:1px solid #282e40;background:#111622;border-radius:12px;margin-left:auto;margin-right:18px}
+.workspace-tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px 14px;border:1px solid transparent;border-radius:8px;background:transparent;color:#a6afc2;font-size:11px;font-weight:700;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.workspace-tab>span{font-size:15px;color:#ae9af4}
+.workspace-tab:hover{background:#1b2030;color:#f0edff}
+.workspace-tab.active{background:linear-gradient(120deg,#32264d,#25203c);border-color:#68558e;color:#f1eaff;box-shadow:inset 0 0 0 1px #a98aff18}
+.workspace-tab.active>span{color:#d7c5ff}
+.nav-item[hidden],.template-section[hidden]{display:none!important}
+.workspace-label{color:#c2b2f9}
+.template-section{transition:opacity .18s ease}
+@media(max-width:1150px){.workspace-tabs{margin-right:10px;gap:2px}.workspace-tab{padding:8px 10px;font-size:10px}}
+@media(max-width:850px){.topbar{gap:8px}.workspace-tabs{margin-left:auto;margin-right:5px}.workspace-tab{padding:8px 9px;gap:5px;font-size:9px}.topbar-right{gap:6px}.demo-pill{display:none}}
+@media(max-width:560px){.topbar{height:auto;min-height:58px;flex-wrap:wrap;padding:8px 12px;gap:7px}.brand{flex:1 1 auto}.topbar-right{margin-left:auto}.workspace-tabs{order:3;flex:1 0 100%;margin:0;justify-content:stretch;gap:4px}.workspace-tab{flex:1;padding:9px 5px;font-size:9px;gap:4px}.workspace-tab>span{font-size:13px}.workspace{min-height:calc(100vh - 105px)}.sidebar{min-height:calc(100vh - 105px)}}
