@@ -7,7 +7,7 @@
 <meta name="description" content="GTV by GeneArt — video discovery platform.">
 <title>GTV — GeneArt Video Theatre</title>
 <link rel="icon" href="../assets/features/cards/gtv.webp" type="image/webp">
-<link rel="stylesheet" href="gtv.css?v=20261213-demo-subscription-profile-04">
+<link rel="stylesheet" href="gtv.css?v=20261213-player-detail-layout-05">
 </head>
 <body>
 <header class="gtv-topbar">
@@ -270,14 +270,40 @@
     <a class="gtv-profile-brand" href="index.html"><span class="gtv-profile-brand-mark">G</span><span><strong>GTV</strong><small>GENEART VIDEO THEATRE</small></span></a>
     <button class="gtv-video-detail-back" type="button" data-gtv-close>← Back to GTV</button>
    </header>
-   <main class="gtv-video-detail-content">
-    <div class="gtv-video-detail-thumbnail" id="gtvVideoDetailThumbnail" aria-label="Video or Short thumbnail"></div>
-    <h1 id="gtvVideoDetailTitle"></h1>
-    <button class="gtv-gtv-subscribe-button gtv-video-detail-subscribe" id="gtvVideoDetailSubscribe" type="button" hidden>Subscribe</button>
-    <section class="gtv-video-detail-social-area" aria-labelledby="gtvVideoDetailSocialTitle">
-     <h2 id="gtvVideoDetailSocialTitle">Follow me on all social platforms</h2>
-     <div class="gtv-profile-platform-links gtv-video-detail-socials" id="gtvVideoDetailSocials" aria-label="Creator social platforms"></div>
+   <main class="gtv-video-detail-layout">
+    <section class="gtv-video-detail-main" id="gtvVideoDetailMain" aria-label="Selected video and related content">
+     <div class="gtv-video-detail-player-wrap">
+      <div class="gtv-video-detail-player" id="gtvVideoDetailPlayer" aria-label="Video player"></div>
+      <a class="gtv-video-detail-external" id="gtvVideoDetailExternalLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open on platform ↗</a>
+     </div>
+     <section class="gtv-video-detail-information">
+      <h1 id="gtvVideoDetailTitle"></h1>
+      <p class="gtv-video-detail-meta" id="gtvVideoDetailMeta"></p>
+      <div class="gtv-video-detail-creator">
+       <div class="gtv-video-detail-creator-avatar" id="gtvVideoDetailCreatorAvatar"></div>
+       <strong id="gtvVideoDetailCreatorName">GTV creator</strong>
+       <button class="gtv-gtv-subscribe-button gtv-video-detail-subscribe" id="gtvVideoDetailSubscribe" type="button" hidden>Subscribe Me</button>
+      </div>
+      <p class="gtv-video-detail-description" id="gtvVideoDetailDescription" hidden></p>
+      <div class="gtv-video-detail-tags" id="gtvVideoDetailTags"></div>
+      <section class="gtv-video-detail-social-area" aria-labelledby="gtvVideoDetailSocialTitle">
+       <h2 id="gtvVideoDetailSocialTitle">Follow Me</h2>
+       <div class="gtv-profile-platform-links gtv-video-detail-socials" id="gtvVideoDetailSocials" aria-label="Creator social platforms"></div>
+      </section>
+     </section>
+     <section class="gtv-video-detail-related-area" aria-labelledby="gtvVideoDetailRelatedTitle">
+      <h2 id="gtvVideoDetailRelatedTitle">Related videos from other creators</h2>
+      <div class="gtv-video-detail-related" id="gtvVideoDetailRelated"></div>
+     </section>
     </section>
+    <aside class="gtv-video-detail-sidebar" aria-labelledby="gtvVideoDetailCreatorHeading">
+     <div class="gtv-video-detail-sidebar-heading">
+      <span class="gtv-modal-kicker">CREATOR LIBRARY</span>
+      <h2 id="gtvVideoDetailCreatorHeading">More from this creator</h2>
+      <p>Videos and Shorts from this creator.</p>
+     </div>
+     <div class="gtv-video-detail-creator-videos" id="gtvVideoDetailCreatorVideos"></div>
+    </aside>
    </main>
   </div>
  </div>
@@ -285,6 +311,6 @@
 
 <div class="gtv-mini-toast" id="gtvToast" role="status" aria-live="polite"></div>
 <script src="data/test-feed.js?v=20261213-catalogue-01" defer></script>
-<script src="gtv.js?v=20261213-demo-subscription-profile-04" defer></script>
+<script src="gtv.js?v=20261213-player-detail-layout-05" defer></script>
 </body>
 </html>
