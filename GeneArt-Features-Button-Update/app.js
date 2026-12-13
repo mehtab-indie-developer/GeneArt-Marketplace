@@ -9633,3 +9633,5 @@ if (document.readyState === 'loading') {
 // Retry source ZIP build after including uppercase PNG extensions.
 
 // Retry CC0 import with correct Splat Pack source PNG count.
+
+// Deploy uploaded CC0 VFX source packs after successful GitHub upload.
