@@ -293,9 +293,295 @@ function buildGeneArtUiCutoutComponents(pack){
  add('20-decorative-hud-corner-set',260,260,
   '<path d="M16 104V18H104M156 18H244V104M16 156V244H104M156 244H244V156" fill="none" stroke="'+a+'" stroke-width="5" stroke-linecap="square"/><path d="M16 55H60M200 55H244M16 205H60M200 205H244" stroke="'+b+'" stroke-width="3"/>'+glyph(88,88,84,pack.glyph)+'<circle cx="130" cy="130" r="108" fill="none" stroke="'+c+'" stroke-opacity=".24" stroke-width="2" stroke-dasharray="3 10"/>'
  );
+ if(pack.specializedUi) items.push(...buildGeneArtUiSpecializedComponents(pack));
  return items;
 }
+
+function geneArtUiSpecializedSpecs(kind){
+ if(kind==='screen-frame') return [
+  ['widescreen-game-frame',1920,1080,'frame','WIDESCREEN GAME FRAME'],
+  ['ultrawide-cinematic-frame',2560,1080,'frame','ULTRAWIDE CINEMATIC FRAME'],
+  ['portrait-game-screen-frame',1080,1920,'frame','PORTRAIT GAME FRAME'],
+  ['mobile-game-screen-frame',900,1600,'frame','MOBILE GAME FRAME'],
+  ['cinematic-letterbox-overlay',1920,1080,'overlay','CINEMATIC LETTERBOX'],
+  ['ornate-corner-bracket-set',520,520,'frame','ORNATE CORNER BRACKETS'],
+  ['angular-corner-bracket-set',520,520,'frame','ANGULAR CORNER BRACKETS'],
+  ['top-edge-hud-trim',1920,180,'frame','TOP EDGE HUD TRIM'],
+  ['bottom-edge-hud-trim',1920,220,'frame','BOTTOM EDGE HUD TRIM'],
+  ['left-edge-hud-trim',240,1080,'frame','LEFT EDGE HUD TRIM'],
+  ['right-edge-hud-trim',240,1080,'frame','RIGHT EDGE HUD TRIM'],
+  ['center-top-title-frame',900,190,'panel','CENTER TITLE FRAME'],
+  ['player-status-frame',720,260,'panel','PLAYER STATUS FRAME'],
+  ['objective-tracker-frame',680,280,'panel','OBJECTIVE TRACKER FRAME'],
+  ['minimap-window-frame',520,520,'map','MINIMAP WINDOW FRAME'],
+  ['tactical-map-window-frame',900,760,'map','TACTICAL MAP WINDOW'],
+  ['inventory-screen-frame',1120,760,'panel','INVENTORY SCREEN FRAME'],
+  ['settings-menu-frame',980,720,'panel','SETTINGS MENU FRAME'],
+  ['pause-menu-screen-frame',1200,780,'panel','PAUSE MENU FRAME'],
+  ['dialogue-window-frame',1160,300,'panel','DIALOGUE WINDOW FRAME'],
+  ['quest-notification-frame',780,220,'panel','QUEST NOTIFICATION'],
+  ['boss-health-frame',1200,150,'bar','BOSS HEALTH FRAME'],
+  ['health-bar-frame',760,116,'bar','HEALTH BAR FRAME'],
+  ['shield-bar-frame',760,116,'bar','SHIELD BAR FRAME'],
+  ['mana-energy-bar-frame',760,116,'bar','ENERGY BAR FRAME'],
+  ['xp-progress-frame',960,110,'bar','EXPERIENCE PROGRESS FRAME'],
+  ['segmented-progress-frame',940,130,'bar','SEGMENTED PROGRESS FRAME'],
+  ['primary-action-button-frame',420,150,'button','PRIMARY ACTION BUTTON'],
+  ['secondary-action-button-frame',420,150,'button','SECONDARY ACTION BUTTON'],
+  ['vertical-action-button-frame',220,320,'button','VERTICAL ACTION BUTTON'],
+  ['navigation-tab-strip-frame',900,160,'panel','NAVIGATION TAB STRIP'],
+  ['inventory-slot-frame-set',760,230,'panel','INVENTORY SLOT SET'],
+  ['rare-item-card-frame',520,700,'panel','RARE ITEM CARD FRAME'],
+  ['legendary-item-card-frame',520,700,'panel','LEGENDARY ITEM CARD'],
+  ['tooltip-window-frame',680,360,'panel','TOOLTIP WINDOW FRAME'],
+  ['notification-banner-frame',900,200,'panel','NOTIFICATION BANNER'],
+  ['quest-marker-frame-set',600,240,'marker','QUEST MARKER SET'],
+  ['waypoint-marker-frame-set',640,320,'marker','WAYPOINT MARKER SET'],
+  ['crosshair-reticle-frame-set',600,600,'reticle','CROSSHAIR RETICLE SET'],
+  ['compass-strip-frame',1200,160,'compass','COMPASS STRIP FRAME']
+ ];
+ return [
+  ['battle-royale-full-screen-hud',1920,1080,'overlay','BATTLE ROYALE FULL SCREEN HUD'],
+  ['battle-royale-minimap-widget',480,480,'map','BATTLE ROYALE MINIMAP'],
+  ['squad-status-stack',620,420,'squad','SQUAD STATUS STACK'],
+  ['compass-bearing-strip',1300,160,'compass','COMPASS BEARING STRIP'],
+  ['health-armor-boost-bars',820,240,'bar','HEALTH ARMOR BOOST'],
+  ['ammo-weapon-display',760,270,'weapon','AMMO WEAPON DISPLAY'],
+  ['weapon-slot-strip',920,220,'weapon','WEAPON SLOT STRIP'],
+  ['grenade-utility-slots',640,200,'weapon','GRENADE UTILITY SLOTS'],
+  ['kill-feed-stack',720,360,'feed','ELIMINATION KILL FEED'],
+  ['elimination-confirmation-banner',860,180,'feed','ELIMINATION CONFIRMATION'],
+  ['damage-direction-indicator-set',720,620,'indicator','DAMAGE DIRECTION INDICATORS'],
+  ['hit-marker-reticle-set',620,620,'reticle','HIT MARKER RETICLES'],
+  ['ads-crosshair-sets',520,520,'reticle','AIM DOWN SIGHT CROSSHAIRS'],
+  ['jump-parachute-altimeter',420,640,'bar','PARACHUTE ALTITUDE METER'],
+  ['safe-zone-shrink-timer',560,240,'panel','SAFE ZONE SHRINK TIMER'],
+  ['player-count-survivors-counter',440,180,'badge','SURVIVORS COUNTER'],
+  ['kill-counter-widget',440,180,'badge','ELIMINATION COUNTER'],
+  ['squad-revive-progress',640,180,'bar','SQUAD REVIVE PROGRESS'],
+  ['knocked-state-warning',560,180,'panel','KNOCKED STATE WARNING'],
+  ['interaction-prompt-widget',540,180,'button','INTERACTION PROMPT'],
+  ['loot-pickup-card-stack',640,360,'panel','LOOT PICKUP CARDS'],
+  ['loot-rarity-pickup-labels',600,220,'badge','LOOT RARITY LABELS'],
+  ['teammate-marker-set',680,280,'marker','TEAMMATE MARKERS'],
+  ['enemy-ping-marker-set',680,280,'marker','ENEMY PING MARKERS'],
+  ['map-waypoint-distance-tag',560,180,'marker','WAYPOINT DISTANCE TAG'],
+  ['quick-heal-wheel',620,620,'reticle','QUICK HEAL WHEEL'],
+  ['tactical-equipment-charge',620,180,'bar','TACTICAL EQUIPMENT CHARGE'],
+  ['reload-state-indicator',460,180,'bar','RELOAD STATE INDICATOR'],
+  ['low-ammo-warning',460,180,'panel','LOW AMMO WARNING'],
+  ['low-health-vignette-overlay',1920,1080,'overlay','LOW HEALTH SCREEN VIGNETTE'],
+  ['armor-break-hit-alert',500,180,'panel','ARMOR BREAK ALERT'],
+  ['grenade-danger-warning',600,220,'panel','GRENADE DANGER WARNING'],
+  ['zone-damage-warning',600,220,'panel','ZONE DAMAGE WARNING'],
+  ['air-drop-alert-banner',840,190,'panel','AIR DROP ALERT'],
+  ['supply-drop-marker',480,560,'marker','SUPPLY DROP MARKER'],
+  ['vehicle-entry-prompt',560,180,'button','VEHICLE ENTRY PROMPT'],
+  ['match-phase-notification',740,180,'panel','MATCH PHASE NOTIFICATION'],
+  ['squad-voice-status',620,180,'squad','SQUAD VOICE STATUS'],
+  ['network-ping-status',480,180,'badge','NETWORK PING STATUS'],
+  ['spectator-player-card',720,260,'panel','SPECTATOR PLAYER CARD']
+ ];
+}
+function buildGeneArtUiSpecializedComponents(pack){
+ const p=pack.palette,a=p[1],b=p[2],c=p[3],items=[];
+ const specs=geneArtUiSpecializedSpecs(pack.specializedUi);
+ const txt=(x,y,t,size,color)=>geneArtUiText(x,y,t,size,color||'#f4f8ff',850);
+ const add=(name,w,h,body)=>items.push({name:name,width:w,height:h,svg:geneArtUiCutoutSvg(pack,w,h,body)});
+ const slug=(v)=>String(v).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ specs.forEach((spec,index)=>{
+  const name=String(index+21).padStart(2,'0')+'-'+spec[0],w=spec[1],h=spec[2],type=spec[3],label=spec[4];
+  const m=Math.max(8,Math.round(Math.min(w,h)*.035)),cut=Math.max(14,Math.round(Math.min(w,h)*.065)),sw=Math.max(2,Math.round(Math.min(w,h)*.009));
+  const outer='M'+(m+cut)+' '+m+'H'+(w-m-cut)+'L'+(w-m)+' '+(m+cut)+'V'+(h-m-cut)+'L'+(w-m-cut)+' '+(h-m)+'H'+(m+cut)+'L'+m+' '+(h-m-cut)+'V'+(h?m+cut:m)+'Z';
+  const inner='M'+(m+cut+sw*3)+' '+(m+sw*3)+'H'+(w-m-cut-sw*3)+'L'+(w-m-sw*3)+' '+(m+cut+sw*3)+'V'+(h-m-cut-sw*3)+'L'+(w-m-cut-sw*3)+' '+(h-m-sw*3)+'H'+(m+cut+sw*3)+'L'+(m+sw*3)+' '+(h-m-cut-sw*3)+'V'+(m+cut+sw*3)+'Z';
+  const corners='<path d="M'+m+' '+(m+cut)+'V'+m+'H'+(m+cut)+'M'+(w-m-cut)+' '+m+'H'+(w-m)+'V'+(m+cut)+'M'+m+' '+(h-m-cut)+'V'+(h-m)+'H'+(m+cut)+'M'+(w-m-cut)+' '+(h-m)+'H'+(w-m)+'V'+(h-m-cut)+'" fill="none" stroke="'+a+'" stroke-width="'+(sw*2.3)+'" stroke-linecap="square"/>'+
+   '<circle cx="'+(m+cut*.48)+'" cy="'+(m+cut*.48)+'" r="'+Math.max(3,sw*1.4)+'" fill="'+c+'"/><circle cx="'+(w-m-cut*.48)+'" cy="'+(m+cut*.48)+'" r="'+Math.max(3,sw*1.4)+'" fill="'+c+'"/><circle cx="'+(m+cut*.48)+'" cy="'+(h-m-cut*.48)+'" r="'+Math.max(3,sw*1.4)+'" fill="'+c+'"/><circle cx="'+(w-m-cut*.48)+'" cy="'+(h-m-cut*.48)+'" r="'+Math.max(3,sw*1.4)+'" fill="'+c+'"/>';
+  const frame='<path d="'+outer+'" fill="none" stroke="'+a+'" stroke-width="'+sw*2.2+'" stroke-linejoin="round" filter="url(#cut-shadow)"/><path d="'+inner+'" fill="none" stroke="'+b+'" stroke-opacity=".8" stroke-width="'+sw+'" stroke-dasharray="'+Math.max(8,sw*5)+' '+Math.max(5,sw*3)+'"/>'+corners+
+   '<path d="M'+(w*.34)+' '+m+'H'+(w*.44)+'M'+(w*.56)+' '+m+'H'+(w*.66)+'M'+(w*.34)+' '+(h-m)+'H'+(w*.44)+'M'+(w*.56)+' '+(h-m)+'H'+(w*.66)+'" stroke="'+c+'" stroke-width="'+sw*1.7+'" stroke-linecap="round"/>';
+  let body='';
+  if(type==='frame'){
+   body=frame;
+   if(h<300||w<300) body+='<path d="M'+(m+cut*.3)+' '+(h*.5)+'H'+(m+cut*1.1)+'M'+(w-m-cut*1.1)+' '+(h*.5)+'H'+(w-m-cut*.3)+'" stroke="'+c+'" stroke-width="'+sw*2+'" stroke-linecap="round"/>';
+  }else if(type==='overlay'){
+   const topH=Math.max(52,Math.round(h*.115)),botH=Math.max(64,Math.round(h*.16));
+   body='<path d="M0 0H'+w+'V'+topH+'L'+(w*.86)+' '+(topH*.76)+'H'+(w*.14)+'L0 '+topH+'Z" fill="#071321" fill-opacity=".78" stroke="'+a+'" stroke-width="'+sw*2+'"/>'+
+    '<path d="M0 '+(h-botH)+'L'+(w*.14)+' '+(h-botH*.76)+'H'+(w*.86)+'L'+w+' '+(h-botH)+'V'+h+'H0Z" fill="#071321" fill-opacity=".84" stroke="'+a+'" stroke-width="'+sw*2+'"/>'+
+    '<path d="M0 '+topH+'V'+(h-botH)+'M'+w+' '+topH+'V'+(h-botH)+'" stroke="'+b+'" stroke-width="'+sw*1.5+'" stroke-dasharray="12 10"/>'+
+    '<path d="M'+(w*.08)+' '+(topH*.66)+'H'+(w*.3)+'M'+(w*.7)+' '+(topH*.66)+'H'+(w*.92)+'M'+(w*.08)+' '+(h-botH*.38)+'H'+(w*.32)+'M'+(w*.68)+' '+(h-botH*.38)+'H'+(w*.92)+'" stroke="'+c+'" stroke-width="'+sw*1.8+'"/>'+
+    corners;
+   if(pack.specializedUi==='battle-royale') body+='<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="none" stroke="'+b+'" stroke-opacity=".26" stroke-width="'+sw*4+'"/>';
+  }else if(type==='panel'){
+   const r=Math.max(12,Math.round(Math.min(w,h)*.055)),head=Math.max(34,Math.round(h*.23));
+   body='<rect x="'+m+'" y="'+m+'" width="'+(w-m*2)+'" height="'+(h-m*2)+'" rx="'+r+'" fill="url(#cut-plate)" stroke="'+a+'" stroke-width="'+sw*2+'"/>'+
+    '<path d="M'+(m+r*.7)+' '+(m+head)+'H'+(w-m-r*.7)+'" stroke="'+b+'" stroke-opacity=".74" stroke-width="'+sw*1.5+'"/>'+
+    '<path d="M'+(m+18)+' '+(m+head*.52)+'H'+(w-m-18)+'" stroke="'+c+'" stroke-opacity=".34" stroke-width="'+sw+'"/>'+
+    '<circle cx="'+(m+22)+'" cy="'+(m+head*.52)+'" r="'+Math.max(4,sw*1.7)+'" fill="'+c+'" filter="url(#cut-glow)"/>'+
+    txt(m+42,m+head*.64,label,Math.max(10,Math.min(21,Math.round(h*.075))),'#e9f2fb')+
+    '<path d="M'+(m+26)+' '+(m+head+Math.round(h*.16))+'H'+(w-m-34)+'M'+(m+26)+' '+(m+head+Math.round(h*.3))+'H'+(w-m-90)+'M'+(m+26)+' '+(m+head+Math.round(h*.44))+'H'+(w-m-60)+'" stroke="#9db4c8" stroke-opacity=".46" stroke-width="'+Math.max(2,sw*1.3)+'" stroke-linecap="round"/>'+
+    '<path d="M'+(w-m-74)+' '+(h-m-32)+'h48" stroke="'+a+'" stroke-width="'+sw*2+'" stroke-linecap="round"/>';
+  }else if(type==='bar'){
+   const barX=m+Math.max(18,w*.08),barW=w-2*barX,barH=Math.max(13,Math.min(34,h*.2)),barY=h*.58;
+   body='<rect x="'+m+'" y="'+m+'" width="'+(w-m*2)+'" height="'+(h-m*2)+'" rx="'+Math.max(10,h*.1)+'" fill="#081522" fill-opacity=".96" stroke="'+a+'" stroke-width="'+sw*2+'"/>'+
+    txt(barX,h*.34,label,Math.max(12,Math.min(23,h*.14)),'#eaf3fc')+
+    '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="'+barH/2+'" fill="#040b13" stroke="#51657a" stroke-width="'+sw+'"/>'+
+    '<rect x="'+barX+'" y="'+barY+'" width="'+(barW*(.58+(index%4)*.09))+'" height="'+barH+'" rx="'+barH/2+'" fill="url(#cut-accent)" filter="url(#cut-glow)"/>'+
+    Array.from({length:10},(_,i)=>'<path d="M'+(barX+i*barW/9)+' '+(barY-7)+'v'+(barH+14)+'" stroke="#e3eff9" stroke-opacity=".32" stroke-width="'+Math.max(1,sw/2)+'"/>').join('')+
+    txt(w-m-68,h*.35,String(58+(index*7)%41)+'% ',Math.max(11,Math.min(20,h*.13)),c);
+  }else if(type==='button'){
+   const bw=w*.76,bh=h*.48,bx=(w-bw)/2,by=(h-bh)/2;
+   body='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="'+Math.max(10,bh*.22)+'" fill="#071321" stroke="'+a+'" stroke-width="'+sw*2.2+'" filter="url(#cut-shadow)"/>'+
+    '<rect x="'+(bx+sw*2)+'" y="'+(by+sw*2)+'" width="'+(bw-sw*4)+'" height="'+(bh-sw*4)+'" rx="'+Math.max(7,bh*.17)+'" fill="url(#cut-accent-soft)" stroke="'+b+'" stroke-width="'+sw+'"/>'+
+    '<path d="M'+(bx+18)+' '+(by+bh*.25)+'H'+(bx+bw-18)+'" stroke="'+c+'" stroke-opacity=".4" stroke-width="'+sw+'"/>'+
+    txt(w*.25,h*.57,label,Math.max(11,Math.min(22,bh*.28)),'#f5f9ff')+
+    '<path d="m'+(bx+bw*.83)+' '+(by+bh*.42)+' 12 10-12 10" fill="none" stroke="'+c+'" stroke-width="'+sw*2+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  }else if(type==='map'){
+   const cx=w/2,cy=h/2,rad=Math.min(w,h)*.38;
+   body='<circle cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="#0a1c29" stroke="'+a+'" stroke-width="'+sw*2.2+'"/>'+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="'+(rad*.77)+'" fill="none" stroke="'+b+'" stroke-width="'+sw+'" stroke-dasharray="7 7"/>'+
+    '<path d="M'+cx+' '+(cy-rad*.94)+'V'+(cy+rad*.94)+'M'+(cx-rad*.94)+' '+cy+'H'+(cx+rad*.94)+'M'+(cx-rad*.65)+' '+(cy-rad*.65)+'L'+(cx+rad*.65)+' '+(cy+rad*.65)+'M'+(cx+rad*.65)+' '+(cy-rad*.65)+'L'+(cx-rad*.65)+' '+(cy+rad*.65)+'" stroke="#91a9bf" stroke-opacity=".22" stroke-width="'+sw+'"/>'+
+    '<path d="M'+(cx-rad*.7)+' '+(cy+rad*.5)+'L'+(cx-rad*.25)+' '+(cy+rad*.12)+'L'+(cx+rad*.05)+' '+(cy+rad*.28)+'L'+(cx+rad*.58)+' '+(cy-rad*.5)+'" fill="none" stroke="'+c+'" stroke-width="'+sw*2.5+'" stroke-linecap="round"/>'+
+    '<circle cx="'+(cx+rad*.58)+'" cy="'+(cy-rad*.5)+'" r="'+sw*3+'" fill="'+c+'" filter="url(#cut-glow)"/>'+
+    '<path d="M'+(cx-rad*.1)+' '+(cy-rad*.9)+'l'+(rad*.12)+' '+(rad*.26)+'h'+(-rad*.24)+'z" fill="'+a+'"/>';
+  }else if(type==='compass'){
+   const mid=h*.55;
+   body='<rect x="'+m+'" y="'+(h*.19)+'" width="'+(w-m*2)+'" height="'+(h*.62)+'" rx="'+(h*.18)+'" fill="#071421" fill-opacity=".9" stroke="'+a+'" stroke-width="'+sw*1.8+'"/>'+
+    '<path d="M'+(m+18)+' '+mid+'H'+(w-m-18)+'" stroke="'+b+'" stroke-width="'+sw+'"/>'+
+    Array.from({length:25},(_,i)=>{const x=m+30+i*(w-2*m-60)/24,tall=i%6===0? h*.25:i%3===0?h*.16:h*.09;return '<path d="M'+x+' '+(mid-tall/2)+'v'+tall+'" stroke="'+(i%6===0?c:a)+'" stroke-width="'+(i%6===0?sw*1.8:sw)+'"/>';}).join('')+
+    ['W','NW','N','NE','E'].map((v,i)=>txt(m+50+i*(w-2*m-100)/4,h*.43,v,Math.max(10,h*.12),i===2?c:'#c2d2df')).join('')+
+    '<path d="m'+(w/2)+' '+(h*.72)+'-12 20h24z" fill="'+c+'" filter="url(#cut-glow)"/>';
+  }else if(type==='reticle'){
+   const cx=w/2,cy=h/2,r=Math.min(w,h)*.28,gap=Math.max(12,r*.2);
+   body='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+a+'" stroke-width="'+sw*1.5+'" stroke-dasharray="20 13"/>'+
+    '<path d="M'+cx+' '+(cy-r-gap)+'V'+(cy-gap)+'M'+cx+' '+(cy+gap)+'V'+(cy+r+gap)+'M'+(cx-r-gap)+' '+cy+'H'+(cx-gap)+'M'+(cx+gap)+' '+cy+'H'+(cx+r+gap)+'" stroke="'+b+'" stroke-width="'+sw*2.2+'" stroke-linecap="round"/>'+
+    '<path d="m'+cx+' '+(cy-10)+' 10 10-10 10-10-10z" fill="none" stroke="'+c+'" stroke-width="'+sw*1.4+'"/>'+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="'+sw*1.4+'" fill="'+c+'" filter="url(#cut-glow)"/>'+
+    '<path d="M'+(cx-r*.8)+' '+(cy-r*.8)+'l-12-12m'+(cx+r*.8)+' '+(cy-r*.8)+'l12-12m'+(cx-r*.8)+' '+(cy+r*.8)+'l-12 12m'+(cx+r*.8)+' '+(cy+r*.8)+'l12 12" stroke="'+a+'" stroke-width="'+sw*1.8+'" stroke-linecap="round"/>';
+  }else if(type==='badge'){
+   const cx=w/2,cy=h/2,r=Math.min(w,h)*.33;
+   body='<path d="M'+cx+' '+(cy-r*1.35)+'L'+(cx+r*1.18)+' '+(cy-r*.68)+'L'+(cx+r*1.18)+' '+(cy+r*.52)+'L'+cx+' '+(cy+r*1.35)+'L'+(cx-r*1.18)+' '+(cy+r*.52)+'L'+(cx-r*1.18)+' '+(cy-r*.68)+'Z" fill="url(#cut-plate)" stroke="'+a+'" stroke-width="'+sw*2.2+'"/>'+
+    '<circle cx="'+cx+'" cy="'+(cy-r*.15)+'" r="'+r*.55+'" fill="url(#cut-accent-soft)" stroke="'+c+'" stroke-width="'+sw+'"/>'+
+    '<path d="m'+(cx-r*.24)+' '+(cy-r*.1)+'l'+(r*.2)+' '+(r*.22)+' '+(r*.45)+'-'+(r*.52)+'" fill="none" stroke="#f5fbff" stroke-width="'+sw*2+'" stroke-linecap="round" stroke-linejoin="round"/>'+
+    txt(w*.28,h*.86,label,Math.max(9,h*.1),'#eff6fc');
+  }else if(type==='weapon'){
+   body='<rect x="'+m+'" y="'+(h*.16)+'" width="'+(w-m*2)+'" height="'+(h*.68)+'" rx="'+(h*.16)+'" fill="#071421" stroke="'+a+'" stroke-width="'+sw*1.7+'"/>'+
+    '<path d="M'+(w*.12)+' '+(h*.48)+'h'+(w*.2)+'l'+(w*.06)+'-'+(h*.1)+'h'+(w*.26)+'l'+(w*.06)+' '+(h*.1)+'h'+(w*.25)+'v'+(h*.08)+'h-'+(w*.24)+'l-'+(w*.03)+' '+(h*.2)+'h-'+(w*.08)+'l-'+(w*.02)+'-'+(h*.2)+'h-'+(w*.2)+'l-'+(w*.04)+' '+(h*.12)+'h-'+(w*.1)+'v-'+(h*.2)+'h-'+(w*.16)+'z" fill="#536a7d" stroke="'+b+'" stroke-width="'+sw+'"/>'+
+    '<path d="M'+(w*.2)+' '+(h*.4)+'h'+(w*.22)+'m'+(w*.05)+' 0h'+(w*.2)+'m'+(w*.1)+' 0h'+(w*.12)+'" stroke="'+c+'" stroke-width="'+sw*1.8+'" stroke-linecap="round"/>'+
+    txt(w*.12,h*.31,'WEAPON / READY',Math.max(9,h*.1),'#c8d7e5')+
+    txt(w*.64,h*.75,'30  /  180',Math.max(12,h*.16),'#f7fbff');
+  }else if(type==='feed'){
+   const rows=type==='feed'?3:2;
+   body=Array.from({length:rows},(_,i)=>{const y=m+i*(h-2*m)/rows,hh=(h-2*m)/rows-5;return '<rect x="'+m+'" y="'+y+'" width="'+(w-2*m)+'" height="'+hh+'" rx="'+Math.max(6,hh*.2)+'" fill="#081522" fill-opacity=".94" stroke="'+(i===0?a:b)+'" stroke-opacity=".68"/>'+
+    '<circle cx="'+(m+hh*.48)+'" cy="'+(y+hh*.5)+'" r="'+hh*.22+'" fill="url(#cut-accent-soft)" stroke="'+c+'"/>'+
+    '<path d="M'+(m+hh*.36)+' '+(y+hh*.5)+'h'+(hh*.24)+'m-'+(hh*.12)+'-'+(hh*.12)+'v'+(hh*.24)+'" stroke="'+c+'" stroke-width="'+Math.max(2,sw)+'"/>'+
+    txt(m+hh*.95,y+hh*.43,i===0?'NOVA-07':'SQUAD / '+(i+1),Math.max(9,hh*.17),'#edf5fc')+
+    txt(w-m-hh*1.5,y+hh*.43,'ELIMINATED',Math.max(8,hh*.14),i===0?c:'#a9bdce');}).join('');
+  }else if(type==='squad'){
+   body=Array.from({length:4},(_,i)=>{const y=m+i*(h-2*m)/4,hh=(h-2*m)/4-5;return '<rect x="'+m+'" y="'+y+'" width="'+(w-2*m)+'" height="'+hh+'" rx="'+Math.max(6,hh*.2)+'" fill="#091725" stroke="'+[a,b,c,a][i]+'" stroke-opacity=".72"/>'+
+    '<circle cx="'+(m+hh*.48)+'" cy="'+(y+hh*.5)+'" r="'+hh*.23+'" fill="'+[a,b,c,a][i]+'" fill-opacity=".18" stroke="'+[a,b,c,a][i]+'"/>'+
+    txt(m+hh*.88,y+hh*.42,'TEAM '+(i+1)+'  /  PLAYER 0'+(i+1),Math.max(9,hh*.16),'#f0f6fc')+
+    '<rect x="'+(w-m-hh*2.4)+'" y="'+(y+hh*.34)+'" width="'+(hh*1.35)+'" height="'+Math.max(5,hh*.12)+'" rx="4" fill="#263a4b"/><rect x="'+(w-m-hh*2.4)+'" y="'+(y+hh*.34)+'" width="'+(hh*.92)+'" height="'+Math.max(5,hh*.12)+'" rx="4" fill="'+[a,b,c,a][i]+'"/>';}).join('');
+  }else if(type==='indicator'){
+   const cx=w/2,cy=h/2,r=Math.min(w,h)*.34;
+   body='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+b+'" stroke-opacity=".18" stroke-width="'+sw*5+'" stroke-dasharray="24 18"/>'+
+    '<path d="M'+cx+' '+(cy-r)+'Q'+(cx+r*.24)+' '+(cy-r*.3)+' '+(cx+r*.72)+' '+(cy-r*.72)+'M'+(cx+r)+' '+cy+'Q'+(cx+r*.3)+' '+(cy+r*.22)+' '+(cx+r*.72)+' '+(cy+r*.72)+'M'+cx+' '+(cy+r)+'Q'+(cx-r*.25)+' '+(cy+r*.3)+' '+(cx-r*.72)+' '+(cy+r*.72)+'M'+(cx-r)+' '+cy+'Q'+(cx-r*.3)+' '+(cy-r*.24)+' '+(cx-r*.72)+' '+(cy-r*.72)+'" fill="none" stroke="'+a+'" stroke-width="'+sw*3+'" stroke-linecap="round"/>'+
+    '<path d="m'+cx+' '+(cy-r-20)+'-18 28h36zM'+(cx+r+20)+' '+cy+'l-28-18v36zM'+cx+' '+(cy+r+20)+'l-18-28h36zM'+(cx-r-20)+' '+cy+'l28-18v36z" fill="'+c+'" filter="url(#cut-glow)"/>'+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="'+Math.max(5,sw*2)+'" fill="#f7fbff"/>';
+  }else if(type==='marker'){
+   const cx=w/2,cy=h*.46,r=Math.min(w,h)*.22;
+   body='<path d="M'+cx+' '+(cy+r*1.9)+'Q'+(cx-r*1.75)+' '+(cy-r*.15)+' '+(cx-r*1.28)+' '+(cy-r*1.18)+'Q'+cx+' '+(cy-r*2.25)+' '+(cx+r*1.28)+' '+(cy-r*1.18)+'Q'+(cx+r*1.75)+' '+(cy-r*.15)+' '+cx+' '+(cy+r*1.9)+'Z" fill="url(#cut-accent-soft)" stroke="'+a+'" stroke-width="'+sw*2+'"/>'+
+    '<circle cx="'+cx+'" cy="'+(cy-r*.65)+'" r="'+r*.56+'" fill="#0a1723" stroke="'+c+'" stroke-width="'+sw*1.5+'"/>'+
+    '<path d="M'+(cx-r*.35)+' '+(cy-r*.65)+'h'+(r*.7)+'m-'+(r*.35)+'-'+(r*.35)+'v'+(r*.7)+'" stroke="#f3f8fc" stroke-width="'+sw*1.5+'" stroke-linecap="round"/>'+
+    txt(w*.3,h*.91,label,Math.max(9,h*.08),'#edf5fc');
+  }
+  add(name,w,h,body);
+ });
+ return items;
+}
+function geneArtUiSpecializedPreviewSample(type,x,y,a,b,c,idx){
+ if(type==='frame'||type==='overlay') return '<path d="M'+(x+20)+' '+(y+66)+'V'+(y+20)+'H'+(x+76)+'M'+(x+286)+' '+(y+20)+'H'+(x+342)+'V'+(y+66)+'M'+(x+20)+' '+(y+110)+'V'+(y+156)+'H'+(x+76)+'M'+(x+286)+' '+(y+156)+'H'+(x+342)+'V'+(y+110)+'" fill="none" stroke="'+a+'" stroke-width="5"/><path d="M'+(x+34)+' '+(y+44)+'H'+(x+328)+'M'+(x+34)+' '+(y+132)+'H'+(x+328)+'" stroke="'+b+'" stroke-width="2" stroke-dasharray="6 6"/>';
+ if(type==='bar') return '<rect x="'+(x+28)+'" y="'+(y+72)+'" width="310" height="22" rx="11" fill="#08131f" stroke="'+a+'"/><rect x="'+(x+28)+'" y="'+(y+72)+'" width="'+(180+idx%5*23)+'" height="22" rx="11" fill="url(#cut-accent)"/><path d="M'+(x+28)+' '+(y+50)+'H'+(x+338)+'" stroke="'+b+'" stroke-width="2"/>';
+ if(type==='reticle'||type==='indicator') return '<circle cx="'+(x+184)+'" cy="'+(y+98)+'" r="48" fill="none" stroke="'+a+'" stroke-width="4" stroke-dasharray="12 8"/><path d="M'+(x+184)+' '+(y+34)+'v42m0 44v42m-64-64h42m44 0h42" stroke="'+b+'" stroke-width="5"/><circle cx="'+(x+184)+'" cy="'+(y+98)+'" r="7" fill="'+c+'"/>';
+ if(type==='compass') return '<path d="M'+(x+28)+' '+(y+100)+'H'+(x+338)+'" stroke="'+a+'" stroke-width="3"/>'+Array.from({length:13},(_,i)=>'<path d="M'+(x+34+i*25)+' '+(y+70)+'v'+(i%3===0?58:28)+'" stroke="'+(i%3===0?c:b)+'" stroke-width="3"/>').join('')+'<path d="m'+(x+184)+' '+(y+56)+'-12 20h24z" fill="'+c+'"/>';
+ if(type==='map') return '<circle cx="'+(x+184)+'" cy="'+(y+98)+'" r="65" fill="#0c1f2d" stroke="'+a+'" stroke-width="4"/><circle cx="'+(x+184)+'" cy="'+(y+98)+'" r="40" fill="none" stroke="'+b+'" stroke-dasharray="6 6"/><path d="M'+(x+132)+' '+(y+124)+'l42-50 40 25 42-38" fill="none" stroke="'+c+'" stroke-width="4"/>';
+ if(type==='weapon') return '<path d="M'+(x+45)+' '+(y+100)+'h90l22-20h72l20 20h54v20h-68l-12 36h-23l-8-36h-89z" fill="#52697d" stroke="'+a+'" stroke-width="3"/><path d="M'+(x+68)+' '+(y+92)+'h70m42 0h76" stroke="'+c+'" stroke-width="4"/>';
+ if(type==='squad'||type==='feed') return Array.from({length:3},(_,i)=>'<rect x="'+(x+32)+'" y="'+(y+45+i*38)+'" width="304" height="28" rx="7" fill="#0a1927" stroke="'+[a,b,c][i]+'"/><circle cx="'+(x+48)+'" cy="'+(y+59+i*38)+'" r="7" fill="'+[a,b,c][i]+'"/><path d="M'+(x+68)+' '+(y+58+i*38)+'h100m18 0h116" stroke="#a8bdd0" stroke-width="4" stroke-linecap="round" opacity=".65"/>').join('');
+ if(type==='badge') return '<path d="m184 35 55 32v62l-55 32-55-32V67z" fill="url(#cut-accent-soft)" stroke="'+a+'" stroke-width="4"/><path d="m156 96 20 20 40-45" fill="none" stroke="'+c+'" stroke-width="7" stroke-linecap="round"/>';
+ if(type==='button') return '<rect x="'+(x+42)+'" y="'+(y+62)+'" width="284" height="74" rx="15" fill="url(#cut-accent-soft)" stroke="'+a+'" stroke-width="3"/><path d="M'+(x+66)+' '+(y+82)+'H'+(x+300)+'" stroke="'+b+'" stroke-width="3"/><path d="m'+(x+285)+' '+(y+102)+' 12 10-12 10" fill="none" stroke="'+c+'" stroke-width="4"/>';
+ return '<rect x="'+(x+35)+'" y="'+(y+44)+'" width="300" height="110" rx="14" fill="#0b1826" stroke="'+a+'" stroke-width="3"/><path d="M'+(x+55)+' '+(y+82)+'H'+(x+310)+'M'+(x+55)+' '+(y+112)+'H'+(x+270)+'" stroke="'+b+'" stroke-width="4" stroke-linecap="round"/>';
+}
+function geneArtUiSpecializedPreviewSvg(pack,slide){
+ const p=pack.palette,a=p[1],b=p[2],c=p[3],isBattle=pack.specializedUi==='battle-royale';
+ const title=(x,y,t,size,col)=>geneArtUiText(x,y,t,size||16,col||'#f3f7ff',900);
+ const panel=(x,y,w,h,edge)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="16" fill="#091725" fill-opacity=".94" stroke="'+edge+'" stroke-opacity=".78" stroke-width="2"/>';
+ const bg='<defs><linearGradient id="spec-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="#050a12"/></linearGradient><linearGradient id="spec-accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient><pattern id="spec-grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#a8bfd5" stroke-opacity=".07"/></pattern><radialGradient id="spec-glow"><stop stop-color="'+a+'" stop-opacity=".25"/><stop offset="1" stop-color="'+a+'" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#spec-bg)"/><rect width="1600" height="1000" fill="url(#spec-grid)"/><circle cx="1220" cy="220" r="480" fill="url(#spec-glow)"/>';
+ const header=panel(38,28,1524,78,a)+title(70,74,'GENEART  /  '+(isBattle?'BATTLE ROYALE HUD COLLECTION':'GAME SCREEN BORDER COLLECTION'),15,'#d7e3ed')+title(1060,74,'60 INDIVIDUAL CUT-OUT ASSETS',12,c);
+ let body='';
+ if(slide===0&& !isBattle){
+  body=title(70,151,'01  /  COMPLETE SCREEN FRAME SYSTEM',12,c)+panel(80,184,1440,710,a)+
+   '<rect x="112" y="214" width="1376" height="650" rx="12" fill="#07111b" stroke="'+b+'" stroke-opacity=".4"/>'+
+   '<path d="M118 308V230H206M1394 230H1482V308M118 770V848H206M1394 848H1482V770" fill="none" stroke="'+a+'" stroke-width="8"/>'+
+   '<path d="M118 280H1482M118 802H1482" stroke="'+b+'" stroke-opacity=".45" stroke-width="2"/>'+
+   '<path d="M490 230H670M930 230H1110M490 848H670M930 848H1110" stroke="'+c+'" stroke-width="3"/>'+
+   panel(154,246,350,110,b)+title(184,284,'PLAYER / OPERATIVE',11,'#a8bdd0')+title(184,322,'NOVA  /  LEVEL 42',22,'#f4f8fc')+
+   panel(1110,246,340,110,b)+title(1140,284,'WORLD / SESSION',11,'#a8bdd0')+title(1140,322,'ZONE 07  ·  ONLINE',19,'#f4f8fc')+
+   panel(154,700,430,112,a)+title(184,743,'VITALITY  /  SHIELD',11,'#b9c9d8')+
+   '<rect x="184" y="760" width="354" height="12" rx="6" fill="#111f2c"/><rect x="184" y="760" width="280" height="12" rx="6" fill="'+a+'"/><rect x="184" y="783" width="354" height="8" rx="4" fill="#111f2c"/><rect x="184" y="783" width="228" height="8" rx="4" fill="'+b+'"/>'+
+   panel(1080,700,370,112,b)+title(1110,743,'QUEST / OBJECTIVE',11,'#b9c9d8')+title(1110,779,'Reach the signal tower',16,'#f4f8fc')+
+   panel(620,700,360,112,c)+title(650,743,'QUICK ACCESS',11,'#b9c9d8')+
+   Array.from({length:4},(_,i)=>'<rect x="'+(650+i*76)+'" y="756" width="60" height="42" rx="8" fill="#0a1724" stroke="'+[a,b,c,a][i]+'"/><path d="m'+(680+i*76)+' 765 12 12-12 12-12-12z" fill="'+[a,b,c,a][i]+'"/>').join('')+
+   title(80,930,'MODULAR EDGES  /  CORNER ORNAMENTS  /  PANEL FRAMES  /  BARS  /  BUTTONS',11,'#a9bdcb');
+ }else if(slide===0&&isBattle){
+  body=title(70,151,'01  /  BATTLEFIELD HUD — FULL MATCH LAYOUT',12,c)+
+   '<rect x="64" y="174" width="1472" height="736" rx="18" fill="#101e25" stroke="'+a+'" stroke-width="3"/>'+
+   '<rect x="84" y="194" width="1432" height="696" rx="10" fill="#30444a"/>'+
+   '<path d="M84 520 260 360 430 470 640 280 840 472 1050 300 1250 470 1516 330V890H84Z" fill="#263c3d"/>'+
+   '<path d="M84 680 300 560 500 640 720 520 930 660 1180 540 1516 650V890H84Z" fill="#192e2b"/>'+
+   '<path d="M84 794 250 716 470 782 690 690 900 785 1120 706 1335 790 1516 720V890H84Z" fill="#12231f"/>'+
+   '<path d="M84 194H1516V260H84Z" fill="#07121c" fill-opacity=".72"/>'+
+   '<path d="M84 194V890M1516 194V890" stroke="'+b+'" stroke-opacity=".35" stroke-width="3"/>'+
+   panel(105,214,330,236,a)+title(130,250,'SQUAD / 04',12,c)+
+   Array.from({length:4},(_,i)=>'<rect x="124" y="'+(270+i*40)+'" width="292" height="32" rx="6" fill="#0e1b25" stroke="'+[a,b,c,a][i]+'" stroke-opacity=".65"/><circle cx="143" cy="'+(286+i*40)+'" r="7" fill="'+[a,b,c,a][i]+'"/>'+title(160,291+i*40,'PLAYER 0'+(i+1),9,'#eaf2f6')+'<rect x="320" y="'+(280+i*40)+'" width="74" height="7" rx="3" fill="#253b42"/><rect x="320" y="'+(280+i*40)+'" width="'+(54-i*5)+'" height="7" rx="3" fill="'+[a,b,c,a][i]+'"/>').join('')+
+   panel(1214,214,274,260,b)+title(1240,250,'TACTICAL MAP',11,c)+
+   '<circle cx="1352" cy="348" r="86" fill="#172d33" stroke="'+a+'" stroke-width="3"/><circle cx="1352" cy="348" r="62" fill="none" stroke="'+b+'" stroke-width="2" stroke-dasharray="7 6"/><path d="M1270 348H1434M1352 266V430" stroke="#d4e3e7" stroke-opacity=".18"/><path d="M1300 394 1338 360 1366 372 1400 318" fill="none" stroke="'+c+'" stroke-width="4"/><circle cx="1400" cy="318" r="7" fill="'+c+'"/>'+
+   panel(610,208,380,72,b)+title(645,253,'N  ·  345     NE  ·  030     E',14,'#eff5f7')+
+   panel(1100,500,388,178,b)+title(1128,538,'ELIMINATION FEED',11,c)+
+   Array.from({length:3},(_,i)=>title(1128,575+i*34,'SQUAD '+(i+1)+'  /  ELIMINATED',10,'#e5edf0')).join('')+
+   '<path d="M800 490v35m0 56v35m-64-63h42m44 0h42" stroke="#e8f4f2" stroke-width="3" opacity=".72"/><circle cx="800" cy="553" r="8" fill="none" stroke="'+c+'" stroke-width="2"/>'+
+   panel(110,720,450,144,a)+title(140,758,'VITALS / BOOST',11,c)+
+   '<rect x="140" y="776" width="375" height="13" rx="6" fill="#182a2d"/><rect x="140" y="776" width="310" height="13" rx="6" fill="'+a+'"/><rect x="140" y="800" width="375" height="10" rx="5" fill="#182a2d"/><rect x="140" y="800" width="260" height="10" rx="5" fill="'+b+'"/>'+
+   panel(1070,714,418,166,a)+title(1100,752,'PRIMARY WEAPON',11,c)+
+   '<path d="M1110 794h110l24-18h76l18 18h90v17h-85l-16 32h-28l-10-32h-130l-16 20h-26l4-37z" fill="#647b80" stroke="'+b+'" stroke-width="2"/>'+title(1100,861,'30 / 180     AUTO',12,'#f5f8f8')+
+   title(610,925,'ALIVE 24     ELIMS 05     ZONE 02:18',12,'#dbe7e9');
+ }else if(slide===1){
+  const specs=geneArtUiSpecializedSpecs(pack.specializedUi);
+  body=title(58,154,'CUT-OUT COMPONENT LIBRARY  /  '+specs.length+' SPECIALIST ELEMENTS + 20 CORE UI PIECES',17,'#f4f8ff')+
+   title(60,184,'Each piece is exported as a separate file with transparent PNG edges and editable SVG.',11,'#a7bdd1')+
+   specs.slice(0,16).map((spec,i)=>{const x=44+(i%4)*382,y=210+Math.floor(i/4)*174,co=[a,b,c][i%3];return panel(x,y,364,154,co)+title(x+18,y+29,String(i+21).padStart(2,'0')+'  /  '+spec[4],9,'#dce7f0')+geneArtUiSpecializedPreviewSample(spec[3],x,y,co,b,c,i);}).join('')+
+   title(58,930,'60 INDIVIDUAL FILES  /  PNG · JPG · SVG  /  ZIP CONTAINS EACH ELEMENT SEPARATELY',11,c);
+ }else{
+  body=title(58,154,'RESPONSIVE / DESKTOP + MOBILE HUD LAYOUTS',17,'#f4f8ff')+
+   title(60,184,'Use the same visual system across widescreen, ultrawide and portrait game displays.',11,'#a7bdd1')+
+   panel(60,218,990,690,a)+'<rect x="82" y="242" width="946" height="650" rx="12" fill="#081521" stroke="'+b+'" stroke-width="2"/>'+
+   '<path d="M98 315V258H158M950 258H1010V315M98 820V876H158M950 876H1010V820" fill="none" stroke="'+a+'" stroke-width="6"/>'+
+   '<rect x="230" y="270" width="640" height="52" rx="10" fill="#102333" stroke="'+b+'"/>'+title(260,303,isBattle?'SQUAD  /  ZONE  /  COMPASS':'GAME HUD  /  STATUS  /  OBJECTIVES',12,'#f4f8fb')+
+   panel(110,354,270,182,b)+title(135,389,'LEFT STATUS PANEL',10,c)+
+   Array.from({length:3},(_,i)=>'<rect x="136" y="'+(414+i*34)+'" width="218" height="13" rx="6" fill="#1c3040"/><rect x="136" y="'+(414+i*34)+'" width="'+[172,142,190][i]+'" height="13" rx="6" fill="'+[a,b,c][i]+'"/>').join('')+
+   panel(700,354,276,182,c)+title(726,389,'MAP / INFO PANEL',10,c)+
+   '<circle cx="838" cy="462" r="60" fill="#142d3a" stroke="'+a+'" stroke-width="2"/><circle cx="838" cy="462" r="38" fill="none" stroke="'+b+'" stroke-dasharray="5 5"/>'+
+   panel(110,714,866,128,a)+title(140,755,'BOTTOM STATUS / QUICK SLOTS',11,'#d8e5ee')+
+   Array.from({length:6},(_,i)=>'<rect x="'+(140+i*132)+'" y="772" width="108" height="42" rx="7" fill="#0d1e2b" stroke="'+[a,b,c][i%3]+'"/>'+title(174+i*132,799,['01','02','03','04','05','06'][i],10,'#edf4f8')).join('')+
+   panel(1090,218,450,690,b)+'<rect x="1110" y="246" width="410" height="640" rx="40" fill="#050c14" stroke="#687b8c" stroke-width="3"/><rect x="1126" y="272" width="378" height="586" rx="30" fill="#0d1c29" stroke="'+a+'" stroke-width="2"/><rect x="1242" y="286" width="146" height="8" rx="4" fill="#5c7182"/>'+
+   title(1160,342,'PORTRAIT HUD',12,'#f1f6fa')+
+   '<circle cx="1206" cy="690" r="72" fill="#11293a" stroke="'+a+'" stroke-width="3"/><circle cx="1206" cy="690" r="34" fill="url(#cut-accent-soft)" stroke="'+b+'" stroke-width="2"/>'+
+   Array.from({length:3},(_,i)=>'<circle cx="'+(1370+i*40)+'" cy="'+(650+i*52)+'" r="25" fill="#142a39" stroke="'+[a,b,c][i]+'" stroke-width="2"/>').join('')+
+   title(1160,812,isBattle?'FIRE  /  AIM  /  RELOAD':'TOUCH  /  MENU  /  ACTION',9,'#aebfce');
+ }
+ const foot=panel(38,944,1524,36,a)+title(62,968,'ZGENE NETWORK STUDIO  /  ORIGINAL GENEART UI ARTWORK',9,'#b7c8d9')+title(1288,968,'PREVIEW 0'+(slide+1)+' / 03',9,c);
+ return geneArtUiSvg(1600,1000,pack.palette,bg+header+body+foot,true);
+}
+
 function geneArtUiCutoutPreviewSvg(pack,slide){
+ if(pack.specializedUi) return geneArtUiSpecializedPreviewSvg(pack,slide);
  const p=pack.palette,a=p[1],b=p[2],c=p[3];
  const bg='<defs><linearGradient id="cut-preview-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="#070b14"/></linearGradient><pattern id="cut-preview-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#a7bfd8" stroke-opacity=".075"/></pattern><radialGradient id="cut-preview-glow"><stop stop-color="'+a+'" stop-opacity=".22"/><stop offset="1" stop-color="'+a+'" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#cut-preview-bg)"/><rect width="1600" height="1000" fill="url(#cut-preview-grid)"/><circle cx="1220" cy="220" r="460" fill="url(#cut-preview-glow)"/>';
  const panel=(x,y,w,h,edge,r)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||18)+'" fill="#0b1726" stroke="'+(edge||a)+'" stroke-opacity=".72" stroke-width="2"/><path d="M'+(x+18)+' '+(y+2)+'H'+(x+w-18)+'" stroke="#fff" stroke-opacity=".14"/>';
@@ -350,7 +636,9 @@ const geneArtUiCutoutPackDefinitions=[
  {id:'etherpunk-inventory-ui',name:'Etherpunk Inventory & Crafting UI Kit',subtitle:'A distinctive arcane-tech inventory with crafted item slots, rarity markers and stat modules.',theme:'ether',glyph:'shard',radius:13,palette:['#211b35','#c18af0','#58d5d1','#f0c477'],heroTitle:'Etherpunk / relic vault',tags:['inventory','crafting','RPG','loot','etherpunk','fantasy tech']},
  {id:'celestial-space-command-ui',name:'Celestial Space Command UI Kit',subtitle:'A high-contrast space strategy interface for fleets, star maps, resources and mission control.',theme:'space',glyph:'orbit',radius:12,palette:['#111a32','#79bfff','#a99af2','#f1d38a'],heroTitle:'Celestial fleet command',tags:['space','strategy','fleet','star map','sci-fi','command UI']},
  {id:'sakura-character-collection-ui',name:'Sakura Character Collection UI Kit',subtitle:'A premium character-collection and gacha interface with rarity cards, profile frames and reward states.',theme:'sakura',glyph:'petal',radius:20,palette:['#2a1c32','#e99bbd','#b99ce8','#f5d9a4'],heroTitle:'Sakura archive / collection',tags:['character collection','gacha','anime game','rarity','profile','reward UI']},
- {id:'kinetic-mobile-rpg-ui',name:'Kinetic Mobile RPG Touch UI Kit',subtitle:'A touch-first action RPG interface with mobile controls, compact status widgets and responsive panels.',theme:'mobile',glyph:'bolt',radius:24,palette:['#12222b','#a8d95e','#48c8df','#e7f2dc'],heroTitle:'Kinetic / mobile combat HUD',tags:['mobile','touch controls','RPG','joystick','responsive','action game']}
+ {id:'kinetic-mobile-rpg-ui',name:'Kinetic Mobile RPG Touch UI Kit',subtitle:'A touch-first action RPG interface with mobile controls, compact status widgets and responsive panels.',theme:'mobile',glyph:'bolt',radius:24,palette:['#12222b','#a8d95e','#48c8df','#e7f2dc'],heroTitle:'Kinetic / mobile combat HUD',tags:['mobile','touch controls','RPG','joystick','responsive','action game']},
+ {id:'game-screen-border-ui',name:'Game Screen Border & Frame UI Kit',subtitle:'A complete modular frame collection for game screens, cinematic borders, HUD edges, menu panels, map windows, item cards and status displays. Includes 60 separate cut-out elements.',theme:'screen-frame',specializedUi:'screen-frame',glyph:'shield',radius:12,palette:['#111d29','#d9b66c','#65c9c3','#f0e0b8'],heroTitle:'Game screen frame system',tags:['game screen border','screen frame','HUD frame','corner brackets','cinematic overlay','game UI','interface border','Unity','Unreal Engine']},
+ {id:'battle-royale-hud-ui',name:'Battle Royale Combat HUD UI Kit',subtitle:'A complete battle royale interface kit with squad panels, minimap, compass, weapon and ammo displays, kill feed, zone alerts, hit markers, loot prompts and survival indicators. Includes 60 separate cut-out elements.',theme:'battle-royale',specializedUi:'battle-royale',glyph:'bolt',radius:10,palette:['#15231f','#c5d66a','#e59a4b','#e5eee3'],heroTitle:'Battle royale / combat HUD',tags:['battle royale','BR HUD','combat HUD','FPS','shooter','minimap','kill feed','ammo HUD','squad status','survival game']}
 ];
 const geneArtUiCutoutAssets=geneArtUiCutoutPackDefinitions.map(pack=>{
  const components=buildGeneArtUiCutoutComponents(pack);
