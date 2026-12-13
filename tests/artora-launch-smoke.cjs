@@ -193,7 +193,7 @@ const BASE = 'http://127.0.0.1:8787';
     await page.mouse.down();
     await page.mouse.move(cropBox.x+cropBox.width*.82,cropBox.y+cropBox.height*.82,{steps:8});
     const cropPreview=await page.locator('#artboard').evaluate(canvas=>{
-      const pixel=canvas.getContext('2d').getImageData(Math.floor(canvas.width*.5),Math.floor(canvas.height*.5),1,1).data;
+      const pixel=canvas.getContext('2d').getImageData(Math.floor(canvas.width*.25),Math.floor(canvas.height*.5),1,1).data;
       return Array.from(pixel);
     });
     assert(cropPreview[2]>cropPreview[0],'Crop region did not show a blue preview while dragging: '+JSON.stringify(cropPreview));
