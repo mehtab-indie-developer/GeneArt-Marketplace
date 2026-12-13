@@ -430,6 +430,450 @@ const ASSETS = [
     downloads: []
   },
   {
+    "id": "cc0-antique-cash-register",
+    "name": "Antique Cash Register",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/antique-cash-register",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "2.71 MB · GLB",
+        "url": "https://renderlyst.site/library/models/antique-cash-register",
+        "direct": true,
+        "downloadName": "Antique_Cash_Register_ CC0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Museum & Real-World Scans"
+    ],
+    "description": "A detailed antique cast-metal cash register digitised by a regional museum project. Its ornate housing and mechanical counter make it useful for historical scenes, museum visualisation and close-up reference.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "2.71 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC0 1.0 · Public Domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creatorName": "Virtual Museums of Małopolska",
+    "creatorUrl": "https://sketchfab.com/WirtualneMuzeaMalopolski",
+    "sourcePageUrl": "https://renderlyst.site/models/antique-cash-register",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/6b6ecc33993d49939bd4c7633c795577",
+    "sourcePlatform": "Sketchfab · Objaverse · Hugging Face",
+    "attributionText": "\"Cash register with a counting machine\" by Virtual Museums of Małopolska (https://sketchfab.com/WirtualneMuzeaMalopolski), https://sketchfab.com/3d-models/6b6ecc33993d49939bd4c7633c795577, via Objaverse on Hugging Face. CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credit appreciated but not required. Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 104587,
+    "vertexCount": 52683,
+    "tags": [
+      "antique",
+      "cash register",
+      "museum scan",
+      "public domain",
+      "CC0",
+      "GLB",
+      "historical prop"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-upright-piano",
+    "name": "Low-Poly Upright Piano",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/upright-piano",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "0.24 MB · GLB",
+        "url": "https://renderlyst.site/library/models/upright-piano",
+        "direct": true,
+        "downloadName": "Low_Poly_Upright_Piano_ CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Furniture"
+    ],
+    "description": "A compact low-poly upright piano with separately modelled keys, fallboard and pedals. A lightweight prop for interiors, music rooms, game environments and material studies.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "0.24 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "AEN",
+    "creatorUrl": "https://sketchfab.com/aenikl",
+    "sourcePageUrl": "https://renderlyst.site/models/upright-piano",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/6fdfd05ed18c4c8796f54b44e572e873",
+    "sourcePlatform": "Sketchfab · Objaverse · Hugging Face",
+    "attributionText": "\"Piano\" by AEN (https://sketchfab.com/aenikl), https://sketchfab.com/3d-models/6fdfd05ed18c4c8796f54b44e572e873, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 3574,
+    "vertexCount": 2450,
+    "tags": [
+      "piano",
+      "musical instrument",
+      "furniture",
+      "low poly",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-strawberry-milkshake",
+    "name": "Strawberry Milkshake",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/cute-milkshake",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "0.42 MB · GLB",
+        "url": "https://renderlyst.site/library/models/cute-milkshake",
+        "direct": true,
+        "downloadName": "Strawberry_Milkshake_ CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Food & Drink"
+    ],
+    "description": "A pastel strawberry shake in a glass jar, finished with a striped straw and small floating sprinkles. Suitable for cafe scenes, food-themed games, product mock-ups and playful visual projects.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "0.42 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Felix Yadomi",
+    "creatorUrl": "https://sketchfab.com/felixyadomi",
+    "sourcePageUrl": "https://renderlyst.site/models/cute-milkshake",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/3ba52a41b4b248df953684861d9e7a20",
+    "sourcePlatform": "Sketchfab · Objaverse · Hugging Face",
+    "attributionText": "\"Cute milkshake\" by Felix Yadomi (https://sketchfab.com/felixyadomi), https://sketchfab.com/3d-models/3ba52a41b4b248df953684861d9e7a20, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 13335,
+    "vertexCount": 7951,
+    "tags": [
+      "strawberry",
+      "milkshake",
+      "food",
+      "drink",
+      "stylised",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": false,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-axolotl-magic-flask",
+    "name": "Axolotl in a Magic Flask",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/axolotl-friend",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "0.44 MB · GLB",
+        "url": "https://renderlyst.site/library/models/axolotl-friend",
+        "direct": true,
+        "downloadName": "Axolotl_in_a_Magic_Flask_ CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Characters & Creatures"
+    ],
+    "description": "A small hand-painted axolotl character displayed inside a magic flask. The lighting is baked into its textures, giving it a consistent stylised appearance across different 3D viewers.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "0.44 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Dasha Klyusova",
+    "creatorUrl": "https://sketchfab.com/AnoFail",
+    "sourcePageUrl": "https://renderlyst.site/models/axolotl-friend",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/6511da7be4714b7a896f25ee51bf54e8",
+    "sourcePlatform": "Sketchfab · Objaverse · Hugging Face",
+    "attributionText": "\"Axolotl Friend\" by Dasha Klyusova (https://sketchfab.com/AnoFail), https://sketchfab.com/3d-models/6511da7be4714b7a896f25ee51bf54e8, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 20021,
+    "vertexCount": 11266,
+    "tags": [
+      "axolotl",
+      "character",
+      "creature",
+      "magic flask",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-gas-stove",
+    "name": "Old Gas Stove",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/gas-stove",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "0.65 MB · GLB",
+        "url": "https://renderlyst.site/library/models/gas-stove",
+        "direct": true,
+        "downloadName": "Old_Gas_Stove_ CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Props & Objects"
+    ],
+    "description": "A worn enamel cooker with four burners, an oven door and weathered rust textures. A lightweight environmental prop for abandoned interiors, period scenes and survival-game settings.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "0.65 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Lyskilde",
+    "creatorUrl": "https://sketchfab.com/longtail",
+    "sourcePageUrl": "https://renderlyst.site/models/gas-stove",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/056ccf898f9e49acb6e3e370deabf184",
+    "sourcePlatform": "Sketchfab · Objaverse · Hugging Face",
+    "attributionText": "\"Gas Stove\" by Lyskilde (https://sketchfab.com/longtail), https://sketchfab.com/3d-models/056ccf898f9e49acb6e3e370deabf184, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 2530,
+    "vertexCount": 1380,
+    "tags": [
+      "gas stove",
+      "kitchen",
+      "prop",
+      "weathered",
+      "low poly",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": false,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-park-bench",
+    "name": "Wood and Steel Park Bench",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/park-bench",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "0.57 MB · GLB",
+        "url": "https://renderlyst.site/library/models/park-bench",
+        "direct": true,
+        "downloadName": "Wood_and_Steel_Park_Bench_ CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Furniture"
+    ],
+    "description": "A public park bench made from wooden slats and cast-steel supports, with gently worn surfaces. Useful for outdoor environments, architectural visualisation and repeated scene dressing.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "0.57 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "RBG_illustrations",
+    "creatorUrl": "https://sketchfab.com/RBG_illustrations",
+    "sourcePageUrl": "https://renderlyst.site/models/park-bench",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/2ee2bc87756d4bf0932d83ab860ddb8f",
+    "sourcePlatform": "Sketchfab · Objaverse · Hugging Face",
+    "attributionText": "\"Park Bench\" by RBG_illustrations (https://sketchfab.com/RBG_illustrations), https://sketchfab.com/3d-models/2ee2bc87756d4bf0932d83ab860ddb8f, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 2924,
+    "vertexCount": 1488,
+    "tags": [
+      "park bench",
+      "furniture",
+      "outdoor",
+      "environment prop",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": false,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-unitron-spaceship",
+    "name": "Unitron Sci-Fi Spaceship",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/unitron-spaceship",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "2.26 MB · GLB",
+        "url": "https://renderlyst.site/library/models/unitron-spaceship",
+        "direct": true,
+        "downloadName": "Unitron_Sci_Fi_Spaceship_ CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Vehicles"
+    ],
+    "description": "A sleek sci-fi fighter with forward-swept wings and panel-line detail. The optimised web copy keeps the silhouette and PBR presentation while reducing the original texture resolution for faster loading.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "2.26 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "Ruslan Malovsky",
+    "creatorUrl": "https://sketchfab.com/malovsky",
+    "sourcePageUrl": "https://renderlyst.site/models/unitron-spaceship",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/20a3bf99baf943f2887cb586b5195224",
+    "sourcePlatform": "Sketchfab · Objaverse · Hugging Face",
+    "attributionText": "\"Free Spaceship Unitron\" by Ruslan Malovsky (https://sketchfab.com/malovsky), https://sketchfab.com/3d-models/20a3bf99baf943f2887cb586b5195224, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 18690,
+    "vertexCount": 10860,
+    "tags": [
+      "spaceship",
+      "sci-fi",
+      "vehicle",
+      "fighter",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
+    "id": "ccby-blue-door-diorama",
+    "name": "Blue Door House Diorama",
+    "category": "3D Models",
+    "type": "3d",
+    "price": "Free",
+    "image": "assets/categories/3d-models.webp",
+    "modelViewer": "drive-gltf",
+    "modelViewerUrl": "https://renderlyst.site/library/models/blue-door-diorama",
+    "modelModes": [
+      "original",
+      "clay",
+      "no-texture",
+      "base-color"
+    ],
+    "modelResolutions": [
+      {
+        "label": "GLB",
+        "size": "1.5 MB · GLB",
+        "url": "https://renderlyst.site/library/models/blue-door-diorama",
+        "direct": true,
+        "downloadName": "Blue_Door_House_Diorama_ CC_BY_4.0.glb",
+        "downloadLabel": "GLB"
+      }
+    ],
+    "subcategories": [
+      "Buildings & Dioramas"
+    ],
+    "description": "A hand-painted house-front diorama with a blue door, columns, potted plants and stone steps. Designed as a stylised scene element and useful reference for translating 2D artwork into 3D.",
+    "format": "GLB · glTF 2.0 · 1024 px WebP textures",
+    "fileSize": "1.5 MB",
+    "compatibility": "Blender · Unity · Unreal Engine · Web GLB viewers",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creatorName": "anastasiaremezova",
+    "creatorUrl": "https://sketchfab.com/anastasiaremezova",
+    "sourcePageUrl": "https://renderlyst.site/models/blue-door-diorama",
+    "originalSourceUrl": "https://sketchfab.com/3d-models/8ba3c6bd0e1a43c292ba9d094eee7d98",
+    "sourcePlatform": "Sketchfab · Objaverse · Hugging Face",
+    "attributionText": "\"Blue front door diorama\" by anastasiaremezova (https://sketchfab.com/anastasiaremezova), https://sketchfab.com/3d-models/8ba3c6bd0e1a43c292ba9d094eee7d98, via Objaverse on Hugging Face. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Textures re-encoded to 1024 px WebP.",
+    "creatorOrigin": "human",
+    "triangleCount": 17998,
+    "vertexCount": 10323,
+    "tags": [
+      "blue door",
+      "house",
+      "diorama",
+      "architecture",
+      "environment",
+      "CC BY 4.0",
+      "GLB"
+    ],
+    "featured": false,
+    "date": "2026-12-14",
+    "downloads": []
+  },
+  {
     id: 'orbit-game-kit', name: 'Orbit HUD - Sci-Fi Game UI Kit', category: 'UI', type: 'tool', price: 'Free',
     image: 'assets/previews/pulse-ui.svg',
     previewImages: [
@@ -3203,6 +3647,7 @@ function relatedItemsMarkup(asset) {
 }
 
 function getAssetAttribution(asset) {
+  if (asset && asset.attributionText) return String(asset.attributionText).trim();
   const details = [];
   const assetName = String(asset && asset.name || '').trim();
   const creatorName = String(asset && (asset.creatorName || asset.creator || asset.author) || '').trim();
@@ -3587,7 +4032,7 @@ function modelCardPreviewMarkup(asset) {
       ' src="' + escapeHTML(asset.modelViewerUrl) + '" alt="' + escapeHTML(asset.name) + '"' +
       ' loading="eager" reveal="auto" auto-rotate rotation-per-second="22deg" shadow-intensity="1"' +
       ' exposure="1.08" camera-orbit="0deg 75deg auto" interaction-prompt="none"></model-viewer>' +
-    '<div class="ga-model-card-loading" data-ga-model-card-loading>LOADING CHARACTER PREVIEW</div>' +
+    '<div class="ga-model-card-loading" data-ga-model-card-loading>LOADING 3D MODEL PREVIEW</div>' +
     '<small>3D MODEL / OPEN VIEWER</small></div>';
 }
 function bootGeneArtModelCardPreviews(root) {
@@ -5070,20 +5515,20 @@ function show3DModelAsset(asset) {
     '<div class="ga-model-detail-page">' +
       '<header class="ga-model-header">' +
         '<a class="ga-model-exit" href="./index.html#top" aria-label="Return to GeneArt home">× <span>BACK TO HOME</span></a>' +
-        '<div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><p>Interactive animated 3D model · glTF scene with material textures</p></div>' +
-        '<div class="ga-model-header-badges"><span class="ga-model-badge">glTF 2.0 / ANIMATED</span><span class="ga-model-badge">FBX · GLB · glTF · USDZ</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
+        '<div class="ga-model-title-block"><span class="ga-model-kicker">GENEART / OBJECT CHAMBER</span><h2 id="modalTitle">' + escapeHTML(asset.name) + '</h2><p>Interactive live 3D model preview · rotate, zoom and inspect</p></div>' +
+        '<div class="ga-model-header-badges"><span class="ga-model-badge">GLB / LIVE PREVIEW</span><span class="ga-model-badge">GLB · glTF 2.0</span><button class="ga-model-save" type="button" data-modal-save="' + escapeHTML(asset.id) + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button></div>' +
       '</header>' +
       '<div class="ga-model-workspace"><div class="ga-model-left-column">' +
-      '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE 3D MODEL</span><span data-ga-model-status>LOADING glTF CHARACTER</span></div>' +
-        '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage data-background="dark"><canvas data-ga-model-canvas aria-label="Interactive 3D character model"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GENEART-3D</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> LOADING HIGH-RESOLUTION MODEL…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>' +
+      '<section class="ga-model-viewport-section"><div class="ga-model-viewport-label"><span><i></i> 01 / LIVE 3D MODEL</span><span data-ga-model-status>LOADING 3D MODEL</span></div>' +
+        '<div class="ga-model-viewport-shell"><div class="ga-model-viewport" data-ga-model-stage data-background="dark"><canvas data-ga-model-canvas aria-label="Interactive 3D model preview"></canvas><div class="ga-model-grid-glass"></div><div class="ga-model-hud ga-model-hud-top"><span>OBJECT / GENEART-3D</span><span>XYZ · PERSPECTIVE</span></div><div class="ga-model-loading" data-ga-model-loading><span></span> LOADING HIGH-RESOLUTION MODEL…</div><div class="ga-model-hud ga-model-hud-bottom"><span>DRAG TO ROTATE · SCROLL TO ZOOM</span><span>GENEART VIEWPORT</span></div><div class="ga-model-viewport-corner ga-model-corner-tl"></div><div class="ga-model-viewport-corner ga-model-corner-tr"></div><div class="ga-model-viewport-corner ga-model-corner-bl"></div><div class="ga-model-viewport-corner ga-model-corner-br"></div></div></div>' +
         '<div class="ga-model-camera-tools"><button type="button" class="is-active" data-ga-model-action="rotate" aria-pressed="true"><b>↻</b> Auto Rotate</button><button type="button" data-ga-model-action="zoom-in"><b>＋</b> Zoom In</button><button type="button" data-ga-model-action="zoom-out"><b>−</b> Zoom Out</button><button type="button" data-ga-model-action="reset"><b>⌖</b> Reset View</button><button type="button" data-ga-model-action="fullscreen"><b>⛶</b> Fullscreen</button></div>' +
         '<div class="ga-model-animation-tools" role="group" aria-label="Character animation controls"><span class="ga-model-animation-heading"><i></i> ANIMATION</span><div class="ga-model-animation-switch"><button type="button" class="is-active" data-ga-model-animation="idle" aria-pressed="true" disabled><i></i><span>IDLE</span></button><button type="button" data-ga-model-animation="walk" aria-pressed="false" disabled><i></i><span>WALK</span></button></div><button type="button" class="ga-model-playback-button" data-ga-model-playback aria-pressed="false" disabled><span aria-hidden="true">Ⅱ</span> PAUSE</button><small data-ga-model-animation-status>LOADING ANIMATIONS…</small></div>' +
         '<div class="ga-model-background-tools"><span>VIEWPORT BACKGROUND</span><button type="button" class="is-active" data-ga-model-background="dark">Dark</button><button type="button" data-ga-model-background="light">Light</button><button type="button" data-ga-model-background="sky">Sky</button><button type="button" data-ga-model-background="space">Space</button></div></section>' +
       '</div><div class="ga-model-right-column">' +
       '<div class="ga-model-description-card"><span>MODEL OVERVIEW</span><p>' + escapeHTML(asset.description || 'Explore this 3D model in the interactive GeneArt viewer.') + '</p></div>' +
       '<section class="ga-model-inspection-section"><div class="ga-model-section-heading"><span>02 / SURFACE INSPECTION</span><small>SELECT A RENDER MODE</small></div><div class="ga-model-modes">' + modeMarkup + '</div><div class="ga-model-mode-readout"><span>ACTIVE DISPLAY</span><strong data-ga-model-mode-label>ORIGINAL MATERIAL</strong><small data-ga-model-mode-description>Original imported model materials and textures</small></div></section>' +
-      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>Characters</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>FBX · GLB · glTF · USDZ</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unreal · Unity</strong></div></div><div class="ga-model-meta-line"><span>CREATION ORIGIN</span>' + creatorOriginBadgeMarkup(asset) + '<span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy license" title="Copy license">COPY</button><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong></div></section>' +
-      '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose download format</strong><small>FBX, GLB and glTF download directly. No Google Drive folder or preview page is opened.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ OPEN glTF FOLDER</button></div></div></section>' +
+      '<section class="ga-model-spec-section"><div class="ga-model-section-heading"><span>03 / MODEL PROFILE</span><small>IMPORTED MODEL DATA</small></div><div class="ga-model-spec-grid"><div><small>SUBCATEGORY</small><strong>3D Asset</strong></div><div><small>GEOMETRY</small><strong data-ga-model-triangles>Reading model…</strong></div><div><small>MODEL FORMAT</small><strong>GLB · glTF 2.0</strong></div><div><small>ANIMATIONS</small><strong data-ga-model-animation-count>Checking…</strong></div><div><small>TEXTURES</small><strong data-ga-model-texture-count>Checking…</strong></div><div><small>COMPATIBILITY</small><strong>Blender · Unity · Unreal</strong></div></div><div class="ga-model-meta-line"><span>CREATION ORIGIN</span>' + creatorOriginBadgeMarkup(asset) + '<span>LICENCE</span><strong>' + escapeHTML(asset.license || 'Not supplied') + '</strong><button class="ga-license-copy" type="button" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" aria-label="Copy license" title="Copy license">COPY</button><span>CREATOR</span><strong>' + escapeHTML(asset.creatorName || 'Not supplied') + '</strong>' + (asset.sourcePageUrl ? '<a href="' + escapeHTML(asset.sourcePageUrl) + '" target="_blank" rel="noopener noreferrer">SOURCE &amp; LICENCE ↗</a>' : '') + (asset.originalSourceUrl ? '<a href="' + escapeHTML(asset.originalSourceUrl) + '" target="_blank" rel="noopener noreferrer">ORIGINAL UPLOAD ↗</a>' : '') + '</div></section>' +
+      '<section class="ga-model-download-section"><div class="ga-model-section-heading"><span>04 / DOWNLOAD CONSOLE</span><small>DIRECT FILE DOWNLOADS</small></div><div class="ga-model-download-row"><div class="ga-model-download-copy"><strong>Choose download format</strong><small>Direct GLB download · Review creator attribution and licence before reuse.</small></div><div class="ga-model-download-controls"><select data-ga-model-format aria-label="Choose model resolution">' + optionsMarkup + '</select><button type="button" data-ga-model-download>↓ OPEN glTF FOLDER</button></div></div></section>' +
       '</div></div>' +
       relatedItemsMarkup(asset) +
       '<footer class="ga-model-footer"><span>GENEART / OBJECT CHAMBER</span><span>INSPECT · ROTATE · EXAMINE</span></footer>' +
@@ -5515,10 +5960,10 @@ function init3DModelViewer(asset) {
   };
 
   const modeInfo = {
-    original: ['ORIGINAL MATERIAL', 'Original imported character materials and textures'],
-    clay: ['CLAY / NEUTRAL', 'Neutral matte surface for checking the character silhouette'],
+    original: ['ORIGINAL MATERIAL', 'Original imported model materials and textures'],
+    clay: ['CLAY / NEUTRAL', 'Neutral matte surface for checking the model silhouette'],
     'no-texture': ['NO TEXTURE', 'Texture maps removed for a clean geometry inspection'],
-    'base-color': ['BASE COLOR', 'Original character base-colour texture maps']
+    'base-color': ['BASE COLOR', 'Original model base-colour texture maps']
   };
 
   const setMode = mode => {
@@ -5611,7 +6056,7 @@ function init3DModelViewer(asset) {
       };
     }).filter(Boolean);
     const triangleLabel = page.querySelector('[data-ga-model-triangles]');
-    if (triangleLabel) triangleLabel.textContent = 'glTF mesh loaded';
+    if (triangleLabel) triangleLabel.textContent = asset.triangleCount ? Number(asset.triangleCount).toLocaleString('en-US') + ' triangles' + (asset.vertexCount ? ' · ' + Number(asset.vertexCount).toLocaleString('en-US') + ' vertices' : '') : 'glTF mesh loaded';
     const animationLabel = page.querySelector('[data-ga-model-animation-count]');
     if (animationLabel) animationLabel.textContent = animations.length
       ? animations.length + ' clips · Idle / Walk controls'
@@ -5625,7 +6070,7 @@ function init3DModelViewer(asset) {
     isLoaded = true;
     setModelStats();
     if (loading) loading.classList.add('is-hidden');
-    if (status) status.textContent = '3D CHARACTER READY';
+    if (status) status.textContent = '3D MODEL READY';
     // Frame the actual loaded bounds after the viewport has completed its layout.
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (!page.isConnected || !viewer || !viewer.isConnected || !viewer.loaded) return;
@@ -5661,7 +6106,7 @@ function init3DModelViewer(asset) {
   modelViewer.addEventListener('progress', event => {
     if (!loading || isLoaded) return;
     const progress = Math.round(((event.detail && event.detail.totalProgress) || 0) * 100);
-    loading.textContent = 'LOADING CHARACTER MODEL… ' + progress + '%';
+    loading.textContent = 'LOADING 3D MODEL… ' + progress + '%';
   });
   modelViewer.addEventListener('error', event => {
     const sourceError = event && event.detail && event.detail.sourceError;
