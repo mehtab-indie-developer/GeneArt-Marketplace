@@ -1,6 +1,6 @@
-# VibeEdit — GeneArt Video Editor
+# VibeEdit Beta Version — GeneArt Video Editor
 
-VibeEdit is a free, local-first browser editing workspace.
+VibeEdit Beta Version is a free, local-first browser editing workspace.
 
 
 ## First editing-foundation upgrade
@@ -49,25 +49,25 @@ Imported assets and project metadata are saved through IndexedDB. Open the edito
 
 The timeline does not impose a 30-minute duration cap. Browser-based preview and real-time export performance depend on device resources. The current export path uses MediaRecorder and canvas capture; long renders may be slow and can fail on low-memory mobile devices. Use a plugged-in desktop for longer projects and keep the editor tab foregrounded.
 
-## Current VibeEdit editing tools\n\n- Media and Audio tool tabs filter imported local files, with separate video/image/audio import flows.\n- Text presets: main title, subtitle, lower third, quote, chapter title and caption line. Every preset remains editable in the Inspector.\n- Looks: original, cinematic, monochrome, warm, cool, vintage, soft dream, vivid and noir. Looks map to canvas filters and clip colour settings.\n- Fade presets apply to selected visual, text or audio clips. Audio fades adjust playback gain; visual and text fades adjust opacity.\n- Timeline edge handles trim the start/end of clips. The left handle updates the source in-point for audio/video where source duration is known.\n- Timeline supports background scrubbing, clip snapping to nearby clip edges, fit-to-project zoom, split, duplicate and delete.\n- Undo/redo keeps up to 80 recent edit snapshots in the current editor session.\n- Export allows Auto, WebM or MP4 selection only when the current browser reports support for that MediaRecorder format. Resolution and frame-rate choices are device/browser dependent.\n\n## VibeEdit 11 final cleanup
+## Current VibeEdit Beta Version editing tools\n\n- Media and Audio tool tabs filter imported local files, with separate video/image/audio import flows.\n- Text presets: main title, subtitle, lower third, quote, chapter title and caption line. Every preset remains editable in the Inspector.\n- Looks: original, cinematic, monochrome, warm, cool, vintage, soft dream, vivid and noir. Looks map to canvas filters and clip colour settings.\n- Fade presets apply to selected visual, text or audio clips. Audio fades adjust playback gain; visual and text fades adjust opacity.\n- Timeline edge handles trim the start/end of clips. The left handle updates the source in-point for audio/video where source duration is known.\n- Timeline supports background scrubbing, clip snapping to nearby clip edges, fit-to-project zoom, split, duplicate and delete.\n- Undo/redo keeps up to 80 recent edit snapshots in the current editor session.\n- Export allows Auto, WebM or MP4 selection only when the current browser reports support for that MediaRecorder format. Resolution and frame-rate choices are device/browser dependent.\n\n## VibeEdit Beta Version 11 final cleanup
 
 - Removed a stale reference to a retired launch-screen element so saved-project startup no longer targets an unused node.
 - Updated the offline cache revision to v10 after the launch and layout fixes.
 
-## VibeEdit 10 visual and launch polish
+## VibeEdit Beta Version 10 visual and launch polish
 
 - Replaced the double-artwork intro with a single cinematic full-bleed studio background and a cleaner left-aligned launch hierarchy.
 - Moved the intro file input outside the hidden intro section so opening the editor cannot hide the file picker before it opens.
 - The five platform choices now remain visible together on mobile, with compact icon-first controls.
 - Imported media is sorted by recency after it is added.
 
-## VibeEdit 9 workspace layout repair
+## VibeEdit Beta Version 9 workspace layout repair
 
 - The desktop Editor uses a dedicated three-panel upper row for the Media Pool, Program monitor and Inspector, with the multi-track timeline spanning the full width beneath it.
 - The platform format buttons use a five-column row in the Program monitor and become responsive on smaller screens. The intro changes to a single-column composition on tablet widths to prevent horizontal overflow.
 - The launch screen and editor panels use scroll-safe sizing on short viewports.
 
-## VibeEdit 8 professional workspace
+## VibeEdit Beta Version 8 professional workspace
 
 - Added a full-screen cinematic studio backdrop behind the launch screen, with responsive desktop and mobile composition.
 - Added an Edit / Color / Audio / Titles / Transitions workspace bar that switches the existing editing tool panels, plus a Deliver / Export shortcut.
@@ -75,9 +75,9 @@ The timeline does not impose a 30-minute duration cap. Browser-based preview and
 - Platform presets now share one evenly sized row on wide screens and become a horizontally scrollable strip on narrow screens.
 - Added searchable and sortable project media. The intro import control now uses a dedicated, accessible file-picker bridge, and launch-screen actions are wired before the rest of editor initialization.
 
-## VibeEdit opening screen\n\n- The opening screen now features original GeneArt studio artwork in `hero-studio.svg`, animated reflections, glass UI details, subtle pointer parallax, animated headline lighting and responsive entrance motion. The start buttons continue to use the local media importer and template library.\n\n## Current engineering limits
+## VibeEdit Beta Version opening screen\n\n- The opening screen now features original GeneArt studio artwork in `hero-studio.svg`, animated reflections, glass UI details, subtle pointer parallax, animated headline lighting and responsive entrance motion. The start buttons continue to use the local media importer and template library.\n\n## Current engineering limits
 
-VibeEdit is a browser-based editing foundation inspired by professional NLE workspace patterns, not feature parity with a native professional NLE. Full keyframe animation, motion tracking, AI subject/background removal, masks, advanced transitions, LUT management, waveform editing, noise reduction, auto captions, proxy media, collaboration, and guaranteed universal H.264/H.265 or 4K output are not implemented yet. The green-screen tool is a basic chroma key, not AI removal.
+VibeEdit Beta Version is a browser-based editing foundation inspired by professional NLE workspace patterns, not feature parity with a native professional NLE. Full keyframe animation, motion tracking, AI subject/background removal, masks, advanced transitions, LUT management, waveform editing, noise reduction, auto captions, proxy media, collaboration, and guaranteed universal H.264/H.265 or 4K output are not implemented yet. The green-screen tool is a basic chroma key, not AI removal.
 
 ## Files
 
@@ -89,7 +89,7 @@ VibeEdit is a browser-based editing foundation inspired by professional NLE work
 - `icon.svg` — app icon
 
 
-## VibeEdit professional editing workspace
+## VibeEdit Beta Version professional editing workspace
 
 - Full-width NLE layout with a left tool rail, project media bin, program monitor, Properties inspector and multitrack timeline; black and white editor themes.
 - Frame ratios: 4:5, 9:16, 16:9, 1:1, 3:4, 2:3 and 3:2; YouTube, Shorts, Instagram Reels, Instagram portrait posts, TikTok and square feed presets.
@@ -102,7 +102,7 @@ VibeEdit is a browser-based editing foundation inspired by professional NLE work
 - Export uses the browser's MediaRecorder support and available codecs; not every browser/device combination supports MP4 or high-resolution output.
 
 
-## VibeEdit reference-layout editor
+## VibeEdit Beta Version reference-layout editor
 
 The editing workspace uses a compact header, left tool rail and thumbnail media browser, large centred program monitor, Video/Audio/Text/Adjust Properties tabs, colour-coded Video/Overlay/Audio/Captions timeline tracks, transition markers and a dedicated export dock. The duplicate workspace strip is hidden to give the monitor more height.
 
@@ -111,7 +111,7 @@ Template cards open an adjustment step for format, title, subtitle, accent colou
 The timeline supports selecting, moving, trimming, splitting and duplicating clips. Incoming visual clips support cross dissolve, wipe, zoom and horizontal slide transitions. Visual clip filters include FT1–FT69 plus individual adjustment controls. The export dock synchronises format, resolution, frame-rate and quality with the browser MediaRecorder export pipeline.
 
 
-## VibeEdit creator FX update
+## VibeEdit Beta Version creator FX update
 
 - Between adjacent Video/Overlay clips, use the purple `+` to insert an adjustable overlap transition. The incoming clip is shortened/overlapped and its transition type and duration remain editable.
 - Creator sticker library: 256 free entries in 12 categories: YouTube, Subscriber Milestones, Channel Badges, Creator, Streaming, Shorts & Reels, Gaming, Social, Emojis, Reactions, Shapes & Arrows, and Sound & Effects, plus importing PNG, WebP, JPEG and SVG sticker artwork.
