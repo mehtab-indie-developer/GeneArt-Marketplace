@@ -3585,8 +3585,9 @@ $('#brushOpacity').addEventListener('input',event=>{
 $('#brushHardness').addEventListener('input',event=>{
   brushHardness=Number(event.target.value);
   $('#brushHardnessValue').textContent=brushHardness+'%';
-  if(brushPreset!=='soft'&&brushHardness<55){brushPreset='soft';$('#brushPreset').value='soft';}
+  if(brushPreset==='hard'&&brushHardness<55){brushPreset='soft';$('#brushPreset').value='soft';}
   if(brushPreset==='soft'&&brushHardness>55){brushPreset='hard';$('#brushPreset').value='hard';}
+  syncRightBrushDock();
 });
 
 function syncRightBrushDock() {
@@ -3677,6 +3678,21 @@ if(paintWheelStage)paintWheelStage.addEventListener('click',event=>{
 if(paintWheelColor)paintWheelColor.addEventListener('input',event=>{
   $('#activeColor').value=event.target.value;
   $('#activeColor').dispatchEvent(new Event('input',{bubbles:true}));
+});
+function paintHueToHex(hue){
+  const c=1,x=1-Math.abs((hue/60)%2-1);let rgb;
+  if(hue<60)rgb=[c,x,0];else if(hue<120)rgb=[x,c,0];else if(hue<180)rgb=[0,c,x];else if(hue<240)rgb=[0,x,c];else if(hue<300)rgb=[x,0,c];else rgb=[c,0,x];
+  return '#'+rgb.map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');
+}
+const paintHueRing=$('.paint-wheel-hue-ring');
+if(paintHueRing)paintHueRing.addEventListener('pointerdown',event=>{
+  const rect=paintHueRing.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+  const hue=(Math.atan2(event.clientY-cy,event.clientX-cx)*180/Math.PI+360)%360;
+  const color=paintHueToHex(hue);
+  $('#activeColor').value=color;
+  $('#activeColor').dispatchEvent(new Event('input',{bubbles:true}));
+  if(paintWheelColor)paintWheelColor.value=color;
+  event.preventDefault();
 });
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&paintBrushWheel&&!paintBrushWheel.hidden)paintBrushWheel.hidden=true;
