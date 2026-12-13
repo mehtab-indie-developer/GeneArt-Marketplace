@@ -3102,7 +3102,7 @@ function categoryCard(category) {
       data-category="${escapeHTML(category.name)}">
       ${art}
       <span class="category-meta">
-        <span class="category-meta-copy"><strong>${escapeHTML(category.name)}</strong>${wallpaperCount !== null ? `<small>${wallpaperCount} downloadable wallpapers</small>` : ''}</span>
+        <span class="category-meta-copy"><strong>${escapeHTML(category.name)}</strong></span>
         <span class="category-arrow">↗</span>
       </span>
     </button>`;
