@@ -1,17 +1,197 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><meta name="description" content="GeneArt VTuber Kit — 2D avatar and stream scene studio."><title>VTuber Kit — GeneArt</title><link rel="stylesheet" href="../feature-studios/studio.css?v=1"></head>
-<body><main class="studio-shell">
-<header class="studio-header"><a class="studio-brand" href="../index.html?home=1#top"><span class="studio-mark">VT</span><span class="studio-brand-copy"><strong>VTuber Kit</strong><small>GENEART CREATOR STUDIO</small></span></a><a class="studio-home" href="../index.html?home=1#top">← GeneArt</a></header>
-<section class="studio-hero"><div class="studio-eyebrow">FEATURE 03 / STREAM SCENE BUILDER</div><h1>Build your creator scene.</h1><p>Compose a 2D avatar overlay, combine it with your camera, choose a stream format, then capture a scene image or record a short WebM clip. This starter works locally in your browser; it does not include facial tracking or a 3D VRM motion engine.</p></section>
-<div class="studio-layout">
-<section class="studio-card studio-stage-card"><div class="studio-stage-head"><strong>LIVE SCENE PREVIEW</strong><span>LOCAL CANVAS / 30 FPS</span></div><div class="studio-stage"><canvas id="vtuberCanvas" width="1280" height="720" aria-label="VTuber stream scene preview"></canvas><video id="cameraFeed" class="studio-hidden" autoplay muted playsinline></video></div><div class="studio-note">The camera stays on this device. Your avatar image and recording are not uploaded to GeneArt.</div></section>
-<aside class="studio-card studio-controls">
-<div class="studio-control-group"><label for="avatarInput">Avatar image <span>PNG / JPG / WEBP</span></label><input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp"><small>Transparent PNG works best for a clean stream overlay.</small></div>
-<div class="studio-actions"><button class="studio-button" id="cameraButton" type="button">Enable camera</button><button class="studio-button secondary" id="stopCameraButton" type="button">Stop camera</button></div>
-<div class="studio-control-group"><label for="creatorName">Creator name</label><input id="creatorName" type="text" maxlength="40" value="Your Creator Name"></div>
-<div class="studio-control-group"><label for="sceneRatio">Scene format</label><select id="sceneRatio"><option value="landscape">Landscape · 16:9</option><option value="portrait">Vertical · 9:16</option><option value="square">Square · 1:1</option></select></div>
-<div class="studio-control-group"><label for="avatarSize">Avatar scale <span id="avatarSizeValue">100%</span></label><input id="avatarSize" type="range" min="35" max="160" value="100"></div>
-<div class="studio-control-group"><label for="sceneBackground">Scene background</label><input id="sceneBackground" type="color" value="#17253e"></div>
-<div class="studio-actions"><button class="studio-button secondary" id="downloadSceneButton" type="button">Download PNG</button><button class="studio-button" id="recordSceneButton" type="button">Record WebM</button></div>
-<div class="studio-status" id="vtuberStatus" role="status" aria-live="polite">Choose an avatar image or enable your camera to start building a scene.</div>
-</aside></div></main><script src="studio.js?v=1" defer></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c14">
+  <meta name="description" content="VTube Kit by GeneArt — a testable creator studio interface demo.">
+  <title>VTube Kit Studio — GeneArt</title>
+  <link rel="stylesheet" href="demo.css?v=demo-01">
+</head>
+<body>
+  <div class="app-frame">
+    <header class="topbar">
+      <a class="brand" href="../index.html?home=1#top" aria-label="Back to GeneArt">
+        <span class="brand-mark">G</span>
+        <span class="brand-copy"><strong>GeneArt</strong><small>CREATOR TOOLS</small></span>
+        <span class="brand-divider"></span>
+        <span class="product-name">VTube Kit</span>
+      </a>
+      <div class="topbar-right">
+        <span class="demo-pill"><i></i> INTERACTIVE DEMO</span>
+        <button class="top-action" id="saveProjectButton" type="button"><span>↧</span> Save setup</button>
+        <button class="icon-button" id="resetProjectButton" type="button" aria-label="Reset demo" title="Reset demo">↻</button>
+        <a class="exit-link" href="../index.html?home=1#top">Exit studio <span>↗</span></a>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="workspace-label">WORKSPACE</div>
+        <div class="project-card">
+          <div class="project-avatar">NN</div>
+          <div class="project-info"><strong>Neon Nara</strong><small>Untitled creator project</small></div>
+          <button class="more-button" type="button" aria-label="Project options">···</button>
+        </div>
+
+        <div class="nav-label">STUDIO</div>
+        <nav class="studio-nav" aria-label="Studio sections">
+          <button class="nav-item active" data-panel="avatar" type="button"><span class="nav-icon">◇</span><span>Avatar</span><kbd>1</kbd></button>
+          <button class="nav-item" data-panel="expressions" type="button"><span class="nav-icon">☻</span><span>Expressions & poses</span><kbd>2</kbd></button>
+          <button class="nav-item" data-panel="scenes" type="button"><span class="nav-icon">▧</span><span>Scenes & layouts</span><kbd>3</kbd></button>
+          <button class="nav-item" data-panel="capture" type="button"><span class="nav-icon">▣</span><span>Screen & camera</span><kbd>4</kbd></button>
+          <button class="nav-item" data-panel="recording" type="button"><span class="nav-icon">●</span><span>Record & export</span><kbd>5</kbd></button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="connection-card">
+          <span class="connection-dot"></span>
+          <div><strong>Local preview mode</strong><small>Nothing is uploaded</small></div>
+        </div>
+        <div class="sidebar-footer"><span>GENEART LABS</span><span>DEMO 01</span></div>
+      </aside>
+
+      <main class="main-workspace">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">CREATOR WORKSPACE <span>/</span> STUDIO</div>
+            <h1>Build your VTuber scene</h1>
+            <p>Set up your avatar, shape your scene, then get ready to record.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="soft-button" id="previewModeButton" type="button"><span>◉</span> Preview mode</button>
+            <button class="primary-button" id="exportPngButton" type="button"><span>⇩</span> Export snapshot</button>
+          </div>
+        </div>
+
+        <section class="studio-content">
+          <div class="stage-column">
+            <div class="stage-toolbar">
+              <div class="stage-title"><span class="stage-live-dot"></span><strong>Scene preview</strong><span class="stage-muted">/</span><span id="stageSceneName">Gaming stream</span></div>
+              <div class="stage-toolbar-right">
+                <span class="tiny-chip" id="stageRatioLabel">16:9</span>
+                <span class="tiny-chip">30 FPS</span>
+                <button class="icon-button stage-expand" id="fitStageButton" type="button" title="Fit preview">⤢</button>
+              </div>
+            </div>
+
+            <div class="stage-wrap" id="stageWrap">
+              <div class="stage-canvas-shell">
+                <canvas id="vtuberCanvas" width="1280" height="720" aria-label="Live VTuber scene preview"></canvas>
+                <video id="cameraVideo" class="hidden-video" autoplay muted playsinline></video>
+                <video id="screenVideo" class="hidden-video" autoplay muted playsinline></video>
+                <div class="stage-overlay-top"><span class="preview-tag"><i></i> PREVIEW</span><span class="preview-resolution" id="previewResolution">1280 × 720</span></div>
+              </div>
+            </div>
+
+            <div class="stage-footer">
+              <div class="stage-footer-left"><span class="status-check">✓</span><span id="stageStatus">Your scene is ready to customize.</span></div>
+              <div class="stage-footer-right"><span class="meter-label">MIC</span><div class="mini-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="micStatus">OFF</span></div>
+            </div>
+
+            <div class="template-section">
+              <div class="section-heading"><div><h2>Start with a setup</h2><p>Choose a ready-made layout and customize it.</p></div><span class="subtle-link">SCENE PRESETS</span></div>
+              <div class="template-grid">
+                <button class="template-card selected" data-template="gaming" type="button">
+                  <span class="template-art gaming-art"><i class="mini-avatar"></i><i class="screen-lines"></i><i class="template-label">LIVE</i></span>
+                  <span class="template-copy"><strong>Gaming stream</strong><small>Avatar + gameplay screen</small></span><span class="template-check">✓</span>
+                </button>
+                <button class="template-card" data-template="chatting" type="button">
+                  <span class="template-art chatting-art"><i class="chat-avatar"></i><i class="chat-bubble"></i></span>
+                  <span class="template-copy"><strong>Just chatting</strong><small>Camera + creator overlay</small></span><span class="template-check">✓</span>
+                </button>
+                <button class="template-card" data-template="vertical" type="button">
+                  <span class="template-art vertical-art"><i class="vertical-phone"></i><i class="vertical-avatar"></i></span>
+                  <span class="template-copy"><strong>Vertical video</strong><small>Shorts · Reels · TikTok</small></span><span class="template-check">✓</span>
+                </button>
+                <button class="template-card" data-template="podcast" type="button">
+                  <span class="template-art podcast-art"><i class="podcast-mic">◖</i><i class="podcast-wave"></i></span>
+                  <span class="template-copy"><strong>Podcast setup</strong><small>Clean host layout</small></span><span class="template-check">✓</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="inspector">
+            <div class="inspector-heading"><div><span class="eyebrow">CUSTOMIZE</span><h2 id="inspectorTitle">Avatar setup</h2></div><button class="icon-button" id="inspectorMoreButton" type="button" aria-label="More settings">···</button></div>
+
+            <section class="inspector-panel active" id="panel-avatar">
+              <div class="avatar-profile">
+                <div class="avatar-thumb" id="avatarThumb"><span>NN</span><i>✦</i></div>
+                <div class="avatar-profile-copy"><strong id="avatarProfileName">Neon Nara</strong><small>2D preview character</small><span class="ready-status"><i></i> Ready to customize</span></div>
+              </div>
+              <label class="upload-drop" for="avatarInput"><span class="upload-symbol">＋</span><strong>Import avatar image</strong><small>PNG, JPG or WEBP · transparent PNG recommended</small><span class="upload-cta">Choose file</span></label>
+              <input id="avatarInput" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp">
+              <div class="field-group"><div class="field-top"><label for="creatorName">Creator display name</label><span class="field-hint">ON SCENE</span></div><input id="creatorName" type="text" maxlength="28" value="NEON NARA"></div>
+              <div class="field-group"><div class="field-top"><label for="avatarScale">Avatar size</label><strong id="avatarScaleValue">100%</strong></div><input id="avatarScale" class="range-input" type="range" min="65" max="140" value="100"></div>
+              <div class="field-group"><div class="field-top"><label>Avatar motion</label><span class="field-hint">2D DEMO</span></div><button class="toggle-row" id="idleMotionToggle" type="button" aria-pressed="true"><span><strong>Idle movement</strong><small>Subtle breathing and floating</small></span><i class="toggle-switch"></i></button></div>
+              <div class="info-note"><span>i</span><p>This demo uses a 2D sample character or an uploaded image. Full 3D VRM loading is a planned development phase.</p></div>
+            </section>
+
+            <section class="inspector-panel" id="panel-expressions">
+              <div class="panel-intro"><strong>Expression library</strong><small>Switch the sample avatar's face.</small></div>
+              <div class="choice-grid expression-grid">
+                <button class="choice-card active" data-expression="neutral" type="button"><span>😐</span><small>Neutral</small></button>
+                <button class="choice-card" data-expression="happy" type="button"><span>😄</span><small>Happy</small></button>
+                <button class="choice-card" data-expression="wink" type="button"><span>😉</span><small>Wink</small></button>
+                <button class="choice-card" data-expression="surprised" type="button"><span>😮</span><small>Surprised</small></button>
+                <button class="choice-card" data-expression="angry" type="button"><span>😠</span><small>Angry</small></button>
+                <button class="choice-card" data-expression="sad" type="button"><span>🥺</span><small>Sad</small></button>
+              </div>
+              <div class="panel-divider"></div>
+              <div class="panel-intro"><strong>Pose presets</strong><small>Try a creator pose.</small></div>
+              <div class="pose-list">
+                <button class="pose-button active" data-pose="default" type="button"><span>♙</span> Relaxed pose <i>✓</i></button>
+                <button class="pose-button" data-pose="wave" type="button"><span>✋</span> Wave hello <i>✓</i></button>
+                <button class="pose-button" data-pose="peace" type="button"><span>✌</span> Peace sign <i>✓</i></button>
+                <button class="pose-button" data-pose="think" type="button"><span>☝</span> Thinking <i>✓</i></button>
+              </div>
+              <div class="info-note"><span>i</span><p>Expression and pose buttons are interactive 2D preview presets. Face tracking and skeletal 3D animation are not active in this demo.</p></div>
+            </section>
+
+            <section class="inspector-panel" id="panel-scenes">
+              <div class="panel-intro"><strong>Scene appearance</strong><small>Choose a look for your creator space.</small></div>
+              <div class="background-options">
+                <button class="background-swatch active" data-bg="midnight" type="button"><i class="swatch-midnight"></i><span>Midnight</span></button>
+                <button class="background-swatch" data-bg="violet" type="button"><i class="swatch-violet"></i><span>Violet</span></button>
+                <button class="background-swatch" data-bg="ocean" type="button"><i class="swatch-ocean"></i><span>Ocean</span></button>
+                <button class="background-swatch" data-bg="rose" type="button"><i class="swatch-rose"></i><span>Rose</span></button>
+              </div>
+              <div class="field-group"><div class="field-top"><label for="sceneFormat">Canvas format</label><span class="field-hint">OUTPUT</span></div><select id="sceneFormat" class="select-input"><option value="landscape">Landscape · 16:9</option><option value="portrait">Vertical · 9:16</option><option value="square">Square · 1:1</option></select></div>
+              <div class="field-group"><div class="field-top"><label for="sceneColor">Custom background color</label><span class="field-hint">COLOR</span></div><div class="color-row"><input id="sceneColor" type="color" value="#202a4c"><span>Choose a custom accent background</span></div></div>
+              <div class="field-group"><div class="field-top"><label>Overlay nameplate</label><span class="field-hint">ON SCENE</span></div><button class="toggle-row" id="nameplateToggle" type="button" aria-pressed="true"><span><strong>Show creator name</strong><small>Display name in the scene</small></span><i class="toggle-switch"></i></button></div>
+              <div class="info-note"><span>i</span><p>Scene presets change the layout preview. Custom graphics, animated widgets and saved multi-scene collections can be added after approval.</p></div>
+            </section>
+
+            <section class="inspector-panel" id="panel-capture">
+              <div class="panel-intro"><strong>Input sources</strong><small>Choose what appears in your scene.</small></div>
+              <div class="source-row"><span class="source-icon">▣</span><span class="source-copy"><strong>Desktop / screen</strong><small id="screenSourceStatus">Not connected</small></span><button class="small-action" id="screenButton" type="button">Share screen</button></div>
+              <div class="source-row"><span class="source-icon">◉</span><span class="source-copy"><strong>Webcam</strong><small id="cameraSourceStatus">Not connected</small></span><button class="small-action" id="cameraButton" type="button">Enable</button></div>
+              <div class="source-row"><span class="source-icon">♬</span><span class="source-copy"><strong>Microphone</strong><small id="microphoneSourceStatus">Not connected</small></span><button class="small-action" id="microphoneButton" type="button">Enable</button></div>
+              <div class="panel-divider"></div>
+              <div class="field-group"><div class="field-top"><label>Screen placement</label><span class="field-hint">PREVIEW</span></div><div class="segmented-control"><button class="active" data-screen-layout="full" type="button">Full background</button><button data-screen-layout="side" type="button">Side panel</button></div></div>
+              <div class="info-note"><span>i</span><p>Screen and camera permissions are requested by your browser. Use HTTPS or localhost. Sources stay on this device in this demo.</p></div>
+            </section>
+
+            <section class="inspector-panel" id="panel-recording">
+              <div class="panel-intro"><strong>Capture your content</strong><small>Record the current scene preview.</small></div>
+              <div class="record-summary"><span class="record-icon">●</span><div><strong>Scene recorder</strong><small>Canvas video · WebM output</small></div><span class="record-quality">30 FPS</span></div>
+              <button class="record-button" id="recordButton" type="button"><span>●</span> Start recording</button>
+              <button class="secondary-wide-button" id="exportButton" type="button"><span>⇩</span> Export scene image (PNG)</button>
+              <div class="recording-status" id="recordingStatus"><i></i> Ready to record</div>
+              <div class="panel-divider"></div>
+              <div class="panel-intro"><strong>Streaming handoff</strong><small>Prepare your scene for another app.</small></div>
+              <div class="handoff-card"><strong>OBS / streaming software</strong><p>Use browser or display capture to bring this scene into your streaming setup. Direct OBS control is not part of this demo.</p><span>STREAMING WORKFLOW PREVIEW</span></div>
+              <div class="info-note"><span>i</span><p>Recording support depends on your browser. Video is exported locally as WebM; no cloud recording is used.</p></div>
+            </section>
+
+            <div class="inspector-bottom"><span class="privacy-lock">▣</span><span>Your media stays on this device</span><button type="button" id="privacyInfoButton">Details</button></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="studio.js?v=demo-01" defer></script>
+</body>
+</html>
