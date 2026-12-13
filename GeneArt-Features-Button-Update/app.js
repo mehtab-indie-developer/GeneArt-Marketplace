@@ -2334,6 +2334,48 @@ const ASSETS = [
     featured: false, date: '2026-12-12', downloads: []
   },
   {
+    id: 'vfx-kenney-particle-pack', name: 'Kenney Particle Pack', category: 'VFX', type: 'vfx', price: 'Free',
+    image: 'assets/vfx/kenney-particle-pack/preview.png', vfxAssetPack: true,
+    downloadUrl: 'assets/vfx/kenney-particle-pack/kenney_particle-pack.zip',
+    downloadFilename: 'kenney-particle-pack-cc0.zip',
+    subcategories: ['Particles', 'Textures', 'Shader Masks'],
+    vfxType: '2D Particle Texture Pack', vfxPipeline: 'Transparent PNG particle sprites · alpha and additive workflows',
+    vfxQuality: 'Original source pack · static texture preview',
+    description: 'Kenney’s original Particle Pack: 80 transparent 512 × 512 PNG particle textures for sparks, flames, smoke, stars, magic and shader masks. The original source archive is included for direct download.',
+    format: 'ZIP · 80 original transparent PNG files + license',
+    fileSize: 'Original ZIP · checked against 25 MB upload limit',
+    compatibility: 'PNG texture assets only. Import them into any engine or DCC tool that supports PNG textures. This pack does not include native Unreal Niagara systems, Unity VFX Graph assets, Godot scenes or Blender project files.',
+    platforms: [{ name: 'PNG Texture Workflow', icon: 'PNG' }],
+    license: 'CC0 1.0 — no attribution required; credit to Kenney is appreciated.',
+    licenseNote: 'Original particle textures by Kenney Vleugels. The official pack page identifies the assets as Creative Commons CC0. The original ZIP is preserved; no native engine project is included.',
+    sourceUrl: 'https://kenney.nl/assets/particle-pack',
+    creatorName: 'Kenney Vleugels (Kenney.nl)',
+    attributionText: 'Asset: Kenney Particle Pack | Creator: Kenney Vleugels (Kenney.nl) | License: CC0 1.0 (attribution not required; credit appreciated) | Source: https://kenney.nl/assets/particle-pack',
+    tags: ['VFX', 'CC0', 'particles', 'textures', 'sparks', 'flames', 'magic', 'PNG'],
+    featured: false, date: '2026-12-14', downloads: []
+  },
+  {
+    id: 'vfx-kenney-smoke-particles', name: 'Kenney Smoke Particles', category: 'VFX', type: 'vfx', price: 'Free',
+    image: 'assets/vfx/kenney-smoke-particles/preview.png', vfxAssetPack: true,
+    downloadUrl: 'assets/vfx/kenney-smoke-particles/kenney_smoke-particles.zip',
+    downloadFilename: 'kenney-smoke-particles-cc0.zip',
+    subcategories: ['Smoke', 'Explosions', 'Particles'],
+    vfxType: 'Smoke & Explosion Particle Textures', vfxPipeline: 'Transparent PNG smoke · puffs · flash and explosion frames',
+    vfxQuality: 'Original source pack · static texture preview',
+    description: 'Kenney’s Smoke Particles pack contains original PNG effects for black smoke, explosions, flashes and soft white puffs. The original source archive is included for direct download.',
+    format: 'ZIP · original PNG particle files + license',
+    fileSize: 'Original ZIP · checked against 25 MB upload limit',
+    compatibility: 'PNG texture assets only. They can be imported into engines and tools that support PNG textures; this download does not include native Unreal Niagara systems, Unity VFX Graph assets, Godot scenes or Blender project files.',
+    platforms: [{ name: 'PNG Texture Workflow', icon: 'PNG' }],
+    license: 'CC0 1.0 — no attribution required; credit to Kenney is appreciated.',
+    licenseNote: 'Original smoke and explosion particle textures by Kenney Vleugels. The official pack page identifies the assets as Creative Commons CC0. The original ZIP is preserved; no native engine project is included.',
+    sourceUrl: 'https://kenney.nl/assets/smoke-particles',
+    creatorName: 'Kenney Vleugels (Kenney.nl)',
+    attributionText: 'Asset: Kenney Smoke Particles | Creator: Kenney Vleugels (Kenney.nl) | License: CC0 1.0 (attribution not required; credit appreciated) | Source: https://kenney.nl/assets/smoke-particles',
+    tags: ['VFX', 'CC0', 'smoke', 'explosions', 'particles', 'puffs', 'PNG'],
+    featured: false, date: '2026-12-14', downloads: []
+  },
+  {
     id: 'toolkit-utility',
     name: 'VertexFlow — Blender Workflow Add-on',
     category: 'Tools',
@@ -4652,6 +4694,9 @@ function audioHomeFeaturePicks(items) {
 }
 
 function vfxCardPreviewMarkup(asset) {
+  if (asset && asset.vfxAssetPack && asset.image) {
+    return '<img class="ga-vfx-card-pack-cover" src="' + escapeHTML(asset.image) + '" alt="' + escapeHTML(asset.name) + ' original source preview" loading="lazy" decoding="async">';
+  }
   const scene = String(asset && asset.vfxScene || 'particles').toLowerCase();
   return '<div class="ga-vfx-card-art" data-vfx-card-scene="' + escapeHTML(scene) + '" aria-hidden="true">' +
     '<span class="ga-vfx-card-halo"></span><span class="ga-vfx-card-ring"></span>' +
