@@ -232,7 +232,7 @@ const BASE = 'http://127.0.0.1:8787';
       const pixel=canvas.getContext('2d').getImageData(160,2,1,1).data;
       return pixel[0]>180&&pixel[0]>pixel[1]*1.4&&pixel[0]>pixel[2]*1.4;
     },{timeout:10000});
-    await page.locator('.inspector-tab[data-inspector="properties"]').click();
+    await page.waitForFunction(()=>!document.querySelector('#propertiesPanel')?.hidden);
     const importedCanvasBox=await page.locator('#artboard').boundingBox();
     assert(importedCanvasBox,'Imported image canvas has no measurable area');
     const widthBefore=Number(await page.locator('#propertiesPanel [data-prop="w"]').inputValue());
