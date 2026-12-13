@@ -153,7 +153,65 @@ const BASE = 'http://127.0.0.1:8787';
       'The selected region did not show blue shading: '+JSON.stringify(selectionFeedback));
     assert.equal(selectionFeedback.pointerEvents,'none','Selection overlay is blocking pointer input to the canvas');
 
-    // Import an image page, resize its right edge, then apply a visible crop region.
+    // Ellipse selection keeps its oval geometry during drag and after release.
+    const ellipseSelectBox=await page.locator('#artboard').boundingBox();
+    await page.locator('.tool-button[data-tool="select-ellipse"]').click();
+    await page.mouse.move(ellipseSelectBox.x+ellipseSelectBox.width*.18,ellipseSelectBox.y+ellipseSelectBox.height*.18);
+    await page.mouse.down();
+    await page.mouse.move(ellipseSelectBox.x+ellipseSelectBox.width*.72,ellipseSelectBox.y+ellipseSelectBox.height*.72,{steps:8});
+    const ellipsePreview=await page.locator('#selectionOverlay').evaluate(overlay=>{
+      const ctx=overlay.getContext('2d');
+      return {
+        inside:Array.from(ctx.getImageData(Math.floor(overlay.width*.45),Math.floor(overlay.height*.45),1,1).data),
+        outside:Array.from(ctx.getImageData(Math.floor(overlay.width*.20),Math.floor(overlay.height*.20),1,1).data),
+        marqueeVisible:!document.querySelector('#selectionMarquee').hidden
+      };
+    });
+    assert(ellipsePreview.inside[3]>20&&ellipsePreview.inside[2]>ellipsePreview.inside[0],
+      'Ellipse preview did not show blue inside its oval: '+JSON.stringify(ellipsePreview));
+    assert.equal(ellipsePreview.outside[3],0,'Ellipse preview was incorrectly drawn as a rectangle.');
+    assert.equal(ellipsePreview.marqueeVisible,false,'Ellipse selection should not display a rectangular marquee.');
+    await page.mouse.up();
+    const ellipseFinal=await page.locator('#selectionOverlay').evaluate(overlay=>{
+      const ctx=overlay.getContext('2d');
+      return {
+        inside:Array.from(ctx.getImageData(Math.floor(overlay.width*.45),Math.floor(overlay.height*.45),1,1).data),
+        outside:Array.from(ctx.getImageData(Math.floor(overlay.width*.20),Math.floor(overlay.height*.20),1,1).data)
+      };
+    });
+    assert(ellipseFinal.inside[3]>20&&ellipseFinal.outside[3]===0,
+      'Completed ellipse selection mask is not elliptical: '+JSON.stringify(ellipseFinal));
+    await page.locator('#clearSelection').click();
+
+    // All major drawing and selection icons must activate their respective tools.
+    for(const tool of ['select','select-rect','select-ellipse','lasso','brush','eraser','text','shape','crop','pencil','line','ellipse','gradient','wand','fill','picker','clone','recolor','zoom']){
+      const button=page.locator('.tool-button[data-tool="'+tool+'"]');
+      await button.click();
+      assert((await button.getAttribute('class')).includes('active'),'Tool icon did not activate: '+tool);
+    }
+    await page.locator('.tool-button[data-tool="select"]').click();
+
+    // Ellipse drawing creates an oval, not a rectangular fill.
+    const shapeCanvasBox=await page.locator('#artboard').boundingBox();
+    await page.locator('.tool-button[data-tool="ellipse"]').click();
+    await page.mouse.move(shapeCanvasBox.x+shapeCanvasBox.width*.18,shapeCanvasBox.y+shapeCanvasBox.height*.18);
+    await page.mouse.down();
+    await page.mouse.move(shapeCanvasBox.x+shapeCanvasBox.width*.58,shapeCanvasBox.y+shapeCanvasBox.height*.62,{steps:8});
+    await page.mouse.up();
+    const ellipseShapePixels=await page.locator('#artboard').evaluate(canvas=>{
+      const ctx=canvas.getContext('2d');
+      return {
+        center:Array.from(ctx.getImageData(Math.floor(canvas.width*.38),Math.floor(canvas.height*.40),1,1).data),
+        corner:Array.from(ctx.getImageData(Math.floor(canvas.width*.19),Math.floor(canvas.height*.19),1,1).data)
+      };
+    });
+    assert(ellipseShapePixels.center[2]>ellipseShapePixels.center[0]+60,
+      'Ellipse tool did not fill its interior: '+JSON.stringify(ellipseShapePixels));
+    assert(ellipseShapePixels.corner[0]>180,
+      'Ellipse tool drew a rectangular corner outside the oval: '+JSON.stringify(ellipseShapePixels));
+    await page.locator('.tool-button[data-tool="select"]').click();
+
+    // Import an image page, resize its right edge, then add another image layer.
     const imageDataUrl=await page.evaluate(()=>{
       const source=document.createElement('canvas');source.width=320;source.height=220;
       const context=source.getContext('2d');context.fillStyle='#e64b3c';context.fillRect(0,0,320,220);
@@ -165,12 +223,16 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#openImage').click();
     const chooser=await chooserPromise;
     await chooser.setFiles({name:'artora-handle-test.png',mimeType:'image/png',buffer:imageBuffer});
-    await page.waitForFunction(()=>document.querySelector('#documentDimensions')?.textContent==='320 × 220 px');
+    await page.waitForFunction(()=>{
+      const label=document.querySelector('#documentDimensions')?.textContent||'';
+      return label.replace(/[^0-9×]/g,'')==='320×220';
+    });
     await page.waitForFunction(()=>{
       const canvas=document.querySelector('#artboard');if(!canvas)return false;
       const pixel=canvas.getContext('2d').getImageData(160,2,1,1).data;
-      return pixel[0]>180&&pixel[1]>180&&pixel[2]>180;
+      return pixel[0]>180&&pixel[0]>pixel[1]*1.4&&pixel[0]>pixel[2]*1.4;
     },{timeout:10000});
+    await page.locator('.inspector-tab[data-inspector="properties"]').click();
     const importedCanvasBox=await page.locator('#artboard').boundingBox();
     assert(importedCanvasBox,'Imported image canvas has no measurable area');
     const widthBefore=Number(await page.locator('#propertiesPanel [data-prop="w"]').inputValue());
@@ -186,6 +248,60 @@ const BASE = 'http://127.0.0.1:8787';
     },widthBefore);
     const widthAfter=Number(await page.locator('#propertiesPanel [data-prop="w"]').inputValue());
     assert(widthAfter<widthBefore-20,'Dragging the imported image edge did not resize the image layer.');
+
+    const overlayDataUrl=await page.evaluate(()=>{
+      const source=document.createElement('canvas');source.width=90;source.height=90;
+      const context=source.getContext('2d');context.fillStyle='#13c9a5';context.fillRect(0,0,90,90);
+      return source.toDataURL('image/png');
+    });
+    const overlayBuffer=Buffer.from(overlayDataUrl.split(',')[1],'base64');
+    const layerCountBefore=await page.locator('#layersPanel .layer-item').count();
+    const overlayChooserPromise=page.waitForEvent('filechooser');
+    await page.locator('#insertImageLayer').click();
+    const overlayChooser=await overlayChooserPromise;
+    await overlayChooser.setFiles({name:'artora-overlay-test.png',mimeType:'image/png',buffer:overlayBuffer});
+    await page.waitForFunction(()=>document.querySelector('#propertiesPanel #imageLayerCrop')!==null);
+    const layerCountAfter=await page.locator('#layersPanel .layer-item').count();
+    assert.equal(layerCountAfter,layerCountBefore+1,'Insert image did not create a separate layer.');
+    const overlayPixel=await page.locator('#artboard').evaluate(canvas=>Array.from(canvas.getContext('2d').getImageData(160,110,1,1).data));
+    assert(overlayPixel[1]>overlayPixel[0]&&overlayPixel[1]>overlayPixel[2],
+      'Inserted image did not render above the original image: '+JSON.stringify(overlayPixel));
+
+    // Crop only the active image layer, leaving the canvas and underlying image intact.
+    const overlayCanvasBox=await page.locator('#artboard').boundingBox();
+    await page.locator('.tool-button[data-tool="select-rect"]').click();
+    await page.mouse.move(overlayCanvasBox.x+overlayCanvasBox.width*.42,overlayCanvasBox.y+overlayCanvasBox.height*.34);
+    await page.mouse.down();
+    await page.mouse.move(overlayCanvasBox.x+overlayCanvasBox.width*.58,overlayCanvasBox.y+overlayCanvasBox.height*.66,{steps:8});
+    await page.mouse.up();
+    const overlayWidthBefore=Number(await page.locator('#propertiesPanel [data-prop="w"]').inputValue());
+    await page.locator('#imageLayerCrop').click();
+    await page.waitForFunction(before=>{
+      const field=document.querySelector('#propertiesPanel [data-prop="w"]');
+      return field&&Number(field.value)<before-5;
+    },overlayWidthBefore);
+    const overlayWidthAfter=Number(await page.locator('#propertiesPanel [data-prop="w"]').inputValue());
+    assert(overlayWidthAfter<overlayWidthBefore,'Crop selection did not crop the selected image layer.');
+    assert.equal((await page.locator('#documentDimensions').textContent()).replace(/[^0-9×]/g,''),'320×220',
+      'Cropping one image layer must not crop the document canvas.');
+
+    // Cut selected pixels into a new independent layer, retaining the underlying image.
+    const currentLayerRect=await page.evaluate(()=>{
+      const read=id=>Number(document.querySelector('#propertiesPanel [data-prop="'+id+'"]')?.value||0);
+      return {x:read('x'),y:read('y'),w:read('w'),h:read('h')};
+    });
+    const cutCanvasBox=await page.locator('#artboard').boundingBox();
+    const screenX=value=>cutCanvasBox.x+value*cutCanvasBox.width/320;
+    const screenY=value=>cutCanvasBox.y+value*cutCanvasBox.height/220;
+    await page.mouse.move(screenX(currentLayerRect.x+currentLayerRect.w*.2),screenY(currentLayerRect.y+currentLayerRect.h*.2));
+    await page.mouse.down();
+    await page.mouse.move(screenX(currentLayerRect.x+currentLayerRect.w*.8),screenY(currentLayerRect.y+currentLayerRect.h*.8),{steps:8});
+    await page.mouse.up();
+    const beforeCut=await page.locator('#layersPanel .layer-item').count();
+    await page.locator('#imageLayerCut').click();
+    await page.waitForFunction(before=>document.querySelectorAll('#layersPanel .layer-item').length===before+1,beforeCut);
+    assert.equal(await page.locator('#layersPanel .layer-item').count(),beforeCut+1,
+      'Cut to layer did not create a separate editable overlapping layer.');
 
     const cropBox=await page.locator('#artboard').boundingBox();
     await page.locator('.tool-button[data-tool="crop"]').click();
