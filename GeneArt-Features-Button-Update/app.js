@@ -3842,69 +3842,76 @@ function restoreHomeScroll() {
   const backdrop = $('#modalBackdrop');
   const panel = $('.modal-panel');
 
-  // Fully release every page-level lock left by any asset viewer.
+  // Release modal state and remove inline scroll locks instead of creating
+  // a second scroll container on BODY.
   body.classList.remove('modal-open', 'about-open');
   html.classList.remove('modal-open', 'audio-viewer-open');
-  body.style.overflow = 'auto';
-  body.style.overflowY = 'auto';
-  body.style.position = '';
-  body.style.top = '';
-  body.style.height = '';
-  body.style.touchAction = '';
-  html.style.overflow = 'auto';
-  html.style.overflowY = 'auto';
-  html.style.position = '';
-  html.style.top = '';
-  html.style.height = '';
-  html.style.touchAction = '';
+  [body, html].forEach(element => {
+    element.style.removeProperty('overflow');
+    element.style.removeProperty('overflow-y');
+    element.style.removeProperty('position');
+    element.style.removeProperty('top');
+    element.style.removeProperty('height');
+    element.style.removeProperty('touch-action');
+  });
+
   if (panel) {
     panel.classList.remove('features-modal-panel','ga-model-modal-panel','material-viewer-panel','audio-viewer-panel','ga-app-store-modal-panel','ga-app-submit-modal-panel','ga-art-modal-panel','ga-vfx-modal-panel');
     panel.style.removeProperty('position');
     panel.style.removeProperty('overflow');
+    panel.style.removeProperty('overflow-y');
     panel.style.removeProperty('max-height');
+    panel.style.removeProperty('height');
   }
   if (backdrop) {
+    backdrop.classList.remove('ga-fullscreen-detail-open', 'ga-art-fullscreen-backdrop');
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
     backdrop.style.removeProperty('display');
     backdrop.style.removeProperty('overflow');
+    backdrop.style.removeProperty('overflow-y');
     backdrop.style.removeProperty('position');
+    backdrop.style.removeProperty('height');
+    backdrop.style.removeProperty('max-height');
   }
 
-  // Restore the exact page position before and after the browser recalculates layout.
   const scrolling = document.scrollingElement || html;
-  scrolling.style.overflowY = 'auto';
-  scrolling.style.overflow = 'auto';
-  window.dispatchEvent(new Event('resize'));
+  scrolling.style.removeProperty('overflow');
+  scrolling.style.removeProperty('overflow-y');
+
   const anchor = geneArtHomeScrollAnchor;
   let returnToY = Math.max(0, Number(geneArtHomeScrollY) || 0);
   if (anchor && anchor.isConnected) {
     returnToY += anchor.getBoundingClientRect().top - geneArtHomeScrollAnchorTop;
   }
-  const maxScroll = Math.max(0, scrolling.scrollHeight - window.innerHeight);
-  returnToY = Math.max(0, Math.min(maxScroll, returnToY));
-  const htmlScrollBehavior = html.style.scrollBehavior;
-  const bodyScrollBehavior = body.style.scrollBehavior;
+
+  const oldHtmlBehavior = html.style.scrollBehavior;
+  const oldBodyBehavior = body.style.scrollBehavior;
   html.style.scrollBehavior = 'auto';
   body.style.scrollBehavior = 'auto';
+
   const applyReturnPosition = () => {
+    // Let the browser clamp naturally if the page height changed while the
+    // modal was open. Reapply after layout has returned to the homepage.
     scrolling.scrollTop = returnToY;
     html.scrollTop = returnToY;
-    body.scrollTop = returnToY;
     window.scrollTo(0, returnToY);
   };
   applyReturnPosition();
   window.requestAnimationFrame(() => {
     applyReturnPosition();
     window.requestAnimationFrame(() => {
-      html.style.scrollBehavior = htmlScrollBehavior;
-      body.style.scrollBehavior = bodyScrollBehavior;
+      applyReturnPosition();
+      html.style.scrollBehavior = oldHtmlBehavior;
+      body.style.scrollBehavior = oldBodyBehavior;
     });
   });
+
   geneArtHomeScrollY = returnToY;
   geneArtHomeScrollAnchor = null;
   geneArtHomeScrollAnchorTop = 0;
 }
+
 function closeModal() {
   cleanupGeneArtArtRuntime();
   cleanupGeneArtVFXRuntime();
