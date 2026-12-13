@@ -303,7 +303,7 @@ const BASE = 'http://127.0.0.1:8787';
     });
     await page.waitForFunction(()=>{
       const canvas=document.querySelector('#artboard');if(!canvas)return false;
-      const pixel=canvas.getContext('2d').getImageData(160,2,1,1).data;
+      const pixel=canvas.getContext('2d').getImageData(40,40,1,1).data;
       return pixel[0]>180&&pixel[0]>pixel[1]*1.4&&pixel[0]>pixel[2]*1.4;
     },{timeout:10000});
     await page.waitForFunction(()=>!document.querySelector('#propertiesPanel')?.hidden);
