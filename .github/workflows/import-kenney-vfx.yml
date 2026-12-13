@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - 'GeneArt-Features-Button-Update/app.js'
-      - '.github/workflows/import-kenney-vfx.yml'
   workflow_dispatch:
 
 permissions:
@@ -118,5 +117,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add GeneArt-Features-Button-Update/assets/vfx/kenney-particle-pack GeneArt-Features-Button-Update/assets/vfx/kenney-smoke-particles
+          if git diff --cached --quiet; then
+            echo "The original source packs are already current."
+            exit 0
+          fi
           git commit -m "Upload original Kenney CC0 VFX packs and previews"
           git push origin HEAD:main
