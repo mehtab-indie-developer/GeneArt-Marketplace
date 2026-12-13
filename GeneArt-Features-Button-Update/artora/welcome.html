@@ -5,41 +5,41 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#edf4f8">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="description" content="Artora is preparing your creative workspace.">
-<title>Opening Artora — GeneArt</title>
+<meta name="description" content="Artora Beta Version is preparing your creative workspace.">
+<title>Opening Artora Beta Version — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" type="image/svg+xml">
 <link rel="stylesheet" href="welcome.css?v=20261213-handpainted-second-image-01">
 </head>
 <body>
-<main class="artora-splash" id="artoraSplash" aria-label="Artora startup screen">
+<main class="artora-splash" id="artoraSplash" aria-label="Artora Beta Version startup screen">
   <header class="splash-brand">
-    <img class="splash-logo" src="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" alt="Artora logo">
-    <span><strong>ARTORA</strong><small>CREATIVE STUDIO · BY GENEART</small></span>
+    <img class="splash-logo" src="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" alt="Artora Beta Version logo">
+    <span><strong>ARTORA</strong><small>BETA VERSION · CREATIVE STUDIO · BY GENEART</small></span>
   </header>
 
-  <section class="splash-main" aria-label="Artora artwork">
+  <section class="splash-main" aria-label="Artora Beta Version artwork">
     <figure class="splash-artwork">
       <!-- Replace this source later to change the full-screen opening artwork. -->
       <!-- The second hand-painted Artora image is assembled below; the SVG is the fallback. -->
       <img id="splashArtwork" src="assets/artora-handpainted-splash.svg" alt="Hand-painted watercolor studio with an artist, drawing tablet, warm light, and a fantasy castle beyond the window" fetchpriority="high">
       <span class="splash-artwork-glow" aria-hidden="true"></span>
-      <figcaption><span>ARTORA ORIGINAL ARTWORK</span><span>CREATIVITY IN MOTION</span></figcaption>
+      <figcaption><span>ARTORA BETA VERSION · ORIGINAL ARTWORK</span><span>CREATIVITY IN MOTION</span></figcaption>
     </figure>
     <div class="splash-message">
       <span class="splash-eyebrow"><i></i> YOUR CREATIVE SPACE IS OPENING</span>
-      <h1>Loading Artora<span class="loading-ellipsis" aria-hidden="true">...</span></h1>
+      <h1>Loading Artora Beta Version<span class="loading-ellipsis" aria-hidden="true">...</span></h1>
       <p>Preparing your canvas and creative tools.</p>
     </div>
   </section>
 
   <footer class="splash-loading" aria-live="polite">
     <div class="splash-loading-row"><strong id="loadingStatus">Loading your workspace</strong><span><b id="loadingCountdown">1</b><small> sec</small></span></div>
-    <div class="splash-progress" role="progressbar" aria-label="Loading Artora" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadingProgressBar"><i id="loadingProgress"></i></div>
-    <div class="splash-footer-row"><span>ARTORA × GENEART</span><span id="offlineFooterStatus">PREPARING OFFLINE WORKSPACE</span><span>OPENING IN <b id="loadingFooterCountdown">1</b> SECONDS</span></div>
+    <div class="splash-progress" role="progressbar" aria-label="Loading Artora Beta Version" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadingProgressBar"><i id="loadingProgress"></i></div>
+    <div class="splash-footer-row"><span>ARTORA BETA VERSION × GENEART</span><span id="offlineFooterStatus">PREPARING OFFLINE WORKSPACE</span><span>OPENING IN <b id="loadingFooterCountdown">1</b> SECONDS</span></div>
   </footer>
   <div class="splash-legal-row" aria-label="Studio credit">
     <span class="splash-studio-credit">Made ZGene Network Studio</span>
-    <button class="splash-install-button" id="installArtora" type="button" hidden>Install Artora</button>
+    <button class="splash-install-button" id="installArtora" type="button" hidden>Install Artora Beta Version</button>
   </div>
 </main>
 <script>
@@ -64,7 +64,7 @@
   });
   installButton.addEventListener('click',async function(){
     if(!deferredInstallPrompt){
-      status.textContent='To install Artora, open your browser menu and choose Install Artora or Install page as app.';
+      status.textContent='To install Artora Beta Version, open your browser menu and choose Install Artora Beta Version or Install page as app.';
       offlineFooter.textContent='USE THE BROWSER MENU TO INSTALL';
       return;
     }
@@ -74,14 +74,14 @@
       await promptEvent.prompt();
       var choice=await promptEvent.userChoice;
       status.textContent=choice&&choice.outcome==='accepted'
-        ?'Artora is being installed on your device.'
-        :'You can install Artora later from your browser menu.';
-    }catch(error){status.textContent='Open the browser menu and choose Install Artora.';}
+        ?'Artora Beta Version is being installed on your device.'
+        :'You can install Artora Beta Version later from your browser menu.';
+    }catch(error){status.textContent='Open the browser menu and choose Install Artora Beta Version.';}
   });
   window.addEventListener('appinstalled',function(){
-    installButton.textContent='Artora installed';
+    installButton.textContent='Artora Beta Version installed';
     installButton.classList.add('is-installed');
-    status.textContent='Artora is installed. The editor shell is available offline.';
+    status.textContent='Artora Beta Version is installed. The editor shell is available offline.';
     offlineFooter.textContent='INSTALLED · OFFLINE WORKSPACE';
   });
 
