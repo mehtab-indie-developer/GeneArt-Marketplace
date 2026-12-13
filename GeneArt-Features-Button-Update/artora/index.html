@@ -26,7 +26,7 @@
 })();
 </script>
 <link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" type="image/svg+xml">
-<link rel="stylesheet" href="artora.css?v=20261213-paint-mode-01">
+<link rel="stylesheet" href="artora.css?v=20261213-no-paint-mode-01">
 </head>
 <body>
 <div class="app-shell">
@@ -36,13 +36,11 @@
     <button class="mode-button active" data-mode="image" type="button"><span class="mode-dot"></span>Image</button>
     <button class="mode-button" data-mode="ui" type="button"><span class="mode-dot"></span>UI Design</button>
     <button class="mode-button" data-mode="youtube" type="button"><span class="mode-dot"></span>YouTube</button>
-    <button class="paint-mode-entry-button" id="paintModeToggle" type="button" aria-pressed="false" title="Switch the entire Artora workspace to Paint Mode">✦ Paint Mode</button>
   </div>
   <div class="top-actions">
     <button class="top-button" id="newDocument" type="button" title="Create a new page">＋ New Page</button>
     <button class="top-button" id="openImage" type="button" title="Open an image as a separate document page">Open image</button><button class="top-button" id="insertImageLayer" type="button" title="Insert an image as a new editable layer over the current artwork">Insert image</button>
     <button class="top-button" id="openProject" type="button" title="Open an Artora project backup">Open project</button>
-    <button class="top-button paint-wheel-toolbar-button" id="paintBrushWheelOpen" type="button" hidden>Brush Wheel</button>
     <button class="icon-action" id="undoAction" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 7 7v1"/></svg></button>
     <button class="icon-action" id="redoAction" type="button" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5m5 5h-9a7 7 0 0 0-7 7v1"/></svg></button>
     <span class="top-divider"></span>
@@ -118,7 +116,7 @@
         </div>
         <div class="tool-setting-group" data-option-group="preset">
           <label for="brushPreset">Brush preset</label>
-          <select id="brushPreset"><option value="hard">Hard Round</option><option value="soft">Soft Round</option><option value="marker">Marker</option><option value="pencil">Pencil</option><option value="ink">Fine Ink</option><option value="airbrush">Airbrush</option><option value="charcoal">Charcoal</option><option value="chalk">Chalk</option><option value="watercolor">Watercolor</option><option value="oil">Oil Paint</option><option value="pastel">Pastel</option><option value="crayon">Crayon</option><option value="dry">Dry Brush</option><option value="stipple">Stipple</option><option value="calligraphy">Calligraphy</option><option value="flat">Flat Brush</option></select>
+          <select id="brushPreset"><option value="hard">Hard round</option><option value="soft">Soft round</option><option value="marker">Marker</option><option value="pencil">Pencil</option></select>
         </div>
         <div class="tool-setting-group" data-option-group="brushSize">
           <label for="brushSize">Size <b id="brushSizeValue">8 px</b></label><input id="brushSize" type="range" min="1" max="180" value="8">
@@ -193,55 +191,19 @@
       <p id="rightDockToolHint">Choose a tool to see its active settings in the upper options bar.</p>
     </section>
     <section class="right-brush-dock" aria-label="Brush presets">
-      <div class="right-dock-section-heading"><strong>Brush Library</strong><span>16 PAINT TOOLS</span></div>
+      <div class="right-dock-section-heading"><strong>Brush Presets</strong><span>SELECT A BRUSH</span></div>
       <div class="brush-preset-grid" id="brushPresetGrid">
         <button class="brush-preset-card active" type="button" data-brush-preset-value="hard" aria-pressed="true">
-          <span class="brush-preset-swatch hard-round"><i></i></span><span><strong>Hard Round</strong><small>Clean, firm edges</small></span>
+          <span class="brush-preset-swatch hard-round"><i></i></span><span><strong>Hard round</strong><small>Clean edges</small></span>
         </button>
         <button class="brush-preset-card" type="button" data-brush-preset-value="soft" aria-pressed="false">
-          <span class="brush-preset-swatch soft-round"><i></i></span><span><strong>Soft Round</strong><small>Smooth blended edges</small></span>
+          <span class="brush-preset-swatch soft-round"><i></i></span><span><strong>Soft round</strong><small>Airbrush feel</small></span>
         </button>
         <button class="brush-preset-card" type="button" data-brush-preset-value="marker" aria-pressed="false">
-          <span class="brush-preset-swatch marker-stroke"><i></i></span><span><strong>Marker</strong><small>Bold translucent ink</small></span>
+          <span class="brush-preset-swatch marker-stroke"><i></i></span><span><strong>Marker</strong><small>Translucent stroke</small></span>
         </button>
         <button class="brush-preset-card" type="button" data-brush-preset-value="pencil" aria-pressed="false">
-          <span class="brush-preset-swatch pencil-stroke"><i></i></span><span><strong>Pencil</strong><small>Fine sketch marks</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="ink" aria-pressed="false">
-          <span class="brush-preset-swatch ink-stroke"><i></i></span><span><strong>Fine Ink</strong><small>Crisp illustration lines</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="airbrush" aria-pressed="false">
-          <span class="brush-preset-swatch airbrush-stroke"><i></i></span><span><strong>Airbrush</strong><small>Soft spray shading</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="charcoal" aria-pressed="false">
-          <span class="brush-preset-swatch charcoal-stroke"><i></i></span><span><strong>Charcoal</strong><small>Rough expressive texture</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="chalk" aria-pressed="false">
-          <span class="brush-preset-swatch chalk-stroke"><i></i></span><span><strong>Chalk</strong><small>Powdery dry marks</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="watercolor" aria-pressed="false">
-          <span class="brush-preset-swatch watercolor-stroke"><i></i></span><span><strong>Watercolor</strong><small>Soft flowing washes</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="oil" aria-pressed="false">
-          <span class="brush-preset-swatch oil-stroke"><i></i></span><span><strong>Oil Paint</strong><small>Thick painterly strokes</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="pastel" aria-pressed="false">
-          <span class="brush-preset-swatch pastel-stroke"><i></i></span><span><strong>Pastel</strong><small>Velvety colour texture</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="crayon" aria-pressed="false">
-          <span class="brush-preset-swatch crayon-stroke"><i></i></span><span><strong>Crayon</strong><small>Wax-like broken strokes</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="dry" aria-pressed="false">
-          <span class="brush-preset-swatch dry-stroke"><i></i></span><span><strong>Dry Brush</strong><small>Broken bristle texture</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="stipple" aria-pressed="false">
-          <span class="brush-preset-swatch stipple-stroke"><i></i></span><span><strong>Stipple</strong><small>Dotted shading</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="calligraphy" aria-pressed="false">
-          <span class="brush-preset-swatch calligraphy-stroke"><i></i></span><span><strong>Calligraphy</strong><small>Broad nib lettering</small></span>
-        </button>
-        <button class="brush-preset-card" type="button" data-brush-preset-value="flat" aria-pressed="false">
-          <span class="brush-preset-swatch flat-stroke"><i></i></span><span><strong>Flat Brush</strong><small>Wide squared strokes</small></span>
+          <span class="brush-preset-swatch pencil-stroke"><i></i></span><span><strong>Pencil</strong><small>Fine sketch line</small></span>
         </button>
       </div>
     </section>
@@ -658,32 +620,8 @@
   </section>
 </div>
 
-<div class="paint-wheel-backdrop" id="paintBrushWheel" hidden>
-  <section class="paint-wheel-dialog" role="dialog" aria-modal="true" aria-labelledby="paintWheelTitle">
-    <header class="paint-wheel-dialog-head"><div><span>ARTORA / PAINT STUDIO</span><h2 id="paintWheelTitle">Brush &amp; colour wheel</h2></div><button type="button" id="paintBrushWheelClose" aria-label="Close brush wheel">×</button></header>
-    <div class="paint-wheel-layout"><div class="paint-wheel-stage" id="paintWheelStage" aria-label="Choose one of sixteen brush presets"><div class="paint-wheel-outer"></div><div class="paint-wheel-hue-ring"></div><div class="paint-wheel-center"><span>PRIMARY COLOUR</span><input type="color" id="paintWheelColor" value="#236fce" aria-label="Paint colour"><strong id="paintWheelActiveBrush">Hard Round</strong><small>ACTIVE BRUSH</small></div>
-          <button class="paint-wheel-brush active" type="button" data-brush-wheel-value="hard" style="--angle:0deg;--reverse-angle:0deg" aria-pressed="true" title="Hard Round"><i aria-hidden="true">●</i><small>Hard Round</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="soft" style="--angle:22.5deg;--reverse-angle:-22.5deg" aria-pressed="false" title="Soft Round"><i aria-hidden="true">◉</i><small>Soft Round</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="marker" style="--angle:45deg;--reverse-angle:-45deg" aria-pressed="false" title="Marker"><i aria-hidden="true">▰</i><small>Marker</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="pencil" style="--angle:67.5deg;--reverse-angle:-67.5deg" aria-pressed="false" title="Pencil"><i aria-hidden="true">✎</i><small>Pencil</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="ink" style="--angle:90deg;--reverse-angle:-90deg" aria-pressed="false" title="Fine Ink"><i aria-hidden="true">╱</i><small>Fine Ink</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="airbrush" style="--angle:112.5deg;--reverse-angle:-112.5deg" aria-pressed="false" title="Airbrush"><i aria-hidden="true">✺</i><small>Airbrush</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="charcoal" style="--angle:135deg;--reverse-angle:-135deg" aria-pressed="false" title="Charcoal"><i aria-hidden="true">▨</i><small>Charcoal</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="chalk" style="--angle:157.5deg;--reverse-angle:-157.5deg" aria-pressed="false" title="Chalk"><i aria-hidden="true">✳</i><small>Chalk</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="watercolor" style="--angle:180deg;--reverse-angle:-180deg" aria-pressed="false" title="Watercolor"><i aria-hidden="true">◌</i><small>Watercolor</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="oil" style="--angle:202.5deg;--reverse-angle:-202.5deg" aria-pressed="false" title="Oil Paint"><i aria-hidden="true">▰</i><small>Oil Paint</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="pastel" style="--angle:225deg;--reverse-angle:-225deg" aria-pressed="false" title="Pastel"><i aria-hidden="true">✿</i><small>Pastel</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="crayon" style="--angle:247.5deg;--reverse-angle:-247.5deg" aria-pressed="false" title="Crayon"><i aria-hidden="true">✎</i><small>Crayon</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="dry" style="--angle:270deg;--reverse-angle:-270deg" aria-pressed="false" title="Dry Brush"><i aria-hidden="true">╱</i><small>Dry Brush</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="stipple" style="--angle:292.5deg;--reverse-angle:-292.5deg" aria-pressed="false" title="Stipple"><i aria-hidden="true">⠿</i><small>Stipple</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="calligraphy" style="--angle:315deg;--reverse-angle:-315deg" aria-pressed="false" title="Calligraphy"><i aria-hidden="true">𝓐</i><small>Calligraphy</small></button>
-          <button class="paint-wheel-brush" type="button" data-brush-wheel-value="flat" style="--angle:337.5deg;--reverse-angle:-337.5deg" aria-pressed="false" title="Flat Brush"><i aria-hidden="true">▰</i><small>Flat Brush</small></button>
-    </div></div>
-    <p class="paint-wheel-help">Pick a brush around the wheel. Change the centre colour to paint with it. Your current artwork and layers stay intact.</p>
-  </section>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="artora.js?v=20261213-fast-start-01"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="artora.js?v=20261213-no-paint-mode-01"></script>
 <script>
 (function(){
  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
