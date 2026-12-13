@@ -1379,15 +1379,20 @@ function renderInspector(){
  graph?.querySelectorAll('[data-bezier-prop]').forEach(input=>input.addEventListener('input',()=>updateBezier(input.dataset.bezierProp,Number(input.value))));
  graph?.querySelector('[data-bezier-graph]')?.querySelectorAll('[data-bezier-handle]').forEach(handle=>{
   handle.addEventListener('pointerdown',event=>{
-   event.preventDefault();const key=handle.dataset.bezierHandle,svg=handle.closest('svg');
+   event.preventDefault();const key=handle.dataset.bezierHandle,svg=handle.closest('svg'),pointerId=event.pointerId;
+   try{svg.setPointerCapture(pointerId);}catch(_){}
    const move=e=>{
+    if(e.pointerId!==pointerId)return;
     const rect=svg.getBoundingClientRect();if(!rect.width||!rect.height)return;
     const svgX=(e.clientX-rect.left)/rect.width*240,svgY=(e.clientY-rect.top)/rect.height*160;
     const x=clamp((svgX-20)/200,0,1),y=clamp((140-svgY)/120,0,1);
     updateBezier(key==='p1'?'x1':'x2',x);
     updateBezier(key==='p1'?'y1':'y2',y);
    };
-   const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);};
+   const up=()=>{
+    window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);
+    try{if(svg.hasPointerCapture(pointerId))svg.releasePointerCapture(pointerId);}catch(_){}
+   };
    window.addEventListener('pointermove',move);window.addEventListener('pointerup',up,{once:true});
   });
  });
