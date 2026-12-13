@@ -264,7 +264,7 @@ const BASE = 'http://127.0.0.1:8787';
     await page.mouse.down();
     await page.mouse.move(lineBox.x+lineBox.width*.78,lineBox.y+lineBox.height*.22,{steps:8});
     await page.mouse.up();
-    const linePixel=await page.locator('#artboard').evaluate(canvas=>Array.from(canvas.getContext('2d').getImageData(Math.floor(canvas.width*.49),Math.floor(canvas.height*.49),1,1).data));
+    const linePixel=await page.locator('#artboard').evaluate(canvas=>Array.from(canvas.getContext('2d').getImageData(Math.floor(canvas.width*.49),Math.floor(canvas.height*.50),1,1).data));
     assert(linePixel[2]>linePixel[0]+40,'Line tool did not paint its diagonal stroke: '+JSON.stringify(linePixel));
 
     // Gradient tool blends primary into secondary colour across its dragged area.
@@ -337,6 +337,11 @@ const BASE = 'http://127.0.0.1:8787';
     await page.waitForFunction(()=>document.querySelector('#propertiesPanel #imageLayerCrop')!==null);
     const layerCountAfter=await page.locator('#layersPanel .layer-item').count();
     assert.equal(layerCountAfter,layerCountBefore+1,'Insert image did not create a separate layer.');
+    await page.waitForFunction(()=>{
+      const canvas=document.querySelector('#artboard');if(!canvas)return false;
+      const pixel=canvas.getContext('2d').getImageData(160,110,1,1).data;
+      return pixel[1]>pixel[0]&&pixel[1]>pixel[2];
+    },{timeout:10000});
     const overlayPixel=await page.locator('#artboard').evaluate(canvas=>Array.from(canvas.getContext('2d').getImageData(160,110,1,1).data));
     assert(overlayPixel[1]>overlayPixel[0]&&overlayPixel[1]>overlayPixel[2],
       'Inserted image did not render above the original image: '+JSON.stringify(overlayPixel));
