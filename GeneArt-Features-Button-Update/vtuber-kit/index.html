@@ -17,6 +17,11 @@
         <span class="brand-divider"></span>
         <span class="product-name">VTube Kit</span>
       </a>
+      <nav class="workspace-tabs" aria-label="VTube Kit workspaces">
+        <button class="workspace-tab active" data-workspace="anime-maker" type="button" aria-pressed="true"><span>✧</span> Anime Maker</button>
+        <button class="workspace-tab" data-workspace="dashboard-creator" type="button" aria-pressed="false"><span>▦</span> Dashboard Creator</button>
+        <button class="workspace-tab" data-workspace="live" type="button" aria-pressed="false"><span>●</span> Live</button>
+      </nav>
       <div class="topbar-right">
         <span class="demo-pill"><i></i> INTERACTIVE DEMO</span>
         <button class="top-action" id="saveProjectButton" type="button"><span>↧</span> Save setup</button>
@@ -27,20 +32,20 @@
 
     <div class="workspace">
       <aside class="sidebar">
-        <div class="workspace-label">WORKSPACE</div>
+        <div class="workspace-label" id="workspaceLabel">ANIME MAKER</div>
         <div class="project-card">
           <div class="project-avatar">NN</div>
           <div class="project-info"><strong>Neon Nara</strong><small>Untitled creator project</small></div>
           <button class="more-button" type="button" aria-label="Project options">···</button>
         </div>
 
-        <div class="nav-label">STUDIO</div>
-        <nav class="studio-nav" aria-label="Studio sections">
-          <button class="nav-item active" data-panel="avatar" type="button"><span class="nav-icon">◇</span><span>Avatar</span><kbd>1</kbd></button>
-          <button class="nav-item" data-panel="expressions" type="button"><span class="nav-icon">☻</span><span>Expressions & poses</span><kbd>2</kbd></button>
-          <button class="nav-item" data-panel="scenes" type="button"><span class="nav-icon">▧</span><span>Scenes & layouts</span><kbd>3</kbd></button>
-          <button class="nav-item" data-panel="capture" type="button"><span class="nav-icon">▣</span><span>Screen & camera</span><kbd>4</kbd></button>
-          <button class="nav-item" data-panel="recording" type="button"><span class="nav-icon">●</span><span>Record & export</span><kbd>5</kbd></button>
+        <div class="nav-label" id="navLabel">CHARACTER TOOLS</div>
+        <nav class="studio-nav" aria-label="Workspace tools">
+          <button class="nav-item active" data-panel="avatar" data-workspace="anime-maker" type="button"><span class="nav-icon">◇</span><span>Avatar maker</span><kbd>1</kbd></button>
+          <button class="nav-item" data-panel="expressions" data-workspace="anime-maker" type="button"><span class="nav-icon">☻</span><span>Expressions & poses</span><kbd>2</kbd></button>
+          <button class="nav-item" data-panel="scenes" data-workspace="dashboard-creator" type="button" hidden><span class="nav-icon">▧</span><span>Scene & layout</span><kbd>1</kbd></button>
+          <button class="nav-item" data-panel="capture" data-workspace="live" type="button" hidden><span class="nav-icon">▣</span><span>Input sources</span><kbd>1</kbd></button>
+          <button class="nav-item" data-panel="recording" data-workspace="live" type="button" hidden><span class="nav-icon">●</span><span>Record & export</span><kbd>2</kbd></button>
         </nav>
 
         <div class="sidebar-spacer"></div>
@@ -55,8 +60,8 @@
         <div class="page-heading">
           <div>
             <div class="eyebrow">CREATOR WORKSPACE <span>/</span> STUDIO</div>
-            <h1>Build your VTuber scene</h1>
-            <p>Set up your avatar, shape your scene, then get ready to record.</p>
+            <h1 id="workspaceTitle">Create your anime avatar</h1>
+            <p id="workspaceDescription">Import a character image, explore expressions and choose poses for your VTuber.</p>
           </div>
           <div class="heading-actions">
             <button class="soft-button" id="previewModeButton" type="button"><span>◉</span> Preview mode</button>
@@ -89,7 +94,7 @@
               <div class="stage-footer-right"><span class="meter-label">MIC</span><div class="mini-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="micStatus">OFF</span></div>
             </div>
 
-            <div class="template-section">
+            <div class="template-section" id="templateSection">
               <div class="section-heading"><div><h2>Start with a setup</h2><p>Choose a ready-made layout and customize it.</p></div><span class="subtle-link">SCENE PRESETS</span></div>
               <div class="template-grid">
                 <button class="template-card selected" data-template="gaming" type="button">
