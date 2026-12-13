@@ -150,6 +150,8 @@ function setCreatorSubscription(code,subscribe){
  const codes=readSubscriptions(),next=subscribe?Array.from(new Set([...codes,target])):codes.filter(item=>item!==target);
  if(!writeSubscriptions(next)){notice('Could not save your subscriptions in this browser.');return;}
  updateSubscriptionButton($('#gtvProfileGtvSubscribe'),target);
+ const detailButton=$('#gtvVideoDetailSubscribe');
+ if(detailButton.dataset.creatorCode===target)updateSubscriptionButton(detailButton,target);
  renderSubscriptions();renderPublicFeed();
  notice(subscribe?'Creator added to your GTV subscriptions.':'Creator removed from your GTV subscriptions.');
 }
@@ -265,6 +267,7 @@ function openView(which){
  modal.classList.toggle('is-submit-mode',which==='submit');
  modal.classList.toggle('is-preview-mode',which==='preview');
  modal.classList.toggle('is-terms-mode',which==='terms');
+ modal.classList.toggle('is-video-detail-mode',which==='video-detail');
  $('#gtvRegistrationView').hidden=which!=='register';
  $('#gtvLookupView').hidden=which!=='lookup';
  $('#gtvSubmitView').hidden=which!=='submit';
@@ -273,9 +276,10 @@ function openView(which){
  $('#gtvSubmissionSuccess').hidden=which!=='submission-success';
  $('#gtvRegistrationSuccess').hidden=which!=='success';
  $('#gtvProfileView').hidden=which!=='profile';
+ $('#gtvVideoDetailView').hidden=which!=='video-detail';
  document.body.classList.add('gtv-modal-open');
 }
-function closeView(){modal.hidden=true;modal.classList.remove('is-profile-mode','is-submit-mode','is-preview-mode','is-terms-mode');$('#gtvPreviewFrame').src='about:blank';$('#gtvPreviewPlayer').hidden=false;$('#gtvPreviewExternalLink').hidden=true;document.body.classList.remove('gtv-modal-open');}
+function closeView(){modal.hidden=true;modal.classList.remove('is-profile-mode','is-submit-mode','is-preview-mode','is-terms-mode','is-video-detail-mode');$('#gtvPreviewFrame').src='about:blank';$('#gtvPreviewPlayer').hidden=false;$('#gtvPreviewExternalLink').hidden=true;document.body.classList.remove('gtv-modal-open');}
 function resetForm(){
  $('#gtvRegistrationForm').reset();
  $('#gtvFormError').hidden=true;
@@ -371,8 +375,8 @@ function updateSubmitPlatformCopy(){
  $('#gtvVideoUrlHelp').textContent=selected?'Paste a video or post link from your connected '+name+' account. The link must belong to this platform.':'Paste the video or post URL from the selected connected platform.';
  updateVideoLinkState();
 }
-function renderCreatorPlatformLinks(profile){
- const host=$('#gtvProfileVideoPlatforms');host.replaceChildren();
+function renderCreatorPlatformLinks(profile,targetHost){
+ const host=targetHost||$('#gtvProfileVideoPlatforms');host.replaceChildren();
  const links=[];
  const youtubeUrl=validYouTubeChannelUrl(profile.youtubeChannelUrl||'');
  if(youtubeUrl)links.push({platform:'youtube',url:youtubeUrl});
@@ -391,7 +395,7 @@ function renderCreatorPlatformLinks(profile){
   const name=document.createElement('span');name.className='gtv-platform-icon-label';name.textContent=spec.name;
   link.append(icon,name);host.append(link);count++;
  });
- if(!count){const empty=document.createElement('p');empty.className='gtv-platform-empty';empty.textContent='No platform accounts added yet.';host.append(empty);}
+ if(!count){const empty=document.createElement('p');empty.className='gtv-platform-empty';empty.textContent='No social platforms have been added yet.';host.append(empty);}
 }
 
 
@@ -509,6 +513,18 @@ function showProfile(rawCode){
   link.textContent=spec.icon;link.title=spec.name;link.setAttribute('aria-label',spec.name);host.append(link);
  });
  openView('profile');
+}
+function showVideoDetail(item){
+ const video=item&&item.video||{},profile=item&&item.profile||{};
+ const code=String(item&&item.gCode||'').trim().toUpperCase();
+ $('#gtvVideoDetailTitle').textContent=String(video.title||'Untitled video');
+ const subscribe=$('#gtvVideoDetailSubscribe');
+ const canSubscribe=Boolean(code&&!item.isTest&&code!==getRememberedProfileCode());
+ subscribe.hidden=!canSubscribe;
+ if(canSubscribe)updateSubscriptionButton(subscribe,code);
+ else delete subscribe.dataset.creatorCode;
+ renderCreatorPlatformLinks(profile,$('#gtvVideoDetailSocials'));
+ openView('video-detail');
 }
 function findProfile(){
  const rememberedCode=getRememberedProfileCode();
@@ -712,14 +728,16 @@ function getApprovedFeedVideos(){
    if(!video||typeof video!=='object')return;
    const status=String(video.status||'').toLowerCase();
    if(video.approved!==true&&status!=='approved')return;
-   const contentType=String(video.contentType||'video').toLowerCase()==='short'?'short':'video';
+   const rawType=String(video.contentType||'video').toLowerCase();
+   const contentType=rawType==='short'||rawType==='shorts'?'short':'video';
    items.push({video,profile,gCode:code,contentType});
   });
  });
  const testProfile={name:'GTV Test Catalogue',avatar:'avatar-01'};
  (Array.isArray(window.GTV_TEST_FEED)?window.GTV_TEST_FEED:[]).forEach(video=>{
   if(!video||typeof video!=='object')return;
-  const contentType=String(video.contentType||'video').toLowerCase()==='short'?'short':'video';
+  const rawType=String(video.contentType||'video').toLowerCase();
+  const contentType=rawType==='short'||rawType==='shorts'?'short':'video';
   items.push({video,profile:testProfile,gCode:'GTV-TEST-CATALOGUE',contentType,isTest:true});
  });
  return items.sort((a,b)=>new Date(b.video.createdAt||0).getTime()-new Date(a.video.createdAt||0).getTime());
