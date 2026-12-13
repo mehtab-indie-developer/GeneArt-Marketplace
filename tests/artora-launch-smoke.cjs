@@ -217,6 +217,14 @@ const BASE = 'http://127.0.0.1:8787';
     // Background Remover tool must open its own workspace panel cleanly.
     await page.locator('.tool-button[data-tool="background"]').click();
     await page.locator('#backgroundModal:not([hidden])').waitFor({state:'visible'});
+    assert.equal(aiModuleRequests,0,'Opening the Background Remover panel alone should not download the AI runtime.');
+    await page.locator('#backgroundFile').setInputFiles({
+      name:'artora-lazy-ai-test.svg',
+      mimeType:'image/svg+xml',
+      buffer:Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60"><rect width="80" height="60" fill="#36a4d8"/></svg>')
+    });
+    await page.locator('#bgFailureGuide').waitFor({state:'visible',timeout:10000});
+    assert.equal(aiModuleRequests,1,'Using AI background removal should load the AI runtime on demand.');
     await page.locator('#backgroundModal [data-close-modal="backgroundModal"]').click();
     await page.locator('.tool-button[data-tool="select"]').click();
 
