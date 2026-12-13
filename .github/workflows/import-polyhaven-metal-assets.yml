@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: geneart-polyhaven-metal-import
+  group: geneart-polyhaven-metal-import-v2
   cancel-in-progress: true
 
 jobs:
