@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='artora-offline-shell-v31';
+const CACHE_NAME='artora-offline-shell-v32';
 const APP_SHELL=[
  './welcome.html','./welcome.css','./index.html','./artora.css','./artora.js',
  './manifest.webmanifest','./assets/artora-handpainted-splash.svg',
@@ -63,7 +63,7 @@ self.addEventListener('fetch',event=>{
    }
    const cached=await cache.match(request)||await cache.match(request,{ignoreSearch:true});
    if(cached)return cached;
-   return new Response('This Artora file is not cached yet. Open Artora once while connected so it can be saved for offline use.',{
+   return new Response('This Artora Beta Version file is not cached yet. Open Artora Beta Version once while connected so it can be saved for offline use.',{
     status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}
    });
   }
