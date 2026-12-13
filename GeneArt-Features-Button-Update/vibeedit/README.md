@@ -119,3 +119,12 @@ The timeline supports selecting, moving, trimming, splitting and duplicating cli
 - Text inspector is split into Text, Style, Animation and Settings tabs, with eight entry animation presets and easing controls.
 - Quick adjustment dock includes exposure, contrast, saturation, warmth, fade, vignette, shadows and highlights sliders.
 - The uploaded editor screenshot is the app's launch splash; clicking it reveals the existing intro page.
+
+
+## Phase 2 — Motion Paths
+
+- Select an image, video or text clip and create at least two position keyframes.
+- Open **Show Motion Path** in the Keyframe Animation section to display the route on the program monitor.
+- Numbered markers represent the saved keyframes in time order. Drag a marker to change that keyframe's position; the route, preview and saved project update together.
+- The gold marker shows the interpolated position at the current playhead. Hide the overlay with the same button when you want an unobstructed preview.
+- Motion Paths use the existing keyframe data and easing, so they remain compatible with the Graph Editor and project save/reopen.
