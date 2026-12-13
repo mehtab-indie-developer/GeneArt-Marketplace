@@ -2736,18 +2736,6 @@ function getAnimationReferenceStyles() {
     }
   ];
 }
-function animationReferenceGalleryMarkup() {
-  const references = getAnimationReferenceStyles();
-  return '<section class="ga-animation-reference-section"><div class="ga-animation-reference-heading"><div><span>REFERENCE LIBRARY</span><h3>More animation styles</h3></div><small>4 MOTION REFERENCES</small></div><div class="ga-animation-reference-grid">' +
-    references.map((item, index) =>
-      '<button class="ga-animation-reference-card" type="button" data-animation-reference="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.title) + ' reference detail">' +
-        '<span class="ga-animation-reference-art is-' + item.position + '" role="img" aria-label="' + escapeHTML(item.title) + ' reference image"><span>REF 0' + (index + 1) + '</span></span>' +
-        '<span class="ga-animation-reference-copy"><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(item.type) + '</small></span>' +
-        '<span class="ga-animation-reference-open">VIEW DETAIL <b>↗</b></span>' +
-      '</button>'
-    ).join('') +
-    '</div></section>';
-}
 function showAnimationReferenceDetail(asset, referenceId) {
   const reference = getAnimationReferenceStyles().find(item => item.id === referenceId);
   if (!reference) return;
@@ -2766,7 +2754,6 @@ function showAnimationReferenceDetail(asset, referenceId) {
           '<button type="button" class="ga-animation-reference-back-button" data-animation-reference-back>← BACK TO ANIMATION PACK</button>' +
         '</aside>' +
       '</div>' +
-      animationReferenceGalleryMarkup() +
       '<footer class="ga-animation-footer"><span>GENEART / ANIMATION</span><span>FREE RESOURCES</span></footer>' +
     '</main></div>';
 
@@ -2835,7 +2822,7 @@ function relatedItemsMarkup(asset) {
   const relatedSection = cards
     ? '<section class="mat-related-section ga-related-section' + (isVfx ? ' ga-vfx-reference-section' : '') + '">' + relatedHeading + '<div class="mat-related-grid ga-related-grid">' + cards + '</div></section>'
     : (isAnimation ? '' : '<section class="mat-related-section ga-related-section' + (isVfx ? ' ga-vfx-reference-section' : '') + '">' + relatedHeading + '<div class="mat-related-grid ga-related-grid"><div class="ga-related-empty">' + escapeHTML(empty) + '</div></div></section>');
-  return relatedSection + (isAnimation ? animationReferenceGalleryMarkup() : '');
+  return relatedSection;
 }
 
 function getAssetAttribution(asset) {
