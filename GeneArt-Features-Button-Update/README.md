@@ -122,15 +122,15 @@ The repository keeps the deployable website inside `GeneArt-Features-Button-Upda
 - VibeEdit includes a standalone source ZIP download. The ZIP is source code, not a native Windows installer.
 
 
-## GTV — GeneArt Video Theatre
+## GTV Beta Version — Free on the Web
 
-- GTV's current stage is the main home-page shell, styled in white and gold with a YouTube-inspired layout.
-- The GTV feature tile reuses the existing GTV logo and opens `gtv/index.html`.
-- The top bar contains the GTV brand, search field and a single **Submit video** button.
-- A collapsible left navigation shows Home, Shorts, Create (+), Subscriptions, My profile and Create account.
-- Creator registration collects a creator name, email, optional bio and up to four social profile URLs. Profile pages show clickable social icons rather than URL text.
-- Each registration receives a random G-Code. My profile asks for that code and loads the matching profile from the common profile object.
-- Creator records are keyed by G-Code and follow the schema in gtv/data/creators.json.
-- Current registration data is saved in the visitor's browser local storage. It is not yet a shared multi-device database and is not automatically written into Git. Clearing browser storage can remove saved records; a server-side database/API is required before launch. These are visual navigation placeholders; their behaviours will be implemented after the product requirements are supplied.
-- The home feed and GeneArt feature preview intentionally contain no sample videos, thumbnails or placeholder video cards.
-- The Submit video control currently displays a "coming in the next stage" notice. The actual submission form, data storage, creator profiles, moderation and public video feed are future work.
+**GTV (GeneArt Video Theatre) is in beta and is available to try for free on the web.** This release is an early web version; features, playback compatibility and data handling may change during testing.
+
+- The GTV Beta Version feature tile opens `gtv/index.html` from the GeneArt features page.
+- The web app includes Home, Shorts, category and format filters, creator profiles, Subscriptions and a full video detail page.
+- The detail page includes the selected player, a same-creator library below the player and a scrollable same-creator list at the side on desktop, plus related videos from other creators.
+- Creator registration, G-Codes, platform links and creator video listings are currently stored in the visitor's browser. They are not yet a shared multi-device account database.
+- The demo catalogue contains 100 video links and 100 Shorts for feed, search, category and format testing. Demo catalogue entries are identified as test content.
+- Video playback depends on each external platform's embed and privacy rules. Some links may require opening on the original platform.
+- This beta is offered for free to try on the web. Browser-local data can be lost when site storage is cleared; do not use it as a permanent archive.
+
