@@ -1,23 +1,23 @@
 'use strict';
-const CACHE_NAME='artora-offline-shell-v27';
+const CACHE_NAME='artora-offline-shell-v28';
 const APP_SHELL=[
  './welcome.html','./welcome.css','./index.html','./artora.css','./artora.js',
  './artora-ai.js','./manifest.webmanifest','./assets/artora-handpainted-splash.svg',
- './assets/splash-image/part-01.txt',
- './assets/splash-image/part-02.txt',
- './assets/splash-image/part-03.txt',
- './assets/splash-image/part-04.txt',
- './assets/splash-image/part-05.txt',
- './assets/splash-image/part-06.txt',
- './assets/splash-image/part-07.txt',
- './assets/splash-image/part-08.txt',
- './assets/splash-image/part-09.txt',
- './assets/splash-image/part-10.txt',
- './assets/splash-image/part-11a.txt',
- './assets/splash-image/part-11b.txt',
- './assets/splash-image/part-11c.txt',
- './assets/splash-image/part-11d.txt',
- './assets/splash-image/part-12.txt',
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  '../assets/features/cards/artora.svg?v=20261212-neon-brand-05',
  './templates/artora-tools-showcase.svg','./templates/channel-banner.svg',
  './templates/poster-a4.svg','./templates/product-ad.svg','./templates/social-post.svg',
