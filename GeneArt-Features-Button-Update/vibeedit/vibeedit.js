@@ -712,6 +712,15 @@ function updateTimeline(){
   if(clip.track==='audio')node.classList.add('timeline-audio-clip');
   if(clip.transitionIn&&clip.transitionIn!=='none')node.dataset.hasTransition='true';
   addTimelineTrimHandles(node);
+  const clipFrames=clipKeyframes(clip);
+  if(clipFrames.length){
+   const dots=document.createElement('span');dots.className='clip-keyframe-dots';dots.setAttribute('aria-hidden','true');
+   for(const frame of clipFrames){
+    const dot=document.createElement('i');dot.style.left=(clamp(frame.time/Math.max(.01,clip.duration),0,1)*100)+'%';dots.appendChild(dot);
+   }
+   node.appendChild(dots);
+   node.title+=' · '+clipFrames.length+' keyframe'+(clipFrames.length===1?'':'s');
+  }
   node.addEventListener('click',()=>selectClip(clip.id));
   node.addEventListener('pointerdown',event=>startDrag(event,clip,node));
   lane.appendChild(node);
@@ -837,7 +846,41 @@ function applyKeying(el,clip){
   tempCtx.putImageData(frame,0,0);ctx.drawImage(tempCanvas,0,0);
  }catch(_){ctx.drawImage(tempCanvas,0,0);}
 }
+const KEYFRAME_PROPERTIES={
+ visual:['positionX','positionY','scale','rotation','opacity'],
+ text:['textX','textY','scale','rotation','opacity']
+};
+function keyframeType(clip){
+ if(clip?.track==='text')return 'text';
+ return isVisual(assetById(clip?.assetId))?'visual':null;
+}
+function clipKeyframes(clip){
+ return Array.isArray(clip?.keyframes)?clip.keyframes.slice().filter(frame=>Number.isFinite(Number(frame.time))).sort((a,b)=>a.time-b.time):[];
+}
+function keyframeValuesAt(clip,time){
+ const type=keyframeType(clip),frames=clipKeyframes(clip);
+ if(!type||!frames.length)return {};
+ const props=KEYFRAME_PROPERTIES[type],local=clamp(Number(time)-clip.start,0,clip.duration),result={};
+ for(const key of props){
+  const samples=frames.filter(frame=>frame.values&&Number.isFinite(Number(frame.values[key])));
+  if(!samples.length)continue;
+  let before=null,after=null;
+  for(const frame of samples){
+   if(frame.time<=local)before=frame;
+   if(frame.time>=local){after=frame;break;}
+  }
+  if(!before){continue;}
+  if(!after||after.time<=before.time){result[key]=Number(before.values[key]);continue;}
+  const amount=clamp((local-before.time)/(after.time-before.time),0,1);
+  result[key]=Number(before.values[key])+(Number(after.values[key])-Number(before.values[key]))*amount;
+ }
+ return result;
+}
 function drawClip(clip,t){
+ const animated=keyframeValuesAt(clip,t);
+ drawClipRaw(Object.keys(animated).length?{...clip,...animated}:clip,t);
+}
+function drawClipRaw(clip,t){
  if(clip.track==='particle'){drawParticleClip(clip,t);return;}
  if(clip.track==='text'){drawTextClip(clip,t);return;}
  const asset=assetById(clip.assetId);if(!asset)return;
@@ -930,8 +973,8 @@ function drawTextClip(c,t=state.playhead){
  let title=String(c.text||'').slice(0,150);if(animation==='typewriter')title=title.slice(0,Math.ceil(title.length*progress));
  const sub=String(c.subtitle||'').slice(0,180),size=clamp(c.fontSize||64,8,260)*W/960,family=c.fontFamily||'Arial';
  const weight=c.bold===false?'500':'800',italic=c.italic?'italic ':'',align=c.textAlign||'center';
- const x=W*(Number.isFinite(Number(c.textX))?Number(c.textX):50)/100,y=H*(Number.isFinite(Number(c.textY))?Number(c.textY):50)/100;
- ctx.save();ctx.globalAlpha=opacity;ctx.translate(x+animX,y+animY);ctx.rotate(animRotation);ctx.transform(1,0,(Number(c.perspective)||0)/160,1,0,0);ctx.scale(animScale*animScaleX,animScale);if(animation==='blur-in')ctx.filter='blur('+(1-progress)*12+'px)';
+ const x=W*(Number.isFinite(Number(c.textX))?Number(c.textX):50)/100,y=H*(Number.isFinite(Number(c.textY))?Number(c.textY):50)/100,userScale=clamp(c.scale??1,.1,5),userRotation=(Number(c.rotation)||0)*Math.PI/180;
+ ctx.save();ctx.globalAlpha=opacity;ctx.translate(x+animX,y+animY);ctx.rotate(animRotation+userRotation);ctx.transform(1,0,(Number(c.perspective)||0)/160,1,0,0);ctx.scale(animScale*animScaleX*userScale,animScale*userScale);if(animation==='blur-in')ctx.filter='blur('+(1-progress)*12+'px)';
  ctx.font=italic+weight+' '+size+'px "'+family+'"';ctx.textAlign='left';ctx.textBaseline='middle';
  const spacing=clamp(c.letterSpacing||0,-5,30)*W/960,widths=[...title].map(ch=>ctx.measureText(ch).width+spacing),textWidth=Math.max(0,widths.reduce((a,b)=>a+b,0)-spacing),left=c.textAlign==='left'?0:c.textAlign==='right'?-textWidth:-textWidth/2,top=-size*.52,pad=size*.2;
  const bgOpacity=clamp(c.backgroundOpacity??(c.textEffect==='panel'?60:0),0,100)/100;
@@ -1008,6 +1051,64 @@ function syncBottomAdjustControls(clip=selectedClip()){
  const visual=clip&&isVisual(assetById(clip.assetId))?clip:null;
  $$('[data-bottom-adjust]').forEach(input=>{const key=input.dataset.bottomAdjust,value=visual?(visual[key]??defaults[key]):defaults[key];input.value=String(value);const output=input.parentElement?.querySelector('output');if(output)output.textContent=String(value);input.disabled=!visual;});
 }
+function keyframePanelMarkup(clip,isText){
+ const type=isText?'text':'visual',frames=clipKeyframes(clip),local=clamp(state.playhead-clip.start,0,clip.duration);
+ const current=frames.find(frame=>Math.abs(frame.time-local)<=.08);
+ const hasPrevious=frames.some(frame=>frame.time<local-.04),hasNext=frames.some(frame=>frame.time>local+.04);
+ const chips=frames.map(frame=>'<button type="button" class="keyframe-chip'+(Math.abs(frame.time-local)<=.08?' active':'')+'" data-keyframe-jump="'+frame.time.toFixed(2)+'" title="Jump to '+fmt(clip.start+frame.time)+'">'+fmt(frame.time)+'</button>').join('');
+ return '<section class="inspector-section keyframe-panel" data-keyframe-type="'+type+'">'+
+  '<div class="section-title"><strong>Keyframe animation</strong><span>'+frames.length+' KEYFRAMES</span></div>'+
+  '<p class="keyframe-help">Move the playhead, adjust the transform, then add a keyframe. VibeEdit animates smoothly between saved points.</p>'+
+  '<div class="keyframe-actions">'+
+   '<button type="button" class="small-action" data-keyframe-action="previous" '+(hasPrevious?'':'disabled')+' aria-label="Previous keyframe">◀ Prev</button>'+
+   '<button type="button" class="small-action keyframe-add" data-keyframe-action="add">'+(current?'◆ Update keyframe':'＋ Add keyframe')+'</button>'+
+   '<button type="button" class="small-action" data-keyframe-action="next" '+(hasNext?'':'disabled')+' aria-label="Next keyframe">Next ▶</button>'+
+  '</div>'+
+  '<div class="keyframe-actions keyframe-secondary"><button type="button" class="small-action danger" data-keyframe-action="remove" '+(current?'':'disabled')+'>Remove at playhead</button><small>Time '+fmt(local)+' / '+fmt(clip.duration)+'</small></div>'+
+  '<div class="keyframe-list" aria-label="Clip keyframes">'+(chips||'<span class="keyframe-empty">No keyframes yet</span>')+'</div>'+
+  '</section>';
+}
+function captureKeyframe(clip){
+ const type=keyframeType(clip);if(!type){toast('Select an image, video or text clip to animate.');return;}
+ const local=Math.round(clamp(state.playhead-clip.start,0,clip.duration)*100)/100;
+ if(state.playhead<clip.start-.001||state.playhead>clip.start+clip.duration+.001){toast('Move the playhead inside the selected clip first.');return;}
+ const values={};
+ for(const key of KEYFRAME_PROPERTIES[type]){
+  const fallback=key==='opacity'?1:key==='scale'?1:(key==='positionX'||key==='positionY'||key==='textX'||key==='textY')?50:0;
+  values[key]=Number.isFinite(Number(clip[key]))?Number(clip[key]):fallback;
+ }
+ if(!Array.isArray(clip.keyframes))clip.keyframes=[];
+ const existing=clip.keyframes.find(frame=>Math.abs(Number(frame.time)-local)<=.04);
+ if(existing){existing.time=local;existing.values=values;}
+ else clip.keyframes.push({id:uid(),time:local,values});
+ clip.keyframes.sort((a,b)=>a.time-b.time);
+ state.playhead=clip.start+local;
+ updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();
+ toast((existing?'Updated':'Added')+' keyframe at '+fmt(local)+'.');
+}
+function moveSelectedKeyframe(direction){
+ const clip=selectedClip();if(!clip||!keyframeType(clip))return;
+ const frames=clipKeyframes(clip),local=state.playhead-clip.start;
+ const target=direction<0
+  ?frames.filter(frame=>frame.time<local-.04).at(-1)
+  :frames.find(frame=>frame.time>local+.04);
+ if(!target){toast(direction<0?'No previous keyframe.':'No next keyframe.');return;}
+ pausePlayback();state.playhead=clip.start+target.time;
+ syncMedia(state.playhead,false);drawFrame(state.playhead);updateTimeline();renderInspector();
+}
+function removeSelectedKeyframe(){
+ const clip=selectedClip();if(!clip)return;
+ const local=state.playhead-clip.start,frames=clipKeyframes(clip);
+ const target=frames.find(frame=>Math.abs(frame.time-local)<=.08);
+ if(!target){toast('Move the playhead onto a keyframe to remove it.');return;}
+ clip.keyframes=frames.filter(frame=>frame!==target);
+ updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();toast('Keyframe removed.');
+}
+function jumpToClipKeyframe(clip,time){
+ if(!clip)return;
+ pausePlayback();state.selectedId=clip.id;state.playhead=clip.start+clamp(Number(time)||0,0,clip.duration);
+ syncMedia(state.playhead,false);updateTimeline();renderInspector();drawFrame(state.playhead);
+}
 function renderInspector(){
  const host=$('#inspectorContent'),clip=selectedClip();
  syncBottomAdjustControls(clip);
@@ -1080,9 +1181,10 @@ function renderInspector(){
    '<section class="text-inspector-panel" data-text-panel-content="settings" '+(tab==='settings'?'':'hidden')+'>'+
     '<div class="section-title"><strong>Placement & timing</strong><span>POSITION</span></div>'+
     '<div class="field-grid">'+range('Position X','textX',clip.textX??50,0,100,1)+range('Position Y','textY',clip.textY??50,0,100,1)+'</div>'+
+    range('Scale','scale',clip.scale??1,.1,5,.01)+range('Rotation','rotation',clip.rotation||0,-180,180,1)+
     range('Opacity','opacity',clip.opacity??1,0,1,.01)+
     '<div class="field-grid">'+range('Fade in','fadeIn',clip.fadeIn||0,0,3,.05)+range('Fade out','fadeOut',clip.fadeOut||0,0,3,.05)+'</div>'+
-   '</section>'+timing;
+   '</section>'+keyframePanelMarkup(clip,true)+timing;
   host.querySelectorAll('[data-text-panel]').forEach(button=>button.addEventListener('click',()=>{
    state.textInspectorPanel=button.dataset.textPanel;renderInspector();
   }));
@@ -1128,7 +1230,7 @@ function renderInspector(){
    '</section>'+
    '<section class="inspector-section"><div class="section-title"><strong>Chroma key</strong><span>GREEN SCREEN</span></div>'+
    check('keying','Enable colour key',clip.keying)+color('Key colour','keyColor',clip.keyColor||'#00ff00')+
-   range('Key tolerance','keyTolerance',clip.keyTolerance||80,10,220,1)+'</section>'+timing;
+   range('Key tolerance','keyTolerance',clip.keyTolerance||80,10,220,1)+'</section>'+keyframePanelMarkup(clip,false)+timing;
  }
  host.querySelectorAll('[data-prop]').forEach(input=>{
   const update=()=>{
@@ -1141,6 +1243,16 @@ function renderInspector(){
   input.addEventListener('input',()=>{update();if(['start','duration','inPoint','speed'].includes(input.dataset.prop))updateTimeline();});
   input.addEventListener('change',()=>{update();updateTimeline();if(isParticle&&input.dataset.prop==='particlePreset')renderInspector();});
  });
+ host.querySelectorAll('[data-keyframe-action]').forEach(button=>button.addEventListener('click',()=>{
+  const action=button.dataset.keyframeAction;
+  if(action==='add')captureKeyframe(clip);
+  else if(action==='previous')moveSelectedKeyframe(-1);
+  else if(action==='next')moveSelectedKeyframe(1);
+  else if(action==='remove')removeSelectedKeyframe();
+ }));
+ host.querySelectorAll('[data-keyframe-jump]').forEach(button=>button.addEventListener('click',()=>{
+  jumpToClipKeyframe(clip,Number(button.dataset.keyframeJump));
+ }));
  host.querySelectorAll('[data-clip-action]').forEach(button=>button.addEventListener('click',()=>{
   if(button.dataset.clipAction==='reset-transform'){
    Object.assign(clip,{fit:asset?.type==='image'?'contain':'cover',scale:1,offsetX:0,offsetY:0,positionX:50,positionY:50,rotation:0,flipX:false,flipY:false});
