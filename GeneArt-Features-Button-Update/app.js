@@ -165,6 +165,167 @@ const ASSETS = [
     featured: true, date: '2026-12-12', downloads: []
   },
 
+  // Public source additions — Unsplash License (3 Images) and The Met Open Access CC0 (7 Paintings).
+  {
+    id: 'art-unsplash-desert-dune',
+    name: 'Majestic Desert Dune',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Images'], artViewerMode: 'image',
+    image: 'https://images.unsplash.com/photo-1685625764210-1a1e764768f6?auto=format&fit=crop&fm=webp&w=960&q=76',
+    description: 'A sweeping desert landscape where wind-shaped sand ridges catch warm late-day light.',
+    format: 'Optimized WebP preview · Unsplash source',
+    fileSize: 'WebP delivery · 960 px preview',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'Unsplash License — free use under Unsplash terms',
+    creatorName: 'Liu Guangxi · Unsplash',
+    creatorUrl: 'https://unsplash.com/pt-br/fotografias/uma-grande-duna-de-areia-no-meio-de-um-deserto-OSfQ7JI1Ppc',
+    tags: ['desert', 'sand', 'dunes', 'landscape', 'golden hour', 'photography', 'Unsplash'],
+    featured: true, date: '2026-12-13', downloads: []
+  },
+  {
+    id: 'art-unsplash-tokyo-night',
+    name: 'Tokyo Tower at Night',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Images'], artViewerMode: 'image',
+    image: 'https://images.unsplash.com/photo-1575669103814-1df2dab97b79?auto=format&fit=crop&fm=webp&w=960&q=76',
+    description: 'A dense urban nightscape of illuminated high-rises and the glowing Tokyo Tower.',
+    format: 'Optimized WebP preview · Unsplash source',
+    fileSize: 'WebP delivery · 960 px preview',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'Unsplash License — free use under Unsplash terms',
+    creatorName: 'Elton Sa · Unsplash',
+    creatorUrl: 'https://unsplash.com/photos/photography-of-high-rise-buildings-during-nighttime-tawcVvhXDjE',
+    tags: ['Tokyo', 'city', 'night', 'architecture', 'skyline', 'photography', 'Unsplash'],
+    featured: true, date: '2026-12-13', downloads: []
+  },
+  {
+    id: 'art-unsplash-modern-facade',
+    name: 'Modern Curved Building Facade',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Images'], artViewerMode: 'image',
+    image: 'https://images.unsplash.com/photo-1589129501980-a75325145256?auto=format&fit=crop&fm=webp&w=960&q=76',
+    description: 'A close architectural study of sweeping white balconies and curved contemporary geometry.',
+    format: 'Optimized WebP preview · Unsplash source',
+    fileSize: 'WebP delivery · 960 px preview',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'Unsplash License — free use under Unsplash terms',
+    creatorName: 'Arno Senoner · Unsplash',
+    creatorUrl: 'https://unsplash.com/photos/modern-building-facade-with-curved-balconies-and-windows-CfjrI8mpefk',
+    tags: ['architecture', 'building', 'modern', 'facade', 'curves', 'photography', 'Unsplash'],
+    featured: true, date: '2026-12-13', downloads: []
+  },
+  {
+    id: 'art-met-card-players',
+    name: 'The Card Players',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow',
+    image: 'https://images.metmuseum.org/CRDImages/ep/web-large/DP231550.jpg',
+    description: 'Paul Cézanne arranges Provençal farmhands around a quiet card game, using carefully balanced forms and varied brushwork.',
+    format: 'The Met Open Access JPEG · CC0',
+    fileSize: 'The Met web-large image',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access',
+    creatorName: 'Paul Cézanne · The Metropolitan Museum of Art',
+    creatorUrl: 'https://www.metmuseum.org/art/collection/search/435868',
+    tags: ['painting', 'Cézanne', 'post-impressionism', 'card players', 'The Met', 'CC0'],
+    featured: true, date: '2026-12-13', downloads: []
+  },
+  {
+    id: 'art-met-dance-class',
+    name: 'The Dance Class',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow',
+    image: 'https://images.metmuseum.org/CRDImages/ep/web-large/DP-20101-001.jpg',
+    description: 'Edgar Degas captures a ballet rehearsal, with dancers and their instructor gathered in a Paris opera rehearsal room.',
+    format: 'The Met Open Access JPEG · CC0',
+    fileSize: 'The Met web-large image',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access',
+    creatorName: 'Edgar Degas · The Metropolitan Museum of Art',
+    creatorUrl: 'https://www.metmuseum.org/art/collection/search/438817',
+    tags: ['painting', 'Degas', 'ballet', 'dance', 'impressionism', 'The Met', 'CC0'],
+    featured: true, date: '2026-12-13', downloads: []
+  },
+  {
+    id: 'art-met-gulf-stream',
+    name: 'The Gulf Stream',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow',
+    image: 'https://images.metmuseum.org/CRDImages/ad/web-large/DP-20821-001.jpg',
+    description: 'Winslow Homer depicts a lone sailor aboard a damaged boat in a powerful scene of human struggle against the sea.',
+    format: 'The Met Open Access JPEG · CC0',
+    fileSize: 'The Met web-large image',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access',
+    creatorName: 'Winslow Homer · The Metropolitan Museum of Art',
+    creatorUrl: 'https://www.metmuseum.org/art/collection/search/11122',
+    tags: ['painting', 'Winslow Homer', 'seascape', 'ocean', 'American art', 'The Met', 'CC0'],
+    featured: true, date: '2026-12-13', downloads: []
+  },
+  {
+    id: 'art-met-dead-christ-with-angels',
+    name: 'The Dead Christ with Angels',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow',
+    image: 'https://images.metmuseum.org/CRDImages/ep/web-large/DP-17679-001.jpg',
+    description: 'Édouard Manet’s 1864 religious painting presents Christ with two angels in a restrained, carefully composed scene.',
+    format: 'The Met Open Access JPEG · CC0',
+    fileSize: 'The Met web-large image',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access',
+    creatorName: 'Édouard Manet · The Metropolitan Museum of Art',
+    creatorUrl: 'https://www.metmuseum.org/art/collection/search/436950',
+    tags: ['painting', 'Manet', 'religious art', 'angels', '19th century', 'The Met', 'CC0'],
+    featured: true, date: '2026-12-13', downloads: []
+  },
+  {
+    id: 'art-met-mont-sainte-victoire',
+    name: 'Mont Sainte-Victoire and the Viaduct of the Arc River Valley',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow',
+    image: 'https://images.metmuseum.org/CRDImages/ep/web-large/DP-20099-001.jpg',
+    description: 'Paul Cézanne’s Provençal landscape studies the mountain, viaduct and valley through structured planes of color.',
+    format: 'The Met Open Access JPEG · CC0',
+    fileSize: 'The Met web-large image',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access',
+    creatorName: 'Paul Cézanne · The Metropolitan Museum of Art',
+    creatorUrl: 'https://www.metmuseum.org/art/collection/search/435877',
+    tags: ['painting', 'Cézanne', 'landscape', 'Provence', 'mountain', 'The Met', 'CC0'],
+    featured: true, date: '2026-12-13', downloads: []
+  },
+  {
+    id: 'art-met-madame-georges-charpentier',
+    name: 'Madame Georges Charpentier and Her Children',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow',
+    image: 'https://images.metmuseum.org/CRDImages/ep/web-large/DP-35674-001.jpg',
+    description: 'Auguste Renoir’s commissioned family portrait places Madame Charpentier and her children in an elegant Japanese-style sitting room.',
+    format: 'The Met Open Access JPEG · CC0',
+    fileSize: 'The Met web-large image',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access',
+    creatorName: 'Auguste Renoir · The Metropolitan Museum of Art',
+    creatorUrl: 'https://www.metmuseum.org/art/collection/search/438815',
+    tags: ['painting', 'Renoir', 'portrait', 'family', 'impressionism', 'The Met', 'CC0'],
+    featured: true, date: '2026-12-13', downloads: []
+  },
+  {
+    id: 'art-met-cypresses',
+    name: 'Cypresses',
+    category: 'Art', type: 'art', price: 'Free',
+    subcategories: ['Paintings'], artViewerMode: 'slideshow',
+    image: 'https://images.metmuseum.org/CRDImages/ep/web-large/DP130999.jpg',
+    description: 'Vincent van Gogh’s 1889 vertical landscape transforms towering cypress trees into a bold study of line and movement.',
+    format: 'The Met Open Access JPEG · CC0',
+    fileSize: 'The Met web-large image',
+    compatibility: 'Windows · macOS · Web', platforms: [],
+    license: 'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access',
+    creatorName: 'Vincent van Gogh · The Metropolitan Museum of Art',
+    creatorUrl: 'https://www.metmuseum.org/art/collection/search/437980',
+    tags: ['painting', 'Van Gogh', 'cypresses', 'landscape', 'post-impressionism', 'The Met', 'CC0'],
+    featured: true, date: '2026-12-13', downloads: []
+  },
   {
     id: 'art-autumn-field-hdri',
     name: 'Autumn Field — Morning Sun HDRI',
@@ -5500,7 +5661,7 @@ function showGeneArtArtAsset(asset) {
             '<div><small>IMAGE SIZE</small><strong data-art-resolution>'+escapeHTML(asset.panoramaWidth?asset.panoramaWidth+' × '+asset.panoramaHeight:'2048 × 1152 preview')+'</strong></div>'+
             '<div><small>LICENSE</small><strong data-art-license>'+escapeHTML(asset.license||'GeneArt Network Studio')+'</strong></div></div>'+
           (subcategory==='HDR Images'?'<div class="ga-art-download-title">DOWNLOAD ORIGINAL HDR ENVIRONMENT</div><div class="ga-art-hdr-downloads"><a data-art-hdr-download="1k">↓ DOWNLOAD 1K HDR · ZIP</a><a data-art-hdr-download="2k">↓ DOWNLOAD 2K HDR · ZIP</a></div><p class="ga-art-download-note">Each ZIP contains the original 32-bit Radiance HDR file. The interactive preview uses optimized WebP.</p>':'<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div><div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div><p class="ga-art-download-note">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>')+
-          '<div class="ga-art-creator"><span>GENEART / CREATOR</span><strong data-art-creator>'+escapeHTML(asset.creatorName||'Creator details pending')+'</strong></div>'+
+          '<div class="ga-art-creator"><span>GENEART / CREATOR</span><strong data-art-creator>'+escapeHTML(asset.creatorName||'Creator details pending')+'</strong><a data-art-creator-link target="_blank" rel="noopener noreferrer" hidden>VIEW ORIGINAL SOURCE ↗</a></div>'+
           '<div class="ga-art-tag-list" data-art-tags>'+ (asset.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('') +'</div>'+
         '</aside>'+
       '</div>'+
@@ -5519,6 +5680,7 @@ function showGeneArtArtAsset(asset) {
   const format=root.querySelector('[data-art-format]');
   const resolution=root.querySelector('[data-art-resolution]');
   const creator=root.querySelector('[data-art-creator]');
+  const creatorLink=root.querySelector('[data-art-creator-link]');
   const tags=root.querySelector('[data-art-tags]');
   const license=root.querySelector('[data-art-license]');
   const hdrDownloads=root.querySelector('.ga-art-hdr-downloads');
@@ -5542,6 +5704,7 @@ function showGeneArtArtAsset(asset) {
     format.textContent=current.hdrDownloads?'WebP 360° panorama · original 1K / 2K HDR ZIP':'WebP · PNG export · ConvertHub';
     resolution.textContent=(current.panoramaWidth||current.imageWidth)?(current.panoramaWidth||current.imageWidth)+' × '+(current.panoramaHeight||current.imageHeight):'Image dimensions unavailable';
     creator.textContent=current.creatorName||'ZGene Network Studio';
+    if(creatorLink){creatorLink.hidden=!current.creatorUrl;if(current.creatorUrl)creatorLink.href=current.creatorUrl;}
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
     if(license)license.textContent=current.license||'GeneArt Network Studio';
     if(hdrDownloads){
@@ -5585,7 +5748,7 @@ function showGeneArtArtAsset(asset) {
         canvas.width=width;canvas.height=height;
         canvas.getContext('2d').drawImage(runtime.renderer.domElement,0,0);
       } else {
-        const img=new Image();img.src=current.panoramaImage||current.image;await img.decode();
+        const img=new Image();img.crossOrigin='anonymous';img.src=current.panoramaImage||current.image;await img.decode();
         width=width||img.naturalWidth||img.width||2048;height=height||img.naturalHeight||img.height||1152;
         canvas.width=width;canvas.height=height;
         const ctx=canvas.getContext('2d');
