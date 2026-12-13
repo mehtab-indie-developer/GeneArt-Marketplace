@@ -27,6 +27,14 @@ jobs:
           path: vfx-source
           persist-credentials: false
 
+      - name: Checkout additional verified Kenney VFX packs
+        uses: actions/checkout@v4
+        with:
+          repository: Tiddybub/2d-assets
+          ref: main
+          path: vfx-more-source
+          persist-credentials: false
+
       - name: Package original transparent textures and licenses
         shell: bash
         run: |
@@ -36,10 +44,10 @@ jobs:
           from pathlib import Path
           from zipfile import ZipFile, ZIP_DEFLATED
 
-          repo = Path("vfx-source")
           dest = Path("GeneArt-Features-Button-Update/assets/vfx")
           packs = [
               {
+                  "repo": Path("vfx-source"),
                   "folder": "kenney-particle-pack",
                   "zip": "kenney_particle-pack.zip",
                   "title": "Kenney Particle Pack",
@@ -50,6 +58,7 @@ jobs:
                   "preview": repo / "previews/particle-pack-preview.png",
               },
               {
+                  "repo": Path("vfx-source"),
                   "folder": "kenney-smoke-particles",
                   "zip": "kenney_smoke-particles.zip",
                   "title": "Kenney Smoke Particles",
@@ -59,20 +68,47 @@ jobs:
                   "exclude_rotated": False,
                   "preview": repo / "previews/smoke-particles-preview.png",
               },
+              {
+                  "repo": Path("vfx-more-source"),
+                  "folder": "kenney-light-masks",
+                  "zip": "kenney_light-masks.zip",
+                  "title": "Kenney Light Masks",
+                  "source": "https://kenney.nl/assets/light-masks",
+                  "license_file": Path("vfx-more-source/effects/light-masks/License.txt"),
+                  "image_root": Path("vfx-more-source/effects/light-masks"),
+                  "exclude_rotated": False,
+                  "exclude_preview": True,
+                  "preview": Path("vfx-more-source/effects/light-masks/Preview.png"),
+              },
+              {
+                  "repo": Path("vfx-more-source"),
+                  "folder": "kenney-splat-pack",
+                  "zip": "kenney_splat-pack.zip",
+                  "title": "Kenney Splat Pack",
+                  "source": "https://kenney.nl/assets/splat-pack",
+                  "license_file": Path("vfx-more-source/effects/splat-pack/License.txt"),
+                  "image_root": Path("vfx-more-source/effects/splat-pack/PNG"),
+                  "exclude_rotated": False,
+                  "exclude_preview": False,
+                  "preview": Path("vfx-more-source/effects/splat-pack/Preview.png"),
+              },
           ]
 
           for pack in packs:
+              repo = pack["repo"]
               out = dest / pack["folder"]
               out.mkdir(parents=True, exist_ok=True)
               root = pack["image_root"]
-              images = sorted(p for p in root.rglob("*.png") if p.is_file() and not (pack["exclude_rotated"] and "Rotated" in p.parts))
+              images = sorted(p for p in root.rglob("*.png") if p.is_file() and not (pack["exclude_rotated"] and "Rotated" in p.parts) and not (pack.get("exclude_preview") and p.name.lower() == "preview.png"))
               if not images:
                   raise SystemExit(f"No source PNGs found for {pack['title']}")
-              if pack["folder"] == "kenney-particle-pack" and len(images) != 80:
-                  raise SystemExit(f"Expected 80 transparent particle PNGs, found {len(images)}")
+              expected_counts = {"kenney-particle-pack": 80, "kenney-light-masks": 457, "kenney-splat-pack": 73}
+              expected = expected_counts.get(pack["folder"])
+              if expected is not None and len(images) != expected:
+                  raise SystemExit(f"Expected {expected} PNGs in {pack['title']}, found {len(images)}")
               archive = out / pack["zip"]
               with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=8) as z:
-                  prefix = "Particle Pack" if pack["folder"] == "kenney-particle-pack" else "Smoke Particles"
+                  prefix = {"kenney-particle-pack": "Particle Pack", "kenney-smoke-particles": "Smoke Particles", "kenney-light-masks": "Light Masks", "kenney-splat-pack": "Splat Pack"}[pack["folder"]]
                   for file in images:
                       z.write(file, f"{prefix}/{file.relative_to(root).as_posix()}")
                   z.write(pack["license_file"], "LICENSE.txt")
@@ -116,7 +152,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add GeneArt-Features-Button-Update/assets/vfx/kenney-particle-pack GeneArt-Features-Button-Update/assets/vfx/kenney-smoke-particles
+          git add GeneArt-Features-Button-Update/assets/vfx/kenney-particle-pack GeneArt-Features-Button-Update/assets/vfx/kenney-smoke-particles GeneArt-Features-Button-Update/assets/vfx/kenney-light-masks GeneArt-Features-Button-Update/assets/vfx/kenney-splat-pack
           if git diff --cached --quiet; then
             echo "The original source packs are already current."
             exit 0
