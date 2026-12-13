@@ -394,6 +394,191 @@ const geneArtUiAssets=geneArtUiPackDefinitions.map(pack=>({
  uiComponents:buildGeneArtUiComponents(pack)
 }));
 
+
+/* ==========================================================
+   GENEART BUTTON UI LIBRARY — 10 ORIGINAL STYLES
+   10 packs × 24 individual button assets = 240 buttons.
+   PNG exports are transparent; JPG exports use a dark matte.
+   ========================================================== */
+const geneArtButtonPackDefinitions = [
+ {id:'aurora-glass-button-pack',name:'Aurora Glassmorphism Buttons',subtitle:'Translucent glass surfaces, soft edge light and layered depth for premium interfaces.',theme:'glass',radius:22,palette:['#101b32','#78d9ff','#8c80ff','#d8f5ff'],tags:['buttons','glassmorphism','modern UI','web app','mobile UI']},
+ {id:'neon-circuit-button-pack',name:'Neon Circuit Gaming Buttons',subtitle:'High-energy neon buttons for sci-fi games, streaming dashboards and futuristic controls.',theme:'neon',radius:12,palette:['#101427','#28e6d1','#9e6dff','#ff5ebc'],tags:['buttons','neon','gaming','sci-fi','cyberpunk']},
+ {id:'arcane-fantasy-button-pack',name:'Arcane Fantasy RPG Buttons',subtitle:'Ornate fantasy action buttons with warm metals, jewel tones and arcane highlights.',theme:'fantasy',radius:18,palette:['#251b1b','#d9ae66','#8db8a6','#f5dfad'],tags:['buttons','fantasy','RPG','gold','ornate UI']},
+ {id:'monolith-minimal-button-pack',name:'Monolith Minimal SaaS Buttons',subtitle:'Clean, precise, professional controls for dashboards, productivity tools and SaaS products.',theme:'minimal',radius:14,palette:['#172033','#8ca8ff','#55c4ba','#eef3ff'],tags:['buttons','minimal','SaaS','dashboard','productivity']},
+ {id:'sakura-pastel-button-pack',name:'Sakura Pastel App Buttons',subtitle:'Friendly, rounded pastel controls for lifestyle apps, creator tools and social products.',theme:'pastel',radius:28,palette:['#30243c','#f1a9cb','#a8a6f4','#ffe0a9'],tags:['buttons','pastel','cute UI','social app','mobile']},
+ {id:'obsidian-luxe-button-pack',name:'Obsidian Luxury Metallic Buttons',subtitle:'Dark polished surfaces with refined metallic trim for luxury, commerce and premium apps.',theme:'luxury',radius:10,palette:['#171719','#d6b66f','#f1e3bd','#9d8a68'],tags:['buttons','luxury','metallic','premium','black and gold']},
+ {id:'pixel-arcade-button-pack',name:'Pixel Arcade Retro Buttons',subtitle:'Bold retro arcade controls with crisp edges, saturated color and nostalgic game styling.',theme:'pixel',radius:5,palette:['#1b1630','#71edb1','#ffca62','#ff7197'],tags:['buttons','pixel art','retro','arcade','gaming']},
+ {id:'material-mobile-button-pack',name:'Material Mobile Interaction Buttons',subtitle:'Touch-friendly mobile controls with clear hierarchy, readable labels and practical states.',theme:'material',radius:18,palette:['#172538','#79a9ff','#69d5bd','#f1f6ff'],tags:['buttons','material design','mobile','touch UI','app controls']},
+ {id:'tactical-command-button-pack',name:'Tactical Command Control Buttons',subtitle:'Rugged command controls with clear status, alert and action states for technical interfaces.',theme:'tactical',radius:8,palette:['#172126','#9eb7a9','#e1b45f','#d96d5e'],tags:['buttons','tactical','HUD','military UI','industrial']},
+ {id:'prism-aurora-gradient-button-pack',name:'Prism Aurora Gradient Buttons',subtitle:'Vivid multicolor gradient controls for creator platforms, launch pages and modern products.',theme:'aurora',radius:24,palette:['#17152c','#69caff','#ad83ff','#ff8fae'],tags:['buttons','gradient','colorful UI','creator tools','modern app']}
+];
+const geneArtButtonVariantDefinitions = [
+ {id:'01-primary-create',title:'PRIMARY ACTION',label:'CREATE PROJECT',kind:'primary'},
+ {id:'02-secondary-view',title:'SECONDARY ACTION',label:'VIEW DETAILS',kind:'secondary'},
+ {id:'03-outline-save',title:'OUTLINE ACTION',label:'SAVE CHANGES',kind:'outline'},
+ {id:'04-ghost-skip',title:'GHOST ACTION',label:'SKIP FOR NOW',kind:'ghost'},
+ {id:'05-icon-search',title:'ICON CONTROL',label:'SEARCH',kind:'icon-only'},
+ {id:'06-compact-add',title:'COMPACT ACTION',label:'ADD ITEM',kind:'compact'},
+ {id:'07-pill-follow',title:'PILL ACTION',label:'FOLLOW CREATOR',kind:'pill'},
+ {id:'08-split-export',title:'SPLIT ACTION',label:'EXPORT PROJECT',kind:'split'},
+ {id:'09-dropdown-preset',title:'DROPDOWN ACTION',label:'SELECT PRESET',kind:'dropdown'},
+ {id:'10-loading-process',title:'LOADING STATE',label:'PROCESSING',kind:'loading'},
+ {id:'11-success-saved',title:'SUCCESS STATE',label:'SAVED SUCCESSFULLY',kind:'success'},
+ {id:'12-warning-review',title:'WARNING STATE',label:'REVIEW CHANGES',kind:'warning'},
+ {id:'13-danger-delete',title:'DANGER STATE',label:'DELETE ITEM',kind:'danger'},
+ {id:'14-disabled-unavailable',title:'DISABLED STATE',label:'UNAVAILABLE',kind:'disabled'},
+ {id:'15-toggle-enabled',title:'TOGGLE ON',label:'ENABLED',kind:'toggle-on'},
+ {id:'16-toggle-disabled',title:'TOGGLE OFF',label:'DISABLED',kind:'toggle-off'},
+ {id:'17-segmented-period',title:'SEGMENTED CONTROL',label:'MONTHLY / YEARLY',kind:'segmented'},
+ {id:'18-navigation-dashboard',title:'NAVIGATION CONTROL',label:'DASHBOARD',kind:'nav'},
+ {id:'19-floating-add',title:'FLOATING ACTION',label:'ADD NEW',kind:'fab'},
+ {id:'20-large-start',title:'LARGE CALL TO ACTION',label:'START CREATING',kind:'cta'},
+ {id:'21-square-favourite',title:'SQUARE ICON BUTTON',label:'FAVOURITE',kind:'square-icon'},
+ {id:'22-glass-join',title:'GLASS ACTION',label:'JOIN SESSION',kind:'glass'},
+ {id:'23-gradient-upgrade',title:'GRADIENT ACTION',label:'UPGRADE PLAN',kind:'gradient'},
+ {id:'24-text-learn',title:'TEXT LINK ACTION',label:'LEARN MORE',kind:'link'}
+];
+function geneArtButtonIconMarkup(index,x,y,size,color){
+ const paths=[
+  '<path d="m7 17 6 6L25 10"/>',
+  '<path d="M16 5v22M5 16h22"/>',
+  '<path d="M7 16h18m-8-8 8 8-8 8"/>',
+  '<path d="M8 8h16v16H8z"/><path d="M11 13h10M11 18h7"/>',
+  '<circle cx="14" cy="14" r="8"/><path d="m20 20 7 7"/>',
+  '<path d="m16 4 3.5 8.5L28 16l-8.5 3.5L16 28l-3.5-8.5L4 16l8.5-3.5z"/>',
+  '<path d="m17 3-11 16h8l-1 9 12-17h-9z"/>',
+  '<path d="M16 4 27 10v12l-11 6-11-6V10z"/><path d="m10 16 4 4 8-9"/>',
+  '<path d="M16 4c-6 0-11 5-11 11s5 11 11 11 11-5 11-11-5-11-11-11Z"/><path d="M16 9v7l5 3"/>',
+  '<path d="M5 9h22M5 16h22M5 23h22"/>',
+  '<path d="M25 10a10 10 0 1 0 2 8"/><path d="M25 4v7h-7"/>',
+  '<path d="m10 13 6 6 6-6"/>',
+  '<path d="M5 14 16 4l11 10v12H5z"/><path d="M12 26v-8h8v8"/>',
+  '<path d="M6 8h20v16H6z"/><path d="M11 13h10M11 18h6"/>',
+  '<path d="M7 9h18v18H7z"/><path d="M11 4v10M21 4v10M7 15h18"/>',
+  '<path d="M6 11h20l-2 15H8z"/><path d="M11 11a5 5 0 0 1 10 0"/>',
+  '<path d="m7 16 6 6L25 10"/><circle cx="16" cy="16" r="12"/>',
+  '<path d="M16 4v24M4 16h24"/>',
+  '<path d="M16 4 19 12l9 4-9 4-3 8-3-8-9-4 9-4z"/>',
+  '<path d="M7 7h18v18H7z"/><path d="M11 12h10M11 17h10M11 22h6"/>',
+  '<path d="M8 16h16M16 8v16"/>',
+  '<path d="M8 8h16v16H8z"/><path d="m12 16 3 3 6-7"/>',
+  '<path d="M8 8h16v16H8z"/><path d="M12 12l8 8m0-8-8 8"/>',
+  '<circle cx="7" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="25" cy="16" r="2"/>'
+ ];
+ const body=paths[index%paths.length];
+ return '<g transform="translate('+x+' '+y+') scale('+(size/32)+')" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+body+'</g>';
+}
+function geneArtButtonComponentSvg(pack,variant,index){
+ const p=pack.palette,theme=pack.theme,uid='gbtn-'+pack.id+'-'+(index+1),grad=uid+'-gradient',glow=uid+'-glow';
+ const accent=p[1],secondary=p[2],highlight=p[3],kind=variant.kind;
+ const defs='<defs>'+
+  '<linearGradient id="'+grad+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+accent+'"/><stop offset=".56" stop-color="'+secondary+'"/><stop offset="1" stop-color="'+(theme==='luxury'?highlight:accent)+'"/></linearGradient>'+
+  '<linearGradient id="'+uid+'-shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".32"/><stop offset=".48" stop-color="#ffffff" stop-opacity=".06"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>'+
+  '<filter id="'+glow+'" x="-35%" y="-60%" width="170%" height="230%"><feGaussianBlur stdDeviation="'+(theme==='neon'?8:4)+'" result="blur"/><feColorMatrix in="blur" type="saturate" values="1.4"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+  '<filter id="'+uid+'-shadow" x="-20%" y="-50%" width="140%" height="210%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/><feOffset dy="7" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+  '</defs>';
+ let x=24,y=38,w=712,h=116,rx=pack.radius||16;
+ if(kind==='icon-only'||kind==='square-icon'||kind==='fab'){w=kind==='fab'?126:124;h=kind==='fab'?126:124;x=(760-w)/2;y=(190-h)/2;rx=kind==='fab'?h/2:Math.min(rx+10,28);}
+ if(kind==='pill')rx=58;
+ if(kind==='cta'){h=132;y=29;rx=Math.max(10,rx-3);}
+ if(theme==='pixel')rx=kind==='pill'?48:5;
+ let fill='url(#'+grad+')',stroke=highlight,strokeWidth=2,textColor='#ffffff',fillOpacity=1;
+ if(kind==='secondary'){fill='#142338';stroke=accent;textColor='#f2f7ff';}
+ if(kind==='outline'){fill='#0b1422';fillOpacity=.52;stroke=accent;textColor='#f4f8ff';}
+ if(kind==='ghost'){fill='#0b1422';fillOpacity=.12;stroke='#ffffff';strokeWidth=1;textColor='#f4f8ff';}
+ if(kind==='glass'){fill='#b8dfff';fillOpacity=.13;stroke='#c7edff';textColor='#f8fcff';}
+ if(kind==='disabled'){fill='#435063';stroke='#68768a';textColor='#c4ccd7';}
+ if(kind==='success'){fill='#176e5b';stroke='#67e5bc';}
+ if(kind==='warning'){fill='#78551c';stroke='#ffd27a';}
+ if(kind==='danger'){fill='#81324a';stroke='#ff91a7';}
+ if(kind==='link'){fill='#0b1422';fillOpacity=.02;stroke='none';textColor=highlight;}
+ if(kind==='toggle-on'||kind==='toggle-off'){fill='#122338';stroke=accent;textColor='#f7fbff';}
+ let body='';
+ if(theme==='pixel') body+='<path d="M'+(x+rx)+' '+y+'H'+(x+w-rx)+'V'+(y+7)+'H'+(x+w-5)+'V'+(y+h-7)+'H'+(x+w-rx)+'V'+(y+h)+'H'+(x+rx)+'V'+(y+h-7)+'H'+(x+5)+'V'+(y+7)+'H'+(x+rx)+'Z" fill="'+fill+'" fill-opacity="'+fillOpacity+'" stroke="'+stroke+'" stroke-width="4" shape-rendering="crispEdges" filter="url(#'+uid+'-shadow)"/>';
+ else body+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" fill-opacity="'+fillOpacity+'" stroke="'+stroke+'" stroke-width="'+strokeWidth+'" filter="url(#'+uid+'-shadow)"/>';
+ if(kind!=='ghost'&&kind!=='link'&&kind!=='disabled') body+='<rect x="'+(x+5)+'" y="'+(y+5)+'" width="'+(w-10)+'" height="'+Math.max(12,h*.42)+'" rx="'+Math.max(3,rx-5)+'" fill="url(#'+uid+'-shine)" opacity="'+(theme==='minimal'?.22:.58)+'"/>';
+ if(theme==='neon') body+='<rect x="'+(x+4)+'" y="'+(y+4)+'" width="'+(w-8)+'" height="'+(h-8)+'" rx="'+Math.max(4,rx-4)+'" fill="none" stroke="'+accent+'" stroke-opacity=".55" stroke-width="1.5" filter="url(#'+glow+')"/>';
+ if(theme==='fantasy'||theme==='luxury') body+='<path d="m'+(x+18)+' '+(y+18)+' 7 7-7 7-7-7zM'+(x+w-18)+' '+(y+18)+' 7 7-7 7-7-7z" fill="'+highlight+'" stroke="'+accent+'" stroke-width="1.3"/><path d="M'+(x+36)+' '+(y+11)+'H'+(x+w-36)+'M'+(x+36)+' '+(y+h-11)+'H'+(x+w-36)+'" stroke="'+highlight+'" stroke-opacity=".44"/>';
+ if(theme==='tactical') body+='<path d="M'+(x+18)+' '+(y+10)+'h24m-24 0v20M'+(x+w-18)+' '+(y+10)+'h-24m24 0v20M'+(x+18)+' '+(y+h-10)+'h24m-24 0v-20M'+(x+w-18)+' '+(y+h-10)+'h-24m24 0v-20" fill="none" stroke="'+highlight+'" stroke-width="2"/>';
+ if(kind==='toggle-on'||kind==='toggle-off'){
+  const trackX=x+w-132,trackY=y+31,knobX=kind==='toggle-on'?trackX+78:trackX+28;
+  body+='<text x="'+(x+30)+'" y="'+(y+71)+'" fill="'+textColor+'" font-family="Arial,sans-serif" font-size="24" font-weight="800">'+variant.label+'</text><rect x="'+trackX+'" y="'+trackY+'" width="106" height="54" rx="27" fill="'+(kind==='toggle-on'?accent:'#25364a')+'" stroke="'+highlight+'" stroke-width="2"/><circle cx="'+knobX+'" cy="'+(trackY+27)+'" r="20" fill="#ffffff" stroke="'+(kind==='toggle-on'?highlight:'#8797a9')+'" stroke-width="2"/>';
+ }else if(kind==='segmented'){
+  const labels=['OVERVIEW','ACTIVITY','HISTORY'],segmentW=(w-16)/3;
+  body+='<rect x="'+(x+8)+'" y="'+(y+8)+'" width="'+(w-16)+'" height="'+(h-16)+'" rx="'+Math.max(6,rx-5)+'" fill="#0b1727" fill-opacity=".9" stroke="'+accent+'" stroke-opacity=".35"/>';
+  labels.forEach((label,i)=>{const sx=x+8+i*segmentW;body+='<rect x="'+(sx+3)+'" y="'+(y+11)+'" width="'+(segmentW-6)+'" height="'+(h-22)+'" rx="'+Math.max(4,rx-8)+'" fill="'+(i===0?'url(#'+grad+')':'#152338')+'" stroke="'+(i===0?highlight:'#43556a')+'" stroke-opacity="'+(i===0?'.8':'.35')+'"/><text x="'+(sx+segmentW/2)+'" y="'+(y+67)+'" text-anchor="middle" fill="'+(i===0?'#ffffff':'#b8c7d7')+'" font-family="Arial,sans-serif" font-size="17" font-weight="800">'+label+'</text>';});
+ }else if(kind==='split'){
+  body+='<rect x="'+(x+w-106)+'" y="'+(y+4)+'" width="102" height="'+(h-8)+'" rx="'+Math.max(5,rx-4)+'" fill="#071321" fill-opacity=".62" stroke="'+highlight+'" stroke-opacity=".68"/><path d="m'+(x+w-70)+' '+(y+51)+' 16 16 16-16" fill="none" stroke="'+highlight+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+geneArtButtonIconMarkup(index,x+36,y+42,34,textColor)+'<text x="'+(x+104)+'" y="'+(y+71)+'" fill="'+textColor+'" font-family="Arial,sans-serif" font-size="24" font-weight="800" letter-spacing=".5">'+variant.label+'</text>';
+ }else if(kind==='loading'){
+  body+='<circle cx="'+(x+66)+'" cy="'+(y+58)+'" r="24" fill="none" stroke="'+highlight+'" stroke-opacity=".24" stroke-width="7"/><path d="M'+(x+66)+' '+(y+34)+'a24 24 0 0 1 24 24" fill="none" stroke="'+highlight+'" stroke-width="7" stroke-linecap="round"/><text x="'+(x+116)+'" y="'+(y+71)+'" fill="'+textColor+'" font-family="Arial,sans-serif" font-size="24" font-weight="800">'+variant.label+'</text>';
+ }else if(kind==='icon-only'||kind==='square-icon'||kind==='fab'){
+  body+=geneArtButtonIconMarkup(index,x+(w-54)/2,y+(h-54)/2,54,kind==='fab'?'#ffffff':textColor);
+  if(theme==='neon'||theme==='aurora') body+='<circle cx="'+(x+w/2)+'" cy="'+(y+h/2)+'" r="45" fill="none" stroke="'+highlight+'" stroke-opacity=".42" stroke-width="1.5"/>';
+ }else if(kind==='nav'){
+  body+='<rect x="'+(x+14)+'" y="'+(y+10)+'" width="6" height="'+(h-20)+'" rx="3" fill="'+highlight+'"/>'+geneArtButtonIconMarkup(index,x+43,y+40,34,textColor)+'<text x="'+(x+105)+'" y="'+(y+70)+'" fill="'+textColor+'" font-family="Arial,sans-serif" font-size="25" font-weight="800">'+variant.label+'</text><path d="m'+(x+w-52)+' '+(y+46)+' 14 14-14 14" fill="none" stroke="'+highlight+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+ }else if(kind==='link'){
+  body+='<text x="'+(x+54)+'" y="'+(y+72)+'" fill="'+textColor+'" font-family="Arial,sans-serif" font-size="27" font-weight="800">'+variant.label+'</text><path d="M'+(x+53)+' '+(y+88)+'H'+(x+230)+'" stroke="'+highlight+'" stroke-width="3" stroke-linecap="round"/><path d="m'+(x+680)+' '+(y+56)+' 13 12-13 12" fill="none" stroke="'+highlight+'" stroke-width="3"/>';
+ }else{
+  const iconX=x+40,iconY=y+41,iconSize=kind==='compact'?28:kind==='cta'?42:34;
+  body+=geneArtButtonIconMarkup(index,iconX,iconY,iconSize,textColor);
+  const fontSize=kind==='compact'?19:kind==='cta'?29:24;
+  const textX=x+(kind==='compact'?84:104);
+  body+='<text x="'+textX+'" y="'+(y+(kind==='cta'?79:71))+'" fill="'+textColor+'" font-family="Arial,sans-serif" font-size="'+fontSize+'" font-weight="850" letter-spacing="'+(theme==='pixel'?'.8':'.3')+'">'+variant.label+'</text>';
+  if(kind==='dropdown') body+='<path d="m'+(x+w-62)+' '+(y+48)+' 16 16 16-16" fill="none" stroke="'+highlight+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  if(kind==='pill') body+='<circle cx="'+(x+w-52)+'" cy="'+(y+h/2)+'" r="25" fill="#ffffff" fill-opacity=".14"/><path d="m'+(x+w-60)+' '+(y+57)+' 8 8 8-8" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>';
+  if(kind==='cta') body+='<path d="m'+(x+w-78)+' '+(y+52)+' 18 16-18 16" fill="none" stroke="'+highlight+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="190" viewBox="0 0 760 190">'+defs+body+'</svg>';
+}
+function buildGeneArtButtonUiComponents(pack){
+ return geneArtButtonVariantDefinitions.map((variant,index)=>({
+  name:String(index+1).padStart(2,'0')+'-'+variant.id,
+  width:760,height:190,
+  svg:geneArtButtonComponentSvg(pack,variant,index)
+ }));
+}
+function geneArtButtonPackPreviewSvg(pack,components,slide){
+ const [bg,a,b,c]=pack.palette,start=slide*8,visible=components.slice(start,start+8);
+ const header='<rect x="36" y="28" width="1528" height="94" rx="20" fill="#0b1424" stroke="'+a+'" stroke-opacity=".58"/>'+
+  geneArtUiText(70,70,'GENEART / ORIGINAL BUTTON UI COLLECTION',15,'#b8cce1',900)+
+  geneArtUiText(70,101,pack.name.toUpperCase(),23,'#f7f9ff',900)+
+  geneArtUiText(1240,82,'24 INDIVIDUAL BUTTONS',13,c,900);
+ let body='';
+ visible.forEach((component,index)=>{
+  const absolute=start+index,x=36+(index%4)*382,y=148+Math.floor(index/4)*405;
+  const tileColor=[a,b,c][absolute%3];
+  const inner=component.svg.slice(component.svg.indexOf('>')+1,component.svg.lastIndexOf('</svg>'));
+  body+='<rect x="'+x+'" y="'+y+'" width="366" height="382" rx="18" fill="#0a1322" stroke="'+tileColor+'" stroke-opacity=".48"/>'+
+   geneArtUiText(x+22,y+36,String(absolute+1).padStart(2,'0')+' / '+geneArtUiXml(geneArtButtonVariantDefinitions[absolute].title),10,'#9fb4cb',850)+
+   '<svg x="'+(x+14)+'" y="'+(y+92)+'" width="338" height="85" viewBox="0 0 760 190" preserveAspectRatio="xMidYMid meet">'+inner+'</svg>'+
+   geneArtUiText(x+22,y+230,geneArtButtonVariantDefinitions[absolute].label,13,'#edf4ff',850)+
+   geneArtUiText(x+22,y+260,'INDIVIDUAL PNG / JPG / SVG FILE',9,tileColor,750)+
+   '<path d="M'+(x+22)+' '+(y+292)+'H'+(x+344)+'" stroke="'+tileColor+'" stroke-opacity=".3"/>'+
+   geneArtUiText(x+22,y+325,pack.theme.toUpperCase()+' DESIGN SYSTEM',9,'#95a9c0',750);
+ });
+ const footer=geneArtUiText(56,982,'PNG / TRANSPARENT BACKGROUND     JPG / DARK MATTE     SVG / EDITABLE VECTOR',11,'#9eb3c9',850)+geneArtUiText(1350,982,'PREVIEW 0'+(slide+1)+' / 03',10,c,850);
+ return geneArtUiSvg(1600,1000,pack.palette,header+body+footer,true);
+}
+function geneArtButtonPackPreviewDataUrl(pack,components,slide){
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(geneArtButtonPackPreviewSvg(pack,components,slide));
+}
+const geneArtButtonPackAssets=geneArtButtonPackDefinitions.map(pack=>{
+ const components=buildGeneArtButtonUiComponents(pack);
+ return {
+  id:pack.id,name:pack.name,category:'UI',type:'ui',price:'Free',
+  image:geneArtButtonPackPreviewDataUrl(pack,components,0),
+  previewImages:[geneArtButtonPackPreviewDataUrl(pack,components,1),geneArtButtonPackPreviewDataUrl(pack,components,2)],
+  description:pack.subtitle+' Includes 24 individual, original button UI designs: primary and secondary actions, icon controls, split and dropdown buttons, loading and feedback states, toggles, navigation and call-to-action controls. Download every button separately as transparent PNG, JPG with a dark matte, or editable SVG.',
+  format:'24 individual button designs / transparent PNG / JPG / editable SVG',
+  fileSize:'24 standalone files per format; ZIP generated on download',
+  compatibility:'Figma · Adobe Illustrator · Inkscape · Affinity Designer · Unity · Unreal Engine · Godot · Web projects',
+  platforms:[{name:'Figma',icon:'F'},{name:'Illustrator',icon:'Ai'},{name:'Inkscape',icon:'I'},{name:'Unity',icon:'◈'},{name:'Unreal Engine',icon:'U'},{name:'Godot',icon:'G'}],
+  license:'Original GeneArt artwork by ZGene Network Studio. Free for use in your own projects; do not resell or redistribute this pack as a standalone asset.',
+  creatorName:'ZGene Network Studio',tags:pack.tags,featured:true,date:'2026-12-14',downloads:[],
+  uiComponents:components,uiPackKind:'buttons'
+ };
+});
+
 // Demo entries show how a finished listing will look. Add real URLs before publishing.
 
 const ASSETS = [
@@ -894,6 +1079,7 @@ const ASSETS = [
   },
   ...geneArtUiAssets,
   ...geneArtUiCutoutAssets,
+  ...geneArtButtonPackAssets,
 
   {
     id: "art-gothic-space-garden",
@@ -4495,7 +4681,7 @@ function assetCard(asset) {
   return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + (isUiAsset ? ' asset-card-ui' : '') + '">' +
     '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
       '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + (isUiAsset ? ' asset-preview-ui' : '') + '">' +
-        previewContent + (isUiAsset ? '<span class="ga-ui-card-stamp">' + (asset.uiPackKind === 'cutout' ? 'CUT-OUT ELEMENTS' : 'FREE UI PACK') + '</span><span class="ga-ui-card-formats">' + (asset.uiPackKind === 'cutout' ? 'SEPARATE PNG · JPG · SVG' : 'SVG · PNG · JPG') + '</span>' : '') + textureBadgeMarkup(asset) +
+        previewContent + (isUiAsset ? '<span class="ga-ui-card-stamp">' + (asset.uiPackKind === 'cutout' ? 'CUT-OUT ELEMENTS' : asset.uiPackKind === 'buttons' ? 'BUTTON PACK' : 'FREE UI PACK') + '</span><span class="ga-ui-card-formats">' + (asset.uiPackKind === 'cutout' ? 'SEPARATE PNG · JPG · SVG' : asset.uiPackKind === 'buttons' ? asset.uiComponents.length + ' BUTTONS · PNG · JPG' : 'SVG · PNG · JPG') + '</span>' : '') + textureBadgeMarkup(asset) +
         '<span class="asset-kind">' + escapeHTML(asset.category) + '</span>' +
         '<span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span>' +
       '</div>' +
@@ -5032,9 +5218,10 @@ function downloadMarkup(asset) {
     const count = asset.uiComponents.length;
     const packId = escapeHTML(asset.id);
     const cutout = asset.uiPackKind === 'cutout';
-    const componentLabel = cutout ? 'separate cut-out elements' : 'vector components';
-    const pngLabel = cutout ? 'One transparent PNG per element' : 'Transparent backgrounds';
-    const jpgLabel = cutout ? 'Individual JPGs with dark matte' : 'Dark background included';
+    const buttonPack = asset.uiPackKind === 'buttons';
+    const componentLabel = buttonPack ? 'individual buttons' : cutout ? 'separate cut-out elements' : 'vector components';
+    const pngLabel = buttonPack ? 'One transparent PNG per button' : cutout ? 'One transparent PNG per element' : 'Transparent backgrounds';
+    const jpgLabel = buttonPack ? 'Individual JPGs with dark matte' : cutout ? 'Individual JPGs with dark matte' : 'Dark background included';
     return '<div class="download-options ga-ui-download-grid">' +
       '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="svg"><span class="download-option-icon">SVG</span><span><strong>Editable SVG pack</strong><small>' + count + ' ' + componentLabel + '</small></span><b>↓</b></button>' +
       '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="png"><span class="download-option-icon">PNG</span><span><strong>PNG image pack</strong><small>' + pngLabel + '</small></span><b>↓</b></button>' +
@@ -5147,7 +5334,7 @@ async function downloadOrbitUiPack(format, button) {
       'GeneArt / ZGene Network Studio',
       '',
       asset.uiComponents.length + ' individually downloadable UI components.',
-      asset.uiPackKind === 'cutout' ? 'Each component is a separate cut-out element, not a flattened preview image.' : 'Components are supplied as individual vector files.',
+      asset.uiPackKind === 'buttons' ? 'Each file is one standalone button design. The preview board is not included as a flattened button sheet.' : asset.uiPackKind === 'cutout' ? 'Each component is a separate cut-out element, not a flattened preview image.' : 'Components are supplied as individual vector files.',
       'PNG files preserve transparent backgrounds. JPG files use a dark matte because JPG does not support transparency.',
       'SVG files are editable vector artwork.',
       '',
