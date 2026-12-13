@@ -9796,7 +9796,7 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
 .about-legal-note{margin:12px 0 0;padding:12px 14px;border-left:2px solid #907be8;background:rgba(122,99,190,.08);color:#9790a7;font-size:9px;line-height:1.7}
 .about-studio-signature{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:34px;padding:23px;border:1px solid rgba(105,226,212,.22);border-radius:15px;background:radial-gradient(ellipse at 10% 50%,rgba(81,215,207,.10),transparent 45%),linear-gradient(110deg,rgba(15,26,40,.98),rgba(21,17,35,.98))}
 .about-studio-logo{display:flex;align-items:center;gap:13px}
-.about-studio-logo svg{width:65px;height:65px;flex:0 0 65px;filter:drop-shadow(0 0 14px rgba(112,198,255,.16))}
+.about-studio-logo img{display:block;width:220px;max-width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 0 14px rgba(0,125,255,.18))}
 .about-studio-logo>span{display:flex;flex-direction:column;gap:2px}
 .about-studio-logo strong{color:#f5fbff;font:900 21px 'Space Grotesk';letter-spacing:.12em}
 .about-studio-logo b{color:#9ce8e3;font-size:9px;letter-spacing:.23em}
