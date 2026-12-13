@@ -33,6 +33,10 @@ jobs:
           repository: Tiddybub/2d-assets
           ref: main
           path: vfx-more-source
+          sparse-checkout: |
+            effects/light-masks
+            effects/splat-pack
+          sparse-checkout-cone-mode: true
           persist-credentials: false
 
       - name: Package original transparent textures and licenses
