@@ -640,18 +640,24 @@ function getCreatorDetailItems(item,profile){
  return items.sort((a,b)=>new Date(b.video.createdAt||0).getTime()-new Date(a.video.createdAt||0).getTime());
 }
 function renderCreatorDetailVideos(item,profile){
- const host=$('#gtvVideoDetailCreatorVideos'),heading=$('#gtvVideoDetailCreatorHeading');
- host.replaceChildren();
- heading.textContent='More from '+String(profile.name||'this creator');
  const items=getCreatorDetailItems(item,profile);
- if(!items.length){
-  const empty=document.createElement('p');empty.className='gtv-detail-empty';empty.textContent='This creator has no other approved videos or Shorts yet.';host.append(empty);return;
- }
- items.forEach(entry=>{
-  const selected=(entry.video===item.video)||(entry.video.id&&entry.video.id===item.video.id);
-  const button=createDetailVideoCard(entry,'creator',profile);
-  if(selected){button.classList.add('is-current');button.setAttribute('aria-current','true');}
-  host.append(button);
+ const hosts=[
+  {host:$('#gtvVideoDetailCreatorVideos'),heading:$('#gtvVideoDetailCreatorHeading')},
+  {host:$('#gtvVideoDetailCreatorVideosSide'),heading:$('#gtvVideoDetailCreatorHeadingSide')}
+ ];
+ hosts.forEach(({host,heading})=>{
+  if(!host||!heading)return;
+  host.replaceChildren();
+  heading.textContent='More from '+String(profile.name||'this creator');
+  if(!items.length){
+   const empty=document.createElement('p');empty.className='gtv-detail-empty';empty.textContent='This creator has no other approved videos or Shorts yet.';host.append(empty);return;
+  }
+  items.forEach(entry=>{
+   const selected=(entry.video===item.video)||(entry.video.id&&entry.video.id===item.video.id);
+   const button=createDetailVideoCard(entry,'creator',profile);
+   if(selected){button.classList.add('is-current');button.setAttribute('aria-current','true');}
+   host.append(button);
+  });
  });
 }
 function renderRelatedDetailVideos(item){
@@ -724,6 +730,7 @@ function showVideoDetail(item){
  renderRelatedDetailVideos({...item,gCode:code});
  $('#gtvVideoDetailMain').scrollTop=0;
  $('#gtvVideoDetailCreatorVideos').scrollTop=0;
+  $('#gtvVideoDetailCreatorVideosSide').scrollTop=0;
  openView('video-detail');
 }
 function findProfile(){
