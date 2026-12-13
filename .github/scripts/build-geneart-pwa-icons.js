@@ -50,7 +50,29 @@ async function main() {
     .png({ compressionLevel: 9 })
     .toFile(path.join(output, 'apple-touch-icon.png'));
 
-  for (const name of ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png']) {
+  // Publish a uniquely named icon set so installed browsers do not reuse an older taskbar icon cache.
+  await sharp(source)
+    .resize(192, 192, { fit: 'contain', background })
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(output, 'geneart-icon-192-20261214.png'));
+
+  await sharp(source)
+    .resize(512, 512, { fit: 'contain', background })
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(output, 'geneart-icon-512-20261214.png'));
+
+  await sharp(source)
+    .resize(410, 410, { fit: 'contain', background })
+    .extend({ top: 51, bottom: 51, left: 51, right: 51, background })
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(output, 'geneart-maskable-512-20261214.png'));
+
+  await sharp(source)
+    .resize(180, 180, { fit: 'contain', background })
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(output, 'geneart-apple-touch-icon-20261214.png'));
+
+  for (const name of ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'geneart-icon-192-20261214.png', 'geneart-icon-512-20261214.png', 'geneart-maskable-512-20261214.png', 'geneart-apple-touch-icon-20261214.png']) {
     const file = path.join(output, name);
     const metadata = await sharp(file).metadata();
     if (metadata.format !== 'png' || metadata.width !== metadata.height) {
