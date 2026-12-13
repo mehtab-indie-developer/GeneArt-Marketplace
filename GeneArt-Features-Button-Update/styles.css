@@ -9821,3 +9821,84 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
  .about-studio-logo strong{font-size:17px}
  .about-studio-credit{text-align:left}
 }
+
+
+/* ==========================================================
+   GENEART UI LIBRARY — EXTRA-LARGE PREVIEW OVERRIDE
+   Deliberately outranks the legacy short-viewport rules.
+   The asset artwork should dominate both the library card
+   and the live detail screen, not collapse to a small strip.
+   ========================================================== */
+.asset-card-ui .asset-preview.asset-preview-ui{
+  height:clamp(250px,24vw,360px)!important;
+  min-height:250px;
+  aspect-ratio:auto;
+}
+.asset-card-ui .asset-preview-ui>img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+@media(min-width:901px){
+  .asset-detail-page .detail-hero-grid{
+    grid-template-columns:minmax(0,1.72fr) minmax(310px,.68fr)!important;
+    align-items:start!important;
+    gap:clamp(16px,1.8vw,28px)!important;
+  }
+  .asset-detail-page .detail-visual.ga-asset-main-preview{
+    width:100%;
+    height:clamp(620px,82vh,1080px)!important;
+    min-height:clamp(620px,82vh,1080px)!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+  }
+  .asset-detail-page .detail-visual.ga-asset-main-preview>img[data-ga-preview-main]{
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    object-fit:contain!important;
+  }
+  .asset-detail-page .detail-visual.ga-asset-main-preview>img[data-ga-preview-main].is-fill{
+    object-fit:cover!important;
+  }
+}
+@media(min-width:1600px){
+  .asset-detail-page .detail-hero-grid{
+    grid-template-columns:minmax(0,1.82fr) minmax(340px,.62fr)!important;
+  }
+  .asset-detail-page .detail-visual.ga-asset-main-preview{
+    height:clamp(760px,86vh,1200px)!important;
+    min-height:clamp(760px,86vh,1200px)!important;
+  }
+}
+@media(max-width:900px){
+  .asset-detail-page .detail-hero-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:16px!important;
+  }
+  .asset-detail-page .detail-visual.ga-asset-main-preview{
+    width:100%;
+    height:clamp(520px,74svh,900px)!important;
+    min-height:clamp(520px,74svh,900px)!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+  }
+  .asset-detail-page .detail-visual.ga-asset-main-preview>img[data-ga-preview-main]{
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    object-fit:contain!important;
+  }
+}
+@media(max-width:600px){
+  .asset-card-ui .asset-preview.asset-preview-ui{
+    height:clamp(230px,68vw,300px)!important;
+    min-height:230px;
+  }
+  .asset-detail-page .detail-visual.ga-asset-main-preview{
+    height:clamp(460px,68svh,720px)!important;
+    min-height:clamp(460px,68svh,720px)!important;
+  }
+}
