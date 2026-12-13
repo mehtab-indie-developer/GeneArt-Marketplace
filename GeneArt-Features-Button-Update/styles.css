@@ -9456,3 +9456,65 @@ body.ga-preview-open{overflow:hidden}
 .ga-vfx-related-wrap .ga-related-empty{grid-column:1/-1;padding:20px;border:1px dashed #dac65e;border-radius:9px;color:#76652b;text-align:center}
 @media(max-width:760px){.ga-vfx-related-wrap{padding:15px}.ga-vfx-related-wrap .mat-related-grid,.ga-vfx-related-wrap .ga-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ga-vfx-related-wrap .mat-related-preview{min-height:120px}}
 @media(max-width:520px){.ga-vfx-related-wrap .mat-related-grid,.ga-vfx-related-wrap .ga-related-grid{grid-template-columns:1fr!important}.ga-vfx-related-wrap .mat-related-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Compact animated GLB viewport for character listings; image previews remain the default. */
+.ga-animation-model-stage{
+  position:relative;width:100%;height:clamp(340px,48vh,650px);min-height:340px;
+  overflow:hidden;border-radius:12px;border:1px solid #c8dfcf;
+  background:radial-gradient(ellipse at 50% 45%,#f7fff9 0%,#eaf5ee 67%,#dceee2 100%)
+}
+.ga-animation-model-viewer{
+  display:block;width:100%;height:100%;min-height:340px;
+  --poster-color:transparent;background:transparent
+}
+.ga-animation-model-stage>[data-animation-model-fallback]{
+  position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;
+  background:#edf6ef
+}
+.ga-animation-model-stage>[data-animation-model-fallback][hidden]{display:none!important}
+.ga-animation-model-hud{
+  position:absolute;z-index:3;left:12px;right:12px;bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  pointer-events:none
+}
+.ga-animation-model-hud span{
+  padding:6px 8px;border:1px solid rgba(203,226,209,.9);border-radius:7px;
+  background:rgba(255,255,255,.88);color:#52745b;
+  font-size:7px;font-weight:950;letter-spacing:.1em;backdrop-filter:blur(8px)
+}
+.ga-animation-model-hud span:last-child{color:#198a4b}
+.ga-animation-model-controls{
+  display:flex;align-items:stretch;gap:10px;padding:12px 2px 1px
+}
+.ga-animation-model-clip-area{flex:1;min-width:0;display:grid;gap:8px}
+.ga-animation-model-clip-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ga-animation-model-clip-heading>span{color:#66806c;font-size:8px;font-weight:950;letter-spacing:.12em}
+.ga-animation-model-clip-heading>small{color:#819a87;font-size:8px;text-align:right}
+.ga-animation-model-clip-list{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+.ga-animation-model-clip-list>button{
+  min-height:31px;padding:6px 10px;border:1px solid #d9e9dd;border-radius:8px;
+  background:#fff;color:#4a6c53;font-size:8px;font-weight:850;cursor:pointer
+}
+.ga-animation-model-clip-list>button.is-active{
+  border-color:#46b975;background:#eef9f1;color:#157b40;
+  box-shadow:0 0 0 2px rgba(48,169,91,.08)
+}
+.ga-animation-model-loading{color:#819a87;font-size:9px}
+.ga-animation-model-toggle{
+  flex:0 0 auto;align-self:flex-end;min-width:92px;min-height:37px;
+  padding:0 12px;border:1px solid #cfe5d6;border-radius:9px;
+  background:#f4fbf6;color:#277348;font-size:8px;font-weight:950;cursor:pointer
+}
+.ga-animation-model-toggle:hover:not(:disabled){border-color:#4ab879;background:#e9f8ee}
+.ga-animation-model-toggle:disabled{opacity:.55;cursor:wait}
+@media(max-width:650px){
+  .ga-animation-model-stage,.ga-animation-model-viewer{height:clamp(230px,42vh,390px);min-height:230px}
+  .ga-animation-model-controls{align-items:stretch;flex-direction:column}
+  .ga-animation-model-toggle{align-self:flex-end;min-height:35px}
+  .ga-animation-model-hud{left:8px;right:8px;bottom:8px}
+  .ga-animation-model-hud span{font-size:6px;padding:5px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ga-animation-model-viewer{--progress-bar-height:0}
+}
