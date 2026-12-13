@@ -46,7 +46,7 @@ jobs:
           const path = require('node:path');
           const root = 'GeneArt-Features-Button-Update/assets/materials';
           const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js', 'utf8');
-          const ids = [...app.matchAll(/id:\s*["']polyhaven-metal-(?!plate["'])[^"']+["']/g)];
+          const ids = [...app.matchAll(/["']?id["']?\s*:\s*["']polyhaven-metal-(?!plate["'])[^"']+["']/g)];
           if (ids.length < 20) throw new Error('Expected 20 new metal catalogue entries, found ' + ids.length);
           const dirs = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-metal-') && name !== 'polyhaven-metal-plate');
           if (dirs.length < 20) throw new Error('Expected 20 metal folders, found ' + dirs.length);
