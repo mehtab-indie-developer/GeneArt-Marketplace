@@ -1,0 +1,356 @@
+name: Import 20 Poly Haven Environment Textures
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-polyhaven-environment-textures.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-polyhaven-environment-import
+  cancel-in-progress: false
+
+jobs:
+  import-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install ZIP and WebP tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip webp
+
+      - name: Download 20 new CC0 environment PBR textures
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { execFileSync } = require('node:child_process');
+
+          const root = 'GeneArt-Features-Button-Update';
+          const materialRoot = path.join(root, 'assets', 'materials', 'environment');
+          const tempRoot = '/tmp/geneart-polyhaven-environment';
+          const headers = {
+            'User-Agent': 'GeneArtMarketplace/1.0 (Powered by Poly Haven; CC0 texture importer)'
+          };
+
+          const materials = [
+            { id:'forrest_ground_01', slug:'forest-ground-01', name:'Forest Ground 01', subcategory:'Forest Floor' },
+            { id:'forest_ground_04', slug:'forest-ground-04', name:'Forest Ground 04', subcategory:'Forest Floor' },
+            { id:'leaves_forest_ground', slug:'leaves-forest-ground', name:'Leaves Forest Ground', subcategory:'Leaf Litter' },
+            { id:'brown_mud_leaves_01', slug:'brown-mud-leaves-01', name:'Brown Mud Leaves 01', subcategory:'Soil & Mud' },
+            { id:'farm_furrows', slug:'farm-furrows', name:'Farm Furrows', subcategory:'Soil & Mud' },
+            { id:'leafy_grass', slug:'leafy-grass', name:'Leafy Grass', subcategory:'Grass & Vegetation' },
+            { id:'grass_ground', slug:'grass-ground', name:'Grass Ground', subcategory:'Grass & Vegetation' },
+            { id:'rocky_trail', slug:'rocky-trail', name:'Rocky Trail', subcategory:'Rocky Paths & Trails' },
+            { id:'rocky_trail_02', slug:'rocky-trail-02', name:'Rocky Trail 02', subcategory:'Rocky Paths & Trails' },
+            { id:'rocky_terrain', slug:'rocky-terrain', name:'Rocky Terrain', subcategory:'Rocky Ground' },
+            { id:'rocks_ground_02', slug:'rocks-ground-02', name:'Rocks Ground 02', subcategory:'Rocky Ground' },
+            { id:'rock_ground', slug:'rock-ground', name:'Rock Ground', subcategory:'Rocky Ground' },
+            { id:'rocks_ground_01', slug:'rocks-ground-01', name:'Rocks Ground 01', subcategory:'Rocky Ground' },
+            { id:'gravel', slug:'gravel', name:'Gravel', subcategory:'Gravel & Pebbles' },
+            { id:'dry_river_pebbles', slug:'dry-river-pebbles', name:'Dry River Pebbles', subcategory:'Gravel & Pebbles' },
+            { id:'leaf_scattered_gravel', slug:'leaf-scattered-gravel', name:'Leaf Scattered Gravel', subcategory:'Gravel & Pebbles' },
+            { id:'snow_01', slug:'snow-01', name:'Snow 01', subcategory:'Snow' },
+            { id:'snow_02', slug:'snow-02', name:'Snow 02', subcategory:'Snow' },
+            { id:'dense_sand', slug:'dense-sand', name:'Dense Sand', subcategory:'Sand' },
+            { id:'damp_beach_sand', slug:'damp-beach-sand', name:'Damp Beach Sand', subcategory:'Sand' }
+          ];
+
+          const maps = [
+            { key:'diffuse', aliases:['diffuse','diff'], suffix:'diff' },
+            { key:'normal', aliases:['normalgl','normgl','nor_gl','normal_gl'], suffix:'nor_gl' },
+            { key:'arm', aliases:['aoroughmetal','arm','aorm'], suffix:'arm' },
+            { key:'ao', aliases:['ao','ambientocclusion'], suffix:'ao' },
+            { key:'displacement', aliases:['displacement','disp','height'], suffix:'disp' }
+          ];
+          const qualities = ['1k', '2k'];
+
+          async function getJson(url) {
+            const response = await fetch(url, { headers });
+            if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
+            return response.json();
+          }
+
+          async function saveUrl(url, destination, minBytes = 1000) {
+            const response = await fetch(url, { headers });
+            if (!response.ok) throw new Error('Download failed (' + response.status + '): ' + url);
+            const bytes = Buffer.from(await response.arrayBuffer());
+            if (bytes.length < minBytes) {
+              throw new Error('Downloaded file is too small (' + bytes.length + ' bytes): ' + url);
+            }
+            fs.mkdirSync(path.dirname(destination), { recursive: true });
+            fs.writeFileSync(destination, bytes);
+            return bytes.length;
+          }
+
+          function normaliseKey(value) {
+            return String(value).toLowerCase().replace(/[^a-z0-9]/g, '');
+          }
+
+          function findVariant(fileInfo, aliases, quality, assetId, mapName) {
+            const wanted = new Set(aliases.map(normaliseKey));
+            const match = Object.entries(fileInfo || {}).find(([key]) => wanted.has(normaliseKey(key)));
+            if (!match) {
+              throw new Error('Missing ' + mapName + ' map for ' + assetId +
+                '. Available maps: ' + Object.keys(fileInfo || {}).join(', '));
+            }
+            let branch = match[1];
+            const qualityEntry = Object.entries(branch || {}).find(([key]) =>
+              key.toLowerCase() === quality.toLowerCase()
+            );
+            if (!qualityEntry) {
+              throw new Error('Missing ' + quality + ' variant for ' + assetId + ' / ' + mapName +
+                '. Available variants: ' + Object.keys(branch || {}).join(', '));
+            }
+            branch = qualityEntry[1];
+            const formatEntry = Object.entries(branch || {}).find(([key]) =>
+              ['png', 'jpg', 'jpeg'].includes(key.toLowerCase())
+            );
+            if (!formatEntry) {
+              throw new Error('No PNG/JPG download format for ' + assetId + ' / ' + mapName + ' / ' + quality);
+            }
+            const extension = formatEntry[0].toLowerCase() === 'jpeg' ? 'jpg' : formatEntry[0].toLowerCase();
+            const item = formatEntry[1];
+            const url = typeof item === 'string' ? item : item && item.url;
+            if (!url) throw new Error('Missing URL for ' + assetId + ' / ' + mapName + ' / ' + quality);
+            return { url, extension };
+          }
+
+          function makeCatalogueEntry(material) {
+            const description = material.metadata.description ||
+              ('A natural environment surface material: ' + material.name + '.');
+            return {
+              id: 'polyhaven-environment-' + material.slug,
+              name: material.name,
+              category: 'Textures & Materials',
+              type: '3d',
+              price: 'Free',
+              image: material.previewPath,
+              materialMaps: {
+                base: material.mapPaths.diffuse,
+                normal: material.mapPaths.normal,
+                roughness: material.mapPaths.arm,
+                metallic: material.mapPaths.arm,
+                ao: material.mapPaths.ao,
+                height: material.mapPaths.displacement
+              },
+              description: description + ' CC0 environment PBR material from Poly Haven. Includes locally hosted diffuse, OpenGL normal, packed AO/roughness/metallic, ambient occlusion and displacement maps.',
+              format: 'WebP preview · PNG/JPG PBR maps in 1K and 2K ZIP bundles',
+              fileSize: '1K ZIP · ' + (material.zipBytes['1k'] / 1048576).toFixed(2) +
+                ' MB · 2K ZIP · ' + (material.zipBytes['2k'] / 1048576).toFixed(2) + ' MB',
+              compatibility: 'Blender · Unreal Engine · Unity · Three.js',
+              platforms: [
+                { name:'Blender', icon:'B' },
+                { name:'Unreal Engine', icon:'U' },
+                { name:'Unity', icon:'◈' }
+              ],
+              license: 'CC0 1.0 Universal · Poly Haven',
+              creatorName: material.creator + ' · Poly Haven',
+              creatorUrl: 'https://polyhaven.com/a/' + material.id,
+              resolutions: [
+                {
+                  label:'1K PBR ZIP',
+                  size:'1024 × 1024 maps',
+                  kind:'file',
+                  url:material.zipPaths['1k'],
+                  downloadName:material.id + '_1k.zip'
+                },
+                {
+                  label:'2K PBR ZIP',
+                  size:'2048 × 2048 maps',
+                  kind:'file',
+                  url:material.zipPaths['2k'],
+                  downloadName:material.id + '_2k.zip'
+                }
+              ],
+              subcategories: ['Environment', material.subcategory],
+              tags: (Array.isArray(material.metadata.tags) ? material.metadata.tags : [])
+                .concat(['Environment','PBR','CC0','Poly Haven']),
+              featured: false,
+              date: '2026-12-14',
+              downloads: []
+            };
+          }
+
+          async function main() {
+            fs.mkdirSync(materialRoot, { recursive:true });
+            fs.mkdirSync(tempRoot, { recursive:true });
+
+            const allAssets = await getJson('https://api.polyhaven.com/assets?type=textures');
+            const prepared = [];
+
+            for (const material of materials) {
+              const metadata = allAssets[material.id];
+              if (!metadata || metadata.type !== 1) {
+                throw new Error('Poly Haven texture asset was not found or is not a texture: ' + material.id);
+              }
+
+              const sourceUrl = 'https://polyhaven.com/a/' + material.id;
+              const fileInfo = await getJson('https://api.polyhaven.com/files/' + material.id);
+              const folder = path.join(materialRoot, material.slug);
+              const tempFolder = path.join(tempRoot, material.id);
+              fs.mkdirSync(folder, { recursive:true });
+              fs.mkdirSync(tempFolder, { recursive:true });
+
+              const record = {
+                ...material,
+                metadata,
+                creator: Object.keys(metadata.authors || {}).join(' & ') || 'Poly Haven contributor',
+                mapPaths: {},
+                zipPaths: {},
+                zipBytes: {}
+              };
+
+              for (const quality of qualities) {
+                const qualityFiles = [];
+                for (const map of maps) {
+                  const variant = findVariant(fileInfo, map.aliases, quality, material.id, map.key);
+                  const filename = material.id + '_' + map.suffix + '_' + quality + '.' + variant.extension;
+                  const destination = quality === '1k'
+                    ? path.join(folder, filename)
+                    : path.join(tempFolder, filename);
+                  const bytes = await saveUrl(variant.url, destination, 1000);
+                  qualityFiles.push(destination);
+
+                  if (quality === '1k') {
+                    record.mapPaths[map.key] = 'assets/materials/environment/' + material.slug + '/' + filename;
+                  }
+                  console.log('Downloaded', material.id, quality, map.key, bytes, 'bytes');
+                  await new Promise(resolve => setTimeout(resolve, 120));
+                }
+
+                const zipPath = path.join(folder, material.id + '_' + quality + '.zip');
+                execFileSync('zip', ['-q', '-j', zipPath, ...qualityFiles]);
+                record.zipPaths[quality] = 'assets/materials/environment/' + material.slug + '/' + material.id + '_' + quality + '.zip';
+                record.zipBytes[quality] = fs.statSync(zipPath).size;
+                console.log('Created', material.id, quality, 'ZIP', record.zipBytes[quality], 'bytes');
+              }
+
+              const diffuse1k = maps.find(map => map.key === 'diffuse');
+              const diffuseVariant = findVariant(fileInfo, diffuse1k.aliases, '1k', material.id, 'diffuse');
+              const diffusePath = path.join(folder, material.id + '_diff_1k.' + diffuseVariant.extension);
+              const previewPath = path.join(folder, 'preview.webp');
+              execFileSync('cwebp', ['-quiet','-q','86',diffusePath,'-o',previewPath]);
+              if (!fs.existsSync(previewPath) || fs.statSync(previewPath).size < 1000) {
+                throw new Error('WebP preview was not generated for ' + material.id);
+              }
+              record.previewPath = 'assets/materials/environment/' + material.slug + '/preview.webp';
+              fs.writeFileSync(path.join(folder, 'SOURCE.txt'), [
+                material.name,
+                'Source: ' + sourceUrl,
+                'License: CC0 1.0 Universal (public domain dedication)',
+                'Creator(s): ' + record.creator,
+                'Powered by Poly Haven API; asset hosted locally by GeneArt Marketplace.',
+                'Includes local 1K and 2K diffuse, OpenGL normal, packed AO/roughness/metallic, AO and displacement PBR maps.',
+                'Preview: WebP generated from the locally downloaded 1K diffuse map.'
+              ].join('\n') + '\n');
+
+              prepared.push(record);
+              console.log('Prepared environment texture:', material.name, record.previewPath, record.zipPaths['1k'], record.zipPaths['2k']);
+            }
+
+            const appPath = path.join(root, 'app.js');
+            let app = fs.readFileSync(appPath, 'utf8');
+            const anchor = "  {id:'clean-asphalt'";
+            if (!app.includes(anchor)) throw new Error('Could not locate the existing texture catalogue insertion point.');
+
+            const newMaterials = prepared.filter(material =>
+              !app.includes('"id": "polyhaven-environment-' + material.slug + '"') &&
+              !app.includes("id:'polyhaven-environment-" + material.slug + "'")
+            );
+            if (newMaterials.length !== 20) {
+              throw new Error('Expected to add 20 new catalogue records, but found ' + newMaterials.length + ' new records.');
+            }
+            const newEntries = newMaterials.map(material =>
+              '  ' + JSON.stringify(makeCatalogueEntry(material), null, 2) + ','
+            ).join('\n');
+            app = app.replace(anchor, newEntries + '\n' + anchor);
+            fs.writeFileSync(appPath, app);
+
+            const indexPath = path.join(root, 'index.html');
+            let html = fs.readFileSync(indexPath, 'utf8');
+            if (!/app\.js\?[^"'\s]+/.test(html)) throw new Error('Could not locate homepage app.js cache reference.');
+            html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-environment-textures-20261214-01');
+            fs.writeFileSync(indexPath, html);
+          }
+
+          main().catch(error => {
+            console.error(error && error.stack ? error.stack : error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Validate all 20 texture assets and catalogue entries
+        shell: bash
+        run: |
+          node --check GeneArt-Features-Button-Update/app.js
+          test "$(find GeneArt-Features-Button-Update/assets/materials/environment -name '*_1k.zip' | wc -l)" -eq 20
+          test "$(find GeneArt-Features-Button-Update/assets/materials/environment -name '*_2k.zip' | wc -l)" -eq 20
+          test "$(find GeneArt-Features-Button-Update/assets/materials/environment -name 'preview.webp' | wc -l)" -eq 20
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js','utf8');
+          const ids = [
+            'forrest_ground_01','forest_ground_04','leaves_forest_ground','brown_mud_leaves_01',
+            'farm_furrows','leafy_grass','grass_ground','rocky_trail','rocky_trail_02',
+            'rocky_terrain','rocks_ground_02','rock_ground','rocks_ground_01','gravel',
+            'dry_river_pebbles','leaf_scattered_gravel','snow_01','snow_02','dense_sand','damp_beach_sand'
+          ];
+          for (const id of ids) {
+            const slug=id.replaceAll('_','-');
+            if (!app.includes('polyhaven-environment-' + slug)) {
+              throw new Error('Catalogue record missing: ' + id);
+            }
+          }
+          const root='GeneArt-Features-Button-Update/assets/materials/environment';
+          const dirs=fs.readdirSync(root,{withFileTypes:true}).filter(item=>item.isDirectory());
+          if(dirs.length!==20)throw new Error('Expected 20 environment texture folders, found '+dirs.length);
+          for(const dir of dirs){
+            const folder=path.join(root,dir.name);
+            for(const file of ['preview.webp','SOURCE.txt']){
+              if(!fs.existsSync(path.join(folder,file)))throw new Error('Missing '+file+' in '+dir.name);
+            }
+            for(const quality of ['1k','2k']){
+              const zip=fs.readdirSync(folder).find(name=>name.endsWith('_'+quality+'.zip'));
+              if(!zip || fs.statSync(path.join(folder,zip)).size<10000)throw new Error('Missing or too-small '+quality+' ZIP in '+dir.name);
+            }
+          }
+          console.log('Validated 20 environment textures, 20 WebP previews and 40 resolution ZIPs.');
+          NODE
+          echo "Imported environment assets:"
+          find GeneArt-Features-Button-Update/assets/materials/environment -type f -printf '%p %s bytes\n' | sort
+
+      - name: Commit local assets and catalogue records
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/materials/environment
+          git commit -m "Add 20 Poly Haven CC0 environment textures"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+
+      - name: Deploy storefront to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.173.1"
+          command: deploy --config wrangler.jsonc
