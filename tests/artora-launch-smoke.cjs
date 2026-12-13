@@ -64,8 +64,8 @@ const BASE = 'http://127.0.0.1:8787';
       };
     });    assert.match(splash.logo, /assets\/features\/cards\/artora\.svg/,
       'The splash does not use the official Artora logo');
-    assert.match(splash.artwork, /blob:/,
-      'The full-screen Artora artwork is missing');
+    assert.match(splash.artwork, /artora-handpainted-splash\.svg/,
+      'The full-screen Artora artwork asset is missing');
     assert.equal(splash.credit, 'Made ZGene Network Studio',
       'The studio credit is missing or incorrect');
     assert(splash.fullScreen, 'The splash screen must fill the viewport');
