@@ -358,3 +358,6 @@ body.gtv-modal-open{overflow:hidden}
 .gtv-feed-video-title-button{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
 .gtv-feed-video-title-button:hover{text-decoration:underline;text-decoration-color:#b88a36;text-underline-offset:3px}
 @media(max-width:600px){.gtv-video-detail-header{min-height:60px;padding:10px 13px}.gtv-video-detail-back{min-height:34px;padding:0 10px;font-size:10px}.gtv-video-detail-content{padding:46px 18px}.gtv-video-detail-social-area{margin-top:38px}}
+
+.gtv-profile-video-title-button{display:inline-block;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;text-align:left;cursor:pointer}
+.gtv-profile-video-title-button:hover{text-decoration:underline;text-decoration-color:#b88a36;text-underline-offset:3px}
