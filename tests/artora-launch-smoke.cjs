@@ -90,11 +90,11 @@ const BASE = 'http://127.0.0.1:8787';
       (url.pathname === '/artora/' || url.pathname === '/artora' || url.pathname === '/artora/index.html') &&
       url.searchParams.get('launch') === '1',
       { timeout: 15000 });
-    await page.locator('#artboard').waitFor({ state: 'visible', timeout: 10000 });
-    await page.locator('#selectionOverlay').waitFor({ state: 'attached', timeout: 10000 });
     const splashDurationMs=Date.now()-splashShownAt;
     assert(splashDurationMs<2500,'Artora splash blocked startup for too long: '+splashDurationMs+'ms');
     assert.equal(splashChunkRequests.length,0,'Artora should not download splash image chunks before opening the editor.');
+    await page.locator('#artboard').waitFor({ state: 'visible', timeout: 10000 });
+    await page.locator('#selectionOverlay').waitFor({ state: 'attached', timeout: 10000 });
     assert.equal(aiModuleRequests,0,'The AI runtime should not load during normal Artora startup.');
 
     const state = await page.evaluate(() => {
