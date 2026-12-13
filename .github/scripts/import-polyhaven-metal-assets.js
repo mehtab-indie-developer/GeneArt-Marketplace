@@ -283,7 +283,7 @@ async function main() {
   const indexPath = path.join(ROOT, 'index.html');
   let app = fs.readFileSync(appPath, 'utf8');
 
-  const existingCount = (app.match(/id:\s*['"]polyhaven-metal-(?!plate['"])/g) || []).length;
+  const existingCount = (app.match(/["']?id["']?\s*:\s*["']polyhaven-metal-(?!plate["'])/g) || []).length;
   const remaining = Math.max(0, TARGET_NEW_ASSETS - existingCount);
   if (remaining === 0) {
     console.log('The 20 additional Poly Haven metal assets are already in the catalogue. No duplicate entries added.');
