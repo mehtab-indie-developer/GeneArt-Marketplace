@@ -228,15 +228,23 @@ jobs:
             const newTextures = textures.filter(item => !app.includes('"id": "polyhaven-' + item.slug + '"') && !app.includes("id:'polyhaven-" + item.slug + "'") && !app.includes('id: "polyhaven-' + item.slug + '"'));
             if (newTextures.length) app = app.replace(textureAnchor, newTextures.map(textureEntry).join('\n') + '\n' + textureAnchor);
             for (const material of textures) {
-              const pattern = new RegExp('  \\{\\n    "id": "polyhaven-' + material.slug + '"[\\s\\S]*?\\n  \\},');
-              const matches = app.match(pattern);
-              if (!matches || matches.length !== 1) throw new Error('Expected one catalogue entry for ' + material.id + ', found ' + (matches ? matches.length : 0));
-              app = app.replace(pattern, textureEntry(material));
+              const idNeedle = '"id": "polyhaven-' + material.slug + '"';
+              const idPosition = app.indexOf(idNeedle);
+              if (idPosition < 0 || app.indexOf(idNeedle, idPosition + idNeedle.length) >= 0) {
+                throw new Error('Expected exactly one catalogue entry for ' + material.slug);
+              }
+              const objectStart = app.lastIndexOf('\\n  {', idPosition);
+              const objectEndMarker = '\\n  },';
+              const objectEnd = app.indexOf(objectEndMarker, idPosition);
+              if (objectStart < 0 || objectEnd < 0) {
+                throw new Error('Could not delimit top-level catalogue entry for ' + material.slug);
+              }
+              app = app.slice(0, objectStart + 1) + textureEntry(material) + app.slice(objectEnd + objectEndMarker.length);
             }
             fs.writeFileSync(appPath, app);
             const indexPath = path.join(root, 'index.html');
             let html = fs.readFileSync(indexPath, 'utf8');
-            html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-polyhaven-textures-20261214-01');
+            html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-polyhaven-textures-20261214-02');
             fs.writeFileSync(indexPath, html);
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
