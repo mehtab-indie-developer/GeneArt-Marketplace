@@ -6612,6 +6612,14 @@ const renderFeatureDetail = item => `
     </section>`;
 
   openModal(`<div class="features-popup-content feature-app-launcher">
+    <section class="features-ip-notice" aria-label="Beta testing and intellectual property notice">
+      <div class="features-ip-notice-top"><span class="features-ip-live-dot" aria-hidden="true"></span><span>OFFICIAL GENEART NOTICE</span><span class="features-ip-beta-tag">BETA / TEST RELEASE</span></div>
+      <h2>ALL FEATURE APPS ARE CURRENTLY IN BETA TESTING</h2>
+      <p class="features-ip-release">Final versions will be released soon. Features and availability may change during testing.</p>
+      <div class="features-ip-divider" aria-hidden="true"></div>
+      <p><strong>GeneArt is made by ZGene Network Studio.</strong> The original app designs, interface layouts, visual styles, branding, graphics and written materials presented for these apps are the work of ZGene Network Studio. All rights in those original materials are reserved by ZGene Network Studio.</p>
+      <p>Copying, reproducing, reusing, redistributing, or presenting these apps or their original designs and materials as your own without written permission is prohibited and may result in legal action, where permitted by applicable law.</p>
+    </section>
     <div class="features-popup-heading">
       <div>
         <div class="eyebrow">GENEART / APPLICATIONS</div>
