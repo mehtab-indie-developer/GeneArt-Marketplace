@@ -116,7 +116,7 @@ const STICKER_CATALOG={
   'BOOM!','POW!','ZAP!','BANG!','POP!','WOW!','WHOOSH','SPARK','BLAST','GLOW UP','LEVEL UP','FLASH','HYPE!','EPIC!','SMASH','CLAP!','SWOOSH','CLICK!','DING!','KABOOM!','HIT!','ZOOM!'
  ]
 };
-const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],markers:[],selectedMarkerId:null,selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,graphSegmentId:null,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
+const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],markers:[],selectedMarkerId:null,selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,graphSegmentId:null,graphEditorClipId:null,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
 let editorLoadingTimer=null;
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const tempCanvas=document.createElement('canvas'),tempCtx=tempCanvas.getContext('2d',{willReadFrequently:true});
@@ -894,14 +894,14 @@ function graphCoordinate(bezier){
 }
 function keyframeGraphMarkup(clip){
  const segment=selectedGraphSegment(clip);
- if(!segment)return '<section class="inspector-section keyframe-graph" data-keyframe-graph><div class="section-title"><strong>Graph Editor</strong><span>CURVE</span></div><p class="keyframe-help">Add at least two keyframes to shape the animation curve between them.</p></section>';
+ if(!segment)return '<section id="keyframeGraphPanel" class="inspector-section keyframe-graph" data-keyframe-graph hidden><div class="section-title"><strong>Graph Editor</strong><span>CURVE CONTROLS</span></div><p class="keyframe-help">Create at least two keyframes, then open this panel to shape the animation curve between them.</p></section>';
  const {frame,next,index}=segment,b=frame.bezier||{x1:.25,y1:.1,x2:.25,y2:1},points=graphCoordinate(b),current=frame.easing||'linear';
  const opt=(value,label)=>'<option value="'+value+'" '+(current===value?'selected':'')+'>'+label+'</option>';
- return '<section class="inspector-section keyframe-graph" data-keyframe-graph data-segment-index="'+index+'">'+
-  '<div class="section-title"><strong>Graph Editor</strong><span>BEZIER CURVE</span></div>'+
+ return '<section id="keyframeGraphPanel" class="inspector-section keyframe-graph" data-keyframe-graph data-segment-index="'+index+'" '+(state.graphEditorClipId===clip.id?'':'hidden')+'>'+
+  '<div class="section-title"><strong>Graph Editor</strong><span>ANIMATION SPEED CURVE</span></div>'+
   '<label class="field-label">Animation segment<select data-graph-segment>'+segment.frames.slice(0,-1).map((item,i)=>'<option value="'+item.id+'" '+(i===index?'selected':'')+'> '+fmt(item.time)+' → '+fmt(segment.frames[i+1].time)+'</option>').join('')+'</select></label>'+
   '<label class="field-label">Interpolation<select data-graph-easing>'+opt('linear','Linear')+opt('ease-in','Ease In')+opt('ease-out','Ease Out')+opt('ease-in-out','Ease In / Out')+opt('custom','Custom Bezier')+'</select></label>'+
-  '<p class="keyframe-help">Drag the two curve handles to shape speed between these keyframes.</p>'+
+  '<p class="keyframe-help">Drag the blue and green handles to control how the clip speeds up or slows down between these keyframes.</p>'+
   '<svg class="bezier-graph" data-bezier-graph viewBox="0 0 240 160" role="img" aria-label="Animation easing curve with two draggable Bezier handles">'+
    '<path class="bezier-grid" d="M20 20V140H220M20 80H220M120 20V140"/>'+
    '<path class="bezier-diagonal" d="M20 140L220 20"/>'+
@@ -1146,6 +1146,11 @@ function keyframePanelMarkup(clip,isText){
   '</div>'+
   '<div class="keyframe-actions keyframe-secondary"><button type="button" class="small-action danger" data-keyframe-action="remove" '+(current?'':'disabled')+'>Remove at playhead</button><small>Time '+fmt(local)+' / '+fmt(clip.duration)+'</small></div>'+
   '<div class="keyframe-list" aria-label="Clip keyframes">'+(chips||'<span class="keyframe-empty">No keyframes yet</span>')+'</div>'+
+  '<button type="button" class="graph-editor-launch" data-graph-editor-toggle aria-controls="keyframeGraphPanel" aria-expanded="'+(state.graphEditorClipId===clip.id?'true':'false')+'" '+(frames.length>=2?'':'disabled')+'>'+
+   '<span class="graph-editor-launch-icon" aria-hidden="true">⌁</span>'+
+   '<span class="graph-editor-launch-copy"><strong>'+(state.graphEditorClipId===clip.id?'Hide Graph Editor':'Open Graph Editor')+'</strong><small>'+(frames.length>=2?'Adjust animation speed and easing':'Add 2 keyframes to enable this tool')+'</small></span>'+
+   '<span class="graph-editor-launch-state">'+(state.graphEditorClipId===clip.id?'HIDE':'OPEN')+'</span>'+
+  '</button>'+
   '</section>';
 }
 function currentKeyframeValues(clip,type=keyframeType(clip)){
@@ -1349,6 +1354,13 @@ function renderInspector(){
   });
  });
  const graph=host.querySelector('[data-keyframe-graph]'),segment=selectedGraphSegment(clip);
+ host.querySelector('[data-graph-editor-toggle]')?.addEventListener('click',()=>{
+  if(clipKeyframes(clip).length<2)return;
+  const shouldOpen=state.graphEditorClipId!==clip.id;
+  state.graphEditorClipId=shouldOpen?clip.id:null;
+  renderInspector();
+  if(shouldOpen)requestAnimationFrame(()=>host.querySelector('[data-keyframe-graph]')?.scrollIntoView({behavior:'smooth',block:'nearest'}));
+ });
  const updateSegmentEasing=value=>{
   const selected=clip.keyframes?.find(frame=>frame.id===state.graphSegmentId)||segment?.frame;
   if(!selected)return;
