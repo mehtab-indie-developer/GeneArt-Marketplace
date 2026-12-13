@@ -7184,7 +7184,7 @@ function initEvents() {
     const launchArtora = event.target.closest?.('[data-launch-artora]');
     if (launchArtora) {
       event.preventDefault();
-      // Show the full-screen Artora opening screen first; it then launches the editor.
+      // Show the full-screen Artora Beta Version opening screen first; it then launches the editor.
       window.location.assign(new URL('/artora/', window.location.origin).href);
       return;
     }
