@@ -634,6 +634,7 @@ function importImage(file){
    const scale=Math.min(doc.width*.86/img.naturalWidth,doc.height*.86/img.naturalHeight,1);
    const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
    addLayer(makeLayer('image',{name:file.name||'Imported image',src:reader.result,x:Math.round((doc.width-w)/2),y:Math.round((doc.height-h)/2),w:w,h:h}));
+   setInspector('properties');
    say('Image imported as a new layer.');setTool('select');
   };
   img.src=reader.result;
@@ -3295,7 +3296,7 @@ function openImageAsNewPage(file) {
       $$('.mode-button').forEach(button=>button.classList.toggle('active',button.dataset.mode==='image'));
       undoStack=[];redoStack=[];historyLabels=[];redoLabels=[];cropRect=null;zoom=1;
       activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
-      drawAll();renderPageTabs();setInspector('layers');setTool('select');hideStartScreen();scheduleSave();
+      drawAll();renderPageTabs();setInspector('properties');setTool('select');hideStartScreen();scheduleSave();
       say('Image opened as a new '+width+' × '+height+' pixel page.');
     };
     image.src=reader.result;
