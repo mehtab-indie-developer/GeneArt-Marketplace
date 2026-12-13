@@ -1,11 +1,35 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('vtuberCanvas'),ctx=canvas.getContext('2d'),cameraVideo=$('cameraVideo'),screenVideo=$('screenVideo');
-const state={panel:'avatar',template:'gaming',expression:'neutral',pose:'default',background:'midnight',screenLayout:'full',avatar:null,avatarUrl:'',camera:null,screen:null,mic:null,recorder:null,chunks:[],recording:false,idle:true,nameplate:true,preview:false,scale:100,started:0};
+const state={workspace:'anime-maker',panel:'avatar',template:'gaming',expression:'neutral',pose:'default',background:'midnight',screenLayout:'full',avatar:null,avatarUrl:'',camera:null,screen:null,mic:null,recorder:null,chunks:[],recording:false,idle:true,nameplate:true,preview:false,scale:100,started:0};
 const palettes={midnight:['#121b32','#2c244c','#a58aff'],violet:['#38244e','#171c3c','#c29aff'],ocean:['#123e50','#162b48','#6fe0d1'],rose:['#512d49','#201d3b','#ff9cc5']};
 let toastTimer=0,animationFrame=0;
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
 function setStatus(message){$('stageStatus').textContent=message}
-function setPanel(panel){state.panel=panel;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.panel===panel));document.querySelectorAll('.inspector-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+panel));const titles={avatar:'Avatar setup',expressions:'Expressions & poses',scenes:'Scene & layout',capture:'Screen & camera',recording:'Record & export'};$('inspectorTitle').textContent=titles[panel]||'Customize';}
+function setPanel(panel){
+ state.panel=panel;
+ document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.panel===panel));
+ document.querySelectorAll('.inspector-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+panel));
+ const titles={avatar:'Avatar maker',expressions:'Expressions & poses',scenes:'Scene & layout',capture:'Live inputs',recording:'Record & export'};
+ $('inspectorTitle').textContent=titles[panel]||'Customize';
+}
+function switchWorkspace(workspace,panel){
+ const config={
+  'anime-maker':{label:'ANIME MAKER',nav:'CHARACTER TOOLS',title:'Create your anime avatar',description:'Build your character preview, import an avatar image, and try expressions and poses.',panel:'avatar',stage:'Character preview'},
+  'dashboard-creator':{label:'DASHBOARD CREATOR',nav:'DESIGN TOOLS',title:'Design your creator dashboard',description:'Choose a ready-made layout, arrange your scene, and style your on-screen creator identity.',panel:'scenes',stage:'Dashboard preview'},
+  'live':{label:'LIVE',nav:'LIVE CONTROLS',title:'Set up your live session',description:'Connect your camera, screen and microphone, preview the scene, and record your session.',panel:'capture',stage:'Live preview'}
+ };
+ const selected=config[workspace]||config['anime-maker'];
+ state.workspace=workspace in config?workspace:'anime-maker';
+ document.querySelectorAll('.workspace-tab').forEach(b=>{const active=b.dataset.workspace===state.workspace;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+ document.querySelectorAll('.nav-item').forEach(b=>{b.hidden=b.dataset.workspace!==state.workspace});
+ $('workspaceLabel').textContent=selected.label;
+ $('navLabel').textContent=selected.nav;
+ $('workspaceTitle').textContent=selected.title;
+ $('workspaceDescription').textContent=selected.description;
+ $('stageViewTitle').textContent=selected.stage;
+ $('templateSection').hidden=state.workspace!=='dashboard-creator';
+ setPanel(panel||selected.panel);
+}
 function setToggle(id,value){$(id).setAttribute('aria-pressed',String(value))}
 function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function drawCover(video,x,y,w,h){const sw=video.videoWidth||0,sh=video.videoHeight||0;if(!sw||!sh)return;const s=Math.max(w/sw,h/sh),dw=sw*s,dh=sh*s;ctx.drawImage(video,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
@@ -92,7 +116,8 @@ function stopMic(){state.mic?.getTracks().forEach(t=>t.stop());state.mic=null;$(
 function startRecording(){if(state.recording){state.recorder?.stop();return}if(!canvas.captureStream||!window.MediaRecorder){toast('WebM recording is not supported by this browser.');return}const stream=canvas.captureStream(30),mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));try{state.recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});state.chunks=[];state.recorder.ondataavailable=e=>{if(e.data.size)state.chunks.push(e.data)};state.recorder.onstop=()=>{const blob=new Blob(state.chunks,{type:'video/webm'});downloadBlob(blob,'GeneArt-VTube-Recording.webm');stream.getTracks().forEach(t=>t.stop());state.recording=false;$('recordButton').innerHTML='<span>●</span> Start recording';$('recordButton').classList.remove('recording');$('recordingStatus').innerHTML='<i></i> Recording exported locally';toast('WebM recording downloaded.');};state.recorder.start();state.recording=true;$('recordButton').innerHTML='<span>■</span> Stop & download';$('recordButton').classList.add('recording');$('recordingStatus').innerHTML='<i style="background:#ff6d88"></i> Recording in progress';setStatus('Recording the live scene preview.');}catch(e){toast('Could not start recording: '+e.message)}}
 function saveSetup(){const data={template:state.template,expression:state.expression,pose:state.pose,background:state.background,screenLayout:state.screenLayout,name:$('creatorName').value,format:$('sceneFormat').value,scale:state.scale,idle:state.idle,nameplate:state.nameplate};try{localStorage.setItem('geneart-vtuber-demo-setup',JSON.stringify(data));toast('Setup saved in this browser.')}catch(e){toast('Could not save setup in this browser.');}}
 function loadSetup(){try{const d=JSON.parse(localStorage.getItem('geneart-vtuber-demo-setup')||'null');if(!d)return;state.expression=d.expression||'neutral';state.pose=d.pose||'default';state.background=d.background||'midnight';state.screenLayout=d.screenLayout||'full';state.scale=d.scale||100;state.idle=d.idle!==false;state.nameplate=d.nameplate!==false;$('creatorName').value=d.name||'NEON NARA';$('avatarScale').value=state.scale;$('avatarScaleValue').textContent=state.scale+'%';$('sceneFormat').value=d.format||'landscape';resizeCanvas($('sceneFormat').value);selectTemplate(d.template||'gaming');setToggle('idleMotionToggle',state.idle);setToggle('nameplateToggle',state.nameplate);document.querySelectorAll('[data-expression]').forEach(b=>b.classList.toggle('active',b.dataset.expression===state.expression));document.querySelectorAll('[data-pose]').forEach(b=>b.classList.toggle('active',b.dataset.pose===state.pose));document.querySelectorAll('[data-bg]').forEach(b=>b.classList.toggle('active',b.dataset.bg===state.background));}catch(e){}}
-document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>setPanel(b.dataset.panel)));
+document.querySelectorAll('.workspace-tab').forEach(b=>b.addEventListener('click',()=>switchWorkspace(b.dataset.workspace)));
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>switchWorkspace(b.dataset.workspace,b.dataset.panel)));
 document.querySelectorAll('.template-card').forEach(b=>b.addEventListener('click',()=>selectTemplate(b.dataset.template)));
 $('avatarInput').addEventListener('change',e=>loadAvatar(e.target.files?.[0]));
 $('creatorName').addEventListener('input',()=>{setStatus('Creator display name updated.')});
@@ -117,5 +142,5 @@ $('fitStageButton').addEventListener('click',()=>{$('stageWrap').scrollIntoView(
 $('privacyInfoButton').addEventListener('click',()=>toast('Media is processed locally by your browser. No GeneArt upload is made by this demo.'));
 $('inspectorMoreButton').addEventListener('click',()=>toast('More advanced settings will be added after UI approval.'));
 window.addEventListener('beforeunload',()=>{stopCamera();stopScreen();stopMic();if(state.avatarUrl)URL.revokeObjectURL(state.avatarUrl);if(state.recorder?.state==='recording')state.recorder.stop()});
-loadSetup();render();
+loadSetup();switchWorkspace('anime-maker','avatar');render();
 })();
