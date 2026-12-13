@@ -19,6 +19,15 @@ VibeEdit is a free, local-first browser editing workspace.
 - Once keyframes exist, changing an animated transform property at a new playhead position creates a keyframe there. Canvas dragging also edits the keyframed position.
 - Keyframe data is part of the clip and is preserved in local project saves and undo/redo history.
 
+
+## Phase 2 — Graph Editor and custom easing
+
+- Added a visual Bezier Graph Editor for each keyframe segment on image, video and text clips.
+- Segment interpolation can be Linear, Ease In, Ease Out, Ease In / Out or Custom Bezier.
+- Drag the two on-graph control handles, or use the P1/P2 X/Y sliders for precise curve editing.
+- Smooth, Snappy and Linear curve presets are included. Easing is stored on the starting keyframe of each segment and is preserved with clip keyframes in project saves and undo/redo.
+- The selected segment's curve is used for interpolation in playback and export.
+
 ## Workspace and controls
 
 - A balanced medium-dark slate theme with bright sky-blue accents, high-contrast text and a separate light theme.
