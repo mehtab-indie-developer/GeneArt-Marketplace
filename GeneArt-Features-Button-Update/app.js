@@ -27,7 +27,7 @@ const FEATURE_ITEMS = [
   { id: 'converthub', name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
   { id: 'vtuber-kit', name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
   { id: 'vibeedit', name: 'VibeEdit', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
-  { id: 'gtv', name: 'GTV', detail: 'Video Sharing & Discovery', image: 'assets/features/cards/gtv.webp', number: '05' },
+  { id: 'gtv', name: 'GTV Beta Version', detail: 'Video Sharing & Discovery · Free on Web', image: 'assets/features/cards/gtv.webp', number: '05' },
   { id: '3d-clone-studio', name: '3D Clone Studio', detail: '3D Model Cloning & Texture Studio', image: 'assets/features/cards/3d-clone-studio.svg', number: '06' }
 ];
 
@@ -6475,17 +6475,17 @@ const renderFeatureDetail = item => `
           <h3>${escapeHTML(item.name)}</h3>
           <p>${escapeHTML(item.detail)}</p>
         </div>
-        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'OPEN IN EDITOR' : item.id === 'vtuber-kit' ? 'INTERACTIVE DEMO READY' : item.id === 'vibeedit' ? 'BROWSER EDITOR READY' : item.id === '3d-clone-studio' ? 'BROWSER STUDIO READY' : item.id === 'gtv' ? 'HOME PAGE PREVIEW READY' : 'NOT CONNECTED YET'}</span>
+        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'OPEN IN EDITOR' : item.id === 'vtuber-kit' ? 'INTERACTIVE DEMO READY' : item.id === 'vibeedit' ? 'BROWSER EDITOR READY' : item.id === '3d-clone-studio' ? 'BROWSER STUDIO READY' : item.id === 'gtv' ? 'BETA VERSION · FREE ON WEB' : 'NOT CONNECTED YET'}</span>
       </header>
 
       <section class="feature-app-preview-section" aria-label="Application workflow previews">
         <div class="feature-app-section-heading">
           <div>
             <span>01 / TOOL PREVIEWS</span>
-            <h4>${item.id === 'artora' ? 'Real screenshots from Artora' : item.id === 'vtuber-kit' ? 'VTube Kit interactive studio demo' : item.id === 'vibeedit' ? 'VibeEdit video editing studio' : item.id === '3d-clone-studio' ? 'A complete reference-to-variant workflow' : item.id === 'gtv' ? 'GTV home page layout' : 'Application screenshots'}</h4>
-            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'These images were captured directly from the running Artora editor. They show the actual image, UI design, YouTube, template and creator-tool workspaces.' : item.id === 'vtuber-kit' ? 'Explore the new VTube Kit interface demo: avatar controls, expressions and poses, scene presets, browser input setup and recording workflow. The workspace uses a sample 2D avatar for this approval stage.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : item.id === '3d-clone-studio' ? 'Import GLB, GLTF, OBJ, FBX, STL, PLY, 3DS or DAE files (including linked .bin and image files), scan the reference, copy exact geometry or make a variation, inspect vertices and topology, adjust materials and proportions, then export GLB, OBJ or STL.' : item.id === 'gtv' ? 'A YouTube-inspired video home layout with GTV gold accents. No sample videos, thumbnails or placeholder content are shown at this stage.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
+            <h4>${item.id === 'artora' ? 'Real screenshots from Artora' : item.id === 'vtuber-kit' ? 'VTube Kit interactive studio demo' : item.id === 'vibeedit' ? 'VibeEdit video editing studio' : item.id === '3d-clone-studio' ? 'A complete reference-to-variant workflow' : item.id === 'gtv' ? 'GTV Beta Version home page layout' : 'Application screenshots'}</h4>
+            <p>${item.id === 'converthub' ? 'A real rendered preview of the current ConvertHub workspace.' : item.id === 'artora' ? 'These images were captured directly from the running Artora editor. They show the actual image, UI design, YouTube, template and creator-tool workspaces.' : item.id === 'vtuber-kit' ? 'Explore the new VTube Kit interface demo: avatar controls, expressions and poses, scene presets, browser input setup and recording workflow. The workspace uses a sample 2D avatar for this approval stage.' : item.id === 'vibeedit' ? 'An offline-ready, mobile-responsive multi-track editing foundation with local media import, free project templates, crop/fit controls, chroma key, titles, audio controls, clip timing and browser video export. Long source timelines are supported; long exports depend on device and browser capabilities.' : item.id === '3d-clone-studio' ? 'Import GLB, GLTF, OBJ, FBX, STL, PLY, 3DS or DAE files (including linked .bin and image files), scan the reference, copy exact geometry or make a variation, inspect vertices and topology, adjust materials and proportions, then export GLB, OBJ or STL.' : item.id === 'gtv' ? 'GTV Beta Version is a free web beta for video sharing and discovery, with creator subscriptions, Shorts and video playback.' : 'These spaces are reserved for real screenshots from the tools we build.'}</p>
           </div>
-          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? '10 REAL WORKSPACE CAPTURES' : item.id === 'vtuber-kit' ? 'INTERACTIVE WORKSPACE / DEMO' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : item.id === '3d-clone-studio' ? 'IMPORT / SCAN / TOPOLOGY / MATERIALS / EXPORT' : item.id === 'gtv' ? 'HOME / SIDEBAR / SEARCH / SUBMIT BUTTON' : 'PREVIEW IMAGES COMING SOON'}</small>
+          <small>${item.id === 'converthub' ? '10 STUDIOS / LIVE PREVIEW' : item.id === 'artora' ? '10 REAL WORKSPACE CAPTURES' : item.id === 'vtuber-kit' ? 'INTERACTIVE WORKSPACE / DEMO' : item.id === 'vibeedit' ? 'VIDEO EDITOR / STARTER PRESETS' : item.id === '3d-clone-studio' ? 'IMPORT / SCAN / TOPOLOGY / MATERIALS / EXPORT' : item.id === 'gtv' ? 'BETA VERSION · FREE ON WEB · HOME / SHORTS / CREATOR LIBRARY' : 'PREVIEW IMAGES COMING SOON'}</small>
         </div>
         ${item.id === 'converthub' ? `
         <div class="feature-app-preview-grid feature-app-preview-grid-live">
@@ -6670,7 +6670,7 @@ const renderFeatureDetail = item => `
             : selected.id === '3d-clone-studio'
               ? '3D CLONE STUDIO / BROWSER WORKSPACE READY'
               : selected.id === 'gtv'
-                ? 'GTV / GOLD & WHITE HOME PAGE PREVIEW'
+                ? 'GTV BETA VERSION · FREE ON WEB / GOLD & WHITE HOME PAGE PREVIEW'
                 : 'FEATURE PREVIEW';
     } catch (error) {
       const host = detailHost || $('#modalContent');
@@ -7034,7 +7034,7 @@ function initHeroShowcase() {
     'converthub': { headline: 'Move between', emphasis: 'file formats.', detail: 'File Conversion' },
     'vtuber-kit': { headline: 'Create. Stream.', emphasis: 'Share.', detail: 'Create · Stream · Share' },
     'vibeedit': { headline: 'Shape your', emphasis: 'video story.', detail: 'Video Editing' },
-    'gtv': { headline: 'Discover videos', emphasis: 'from creators.', detail: 'Video Sharing & Discovery' },
+    'gtv': { headline: 'Discover videos', emphasis: 'from creators.', detail: 'Video Sharing & Discovery · Beta Version · Free on Web' },
     '3d-clone-studio': { headline: 'Explore 3D', emphasis: 'model workflows.', detail: '3D Model Cloning & Texture Studio' }
   };
 
