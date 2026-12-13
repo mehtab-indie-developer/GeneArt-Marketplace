@@ -1,0 +1,85 @@
+name: Import 20 Poly Haven Metal Textures
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-polyhaven-metal-assets.yml"
+      - ".github/scripts/import-polyhaven-metal-assets.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-polyhaven-metal-import
+  cancel-in-progress: false
+
+jobs:
+  import-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install WebP image processor
+        run: npm install --prefix "$RUNNER_TEMP/geneart-metal-tools" sharp@0.34.5
+
+      - name: Import 20 CC0 Poly Haven metal materials
+        run: node .github/scripts/import-polyhaven-metal-assets.js
+
+      - name: Validate catalogue, previews and download packages
+        shell: bash
+        run: |
+          node --check GeneArt-Features-Button-Update/app.js
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const root = 'GeneArt-Features-Button-Update/assets/materials';
+          const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js', 'utf8');
+          const ids = [...app.matchAll(/id:\s*["']polyhaven-metal-(?!plate["'])[^"']+["']/g)];
+          if (ids.length < 20) throw new Error('Expected 20 new metal catalogue entries, found ' + ids.length);
+          const dirs = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-metal-') && name !== 'polyhaven-metal-plate');
+          if (dirs.length < 20) throw new Error('Expected 20 metal folders, found ' + dirs.length);
+          let checked = 0;
+          for (const dir of dirs) {
+            const folder = path.join(root, dir);
+            const preview = path.join(folder, 'preview.webp');
+            const oneK = fs.readdirSync(folder).find(name => name.endsWith('_1k.zip'));
+            const twoK = fs.readdirSync(folder).find(name => name.endsWith('_2k.zip'));
+            if (!fs.existsSync(preview) || !oneK || !twoK) throw new Error('Missing preview or resolution ZIP in ' + dir);
+            for (const file of [oneK, twoK]) {
+              const size = fs.statSync(path.join(folder, file)).size;
+              if (size > 24 * 1024 * 1024) throw new Error('Cloudflare static asset exceeds 24 MiB: ' + file);
+            }
+            checked++;
+          }
+          console.log('Validated ' + checked + ' Poly Haven metal material folders.');
+          NODE
+
+      - name: Commit imported materials and catalogue entries
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/materials/polyhaven-metal-*
+          git commit -m "Add 20 CC0 Poly Haven metal PBR materials" || echo "No content changes"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+
+      - name: Deploy GeneArt to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.173.1"
+          command: deploy --config wrangler.jsonc
