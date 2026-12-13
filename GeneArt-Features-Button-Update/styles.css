@@ -9559,3 +9559,18 @@ body.ga-preview-open{overflow:hidden}
     width:100vw!important;
   }
 }
+
+
+/* Final safeguard: a closed modal must never remain visible or intercept homepage scroll. */
+.modal-backdrop[hidden] {
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+html {
+  overflow-x:clip;
+  overflow-y:auto;
+}
+body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
+  overflow:visible!important;
+}
