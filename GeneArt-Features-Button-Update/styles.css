@@ -9574,3 +9574,17 @@ html {
 body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
   overflow:visible!important;
 }
+
+/* Animation pack metadata: clean responsive specification strip and AI disclosure. */
+.ga-animation-creator-ident{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.ga-animation-creator-ident small{display:inline-flex;align-items:center;min-height:18px;padding:0 7px;border:1px solid #d9eadf;border-radius:99px;background:#f4faf5;color:#64816d;font-size:8px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.ga-animation-spec-strip{display:grid;gap:9px;margin:17px 0 18px;padding:13px 15px;border:1px solid #dceae0;border-radius:14px;background:linear-gradient(120deg,#fbfefb,#f3faf5)}
+.ga-animation-spec-facts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ga-animation-spec-facts span{display:inline-flex;align-items:center;min-height:26px;padding:0 9px;border:1px solid #d9e9dd;border-radius:7px;background:#fff;color:#52765d;font-size:9px;font-weight:900;letter-spacing:.08em}
+.ga-animation-spec-clips{color:#294d35;font-size:10px;font-weight:850;letter-spacing:.04em}
+.ga-animation-spec-speed{color:#7b8e80;font-size:9px;font-weight:750;letter-spacing:.04em}
+.ga-animation-spec-speed i{padding:0 5px;color:#a9b9ad;font-style:normal}
+.ga-animation-thumbnails button span{font-size:8px;letter-spacing:.08em}
+.ga-animation-platform-symbol.is-godot svg{width:27px;height:27px}
+.ga-animation-platform-symbol.is-phaser svg,.ga-animation-platform-symbol.is-pixi svg,.ga-animation-platform-symbol.is-texturepacker svg{width:25px;height:25px}
+@media(max-width:540px){.ga-animation-spec-strip{padding:11px}.ga-animation-spec-facts{gap:6px}.ga-animation-spec-facts span{font-size:8px;padding:0 7px}}
