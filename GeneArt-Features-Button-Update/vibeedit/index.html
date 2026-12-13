@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172433">
-<meta name="description" content="VibeEdit by GeneArt — a free, local-first video editing studio.">
+<meta name="description" content="VibeEdit Beta Version by GeneArt — a free, local-first video editing studio.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="VibeEdit">
-<title>VibeEdit Studio</title>
+<meta name="apple-mobile-web-app-title" content="VibeEdit Beta Version">
+<title>VibeEdit Beta Version Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/webp" href="../assets/features/cards/vibeedit.webp">
 <link rel="apple-touch-icon" href="../assets/features/cards/vibeedit.webp">
@@ -36,7 +36,7 @@ html[data-theme="dark"] :focus-visible{outline-color:#69c7ff!important}
 <body>
 <div class="app-shell" id="editorApp" hidden>
 <header class="topbar">
- <a class="brand" href="../index.html" aria-label="Back to GeneArt"><span class="brand-wordmark">VibeEdit</span><span class="brand-byline">BY GENEART</span></a>
+ <a class="brand" href="../index.html" aria-label="Back to GeneArt"><span class="brand-wordmark">VibeEdit</span><span class="brand-byline">BETA VERSION · BY GENEART</span></a>
  <div class="project-title-wrap"><span class="live-dot"></span><input id="projectName" class="project-name" value="Untitled project" maxlength="60" aria-label="Project name"><span class="offline-indicator" id="offlineStatus">OFFLINE READY</span></div>
  <div class="top-actions">
   <button class="button button-subtle" id="openTemplateBrowserButton" type="button"><span class="button-icon">▦</span> Templates</button>
@@ -46,7 +46,7 @@ html[data-theme="dark"] :focus-visible{outline-color:#69c7ff!important}
   <button class="button button-subtle" id="newProjectButton" type="button">New</button>
   <button class="button button-subtle" id="saveProjectButton" type="button">Save</button>
   <button class="button button-subtle" id="openProjectButton" type="button">Projects</button>
-  <select class="button button-subtle theme-button theme-select" id="themeToggleButton" aria-label="Choose VibeEdit colour theme" title="Colour theme"><option value="dark">Dark</option><option value="light">Light</option><option value="sky-blue">Sky Blue</option><option value="green-light">Green Light</option></select>
+  <select class="button button-subtle theme-button theme-select" id="themeToggleButton" aria-label="Choose VibeEdit Beta Version colour theme" title="Colour theme"><option value="dark">Dark</option><option value="light">Light</option><option value="sky-blue">Sky Blue</option><option value="green-light">Green Light</option></select>
   <button class="button button-primary" id="exportButton" type="button" disabled>Export video ↗</button>
  </div>
 </header>
@@ -231,12 +231,12 @@ html[data-theme="dark"] :focus-visible{outline-color:#69c7ff!important}
   <div class="inspector-tip"><span>i</span><p>Tip: Select an image or title, then drag it directly in the preview to place it like a slide editor.</p></div>
  </aside>
 </main>
-<footer class="statusbar"><span>VIBEEDIT · GENEART</span><span id="statusMessage">READY · LOCAL EDITING WORKSPACE</span><span id="storageStatus">OFFLINE READY AFTER FIRST LOAD</span></footer>
+<footer class="statusbar"><span>VIBEEDIT BETA VERSION · GENEART</span><span id="statusMessage">READY · LOCAL EDITING WORKSPACE</span><span id="storageStatus">OFFLINE READY AFTER FIRST LOAD</span></footer>
 </div>
 
 <section class="template-modal" id="templateModal" hidden>
  <div class="template-dialog">
-  <div class="dialog-heading"><div><span class="eyebrow">VIBEEDIT · TEMPLATE LIBRARY</span><h2>Start with a style</h2><p>Free layouts for the platforms and videos you create.</p></div><button class="close-button" id="closeTemplateBrowserButton" type="button" aria-label="Close templates">×</button></div>
+  <div class="dialog-heading"><div><span class="eyebrow">VIBEEDIT BETA VERSION · TEMPLATE LIBRARY</span><h2>Start with a style</h2><p>Free layouts for the platforms and videos you create.</p></div><button class="close-button" id="closeTemplateBrowserButton" type="button" aria-label="Close templates">×</button></div>
   <div class="template-cards">
    <button type="button" class="big-template cinematic-art" data-template="cinematic"><b>01</b><strong>CINEMATIC TRAILER</strong><small>YouTube · 16:9 · dramatic titles</small></button>
    <button type="button" class="big-template social-art" data-template="social"><b>02</b><strong>SOCIAL REEL</strong><small>Reels / Shorts · 9:16</small></button>
@@ -255,16 +255,16 @@ html[data-theme="dark"] :focus-visible{outline-color:#69c7ff!important}
     <label class="field-label">Accent colour<input id="templateAccent" type="color" value="#8f68ec"></label>
     <label class="field-label">Transition<select id="templateTransition"><option value="crossfade">Cross dissolve</option><option value="wipe">Wipe</option><option value="zoom">Zoom</option><option value="slide-left">Slide left</option></select></label>
    </div>
-   <div class="template-preview-stage" id="templatePreviewStage"><span>VIBEEDIT TEMPLATE PREVIEW</span><strong id="templatePreviewTitle">YOUR STORY</strong></div>
+   <div class="template-preview-stage" id="templatePreviewStage"><span>VIBEEDIT BETA VERSION TEMPLATE PREVIEW</span><strong id="templatePreviewTitle">YOUR STORY</strong></div>
    <div class="template-setup-actions"><button type="button" class="button" id="templatePreviewButton">Preview style</button><button type="button" class="button button-primary" id="applyTemplateButton">Create editable sequence ↗</button></div>
   </section>
  </div>
 </section>
 
-<section class="editor-loading-screen" id="editorLoadingScreen" hidden aria-label="VibeEdit loading screen">
+<section class="editor-loading-screen" id="editorLoadingScreen" hidden aria-label="VibeEdit Beta Version loading screen">
  <img class="editor-loading-art" src="./vibeedit-loader-art.svg" alt="" aria-hidden="true">
  <div class="editor-loading-top">
-  <img src="../assets/features/cards/vibeedit.webp" alt="VibeEdit application logo">
+  <img src="../assets/features/cards/vibeedit.webp" alt="VibeEdit Beta Version application logo">
   <span>Powered by ZGene Network Studio</span>
  </div>
  <div class="editor-loading-center">
@@ -279,7 +279,7 @@ html[data-theme="dark"] :focus-visible{outline-color:#69c7ff!important}
 </section>
 
 <div class="export-overlay" id="exportOverlay" hidden>
- <div class="export-dialog"><span class="eyebrow">VIBEEDIT · RENDER ENGINE</span><h2>Rendering your project</h2><p id="exportMessage">Preparing project render…</p><div class="progress-track"><i id="exportProgress"></i></div><strong id="exportPercent">0%</strong><button class="button button-subtle" id="cancelExport" type="button">Cancel export</button></div>
+ <div class="export-dialog"><span class="eyebrow">VIBEEDIT BETA VERSION · RENDER ENGINE</span><h2>Rendering your project</h2><p id="exportMessage">Preparing project render…</p><div class="progress-track"><i id="exportProgress"></i></div><strong id="exportPercent">0%</strong><button class="button button-subtle" id="cancelExport" type="button">Cancel export</button></div>
 </div>
 <div class="project-modal" id="projectModal" hidden><div class="project-dialog"><div class="dialog-heading"><div><span class="eyebrow">LOCAL PROJECTS</span><h2>Continue editing</h2></div><button id="closeProjects" type="button" class="close-button">×</button></div><div id="projectList"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
