@@ -6475,7 +6475,7 @@ const renderFeatureDetail = item => `
           <h3>${escapeHTML(item.name)}</h3>
           <p>${escapeHTML(item.detail)}</p>
         </div>
-        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'WORKSPACE AVAILABLE' : item.id === 'artora' ? 'OPEN IN EDITOR' : item.id === 'vtuber-kit' ? 'INTERACTIVE DEMO READY' : item.id === 'vibeedit' ? 'BETA VERSION · BROWSER EDITOR READY' : item.id === '3d-clone-studio' ? 'BROWSER STUDIO READY' : item.id === 'gtv' ? 'BETA VERSION · FREE ON WEB' : 'NOT CONNECTED YET'}</span>
+        <span class="feature-app-status"><i></i> ${item.id === 'converthub' ? 'BETA VERSION' : item.id === 'artora' ? 'OPEN IN EDITOR' : item.id === 'vtuber-kit' ? 'BETA VERSION' : item.id === 'vibeedit' ? 'BETA VERSION · BROWSER EDITOR READY' : item.id === '3d-clone-studio' ? 'BROWSER STUDIO READY' : item.id === 'gtv' ? 'BETA VERSION · FREE ON WEB' : 'NOT CONNECTED YET'}</span>
       </header>
 
       <section class="feature-app-preview-section" aria-label="Application workflow previews">
@@ -6666,8 +6666,10 @@ const renderFeatureDetail = item => `
         : selected.id === 'vibeedit'
           ? 'VIBEEDIT BETA VERSION / BROWSER EDITOR + SOURCE ZIP READY'
           : selected.id === 'converthub'
-            ? 'CONVERTHUB / LIVE WORKSPACE PREVIEW'
-            : selected.id === '3d-clone-studio'
+            ? 'CONVERTHUB / BETA VERSION'
+            : selected.id === 'vtuber-kit'
+              ? 'VTUBE KIT / BETA VERSION'
+              : selected.id === '3d-clone-studio'
               ? '3D CLONE STUDIO / BROWSER WORKSPACE READY'
               : selected.id === 'gtv'
                 ? 'GTV BETA VERSION · FREE ON WEB / GOLD & WHITE HOME PAGE PREVIEW'
