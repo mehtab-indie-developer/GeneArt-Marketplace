@@ -297,3 +297,25 @@ html[data-theme="sky-blue"] .brand-wordmark,html[data-theme="sky-blue"] .project
 .keyframe-graph[hidden]{display:none!important}
 @media(max-width:700px){.graph-editor-launch{min-height:60px;padding:9px;gap:8px}.graph-editor-launch-icon{width:34px;height:34px;font-size:24px}.graph-editor-launch-copy strong{font-size:11px}.graph-editor-launch-copy small{font-size:9px}.graph-editor-launch-state{font-size:8px;padding:4px 6px}}
 
+
+
+/* Phase 2 — direct-manipulation Motion Paths */
+.motion-path-launch{width:100%;min-height:64px;display:flex;align-items:center;gap:11px;margin-top:8px;padding:10px 12px;border:1px solid var(--accent);border-radius:9px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 17%,var(--surface-raised)),var(--surface-raised));color:var(--text);text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.motion-path-launch:hover{border-color:var(--accent);background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 28%,var(--surface-raised)),var(--surface-hover));transform:translateY(-1px)}
+.motion-path-launch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.motion-path-launch:disabled{opacity:.72;cursor:not-allowed;transform:none;filter:saturate(.55)}
+.motion-path-launch-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--accent);color:var(--accent-contrast);font-size:27px;font-weight:800;line-height:1}
+.motion-path-launch-copy{display:grid;gap:4px;min-width:0;flex:1}
+.motion-path-launch-copy strong{font-size:12px;font-weight:850}
+.motion-path-launch-copy small{font-size:10px;line-height:1.35;color:var(--muted)}
+.motion-path-launch-state{flex:none;padding:5px 8px;border:1px solid var(--accent);border-radius:5px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.08em}
+.motion-path-launch:disabled .motion-path-launch-state{border-color:var(--line-strong);color:var(--muted)}
+.motion-path-overlay{position:absolute;z-index:4;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;touch-action:none}
+.motion-path-overlay[hidden]{display:none!important}
+.motion-path-line{fill:none;stroke:#63d7ff;stroke-width:.48;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.45 1;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #21aeea99)}
+.motion-path-point{fill:#f7fcff;stroke:#139ed4;stroke-width:.42;vector-effect:non-scaling-stroke;cursor:grab;pointer-events:all;touch-action:none}
+.motion-path-point:hover,.motion-path-point:focus{fill:#7be5ff;stroke:#fff;stroke-width:.6;outline:none}
+.motion-path-point:active{cursor:grabbing}
+.motion-path-number{font:800 2px/1 Arial,sans-serif;fill:#082638;text-anchor:middle;dominant-baseline:central;pointer-events:none;user-select:none}
+.motion-path-current{fill:#f6ce69;stroke:#fff;stroke-width:.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #ffcf65)}
+@media(max-width:700px){.motion-path-launch{min-height:60px;padding:9px;gap:8px}.motion-path-launch-icon{width:34px;height:34px;font-size:24px}.motion-path-launch-copy strong{font-size:11px}.motion-path-launch-copy small{font-size:9px}.motion-path-launch-state{font-size:8px;padding:4px 6px}}
