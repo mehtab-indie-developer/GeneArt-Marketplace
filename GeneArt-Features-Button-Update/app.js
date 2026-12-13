@@ -4045,7 +4045,7 @@ function assetCard(asset) {
   return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + (isUiAsset ? ' asset-card-ui' : '') + '">' +
     '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
       '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + (isUiAsset ? ' asset-preview-ui' : '') + '">' +
-        previewContent + (isUiAsset ? '<span class="ga-ui-card-stamp">FREE UI PACK</span><span class="ga-ui-card-formats">SVG · PNG · JPG</span>' : '') + textureBadgeMarkup(asset) +
+        previewContent + (isUiAsset ? '<span class="ga-ui-card-stamp">' + (asset.uiPackKind === 'cutout' ? 'CUT-OUT UI SET' : 'FREE UI PACK') + '</span><span class="ga-ui-card-formats">' + (asset.uiPackKind === 'cutout' ? 'SEPARATE PNG · JPG · SVG' : 'SVG · PNG · JPG') + '</span>' : '') + textureBadgeMarkup(asset) +
         '<span class="asset-kind">' + escapeHTML(asset.category) + '</span>' +
         '<span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span>' +
       '</div>' +
@@ -4581,11 +4581,15 @@ function downloadMarkup(asset) {
   if (asset && Array.isArray(asset.uiComponents) && asset.uiComponents.length) {
     const count = asset.uiComponents.length;
     const packId = escapeHTML(asset.id);
+    const cutout = asset.uiPackKind === 'cutout';
+    const componentLabel = cutout ? 'separate cut-out elements' : 'vector components';
+    const pngLabel = cutout ? 'One transparent PNG per element' : 'Transparent backgrounds';
+    const jpgLabel = cutout ? 'Individual JPGs with dark matte' : 'Dark background included';
     return '<div class="download-options ga-ui-download-grid">' +
-      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="svg"><span class="download-option-icon">SVG</span><span><strong>Editable SVG pack</strong><small>' + count + ' vector components</small></span><b>↓</b></button>' +
-      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="png"><span class="download-option-icon">PNG</span><span><strong>PNG image pack</strong><small>Transparent backgrounds</small></span><b>↓</b></button>' +
-      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="jpg"><span class="download-option-icon">JPG</span><span><strong>JPG image pack</strong><small>Dark background included</small></span><b>↓</b></button>' +
-      '</div><p class="ga-ui-pack-status" data-ga-ui-pack-status aria-live="polite">Choose a format. Your free ZIP package is generated on this device.</p>';
+      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="svg"><span class="download-option-icon">SVG</span><span><strong>Editable SVG pack</strong><small>' + count + ' ' + componentLabel + '</small></span><b>↓</b></button>' +
+      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="png"><span class="download-option-icon">PNG</span><span><strong>PNG image pack</strong><small>' + pngLabel + '</small></span><b>↓</b></button>' +
+      '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="jpg"><span class="download-option-icon">JPG</span><span><strong>JPG image pack</strong><small>' + jpgLabel + '</small></span><b>↓</b></button>' +
+      '</div><p class="ga-ui-pack-status" data-ga-ui-pack-status aria-live="polite">Choose a format. The ZIP contains individual files, not one flattened screenshot.</p>';
   }
   const validDownloads = (Array.isArray(asset.downloads) ? asset.downloads : [])
     .map(item => ({ ...item, safeUrl: safeDownloadURL(item.url) }))
@@ -4688,7 +4692,21 @@ async function downloadOrbitUiPack(format, button) {
       entries.push({ name: folder + '/' + component.name + '.' + format, bytes });
       if (status) status.textContent = 'Preparing ' + format.toUpperCase() + ' files... ' + (index + 1) + ' / ' + asset.uiComponents.length;
     }
-    const readme = [asset.name.toUpperCase(),'GeneArt / ZGene Network Studio','',asset.uiComponents.length + ' editable UI components.','SVG contains editable vector artwork. PNG preserves transparent canvas areas. JPG uses a dark background because JPG does not support transparency.','Free for use in your own projects. Do not resell or redistribute this pack as a standalone asset.','No third-party stock assets are included.'].join('\n');
+    const readme = [
+      asset.name.toUpperCase(),
+      'GeneArt / ZGene Network Studio',
+      '',
+      asset.uiComponents.length + ' individually downloadable UI components.',
+      asset.uiPackKind === 'cutout' ? 'Each component is a separate cut-out element, not a flattened preview image.' : 'Components are supplied as individual vector files.',
+      'PNG files preserve transparent backgrounds. JPG files use a dark matte because JPG does not support transparency.',
+      'SVG files are editable vector artwork.',
+      '',
+      'FILES IN THIS PACK:',
+      ...asset.uiComponents.map(component => component.name + '  (' + component.width + ' x ' + component.height + ')'),
+      '',
+      'Free for use in your own projects. Do not resell or redistribute this pack as a standalone asset.',
+      'Original GeneArt artwork by ZGene Network Studio.'
+    ].join('\\n')
     entries.push({ name: folder + '/README.txt', bytes: new TextEncoder().encode(readme) });
     const zip = createOrbitZip(entries);
     const url = URL.createObjectURL(zip);
