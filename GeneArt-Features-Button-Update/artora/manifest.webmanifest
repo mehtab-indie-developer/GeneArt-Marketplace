@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Artora — Creative Studio by GeneArt",
-  "short_name": "Artora",
-  "description": "Artora image editor, UI design and YouTube creator workspace.",
+  "name": "Artora Beta Version — Creative Studio by GeneArt",
+  "short_name": "Artora Beta",
+  "description": "Artora Beta Version image editor, UI design and YouTube creator workspace.",
   "lang": "en",
   "start_url": "./welcome",
   "scope": "./",
