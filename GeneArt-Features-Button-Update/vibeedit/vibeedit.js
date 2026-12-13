@@ -1068,15 +1068,34 @@ function keyframePanelMarkup(clip,isText){
   '<div class="keyframe-list" aria-label="Clip keyframes">'+(chips||'<span class="keyframe-empty">No keyframes yet</span>')+'</div>'+
   '</section>';
 }
+function currentKeyframeValues(clip,type=keyframeType(clip)){
+ const evaluated=keyframeValuesAt(clip,state.playhead),values={};
+ if(!type)return values;
+ for(const key of KEYFRAME_PROPERTIES[type]){
+  const fallback=key==='opacity'?1:key==='scale'?1:(key==='positionX'||key==='positionY'||key==='textX'||key==='textY')?50:0;
+  values[key]=Number.isFinite(Number(evaluated[key]))?Number(evaluated[key]):Number.isFinite(Number(clip[key]))?Number(clip[key]):fallback;
+ }
+ return values;
+}
+function setClipPropertyAtPlayhead(clip,key,value){
+ const type=keyframeType(clip),props=type?KEYFRAME_PROPERTIES[type]:[];
+ if(!props.includes(key)||!clipKeyframes(clip).length){clip[key]=value;return;}
+ const local=Math.round(clamp(state.playhead-clip.start,0,clip.duration)*100)/100;
+ if(state.playhead<clip.start-.001||state.playhead>clip.start+clip.duration+.001){clip[key]=value;return;}
+ if(!Array.isArray(clip.keyframes))clip.keyframes=[];
+ let frame=clip.keyframes.find(item=>Math.abs(Number(item.time)-local)<=.04);
+ if(!frame){frame={id:uid(),time:local,values:currentKeyframeValues(clip,type)};clip.keyframes.push(frame);}
+ if(!frame.values)frame.values={};
+ frame.time=local;frame.values[key]=Number(value);
+ clip.keyframes.sort((a,b)=>a.time-b.time);
+}
 function captureKeyframe(clip){
  const type=keyframeType(clip);if(!type){toast('Select an image, video or text clip to animate.');return;}
  const local=Math.round(clamp(state.playhead-clip.start,0,clip.duration)*100)/100;
  if(state.playhead<clip.start-.001||state.playhead>clip.start+clip.duration+.001){toast('Move the playhead inside the selected clip first.');return;}
  const values={};
- for(const key of KEYFRAME_PROPERTIES[type]){
-  const fallback=key==='opacity'?1:key==='scale'?1:(key==='positionX'||key==='positionY'||key==='textX'||key==='textY')?50:0;
-  values[key]=Number.isFinite(Number(clip[key]))?Number(clip[key]):fallback;
- }
+ const current=currentKeyframeValues(clip,type);
+ for(const key of KEYFRAME_PROPERTIES[type])values[key]=current[key];
  if(!Array.isArray(clip.keyframes))clip.keyframes=[];
  const existing=clip.keyframes.find(frame=>Math.abs(Number(frame.time)-local)<=.04);
  if(existing){existing.time=local;existing.values=values;}
@@ -1120,6 +1139,7 @@ function renderInspector(){
  $$('[data-inspector-tab]').forEach(button=>button.classList.toggle('active',button.dataset.inspectorTab===(state.inspectorTab||'video')));
  if(!clip){host.innerHTML='<div class="inspector-empty"><span>◇</span><strong>Select a clip</strong><small>Choose a video, image, audio, text or particle layer to edit its properties.</small></div>';updatePreviewSelection();return;}
  const asset=selectedAsset,isText=clip.track==='text',isAudio=clip.track==='audio'||asset?.type==='audio',isParticle=clip.track==='particle';
+ const animatedValues=keyframeValuesAt(clip,state.playhead),viewValue=(key,fallback)=>Number.isFinite(Number(animatedValues[key]))?Number(animatedValues[key]):(clip[key]??fallback);
  const opt=(value,label,current)=>'<option value="'+value+'" '+(current===value?'selected':'')+'>'+label+'</option>';
  const range=(label,key,value,min,max,step)=>'<label class="field-label">'+label+'<input data-prop="'+key+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"><output>'+value+'</output></label>';
  const number=(label,key,value,min,max,step)=>'<label class="field-label">'+label+'<input data-prop="'+key+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>';
@@ -1180,9 +1200,9 @@ function renderInspector(){
    '</section>'+
    '<section class="text-inspector-panel" data-text-panel-content="settings" '+(tab==='settings'?'':'hidden')+'>'+
     '<div class="section-title"><strong>Placement & timing</strong><span>POSITION</span></div>'+
-    '<div class="field-grid">'+range('Position X','textX',clip.textX??50,0,100,1)+range('Position Y','textY',clip.textY??50,0,100,1)+'</div>'+
-    range('Scale','scale',clip.scale??1,.1,5,.01)+range('Rotation','rotation',clip.rotation||0,-180,180,1)+
-    range('Opacity','opacity',clip.opacity??1,0,1,.01)+
+    '<div class="field-grid">'+range('Position X','textX',viewValue('textX',50),0,100,1)+range('Position Y','textY',viewValue('textY',50),0,100,1)+'</div>'+
+    range('Scale','scale',viewValue('scale',1),.1,5,.01)+range('Rotation','rotation',viewValue('rotation',0),-180,180,1)+
+    range('Opacity','opacity',viewValue('opacity',1),0,1,.01)+
     '<div class="field-grid">'+range('Fade in','fadeIn',clip.fadeIn||0,0,3,.05)+range('Fade out','fadeOut',clip.fadeOut||0,0,3,.05)+'</div>'+
    '</section>'+keyframePanelMarkup(clip,true)+timing;
   host.querySelectorAll('[data-text-panel]').forEach(button=>button.addEventListener('click',()=>{
@@ -1207,10 +1227,10 @@ function renderInspector(){
   const filters=Array.from({length:69},(_,index)=>opt('ft'+(index+1),'FT'+String(index+1).padStart(2,'0'),clip.visualEffect||'none')).join('');
   host.innerHTML='<section class="inspector-section"><div class="section-title"><strong>Crop & transform</strong><span>FRAME</span></div>'+
    fieldSelect('Image fitting','fit',[['contain','Fit entire image'],['cover','Fill frame · crop']],clip.fit||'contain')+
-   '<div class="field-grid">'+range('Scale / zoom','scale',clip.scale||1,.1,5,.01)+range('Opacity','opacity',clip.opacity??1,0,1,.01)+'</div>'+
-   '<div class="field-grid">'+range('Position X','positionX',clip.positionX??50,0,100,1)+range('Position Y','positionY',clip.positionY??50,0,100,1)+'</div>'+
+   '<div class="field-grid">'+range('Scale / zoom','scale',viewValue('scale',1),.1,5,.01)+range('Opacity','opacity',viewValue('opacity',1),0,1,.01)+'</div>'+
+   '<div class="field-grid">'+range('Position X','positionX',viewValue('positionX',50),0,100,1)+range('Position Y','positionY',viewValue('positionY',50),0,100,1)+'</div>'+
    '<div class="field-grid">'+range('Crop offset X','offsetX',clip.offsetX||0,-.5,.5,.005)+range('Crop offset Y','offsetY',clip.offsetY||0,-.5,.5,.005)+'</div>'+
-   '<div class="field-grid">'+range('Rotation','rotation',clip.rotation||0,-180,180,1)+check('flipX','Flip left / right',clip.flipX)+check('flipY','Flip top / bottom',clip.flipY)+'</div>'+
+   '<div class="field-grid">'+range('Rotation','rotation',viewValue('rotation',0),-180,180,1)+check('flipX','Flip left / right',clip.flipX)+check('flipY','Flip top / bottom',clip.flipY)+'</div>'+
    '<button type="button" class="wide-action" data-clip-action="reset-transform">Reset transform</button></section>'+
    '<section class="inspector-section"><div class="section-title"><strong>Adjust</strong><span>IMAGE GRADE</span></div>'+
    range('Exposure','exposure',clip.exposure||0,-3,3,.05)+
@@ -1235,7 +1255,8 @@ function renderInspector(){
  host.querySelectorAll('[data-prop]').forEach(input=>{
   const update=()=>{
    const key=input.dataset.prop;
-   clip[key]=input.type==='checkbox'?input.checked:input.type==='number'||input.type==='range'?Number(input.value):input.value;
+   const nextValue=input.type==='checkbox'?input.checked:input.type==='number'||input.type==='range'?Number(input.value):input.value;
+   if(['positionX','positionY','textX','textY','scale','rotation','opacity'].includes(key))setClipPropertyAtPlayhead(clip,key,nextValue);else clip[key]=nextValue;
    const output=input.parentElement?.querySelector('output');if(output)output.textContent=input.value;
    if(isParticle&&key==='particlePreset'){const preset=PARTICLE_PRESETS.find(item=>item.key===clip.particlePreset);if(preset)clip.particleColor=preset.color;}
    drawFrame(state.playhead);scheduleSave();
@@ -1485,7 +1506,7 @@ function mobilePanels(){
 
 function updatePreviewSelection(){
  const box=$('#previewSelection');if(!box)return;
- const c=selectedClip();
+ const raw=selectedClip(),c=raw?{...raw,...keyframeValuesAt(raw,state.playhead)}:null;
  if(!c||state.playhead<c.start||state.playhead>=c.start+c.duration||(c.track!=='text'&&!isVisual(assetById(c.assetId)))){box.hidden=true;return;}
  const isText=c.track==='text',x=isText?(c.textX??50):(c.positionX??50),y=isText?(c.textY??50):(c.positionY??50);
  let w=82,h=25;
@@ -1543,7 +1564,8 @@ function startCanvasDrag(event){
  const c=selectedClip();if(!c||state.playhead<c.start||state.playhead>=c.start+c.duration)return;
  if(c.track!=='text'&&!isVisual(assetById(c.assetId)))return;
  const isText=c.track==='text';
- state.canvasDrag={id:c.id,startX:event.clientX,startY:event.clientY,originX:isText?(c.textX??50):(c.positionX??50),originY:isText?(c.textY??50):(c.positionY??50),isText};
+ const animated=keyframeValuesAt(c,state.playhead);
+ state.canvasDrag={id:c.id,startX:event.clientX,startY:event.clientY,originX:isText?(animated.textX??c.textX??50):(animated.positionX??c.positionX??50),originY:isText?(animated.textY??c.textY??50):(animated.positionY??c.positionY??50),isText};
  canvas.setPointerCapture?.(event.pointerId);event.preventDefault();
 }
 function moveCanvasDrag(event){
@@ -1552,7 +1574,7 @@ function moveCanvasDrag(event){
  const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
  const x=clamp(drag.originX+(event.clientX-drag.startX)/rect.width*100,0,100);
  const y=clamp(drag.originY+(event.clientY-drag.startY)/rect.height*100,0,100);
- if(drag.isText){c.textX=x;c.textY=y;}else{c.positionX=x;c.positionY=y;}
+ if(drag.isText){setClipPropertyAtPlayhead(c,'textX',x);setClipPropertyAtPlayhead(c,'textY',y);}else{setClipPropertyAtPlayhead(c,'positionX',x);setClipPropertyAtPlayhead(c,'positionY',y);}
  const host=$('#inspectorContent');const px=host.querySelector('[data-prop="'+(drag.isText?'textX':'positionX')+'"]');const py=host.querySelector('[data-prop="'+(drag.isText?'textY':'positionY')+'"]');
  if(px)px.value=Math.round(x);if(py)py.value=Math.round(y);
  drawFrame(state.playhead);scheduleSave();
