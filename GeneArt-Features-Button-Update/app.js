@@ -3777,6 +3777,1486 @@ const ASSETS = [
   "date": "2026-12-12",
   "downloads": []
 },
+  {
+  "id": "polyhaven-metal-green_metal_rust",
+  "name": "Green Metal Rust",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-green_metal_rust/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-green_metal_rust/base.webp",
+    "normal": "assets/materials/polyhaven-metal-green_metal_rust/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-green_metal_rust/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-green_metal_rust/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-green_metal_rust/ao.webp",
+    "height": "assets/materials/polyhaven-metal-green_metal_rust/height.webp"
+  },
+  "description": "Free 8K texture of painted green metal with worn, scratched surface, subtle rust streaks around fasteners and peeling, low-sheen, weathered industrial finish. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.8 MB · 2K ZIP 2.8 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/green_metal_rust",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-green_metal_rust/green_metal_rust_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 2.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-green_metal_rust/green_metal_rust_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Flat Sheet",
+    "Metal"
+  ],
+  "tags": [
+    "painted",
+    "ship",
+    "tank",
+    "industrial",
+    "canister",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-rust_coarse_01",
+  "name": "Rust Coarse 01",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-rust_coarse_01/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-rust_coarse_01/base.webp",
+    "normal": "assets/materials/polyhaven-metal-rust_coarse_01/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-rust_coarse_01/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-rust_coarse_01/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-rust_coarse_01/ao.webp",
+    "height": "assets/materials/polyhaven-metal-rust_coarse_01/height.webp"
+  },
+  "description": "Free 16K texture of coarse, weathered rust - red-brown stained, pitted and gritty iron/steel with a rough, grungy surface and subtle scuffs. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.2 MB · 2K ZIP 5.9 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva & Rico Cilliers · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rust_coarse_01",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 1.2 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rust_coarse_01/rust_coarse_01_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 5.9 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rust_coarse_01/rust_coarse_01_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Flat Sheet",
+    "Metal"
+  ],
+  "tags": [
+    "coarse",
+    "rusty",
+    "rust",
+    "red",
+    "stained",
+    "grunge",
+    "old",
+    "weathered",
+    "iron",
+    "metal",
+    "steel",
+    "rough",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-rusty_metal_02",
+  "name": "Rusty Metal 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-rusty_metal_02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-rusty_metal_02/base.webp",
+    "normal": "assets/materials/polyhaven-metal-rusty_metal_02/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-rusty_metal_02/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-rusty_metal_02/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-rusty_metal_02/ao.webp",
+    "height": "assets/materials/polyhaven-metal-rusty_metal_02/height.webp"
+  },
+  "description": "Free 8K texture of weathered painted metal with orange-brown rust speckles, flaking paint, subtle pitting and a rough, slightly matte finish. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.3 MB · 2K ZIP 4.9 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rusty_metal_02",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 1.3 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_02/rusty_metal_02_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 4.9 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_02/rusty_metal_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Flat Sheet",
+    "Metal"
+  ],
+  "tags": [
+    "rust",
+    "old",
+    "weathered",
+    "painted",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-rusty_metal_04",
+  "name": "Rusty Metal 04",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-rusty_metal_04/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-rusty_metal_04/base.webp",
+    "normal": "assets/materials/polyhaven-metal-rusty_metal_04/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-rusty_metal_04/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-rusty_metal_04/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-rusty_metal_04/ao.webp",
+    "height": "assets/materials/polyhaven-metal-rusty_metal_04/height.webp"
+  },
+  "description": "Free 16K texture of corroded steel sheeting with flaking paint, coarse rust patches, pitted oxidized surface and faint blue undercoat. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.3 MB · 2K ZIP 5.0 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rusty_metal_04",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 1.3 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_04/rusty_metal_04_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 5.0 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_04/rusty_metal_04_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Flat Sheet",
+    "Metal"
+  ],
+  "tags": [
+    "metal sheet",
+    "metal",
+    "rusted",
+    "rusty",
+    "rust",
+    "steel",
+    "oxidized",
+    "corrosion",
+    "oxidized metal",
+    "corroded",
+    "iron",
+    "metallic",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-factory_wall",
+  "name": "Factory Wall",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-factory_wall/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-factory_wall/base.webp",
+    "normal": "assets/materials/polyhaven-metal-factory_wall/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-factory_wall/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-factory_wall/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-factory_wall/ao.webp",
+    "height": "assets/materials/polyhaven-metal-factory_wall/height.webp"
+  },
+  "description": "Free 8K texture: green corrugated metal wall with painted finish, subtle weathering, fine scratches and rivets, soft specular sheen and moderate roughness. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.0 MB · 2K ZIP 3.7 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/factory_wall",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 1.0 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-factory_wall/factory_wall_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 3.7 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-factory_wall/factory_wall_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Corrugated Iron",
+    "Metal"
+  ],
+  "tags": [
+    "wall",
+    "fence",
+    "industrial",
+    "corrugated",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-blue_metal_plate",
+  "name": "Blue Metal Plate",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-blue_metal_plate/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-blue_metal_plate/base.webp",
+    "normal": "assets/materials/polyhaven-metal-blue_metal_plate/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-blue_metal_plate/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-blue_metal_plate/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-blue_metal_plate/ao.webp",
+    "height": "assets/materials/polyhaven-metal-blue_metal_plate/height.webp"
+  },
+  "description": "Free 16K texture of painted blue steel plate with scuffs, fine scratches, abrasion marks and seam lines; semi-gloss, worn industrial surface. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.3 MB · 2K ZIP 1.1 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/blue_metal_plate",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.3 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-blue_metal_plate/blue_metal_plate_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 1.1 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-blue_metal_plate/blue_metal_plate_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Flat Sheet",
+    "Metal"
+  ],
+  "tags": [
+    "scratched",
+    "metal sheet",
+    "metal",
+    "painted",
+    "industrial",
+    "scratches",
+    "scuffed",
+    "steel panel",
+    "abrasion marks",
+    "blue",
+    "metal plate",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-corrugated_iron",
+  "name": "Corrugated Iron",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-corrugated_iron/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-corrugated_iron/base.webp",
+    "normal": "assets/materials/polyhaven-metal-corrugated_iron/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-corrugated_iron/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-corrugated_iron/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-corrugated_iron/ao.webp",
+    "height": "assets/materials/polyhaven-metal-corrugated_iron/height.webp"
+  },
+  "description": "Free 16K corrugated iron texture - weathered galvanized steel roofing with deep ridges, subtle rust, gritty surface, metallic sheen for roofs/walls. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.8 MB · 2K ZIP 3.2 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Jenelle van Heerden & Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/corrugated_iron",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-corrugated_iron/corrugated_iron_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 3.2 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-corrugated_iron/corrugated_iron_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Corrugated Iron",
+    "Metal"
+  ],
+  "tags": [
+    "metal",
+    "corrugated",
+    "roof",
+    "roofing",
+    "steel",
+    "metallic",
+    "sheet",
+    "metal sheet",
+    "weathered",
+    "rusty",
+    "iron",
+    "galvanized",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-rusty_metal_sheet",
+  "name": "Rusty Metal Sheet",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-rusty_metal_sheet/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-rusty_metal_sheet/base.webp",
+    "normal": "assets/materials/polyhaven-metal-rusty_metal_sheet/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-rusty_metal_sheet/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-rusty_metal_sheet/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-rusty_metal_sheet/ao.webp",
+    "height": "assets/materials/polyhaven-metal-rusty_metal_sheet/height.webp"
+  },
+  "description": "Free 16K texture of a corroded metal sheet: bluish-gray painted steel with orange-brown rust streaks, pitted, scratched surface and muted metallic sheen. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.8 MB · 2K ZIP 3.4 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rusty_metal_sheet",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_sheet/rusty_metal_sheet_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 3.4 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_sheet/rusty_metal_sheet_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Flat Sheet",
+    "Metal"
+  ],
+  "tags": [
+    "metal",
+    "rusty",
+    "rust",
+    "rusted",
+    "corroded",
+    "sheet",
+    "tarnished",
+    "oxidized",
+    "corroded metal sheet",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-corrugated_iron_02",
+  "name": "Corrugated Iron 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-corrugated_iron_02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-corrugated_iron_02/base.webp",
+    "normal": "assets/materials/polyhaven-metal-corrugated_iron_02/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-corrugated_iron_02/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-corrugated_iron_02/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-corrugated_iron_02/ao.webp",
+    "height": "assets/materials/polyhaven-metal-corrugated_iron_02/height.webp"
+  },
+  "description": "Free 16K texture of corrugated galvanized iron roofing - metallic sheet with pronounced ribs, subtle weathering, rivets and realistic metallic sheen. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.9 MB · 2K ZIP 3.7 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Jenelle van Heerden & Sergej Majboroda · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/corrugated_iron_02",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.9 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-corrugated_iron_02/corrugated_iron_02_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 3.7 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-corrugated_iron_02/corrugated_iron_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Corrugated Iron",
+    "Metal"
+  ],
+  "tags": [
+    "metal",
+    "metallic",
+    "metal sheet",
+    "steel sheeting",
+    "corrugation",
+    "galvanized",
+    "sheet",
+    "roofing",
+    "roof",
+    "iron",
+    "corrugated",
+    "corrugated iron",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-metal_plate_02",
+  "name": "Metal Plate 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-metal_plate_02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-metal_plate_02/base.webp",
+    "normal": "assets/materials/polyhaven-metal-metal_plate_02/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-metal_plate_02/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-metal_plate_02/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-metal_plate_02/ao.webp",
+    "height": "assets/materials/polyhaven-metal-metal_plate_02/height.webp"
+  },
+  "description": "Free 8K texture: worn, corroded steel plate with rusty, oxidized iron surfaces, scraped paint, subtle metallic sheen and industrial grunge details. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.9 MB · 2K ZIP 3.6 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/metal_plate_02",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.9 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-metal_plate_02/metal_plate_02_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 3.6 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-metal_plate_02/metal_plate_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Flat Sheet",
+    "Metal"
+  ],
+  "tags": [
+    "worn",
+    "metal sheet",
+    "corroded metal sheet",
+    "metal sheet ",
+    "steel sheeting",
+    "rusted",
+    "rusty",
+    "iron",
+    "industrial",
+    "grunge",
+    "oxidized metal",
+    "steel",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-rusty_metal_03",
+  "name": "Rusty Metal 03",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-rusty_metal_03/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-rusty_metal_03/base.webp",
+    "normal": "assets/materials/polyhaven-metal-rusty_metal_03/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-rusty_metal_03/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-rusty_metal_03/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-rusty_metal_03/ao.webp",
+    "height": "assets/materials/polyhaven-metal-rusty_metal_03/height.webp"
+  },
+  "description": "Free 16K texture of yellow painted metal with heavy brown rust: streaked, flaking, pitted and granular corroded patches over a worn, oxidized surface. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.9 MB · 2K ZIP 3.8 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rusty_metal_03",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.9 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_03/rusty_metal_03_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 3.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_03/rusty_metal_03_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Flat Sheet",
+    "Metal"
+  ],
+  "tags": [
+    "rough",
+    "weathered",
+    "worn",
+    "old",
+    "metal",
+    "rusted",
+    "rusty",
+    "rust",
+    "metal sheet",
+    "corroded",
+    "corroded metal sheet",
+    "oxidized",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-painted_metal_shutter",
+  "name": "Painted Metal Shutter",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-painted_metal_shutter/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-painted_metal_shutter/base.webp",
+    "normal": "assets/materials/polyhaven-metal-painted_metal_shutter/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-painted_metal_shutter/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-painted_metal_shutter/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-painted_metal_shutter/ao.webp",
+    "height": "assets/materials/polyhaven-metal-painted_metal_shutter/height.webp"
+  },
+  "description": "Free 8K texture of a painted corrugated metal shutter, weathered and worn with scratches, dirt, stains and subtle discoloration across ridged painted metal. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.8 MB · 2K ZIP 3.3 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dario Barresi & Rico Cilliers & Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/painted_metal_shutter",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-painted_metal_shutter/painted_metal_shutter_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 3.3 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-painted_metal_shutter/painted_metal_shutter_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Shutters & Doors",
+    "Metal"
+  ],
+  "tags": [
+    "weathered",
+    "worn",
+    "dirty",
+    "stained",
+    "scratched",
+    "discolored",
+    "painted",
+    "metal",
+    "corrugated",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-rusty_metal",
+  "name": "Rusty Metal",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-rusty_metal/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-rusty_metal/base.webp",
+    "normal": "assets/materials/polyhaven-metal-rusty_metal/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-rusty_metal/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-rusty_metal/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-rusty_metal/ao.webp",
+    "height": "assets/materials/polyhaven-metal-rusty_metal/height.webp"
+  },
+  "description": "Free 8K rusty metal shutter texture - weathered, dented corrugated metal with brown-orange corrosion, roughened paint and dirt. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.1 MB · 2K ZIP 4.6 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rusty_metal",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 1.1 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal/rusty_metal_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 4.6 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal/rusty_metal_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Shutters & Doors",
+    "Metal"
+  ],
+  "tags": [
+    "rust",
+    "old",
+    "rusty",
+    "shutter",
+    "metal shutter",
+    "corrosion",
+    "weathered",
+    "dented",
+    "metal",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-box_profile_metal_sheet",
+  "name": "Box Profile Metal Sheet",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-box_profile_metal_sheet/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-box_profile_metal_sheet/base.webp",
+    "normal": "assets/materials/polyhaven-metal-box_profile_metal_sheet/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-box_profile_metal_sheet/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-box_profile_metal_sheet/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-box_profile_metal_sheet/ao.webp",
+    "height": "assets/materials/polyhaven-metal-box_profile_metal_sheet/height.webp"
+  },
+  "description": "Free 16K metal texture: red box-profile corrugated steel with painted, slightly weathered finish, visible screws, subtle scratches, dents and a soft reflective sheen. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.6 MB · 2K ZIP 2.6 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/box_profile_metal_sheet",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.6 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-box_profile_metal_sheet/box_profile_metal_sheet_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 2.6 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-box_profile_metal_sheet/box_profile_metal_sheet_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Corrugated Iron",
+    "Metal"
+  ],
+  "tags": [
+    "sheet",
+    "metal sheet",
+    "box profile",
+    "industrial",
+    "corrugated",
+    "steel",
+    "red",
+    "roofing material",
+    "metal roofing sheet",
+    "galvanized steel",
+    "corrugated iron",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-metal_grate_rusty",
+  "name": "Metal Grate Rusty",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-metal_grate_rusty/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-metal_grate_rusty/base.webp",
+    "normal": "assets/materials/polyhaven-metal-metal_grate_rusty/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-metal_grate_rusty/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-metal_grate_rusty/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-metal_grate_rusty/ao.webp",
+    "height": "assets/materials/polyhaven-metal-metal_grate_rusty/height.webp"
+  },
+  "description": "Free 8K texture of a rusty metal grate, with raised tread pattern, pitted, rough iron, orange-brown corrosion and darker crevice grime. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.4 MB · 2K ZIP 5.5 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel & Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/metal_grate_rusty",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 1.4 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-metal_grate_rusty/metal_grate_rusty_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 5.5 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-metal_grate_rusty/metal_grate_rusty_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Grating & Mesh",
+    "Metal"
+  ],
+  "tags": [
+    "rusty",
+    "rust",
+    "metallic",
+    "grate",
+    "weathered",
+    "worn",
+    "old",
+    "manhole",
+    "pattern",
+    "pavement",
+    "iron",
+    "urban",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-rusty_metal_grid",
+  "name": "Rusty Metal Grid",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-rusty_metal_grid/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-rusty_metal_grid/base.webp",
+    "normal": "assets/materials/polyhaven-metal-rusty_metal_grid/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-rusty_metal_grid/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-rusty_metal_grid/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-rusty_metal_grid/ao.webp",
+    "height": "assets/materials/polyhaven-metal-rusty_metal_grid/height.webp"
+  },
+  "description": "Free 16K rusty metal grid texture: painted steel panels with faded turquoise paint, heavy rust streaks, scratches, pitting and corroded ribs. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.8 MB · 2K ZIP 2.8 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rusty_metal_grid",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_grid/rusty_metal_grid_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 2.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_grid/rusty_metal_grid_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Grating & Mesh",
+    "Metal"
+  ],
+  "tags": [
+    "rusted",
+    "metal sheet",
+    "metal",
+    "painted",
+    "rusty",
+    "rust",
+    "corroded metal sheet",
+    "rusty metal",
+    "grunge",
+    "corrosion",
+    "scratched",
+    "steel sheeting",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-worn_corrugated_iron",
+  "name": "Worn Corrugated Iron",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-worn_corrugated_iron/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-worn_corrugated_iron/base.webp",
+    "normal": "assets/materials/polyhaven-metal-worn_corrugated_iron/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-worn_corrugated_iron/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-worn_corrugated_iron/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-worn_corrugated_iron/ao.webp",
+    "height": "assets/materials/polyhaven-metal-worn_corrugated_iron/height.webp"
+  },
+  "description": "Free 16K material: worn corrugated iron with rough, weathered surface, peeling and cracked paint, chipped galvanized steel and realistic metallic roofing corrugation. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.5 MB · 2K ZIP 5.7 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Jenelle van Heerden & Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/worn_corrugated_iron",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 1.5 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-worn_corrugated_iron/worn_corrugated_iron_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 5.7 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-worn_corrugated_iron/worn_corrugated_iron_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Corrugated Iron",
+    "Metal"
+  ],
+  "tags": [
+    "rough",
+    "weathered",
+    "worn",
+    "chipped",
+    "corrugated",
+    "corrugation",
+    "metal",
+    "metal sheet",
+    "iron",
+    "steel sheeting",
+    "roof",
+    "sheet",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-rusty_metal_05",
+  "name": "Rusty Metal 05",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-rusty_metal_05/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-rusty_metal_05/base.webp",
+    "normal": "assets/materials/polyhaven-metal-rusty_metal_05/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-rusty_metal_05/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-rusty_metal_05/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-rusty_metal_05/ao.webp",
+    "height": "assets/materials/polyhaven-metal-rusty_metal_05/height.webp"
+  },
+  "description": "Free 16K rusty metal texture: rough, corroded steel sheet with heavy orange-brown rust, pitting and blue-green oxidation - perfect for aged industrial props. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.8 MB · 2K ZIP 3.1 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rusty_metal_05",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_05/rusty_metal_05_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 3.1 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-rusty_metal_05/rusty_metal_05_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Flat Sheet",
+    "Metal"
+  ],
+  "tags": [
+    "rough",
+    "rusted",
+    "metal sheet",
+    "metal",
+    "sheet metal",
+    "corroded",
+    "corroded metal sheet",
+    "corroded surface",
+    "rust",
+    "oxidized metal",
+    "steel sheeting",
+    "rusty metal",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-container_side",
+  "name": "Container Side",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-container_side/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-container_side/base.webp",
+    "normal": "assets/materials/polyhaven-metal-container_side/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-container_side/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-container_side/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-container_side/ao.webp",
+    "height": "assets/materials/polyhaven-metal-container_side/height.webp"
+  },
+  "description": "Free 8K texture of green corrugated metal container side, worn, chipped paint with subtle dents, scratches and light grime on an industrial, battered surface. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.5 MB · 2K ZIP 2.3 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/container_side",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.5 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-container_side/container_side_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 2.3 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-container_side/container_side_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Container Panels",
+    "Metal"
+  ],
+  "tags": [
+    "damaged",
+    "worn",
+    "metal",
+    "container",
+    "shipping container",
+    "battered",
+    "green",
+    "industrial",
+    "transport container",
+    "freight container",
+    "corrugated",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-metal-worn_shutter",
+  "name": "Worn Shutter",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-metal-worn_shutter/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-metal-worn_shutter/base.webp",
+    "normal": "assets/materials/polyhaven-metal-worn_shutter/normal.webp",
+    "roughness": "assets/materials/polyhaven-metal-worn_shutter/arm.webp",
+    "metallic": "assets/materials/polyhaven-metal-worn_shutter/arm.webp",
+    "ao": "assets/materials/polyhaven-metal-worn_shutter/ao.webp",
+    "height": "assets/materials/polyhaven-metal-worn_shutter/height.webp"
+  },
+  "description": "Free 8K texture of a weathered corrugated metal shutter with dark matte paint, fine scratches, edge wear and grime collected in the grooves. The local Material Lab preview uses optimized WebP maps. Download complete 1K or 2K PBR packages from GeneArt. Original asset licensed CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.8 MB · 2K ZIP 2.8 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/worn_shutter",
+  "resolutions": [
+    {
+      "label": "1K",
+      "size": "1024 × 1024 PBR maps · 0.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-worn_shutter/worn_shutter_1k.zip"
+    },
+    {
+      "label": "2K",
+      "size": "2048 × 2048 PBR maps · 2.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-metal-worn_shutter/worn_shutter_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Shutters & Doors",
+    "Metal"
+  ],
+  "tags": [
+    "weathered",
+    "metal sheet",
+    "metal",
+    "shutter",
+    "corrugated",
+    "metal shutter",
+    "corrugation",
+    "Metal",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-14",
+  "downloads": []
+},
   {id:'clean-asphalt',name:'Clean Asphalt',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_diff_1k.webp',materialMaps:{base:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_diff_1k.webp',roughness:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_arm_1k.webp',metallic:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_arm_1k.webp',ao:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_ao_1k.webp',height:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_disp_1k.webp'},description:'Clean Asphalt PBR surface material. Inspect the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab preview.',format:'PNG / JPG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0 1.0 Universal',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=1ZluEdhGr9JTFFou5Vimb_q4r0BbvP9zA&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1-PEfBgrUoQRS1-Hwh5HH9MoAkhr4c4Bn&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','road','concrete','PBR'],featured:true,date:'2026-12-07',downloads:[]},
   {id:'asphalt-02',name:'Asphalt_02',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/asphalt_02_1k/asphalt_02_diff_1k.webp',materialMaps:{base:'assets/asphalt_02_1k/asphalt_02_diff_1k.webp',roughness:'assets/asphalt_02_1k/asphalt_02_arm_1k.webp',metallic:'assets/asphalt_02_1k/asphalt_02_arm_1k.webp',ao:'assets/asphalt_02_1k/asphalt_02_ao_1k.webp',height:'assets/asphalt_02_1k/asphalt_02_disp_1k.webp'},description:'Asphalt_02 PBR surface material. Inspect the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab preview.',format:'PNG / JPG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0 1.0 Universal',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=12S5C-pyFPP81_IIQD0P76ggVzE6iUS6R&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1MCw3uA6UiRDTrBLScPytYaegc__7u1mv&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','road','surface','PBR'],featured:false,date:'2026-12-08',downloads:[]},
   {id:'asphalt-06',name:'asphalt_06',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/asphalt_06/asphalt_06_diff_1k.webp',materialMaps:{base:'assets/asphalt_06/asphalt_06_diff_1k.webp',roughness:'assets/asphalt_06/asphalt_06_arm_1k.webp',metallic:'assets/asphalt_06/asphalt_06_arm_1k.webp',ao:'assets/asphalt_06/asphalt_06_ao_1k.webp',height:'assets/asphalt_06/asphalt_06_disp_1k.webp'},description:'asphalt_06 PBR surface material. Inspect the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab preview.',format:'PNG / JPG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0 1.0 Universal',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=1f3QWt1NKrBmc-J9IIlLL9gtTmybCrOj2&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1RxocjZDDOUr4kRaE8xoWxU01EYIQ-IeO&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','road','surface','PBR'],featured:false,date:'2026-12-08',downloads:[]},
