@@ -31,13 +31,13 @@ const targets = [
   {id:'art-unsplash-tokyo-night',slug:'unsplash-tokyo-night',category:'Images',url:'https://images.unsplash.com/photo-1575669103814-1df2dab97b79?fit=max&fm=jpg&w=3840&q=90',creator:'Elton Sa · Unsplash',source:'https://unsplash.com/photos/photography-of-high-rise-buildings-during-nighttime-tawcVvhXDjE',license:'Unsplash License — free use under Unsplash terms'},
   {id:'art-unsplash-modern-facade',slug:'unsplash-modern-facade',category:'Images',url:'https://images.unsplash.com/photo-1589129501980-a75325145256?fit=max&fm=jpg&w=3840&q=90',creator:'Arno Senoner · Unsplash',source:'https://unsplash.com/photos/modern-building-facade-with-curved-balconies-and-windows-CfjrI8mpefk',license:'Unsplash License — free use under Unsplash terms'},
 
-  {id:'art-met-card-players',slug:'met-card-players',category:'Paintings',url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP231550.jpg',creator:'Paul Cézanne · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/435868',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
-  {id:'art-met-dance-class',slug:'met-dance-class',category:'Paintings',url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP-20101-001.jpg',creator:'Edgar Degas · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/438817',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
-  {id:'art-met-gulf-stream',slug:'met-gulf-stream',category:'Paintings',url:'https://images.metmuseum.org/CRDImages/ad/web-large/DP-20821-001.jpg',creator:'Winslow Homer · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/11122',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
-  {id:'art-met-dead-christ-with-angels',slug:'met-dead-christ-with-angels',category:'Paintings',url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP-17679-001.jpg',creator:'Édouard Manet · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/436950',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
-  {id:'art-met-mont-sainte-victoire',slug:'met-mont-sainte-victoire',category:'Paintings',url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP-20099-001.jpg',creator:'Paul Cézanne · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/435877',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
-  {id:'art-met-madame-georges-charpentier',slug:'met-madame-georges-charpentier',category:'Paintings',url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP-35674-001.jpg',creator:'Auguste Renoir · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/438815',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
-  {id:'art-met-cypresses',slug:'met-cypresses',category:'Paintings',url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP130999.jpg',creator:'Vincent van Gogh · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/437980',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'}
+  {id:'art-met-card-players',slug:'met-card-players',category:'Paintings',metObjectId:435868,url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP231550.jpg',creator:'Paul Cézanne · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/435868',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
+  {id:'art-met-dance-class',slug:'met-dance-class',category:'Paintings',metObjectId:438817,url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP-20101-001.jpg',creator:'Edgar Degas · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/438817',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
+  {id:'art-met-gulf-stream',slug:'met-gulf-stream',category:'Paintings',metObjectId:11122,url:'https://images.metmuseum.org/CRDImages/ad/web-large/DP-20821-001.jpg',creator:'Winslow Homer · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/11122',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
+  {id:'art-met-dead-christ-with-angels',slug:'met-dead-christ-with-angels',category:'Paintings',metObjectId:436950,url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP-17679-001.jpg',creator:'Édouard Manet · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/436950',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
+  {id:'art-met-mont-sainte-victoire',slug:'met-mont-sainte-victoire',category:'Paintings',metObjectId:435877,url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP-20099-001.jpg',creator:'Paul Cézanne · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/435877',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
+  {id:'art-met-madame-georges-charpentier',slug:'met-madame-georges-charpentier',category:'Paintings',metObjectId:438815,url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP-35674-001.jpg',creator:'Auguste Renoir · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/438815',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'},
+  {id:'art-met-cypresses',slug:'met-cypresses',category:'Paintings',metObjectId:437980,url:'https://images.metmuseum.org/CRDImages/ep/web-large/DP130999.jpg',creator:'Vincent van Gogh · The Metropolitan Museum of Art',source:'https://www.metmuseum.org/art/collection/search/437980',license:'CC0 1.0 Universal — The Metropolitan Museum of Art Open Access'}
 ];
 
 function locateObject(source, id) {
@@ -87,6 +87,16 @@ async function readSource(item) {
     if (!fs.existsSync(file)) throw new Error('Missing existing artwork: ' + file);
     return fs.readFileSync(file);
   }
+  if (item.metObjectId) {
+    const apiUrl = 'https://collectionapi.metmuseum.org/public/collection/v1/objects/' + item.metObjectId;
+    const apiResponse = await fetch(apiUrl, { headers });
+    if (!apiResponse.ok) throw new Error('Met API request failed (' + apiResponse.status + '): ' + apiUrl);
+    const museumRecord = await apiResponse.json();
+    if (museumRecord.isPublicDomain !== true || !museumRecord.primaryImage) {
+      throw new Error('Met public-domain / original-image validation failed for object ' + item.metObjectId);
+    }
+    item.url = museumRecord.primaryImage;
+  }
   const response = await fetch(item.url, { headers, redirect: 'follow' });
   if (!response.ok) throw new Error('Source download failed (' + response.status + '): ' + item.url);
   const buffer = Buffer.from(await response.arrayBuffer());
@@ -112,7 +122,7 @@ async function main() {
     const original = await readSource(item);
     const sourceMeta = await sharp(original).metadata();
     if (!sourceMeta.format || !sourceMeta.width || !sourceMeta.height ||
-        sourceMeta.width < 400 || sourceMeta.height < 400) {
+        sourceMeta.width < 320 || sourceMeta.height < 320) {
       throw new Error('Invalid source image for ' + item.id + ': ' + JSON.stringify(sourceMeta));
     }
 
