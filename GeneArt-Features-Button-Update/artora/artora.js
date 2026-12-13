@@ -3,6 +3,8 @@
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const canvas = $('#artboard');
+const canvasWrap = $('#canvasWrap');
+const selectionMarquee = $('#selectionMarquee');
 const ctx = canvas.getContext('2d');
 const signatureCanvas = $('#signatureCanvas');
 const sigCtx = signatureCanvas.getContext('2d');
@@ -247,8 +249,8 @@ function renderCanvas(showSelection){
  const selected=doc.layers.find(l=>l.id===doc.selected);
  if(showSelection!==false&&selected&&!selected.locked)drawSelection(selected);
  if(showSelection!==false&&cropRect){
-  ctx.save();ctx.fillStyle='#1689e622';ctx.fillRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);
-  ctx.strokeStyle='#1689e6';ctx.lineWidth=2;ctx.setLineDash([7,4]);ctx.strokeRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);ctx.restore();
+  ctx.save();ctx.fillStyle='rgba(0,120,215,.24)';ctx.fillRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);
+  ctx.strokeStyle='#0878d1';ctx.lineWidth=2;ctx.setLineDash([7,4]);ctx.strokeRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);ctx.restore();
  }
 }
 function fitCanvas(){
@@ -714,34 +716,21 @@ let textEditor = $('#textEditor');
 drawSelection = function(layer) {
  const b=getBounds(layer);
  if(activeTool!=='select')return;
- const r=canvas.getBoundingClientRect();
- const scale=doc.width/Math.max(1,r.width);
- const handleSize=9*scale;
- ctx.save();
- ctx.setLineDash([]);
- ctx.strokeStyle='rgba(35,145,208,.42)';
- ctx.lineWidth=4*scale;
- ctx.strokeRect(b.x,b.y,b.w,b.h);
- ctx.strokeStyle='#167fb4';
- ctx.lineWidth=1.5*scale;
- ctx.setLineDash([6*scale,3*scale]);
- ctx.strokeRect(b.x,b.y,b.w,b.h);
- ctx.setLineDash([]);
- const points=[
-  [b.x,b.y],[b.x+b.w/2,b.y],[b.x+b.w,b.y],
-  [b.x+b.w,b.y+b.h/2],[b.x+b.w,b.y+b.h],
-  [b.x+b.w/2,b.y+b.h],[b.x,b.y+b.h],[b.x,b.y+b.h/2]
- ];
+ const r=canvas.getBoundingClientRect(),scale=doc.width/Math.max(1,r.width);
+ const handleSize=12*scale,half=handleSize/2;
+ ctx.save();ctx.setLineDash([]);
+ ctx.strokeStyle='rgba(35,145,208,.65)';ctx.lineWidth=4*scale;ctx.strokeRect(b.x,b.y,b.w,b.h);
+ ctx.strokeStyle='#087bb5';ctx.lineWidth=1.8*scale;ctx.setLineDash([6*scale,3*scale]);ctx.strokeRect(b.x,b.y,b.w,b.h);ctx.setLineDash([]);
+ const points=[[b.x,b.y],[b.x+b.w/2,b.y],[b.x+b.w,b.y],[b.x+b.w,b.y+b.h/2],[b.x+b.w,b.y+b.h],[b.x+b.w/2,b.y+b.h],[b.x,b.y+b.h],[b.x,b.y+b.h/2]];
  points.forEach(function(p){
-  ctx.fillStyle='#ffffff';
-  ctx.strokeStyle='#087bb5';
-  ctx.lineWidth=1.5*scale;
-  ctx.beginPath();
-  ctx.rect(p[0]-handleSize/2,p[1]-handleSize/2,handleSize,handleSize);
-  ctx.fill();ctx.stroke();
+  const cx=Math.max(half,Math.min(doc.width-half,p[0]));
+  const cy=Math.max(half,Math.min(doc.height-half,p[1]));
+  ctx.fillStyle='#fff';ctx.strokeStyle='#075b91';ctx.lineWidth=2*scale;
+  ctx.shadowColor='rgba(0,35,65,.65)';ctx.shadowBlur=2*scale;
+  ctx.beginPath();ctx.rect(cx-half,cy-half,handleSize,handleSize);ctx.fill();ctx.stroke();
  });
  ctx.restore();
-};
+};;
 
 function selectionHandleAt(layer, point) {
  const b = getBounds(layer);
@@ -751,11 +740,19 @@ function selectionHandleAt(layer, point) {
   {name:'s',x:b.x+b.w/2,y:b.y+b.h},{name:'sw',x:b.x,y:b.y+b.h},
   {name:'w',x:b.x,y:b.y+b.h/2}
  ];
- const radius = Math.max(7, 10 * doc.width / canvas.getBoundingClientRect().width);
+ const radius = Math.max(12, 14 * doc.width / canvas.getBoundingClientRect().width);
  for (const h of points) {
   if (Math.abs(point.x-h.x)<=radius && Math.abs(point.y-h.y)<=radius) return h.name;
  }
  return null;
+}
+function resizeCursorForHandle(handle) {
+ if(!handle)return 'default';
+ if(handle==='n'||handle==='s')return 'ns-resize';
+ if(handle==='e'||handle==='w')return 'ew-resize';
+ if(handle==='nw'||handle==='se')return 'nwse-resize';
+ if(handle==='ne'||handle==='sw')return 'nesw-resize';
+ return 'default';
 }
 function resizeLayerFromOriginal(layer, original, handle, startPoint, currentPoint) {
  const ob = getBounds(original);
@@ -959,7 +956,7 @@ function pointerDownUpgrade(event) {
  }
  if(activeTool==='crop') {
   cropRect={x:point.x,y:point.y,w:0,h:0};
-  pointerAction={kind:'crop',start:point};renderCanvas(false);return;
+  pointerAction={kind:'crop',start:point};renderCanvas(true);return;
  }
  if(activeTool==='select') {
   const selected=selectedLayer();
@@ -995,7 +992,7 @@ function pointerMoveUpgrade(event) {
   action.layer.w=Math.abs(point.x-action.start.x);action.layer.h=Math.abs(point.y-action.start.y);renderCanvas(false);
  } else if(action.kind==='crop') {
   cropRect={x:Math.min(action.start.x,point.x),y:Math.min(action.start.y,point.y),w:Math.abs(point.x-action.start.x),h:Math.abs(point.y-action.start.y)};
-  renderCanvas(false);
+  renderCanvas(true);
  } else if(action.kind==='move') {
   const dx=point.x-action.start.x,dy=point.y-action.start.y;
   if(action.layer.type==='path') {
@@ -2728,18 +2725,33 @@ function maskCanvasFromOutline(outline) {
   }
   mctx.fill();return mask;
 }
+function hideSelectionMarquee() {
+ if(!selectionMarquee)return;
+ selectionMarquee.hidden=true;selectionMarquee.style.display='none';
+}
+function updateSelectionMarquee(bounds) {
+ if(!selectionMarquee||!canvasWrap||!bounds||!doc)return;
+ const canvasRect=canvas.getBoundingClientRect(),wrapRect=canvasWrap.getBoundingClientRect();
+ if(!canvasRect.width||!canvasRect.height)return;
+ const sx=canvasRect.width/doc.width,sy=canvasRect.height/doc.height;
+ selectionMarquee.style.left=(canvasRect.left-wrapRect.left+bounds.x*sx)+'px';
+ selectionMarquee.style.top=(canvasRect.top-wrapRect.top+bounds.y*sy)+'px';
+ selectionMarquee.style.width=Math.max(1,bounds.w*sx)+'px';
+ selectionMarquee.style.height=Math.max(1,bounds.h*sy)+'px';
+ selectionMarquee.hidden=false;selectionMarquee.style.display='block';
+}
 function setActiveSelection(mask,bounds,outline) {
   activeSelectionMask=mask;
   activeSelectionTint=buildSelectionTint(mask);
   activeSelectionBounds=bounds;
   activeSelectionOutline=outline||{mode:'rect',x:bounds.x,y:bounds.y,w:bounds.w,h:bounds.h};
-  selectionPreview=null;
+  selectionPreview=null;hideSelectionMarquee();
   renderCanvas(true);
   say('Selection created. Blue shading marks the selected pixels. Use Delete, Copy to new layer or Crop to selection.');
 }
 function clearActiveSelection() {
   activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;selectionPreview=null;
-  renderCanvas(true);
+  hideSelectionMarquee();renderCanvas(true);
 }
 function drawSelectionOutline(ctx2, outline) {
   if(!outline)return;
@@ -2779,7 +2791,7 @@ renderCanvas=function(showSelection) {
     overlay.restore();
     drawSelectionOutline(overlay,activeSelectionOutline);
   }
-  if(selectionPreview) {
+  if(selectionPreview&&(!selectionMarquee||selectionMarquee.hidden)) {
     const p=selectionPreview;
     overlay.save();
     overlay.fillStyle='rgba(38,153,232,.30)';
@@ -2801,20 +2813,21 @@ renderCanvas=function(showSelection) {
 function beginRegionSelection(mode,point,event) {
   if(canvas.setPointerCapture)canvas.setPointerCapture(event.pointerId);
   pointerAction={kind:'region-selection',mode,start:point,points:[point]};
-  selectionPreview={mode,points:[point],bounds:{x:point.x,y:point.y,w:0,h:0}};
+  selectionPreview={mode,points:[point],bounds:{x:point.x,y:point.y,w:1,h:1}};
   activeSelectionMask=null;activeSelectionTint=null;activeSelectionBounds=null;activeSelectionOutline=null;
-  $('#stageHint').hidden=true;renderCanvas(true);
+  $('#stageHint').hidden=true;updateSelectionMarquee(selectionPreview.bounds);renderCanvas(true);
 }
 function updateRegionSelection(point) {
   const action=pointerAction;if(!action||action.kind!=='region-selection')return;
   if(action.mode==='lasso')action.points.push(point);
   const points=action.mode==='lasso'?action.points:[action.start,point];
   selectionPreview={mode:action.mode,points:points,bounds:pointBounds(points)};
+  updateSelectionMarquee(selectionPreview.bounds);
   renderCanvas(true);
 }
 function finishRegionSelection() {
   const action=pointerAction;if(!action||action.kind!=='region-selection')return;
-  pointerAction=null;
+  pointerAction=null;hideSelectionMarquee();
   const bounds=pointBounds(action.mode==='lasso'?action.points:[action.start,selectionPreview.points[selectionPreview.points.length-1]]);
   if(bounds.w<2||bounds.h<2){selectionPreview=null;renderCanvas(true);say('Selection is too small.');return;}
   const outline=action.mode==='lasso'?{mode:'lasso',points:action.points}:Object.assign({mode:action.mode},bounds);
@@ -2982,6 +2995,12 @@ pointerDownUpgrade=function(event) {
 pointerMoveUpgrade=function(event) {
   if(pointerAction&&pointerAction.kind==='region-selection'){
     event.preventDefault();event.stopImmediatePropagation();updateRegionSelection(pointFromEvent(event));return;
+  }
+  if(!pointerAction&&activeTool==='select'&&doc&&event.target===canvas){
+    const selected=selectedLayer();
+    const handle=selected&&!selected.locked?selectionHandleAt(selected,pointFromEvent(event)):null;
+    canvas.style.cursor=resizeCursorForHandle(handle);
+    if(handle)return;
   }
   priorPointerMoveSelection(event);
 };
