@@ -33,9 +33,9 @@
   </section>
 
   <footer class="splash-loading" aria-live="polite">
-    <div class="splash-loading-row"><strong id="loadingStatus">Loading your workspace</strong><span><b id="loadingCountdown">5</b><small> sec</small></span></div>
+    <div class="splash-loading-row"><strong id="loadingStatus">Loading your workspace</strong><span><b id="loadingCountdown">1</b><small> sec</small></span></div>
     <div class="splash-progress" role="progressbar" aria-label="Loading Artora" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadingProgressBar"><i id="loadingProgress"></i></div>
-    <div class="splash-footer-row"><span>ARTORA × GENEART</span><span id="offlineFooterStatus">PREPARING OFFLINE WORKSPACE</span><span>OPENING IN <b id="loadingFooterCountdown">5</b> SECONDS</span></div>
+    <div class="splash-footer-row"><span>ARTORA × GENEART</span><span id="offlineFooterStatus">PREPARING OFFLINE WORKSPACE</span><span>OPENING IN <b id="loadingFooterCountdown">1</b> SECONDS</span></div>
   </footer>
   <div class="splash-legal-row" aria-label="Studio credit">
     <span class="splash-studio-credit">Made ZGene Network Studio</span>
@@ -43,41 +43,9 @@
   </div>
 </main>
 <script>
-/* Load the second hand-painted studio scene from offline-cached AVIF data chunks. */
-window.artoraSplashArtworkReady = (async function () {
-  var image = document.getElementById('splashArtwork');
-  var files = [
-    'assets/splash-image/part-01.txt','assets/splash-image/part-02.txt','assets/splash-image/part-03.txt',
-    'assets/splash-image/part-04.txt','assets/splash-image/part-05.txt','assets/splash-image/part-06.txt',
-    'assets/splash-image/part-07.txt','assets/splash-image/part-08.txt','assets/splash-image/part-09.txt',
-    'assets/splash-image/part-10.txt','assets/splash-image/part-11a.txt','assets/splash-image/part-11b.txt',
-    'assets/splash-image/part-11c.txt','assets/splash-image/part-11d.txt','assets/splash-image/part-12.txt'
-  ];
-  try {
-    var pieces = await Promise.all(files.map(async function (path) {
-      var response = await fetch(new URL(path, document.baseURI), { cache: 'force-cache' });
-      if (!response.ok) throw new Error('Splash artwork chunk failed: ' + path);
-      return response.text();
-    }));
-    var binary = atob(pieces.join(''));
-    var bytes = new Uint8Array(binary.length);
-    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    var objectUrl = URL.createObjectURL(new Blob([bytes], { type: 'image/avif' }));
-    image.src = objectUrl;
-    await image.decode();
-    image.dataset.handpaintedReady = 'true';
-    return true;
-  } catch (error) {
-    image.dataset.handpaintedReady = 'fallback';
-    console.warn('Artora is using its built-in splash fallback artwork.', error);
-    return false;
-  }
-})();
-</script>
-<script>
 (function () {
   'use strict';
-  var duration=5000,startedAt=Date.now(),redirected=false,deferredInstallPrompt=null,timer=null;
+  var duration=900,startedAt=Date.now(),redirected=false,deferredInstallPrompt=null,timer=null;
   var countdown=document.getElementById('loadingCountdown');
   var footerCountdown=document.getElementById('loadingFooterCountdown');
   var progress=document.getElementById('loadingProgress');
@@ -86,17 +54,8 @@ window.artoraSplashArtworkReady = (async function () {
   var offlineFooter=document.getElementById('offlineFooterStatus');
   var installButton=document.getElementById('installArtora');
 
-  var offlinePreparation=Promise.resolve(false);
-  if('serviceWorker' in navigator && location.protocol!=='file:'){
-    status.textContent='Preparing your offline workspace';
-    offlineFooter.textContent='CACHING EDITOR FILES';
-    offlinePreparation=navigator.serviceWorker.register('./sw.js',{scope:'./'})
-      .then(function(){return navigator.serviceWorker.ready;})
-      .then(function(){offlineFooter.textContent='OFFLINE WORKSPACE READY';return true;})
-      .catch(function(){offlineFooter.textContent='ONLINE WORKSPACE';return false;});
-  } else {
-    offlineFooter.textContent='BROWSER-ONLY SESSION';
-  }
+  status.textContent='Opening your creative workspace';
+  offlineFooter.textContent='LAUNCHING EDITOR';
 
   window.addEventListener('beforeinstallprompt',function(event){
     event.preventDefault();
@@ -126,12 +85,12 @@ window.artoraSplashArtworkReady = (async function () {
     offlineFooter.textContent='INSTALLED · OFFLINE WORKSPACE';
   });
 
-  function openEditor(offlineReady){
+  function openEditor(){
     if(redirected)return;
     redirected=true;
     if(timer)window.clearInterval(timer);
-    status.textContent=offlineReady?'Your offline-ready canvas is prepared':'Your creative workspace is ready';
-    offlineFooter.textContent=offlineReady?'OFFLINE WORKSPACE READY':'OPENING EDITOR';
+    status.textContent='Your creative workspace is ready';
+    offlineFooter.textContent='OPENING EDITOR';
     countdown.textContent='0';
     footerCountdown.textContent='0';
     progress.style.width='100%';
@@ -140,12 +99,10 @@ window.artoraSplashArtworkReady = (async function () {
       window.sessionStorage.setItem('artoraLaunchAfterSplash','1');
       window.localStorage.setItem('artoraLaunchAfterSplash','1');
     }catch(storageError){}
-    window.setTimeout(function(){
-      var destination=new URL('./',window.location.href);
-      destination.search=window.location.search;
-      destination.searchParams.set('launch','1');
-      window.location.replace(destination.href);
-    },350);
+    var destination=new URL('./',window.location.href);
+    destination.search=window.location.search;
+    destination.searchParams.set('launch','1');
+    window.location.replace(destination.href);
   }
 
   timer=window.setInterval(function(){
@@ -162,7 +119,7 @@ window.artoraSplashArtworkReady = (async function () {
       window.clearInterval(timer);
       status.textContent='Opening your canvas';
       offlineFooter.textContent='OPENING EDITOR';
-      Promise.resolve(window.artoraSplashArtworkReady).finally(function(){openEditor(false);});
+      openEditor();
     }
   },40);
 })();
