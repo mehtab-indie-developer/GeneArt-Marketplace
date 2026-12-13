@@ -17,6 +17,7 @@ const CATEGORIES = [
   { name: 'Apps & Games', image: 'assets/categories/apps-games.webp', mark: 'GM' },
   { name: 'Tools', image: 'assets/categories/tools.webp', mark: 'TL' },
   { name: 'Art', image: 'assets/categories/art.webp', mark: 'AR' },
+  { name: 'Wallpapers', image: 'assets/wallpapers/unsplash-desert-dune-preview.webp', mark: 'WP' },
   { name: 'VFX', image: 'assets/categories/vfx.webp', mark: 'FX' },
   { name: 'Animation', image: 'assets/categories/animation.webp', mark: 'AM' },
   { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' },
@@ -3069,6 +3070,9 @@ function updateSoundButton() {
   button.classList.toggle('is-muted', !state.soundEnabled);
 }
 function categoryCard(category) {
+  const wallpaperCount = category.name === 'Wallpapers'
+    ? ASSETS.filter(asset => asset && asset.wallpaper === true).length
+    : null;
   const art = `
     <span class="category-art">
       <span class="category-fallback">
@@ -3102,7 +3106,7 @@ function categoryCard(category) {
       data-category="${escapeHTML(category.name)}">
       ${art}
       <span class="category-meta">
-        <strong>${escapeHTML(category.name)}</strong>
+        <span class="category-meta-copy"><strong>${escapeHTML(category.name)}</strong>${wallpaperCount !== null ? `<small>${wallpaperCount} downloadable wallpapers</small>` : ''}</span>
         <span class="category-arrow">↗</span>
       </span>
     </button>`;
@@ -3685,7 +3689,7 @@ function filteredAssets() {
   let list = ASSETS.filter(asset => {
     const searchable = `${asset.name} ${asset.category} ${asset.description} ${asset.tags.join(' ')} ${asset.platforms.map(platform => platform.name).join(' ')}`.toLowerCase();
     const matchesSearch = !state.search || searchable.includes(state.search.toLowerCase());
-    const matchesCategory = state.category === 'all' || asset.category === state.category;
+    const matchesCategory = state.category === 'all' || (state.category === 'Wallpapers' ? asset.wallpaper === true : asset.category === state.category);
     // UI Audio subcategories are intentionally combined in one shared sound-pack detail page.
     const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Art' || state.category === 'VFX';
     const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
