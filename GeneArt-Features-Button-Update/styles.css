@@ -8279,7 +8279,8 @@ body.ga-preview-open{overflow:hidden}
 .ga-art-download-grid button:disabled{opacity:.6;cursor:wait}
 .ga-art-download-note{margin:9px 0 14px!important;color:#799080!important;font-size:8px!important;line-height:1.65!important}
 .ga-art-creator{display:grid;gap:5px;padding-top:12px;border-top:1px solid rgba(180,255,198,.1)}
-.ga-art-creator strong{color:#d7f2df;font-size:10px}\n.ga-art-creator a{color:#8be7b1;font-size:8px;font-weight:850;letter-spacing:.06em;text-decoration:none}.ga-art-creator a:hover{color:#fff;text-decoration:underline}
+.ga-art-creator strong{color:#d7f2df;font-size:10px}
+.ga-art-creator a{color:#8be7b1;font-size:8px;font-weight:850;letter-spacing:.06em;text-decoration:none}.ga-art-creator a:hover{color:#fff;text-decoration:underline}
 .ga-art-tag-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
 .ga-art-tag-list span{padding:5px 7px;border:1px solid rgba(160,255,185,.12);border-radius:5px;background:rgba(255,255,255,.025);color:#9bb7a3;font-size:7px}
 .ga-art-main-stage:fullscreen{width:100vw;height:100vh;min-height:100vh;border:0;border-radius:0}
