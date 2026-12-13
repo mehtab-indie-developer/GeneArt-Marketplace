@@ -11,6 +11,8 @@ const OBJ = [
   'f 3 7 8 4','f 5 1 4 8',''
 ].join('\n');
 
+const TEST_TEXTURE_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC', 'base64');
+
 const GLTF_TRIANGLE = {
   asset: { version: '2.0' },
   scene: 0,
@@ -236,6 +238,41 @@ const GLTF_BIN = (() => {
     assert.equal(await page.locator('#exportTop').isEnabled(), true, 'Top export did not unlock');
     const normalizedScale = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.scale);
     assert(normalizedScale.every(value => value > 1), 'Generated model lost its fitted source scale');
+
+    // Texture Studio imports onto the selected clone material and exposes a real UV layout editor.
+    await page.locator('.studio-nav .nav[data-page="texture"]').click();
+    const textureCard = page.locator('#textureAssetGrid .texture-asset-card').first();
+    const textureChooserPromise = page.waitForEvent('filechooser');
+    await textureCard.locator('[data-texture-action="import"]').click();
+    const textureChooser = await textureChooserPromise;
+    await textureChooser.setFiles({ name: 'geneart-uv-test.png', mimeType: 'image/png', buffer: TEST_TEXTURE_PNG });
+    await page.waitForFunction(() => {
+      const state = window.__GENEART_STUDIO_TEST__?.selectedTextureUVState;
+      return state?.texture === true && state?.hasUV === true;
+    }, null, { timeout: 15000 });
+    assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.selectedTextureUVState.autoUV), true, 'Texture import did not create UVs for the OBJ mesh that had no UV attribute');
+    assert.equal(await page.locator('.texture-asset-editor').isVisible(), true, 'Texture import did not open its UV editor');
+    assert.equal(await page.locator('.texture-uv-canvas').isVisible(), true, 'UV layout canvas was not displayed');
+    assert((await page.locator('.texture-uv-preview-note').innerText()).includes('Auto box-projected UVs'), 'UV preview did not identify generated UV layout');
+    await page.locator('[data-edit-prop="repeatU"]').evaluate(el => { el.value = '2'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.locator('[data-edit-prop="repeatV"]').evaluate(el => { el.value = '1.5'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.locator('[data-edit-prop="offsetU"]').evaluate(el => { el.value = '0.35'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.locator('[data-edit-prop="rotation"]').evaluate(el => { el.value = '90'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.locator('[data-edit-prop="flipV"]').check();
+    let uvState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.selectedTextureUVState);
+    assert(Math.abs(uvState.repeat[0] - 2) < 0.001 && Math.abs(uvState.repeat[1] + 1.5) < 0.001, 'UV scale or vertical flip did not update the live texture');
+    assert(Math.abs(uvState.offset[0] - 0.35) < 0.001, 'UV offset did not update the live texture');
+    assert(Math.abs(uvState.rotation - Math.PI / 2) < 0.02, 'UV rotation did not update the live texture');
+    await page.locator('[data-texture-action="apply-edit"]').click();
+    assert.equal(await page.evaluate(() => window.__GENEART_STUDIO_TEST__.exactMatch), true, 'Auto-generated UVs should not invalidate exact vertex/index clone verification');
+    await page.locator('[data-texture-action="fit-uv"]').click();
+    uvState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.selectedTextureUVState);
+    assert(Math.abs(uvState.repeat[0] - 1) < 0.001 && Math.abs(uvState.repeat[1] - 1) < 0.001, 'Fit 0-1 did not reset texture scale');
+    assert(Math.abs(uvState.offset[0]) < 0.001 && Math.abs(uvState.rotation) < 0.001, 'Fit 0-1 did not reset texture offset and rotation');
+    await page.locator('[data-texture-action="stretch-uv"]').click();
+    uvState = await page.evaluate(() => window.__GENEART_STUDIO_TEST__.selectedTextureUVState);
+    assert(uvState.repeat[0] > 0 && uvState.repeat[1] > 0, 'Stretch to UVs did not set a valid texture scale');
+    await page.locator('.studio-nav .nav[data-page="studio"]').click();
 
     // Variation controls, material presets and inspector sliders.
     await page.locator('#strength').evaluate(el => { el.value = '30'; el.dispatchEvent(new Event('input', { bubbles: true })); });
