@@ -1,0 +1,63 @@
+name: VibeEdit keyframe browser tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'GeneArt-Features-Button-Update/vibeedit/**'
+      - 'tests/vibeedit-keyframe-smoke.cjs'
+      - '.github/workflows/vibeedit-keyframe-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vibeedit-keyframe-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  keyframe-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install browser test tools
+        run: |
+          npm install --no-save wrangler playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start GeneArt Worker locally
+        run: |
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/vibeedit-wrangler.log 2>&1 &
+          echo $! > /tmp/vibeedit-wrangler.pid
+          for i in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:8787/vibeedit/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/vibeedit-wrangler.log
+          exit 1
+
+      - name: Test VibeEdit themes and keyframe animation in Chromium
+        run: node tests/vibeedit-keyframe-smoke.cjs
+
+      - name: Upload VibeEdit keyframe browser preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vibeedit-keyframe-browser-preview
+          path: test-results/vibeedit-keyframes.png
+          if-no-files-found: ignore
+
+      - name: Print Worker logs on failure
+        if: failure()
+        run: cat /tmp/vibeedit-wrangler.log
