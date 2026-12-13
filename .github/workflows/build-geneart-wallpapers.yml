@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/build-geneart-wallpapers.yml"
+      - ".github/scripts/build-geneart-wallpapers.js"
   workflow_dispatch:
 
 permissions:
