@@ -417,21 +417,18 @@ function renderCreatorVideos(profile,isOwner){
   const imageUrl=validUrl(String(video.thumbnailUrl||video.thumbnail||''));
   if(imageUrl){const image=document.createElement('img');image.src=imageUrl;image.alt='';image.loading='lazy';thumb.append(image);}
   else thumb.textContent='▶';
-  const detailItem={video,profile,gCode:currentProfileCode,contentType:String(video.contentType||'video').toLowerCase()==='short'?'short':'video'};
-  const thumbLink=document.createElement('button');thumbLink.type='button';thumbLink.className='gtv-feed-video-thumb-link gtv-profile-video-detail-trigger';
-  thumbLink.setAttribute('aria-label','Open details for '+String(video.title||'video'));thumbLink.append(thumb);
-  thumbLink.addEventListener('click',()=>showVideoDetail(detailItem));
+  const thumbLink=document.createElement('div');thumbLink.className='gtv-feed-video-thumb-link gtv-profile-video-detail-trigger';
+  thumbLink.append(thumb);
   const info=document.createElement('div');info.className='gtv-profile-video-info';
   const tags=document.createElement('div');tags.className='gtv-profile-video-tags';
   const typeTag=document.createElement('span');typeTag.className='gtv-video-type-tag';typeTag.textContent=(video.contentType||'video')==='short'?'SHORT':'VIDEO';tags.append(typeTag);
   (Array.isArray(video.categories)?video.categories:[]).forEach(category=>{const tag=document.createElement('span');tag.className='gtv-video-category-tag';tag.textContent=String(category);tags.append(tag);});
-  const title=document.createElement('button');title.type='button';title.className='gtv-profile-video-title-button';title.textContent=String(video.title||'Untitled upload');
-  title.addEventListener('click',()=>showVideoDetail(detailItem));
+  const title=document.createElement('p');title.className='gtv-profile-video-title-text';title.textContent=String(video.title||'Untitled upload');
   const meta=document.createElement('span');
   const status=String(video.status||(video.approved===true?'approved':'uploaded')).toLowerCase();
   const statusLabel=status==='approved'?'Approved':status==='pending'?'Pending review':status==='rejected'?'Not approved':'Uploaded';
   meta.textContent=(video.createdAt?new Date(video.createdAt).toLocaleDateString()+' · ':'')+statusLabel;
-  info.append(tags,title,meta);
+  info.append(title,tags,meta);
   if(video.description){const description=document.createElement('p');description.className='gtv-profile-video-description';description.textContent=String(video.description);info.append(description);}
   card.append(thumbLink,info);
   if(isOwner){
@@ -766,9 +763,8 @@ function createFeedVideoCard(item){
   const image=document.createElement('img');image.src=thumbnailUrl||'https://img.youtube.com/vi/'+encodeURIComponent(videoId)+'/hqdefault.jpg';
   image.alt='';image.loading='lazy';thumb.append(image);
  }else thumb.textContent='▶';
- const thumbLink=document.createElement('button');thumbLink.type='button';thumbLink.className='gtv-feed-video-thumb-link';
- thumbLink.setAttribute('aria-label','Open details for '+String(video.title||'video'));thumbLink.append(thumb);
- thumbLink.addEventListener('click',()=>showVideoDetail(item));card.append(thumbLink);
+ const thumbLink=document.createElement('div');thumbLink.className='gtv-feed-video-thumb-link';
+ thumbLink.append(thumb);card.append(thumbLink);
  const info=document.createElement('div');info.className='gtv-feed-video-info';
  const creatorRow=document.createElement('div');creatorRow.className='gtv-feed-creator-row';
  const avatar=makeAvatarFrame(profile.avatar||'avatar-01');avatar.classList.add('gtv-feed-creator-avatar');creatorRow.append(avatar);
@@ -778,8 +774,8 @@ function createFeedVideoCard(item){
  if(item.isTest){creator.title='Separate GTV test catalogue';}
  else{creator.type='button';creator.title='Open creator profile';creator.addEventListener('click',()=>showProfile(item.gCode));}
  creatorRow.append(creator);
- const title=document.createElement('button');title.type='button';title.className='gtv-feed-video-title gtv-feed-video-title-button';
- title.textContent=String(video.title||'Untitled video');title.addEventListener('click',()=>showVideoDetail(item));
+ const title=document.createElement('p');title.className='gtv-feed-video-title gtv-feed-video-title-display';
+ title.textContent=String(video.title||'Untitled video');
  const tags=document.createElement('div');tags.className='gtv-feed-video-tags';
  const typeTag=document.createElement('span');typeTag.className='gtv-video-type-tag';typeTag.textContent=item.contentType==='short'?'SHORT':'VIDEO';tags.append(typeTag);
  if(item.isTest){const testTag=document.createElement('span');testTag.className='gtv-test-content-tag';testTag.textContent='TEST DATA';tags.append(testTag);}
@@ -789,7 +785,7 @@ function createFeedVideoCard(item){
  const description=document.createElement('p');description.className='gtv-feed-video-description';description.textContent=String(video.description||'');
  const meta=document.createElement('span');meta.className='gtv-feed-video-date';
  const date=video.createdAt?new Date(video.createdAt):null;meta.textContent=date&&!Number.isNaN(date.getTime())?date.toLocaleDateString():'';
- info.append(creatorRow,title,tags);if(description.textContent)info.append(description);if(meta.textContent)info.append(meta);
+ info.append(title,creatorRow,tags);if(description.textContent)info.append(description);if(meta.textContent)info.append(meta);
  const actions=document.createElement('div');actions.className='gtv-feed-video-actions';
  if(!item.isTest){
   const gtvSubscribe=document.createElement('button');gtvSubscribe.type='button';gtvSubscribe.className='gtv-gtv-subscribe-button';
