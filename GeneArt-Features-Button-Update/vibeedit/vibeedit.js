@@ -116,7 +116,7 @@ const STICKER_CATALOG={
   'BOOM!','POW!','ZAP!','BANG!','POP!','WOW!','WHOOSH','SPARK','BLAST','GLOW UP','LEVEL UP','FLASH','HYPE!','EPIC!','SMASH','CLAP!','SWOOSH','CLICK!','DING!','KABOOM!','HIT!','ZOOM!'
  ]
 };
-const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
+const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],markers:[],selectedMarkerId:null,selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
 let editorLoadingTimer=null;
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const tempCanvas=document.createElement('canvas'),tempCtx=tempCanvas.getContext('2d',{willReadFrequently:true});
@@ -625,7 +625,7 @@ function updateHistoryButtons(){
  const undo=$('#undoButton'),redo=$('#redoButton');if(undo)undo.disabled=state.historyIndex<=0;if(redo)redo.disabled=state.historyIndex<0||state.historyIndex>=state.history.length-1;
 }
 function historySnapshot(){
- return JSON.stringify({projectName:state.projectName,ratio:state.ratio,backgroundColor:state.backgroundColor,backgroundMode:state.backgroundMode,backgroundAssetId:state.backgroundAssetId,backgroundFit:state.backgroundFit,backgroundScale:state.backgroundScale,backgroundBlur:state.backgroundBlur,fps:state.fps,clips:state.clips,selectedId:state.selectedId,playhead:state.playhead});
+ return JSON.stringify({projectName:state.projectName,ratio:state.ratio,backgroundColor:state.backgroundColor,backgroundMode:state.backgroundMode,backgroundAssetId:state.backgroundAssetId,backgroundFit:state.backgroundFit,backgroundScale:state.backgroundScale,backgroundBlur:state.backgroundBlur,fps:state.fps,clips:state.clips,markers:state.markers,selectedId:state.selectedId,playhead:state.playhead});
 }
 function resetHistory(){
  clearTimeout(state.historyTimer);state.history=[];state.historyIndex=-1;state.historyApplying=false;state.history.push(historySnapshot());state.historyIndex=0;updateHistoryButtons();
@@ -642,7 +642,7 @@ function applyHistory(index){
  if(index<0||index>=state.history.length||index===state.historyIndex)return;
  pausePlayback();clearTimeout(state.historyTimer);const snapshot=JSON.parse(state.history[index]);state.historyApplying=true;
  state.projectName=snapshot.projectName||'Untitled project';state.ratio=snapshot.ratio||'landscape';state.backgroundColor=snapshot.backgroundColor||'#080c16';state.backgroundMode=snapshot.backgroundMode||'color';state.backgroundAssetId=snapshot.backgroundAssetId||'';state.fps=snapshot.fps||30;
- state.clips=Array.isArray(snapshot.clips)?snapshot.clips:[];state.selectedId=snapshot.selectedId||null;state.playhead=Number(snapshot.playhead)||0;
+ state.clips=Array.isArray(snapshot.clips)?snapshot.clips:[];state.markers=Array.isArray(snapshot.markers)?snapshot.markers:[];state.selectedMarkerId=null;state.selectedId=snapshot.selectedId||null;state.playhead=Number(snapshot.playhead)||0;
  $('#projectName').value=state.projectName;$('#aspectRatio').value=state.ratio;$('#frameRate').value=String(state.fps);
  updateBackgroundUI();setCanvasSize(Number($('#previewQuality').value)||540);updateTimeline();renderInspector();drawFrame(state.playhead);
  state.historyIndex=index;state.historyApplying=false;updateHistoryButtons();saveProject(true);showStatus('PROJECT HISTORY RESTORED');
@@ -651,6 +651,26 @@ function seekTimelineAt(event){
  const scroll=$('#timelineScroll');if(!scroll)return;const rect=scroll.getBoundingClientRect();
  state.playhead=clamp((event.clientX-rect.left+scroll.scrollLeft-76)/Math.max(2,state.zoom),0,totalDuration());
  syncMedia(state.playhead,false);drawFrame(state.playhead);updateTimeline();
+}
+function addTimelineMarker(){
+ const time=Math.round(clamp(state.playhead,0,totalDuration())*100)/100;
+ const existing=state.markers.find(marker=>Math.abs(marker.time-time)<.05);
+ if(existing){seekTimelineMarker(existing.id);toast('A marker already exists at this position.');return;}
+ const marker={id:uid(),time,name:'Marker '+String(state.markers.length+1).padStart(2,'0')};
+ state.markers.push(marker);state.selectedMarkerId=marker.id;
+ updateTimeline();scheduleSave();toast(marker.name+' added at '+fmt(time)+'.');
+}
+function seekTimelineMarker(id){
+ const marker=state.markers.find(item=>item.id===id);if(!marker)return;
+ pausePlayback();state.selectedMarkerId=id;state.playhead=clamp(Number(marker.time)||0,0,totalDuration());
+ syncMedia(state.playhead,false);drawFrame(state.playhead);
+ const playhead=$('#timelinePlayhead');if(playhead)playhead.style.left=(76+state.playhead*state.zoom)+'px';
+ $('.timeline-marker').forEach(button=>button.classList.toggle('selected',button.dataset.markerId===id));
+}
+function removeTimelineMarker(id){
+ const marker=state.markers.find(item=>item.id===id);if(!marker)return;
+ state.markers=state.markers.filter(item=>item.id!==id);state.selectedMarkerId=null;
+ updateTimeline();scheduleSave();toast(marker.name+' removed.');
 }
 function addTimelineTrimHandles(node){
  node.insertAdjacentHTML('afterbegin','<span class="clip-trim-handle clip-trim-left" data-trim-edge="left" title="Trim clip start"></span>');
@@ -664,6 +684,21 @@ function updateTimeline(){
  const ruler=$('#ruler');ruler.style.width=width+'px';ruler.innerHTML='';
  const tick=Math.max(10,Math.ceil(duration/12/10)*10);
  for(let time=0;time<=duration;time+=tick){const span=document.createElement('span');span.textContent=fmt(time).slice(0,5);ruler.appendChild(span);}
+ for(const marker of state.markers){
+  const button=document.createElement('button');button.type='button';button.className='timeline-marker'+(marker.id===state.selectedMarkerId?' selected':'');
+  button.dataset.markerId=marker.id;button.style.left=(clamp(Number(marker.time)||0,0,duration)*px)+'px';
+  button.innerHTML='<span aria-hidden="true">◆</span>';
+  button.title=(marker.name||'Marker')+' · '+fmt(marker.time)+' · click to jump · double-click to rename · right-click to remove';
+  button.setAttribute('aria-label',(marker.name||'Marker')+' at '+fmt(marker.time));
+  button.addEventListener('click',event=>{event.stopPropagation();seekTimelineMarker(marker.id);});
+  button.addEventListener('dblclick',event=>{
+   event.preventDefault();event.stopPropagation();
+   const next=window.prompt('Rename timeline marker',marker.name||'Marker');
+   if(next!==null){marker.name=next.trim()||marker.name||'Marker';updateTimeline();scheduleSave();}
+  });
+  button.addEventListener('contextmenu',event=>{event.preventDefault();event.stopPropagation();removeTimelineMarker(marker.id);});
+  ruler.appendChild(button);
+ }
  for(const clip of state.clips){
   const lane=$('[data-track-lane="'+clip.track+'"]');if(!lane)continue;
   const node=document.createElement('button');node.type='button';node.className='timeline-clip track-'+clip.track+(clip.id===state.selectedId?' selected':'');node.dataset.clipId=clip.id;
@@ -714,7 +749,7 @@ function updateTimeline(){
 }
 function selectClip(id){
  const clip=state.clips.find(item=>item.id===id);if(!clip)return;
- state.selectedId=id;
+ state.selectedMarkerId=null;state.selectedId=id;
  if(state.playhead<clip.start||state.playhead>=clip.start+clip.duration)state.playhead=Math.min(clip.start+Math.min(.03,clip.duration*.1),Math.max(clip.start,clip.start+clip.duration-.01));
  syncMedia(state.playhead,false);updateTimeline();renderInspector();drawFrame(state.playhead);scheduleSave();
 }
@@ -1136,7 +1171,7 @@ function updateBackgroundUI(){
 }
 function scheduleSave(){if(state.restoring)return;queueHistorySnapshot();clearTimeout(state.saveTimer);state.saveTimer=setTimeout(()=>saveProject(true),1200);}
 function projectRecord(){
- return{id:state.projectId||uid(),name:state.projectName||'Untitled project',ratio:state.ratio,backgroundColor:state.backgroundColor,backgroundMode:state.backgroundMode,backgroundAssetId:state.backgroundAssetId,fps:state.fps,clips:state.clips.map(c=>({...c})),assetIds:state.assets.map(a=>a.id),updatedAt:Date.now()};
+ return{id:state.projectId||uid(),name:state.projectName||'Untitled project',ratio:state.ratio,backgroundColor:state.backgroundColor,backgroundMode:state.backgroundMode,backgroundAssetId:state.backgroundAssetId,fps:state.fps,clips:state.clips.map(c=>({...c})),markers:state.markers.map(marker=>({...marker})),assetIds:state.assets.map(a=>a.id),updatedAt:Date.now()};
 }
 async function saveProject(silent=false){
  if(!state.db){if(!silent)toast('This browser does not allow local project saving.');return;}
@@ -1145,7 +1180,7 @@ async function saveProject(silent=false){
 }
 async function createProjectFromRecord(rec){
  pausePlayback();state.restoring=true;
- state.projectId=rec.id;state.projectName=rec.name||'Untitled project';state.ratio=rec.ratio||'landscape';state.backgroundColor=rec.backgroundColor||'#080c16';state.backgroundMode=rec.backgroundMode||'color';state.backgroundAssetId=rec.backgroundAssetId||'';state.backgroundFit=rec.backgroundFit||'cover';state.backgroundScale=rec.backgroundScale||1;state.backgroundBlur=rec.backgroundBlur??24;state.fps=rec.fps||30;state.clips=Array.isArray(rec.clips)?rec.clips:[];state.playhead=0;state.selectedId=null;
+ state.projectId=rec.id;state.projectName=rec.name||'Untitled project';state.ratio=rec.ratio||'landscape';state.backgroundColor=rec.backgroundColor||'#080c16';state.backgroundMode=rec.backgroundMode||'color';state.backgroundAssetId=rec.backgroundAssetId||'';state.backgroundFit=rec.backgroundFit||'cover';state.backgroundScale=rec.backgroundScale||1;state.backgroundBlur=rec.backgroundBlur??24;state.fps=rec.fps||30;state.clips=Array.isArray(rec.clips)?rec.clips:[];state.markers=Array.isArray(rec.markers)?rec.markers:[];state.selectedMarkerId=null;state.playhead=0;state.selectedId=null;
  state.assets.forEach(a=>{if(a.url)URL.revokeObjectURL(a.url)});state.assets=[];
  $('#mediaList').innerHTML='';
  for(const id of rec.assetIds||[]){const item=await dbGet('assets',id);if(!item)continue;const a={id:item.id,name:item.name,type:item.type,size:item.size,duration:item.duration||0,blob:item.blob,url:URL.createObjectURL(item.blob)};makeElement(a);state.assets.push(a);const row=document.createElement('div');row.className='media-item';row.dataset.order=String(state.assets.length-1);row.dataset.assetId=a.id;row.dataset.mediaType=a.type;row.innerHTML='<div class="media-thumb">'+(a.type==='video'?'▶':a.type==='audio'?'♫':'▧')+'</div><div class="media-meta"><strong>'+txt(a.name)+'</strong><small>'+a.type.toUpperCase()+' · '+formatBytes(a.size)+'</small></div><div class="media-buttons"><button data-media-add="'+a.id+'" type="button">＋ Timeline</button><button data-media-bg="'+a.id+'" type="button">Background</button></div>';$('#mediaList').appendChild(row);}
@@ -1499,7 +1534,13 @@ function wireIntroEffects(){
  });
 }
 function wireStudioEnhancements(){
- const setTheme=theme=>{document.documentElement.dataset.theme=theme;$('#themeToggleButton').textContent=theme==='light'?'◐ Black':'☼ White';$('#themeToggleButton').setAttribute('aria-label',theme==='light'?'Switch to black theme':'Switch to white theme');};
+ const setTheme=theme=>{
+  const allowed=['dark','light','sky-blue','green-light'],next=allowed.includes(theme)?theme:'dark';
+  document.documentElement.dataset.theme=next;$('#themeToggleButton').value=next;
+  $('#themeToggleButton').setAttribute('aria-label','Choose VibeEdit colour theme');
+  const colors={'dark':'#172433','light':'#f4f7fb','sky-blue':'#0b1d33','green-light':'#eaf4eb'};
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[next];
+ };
  $('#toolRail')?.addEventListener('click',event=>{
   const button=event.target.closest('[data-rail-tool]');if(!button)return;
   const tool=button.dataset.railTool;
@@ -1576,7 +1617,7 @@ function wireStudioEnhancements(){
  if($('#dockExportFormat'))$('#dockExportFormat').value=$('#exportFormat').value;
  if($('#dockExportQuality'))$('#dockExportQuality').value=$('#exportQuality').value;
  if($('#dockFrameRate'))$('#dockFrameRate').value=$('#frameRate').value;
- $('#themeToggleButton').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';setTheme(next);try{localStorage.setItem('vibeedit-theme',next);}catch(_){}});
+ $('#themeToggleButton').addEventListener('change',event=>{const next=event.currentTarget.value;setTheme(next);try{localStorage.setItem('vibeedit-theme',next);}catch(_){}});
 
  $('#editorBottomDock')?.addEventListener('click',event=>{
   const filter=event.target.closest('[data-bottom-filter]');
@@ -1680,7 +1721,7 @@ function init(){
  });
  $('#addTitleButton').addEventListener('click',()=>addTextClip());
  $('#addColorButton').addEventListener('click',addColorCard);
- $('#splitButton').addEventListener('click',splitSelected);$('#deleteButton').addEventListener('click',deleteSelected);$('#duplicateButton').addEventListener('click',duplicateSelected);
+ $('#splitButton').addEventListener('click',splitSelected);$('#deleteButton').addEventListener('click',deleteSelected);$('#duplicateButton').addEventListener('click',duplicateSelected);$('#addMarkerButton').addEventListener('click',addTimelineMarker);
  $('#playButton').addEventListener('click',playPlayback);
  $('#stopButton').addEventListener('click',()=>{pausePlayback();state.playhead=0;syncMedia(0,false);drawFrame(0);updateTimeline();});
  $('#aspectRatio').addEventListener('change',e=>{state.ratio=e.target.value;setCanvasSize(Number($('#previewQuality').value)||540);drawFrame(state.playhead);scheduleSave();});
@@ -1714,7 +1755,7 @@ function init(){
  $('#saveProjectButton').addEventListener('click',()=>saveProject(false));
  $('#saveProjectFileButton').addEventListener('click',exportProjectRecipe);
  $('#projectName').addEventListener('change',e=>{state.projectName=e.target.value.trim()||'Untitled project';scheduleSave();});
- $('#newProjectButton').addEventListener('click',()=>{if(state.clips.length&&!confirm('Start a new project? Save the current project first if you need it later.'))return;state.assets.forEach(a=>a.url&&URL.revokeObjectURL(a.url));state.assets=[];state.clips=[];state.selectedId=null;state.projectId=uid();state.projectName='Untitled project';state.playhead=0;state.backgroundAssetId='';state.backgroundMode='color';$('#mediaList').innerHTML='<div class="empty-media"><span>▧</span><strong>Your library is empty</strong><small>Import files or choose a template.</small></div>';$('#projectName').value=state.projectName;$('#mediaCount').textContent='00';updateBackgroundUI();refreshBackgroundOptions();updateTimeline();renderInspector();drawFrame(0);setToolTab('media');resetHistory();showStatus('NEW PROJECT');});
+ $('#newProjectButton').addEventListener('click',()=>{if(state.clips.length&&!confirm('Start a new project? Save the current project first if you need it later.'))return;state.assets.forEach(a=>a.url&&URL.revokeObjectURL(a.url));state.assets=[];state.clips=[];state.markers=[];state.selectedMarkerId=null;state.selectedId=null;state.projectId=uid();state.projectName='Untitled project';state.playhead=0;state.backgroundAssetId='';state.backgroundMode='color';$('#mediaList').innerHTML='<div class="empty-media"><span>▧</span><strong>Your library is empty</strong><small>Import files or choose a template.</small></div>';$('#projectName').value=state.projectName;$('#mediaCount').textContent='00';updateBackgroundUI();refreshBackgroundOptions();updateTimeline();renderInspector();drawFrame(0);setToolTab('media');resetHistory();showStatus('NEW PROJECT');});
  $('#openProjectButton').addEventListener('click',openProjects);
  $('#closeProjects').addEventListener('click',()=>$('#projectModal').hidden=true);
  $('#projectModal').addEventListener('click',e=>{const b=e.target.closest('[data-open-project]');if(b){dbGet('projects',b.dataset.openProject).then(rec=>{if(rec){$('#projectModal').hidden=true;return createProjectFromRecord(rec);}});}});
@@ -1726,12 +1767,13 @@ function init(){
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.installPrompt=e;$('#installButton').hidden=false;});
  $('#installButton').addEventListener('click',async()=>{if(!state.installPrompt)return;state.installPrompt.prompt();await state.installPrompt.userChoice;state.installPrompt=null;$('#installButton').hidden=true;});
  document.addEventListener('keydown',e=>{
-  const typing=['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName),mod=e.ctrlKey||e.metaKey;
+  const active=document.activeElement,typing=['INPUT','TEXTAREA','SELECT'].includes(active?.tagName)||!!active?.isContentEditable,mod=e.ctrlKey||e.metaKey;
   if(mod&&e.key.toLowerCase()==='s'){e.preventDefault();saveProject(false);return;}
   if(mod&&!typing&&e.key.toLowerCase()==='z'){e.preventDefault();applyHistory(state.historyIndex+(e.shiftKey?1:-1));return;}
   if(mod&&!typing&&e.key.toLowerCase()==='y'){e.preventDefault();applyHistory(state.historyIndex+1);return;}
+  if(e.key.toLowerCase()==='m'&&!typing&&!mod){e.preventDefault();addTimelineMarker();return;}
   if(e.code==='Space'&&!typing&&!state.exporting){e.preventDefault();playPlayback();}
-  if(e.key==='Delete'&&!typing)deleteSelected();
+  if(e.key==='Delete'&&!typing){if(state.selectedMarkerId)removeTimelineMarker(state.selectedMarkerId);else deleteSelected();}
  });
  showEditor();
 }
