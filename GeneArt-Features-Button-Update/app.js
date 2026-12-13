@@ -9295,3 +9295,5 @@ if (document.readyState === 'loading') {
 } else {
   initGeneArt();
 }
+
+// VFX CC0 source-pack import trigger — 2026-12-14.
