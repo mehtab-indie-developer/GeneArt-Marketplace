@@ -1476,9 +1476,9 @@ const ASSETS = [
     id: 'animation-elf-cartographer',
     name: 'Elf Cartographer — 8 Direction Character Sprite Pack',
     category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/elf-walk.webp',
-    animationPreviewImages: ['assets/animation-previews/elf-walk.webp'],
-    animationPreviewLabels: ['WALK CYCLE'],
+    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
+    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 0,
+    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
     animationCount: 2, clipCount: 2,
     animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
     animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
@@ -1498,9 +1498,9 @@ const ASSETS = [
     id: 'animation-alien-grey',
     name: 'Grey Alien — 8 Direction Character Sprite Pack',
     category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/alien-grey-walk.webp',
-    animationPreviewImages: ['assets/animation-previews/alien-grey-walk.webp'],
-    animationPreviewLabels: ['WALK CYCLE'],
+    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
+    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 1,
+    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
     animationCount: 2, clipCount: 2,
     animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
     animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
@@ -1520,9 +1520,9 @@ const ASSETS = [
     id: 'animation-dwarf-gem-cutter',
     name: 'Dwarf Gem Cutter — 8 Direction Character Sprite Pack',
     category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/dwarf-walk.webp',
-    animationPreviewImages: ['assets/animation-previews/dwarf-walk.webp'],
-    animationPreviewLabels: ['WALK CYCLE'],
+    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
+    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 2,
+    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
     animationCount: 2, clipCount: 2,
     animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
     animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
@@ -1542,9 +1542,9 @@ const ASSETS = [
     id: 'animation-elderly-woman',
     name: 'Elderly Woman — 8 Direction Character Sprite Pack',
     category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/elderly-woman-walk.webp',
-    animationPreviewImages: ['assets/animation-previews/elderly-woman-walk.webp'],
-    animationPreviewLabels: ['WALK CYCLE'],
+    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
+    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 3,
+    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
     animationCount: 2, clipCount: 2,
     animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
     animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
@@ -1564,9 +1564,9 @@ const ASSETS = [
     id: 'animation-teen',
     name: 'Teen — 8 Direction Character Sprite Pack',
     category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/teen-walk.webp',
-    animationPreviewImages: ['assets/animation-previews/teen-walk.webp'],
-    animationPreviewLabels: ['WALK CYCLE'],
+    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
+    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 4,
+    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
     animationCount: 2, clipCount: 2,
     animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
     animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
@@ -1586,9 +1586,9 @@ const ASSETS = [
     id: 'animation-goblin-tinkerer',
     name: 'Goblin Tinkerer — 8 Direction Character Sprite Pack',
     category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/goblin-walk.webp',
-    animationPreviewImages: ['assets/animation-previews/goblin-walk.webp'],
-    animationPreviewLabels: ['WALK CYCLE'],
+    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
+    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 5,
+    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
     animationCount: 2, clipCount: 2,
     animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
     animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
@@ -4031,6 +4031,9 @@ function vfxCardPreviewMarkup(asset) {
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const isAudioAsset = asset.category === 'Audio';
+  const isAnimationAsset = asset.category === 'Animation' && !!asset.animationPreviewSheet;
+  const animationCardColumn = Math.min(5,Math.max(0,Number(asset.animationPreviewColumn)||0));
+  const animationCardPreview = isAnimationAsset ? '<div class="ga-animation-card-static" role="img" aria-label="'+escapeHTML(asset.name)+' still image preview" style="background-image:url(&quot;'+escapeHTML(geneArtResolveAssetUrl(asset.animationPreviewSheet))+'&quot;);background-size:600% 400%;background-position:'+String(animationCardColumn*20)+'% 0%;"></div>' : '';
   const isArtAsset = asset.category === 'Art';
   const isUiAsset = asset.category === 'UI' && Array.isArray(asset.uiComponents);
   const isArtPainting = isArtAsset && asset.artViewerMode === 'slideshow';
@@ -4039,9 +4042,11 @@ function assetCard(asset) {
   const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
   const previewContent = asset.category === 'VFX'
     ? vfxCardPreviewMarkup(asset)
-    : asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
-      ? modelCardPreviewMarkup(asset)
-      : '<img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" onerror="this.style.opacity=.18;this.alt=\'Preview unavailable\'">';
+    : isAnimationAsset
+      ? animationCardPreview
+      : asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
+        ? modelCardPreviewMarkup(asset)
+        : '<img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy">';
   return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + (isUiAsset ? ' asset-card-ui' : '') + '">' +
     '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
       '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + (isUiAsset ? ' asset-preview-ui' : '') + '">' +
@@ -6238,9 +6243,12 @@ function showAnimationAsset(asset) {
   const clean=value=>{const s=String(value??'').trim();return !s||/^(not supplied|not specified|unknown|n\/a|none)$/i.test(s)?'':s;};
   const creator=clean(asset.creatorName||asset.creator||asset.author);
   const creatorUrl=safeDownloadURL(asset.creatorUrl||asset.creatorLink||asset.authorUrl);
-  const imageCandidates=(Array.isArray(asset.animationPreviewImages)?asset.animationPreviewImages:[]).concat(Array.isArray(asset.previewImages)?asset.previewImages:[]);
-  const images=Array.from(new Set(imageCandidates.filter(src=>/\.webp(?:[?#].*)?$/i.test(String(src).trim())).map(src=>geneArtResolveAssetUrl(String(src).trim())))).slice(0,4);
-  if(!images.length&&asset.image&&/\.webp(?:[?#].*)?$/i.test(String(asset.image).trim()))images.push(geneArtResolveAssetUrl(String(asset.image).trim()));
+  // Animation listings use a static contact sheet only. Animated WebP, video and 3D sources are never mounted here.
+  const gallerySheetPath=clean(asset.animationPreviewSheet);
+  const gallerySheet=gallerySheetPath?geneArtResolveAssetUrl(gallerySheetPath):'';
+  const galleryColumn=Math.min(5,Math.max(0,Number(asset.animationPreviewColumn)||0));
+  const previewLabels=(Array.isArray(asset.animationPreviewLabels)?asset.animationPreviewLabels:[]).slice(0,4);
+  while(previewLabels.length<4)previewLabels.push('IMAGE '+String(previewLabels.length+1).padStart(2,'0'));
   const count=Number(asset.animationCount||asset.totalAnimations||asset.clipCount);
   const hasCount=Number.isFinite(count)&&count>0;
   const license=clean(asset.license||asset.licence);
@@ -6265,24 +6273,26 @@ function showAnimationAsset(asset) {
   const licenseMarkup=license?'<div class="ga-animation-license-row"><span class="ga-animation-license-chip">'+escapeHTML(license)+'</span><button type="button" class="ga-animation-copy" data-copy-license="'+escapeHTML(attribution)+'" aria-label="Copy attribution" title="Copy asset, creator and license"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg></button></div>':'';
   const creatorOrigin=clean(asset.creatorOrigin||asset.origin||'');
   const creatorMarkup=creator?'<div class="ga-animation-creator-row"><div class="ga-animation-creator-ident"><strong>'+escapeHTML(creator)+'</strong>'+(creatorOrigin?'<small>'+escapeHTML(creatorOrigin)+'</small>':'')+'</div>'+(creatorUrl?'<a href="'+escapeHTML(creatorUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Visit creator page" title="Visit creator page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></a>':'<span class="ga-animation-creator-link-empty" aria-label="Creator link not added" title="Creator link not added"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></span>')+'</div>':'';
-  const slideshow=images.length?'<div class="ga-animation-image-stage"><img data-animation-slide-image src="'+escapeHTML(images[0])+'" alt="'+escapeHTML(asset.name)+' WebP preview 1" loading="eager" decoding="async" onerror="this.closest(\'.ga-animation-image-stage\').classList.add(\'is-image-error\')">'+(images.length>1?'<button type="button" data-animation-step="-1" class="ga-animation-image-arrow is-prev" aria-label="Previous image">‹</button><button type="button" data-animation-step="1" class="ga-animation-image-arrow is-next" aria-label="Next image">›</button><span class="ga-animation-image-counter" data-animation-image-counter>01 / '+String(images.length).padStart(2,'0')+'</span>':'')+'</div>':'<div class="ga-animation-empty-preview"><span>✦</span><strong>WEBP PREVIEW NOT ADDED</strong><small>Add a WebP preview image to this listing to display it here.</small></div>';
+  const colPosition=String(galleryColumn*20)+'%';
+  const slideshow=gallerySheet
+    ?'<div class="ga-animation-image-stage ga-animation-static-stage" data-animation-static-stage role="img" aria-label="'+escapeHTML(asset.name)+' still image 1 of 4" style="background-image:url(&quot;'+escapeHTML(gallerySheet)+'&quot;);background-size:600% 400%;background-position:'+colPosition+' 0%;"><button type="button" data-animation-step="-1" class="ga-animation-image-arrow is-prev" aria-label="Previous image">‹</button><button type="button" data-animation-step="1" class="ga-animation-image-arrow is-next" aria-label="Next image">›</button><span class="ga-animation-image-counter" data-animation-image-counter>01 / 04</span></div>'
+    :'<div class="ga-animation-empty-preview"><span>✦</span><strong>STATIC PREVIEW NOT ADDED</strong><small>Add still WebP images to this listing to display its slideshow.</small></div>';
   const viewport=slideshow;
   const controls='';
-  const previewLabels=Array.isArray(asset.animationPreviewLabels)?asset.animationPreviewLabels:[];
-  const thumbs=images.length>1?'<div class="ga-animation-thumbnails">'+images.map((src,index)=>'<button type="button" data-animation-thumb="'+index+'" class="'+(index===0?'is-active':'')+'" aria-label="Show '+escapeHTML(previewLabels[index]||('preview '+(index+1)))+'" aria-pressed="'+(index===0?'true':'false')+'"><img src="'+escapeHTML(src)+'" alt=""><span>'+escapeHTML(previewLabels[index]||('0'+(index+1)))+'</span></button>').join('')+'</div>':'';
+  const thumbs=gallerySheet?'<div class="ga-animation-thumbnails ga-animation-static-thumbnails">'+previewLabels.map((label,index)=>'<button type="button" data-animation-thumb="'+index+'" class="'+(index===0?'is-active':'')+'" aria-label="Show '+escapeHTML(label)+'" aria-pressed="'+(index===0?'true':'false')+'" style="background-image:url(&quot;'+escapeHTML(gallerySheet)+'&quot;);background-size:600% 400%;background-position:'+colPosition+' '+String(index*100/3)+'%;"><span>'+String(index+1).padStart(2,'0')+'</span></button>').join('')+'</div>':'';
   const clipSpecs=Array.isArray(asset.animationClipSpecs)?asset.animationClipSpecs:[];
   const clipText=clipSpecs.map(item=>item.still?(item.name+' STILL'):(item.name+' '+item.frames+' FRAMES')).join(' · ');
   const factItems=[asset.animationDirections?asset.animationDirections+' DIRECTIONS':'',asset.animationFps?asset.animationFps+' FPS':'',asset.animationSpriteCount?asset.animationSpriteCount+' SPRITES':'',(Array.isArray(asset.animationScaleVariants)?asset.animationScaleVariants.join(' / '):'')].filter(Boolean);
   const specsMarkup=factItems.length?'<section class="ga-animation-spec-strip"><div class="ga-animation-spec-facts">'+factItems.map(item=>'<span>'+escapeHTML(item)+'</span>').join('')+'</div>'+(clipText?'<div class="ga-animation-spec-clips">'+escapeHTML(clipText)+'</div>':'')+(asset.animationWalkSpeed&&asset.animationRunSpeed?'<div class="ga-animation-spec-speed">WALK '+escapeHTML(asset.animationWalkSpeed)+' <i>·</i> RUN '+escapeHTML(asset.animationRunSpeed)+' <i>·</i> HEIGHT '+escapeHTML(asset.animationHeight||'')+'</div>':'')+'</section>':'';
-  openModal('<div class="ga-animation-detail-page"><header class="ga-animation-topbar"><button type="button" data-animation-back aria-label="Back to library">←</button><span>GENEART <i>/</i> ANIMATION</span><small>ANIMATION DETAILS</small></header><main class="ga-animation-content"><div class="ga-animation-main-grid"><section class="ga-animation-preview-column"><div class="ga-animation-preview-card"><div class="ga-animation-preview-heading"><span><i></i> '+'WEBP IMAGE PREVIEW'+'</span><small>'+(images.length>1?images.length+' WEBP IMAGES':'ANIMATED WEBP')+'</small></div><div class="ga-animation-viewport">'+viewport+'</div>'+controls+thumbs+'</div></section><aside class="ga-animation-product-panel"><div class="ga-animation-title-row"><div class="ga-animation-icon"><img src="'+escapeHTML(asset.image||'')+'" alt=""></div><div><h1 id="modalTitle">'+escapeHTML(asset.name)+'</h1></div></div>'+(hasCount?'<div class="ga-animation-pack-count"><strong>'+escapeHTML(count)+'</strong><span>ANIMATIONS</span></div>':'')+(licenseMarkup?'<section class="ga-animation-meta-block"><span class="ga-animation-meta-label">LICENSE</span>'+licenseMarkup+'</section>':'')+(platforms?'<section class="ga-animation-meta-block"><span class="ga-animation-meta-label">COMPATIBILITY</span><div class="ga-animation-platforms">'+platforms+'</div></section>':'')+(creatorMarkup?'<section class="ga-animation-meta-block"><span class="ga-animation-meta-label">CREATOR</span>'+creatorMarkup+'</section>':'')+'<div class="ga-animation-action-row">'+primaryDownload+'<button type="button" class="ga-animation-save" data-modal-save="'+escapeHTML(asset.id)+'" aria-label="'+(saved?'Remove from saved':'Save animation')+'">'+(saved?'♥':'♡')+'</button></div></aside></div>'+specsMarkup+relatedItemsMarkup(asset)+'<footer class="ga-animation-footer"><span>GENEART / ANIMATION</span><span>FREE RESOURCES</span></footer></main></div>');
+  openModal('<div class="ga-animation-detail-page"><header class="ga-animation-topbar"><button type="button" data-animation-back aria-label="Back to library">←</button><span>GENEART <i>/</i> ANIMATION</span><small>ANIMATION DETAILS</small></header><main class="ga-animation-content"><div class="ga-animation-main-grid"><section class="ga-animation-preview-column"><div class="ga-animation-preview-card"><div class="ga-animation-preview-heading"><span><i></i> '+'STATIC IMAGE SLIDESHOW'+'</span><small>'+'4 STILL IMAGES'+'</small></div><div class="ga-animation-viewport">'+viewport+'</div>'+controls+thumbs+'</div></section><aside class="ga-animation-product-panel"><div class="ga-animation-title-row"><div class="ga-animation-icon ga-animation-icon-static" role="img" aria-label="'+escapeHTML(asset.name)+' still preview" style="background-image:url(&quot;'+escapeHTML(gallerySheet)+'&quot;);background-size:600% 400%;background-position:'+String(galleryColumn*20)+'% 0%;"></div><div><h1 id="modalTitle">'+escapeHTML(asset.name)+'</h1></div></div>'+(hasCount?'<div class="ga-animation-pack-count"><strong>'+escapeHTML(count)+'</strong><span>ANIMATIONS</span></div>':'')+(licenseMarkup?'<section class="ga-animation-meta-block"><span class="ga-animation-meta-label">LICENSE</span>'+licenseMarkup+'</section>':'')+(platforms?'<section class="ga-animation-meta-block"><span class="ga-animation-meta-label">COMPATIBILITY</span><div class="ga-animation-platforms">'+platforms+'</div></section>':'')+(creatorMarkup?'<section class="ga-animation-meta-block"><span class="ga-animation-meta-label">CREATOR</span>'+creatorMarkup+'</section>':'')+'<div class="ga-animation-action-row">'+primaryDownload+'<button type="button" class="ga-animation-save" data-modal-save="'+escapeHTML(asset.id)+'" aria-label="'+(saved?'Remove from saved':'Save animation')+'">'+(saved?'♥':'♡')+'</button></div></aside></div>'+specsMarkup+relatedItemsMarkup(asset)+'<footer class="ga-animation-footer"><span>GENEART / ANIMATION</span><span>FREE RESOURCES</span></footer></main></div>');
   const panel=$('.modal-panel');if(panel)panel.classList.add('ga-app-store-modal-panel');
   const backdrop=$('#modalBackdrop');if(backdrop)backdrop.classList.add('ga-fullscreen-detail-open');
   const root=$('#modalContent');bindAssetOpeners(root);
   if(root)root.querySelectorAll('[data-animation-reference]').forEach(button=>button.addEventListener('click',()=>showAnimationReferenceDetail(asset,button.dataset.animationReference)));
   const back=root&&root.querySelector('[data-animation-back]');if(back)back.addEventListener('click',closeModal);
-  if(slideshow&&root&&images.length>1){
+  if(gallerySheet&&root){
     let current=0;
-    const setSlide=next=>{current=(next+images.length)%images.length;const img=root.querySelector('[data-animation-slide-image]');if(img)img.src=images[current];const counter=root.querySelector('[data-animation-image-counter]');if(counter)counter.textContent=String(current+1).padStart(2,'0')+' / '+String(images.length).padStart(2,'0');root.querySelectorAll('[data-animation-thumb]').forEach(button=>{const active=Number(button.dataset.animationThumb)===current;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',active?'true':'false');});};
+    const setSlide=next=>{current=(next+4)%4;const stage=root.querySelector('[data-animation-static-stage]');if(stage){stage.style.backgroundPosition=colPosition+' '+String(current*100/3)+'%';stage.setAttribute('aria-label',asset.name+' still image '+(current+1)+' of 4');}const counter=root.querySelector('[data-animation-image-counter]');if(counter)counter.textContent=String(current+1).padStart(2,'0')+' / 04';root.querySelectorAll('[data-animation-thumb]').forEach(button=>{const active=Number(button.dataset.animationThumb)===current;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',active?'true':'false');});};
     root.querySelectorAll('[data-animation-step]').forEach(button=>button.addEventListener('click',()=>setSlide(current+Number(button.dataset.animationStep))));
     root.querySelectorAll('[data-animation-thumb]').forEach(button=>button.addEventListener('click',()=>setSlide(Number(button.dataset.animationThumb))));
   }
