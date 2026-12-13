@@ -65,6 +65,38 @@ const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" hei
     assert.equal(await page.locator('[data-track-lane="overlay"] .clip-keyframe-dots i').count(), 2,
       'Keyframe diamonds should appear on the timeline clip');
 
+    // Motion Path: show the route and drag an actual keyframe point in the preview.
+    const motionPathLaunch=page.locator('#inspectorContent [data-motion-path-toggle]');
+    assert.equal(await motionPathLaunch.isEnabled(),true,
+      'Motion Path should enable after two keyframes exist');
+    const motionPath=page.locator('#motionPathOverlay');
+    assert.equal(await motionPath.isVisible(),false,
+      'Motion Path overlay should stay hidden until the user opens it');
+    await motionPathLaunch.click();
+    await motionPath.waitFor({state:'visible'});
+    assert.equal(await motionPath.locator('[data-motion-point]').count(),2,
+      'Motion Path should show one draggable point per keyframe');
+    const secondPathPoint=motionPath.locator('[data-motion-point]').nth(1);
+    const beforePathX=Number(await secondPathPoint.getAttribute('cx'));
+    const pathPointBox=await secondPathPoint.boundingBox();
+    await page.mouse.move(pathPointBox.x+pathPointBox.width/2,pathPointBox.y+pathPointBox.height/2);
+    await page.mouse.down();
+    await page.mouse.move(pathPointBox.x+pathPointBox.width/2+18,pathPointBox.y+pathPointBox.height/2+10,{steps:5});
+    await page.mouse.up();
+    const afterPathPoint=motionPath.locator('[data-motion-point]').nth(1);
+    const afterPathX=Number(await afterPathPoint.getAttribute('cx'));
+    assert.notEqual(afterPathX,beforePathX,
+      'Dragging the Motion Path point did not reposition its keyframe');
+    assert.match(await motionPath.locator('[data-motion-path-line]').getAttribute('d'),/L/,
+      'Motion Path should connect the keyframe points with a visible route');
+    await page.locator('#inspectorContent .keyframe-chip').nth(1).click();
+    const restoredPathX=Number(await page.locator('#inspectorContent input[data-prop="positionX"]').inputValue());
+    assert(Math.abs(restoredPathX-afterPathX)<1.2,
+      'Dragging the Motion Path did not update the saved Position X value');
+    await motionPathLaunch.click();
+    assert.equal(await motionPath.isVisible(),false,
+      'Motion Path should hide when its launch button is clicked again');
+
     // The Graph Editor must be easy to find, then expand only after the user opens it.
     assert.equal(await graphLaunch.isEnabled(), true, 'Graph Editor launch button did not enable after the second keyframe');
     assert.equal(await page.locator('#inspectorContent [data-keyframe-graph]').isVisible(), false,
