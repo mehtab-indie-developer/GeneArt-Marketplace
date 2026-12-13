@@ -16,12 +16,8 @@ const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" hei
     const response = await page.goto(APP, { waitUntil: 'networkidle', timeout: 60000 });
     assert(response && response.ok(), 'VibeEdit route did not load');
 
-    await page.locator('#referenceSplash').waitFor({ state: 'visible' });
-    await page.locator('#launchFromSplash').click();
-    await page.locator('#referenceSplash').waitFor({ state: 'hidden' });
-    await page.locator('#startScreen').waitFor({ state: 'visible' });
-    await page.locator('#startImportButton').click();
-    await page.locator('#editorApp').waitFor({ state: 'visible' });
+    // Current VibeEdit opens through its 10-second branded loader directly into the editor.
+    await page.locator('#editorApp').waitFor({ state: 'visible', timeout: 15000 });
 
     // All four themes must apply and persist in the current browser.
     const themeSelect = page.locator('#themeToggleButton');
