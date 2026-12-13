@@ -1,0 +1,47 @@
+name: Build GeneArt PWA Icons
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-geneart-pwa-icons.yml"
+      - ".github/scripts/build-geneart-pwa-icons.js"
+      - "GeneArt-Features-Button-Update/assets/branding/geneart-logo.webp"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-pwa-icons
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install image processor
+        run: npm install --prefix "$RUNNER_TEMP/geneart-pwa-tools" sharp@0.34.5
+      - name: Generate and validate app icons
+        run: |
+          node .github/scripts/build-geneart-pwa-icons.js
+          test -s GeneArt-Features-Button-Update/assets/pwa/icon-192.png
+          test -s GeneArt-Features-Button-Update/assets/pwa/icon-512.png
+          test -s GeneArt-Features-Button-Update/assets/pwa/maskable-512.png
+      - name: Commit generated app icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/assets/pwa
+          git commit -m "Generate GeneArt PWA app icons" || echo "No icon changes"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
