@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eff7fb">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="description" content="Artora by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
-<title>Artora Studio — GeneArt</title>
+<meta name="description" content="Artora Beta Version by GeneArt — a practical image, UI and YouTube thumbnail design studio.">
+<title>Artora Beta Version — GeneArt</title>
 <script>
 (function () {
   try {
     var params = new URLSearchParams(window.location.search);
-    // Texture Studio launches Artora with a one-time bitmap and return token.
+    // Texture Studio launches Artora Beta Version with a one-time bitmap and return token.
     // Never divert that trusted editor hand-off through the splash screen.
     if (params.get('launch') === '1' || params.has('textureReturnToken')) return;
     var destination = new URL('./welcome', window.location.href);
@@ -31,7 +31,7 @@
 <body>
 <div class="app-shell">
 <header class="topbar">
-  <a class="brand" href="../index.html" title="Back to GeneArt"><img src="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" alt=""><span>ARTORA<small>BY GENEART</small></span></a>
+  <a class="brand" href="../index.html" title="Back to GeneArt"><img src="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" alt=""><span>ARTORA<small>BETA VERSION · BY GENEART</small></span></a>
   <div class="mode-switch" role="group" aria-label="Workspace">
     <button class="mode-button active" data-mode="image" type="button"><span class="mode-dot"></span>Image</button>
     <button class="mode-button" data-mode="ui" type="button"><span class="mode-dot"></span>UI Design</button>
@@ -40,7 +40,7 @@
   <div class="top-actions">
     <button class="top-button" id="newDocument" type="button" title="Create a new page">＋ New Page</button>
     <button class="top-button" id="openImage" type="button" title="Open an image as a separate document page">Open image</button><button class="top-button" id="insertImageLayer" type="button" title="Insert an image as a new editable layer over the current artwork">Insert image</button>
-    <button class="top-button" id="openProject" type="button" title="Open an Artora project backup">Open project</button>
+    <button class="top-button" id="openProject" type="button" title="Open an Artora Beta Version project backup">Open project</button>
     <button class="icon-action" id="undoAction" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 7 7v1"/></svg></button>
     <button class="icon-action" id="redoAction" type="button" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5m5 5h-9a7 7 0 0 0-7 7v1"/></svg></button>
     <span class="top-divider"></span>
@@ -179,10 +179,10 @@
     </div>
     <section class="canvas-stage" id="canvasStage" aria-label="Canvas workspace">
       <button type="button" id="exitCanvasFocus" class="exit-canvas-focus" aria-label="Exit canvas focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4"/></svg><span>Exit canvas focus</span></button>
-      <div class="canvas-wrap" id="canvasWrap"><canvas id="artboard" width="1200" height="800" aria-label="Artora editable design canvas"></canvas><canvas id="selectionOverlay" aria-hidden="true"></canvas><div id="selectionMarquee" hidden aria-hidden="true"></div><div id="brushCursor" aria-hidden="true"></div><textarea id="textEditor" spellcheck="false" aria-label="Edit text on canvas" hidden></textarea></div>
+      <div class="canvas-wrap" id="canvasWrap"><canvas id="artboard" width="1200" height="800" aria-label="Artora Beta Version editable design canvas"></canvas><canvas id="selectionOverlay" aria-hidden="true"></canvas><div id="selectionMarquee" hidden aria-hidden="true"></div><div id="brushCursor" aria-hidden="true"></div><textarea id="textEditor" spellcheck="false" aria-label="Edit text on canvas" hidden></textarea></div>
       <div class="stage-hint" id="stageHint">Choose a tool or open an image to get started.</div>
     </section>
-    <footer class="statusbar"><span id="documentDimensions">1200 × 800 px</span><span id="toolStatus">Move tool active</span><span>ARTORA STUDIO</span></footer>
+    <footer class="statusbar"><span id="documentDimensions">1200 × 800 px</span><span id="toolStatus">Move tool active</span><span>ARTORA BETA VERSION</span></footer>
   </main>
 
   <aside class="inspector">
@@ -271,7 +271,7 @@
 
 <div class="modal-backdrop" id="templatesModal" hidden>
   <section class="modal-card template-modal" role="dialog" aria-modal="true" aria-labelledby="templatesTitle">
-    <header class="modal-header"><div><span class="eyebrow">ARTORA / STARTER DESIGNS</span><h2 id="templatesTitle">Template library</h2><p>Choose a starter layout. You can add your own text, images, shapes and badges on top.</p></div><button class="modal-close" type="button" data-close-modal="templatesModal" aria-label="Close">×</button></header>
+    <header class="modal-header"><div><span class="eyebrow">ARTORA BETA VERSION / STARTER DESIGNS</span><h2 id="templatesTitle">Template library</h2><p>Choose a starter layout. You can add your own text, images, shapes and badges on top.</p></div><button class="modal-close" type="button" data-close-modal="templatesModal" aria-label="Close">×</button></header>
     <div class="modal-tools"><input id="templateSearch" type="search" placeholder="Search templates…"><div id="templateFilters" class="filter-row"><button class="selected" data-filter="All" type="button">All</button><button data-filter="Image" type="button">Image</button><button data-filter="UI" type="button">UI</button><button data-filter="YouTube" type="button">YouTube</button></div></div>
     <div class="template-grid" id="templateGrid"></div>
   </section>
@@ -279,7 +279,7 @@
 
 <div class="modal-backdrop" id="signatureModal" hidden>
   <section class="modal-card signature-modal" role="dialog" aria-modal="true" aria-labelledby="signatureTitle">
-    <header class="modal-header"><div><span class="eyebrow">ARTORA / CREATOR TOOL</span><h2 id="signatureTitle">Signature studio</h2><p>Draw a signature or type one. Insert it into your design or download it as a transparent PNG.</p></div><button class="modal-close" type="button" data-close-modal="signatureModal" aria-label="Close">×</button></header>
+    <header class="modal-header"><div><span class="eyebrow">ARTORA BETA VERSION / CREATOR TOOL</span><h2 id="signatureTitle">Signature studio</h2><p>Draw a signature or type one. Insert it into your design or download it as a transparent PNG.</p></div><button class="modal-close" type="button" data-close-modal="signatureModal" aria-label="Close">×</button></header>
     <div class="signature-tabs"><button class="selected" type="button" data-signature-mode="draw">Draw signature</button><button type="button" data-signature-mode="type">Type signature</button></div>
     <div id="signatureDrawPane">
       <div class="signature-paper"><canvas id="signatureCanvas" width="1000" height="280"></canvas><span>DRAW YOUR SIGNATURE</span></div>
@@ -297,7 +297,7 @@
 
 <div class="modal-backdrop" id="ticksModal" hidden>
   <section class="modal-card tick-modal" role="dialog" aria-modal="true" aria-labelledby="ticksTitle">
-    <header class="modal-header"><div><span class="eyebrow">ARTORA / CREATOR ASSETS</span><h2 id="ticksTitle">Tick & badge library</h2><p>Decorative creator marks for artwork and mockups. They do not represent real verification from any platform.</p></div><button class="modal-close" type="button" data-close-modal="ticksModal" aria-label="Close">×</button></header>
+    <header class="modal-header"><div><span class="eyebrow">ARTORA BETA VERSION / CREATOR ASSETS</span><h2 id="ticksTitle">Tick & badge library</h2><p>Decorative creator marks for artwork and mockups. They do not represent real verification from any platform.</p></div><button class="modal-close" type="button" data-close-modal="ticksModal" aria-label="Close">×</button></header>
     <div class="custom-badge-row"><label class="field-label">Custom badge text<input id="customBadgeText" maxlength="12" placeholder="e.g. ARTIST"></label><button class="primary-button" id="createCustomBadge" type="button">Create badge</button></div>
     <div class="tick-grid" id="tickGrid"></div>
   </section>
@@ -308,7 +308,7 @@
     <header class="bg-studio-header">
       <div class="bg-studio-brand">
         <img class="bg-brand-mark-image" src="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" alt="" aria-hidden="true">
-        <div><strong>ARTORA</strong><small>AI IMAGE LAB</small></div>
+        <div><strong>ARTORA</strong><small>BETA VERSION · AI IMAGE LAB</small></div>
       </div>
       <div class="bg-studio-title">
         <span>IMAGE PROCESSING / CUTOUT WORKSPACE</span>
@@ -398,7 +398,7 @@
             <small id="backgroundProgressText">The AI model will download on first use and be cached by your browser.</small>
             <section class="bg-failure-guide" id="bgFailureGuide" hidden aria-live="polite">
               <div class="bg-failure-kicker">WHY IT STOPPED</div>
-              <strong id="bgFailureReason">Artora could not complete this image.</strong>
+              <strong id="bgFailureReason">Artora Beta Version could not complete this image.</strong>
               <p id="bgFailureNextStep">Check the connection and try again.</p>
               <details class="bg-failure-technical" id="bgFailureTechnicalDetails" hidden>
                 <summary>Show technical details</summary>
@@ -430,7 +430,7 @@
         </div>
 
         <div class="bg-empty-hint" id="bgEmptyHint">
-          <span>ARTORA BACKGROUND REMOVER</span>
+          <span>ARTORA BETA VERSION BACKGROUND REMOVER</span>
           <strong>Make the subject the focus.</strong>
           <small>Open an image to generate a transparent cutout, refine the edges, replace the background and export.</small>
         </div>
@@ -520,7 +520,7 @@
             <div class="bg-panel-divider"></div>
             <button type="button" id="downloadBackgroundResult" class="bg-export-primary">↓ Download result</button>
             <button type="button" id="downloadBackgroundComposite" class="bg-wide-action">↓ Download composite</button>
-            <button type="button" id="editBackgroundResult" class="bg-wide-action subtle">Open cutout in Artora</button>
+            <button type="button" id="editBackgroundResult" class="bg-wide-action subtle">Open cutout in Artora Beta Version</button>
             <div class="bg-export-note"><span>✓</span> Transparent PNG keeps the alpha channel.</div>
           </section>
         </div>
@@ -530,7 +530,7 @@
 
     <footer class="bg-studio-footer">
       <div><i></i><span id="bgFooterMessage">Ready · Upload an image to begin</span></div>
-      <div><span>ARTORA AI IMAGE LAB</span><span class="bg-footer-separator">/</span><span>BACKGROUND REMOVER</span></div>
+      <div><span>ARTORA BETA VERSION · AI IMAGE LAB</span><span class="bg-footer-separator">/</span><span>BACKGROUND REMOVER</span></div>
     </footer>
 
     <div hidden aria-hidden="true">
@@ -544,7 +544,7 @@
 <div class="modal-backdrop" id="canvasSizeModal" hidden>
   <section class="modal-card canvas-size-modal" role="dialog" aria-modal="true" aria-labelledby="canvasSizeTitle">
     <header class="modal-header">
-      <div><span class="eyebrow">ARTORA / IMAGE</span><h2 id="canvasSizeTitle">Canvas Size</h2><p>Resize the canvas, set print resolution and choose where your artwork stays anchored.</p></div>
+      <div><span class="eyebrow">ARTORA BETA VERSION / IMAGE</span><h2 id="canvasSizeTitle">Canvas Size</h2><p>Resize the canvas, set print resolution and choose where your artwork stays anchored.</p></div>
       <button class="modal-close" type="button" data-close-modal="canvasSizeModal" aria-label="Close">×</button>
     </header>
     <div class="canvas-size-body">
