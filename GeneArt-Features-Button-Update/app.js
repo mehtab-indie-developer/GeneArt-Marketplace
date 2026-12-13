@@ -7642,7 +7642,7 @@ function initEvents() {
   ['#clearFilters', '#emptyClear'].forEach(selector => { const button = $(selector); if (button) button.addEventListener('click', clearFilters); });
   const saved = $('#savedOpen');
   if (saved) saved.addEventListener('click', showSaved);
-  ['#supportButton', '#footerSupport'].forEach(selector => { const button = $(selector); if (button) button.addEventListener('click', showSupport); });
+  ['#supportButton', '#footerSupport', '#aboutSupportButton'].forEach(selector => { const button = $(selector); if (button) button.addEventListener('click', showSupport); });
   const featuresButton = $('#featuresButton');
   if (featuresButton) featuresButton.addEventListener('click', showFeatures);
   const mobileFeaturesButton = $('#mobileFeaturesButton');
@@ -7781,6 +7781,8 @@ function initGeneArt() {
   }
   const year = $('#currentYear');
   if (year) year.textContent = new Date().getFullYear();
+  const aboutYear = $('#aboutCopyrightYear');
+  if (aboutYear) aboutYear.textContent = new Date().getFullYear();
 }
 
 if (document.readyState === 'loading') {
