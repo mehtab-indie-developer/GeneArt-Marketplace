@@ -1262,7 +1262,11 @@ function renderInspector(){
    drawFrame(state.playhead);scheduleSave();
   };
   input.addEventListener('input',()=>{update();if(['start','duration','inPoint','speed'].includes(input.dataset.prop))updateTimeline();});
-  input.addEventListener('change',()=>{update();updateTimeline();if(isParticle&&input.dataset.prop==='particlePreset')renderInspector();});
+  input.addEventListener('change',()=>{
+   update();updateTimeline();
+   const key=input.dataset.prop,type=keyframeType(clip);
+   if((isParticle&&key==='particlePreset')||(type&&KEYFRAME_PROPERTIES[type].includes(key)&&clipKeyframes(clip).length))renderInspector();
+  });
  });
  host.querySelectorAll('[data-keyframe-action]').forEach(button=>button.addEventListener('click',()=>{
   const action=button.dataset.keyframeAction;
