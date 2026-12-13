@@ -28,18 +28,27 @@ function showGeneArtVFXAsset(asset) {
   const platforms = (Array.isArray(asset.platforms) ? asset.platforms : []).map(platformMarkup).join('');
   const tags = (Array.isArray(asset.tags) ? asset.tags : []).map(tag => '<span class="ga-vfx-tag">#' + escapeHTML(tag) + '</span>').join('');
   const subtypes = (Array.isArray(asset.subcategories) ? asset.subcategories : []).join(' · ');
+  const isSourcePack = !!(asset && asset.vfxAssetPack && asset.downloadUrl);
+  const sourcePackPreviewMarkup = '<div class="ga-vfx-screen-shell"><div class="ga-vfx-screen ga-vfx-source-pack-screen">' +
+    '<img src="' + escapeHTML(geneArtResolveAssetUrl(asset.image || '')) + '" alt="' + escapeHTML(asset.name + ' original source preview') + '" loading="lazy" decoding="async">' +
+    '<span class="ga-vfx-source-pack-label">ORIGINAL SOURCE PACK PREVIEW · PNG TEXTURES</span>' +
+    '</div></div>';
+  const sourcePackDownloadMarkup = '<div class="ga-vfx-transport ga-vfx-source-pack-transport">' +
+    '<a class="ga-vfx-source-download" href="' + escapeHTML(geneArtResolveAssetUrl(asset.downloadUrl || '')) + '" download="' + escapeHTML(asset.downloadFilename || 'source-pack.zip') + '">↓ DOWNLOAD ORIGINAL SOURCE ZIP</a>' +
+    '<span class="ga-vfx-transport-note">' + escapeHTML(asset.fileSize || 'SOURCE ZIP') + ' · ' + escapeHTML(license) + '</span>' +
+    '</div>';
   const markup =
     '<div class="ga-vfx-detail-page">' +
       '<header class="ga-vfx-topbar">' +
         '<div class="ga-vfx-brand"><span class="ga-vfx-brand-mark">FX</span><div><strong>GENEART / VFX LAB</strong><small>INTERACTIVE EFFECT LIBRARY</small></div></div>' +
-        '<div class="ga-vfx-top-status"><i></i> REALTIME VIEWPORT <span>·</span> BROWSER SIMULATION</div>' +
+        '<div class="ga-vfx-top-status"><i></i> ' + (isSourcePack ? 'ORIGINAL ASSET PACK' : 'REALTIME VIEWPORT') + ' <span>·</span> ' + (isSourcePack ? 'SOURCE PNG FILES' : 'BROWSER SIMULATION') + '</div>' +
         '<button type="button" class="ga-vfx-close" data-modal-close aria-label="Return to home">← BACK TO HOME</button>' +
       '</header>' +
       '<main class="ga-vfx-main">' +
         '<div class="ga-vfx-hero-grid">' +
           '<section class="ga-vfx-preview-column">' +
-            '<div class="ga-vfx-section-heading"><div><span class="ga-vfx-section-kicker">01 / LIVE EFFECT STAGE</span><h2>VFX Preview <em>Viewport</em></h2></div><span class="ga-vfx-live-chip"><i></i> LIVE SIMULATION</span></div>' +
-            '<div class="ga-vfx-screen-shell">' +
+            '<div class="ga-vfx-section-heading"><div><span class="ga-vfx-section-kicker">01 / ' + (isSourcePack ? 'ORIGINAL ASSET FILES' : 'LIVE EFFECT STAGE') + '</span><h2>' + (isSourcePack ? 'Source Pack' : 'VFX Preview') + ' <em>' + (isSourcePack ? 'Preview' : 'Viewport') + '</em></h2></div><span class="ga-vfx-live-chip"><i></i> ' + (isSourcePack ? 'SOURCE FILES' : 'LIVE SIMULATION') + '</span></div>' +
+            '<div class="ga-vfx-screen-shell"' + (isSourcePack ? ' hidden' : '') + '>' +
               '<div class="ga-vfx-screen" data-vfx-stage data-environment="nebula" data-lighting="cinematic">' +
                 '<canvas data-vfx-canvas aria-label="Animated procedural visual effects preview"></canvas>' +
                 '<div class="ga-vfx-screen-vignette"></div>' +
@@ -49,14 +58,15 @@ function showGeneArtVFXAsset(asset) {
                 '<span class="ga-vfx-screen-corner ga-vfx-corner-tl"></span><span class="ga-vfx-screen-corner ga-vfx-corner-tr"></span><span class="ga-vfx-screen-corner ga-vfx-corner-bl"></span><span class="ga-vfx-screen-corner ga-vfx-corner-br"></span>' +
               '</div>' +
             '</div>' +
-            '<div class="ga-vfx-transport">' +
+            '<div class="ga-vfx-transport"' + (isSourcePack ? ' hidden' : '') + '>' +
               '<button type="button" class="ga-vfx-transport-primary" data-vfx-action="play" aria-pressed="true">Ⅱ PAUSE PREVIEW</button>' +
               '<button type="button" data-vfx-action="burst">✦ TRIGGER PULSE</button>' +
               '<button type="button" data-vfx-action="restart">↺ RESTART</button>' +
               '<button type="button" class="ga-vfx-download-button" data-vfx-action="download">↓ DOWNLOAD PREVIEW PNG</button>' +
               '<span class="ga-vfx-transport-note">PNG EXPORT / CURRENT FRAME</span>' +
             '</div>' +
-            '<section class="ga-vfx-control-deck" aria-label="VFX viewport controls">' +
+            (isSourcePack ? sourcePackPreviewMarkup + sourcePackDownloadMarkup : '') +
+            '<section class="ga-vfx-control-deck" aria-label="VFX viewport controls"' + (isSourcePack ? ' hidden' : '') + '>' +
               '<div class="ga-vfx-control-heading"><span>02 / ENVIRONMENT & LIGHTING</span><small>VIEWPORT CONTROLS</small></div>' +
               '<div class="ga-vfx-control-grid">' +
                 '<label class="ga-vfx-field"><span>ENVIRONMENT</span><select data-vfx-environment><option value="nebula">Nebula Expanse</option><option value="storm">Stormfront Ridge</option><option value="frozen">Frozen Night</option><option value="desert">Ember Dunes</option></select></label>' +
@@ -71,15 +81,15 @@ function showGeneArtVFXAsset(asset) {
           '<aside class="ga-vfx-info-panel">' +
             '<div class="ga-vfx-info-kicker"><span>VFX ASSET / SHOWCASE</span><i></i><span>' + escapeHTML(subtypes || 'VISUAL EFFECTS') + '</span></div>' +
             '<h1 id="modalTitle">' + escapeHTML(asset.name) + '</h1>' +
-            '<div class="ga-vfx-badges"><span>✦ REALTIME PREVIEW</span><span>FREE SHOWCASE</span><span>INTERACTIVE</span></div>' +
+            '<div class="ga-vfx-badges">' + (isSourcePack ? '<span>CC0 SOURCE PACK</span><span>ORIGINAL PNGS</span><span>DIRECT ZIP DOWNLOAD</span>' : '<span>✦ REALTIME PREVIEW</span><span>FREE SHOWCASE</span><span>INTERACTIVE</span>') + '</div>' +
             '<p class="ga-vfx-description">' + escapeHTML(asset.description || 'Explore this interactive visual effect in the GeneArt viewport.') + '</p>' +
             '<div class="ga-vfx-info-divider"></div>' +
             '<div class="ga-vfx-spec-heading"><span>03 / EFFECT PROFILE</span><small>SIMULATION DATA</small></div>' +
             '<div class="ga-vfx-spec-grid">' +
               '<div><small>EFFECT FAMILY</small><strong>' + escapeHTML(asset.vfxType || subtypes || 'Visual Effects') + '</strong></div>' +
-              '<div><small>PREVIEW MODE</small><strong>' + escapeHTML(asset.vfxQuality || 'Realtime browser preview') + '</strong></div>' +
+              '<div><small>PREVIEW MODE</small><strong>' + escapeHTML(isSourcePack ? 'Original source-pack image' : (asset.vfxQuality || 'Realtime browser preview')) + '</strong></div>' +
               '<div class="ga-vfx-spec-wide"><small>RENDER PIPELINE</small><strong>' + escapeHTML(asset.vfxPipeline || 'Procedural realtime effect') + '</strong></div>' +
-              '<div class="ga-vfx-spec-wide"><small>PACKAGE STATUS</small><strong>Interactive demo · source package not attached</strong></div>' +
+              '<div class="ga-vfx-spec-wide"><small>PACKAGE STATUS</small><strong>' + (isSourcePack ? 'Original source ZIP attached · direct download available' : 'Interactive demo · source package not attached') + '</strong></div>' +
             '</div>' +
             '<div class="ga-vfx-info-divider"></div>' +
             '<section class="ga-vfx-owner-block">' +
@@ -89,7 +99,8 @@ function showGeneArtVFXAsset(asset) {
             '<section class="ga-vfx-license-block">' +
               '<div class="ga-vfx-meta-heading"><span>05 / LICENSE</span><small>USAGE INFORMATION</small></div>' +
               '<div class="ga-vfx-license-card"><div><small>LISTING LICENSE</small><strong>' + escapeHTML(license) + '</strong></div><button type="button" class="ga-vfx-copy-license" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '" title="Copy asset, creator and license">COPY ATTRIBUTION ↗</button></div>' +
-              '<p>This is a browser showcase. No native project, plugin, source simulation or redistribution package is attached to this demo.</p>' +
+              '<p>' + escapeHTML(asset.licenseNote || (isSourcePack ? 'Original source files are provided in the ZIP. Check the included license text before redistribution.' : 'This is a browser showcase. No native project, plugin, source simulation or redistribution package is attached to this demo.')) + '</p>' +
+              (isSourcePack && asset.sourceUrl ? '<p class="ga-vfx-source-page-link"><a href="' + escapeHTML(asset.sourceUrl) + '" target="_blank" rel="noopener noreferrer">OPEN ORIGINAL CREATOR PAGE ↗</a></p>' : '') +
             '</section>' +
             '<section class="ga-vfx-platform-block">' +
               '<div class="ga-vfx-meta-heading"><span>06 / PLATFORM COMPATIBILITY</span><small>WORKFLOW TARGETS</small></div>' +
@@ -112,7 +123,7 @@ function showGeneArtVFXAsset(asset) {
   const root = $('#modalContent .ga-vfx-detail-page');
   if (!root) return;
   bindAssetOpeners(root);
-  initGeneArtVFXViewport(asset);
+  if (!isSourcePack) initGeneArtVFXViewport(asset);
 }
 
 function initGeneArtVFXViewport(asset) {
