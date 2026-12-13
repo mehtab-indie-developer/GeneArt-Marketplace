@@ -391,9 +391,9 @@ const BASE = 'http://127.0.0.1:8787';
       const pixel=canvas.getContext('2d').getImageData(Math.floor(canvas.width*.8),Math.floor(canvas.height*.5),1,1).data;
       return Array.from(pixel);
     });
-    assert(cropPreview[2]>cropPreview[0],'Crop region did not show a blue preview while dragging: '+JSON.stringify(cropPreview));
+    assert(cropPreview[2]>cropPreview[1],'Crop region did not show a blue preview while dragging: '+JSON.stringify(cropPreview));
     await page.mouse.up();
-    await page.waitForFunction(()=>document.querySelector('#documentDimensions')?.textContent!=='320 × 220 px');
+    await page.waitForFunction(()=>{const label=document.querySelector('#documentDimensions')?.textContent||'';return label.replace(/[^0-9×]/g,'')!=='320×220';});
     assert.equal(errors.length, 0, 'Artora browser errors: ' + errors.join(' | '));
     assert.equal(failedRequests.length, 0, 'Artora failed requests: ' + failedRequests.join(' | '));
 
