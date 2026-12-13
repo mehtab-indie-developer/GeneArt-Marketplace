@@ -15,6 +15,7 @@ const SVG = (fill) => Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width
 
     const response = await page.goto(APP, { waitUntil: 'networkidle', timeout: 60000 });
     assert(response && response.ok(), 'VibeEdit route did not load');
+    assert.equal(await page.title(), 'VibeEdit Beta Version Studio', 'Beta branding is missing from the editor title');
 
     // The supplied editor reference must be the first splash image.
     const splash = page.locator('#referenceSplash');
