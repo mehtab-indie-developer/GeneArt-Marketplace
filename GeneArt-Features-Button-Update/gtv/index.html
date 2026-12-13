@@ -54,7 +54,7 @@
 
   <main class="gtv-main">
     <section id="gtvHomeFeedView">
-    <div class="gtv-feed-toolbar" aria-label="Video feed filters">
+    <div class="gtv-feed-toolbar" id="gtvFeedToolbar" aria-label="Video feed filters">
       <div class="gtv-feed-filter-group" aria-label="Filter by category">
        <button class="gtv-chip active" type="button" data-feed-category="all" aria-pressed="true">All</button>
        <button class="gtv-chip" type="button" data-feed-category="Film & Animation" aria-pressed="false">Film &amp; Animation</button>
@@ -263,6 +263,20 @@
     </section>
     <section class="gtv-profile-videos" aria-labelledby="gtvProfileVideosTitle"><div class="gtv-profile-section-heading"><div><span class="gtv-modal-kicker">CREATOR LIBRARY</span><h3 id="gtvProfileVideosTitle">Videos</h3></div></div><div class="gtv-profile-video-grid" id="gtvProfileVideos"></div></section>
     <footer class="gtv-profile-footer">GTV · GeneArt Video Theatre</footer>
+   </main>
+  </div>
+  <div id="gtvVideoDetailView" class="gtv-video-detail-page" hidden>
+   <header class="gtv-video-detail-header">
+    <a class="gtv-profile-brand" href="index.html"><span class="gtv-profile-brand-mark">G</span><span><strong>GTV</strong><small>GENEART VIDEO THEATRE</small></span></a>
+    <button class="gtv-video-detail-back" type="button" data-gtv-close>← Back to GTV</button>
+   </header>
+   <main class="gtv-video-detail-content">
+    <h1 id="gtvVideoDetailTitle"></h1>
+    <button class="gtv-gtv-subscribe-button gtv-video-detail-subscribe" id="gtvVideoDetailSubscribe" type="button" hidden>Subscribe</button>
+    <section class="gtv-video-detail-social-area" aria-labelledby="gtvVideoDetailSocialTitle">
+     <h2 id="gtvVideoDetailSocialTitle">Follow me on all social platforms</h2>
+     <div class="gtv-profile-platform-links gtv-video-detail-socials" id="gtvVideoDetailSocials" aria-label="Creator social platforms"></div>
+    </section>
    </main>
   </div>
  </div>
