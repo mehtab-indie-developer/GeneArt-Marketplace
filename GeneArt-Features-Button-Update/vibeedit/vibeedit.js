@@ -116,7 +116,7 @@ const STICKER_CATALOG={
   'BOOM!','POW!','ZAP!','BANG!','POP!','WOW!','WHOOSH','SPARK','BLAST','GLOW UP','LEVEL UP','FLASH','HYPE!','EPIC!','SMASH','CLAP!','SWOOSH','CLICK!','DING!','KABOOM!','HIT!','ZOOM!'
  ]
 };
-const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],markers:[],selectedMarkerId:null,selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
+const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],markers:[],selectedMarkerId:null,selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,graphSegmentId:null,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
 let editorLoadingTimer=null;
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const tempCanvas=document.createElement('canvas'),tempCtx=tempCanvas.getContext('2d',{willReadFrequently:true});
@@ -859,6 +859,84 @@ function keyframeType(clip){
 function clipKeyframes(clip){
  return Array.isArray(clip?.keyframes)?clip.keyframes.slice().filter(frame=>Number.isFinite(Number(frame.time))).sort((a,b)=>a.time-b.time):[];
 }
+function cubicBezierCoordinate(t,a,b){
+ const mt=1-t;return 3*mt*mt*t*a+3*mt*t*t*b+t*t*t;
+}
+function cubicBezierEase(progress,bezier={}){
+ const x1=clamp(bezier.x1??.25,0,1),y1=clamp(bezier.y1??.1,-.5,1.5);
+ const x2=clamp(bezier.x2??.25,0,1),y2=clamp(bezier.y2??1, -.5,1.5);
+ let lo=0,hi=1,t=progress;
+ for(let i=0;i<18;i++){
+  t=(lo+hi)/2;const x=cubicBezierCoordinate(t,x1,x2);
+  if(x<progress)lo=t;else hi=t;
+ }
+ return cubicBezierCoordinate(t,y1,y2);
+}
+function keyframeEase(progress,frame){
+ const p=clamp(progress,0,1),mode=frame?.easing||'linear';
+ if(mode==='ease-in')return p*p*p;
+ if(mode==='ease-out')return 1-Math.pow(1-p,3);
+ if(mode==='ease-in-out')return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+ if(mode==='custom')return cubicBezierEase(p,frame?.bezier||{});
+ return p;
+}
+function selectedGraphSegment(clip){
+ const frames=clipKeyframes(clip);if(frames.length<2)return null;
+ let index=frames.findIndex(frame=>frame.id===state.graphSegmentId);
+ if(index<0)index=Math.min(frames.length-2,Math.max(0,frames.findLastIndex(frame=>frame.time<=state.playhead-clip.start)));
+ index=clamp(index,0,frames.length-2);
+ return{frames,index,frame:frames[index],next:frames[index+1]};
+}
+function graphCoordinate(bezier){
+ const b=bezier||{x1:.25,y1:.1,x2:.25,y2:1};
+ const point=(x,y)=>({x:20+200*clamp(x,0,1),y:140-120*clamp(y,-.5,1.5)/2});
+ return{p1:point(b.x1,b.y1),p2:point(b.x2,b.y2)};
+}
+function keyframeGraphMarkup(clip){
+ const segment=selectedGraphSegment(clip);
+ if(!segment)return '<section class="inspector-section keyframe-graph" data-keyframe-graph><div class="section-title"><strong>Graph Editor</strong><span>CURVE</span></div><p class="keyframe-help">Add at least two keyframes to shape the animation curve between them.</p></section>';
+ const {frame,next,index}=segment,b=frame.bezier||{x1:.25,y1:.1,x2:.25,y2:1},points=graphCoordinate(b),current=frame.easing||'linear';
+ const opt=(value,label)=>'<option value="'+value+'" '+(current===value?'selected':'')+'>'+label+'</option>';
+ return '<section class="inspector-section keyframe-graph" data-keyframe-graph data-segment-index="'+index+'">'+
+  '<div class="section-title"><strong>Graph Editor</strong><span>BEZIER CURVE</span></div>'+
+  '<label class="field-label">Animation segment<select data-graph-segment>'+segment.frames.slice(0,-1).map((item,i)=>'<option value="'+item.id+'" '+(i===index?'selected':'')+'> '+fmt(item.time)+' → '+fmt(segment.frames[i+1].time)+'</option>').join('')+'</select></label>'+
+  '<label class="field-label">Interpolation<select data-graph-easing>'+opt('linear','Linear')+opt('ease-in','Ease In')+opt('ease-out','Ease Out')+opt('ease-in-out','Ease In / Out')+opt('custom','Custom Bezier')+'</select></label>'+
+  '<p class="keyframe-help">Drag the two curve handles to shape speed between these keyframes.</p>'+
+  '<svg class="bezier-graph" data-bezier-graph viewBox="0 0 240 160" role="img" aria-label="Animation easing curve with two draggable Bezier handles">'+
+   '<path class="bezier-grid" d="M20 20V140H220M20 80H220M120 20V140"/>'+
+   '<path class="bezier-diagonal" d="M20 140L220 20"/>'+
+   '<path class="bezier-handle-line" data-handle-line="p1" d="M20 140L'+points.p1.x+' '+points.p1.y+'"/>'+
+   '<path class="bezier-handle-line" data-handle-line="p2" d="M'+points.p2.x+' '+points.p2.y+'L220 20"/>'+
+   '<path class="bezier-curve" data-bezier-curve d="M20 140C'+points.p1.x+' '+points.p1.y+' '+points.p2.x+' '+points.p2.y+' 220 20"/>'+
+   '<circle class="bezier-handle bezier-handle-one" data-bezier-handle="p1" cx="'+points.p1.x+'" cy="'+points.p1.y+'" r="6" tabindex="0" role="slider" aria-label="First Bezier handle"/>'+
+   '<circle class="bezier-handle bezier-handle-two" data-bezier-handle="p2" cx="'+points.p2.x+'" cy="'+points.p2.y+'" r="6" tabindex="0" role="slider" aria-label="Second Bezier handle"/>'+
+   '<circle class="bezier-endpoint" cx="20" cy="140" r="3"/><circle class="bezier-endpoint" cx="220" cy="20" r="3"/>'+
+  '</svg>'+
+  '<div class="bezier-values" '+(current==='custom'?'':'hidden')+'>'+
+   '<div class="field-grid">'+
+    '<label class="field-label">P1 X<input data-bezier-prop="x1" type="range" min="0" max="1" step=".01" value="'+b.x1+'"><output>'+Number(b.x1).toFixed(2)+'</output></label>'+
+    '<label class="field-label">P1 Y<input data-bezier-prop="y1" type="range" min="0" max="1" step=".01" value="'+b.y1+'"><output>'+Number(b.y1).toFixed(2)+'</output></label>'+
+   '</div><div class="field-grid">'+
+    '<label class="field-label">P2 X<input data-bezier-prop="x2" type="range" min="0" max="1" step=".01" value="'+b.x2+'"><output>'+Number(b.x2).toFixed(2)+'</output></label>'+
+    '<label class="field-label">P2 Y<input data-bezier-prop="y2" type="range" min="0" max="1" step=".01" value="'+b.y2+'"><output>'+Number(b.y2).toFixed(2)+'</output></label>'+
+   '</div></div>'+
+  '<div class="keyframe-actions"><button type="button" class="small-action" data-graph-preset="smooth">Smooth</button><button type="button" class="small-action" data-graph-preset="snappy">Snappy</button><button type="button" class="small-action" data-graph-preset="linear">Linear</button></div>'+
+ '</section>';
+}
+function refreshBezierGraph(host,bezier){
+ const graph=host.querySelector('[data-bezier-graph]');if(!graph)return;
+ const points=graphCoordinate(bezier),p1=points.p1,p2=points.p2;
+ const line1=graph.querySelector('[data-handle-line="p1"]'),line2=graph.querySelector('[data-handle-line="p2"]'),curve=graph.querySelector('[data-bezier-curve]'),h1=graph.querySelector('[data-bezier-handle="p1"]'),h2=graph.querySelector('[data-bezier-handle="p2"]');
+ if(line1)line1.setAttribute('d','M20 140L'+p1.x+' '+p1.y);
+ if(line2)line2.setAttribute('d','M'+p2.x+' '+p2.y+'L220 20');
+ if(curve)curve.setAttribute('d','M20 140C'+p1.x+' '+p1.y+' '+p2.x+' '+p2.y+' 220 20');
+ if(h1){h1.setAttribute('cx',p1.x);h1.setAttribute('cy',p1.y);}
+ if(h2){h2.setAttribute('cx',p2.x);h2.setAttribute('cy',p2.y);}
+ ['x1','y1','x2','y2'].forEach(key=>{
+  const input=host.querySelector('[data-bezier-prop="'+key+'"]');
+  if(input){input.value=String(bezier[key]);const output=input.parentElement?.querySelector('output');if(output)output.textContent=Number(bezier[key]).toFixed(2);}
+ });
+}
 function keyframeValuesAt(clip,time){
  const type=keyframeType(clip),frames=clipKeyframes(clip);
  if(!type||!frames.length)return {};
@@ -873,7 +951,7 @@ function keyframeValuesAt(clip,time){
   }
   if(!before){continue;}
   if(!after||after.time<=before.time){result[key]=Number(before.values[key]);continue;}
-  const amount=clamp((local-before.time)/(after.time-before.time),0,1);
+  const rawAmount=clamp((local-before.time)/(after.time-before.time),0,1),amount=keyframeEase(rawAmount,before);
   result[key]=Number(before.values[key])+(Number(after.values[key])-Number(before.values[key]))*amount;
  }
  return result;
@@ -1206,7 +1284,7 @@ function renderInspector(){
     range('Scale','scale',viewValue('scale',1),.1,5,.01)+range('Rotation','rotation',viewValue('rotation',0),-180,180,1)+
     range('Opacity','opacity',viewValue('opacity',1),0,1,.01)+
     '<div class="field-grid">'+range('Fade in','fadeIn',clip.fadeIn||0,0,3,.05)+range('Fade out','fadeOut',clip.fadeOut||0,0,3,.05)+'</div>'+
-   '</section>'+keyframePanelMarkup(clip,true)+timing;
+   '</section>'+keyframePanelMarkup(clip,true)+keyframeGraphMarkup(clip)+timing;
   host.querySelectorAll('[data-text-panel]').forEach(button=>button.addEventListener('click',()=>{
    state.textInspectorPanel=button.dataset.textPanel;renderInspector();
   }));
@@ -1252,7 +1330,7 @@ function renderInspector(){
    '</section>'+
    '<section class="inspector-section"><div class="section-title"><strong>Chroma key</strong><span>GREEN SCREEN</span></div>'+
    check('keying','Enable colour key',clip.keying)+color('Key colour','keyColor',clip.keyColor||'#00ff00')+
-   range('Key tolerance','keyTolerance',clip.keyTolerance||80,10,220,1)+'</section>'+keyframePanelMarkup(clip,false)+timing;
+   range('Key tolerance','keyTolerance',clip.keyTolerance||80,10,220,1)+'</section>'+keyframePanelMarkup(clip,false)+keyframeGraphMarkup(clip)+timing;
  }
  host.querySelectorAll('[data-prop]').forEach(input=>{
   const update=()=>{
@@ -1268,6 +1346,48 @@ function renderInspector(){
    update();updateTimeline();
    const key=input.dataset.prop,type=keyframeType(clip);
    if((isParticle&&key==='particlePreset')||(type&&KEYFRAME_PROPERTIES[type].includes(key)&&clipKeyframes(clip).length))renderInspector();
+  });
+ });
+ const graph=host.querySelector('[data-keyframe-graph]'),segment=selectedGraphSegment(clip);
+ const updateSegmentEasing=value=>{
+  const selected=clip.keyframes?.find(frame=>frame.id===state.graphSegmentId)||segment?.frame;
+  if(!selected)return;
+  selected.easing=value;
+  if(value==='custom'&&!selected.bezier)selected.bezier={x1:.25,y1:.1,x2:.25,y2:1};
+  renderInspector();drawFrame(state.playhead);scheduleSave();
+ };
+ graph?.querySelector('[data-graph-segment]')?.addEventListener('change',event=>{
+  state.graphSegmentId=event.target.value;renderInspector();
+ });
+ graph?.querySelector('[data-graph-easing]')?.addEventListener('change',event=>updateSegmentEasing(event.target.value));
+ graph?.querySelectorAll('[data-graph-preset]').forEach(button=>button.addEventListener('click',()=>{
+  const selected=clip.keyframes?.find(frame=>frame.id===state.graphSegmentId)||segment?.frame;if(!selected)return;
+  const presets={smooth:{x1:.4,y1:0,x2:.6,y2:1},snappy:{x1:.16,y1:.9,x2:.3,y2:1},linear:{x1:0,y1:0,x2:1,y2:1}};
+  selected.easing=button.dataset.graphPreset==='linear'?'linear':'custom';selected.bezier=presets[button.dataset.graphPreset];
+  renderInspector();drawFrame(state.playhead);scheduleSave();
+ }));
+ const updateBezier=(key,value)=>{
+  const selected=clip.keyframes?.find(frame=>frame.id===state.graphSegmentId)||segment?.frame;if(!selected)return;
+  selected.easing='custom';if(!selected.bezier)selected.bezier={x1:.25,y1:.1,x2:.25,y2:1};
+  selected.bezier[key]=clamp(value,0,1);
+  if(key==='x1'&&selected.bezier.x1>selected.bezier.x2)selected.bezier.x2=selected.bezier.x1;
+  if(key==='x2'&&selected.bezier.x2<selected.bezier.x1)selected.bezier.x1=selected.bezier.x2;
+  const easing=graph?.querySelector('[data-graph-easing]');if(easing)easing.value='custom';
+  const controls=graph?.querySelector('.bezier-values');if(controls)controls.hidden=false;
+  refreshBezierGraph(host,selected.bezier);drawFrame(state.playhead);scheduleSave();
+ };
+ graph?.querySelectorAll('[data-bezier-prop]').forEach(input=>input.addEventListener('input',()=>updateBezier(input.dataset.bezierProp,Number(input.value))));
+ graph?.querySelector('[data-bezier-graph]')?.querySelectorAll('[data-bezier-handle]').forEach(handle=>{
+  handle.addEventListener('pointerdown',event=>{
+   event.preventDefault();const key=handle.dataset.bezierHandle,svg=handle.closest('svg');
+   const move=e=>{
+    const rect=svg.getBoundingClientRect();if(!rect.width||!rect.height)return;
+    const x=clamp((e.clientX-rect.left)/rect.width,0,1),y=clamp(1-(e.clientY-rect.top)/rect.height,0,1);
+    updateBezier(key==='p1'?'x1':'x2',x);
+    updateBezier(key==='p1'?'y1':'y2',y);
+   };
+   const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);};
+   window.addEventListener('pointermove',move);window.addEventListener('pointerup',up,{once:true});
   });
  });
  host.querySelectorAll('[data-keyframe-action]').forEach(button=>button.addEventListener('click',()=>{
