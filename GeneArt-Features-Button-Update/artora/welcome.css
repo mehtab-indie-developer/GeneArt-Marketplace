@@ -342,3 +342,32 @@ body{
   .splash-loading{bottom:48px!important}
   .splash-legal-row{bottom:8px!important}
 }
+
+
+/* Hand-painted splash artwork: keep the painting crisp and remove all frosted blur panels. */
+.splash-artwork img{
+  image-rendering:auto!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+}
+.splash-artwork-glow{
+  background:linear-gradient(180deg,rgba(5,10,15,.12) 0%,rgba(5,10,15,0) 44%,rgba(5,10,15,.22) 100%)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.splash-artwork figcaption{display:none!important}
+.splash-brand{
+  background:rgba(8,17,27,.90)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.splash-message{
+  background:rgba(8,17,27,.92)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.splash-studio-credit{
+  background:rgba(8,17,27,.92)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
