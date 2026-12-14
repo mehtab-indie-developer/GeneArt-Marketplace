@@ -3504,7 +3504,7 @@ const ASSETS = [
     "developer": "Blender Extensions Community · original authors Bart Crouch and Vladimir Spivak",
     "creatorUrl": "https://extensions.blender.org/team/community/",
     "sourceUrl": "https://projects.blender.org/extensions/mesh_looptools",
-    "documentationUrl": "https://blender.stackexchange.com/questions/tagged/looptools",
+    "documentationUrl": "https://docs.blender.org/manual/en/4.1/addons/mesh/looptools.html",
     "officialExtensionUrl": "https://extensions.blender.org/add-ons/looptools/",
     "systemRequirements": [
       "Blender 4.2 LTS or newer.",
@@ -3729,7 +3729,7 @@ const ASSETS = [
       }
     ],
     "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
-    "licenseUrl": "https://github.com/ucupumar/ucupaint/blob/master/LICENSE",
+    "licenseUrl": "https://github.com/ucupumar/ucupaint/blob/master/COPYING",
     "creatorName": "ucupumar",
     "developer": "ucupumar",
     "creatorUrl": "https://github.com/ucupumar",
