@@ -1,0 +1,94 @@
+name: Import 20 Public-Domain Paintings and Scenario Images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/import-aic-public-domain-artwork.js"
+      - ".github/workflows/import-aic-public-domain-artwork.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-public-domain-artwork-import
+  cancel-in-progress: false
+
+jobs:
+  import-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install image optimizer
+        run: npm install --no-save --prefix "$RUNNER_TEMP/geneart-art-tools" sharp
+
+      - name: Import real paintings and historical scene images
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/geneart-art-tools/node_modules"
+          node .github/scripts/import-aic-public-domain-artwork.js
+
+      - name: Validate artwork, local WebP files and CC0 source notes
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js', 'utf8');
+          const dir = 'GeneArt-Features-Button-Update/assets/wallpapers';
+          const ids = [...app.matchAll(/["']?id["']?\\s*:\\s*["']art-aic-\\d+["']/g)].map(m => m[0]);
+          const newIds = [...new Set(ids)];
+          const files = fs.readdirSync(dir);
+          const images = files.filter(f => /^aic-openaccess-\\d+-.*\\.webp$/.test(f) && !f.endsWith('-preview.webp'));
+          const previews = files.filter(f => /^aic-openaccess-\\d+-.*-preview\\.webp$/.test(f));
+          const notes = files.filter(f => /^aic-openaccess-\\d+-.*-SOURCE\\.txt$/.test(f));
+          if (newIds.length < 20) throw new Error('Expected at least 20 unique AIC catalogue entries, found ' + newIds.length);
+          if (images.length < 20 || previews.length < 20 || notes.length < 20) {
+            throw new Error('Incomplete assets: full=' + images.length + ', previews=' + previews.length + ', notes=' + notes.length);
+          }
+          for (const file of [...images, ...previews]) {
+            const size = fs.statSync(path.join(dir, file)).size;
+            if (size < 3000 || size > 24 * 1024 * 1024) throw new Error('Invalid image size ' + file + ': ' + size);
+          }
+          for (const file of notes) {
+            const content = fs.readFileSync(path.join(dir, file), 'utf8');
+            if (!content.includes('License: CC0 1.0') || !content.includes('Object page: https://www.artic.edu/artworks/')) {
+              throw new Error('Missing source/license details in ' + file);
+            }
+          }
+          console.log('Validated ' + newIds.length + ' catalogue entries, ' + images.length + ' full images, ' + previews.length + ' previews and ' + notes.length + ' provenance notes.');
+          NODE
+
+      - name: Commit and safely push artwork assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/assets/wallpapers/aic-openaccess-* GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html
+          git diff --cached --quiet && { echo "No new artwork to commit."; exit 0; }
+          git commit -m "Add public-domain paintings and scenario images"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "Rebase conflict; refresh main and retry."
+              sleep $((attempt * 2))
+              continue
+            fi
+            if git push origin HEAD:main; then
+              echo "Artwork assets and catalogue entries pushed to main."
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Could not push artwork commit after 8 attempts." >&2
+          exit 1
