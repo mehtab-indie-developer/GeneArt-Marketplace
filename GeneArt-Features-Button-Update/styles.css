@@ -11142,3 +11142,7 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
     grid-auto-columns: minmax(112px, 42vw) !important;
   }
 }
+
+
+/* VFX Home is a true navigation link but keeps the original button appearance. */
+.ga-vfx-close { text-decoration: none !important; }
