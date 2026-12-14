@@ -9550,9 +9550,10 @@ function relatedItemsMarkup(asset) {
   const isAnimation = category === 'Animation';
   const isVfx = category === 'VFX';
   // Recommendations are category-specific: never mix different asset categories.
+  // Keep the related area deliberately small: show only three same-category picks.
   const related = ASSETS.filter(item =>
     item && item.id !== asset.id && item.category === category
-  ).slice(0, 6);
+  ).slice(0, 3);
   const heading = isAudio ? 'More music & sound'
     : is3DModel ? 'More 3D Models'
     : isTexture ? 'More textures & materials'
@@ -11353,10 +11354,11 @@ function showMaterialAsset(asset) {
     <button class="mat-map-card ${index===0?'is-active':''}" type="button" data-material-map="${key}" aria-pressed="${index===0}">
       ${mapSrc?`<span class="mat-map-image-wrap"><img class="mat-map-thumb mat-map-image" src="${escapeHTML(mapSrc)}" alt="${escapeHTML(label)} texture map" loading="eager" decoding="async"></span>`:`<span class="mat-map-thumb mat-map-${key}"></span>`}<strong>${label}</strong><small>${key.toUpperCase()} MAP</small>
     </button>`;}).join('');
-  const related = ASSETS.filter(item=>item.category==='Textures & Materials' && item.id!==asset.id);
+  // Show only three compact examples instead of the complete texture catalogue.
+  const related = ASSETS.filter(item=>item.category==='Textures & Materials' && item.id!==asset.id).slice(0,3);
   const relatedMarkup = related.length ? related.map(item=>`
     <button class="mat-related-card" type="button" data-open-asset="${escapeHTML(item.id)}" aria-label="Open ${escapeHTML(item.name)} in Material Lab">
-      <span class="mat-related-preview"><img src="${escapeHTML(item.image)}" alt="" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.classList.add('image-failed')}">${textureBadgeMarkup(item)}</span>
+      <span class="mat-related-preview"><img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.classList.add('image-failed')}">${textureBadgeMarkup(item)}</span>
       <span class="mat-related-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.format)} · FREE RESOURCE</small><p>${escapeHTML(item.description)}</p><em>OPEN MATERIAL LAB ↗</em></span>
     </button>`).join('') : '<p class="mat-related-empty">No related material packs are currently listed.</p>';
   openModal(`
