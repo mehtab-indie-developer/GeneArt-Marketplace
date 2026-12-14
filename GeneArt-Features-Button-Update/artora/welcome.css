@@ -169,19 +169,10 @@ body{
 }
 .splash-legal-row>span:first-child{color:#597789}
 .splash-legal-row>span:first-child strong{color:#2e6888;font-weight:900;letter-spacing:.08em}
-.splash-install-button{
-  display:inline-flex;align-items:center;justify-content:center;min-height:27px;
-  padding:0 12px;border:1px solid #bad6e4;border-radius:999px;
-  background:linear-gradient(135deg,#fff,#eaf5fa);color:#387fa1;
-  font:800 8px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.06em;
-  cursor:pointer;box-shadow:0 2px 7px rgba(49,111,143,.06);
-}
-.splash-install-button:hover,.splash-install-button.is-installable{
-  border-color:#77b9d5;background:linear-gradient(120deg,#e3f5fb,#efedff);
-  color:#256b95;box-shadow:0 3px 12px rgba(55,137,178,.14);
-}
-.splash-install-button.is-installed{border-color:#b6d8ca;background:#effaf4;color:#347653}
-@media(max-width:700px){.splash-legal-row{gap:5px 12px;font-size:7px}.splash-install-button{min-height:25px}}
+
+
+
+@media(max-width:700px){.splash-legal-row{gap:5px 12px;font-size:7px}}
 @media(max-height:620px){.splash-legal-row{font-size:7px;gap:5px 10px}}
 
 
@@ -275,9 +266,9 @@ body{
 .splash-legal-row{color:rgba(235,244,249,.78)!important}
 .splash-legal-row>span:first-child{color:#fff!important}
 .splash-legal-row>span:first-child strong{color:#fff!important}
-.splash-install-button{border-color:rgba(224,240,250,.36)!important;background:rgba(255,255,255,.10)!important;color:#fff!important}
-.splash-install-button:hover,.splash-install-button.is-installable{border-color:#9bd7f5!important;background:rgba(93,169,211,.25)!important;color:#fff!important}
-.splash-install-button.is-installed{background:rgba(79,176,132,.28)!important;color:#fff!important}
+
+
+
 @media(max-width:700px){
   .splash-artwork img{object-position:55% center!important}
   .splash-message{left:14px!important;bottom:112px!important;width:calc(100vw - 28px)!important}
@@ -329,7 +320,7 @@ body{
   letter-spacing:.08em!important;
   white-space:nowrap!important;
 }
-.splash-legal-row .splash-install-button[hidden]{display:none!important}
+.splash-legal-row 
 @media(max-width:700px){
   .splash-loading{
     left:14px!important;right:14px!important;bottom:58px!important;
