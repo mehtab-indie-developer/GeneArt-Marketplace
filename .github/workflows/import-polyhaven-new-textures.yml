@@ -1,0 +1,101 @@
+name: Import 20 New Poly Haven CC0 PBR Textures
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-polyhaven-new-textures.yml"
+      - ".github/scripts/import-polyhaven-new-textures.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-polyhaven-assets-import
+  cancel-in-progress: false
+
+jobs:
+  import-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install WebP image processor
+        run: npm install --prefix "$RUNNER_TEMP/geneart-metal-tools" sharp@0.34.5
+
+      - name: Import 20 unused non-metal Poly Haven PBR textures
+        run: node .github/scripts/import-polyhaven-new-textures.js
+
+      - name: Validate exactly 20 new textures, previews and 1K/2K ZIP packages
+        shell: bash
+        run: |
+          node --check GeneArt-Features-Button-Update/app.js
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js','utf8');
+          const root = 'GeneArt-Features-Button-Update/assets/materials';
+          const folders = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-new-texture-'));
+          if (folders.length !== 20) throw new Error('Expected exactly 20 new texture folders, found ' + folders.length);
+          const ids = [...app.matchAll(/["']?id["']?\s*:\s*["']polyhaven-new-texture-([^"']+)["']/g)].map(m => m[1]);
+          if (new Set(ids).size !== 20) throw new Error('Expected 20 unique new texture catalogue records, found ' + new Set(ids).size);
+          for (const folder of folders) {
+            const dir = path.join(root, folder);
+            for (const name of ['preview.webp','SOURCE.txt']) {
+              const p = path.join(dir,name);
+              if (!fs.existsSync(p) || fs.statSync(p).size < 500) throw new Error('Missing or invalid ' + p);
+            }
+            for (const quality of ['1k','2k']) {
+              const zip = fs.readdirSync(dir).find(name => name.endsWith('_' + quality + '.zip'));
+              if (!zip) throw new Error('Missing ' + quality + ' ZIP in ' + folder);
+              const bytes = fs.statSync(path.join(dir,zip)).size;
+              if (bytes < 10000 || bytes > 24 * 1024 * 1024) throw new Error('Invalid or oversized ZIP ' + zip + ': ' + bytes);
+            }
+          }
+          console.log('Validated 20 unique new Poly Haven textures, 20 WebP previews and 40 local PBR ZIPs.');
+          NODE
+
+      - name: Commit new textures and catalogue records
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/materials/polyhaven-new-texture-*
+          git commit -m "Add 20 new CC0 Poly Haven PBR textures"
+          for attempt in $(seq 1 8); do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              unresolved="$(git diff --name-only --diff-filter=U)"
+              if [ "$unresolved" = "GeneArt-Features-Button-Update/index.html" ]; then
+                git checkout --ours -- GeneArt-Features-Button-Update/index.html
+                node <<'NODE'
+          const fs = require('node:fs');
+          const file = 'GeneArt-Features-Button-Update/index.html';
+          let html = fs.readFileSync(file, 'utf8');
+          html = html.replace(/(src=["'](?:\.\/)?app\.js)\?[^"']+/, '$1?geneart-new-polyhaven-pbr-textures-20261215-01');
+          if (!html.includes('geneart-new-polyhaven-pbr-textures-20261215-01')) throw new Error('Could not refresh app.js cache reference after rebase.');
+          fs.writeFileSync(file, html);
+          NODE
+                git add GeneArt-Features-Button-Update/index.html
+                GIT_EDITOR=true git rebase --continue
+              else
+                echo "Unexpected rebase conflict:"
+                printf '%s\n' "$unresolved"
+                exit 1
+              fi
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main moved during texture import; retrying attempt $attempt"
+            sleep $((attempt * 2))
+          done
+          exit 1

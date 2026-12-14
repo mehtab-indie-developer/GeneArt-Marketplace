@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: geneart-hdri-batch
+  group: geneart-polyhaven-assets-import
   cancel-in-progress: false
 
 jobs:
@@ -46,7 +46,7 @@ jobs:
 
           const root = 'GeneArt-Features-Button-Update';
           const artDir = path.join(root, 'assets', 'art-library');
-          const entries = []; // Add the next daily batch here; changing this file starts the import.
+          const TARGET_NEW_HDRIS = 20;
 
 
           async function getJson(url) {
@@ -63,6 +63,10 @@ jobs:
 
           function bytesLabel(bytes) {
             return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+          }
+
+          function cleanSlug(value) {
+            return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
           }
 
           function authorsText(authors) {
@@ -104,23 +108,43 @@ jobs:
           }
 
           (async () => {
-            if (!entries.length) {
-              console.log('No HDRI batch specified; nothing to import.');
-              return;
-            }
-
             fs.mkdirSync(artDir, {recursive:true});
             let app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
-            const anchor = "  {\n    id: 'motion-curves',";
-            if (!app.includes(anchor)) throw new Error('Could not find Art catalogue insertion point before motion-curves.');
+            const anchor = "  {\n  \"id\": \"art-polyhaven-hdri-studio-small-09\",";
+            if (!app.includes(anchor)) throw new Error('Could not find the existing Poly Haven HDRI catalogue insertion point.');
+
+            const existingSlugs = new Set(fs.readdirSync(artDir)
+              .filter(name => name.endsWith('-preview.webp') || /_(1k|2k)\.zip$/i.test(name))
+              .map(name => name.replace(/-preview\.webp$/i, '').replace(/_(1k|2k)\.zip$/i, '')));
+            const allHdris = await getJson('https://api.polyhaven.com/assets?type=hdris');
+            const seenSlugs = new Set();
+            const entries = Object.entries(allHdris)
+              .filter(([id, meta]) => {
+                const slug = cleanSlug(id);
+                if (!meta || meta.type !== 0 || !meta.name || !meta.thumbnail_url || meta.prepaid === true) return false;
+                if (existingSlugs.has(slug) || seenSlugs.has(slug)) return false;
+                if (app.includes("id: 'art-polyhaven-hdri-" + slug + "'") ||
+                    app.includes('"id": "art-polyhaven-hdri-' + slug + '"')) return false;
+                seenSlugs.add(slug);
+                return true;
+              })
+              .sort((a, b) => Number(b[1].download_count || 0) - Number(a[1].download_count || 0))
+              .map(([id]) => ({ id, slug:cleanSlug(id), tags:(allHdris[id] && allHdris[id].tags) || [] }));
+            console.log('Unused Poly Haven HDRI candidates:', entries.length);
+            if (entries.length < TARGET_NEW_HDRIS) {
+              throw new Error('Not enough unused public HDRIs available: ' + entries.length);
+            }
 
             const completed = [];
+            const skipped = [];
             for (const item of entries) {
+              if (completed.length >= TARGET_NEW_HDRIS) break;
               const listingId = 'art-polyhaven-hdri-' + item.slug;
               if (app.includes("id: '" + listingId + "'") || app.includes('"id": "' + listingId + '"')) {
-                throw new Error('Duplicate HDRI listing already exists: ' + listingId);
+                skipped.push({id:item.id,reason:'already listed'});
+                continue;
               }
-
+              try {
               const info = await getJson('https://api.polyhaven.com/info/' + item.id);
               if (!info || !info.name || !info.authors) throw new Error('Incomplete Poly Haven metadata for ' + item.id);
 
@@ -188,6 +212,19 @@ jobs:
                 '| 1K ZIP:', bytesLabel(hdrDownloads[0].bytes),
                 '| 2K ZIP:', bytesLabel(hdrDownloads[1].bytes),
                 '| CC0 | ' + authorsText(info.authors));
+              } catch (error) {
+                skipped.push({id:item.id,reason:error && error.message ? error.message : String(error)});
+                for (const quality of ['1k','2k']) {
+                  fs.rmSync(path.join(artDir,item.slug + '_' + quality + '.zip'),{force:true});
+                }
+                fs.rmSync(path.join(artDir,item.slug + '-preview.webp'),{force:true});
+                console.log('Skipped HDRI ' + item.id + ': ' + (error && error.message ? error.message : error));
+              }
+            }
+
+            if (completed.length !== TARGET_NEW_HDRIS) {
+              throw new Error('Imported only ' + completed.length + ' of ' + TARGET_NEW_HDRIS +
+                ' requested new HDRIs. Skipped: ' + JSON.stringify(skipped.slice(0, 25)));
             }
 
             app = app.replace(anchor, completed.map(entryCode).join('\n') + '\n' + anchor);
@@ -196,7 +233,7 @@ jobs:
             const indexPath = path.join(root, 'index.html');
             let html = fs.readFileSync(indexPath, 'utf8');
             if (!/app\.js\?[^"']+/.test(html)) throw new Error('Could not find app.js cache key');
-            html = html.replace(/app\.js\?[^"']+/, 'app.js?geneart-hdri-webp-batch-20261213-14');
+            html = html.replace(/app\.js\?[^"']+/, 'app.js?geneart-hdri-20-new-environments-20261215-01');
             fs.writeFileSync(indexPath, html);
 
             fs.appendFileSync(process.env.GITHUB_OUTPUT,
@@ -230,10 +267,34 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/art-library
-          git commit -m "Add 10 local CC0 HDRI environments"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          git commit -m "Add 20 new local CC0 HDRI environments"
+          for attempt in $(seq 1 8); do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              unresolved="$(git diff --name-only --diff-filter=U)"
+              if [ "$unresolved" = "GeneArt-Features-Button-Update/index.html" ]; then
+                git checkout --ours -- GeneArt-Features-Button-Update/index.html
+                node <<'NODE'
+          const fs = require('node:fs');
+          const file = 'GeneArt-Features-Button-Update/index.html';
+          let html = fs.readFileSync(file, 'utf8');
+          html = html.replace(/(src=["'](?:\.\/)?app\.js)\?[^"']+/, '$1?geneart-hdri-20-new-environments-20261215-01');
+          if (!html.includes('geneart-hdri-20-new-environments-20261215-01')) throw new Error('Could not refresh app.js cache reference after rebase.');
+          fs.writeFileSync(file, html);
+          NODE
+                git add GeneArt-Features-Button-Update/index.html
+                GIT_EDITOR=true git rebase --continue
+              else
+                echo "Unexpected rebase conflict:"
+                printf '%s\n' "$unresolved"
+                exit 1
+              fi
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main moved during HDRI import; retrying attempt $attempt"
+            sleep $((attempt * 2))
+          done
+          exit 1
 
       - name: Deploy storefront to Cloudflare
         if: steps.import.outputs.imported == 'true'
