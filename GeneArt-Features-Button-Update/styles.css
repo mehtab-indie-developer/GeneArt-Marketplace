@@ -10989,3 +10989,156 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
     opacity: .45;
   }
 }
+
+
+/* FINAL ANIMATION PREVIEW LAYOUT FIX
+   Give the preview the entire content row. Move pack information and downloads
+   below it so the sidebar cannot squeeze or sit beside the preview. */
+.modal-panel.ga-app-store-modal-panel:has(.ga-animation-detail-page) {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+.ga-animation-detail-page {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100dvh;
+  overflow-x: clip !important;
+}
+.ga-animation-content {
+  width: min(100% - 48px, 1760px) !important;
+  max-width: 1760px !important;
+  margin: 0 auto !important;
+  padding: 0 0 28px !important;
+}
+.ga-animation-main-grid {
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 22px !important;
+  padding-top: 20px !important;
+}
+.ga-animation-preview-column {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: block !important;
+  order: 0 !important;
+}
+.ga-animation-preview-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: clamp(14px, 1.8vw, 24px) !important;
+}
+.ga-animation-viewport {
+  width: 100% !important;
+  height: clamp(500px, 68vh, 860px) !important;
+  min-height: clamp(500px, 68vh, 860px) !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  box-sizing: border-box !important;
+}
+.ga-animation-image-stage,
+.ga-animation-scene,
+.ga-animation-viewport > video,
+.ga-animation-video,
+.ga-animation-gif {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  box-sizing: border-box !important;
+}
+.ga-animation-image-stage {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background: #edf6ef !important;
+}
+.ga-animation-image-stage > img,
+.ga-animation-viewport > video,
+.ga-animation-video,
+.ga-animation-gif {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+.ga-animation-thumbnails {
+  width: 100% !important;
+  grid-auto-columns: minmax(150px, 230px) !important;
+  gap: 12px !important;
+}
+.ga-animation-thumbnails button {
+  min-height: 88px;
+}
+.ga-animation-product-panel {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  order: 1 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: start !important;
+  gap: 18px !important;
+}
+.ga-animation-product-panel > .ga-animation-title-row,
+.ga-animation-product-panel > .ga-animation-pack-count,
+.ga-animation-product-panel > .ga-animation-action-row {
+  grid-column: 1 / -1 !important;
+}
+.ga-animation-product-panel > .ga-animation-detail-block,
+.ga-animation-product-panel > .ga-animation-extra-links,
+.ga-animation-product-panel > .ga-animation-tags {
+  min-width: 0 !important;
+}
+@media (max-width: 900px) {
+  .ga-animation-content {
+    width: calc(100% - 28px) !important;
+  }
+  .ga-animation-viewport {
+    height: clamp(390px, 58vh, 640px) !important;
+    min-height: clamp(390px, 58vh, 640px) !important;
+  }
+  .ga-animation-product-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 620px) {
+  .ga-animation-content {
+    width: calc(100% - 20px) !important;
+  }
+  .ga-animation-main-grid {
+    gap: 14px !important;
+    padding-top: 12px !important;
+  }
+  .ga-animation-viewport {
+    height: clamp(300px, 52vh, 500px) !important;
+    min-height: clamp(300px, 52vh, 500px) !important;
+  }
+  .ga-animation-product-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  .ga-animation-product-panel > * {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .ga-animation-thumbnails {
+    grid-auto-columns: minmax(112px, 42vw) !important;
+  }
+}
