@@ -80,7 +80,7 @@ button{cursor:pointer}
  .ga-app-submit-banner-copy h3{font-size:18px}
  .ga-app-submit-points{gap:8px;font-size:6px}
  .ga-app-submit-cta{grid-column:1/-1;width:100%;min-height:43px}
- 
+}
 
 .desktop-nav a.nav-upload-link,
 .mobile-nav a.nav-upload-link {
@@ -955,10 +955,6 @@ body:has(.ga-upload-page){margin:0;overflow-x:hidden;background:#0c0818}
   border-radius:7px;
   box-shadow:0 0 10px rgba(72,183,232,.14);
 }
-.ga-category-grid:has(.ga-category-button.is-active) .ga-category-button:not(.is-active){
-  opacity:.48;
-  filter:saturate(.6);
-}
 .ga-category-button.is-active,
 .ga-category-button[aria-pressed="true"]{
   position:relative;
@@ -1007,4 +1003,23 @@ body:has(.ga-upload-page){margin:0;overflow-x:hidden;background:#0c0818}
 }
 @media(max-width:720px){
   .ga-upload-home-brand img{width:24px;height:24px}
+}
+
+/* Upload page header uses a compact square mark, never the wide wordmark. */
+.ga-upload-home-brand img{
+  display:block;
+  width:26px;
+  height:26px;
+  min-width:26px;
+  max-width:26px;
+  min-height:26px;
+  max-height:26px;
+  flex:0 0 26px;
+  object-fit:contain;
+  border-radius:7px;
+  box-shadow:0 0 10px rgba(72,183,232,.14);
+}
+.ga-category-name{font-size:11px}
+@media(max-width:720px){
+  .ga-category-name{font-size:10px}
 }
