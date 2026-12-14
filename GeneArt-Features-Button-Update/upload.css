@@ -845,3 +845,7 @@ body:has(.ga-upload-page){margin:0;overflow-x:hidden;background:#0c0818}
 .ga-storage-link-status.is-error{border-color:rgba(235,129,144,.35);color:#f0b9c1}
 .ga-upload-submit-footer .ga-app-submit-button:disabled{opacity:.65;cursor:wait}
 @media(max-width:620px){.ga-upload-files-side.ga-storage-side{padding:11px}.ga-storage-link-input-row{flex-direction:column}.ga-storage-link-input-row button{min-height:34px}}
+
+
+/* Preserve sticky category navigation while allowing the upload page to scroll. */
+.ga-upload-page{overflow:visible!important}

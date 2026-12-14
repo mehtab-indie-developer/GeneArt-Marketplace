@@ -107,7 +107,7 @@
       if (!validImage(file)) { warning = 'Only WEBP, PNG and JPG images are accepted.'; continue; }
       if (file.size > MAX_IMAGE_BYTES) { warning = 'Each preview image must be 8 MB or smaller.'; continue; }
       if (additionalImages.some(item => item.name === file.name && item.size === file.size && item.lastModified === file.lastModified)) continue;
-      if ((mainCover ? 1 : 0) + additionalImages.length >= MAX_IMAGES) { warning = 'A maximum of 5 preview images is allowed, including the main cover.'; break; }
+      if (additionalImages.length >= MAX_IMAGES - 1) { warning = 'A maximum of 5 preview images is allowed, including the main cover.'; break; }
       const total = [...(mainCover ? [mainCover] : []),...additionalImages].reduce((sum,item) => sum + item.size,0);
       if (total + file.size > MAX_TOTAL_BYTES) { warning = 'All preview images together must be 32 MB or smaller.'; continue; }
       additionalImages.push(file);

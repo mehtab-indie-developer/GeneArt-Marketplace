@@ -21,7 +21,7 @@ const BASE = 'http://127.0.0.1:8787';
       await page.locator('#gaCreatorUploadForm').waitFor({state:'visible'});
       assert.equal(await page.locator('#gaCategoryFields .ga-category-field').count(),14,'UI form should show only its 14 UI-specific fields');
 
-      await page.locator('#gaCategoryFieldsSection').evaluate(el=>el.scrollIntoView({block:'start'}));
+      await page.locator('#gaCategoryFieldsSection').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
       await page.waitForTimeout(100);
       const dock=await page.locator('.ga-category-panel').boundingBox();
       const fields=await page.locator('#gaCategoryFieldsSection').boundingBox();

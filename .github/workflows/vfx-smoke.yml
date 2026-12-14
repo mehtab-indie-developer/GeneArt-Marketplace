@@ -3,6 +3,8 @@ name: GeneArt VFX browser demo checks
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'GeneArt-Features-Button-Update/assets/marketplace-previews/**'
   workflow_dispatch:
 
 concurrency:

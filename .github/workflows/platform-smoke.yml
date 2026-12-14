@@ -4,6 +4,8 @@ name: GeneArt browser smoke tests
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'GeneArt-Features-Button-Update/assets/marketplace-previews/**'
   workflow_dispatch:
 
 concurrency:
