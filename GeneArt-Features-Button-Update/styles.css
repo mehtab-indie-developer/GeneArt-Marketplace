@@ -11146,3 +11146,79 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
 
 /* VFX Home is a true navigation link but keeps the original button appearance. */
 .ga-vfx-close { text-decoration: none !important; }
+
+
+/* Texture detail page: compact related cards so the main material viewer stays quick to reach. */
+.material-detail-page .mat-related-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  max-width:900px;
+  margin-right:auto;
+}
+.material-detail-page .mat-related-card{
+  min-width:0;
+  gap:7px;
+  padding:8px;
+  border-radius:10px;
+}
+.material-detail-page .mat-related-preview{
+  width:100%;
+  height:clamp(96px,10vw,132px);
+  min-height:0;
+  aspect-ratio:16/10;
+}
+.material-detail-page .mat-related-copy{
+  gap:4px;
+  padding:0 2px 2px;
+}
+.material-detail-page .mat-related-copy strong{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  font-size:12px;
+  line-height:1.35;
+}
+.material-detail-page .mat-related-copy small{
+  font-size:9px;
+  line-height:1.35;
+}
+.material-detail-page .mat-related-copy p{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  margin:0;
+  font-size:10px;
+  line-height:1.45;
+}
+.material-detail-page .mat-related-copy em{
+  margin-top:2px;
+  font-size:9px;
+}
+@media(max-width:700px){
+  .material-detail-page .mat-related-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:100%;
+    gap:10px;
+  }
+  .material-detail-page .mat-related-preview{
+    height:clamp(86px,24vw,118px);
+  }
+}
+@media(max-width:380px){
+  .material-detail-page .mat-related-grid{
+    grid-template-columns:1fr;
+  }
+  .material-detail-page .mat-related-card{
+    display:grid;
+    grid-template-columns:112px minmax(0,1fr);
+    align-items:center;
+    gap:10px;
+  }
+  .material-detail-page .mat-related-preview{
+    height:78px;
+  }
+}
