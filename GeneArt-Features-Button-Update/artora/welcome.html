@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#edf4f8">
-<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="Artora Beta Version is preparing your creative workspace.">
 <title>Opening Artora Beta Version — GeneArt</title>
 <link rel="icon" href="../assets/features/cards/artora.svg?v=20261212-neon-brand-05" type="image/svg+xml">
-<link rel="stylesheet" href="welcome.css?v=20261213-handpainted-second-image-01">
+<link rel="stylesheet" href="welcome.css?v=20261215-web-only-01">
 </head>
 <body>
 <main class="artora-splash" id="artoraSplash" aria-label="Artora Beta Version startup screen">
@@ -39,51 +38,21 @@
   </footer>
   <div class="splash-legal-row" aria-label="Studio credit">
     <span class="splash-studio-credit">Made ZGene Network Studio</span>
-    <button class="splash-install-button" id="installArtora" type="button" hidden>Install Artora Beta Version</button>
   </div>
 </main>
 <script>
 (function () {
   'use strict';
-  var duration=900,startedAt=Date.now(),redirected=false,deferredInstallPrompt=null,timer=null;
+  var duration=900,startedAt=Date.now(),redirected=false,timer=null;
   var countdown=document.getElementById('loadingCountdown');
   var footerCountdown=document.getElementById('loadingFooterCountdown');
   var progress=document.getElementById('loadingProgress');
   var progressBar=document.getElementById('loadingProgressBar');
   var status=document.getElementById('loadingStatus');
   var offlineFooter=document.getElementById('offlineFooterStatus');
-  var installButton=document.getElementById('installArtora');
 
   status.textContent='Opening your creative workspace';
   offlineFooter.textContent='LAUNCHING EDITOR';
-
-  window.addEventListener('beforeinstallprompt',function(event){
-    event.preventDefault();
-    deferredInstallPrompt=event;
-    installButton.classList.add('is-installable');
-  });
-  installButton.addEventListener('click',async function(){
-    if(!deferredInstallPrompt){
-      status.textContent='To install Artora Beta Version, open your browser menu and choose Install Artora Beta Version or Install page as app.';
-      offlineFooter.textContent='USE THE BROWSER MENU TO INSTALL';
-      return;
-    }
-    var promptEvent=deferredInstallPrompt;
-    deferredInstallPrompt=null;
-    try{
-      await promptEvent.prompt();
-      var choice=await promptEvent.userChoice;
-      status.textContent=choice&&choice.outcome==='accepted'
-        ?'Artora Beta Version is being installed on your device.'
-        :'You can install Artora Beta Version later from your browser menu.';
-    }catch(error){status.textContent='Open the browser menu and choose Install Artora Beta Version.';}
-  });
-  window.addEventListener('appinstalled',function(){
-    installButton.textContent='Artora Beta Version installed';
-    installButton.classList.add('is-installed');
-    status.textContent='Artora Beta Version is installed. The editor shell is available offline.';
-    offlineFooter.textContent='INSTALLED · OFFLINE WORKSPACE';
-  });
 
   function openEditor(){
     if(redirected)return;
