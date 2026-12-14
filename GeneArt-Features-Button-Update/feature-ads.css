@@ -94,3 +94,57 @@
   .ga-feature-ad-banner{min-height:50px}
   .ga-feature-ad-native .ga-native-ad-slot{min-height:130px}
 }
+
+
+/* Compact feature-page ad treatment: 468x60 desktop / 320x50 mobile. */
+.ga-feature-ad-section{
+  width:min(560px,calc(100% - 28px));
+  gap:8px;
+  margin:18px auto 22px;
+  padding:9px 12px 11px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+.ga-feature-ad-heading{
+  font-size:8px;
+  letter-spacing:.12em;
+}
+.ga-feature-ad-heading small{font-size:7px}
+.ga-feature-ad-banner{
+  width:100%;
+  max-width:500px;
+  min-height:60px;
+}
+.ga-feature-ad-banner iframe{
+  width:auto;
+  max-width:100%;
+  height:auto;
+}
+.ga-feature-ad-native{
+  width:100%;
+  max-width:500px;
+  padding-top:7px;
+}
+.ga-feature-ad-native .ga-native-ad-slot{
+  min-height:90px;
+}
+@media(max-width:620px){
+  .ga-feature-ad-section{
+    width:calc(100% - 20px);
+    gap:7px;
+    margin:14px auto 20px;
+    padding:8px 7px 9px;
+  }
+  .ga-feature-ad-banner{
+    width:100%;
+    max-width:340px;
+    min-height:50px;
+  }
+  .ga-feature-ad-native{
+    max-width:340px;
+    padding-top:6px;
+  }
+  .ga-feature-ad-native .ga-native-ad-slot{
+    min-height:75px;
+  }
+}
