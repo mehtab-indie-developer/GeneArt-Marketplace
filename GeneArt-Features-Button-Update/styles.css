@@ -10452,3 +10452,61 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
   .ga-model-card-art.ga-model-card-sketchfab,
   .ga-model-card-sketchfab-frame{min-height:180px}
 }
+
+
+
+/* REAL 3D MODEL CARDS — use the model viewer, not the shared category artwork */
+.ga-related-card .mat-related-preview{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 42%,rgba(46,139,183,.2),transparent 60%),#071321;
+}
+.ga-related-card .mat-related-preview>.ga-model-card-art.ga-model-card-sketchfab{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  border-radius:inherit;
+  overflow:hidden;
+  background:#071321;
+}
+.ga-related-card .mat-related-preview>.ga-model-card-art.ga-model-card-sketchfab .ga-model-card-sketchfab-frame{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  border:0;
+  background:#071321;
+  pointer-events:none;
+}
+.ga-related-card .mat-related-preview>.ga-model-card-art.ga-model-card-sketchfab>small{
+  position:absolute;
+  z-index:3;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:9px 4px 8px;
+  color:#b9eaff;
+  font-size:7px;
+  font-weight:950;
+  letter-spacing:.13em;
+  text-align:center;
+  background:linear-gradient(transparent,rgba(5,12,26,.92));
+  pointer-events:none;
+}
+.ga-related-card .mat-related-preview>.ga-model-card-art.ga-model-card-sketchfab .ga-model-card-loading{
+  z-index:2;
+  color:#9ee3ff;
+}
+.ga-related-card .mat-related-preview>.ga-model-card-art.ga-model-card-sketchfab .ga-model-card-loading.is-hidden{
+  display:none;
+}
+.ga-model-detail-page.ga-model-sketchfab-mode .ga-model-viewport{
+  background:#071321!important;
+}
+.ga-model-detail-page.ga-model-sketchfab-mode .ga-model-sketchfab-viewport{
+  background:#071321!important;
+}
