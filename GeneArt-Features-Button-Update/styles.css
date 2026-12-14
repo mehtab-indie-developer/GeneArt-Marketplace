@@ -10799,3 +10799,20 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
   .ga-explore-ad-sidebar{width:min(100%,324px)}
   .ga-explore-ad-sidebar .ga-ad-slot-frame{max-width:300px}
 }
+
+/* Ads on About Us, Support, and every modal popup */
+.ga-about-ad-band{display:grid;justify-items:center;gap:9px;margin-top:28px;padding:18px 14px;border:1px solid rgba(161,185,232,.16);border-radius:14px;background:rgba(8,13,28,.28)}
+.ga-popup-ad-group,.ga-about-popup-ad-group{display:grid;justify-items:center;gap:10px;width:min(100%,760px);margin:24px auto 8px;padding:16px 12px;border:1px solid rgba(139,166,220,.2);border-radius:14px;background:rgba(7,13,28,.48);box-sizing:border-box}
+.ga-popup-ad-group .ga-ad-slot-frame,.ga-about-popup-ad-group .ga-ad-slot-frame{width:100%;max-width:728px;min-height:50px;margin-inline:auto;overflow:visible}
+.ga-popup-ad-group .ga-ad-slot-frame iframe,.ga-about-popup-ad-group .ga-ad-slot-frame iframe{display:block;max-width:100%;height:auto;margin-inline:auto;border:0}
+.ga-native-ad-dock{display:grid;justify-items:center;width:100%;min-width:0;max-width:100%;overflow:visible}
+.ga-native-ad-in-popup{width:100%;max-width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-sizing:border-box}
+.ga-native-ad-in-popup .ga-native-ad-slot{width:100%;max-width:100%;min-height:180px;overflow:visible}
+.ga-native-ad-in-popup iframe{max-width:100%}
+.about-overlay .ga-about-popup-ad-group{margin:28px auto 22px;background:rgba(14,11,26,.72);border-color:rgba(179,149,238,.2)}
+.support-popup .ga-popup-ad-group{width:100%;margin:22px auto 8px;background:rgba(6,22,40,.78);border-color:rgba(112,183,230,.22)}
+@media(max-width:620px){
+ .ga-popup-ad-group,.ga-about-popup-ad-group{width:100%;padding:12px 7px;margin:18px auto 6px}
+ .ga-about-ad-band{padding:13px 7px}
+ .ga-native-ad-in-popup .ga-native-ad-slot{min-height:160px}
+}

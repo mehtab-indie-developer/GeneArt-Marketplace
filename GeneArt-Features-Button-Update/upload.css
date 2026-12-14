@@ -934,3 +934,15 @@ body:has(.ga-upload-page){margin:0;overflow-x:hidden;background:#0c0818}
 
 /* GeneArt creator upload sponsored placement */
 
+
+/* Upload page responsive banner and native ad placements */
+.ga-upload-banner-wrap,.ga-upload-native-wrap{display:grid;justify-items:center;gap:9px;width:min(100% - 24px,1320px);margin:22px auto;padding:16px 12px;border:1px solid rgba(196,173,238,.16);border-radius:14px;background:rgba(255,255,255,.025);box-sizing:border-box}
+.ga-upload-banner-wrap .ga-ad-slot-frame{width:100%;max-width:728px;min-height:50px;margin-inline:auto;overflow:visible}
+.ga-upload-banner-wrap .ga-ad-slot-frame iframe{display:block;max-width:100%;height:auto;margin-inline:auto;border:0}
+.ga-upload-native-wrap .ga-native-ad-wrap{width:100%;max-width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent}
+.ga-upload-native-wrap .ga-native-ad-slot{width:100%;min-height:180px;max-width:100%;overflow:visible}
+.ga-upload-native-wrap iframe{max-width:100%}
+@media(max-width:620px){
+ .ga-upload-banner-wrap,.ga-upload-native-wrap{width:calc(100% - 16px);padding:12px 7px;margin:16px auto}
+ .ga-upload-native-wrap .ga-native-ad-slot{min-height:160px}
+}

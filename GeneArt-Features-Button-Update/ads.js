@@ -46,8 +46,8 @@
   }
 
   function responsiveBanner(width) {
-    if (width >= 700) return AD.iframe.desktop;
-    if (width >= 450) return AD.iframe.tablet;
+    if (width >= 748) return AD.iframe.desktop;
+    if (width >= 488) return AD.iframe.tablet;
     return AD.iframe.mobile;
   }
   function responsiveSidebar(width, height) {
@@ -66,36 +66,92 @@
   }
 
 
+  let nativeWrap = null;
+  let nativeHomeParent = null;
+  let nativeHomeNextSibling = null;
+
+  function rememberNativeWrap() {
+    if (nativeWrap) return;
+    nativeWrap = document.querySelector('.ga-native-ad-wrap');
+    if (!nativeWrap) return;
+    nativeHomeParent = nativeWrap.parentNode;
+    nativeHomeNextSibling = nativeWrap.nextSibling;
+  }
+
+  function createPopupAdGroup(target, className) {
+    if (!target) return null;
+    let group = Array.from(target.children).find(child => child.classList && child.classList.contains(className));
+    if (group) return group;
+    group = document.createElement('section');
+    group.className = className;
+    group.setAttribute('aria-label', 'Sponsored banner and native advertisements');
+    group.innerHTML =
+      '<span class="ga-ad-slot-label">ADVERTISEMENT</span>' +
+      '<div class="ga-ad-slot-frame" data-ga-ad-slot="popup-banner"></div>' +
+      '<div class="ga-native-ad-dock" data-ga-native-dock></div>';
+    target.appendChild(group);
+    const banner = group.querySelector('[data-ga-ad-slot="popup-banner"]');
+    createSlotAd(banner, responsiveBanner(slotWidth(group) || window.innerWidth || document.documentElement.clientWidth));
+    return group;
+  }
+
+  function mountModalAds() {
+    const host = document.getElementById('modalContent');
+    if (!host || !host.children.length) return;
+    const target = host.querySelector('.support-popup-content') ||
+      host.querySelector('.asset-detail-page, .material-detail-page, .ga-model-detail-page, .ga-vrm-detail-page, .audio-detail-page, .ga-app-store-page, .ga-tools-detail-page, .ga-animation-detail-page, .ga-art-detail, .ga-vfx-detail-page') ||
+      host;
+    createPopupAdGroup(target, 'ga-popup-ad-group');
+    syncNativePlacement();
+  }
+
+  function mountAboutAds() {
+    const overlay = document.getElementById('aboutOverlay');
+    if (!overlay || overlay.hidden) return;
+    const main = overlay.querySelector('.about-overlay-main');
+    if (!main) return;
+    const group = createPopupAdGroup(main, 'ga-about-popup-ad-group');
+    const footer = main.querySelector('.about-overlay-foot');
+    if (group && footer && group.nextElementSibling !== footer) main.insertBefore(group, footer);
+    syncNativePlacement();
+  }
+
+  function syncNativePlacement() {
+    rememberNativeWrap();
+    if (!nativeWrap) return;
+    const modal = document.getElementById('modalBackdrop');
+    const about = document.getElementById('aboutOverlay');
+    let dock = null;
+    if (modal && !modal.hidden) {
+      dock = document.querySelector('#modalContent [data-ga-native-dock]');
+    }
+    if (!dock && about && !about.hidden) {
+      dock = document.querySelector('#aboutOverlay [data-ga-native-dock]');
+    }
+    if (dock) {
+      if (nativeWrap.parentNode !== dock) dock.appendChild(nativeWrap);
+      nativeWrap.classList.add('ga-native-ad-in-popup');
+      return;
+    }
+    nativeWrap.classList.remove('ga-native-ad-in-popup');
+    if (nativeHomeParent && nativeWrap.parentNode !== nativeHomeParent) {
+      if (nativeHomeNextSibling && nativeHomeNextSibling.parentNode === nativeHomeParent) {
+        nativeHomeParent.insertBefore(nativeWrap, nativeHomeNextSibling);
+      } else {
+        nativeHomeParent.appendChild(nativeWrap);
+      }
+    }
+  }
+
   function mountStaticSlots() {
     const viewportWidth = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
     const viewportHeight = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
-    document.querySelectorAll('[data-ga-ad-slot="wide"], [data-ga-ad-slot="upload-footer"]').forEach(function (slot) {
+    document.querySelectorAll('[data-ga-ad-slot="wide"], [data-ga-ad-slot="about-section"], [data-ga-ad-slot="upload-top"], [data-ga-ad-slot="upload-footer"]').forEach(function (slot) {
       createSlotAd(slot, responsiveBanner(slotWidth(slot) || viewportWidth));
     });
     document.querySelectorAll('[data-ga-ad-slot="sidebar"]').forEach(function (slot) {
       createSlotAd(slot, responsiveSidebar(viewportWidth, viewportHeight));
     });
-  }
-
-  function mountModalAd() {
-    const host = document.getElementById('modalContent');
-    if (!host) return;
-    const detail = host.querySelector(
-      '.asset-detail-page, .material-detail-page, .ga-model-detail-page, ' +
-      '.ga-vrm-detail-page, .audio-detail-page, .ga-app-store-page, ' +
-      '.ga-tools-detail-page, .ga-animation-detail-page, .ga-art-detail, .ga-vfx-detail-page'
-    );
-    if (!detail || detail.querySelector('.ga-modal-ad-slot')) return;
-    const section = document.createElement('section');
-    section.className = 'ga-modal-ad-slot';
-    section.setAttribute('aria-label', 'Sponsored advertisement');
-    section.innerHTML =
-      '<span class="ga-ad-slot-label">ADVERTISEMENT</span>' +
-      '<div class="ga-ad-slot-frame" data-ga-ad-slot="detail"></div>';
-    detail.appendChild(section);
-    const detailSlot = section.querySelector('[data-ga-ad-slot="detail"]');
-    const width = slotWidth(detail) || window.innerWidth || document.documentElement.clientWidth;
-    createSlotAd(detailSlot, responsiveBanner(width));
   }
 
   function mountSocialBar() {
@@ -110,12 +166,36 @@
   }
 
   function init() {
+    rememberNativeWrap();
     mountStaticSlots();
     const modalHost = document.getElementById('modalContent');
-    if (modalHost && 'MutationObserver' in window) {
-      const observer = new MutationObserver(mountModalAd);
-      observer.observe(modalHost, { childList: true, subtree: true });
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const aboutOverlay = document.getElementById('aboutOverlay');
+
+    if ('MutationObserver' in window) {
+      if (modalHost) {
+        const modalObserver = new MutationObserver(mountModalAds);
+        modalObserver.observe(modalHost, { childList: true, subtree: true });
+      }
+      if (modalBackdrop) {
+        const modalVisibilityObserver = new MutationObserver(function () {
+          mountModalAds();
+          syncNativePlacement();
+        });
+        modalVisibilityObserver.observe(modalBackdrop, { attributes: true, attributeFilter: ['hidden', 'aria-hidden'] });
+      }
+      if (aboutOverlay) {
+        const aboutObserver = new MutationObserver(function () {
+          if (!aboutOverlay.hidden) mountAboutAds();
+          syncNativePlacement();
+        });
+        aboutObserver.observe(aboutOverlay, { attributes: true, attributeFilter: ['hidden'] });
+      }
     }
+
+    if (modalHost && modalHost.children.length) mountModalAds();
+    if (aboutOverlay && !aboutOverlay.hidden) mountAboutAds();
+    syncNativePlacement();
     mountSocialBar();
   }
   if (document.readyState === 'loading') {
