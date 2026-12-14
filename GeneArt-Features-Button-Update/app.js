@@ -11518,18 +11518,36 @@ function showSupport() {
 
       <div class="support-popup-heading">
         <div class="support-kicker">
-          BACK THE CREATIVE FRONTIER
+          INDEPENDENT STUDIO / COMMUNITY FUNDED
         </div>
 
         <h2 id="modalTitle">
-          POWER THE <em>NEXT WAVE.</em>
+          HELP BUILD <em>WHAT'S NEXT.</em>
         </h2>
 
         <p>
-          Help us keep building a place for digital artists,
-          makers and imaginative projects. Your support
-          helps GeneArt grow.
+          GeneArt is built by a small studio team. Your contribution
+          helps us develop and maintain the platform, support hosting,
+          improve creator safety and build more useful free resources.
         </p>
+      </div>
+
+      <div class="support-impact-strip" aria-label="How your support helps">
+        <div class="support-impact-item">
+          <span>01</span>
+          <strong>Platform &amp; hosting</strong>
+          <small>Keep the library available and improving.</small>
+        </div>
+        <div class="support-impact-item">
+          <span>02</span>
+          <strong>New free resources</strong>
+          <small>Create and curate more useful assets.</small>
+        </div>
+        <div class="support-impact-item">
+          <span>03</span>
+          <strong>Safety &amp; maintenance</strong>
+          <small>Improve review, licensing and reliability.</small>
+        </div>
       </div>
 
       <div class="support-energy-divider">
@@ -11537,8 +11555,8 @@ function showSupport() {
       </div>
 
       <div class="support-options-heading">
-        <span>01 / CHOOSE YOUR SUPPORT CHANNEL</span>
-        <span>EXTERNAL SUPPORT LINKS</span>
+        <span>01 / SELECT A SUPPORT PLATFORM</span>
+        <span>SECURE EXTERNAL CHECKOUT</span>
       </div>
 
       <div class="support-modal-grid">
@@ -11552,7 +11570,7 @@ function showSupport() {
 
           <span class="support-link-copy">
             <strong>BUY ME A COFFEE</strong>
-            <small>Give the project a boost</small>
+            <small>Make a one-time contribution</small>
           </span>
 
           <span class="support-link-arrow">↗</span>
@@ -11567,7 +11585,7 @@ function showSupport() {
 
           <span class="support-link-copy">
             <strong>SUPPORT ON KO-FI</strong>
-            <small>Back independent creativity</small>
+            <small>Support tools and free resources</small>
           </span>
 
           <span class="support-link-arrow">↗</span>
@@ -11582,7 +11600,7 @@ function showSupport() {
 
           <span class="support-link-copy">
             <strong>JOIN ON PATREON</strong>
-            <small>Support the long journey</small>
+            <small>Help fund long-term development</small>
           </span>
 
           <span class="support-link-arrow">↗</span>
