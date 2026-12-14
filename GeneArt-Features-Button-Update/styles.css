@@ -2176,7 +2176,7 @@ html[data-site-theme="poison"]{background:#26320b!important}
   display:block!important;
   visibility:visible!important;
   min-width:0;
-  min-height:0;
+  min-height:154px;
   opacity:1!important;
   animation:categoryCardEnter .52s cubic-bezier(.2,.72,.2,1) both;
 }
@@ -9830,8 +9830,8 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
    and the live detail screen, not collapse to a small strip.
    ========================================================== */
 .asset-card-ui .asset-preview.asset-preview-ui{
-  height:clamp(250px,24vw,360px)!important;
-  min-height:250px;
+  height:190px!important;
+  min-height:190px!important;
   aspect-ratio:auto;
 }
 .asset-card-ui .asset-preview-ui>img{
@@ -9894,8 +9894,8 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
 }
 @media(max-width:600px){
   .asset-card-ui .asset-preview.asset-preview-ui{
-    height:clamp(230px,68vw,300px)!important;
-    min-height:230px;
+    height:145px!important;
+    min-height:145px!important;
   }
   .asset-detail-page .detail-visual.ga-asset-main-preview{
     height:clamp(460px,68svh,720px)!important;
