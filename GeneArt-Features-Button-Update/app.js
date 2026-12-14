@@ -3485,6 +3485,74 @@ const ASSETS = [
     date: '2026-12-11'
   },
 
+  {
+    id: 'unciv-5-0-7',
+    name: 'Unciv',
+    category: 'Apps & Games',
+    type: 'game',
+    price: 'Free',
+    image: 'https://f-droid.org/repo/com.unciv.app/en-US/icon_sZApOXTOdudh1zFJUN27SZ-DHeo2Pf1WHAKLDWBB4oA=.png',
+    developer: 'Yair Morgenstern',
+    creatorName: 'Yair Morgenstern',
+    creatorUrl: 'https://github.com/yairm210',
+    websiteUrl: 'https://github.com/yairm210/Unciv',
+    supportUrl: 'https://github.com/yairm210/Unciv/issues',
+    packageUrl: 'https://github.com/yairm210/Unciv/releases/tag/5.0.7',
+    appVersion: '5.0.7',
+    releaseDate: '2026-12-13',
+    updatedDate: 'December 13, 2026',
+    shortDescription: 'A free, open-source, turn-based 4X strategy game for Android and desktop.',
+    description: 'Unciv is an open-source, turn-based 4X civilization strategy game. Explore a world map, found and grow cities, research technologies, expand your territory, manage diplomacy and build an army. Play solo against AI or use online multiplayer; single-player can also be played offline. This is an independent open-source reimplementation, not an official Civilization product. The developer describes the game as free and ad-free. Google Play currently lists the content rating as Everyone and reports no data collected or shared; internet access is used for multiplayer and user-initiated downloads.',
+    subcategories: ['Strategy', '4X', 'Turn-Based', 'Single Player', 'Multiplayer'],
+    features: [
+      'Turn-based 4X civilization strategy gameplay',
+      'Explore maps, establish cities and expand an empire',
+      'Research technologies and manage military units',
+      'Single-player matches against AI',
+      'Online multiplayer support',
+      'Offline single-player mode',
+      'Moddable game with community translations'
+    ],
+    platforms: [
+      { name: 'Android', icon: 'A' },
+      { name: 'Windows 64-bit', icon: '⊞' },
+      { name: 'Linux 64-bit', icon: 'L' }
+    ],
+    screenshots: [
+      'https://play-lh.googleusercontent.com/FiLm6k7A4OskcIbpL5PjZL14uk5SzmjHKkNyX6SfajrvyRfi4S6uEdlv83cJqB5CMOpWlyj_XmJOLoMdFssofQ=w526-h296',
+      'https://play-lh.googleusercontent.com/IVvuIY-nqFM3JqC8cfWv9C-8r88t1UFHrQJB_8h9QiNGGTYxZvJy1RM2Nhm42ocK9G0VdLzkCRvMuZxTIPSk=w526-h296',
+      'https://play-lh.googleusercontent.com/9UmzituO1PP6Gbwsud0ObUmLu3N_ihjE2opsaMjYh52RHGzLg0YZ67eKSQul8Ca-AgwP46zG94pNL2nkbJGrI3U=w526-h296'
+    ],
+    format: 'Android APK · Windows ZIP/MSI · Linux ZIP · Java JAR',
+    fileSize: 'Android APK 26.4 MiB · desktop packages 55.4–100.3 MiB',
+    compatibility: 'Android 5.0+ · Windows 64-bit · Linux 64-bit',
+    systemRequirements: [
+      'Android: Android 5.0 or newer; supported ABIs include arm64-v8a, armeabi-v7a, x86 and x86_64 (F-Droid package metadata).',
+      'Windows: use the official 64-bit ZIP or MSI release package.',
+      'Linux: use the official 64-bit ZIP release package.',
+      'Java desktop archive: requires a compatible Java runtime.',
+      'Internet connection is required for online multiplayer and user-initiated downloads; single-player supports offline play.',
+      'The developer does not publish a verified minimum CPU, RAM or GPU specification.'
+    ],
+    contentRating: 'Everyone',
+    license: 'Open source · Mozilla Public License 2.0 (MPL-2.0)',
+    licenseNotes: 'F-Droid identifies the app as MPL-2.0; the upstream GitHub repository lists MPL-2.0 and CC0-1.0 licenses. Individual bundled assets or community mods may carry separate notices. Check the upstream license files before redistribution.',
+    rating: 4.5,
+    reviewCount: '55K Google Play reviews',
+    downloadCount: '1M+ Google Play downloads',
+    releaseNotes: 'Version 5.0.7 · released December 13, 2026. Includes combat-promotion corrections, CPU performance improvements, trade-cloning fixes, unit-selection improvements, chat fixes, worker automation fixes, notification scrolling fixes and save-location test refactoring.',
+    tags: ['Unciv', 'Strategy', '4X', 'Turn-Based', 'Civilization', 'Open Source', 'MPL-2.0', 'Android', 'Windows', 'Linux', 'Offline', 'Multiplayer'],
+    downloads: [
+      { label: 'Android APK · 5.0.7', format: 'APK', platform: 'Android 5.0+ · 26.4 MiB', size: '26.4 MiB', url: 'https://github.com/yairm210/Unciv/releases/download/5.0.7/Unciv-signed.apk' },
+      { label: 'Windows 64-bit ZIP · 5.0.7', format: 'ZIP', platform: 'Windows x64 · 100.3 MiB', size: '100.3 MiB', url: 'https://github.com/yairm210/Unciv/releases/download/5.0.7/Unciv-Windows64.zip' },
+      { label: 'Windows installer · 5.0.7', format: 'MSI', platform: 'Windows x64 · 86.2 MiB', size: '86.2 MiB', url: 'https://github.com/yairm210/Unciv/releases/download/5.0.7/Unciv.msi' },
+      { label: 'Linux 64-bit ZIP · 5.0.7', format: 'ZIP', platform: 'Linux x64 · 103.9 MiB', size: '103.9 MiB', url: 'https://github.com/yairm210/Unciv/releases/download/5.0.7/Unciv-Linux64.zip' },
+      { label: 'Java desktop archive · 5.0.7', format: 'JAR', platform: 'Desktop · compatible Java runtime · 55.4 MiB', size: '55.4 MiB', url: 'https://github.com/yairm210/Unciv/releases/download/5.0.7/Unciv.jar' }
+    ],
+    featured: false,
+    date: '2026-12-14'
+  },
+
   ,
   ,
   ,
