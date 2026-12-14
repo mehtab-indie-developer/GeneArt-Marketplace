@@ -3776,36 +3776,6 @@ const ASSETS = [
     ]
   },
   {
-    id: 'indie-game-pack', name: 'Indie Game Starter Pack', category: 'Apps & Games', type: 'tool', price: 'Free',
-    image: 'assets/previews/orbit-game.svg',
-    description: 'A sample game-resource listing for testing discovery and detailed product information. A live entry should specify platform, system requirements, release version and verified download source.',
-    format: 'Game resource package (example)', fileSize: 'Not supplied', compatibility: 'Windows · macOS (example)',
-    platforms: [{ name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }],
-    license: 'Demo listing — license not yet assigned', tags: ['game', 'indie', 'starter', 'app'], featured: false, date: '2026-10-29', downloads: []
-  },
-
-  {
-    id: 'demo-novaplay',
-    name: 'NovaPlay',
-    category: 'Apps & Games',
-    type: 'app',
-    price: 'Free',
-    image: 'assets/app-demo/novaplay-icon.svg',
-    description: 'Explore the app overview, preview images, supported platforms, technical information and release details. Publishers can add the full app description and official package information here.',
-    shortDescription: 'Explore the app interface, screenshots and available information.',
-    platforms: [{ name: 'Android', icon: 'A' }],
-    screenshots: [
-      'assets/app-demo/novaplay-screen-01.svg',
-      'assets/app-demo/novaplay-screen-02.svg',
-      'assets/app-demo/novaplay-screen-03.svg'
-    ],
-    tags: ['Apps & Games', 'Adventure', 'Mobile'],
-    downloads: [],
-    featured: false,
-    date: '2026-12-11'
-  },
-
-  {
     id: 'unciv-5-0-7',
     name: 'Unciv',
     category: 'Apps & Games',
@@ -3869,6 +3839,328 @@ const ASSETS = [
       { label: 'Windows installer · 5.0.7', format: 'MSI', platform: 'Windows x64 · 86.2 MiB', size: '86.2 MiB', url: 'https://github.com/yairm210/Unciv/releases/download/5.0.7/Unciv.msi' },
       { label: 'Linux 64-bit ZIP · 5.0.7', format: 'ZIP', platform: 'Linux x64 · 103.9 MiB', size: '103.9 MiB', url: 'https://github.com/yairm210/Unciv/releases/download/5.0.7/Unciv-Linux64.zip' },
       { label: 'Java desktop archive · 5.0.7', format: 'JAR', platform: 'Desktop · compatible Java runtime · 55.4 MiB', size: '55.4 MiB', url: 'https://github.com/yairm210/Unciv/releases/download/5.0.7/Unciv.jar' }
+    ],
+    featured: false,
+    date: '2026-12-14'
+  },
+
+  {
+    id: 'mindustry-v160-8',
+    name: 'Mindustry',
+    category: 'Apps & Games',
+    type: 'game',
+    price: 'Free',
+    image: 'assets/app-demo/mindustry/icon.png',
+    developer: 'Anuke',
+    creatorName: 'Anuke',
+    creatorUrl: 'https://github.com/Anuken',
+    websiteUrl: 'https://mindustrygame.github.io/',
+    supportUrl: 'https://github.com/Anuken/Mindustry/issues',
+    packageUrl: 'https://anuke.itch.io/mindustry',
+    appVersion: '160.8',
+    releaseDate: '2026-11-18',
+    updatedDate: 'November 18, 2026',
+    shortDescription: 'A factory-building tower-defense strategy game with automation, resource chains and multiplayer.',
+    description: 'Mindustry combines tower defense, factory automation and real-time strategy. Build conveyor networks and production chains, supply turrets with resources, defend your base against waves of enemies, explore campaign maps and create custom maps. It also supports cooperative and competitive multiplayer. Official version 160.8 provides separate builds for Windows, macOS, Linux and Android. This is the original Mindustry project by Anuke.',
+    subcategories: ['Strategy', 'Tower Defense', 'Automation', 'Factory Building', 'Multiplayer'],
+    features: [
+      'Build automated production chains using conveyors and distribution systems',
+      'Mine, transport and process resources to supply defensive structures',
+      'Defend bases from increasingly difficult enemy waves',
+      'Campaign maps, custom maps and an in-game map editor',
+      'Cooperative and competitive multiplayer modes',
+      'Customizable logic and community mod support'
+    ],
+    platforms: [
+      { name: 'Windows 64-bit', icon: '⊞' },
+      { name: 'macOS', icon: '⌘' },
+      { name: 'Linux 64-bit', icon: 'L' },
+      { name: 'Android', icon: 'A' }
+    ],
+    screenshots: [
+      'https://mindustrygame.github.io/1.d25af17a.webp',
+      'https://mindustrygame.github.io/2.0d4f9a35.webp',
+      'https://mindustrygame.github.io/3.88567664.webp'
+    ],
+    format: 'Windows/macOS/Linux ZIP · Android APK · desktop JAR',
+    fileSize: 'Android APK about 74 MB · desktop packages about 96–100 MB',
+    compatibility: 'Windows 64-bit · macOS · Linux 64-bit · Android',
+    systemRequirements: [
+      'Use the official package matching your operating system or Android device.',
+      'The developer does not publish a verified minimum CPU, RAM or GPU specification for end users.',
+      'The source-build instructions specify JDK 17 for compiling the desktop project; this is a developer build requirement, not a published minimum for the packaged game.'
+    ],
+    contentRating: 'No formal age rating supplied on the official download page',
+    license: 'Open source · GNU General Public License v3.0 (GPL-3.0)',
+    licenseNotes: 'The source repository contains the GPL-3.0 license. Check notices for bundled or third-party content before redistributing modified packages.',
+    rating: 4.8,
+    reviewCount: '2,641 itch.io ratings',
+    releaseNotes: 'Version 160.8 · November 18, 2026. Includes performance improvements and fixes for campaign lag, unit assemblers, unit pathfinding, logic instruction parsing, mod update detection and several gameplay issues, along with security fixes.',
+    tags: ['Mindustry', 'Factory', 'Tower Defense', 'Automation', 'Strategy', 'Multiplayer', 'GPL-3.0', 'Anuke'],
+    downloads: [
+      { label: 'Official platform downloads · 160.8', format: 'ZIP / APK', platform: 'Windows · macOS · Linux · Android', size: 'About 74–100 MB', url: 'https://anuke.itch.io/mindustry' },
+      { label: 'Android · Google Play', format: 'Store listing', platform: 'Android', size: 'Store-managed download', url: 'https://play.google.com/store/apps/details?id=io.anuke.mindustry' },
+      { label: 'Desktop Java archive · 160.8', format: 'JAR', platform: 'Desktop', size: 'About 84.5 MiB', url: 'https://github.com/Anuken/Mindustry/releases/download/v160.8/Mindustry.jar' }
+    ],
+    featured: false,
+    date: '2026-12-14'
+  },
+  {
+    id: 'luanti-5-18-1',
+    name: 'Luanti (formerly Minetest)',
+    category: 'Apps & Games',
+    type: 'game',
+    price: 'Free',
+    image: 'assets/app-demo/luanti/icon.png',
+    developer: 'Perttu Ahola and contributors',
+    creatorName: 'Luanti contributors',
+    creatorUrl: 'https://github.com/luanti-org',
+    websiteUrl: 'https://www.luanti.org/',
+    supportUrl: 'https://forum.luanti.org/',
+    packageUrl: 'https://github.com/luanti-org/luanti/releases/tag/5.18.1',
+    appVersion: '5.18.1',
+    releaseDate: '2026-12-01',
+    updatedDate: 'December 1, 2026',
+    shortDescription: 'An open-source voxel game engine for exploring, playing and creating block-based worlds.',
+    description: 'Luanti is a free, open-source voxel game engine (formerly known as Minetest). Use it to play community-made worlds and games, explore or build block-based environments, join multiplayer servers, install mods and texture packs, or create your own voxel game. The engine is not a single fixed game: available gameplay depends on the game packages and content installed. Version 5.18.1 is a security and bug-fix release.',
+    subcategories: ['Voxel', 'Sandbox', 'Game Engine', 'Multiplayer', 'Modding'],
+    features: [
+      'Explore and build in large voxel worlds',
+      'Play community-created games and install mods',
+      'Join multiplayer servers or create a local world',
+      'Customizable controls and settings',
+      'Open engine for creating and distributing new games',
+      'Texture packs and community content'
+    ],
+    platforms: [
+      { name: 'Android', icon: 'A' },
+      { name: 'Windows', icon: '⊞' },
+      { name: 'macOS', icon: '⌘' },
+      { name: 'Linux / BSD', icon: 'L' }
+    ],
+    screenshots: [
+      'assets/app-demo/luanti/screenshot-01.jpg',
+      'assets/app-demo/luanti/screenshot-02.jpg',
+      'assets/app-demo/luanti/screenshot-03.jpg'
+    ],
+    format: 'Android APK · Windows EXE/ZIP · macOS ZIP · Linux/BSD packages',
+    fileSize: 'Android about 16–17 MB · Windows ZIP about 17 MB · macOS ZIP about 13–14 MB',
+    compatibility: 'Windows 8/8.1/10/11 · Android 6+ recommended · macOS 12.3+ recommended · Linux and BSD packages',
+    systemRequirements: [
+      'Windows: Windows 8, 8.1, 10 or 11 are officially supported.',
+      'Android: Android 6 or later is recommended; choose the APK matching the device architecture.',
+      'macOS: macOS 12.3 or later is recommended.',
+      'Linux and BSD: packages are available for several distributions; check the official downloads page for the relevant package.',
+      'The project does not publish one universal minimum CPU/RAM/GPU specification.'
+    ],
+    contentRating: 'No formal age rating supplied by the project',
+    license: 'Open source · LGPL-2.1-or-later (engine)',
+    licenseNotes: 'The engine is LGPL-2.1-or-later. Bundled textures and sounds have separate notices, primarily CC BY-SA 3.0 and 4.0 with named exceptions. Check LICENSE.txt before reusing or redistributing artwork or media.',
+    releaseNotes: 'Version 5.18.1 · December 1, 2026. Security and bug-fix release; the project specifically notes that it fixes client security vulnerabilities.',
+    tags: ['Luanti', 'Minetest', 'Voxel', 'Sandbox', 'Game Engine', 'Modding', 'Multiplayer', 'LGPL'],
+    downloads: [
+      { label: 'Android ARM64 APK · 5.18.1', format: 'APK', platform: 'Android ARM64', size: '17.0 MiB', url: 'https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti-5.18.1-arm64-v8a.apk' },
+      { label: 'Android ARM 32-bit APK · 5.18.1', format: 'APK', platform: 'Android ARMv7', size: '16.2 MiB', url: 'https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti-5.18.1-armeabi-v7a.apk' },
+      { label: 'Windows 64-bit portable ZIP · 5.18.1', format: 'ZIP', platform: 'Windows x64', size: '17.0 MiB', url: 'https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti-5.18.1-win64.zip' },
+      { label: 'Windows 64-bit installer · 5.18.1', format: 'EXE', platform: 'Windows x64', size: '11.8 MiB', url: 'https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti-5.18.1.exe' },
+      { label: 'macOS Apple Silicon · 5.18.1', format: 'ZIP', platform: 'macOS ARM64', size: '13.1 MiB', url: 'https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti_5.18.1_macos12.3_arm64.zip' },
+      { label: 'macOS Intel · 5.18.1', format: 'ZIP', platform: 'macOS x86_64', size: '13.7 MiB', url: 'https://github.com/luanti-org/luanti/releases/download/5.18.1/luanti_5.18.1_macos12.3_x86_64.zip' },
+      { label: 'Linux and BSD download options', format: 'Official download page', platform: 'Linux · BSD', size: 'Distribution packages', url: 'https://www.luanti.org/downloads/' }
+    ],
+    featured: false,
+    date: '2026-12-14'
+  },
+  {
+    id: 'cataclysm-dark-days-ahead-0i1',
+    name: 'Cataclysm: Dark Days Ahead',
+    category: 'Apps & Games',
+    type: 'game',
+    price: 'Free',
+    image: 'assets/app-demo/cataclysm/icon.png',
+    developer: 'The Cataclysm: Dark Days Ahead community',
+    creatorName: 'CleverRaven contributors',
+    creatorUrl: 'https://github.com/CleverRaven/Cataclysm-DDA',
+    websiteUrl: 'https://cataclysmdda.org/',
+    supportUrl: 'https://discourse.cataclysmdda.org/',
+    packageUrl: 'https://github.com/CleverRaven/Cataclysm-DDA/releases/tag/0.I-1',
+    appVersion: '0.I-1',
+    releaseDate: '2026-09-20',
+    updatedDate: 'September 20, 2026',
+    shortDescription: 'A deep, turn-based survival game set in a procedurally generated post-apocalyptic world.',
+    description: 'Cataclysm: Dark Days Ahead is a turn-based survival game in a persistent, procedurally generated post-apocalyptic world. Scavenge for food, clothing, tools and equipment; craft items; repair or build vehicles; explore abandoned locations; and decide how to survive against zombies, mutants, hostile survivors and other dangers. The game combines survival simulation, exploration, crafting and tactical combat. It is a free community-developed open-source project.',
+    subcategories: ['Survival', 'Roguelike', 'Post-Apocalyptic', 'Crafting', 'Turn-Based'],
+    features: [
+      'Procedurally generated persistent world',
+      'Scavenge, craft, repair and manage supplies',
+      'Build, modify and maintain vehicles',
+      'Complex survival systems including food, shelter and injuries',
+      'Turn-based tactical combat and stealth',
+      'Multiple creatures, factions and hostile environments'
+    ],
+    platforms: [
+      { name: 'Android', icon: 'A' },
+      { name: 'Windows 64-bit', icon: '⊞' },
+      { name: 'Linux 64-bit', icon: 'L' },
+      { name: 'macOS', icon: '⌘' }
+    ],
+    screenshots: [
+      'assets/app-demo/cataclysm/screenshot-01-game.png',
+      'assets/app-demo/cataclysm/screenshot-02-menu.png',
+      'assets/app-demo/cataclysm/screenshot-03-tileset.png'
+    ],
+    format: 'Android APK · Windows ZIP · Linux TAR.GZ · macOS DMG',
+    fileSize: 'Android about 160–161 MiB · Windows with graphics and sound about 320 MiB · Linux with graphics and sound about 330 MiB',
+    compatibility: 'Android ARM32/ARM64 · Windows x64 · Linux x64 · macOS universal',
+    systemRequirements: [
+      'Choose the build for the target platform and architecture; the release provides Android x32/x64 and desktop x64/universal packages.',
+      'The project does not publish a single verified minimum CPU, RAM or GPU specification for all builds.',
+      'The graphical builds require a compatible display environment; terminal-only Linux and macOS builds are also published.',
+      'Allow several hundred megabytes of free storage for the full graphical release.'
+    ],
+    contentRating: 'Not formally rated; contains mature survival horror, violence and post-apocalyptic themes',
+    license: 'Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)',
+    licenseNotes: 'The project LICENSE.txt applies CC BY-SA 3.0 to Cataclysm content. Some bundled code, fonts and other components carry separate license notices in their respective files.',
+    releaseNotes: 'Version 0.I-1 · September 20, 2026. Point release with fixes to item information scrolling, tileset loading, terminal CPU usage, save loading and other gameplay systems.',
+    tags: ['Cataclysm DDA', 'Survival', 'Post-Apocalyptic', 'Roguelike', 'Crafting', 'Open Source', 'CC BY-SA 3.0'],
+    downloads: [
+      { label: 'Android ARM64 APK · 0.I-1', format: 'APK', platform: 'Android ARM64', size: '160.7 MiB', url: 'https://github.com/CleverRaven/Cataclysm-DDA/releases/download/0.I-1/cdda-android-x64-2026-09-19-2324.apk' },
+      { label: 'Android ARM32 APK · 0.I-1', format: 'APK', platform: 'Android ARM32', size: '159.6 MiB', url: 'https://github.com/CleverRaven/Cataclysm-DDA/releases/download/0.I-1/cdda-android-x32-2026-09-19-2324.apk' },
+      { label: 'Windows x64 · graphics and sound · 0.I-1', format: 'ZIP', platform: 'Windows x64', size: '320.1 MiB', url: 'https://github.com/CleverRaven/Cataclysm-DDA/releases/download/0.I-1/cdda-windows-with-graphics-and-sounds-x64-2026-09-19-2324.zip' },
+      { label: 'Linux x64 · graphics and sound · 0.I-1', format: 'TAR.GZ', platform: 'Linux x64', size: '330.0 MiB', url: 'https://github.com/CleverRaven/Cataclysm-DDA/releases/download/0.I-1/cdda-linux-with-graphics-and-sounds-x64-2026-09-19-2324.tar.gz' },
+      { label: 'macOS universal · graphics · 0.I-1', format: 'DMG', platform: 'macOS universal', size: '149.7 MiB', url: 'https://github.com/CleverRaven/Cataclysm-DDA/releases/download/0.I-1/cdda-osx-with-graphics-universal-2026-09-19-2324.dmg' },
+      { label: 'All official builds and release notes', format: 'Release page', platform: 'All supported platforms', size: 'Multiple packages', url: 'https://github.com/CleverRaven/Cataclysm-DDA/releases/tag/0.I-1' }
+    ],
+    featured: false,
+    date: '2026-12-14'
+  },
+  {
+    id: 'openrct2-0-5-8',
+    name: 'OpenRCT2',
+    category: 'Apps & Games',
+    type: 'game',
+    price: 'Free',
+    image: 'assets/app-demo/openrct2/icon.png',
+    developer: 'OpenRCT2 contributors',
+    creatorName: 'OpenRCT2 contributors',
+    creatorUrl: 'https://github.com/OpenRCT2',
+    websiteUrl: 'https://openrct2.io/',
+    supportUrl: 'https://github.com/OpenRCT2/OpenRCT2/issues',
+    packageUrl: 'https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.8',
+    appVersion: '0.5.8',
+    releaseDate: '2026-12-06',
+    updatedDate: 'December 6, 2026',
+    shortDescription: 'An open-source theme-park construction and management game inspired by RollerCoaster Tycoon 2.',
+    description: 'OpenRCT2 is an open-source reimplementation of RollerCoaster Tycoon 2. Design and manage an amusement park, build rides and roller coasters, place scenery and facilities, look after guests and staff, and complete scenarios or use sandbox mode. The project adds modern platform support, interface improvements, scripting and multiplayer features. Important: OpenRCT2 does not include the original RollerCoaster Tycoon 2 game data. You must provide a legally obtained copy of the original game files for the full game to run.',
+    subcategories: ['Simulation', 'Theme Park', 'Construction', 'Management', 'Sandbox'],
+    features: [
+      'Design and build roller coasters, rides and themed park areas',
+      'Manage guests, staff, finances and park reputation',
+      'Scenario objectives and sandbox play',
+      'Improved interface and modern platform support',
+      'Multiplayer and plugin scripting features',
+      'Import and manage supported original RCT2 park files and objects'
+    ],
+    platforms: [
+      { name: 'Windows 10+ 64-bit', icon: '⊞' },
+      { name: 'macOS 10.13+', icon: '⌘' },
+      { name: 'Linux 64-bit', icon: 'L' },
+      { name: 'Android (experimental port)', icon: 'A' }
+    ],
+    screenshots: [
+      'https://github.com/user-attachments/assets/fa893cc8-1484-4751-94be-4ead00a6c8f9',
+      'assets/app-demo/openrct2/preview-alpine-track.png',
+      'assets/app-demo/openrct2/preview-rmc-track.png'
+    ],
+    format: 'Windows EXE/ZIP · macOS ZIP · Linux AppImage/TAR.GZ · Android APK',
+    fileSize: 'Windows x64 installer about 74 MiB · macOS about 111 MiB · Linux AppImage about 108 MiB · Android about 208 MiB',
+    compatibility: 'Windows 10+ · macOS 10.13+ · modern Linux distributions · experimental Android port',
+    systemRequirements: [
+      'Windows 10 or newer; macOS 10.13 (High Sierra) or newer; modern Linux distributions.',
+      'Android is an experimental port and may have platform-specific limitations.',
+      'About 500 MB free RAM is required; 2 GB RAM or more is recommended. Around 1 GB free disk space is recommended.',
+      'A simple video chip is sufficient in default software-rendering mode; OpenGL mode is also available.',
+      'Requires original RollerCoaster Tycoon 2 game files, which are not included in the OpenRCT2 download.'
+    ],
+    contentRating: 'No formal age rating supplied by the project',
+    license: 'Open source · GNU General Public License v3.0 (GPL-3.0)',
+    licenseNotes: 'OpenRCT2 engine source is GPL-3.0. The original RollerCoaster Tycoon 2 data files are separate proprietary game content and must be obtained legally; they are not included or licensed by OpenRCT2.',
+    releaseNotes: 'Version 0.5.8 · December 6, 2026. Adds track and terrain-selection improvements, plugin scripting updates, improved multiplayer/server interfaces and general performance and usability fixes.',
+    tags: ['OpenRCT2', 'RollerCoaster Tycoon 2', 'Theme Park', 'Simulation', 'Management', 'Sandbox', 'GPL-3.0'],
+    downloads: [
+      { label: 'Windows x64 installer · 0.5.8', format: 'EXE', platform: 'Windows 10+ x64', size: '74.2 MiB', url: 'https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-windows-installer-x64.exe' },
+      { label: 'macOS universal package · 0.5.8', format: 'ZIP', platform: 'macOS Intel / Apple Silicon', size: '110.8 MiB', url: 'https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-macos-universal.zip' },
+      { label: 'Linux x64 AppImage · 0.5.8', format: 'AppImage', platform: 'Linux x64', size: '108.2 MiB', url: 'https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-linux-x86_64.AppImage' },
+      { label: 'Android universal APK · 0.5.8', format: 'APK', platform: 'Android · experimental', size: '208.1 MiB', url: 'https://github.com/OpenRCT2/OpenRCT2/releases/download/v0.5.8/OpenRCT2-v0.5.8-android.apk' },
+      { label: 'All official builds and release notes', format: 'Release page', platform: 'All supported platforms', size: 'Multiple packages', url: 'https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.5.8' }
+    ],
+    featured: false,
+    date: '2026-12-14'
+  },
+  {
+    id: 'shattered-pixel-dungeon-4-0-3',
+    name: 'Shattered Pixel Dungeon',
+    category: 'Apps & Games',
+    type: 'game',
+    price: 'Free',
+    image: 'assets/app-demo/shattered-pixel-dungeon/icon.png',
+    developer: 'Shattered Pixel',
+    creatorName: 'Shattered Pixel',
+    creatorUrl: 'https://github.com/00-Evan',
+    websiteUrl: 'https://shatteredpixel.com/shatteredpd/',
+    supportUrl: 'https://github.com/00-Evan/shattered-pixel-dungeon/issues',
+    packageUrl: 'https://github.com/00-Evan/shattered-pixel-dungeon/releases/tag/v4.0.3',
+    appVersion: '4.0.3',
+    releaseDate: '2026-11-25',
+    updatedDate: 'November 25, 2026',
+    shortDescription: 'A challenging, turn-based pixel-art roguelike dungeon crawler with randomized levels and heroes.',
+    description: 'Shattered Pixel Dungeon is an open-source traditional roguelike dungeon crawler. Explore randomly generated dungeon floors, fight enemies, avoid traps, collect and identify hundreds of items, and develop one of several heroes with distinct abilities. Each run changes the layout and encounters, so survival depends on exploration and tactical decisions. Version 4.0.3 includes a major quest, new in-game art, new enchantments and numerous fixes.',
+    subcategories: ['Roguelike', 'Dungeon Crawler', 'RPG', 'Pixel Art', 'Turn-Based'],
+    features: [
+      'Procedurally generated dungeon floors, rooms and encounters',
+      'Six playable heroes with different abilities and play styles',
+      'Hundreds of items, equipment, potions and scrolls',
+      'Turn-based tactical combat and traps',
+      'Permanent-death roguelike progression',
+      'Community translations and open-source code'
+    ],
+    platforms: [
+      { name: 'Android 5.0+', icon: 'A' },
+      { name: 'iOS 13+', icon: '●' },
+      { name: 'Windows 10+', icon: '⊞' },
+      { name: 'macOS 10.12+', icon: '⌘' },
+      { name: 'Linux', icon: 'L' }
+    ],
+    screenshots: [
+      'assets/app-demo/shattered-pixel-dungeon/screenshot-01.png',
+      'assets/app-demo/shattered-pixel-dungeon/screenshot-02.png',
+      'assets/app-demo/shattered-pixel-dungeon/screenshot-03.png'
+    ],
+    format: 'Android APK · Windows ZIP · macOS ZIP · Linux ZIP · Java JAR',
+    fileSize: 'Android APK about 29–30 MiB · Windows about 104 MiB · macOS about 105 MiB · Linux about 108 MiB',
+    compatibility: 'Android 5.0+ · iOS 13+ · Windows 10+ · macOS 10.12+ · Linux with glibc 2.17+',
+    systemRequirements: [
+      'Android: Android 5.0 (API 21) or newer.',
+      'iOS: iOS 13 or newer; obtain the iOS version from the App Store.',
+      'Windows: Windows 10 or newer.',
+      'macOS: macOS 10.12 or newer.',
+      'Linux: glibc 2.17 or newer.',
+      'Desktop builds require an OpenGL 2.0-compatible GPU. The Java JAR requires a separate Java 11+ installation.'
+    ],
+    contentRating: 'No formal age rating supplied on the project download page',
+    license: 'Open source · GPL-3.0 code; CC BY-SA 4.0 game assets',
+    licenseNotes: 'The source code is GPL-3.0. The official project page identifies game assets as Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Respect attribution and share-alike terms when reusing assets.',
+    rating: 4.9,
+    reviewCount: '176 itch.io ratings',
+    releaseNotes: 'Version 4.0.3 · November 25, 2026. Version 4.0 adds a major quest, new in-game art and six new enchantments; 4.0.3 is a follow-up patch with fixes and adjustments.',
+    tags: ['Shattered Pixel Dungeon', 'Roguelike', 'Dungeon Crawler', 'RPG', 'Pixel Art', 'Turn-Based', 'GPL-3.0', 'CC BY-SA 4.0'],
+    downloads: [
+      { label: 'Android open-source APK · 4.0.3', format: 'APK', platform: 'Android 5.0+', size: '29.1 MiB', url: 'https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.3/ShatteredPD-v4.0.3-Android.apk' },
+      { label: 'Android Google Play build · 4.0.3', format: 'APK', platform: 'Android 5.0+', size: '30.2 MiB', url: 'https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.3/ShatteredPD-v4.0.3-GPlay.apk' },
+      { label: 'Windows ZIP · 4.0.3', format: 'ZIP', platform: 'Windows 10+', size: '103.7 MiB', url: 'https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.3/ShatteredPD-v4.0.3-Windows.zip' },
+      { label: 'macOS ZIP · 4.0.3', format: 'ZIP', platform: 'macOS 10.12+', size: '104.8 MiB', url: 'https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.3/ShatteredPD-v4.0.3-macOS.zip' },
+      { label: 'Linux ZIP · 4.0.3', format: 'ZIP', platform: 'Linux · glibc 2.17+', size: '107.8 MiB', url: 'https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.3/ShatteredPD-v4.0.3-Linux.zip' },
+      { label: 'Java desktop archive · 4.0.3', format: 'JAR', platform: 'Desktop · Java 11+', size: '52.3 MiB', url: 'https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.3/ShatteredPD-v4.0.3-Java.jar' },
+      { label: 'iOS App Store page', format: 'App Store', platform: 'iOS 13+', size: 'Store-managed download', url: 'https://apps.apple.com/app/shattered-pixel-dungeon/id1563121109' }
     ],
     featured: false,
     date: '2026-12-14'
