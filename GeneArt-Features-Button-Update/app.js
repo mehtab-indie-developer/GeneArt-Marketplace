@@ -9907,13 +9907,9 @@ function showAgeGate() {
 function renderCategories() {
   const grid = $('#categoryGrid');
   if (!grid) return;
+  // Category selection is handled once by the document-level delegated listener
+  // in initEvents(), so replacing this grid never creates duplicate click handlers.
   grid.innerHTML = CATEGORIES.map(categoryCard).join('');
-  $$('[data-category]', grid).forEach(button => {
-    button.addEventListener('click', event => {
-      event.preventDefault();
-      chooseCategory(button.dataset.category);
-    });
-  });
 }
 function textureBadgeMarkup(asset) {
   if (!asset || asset.category !== 'Textures & Materials') return '';
@@ -10641,20 +10637,32 @@ function filteredAssets() {
   return list;
 }
 function bindAssetOpeners(root) {
-  if (!root) return;
-  $$('[data-open-asset]', root).forEach(opener => {
-    if (opener.dataset.assetClickBound === 'true') return;
-    opener.dataset.assetClickBound = 'true';
-    opener.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopPropagation();
-      const id = opener.dataset.openAsset;
-      if (!id || !ASSETS.some(item => item && item.id === id)) {
-        showToast('This material could not be found. Please refresh the page.');
-        return;
-      }
+  if (!root || root.dataset.assetOpenDelegationBound === 'true') return;
+  root.dataset.assetOpenDelegationBound = 'true';
+
+  // Delegate from the stable container instead of attaching handlers to cards
+  // that are destroyed and rebuilt whenever category or subcategory filters change.
+  root.addEventListener('click', event => {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const opener = target?.closest('[data-open-asset]');
+    if (!opener || !root.contains(opener)) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const id = opener.dataset.openAsset;
+    const asset = id ? ASSETS.find(item => item && item.id === id) : null;
+    if (!asset) {
+      showToast('This asset could not be found. Please refresh the page.');
+      return;
+    }
+
+    try {
       showAsset(id);
-    });
+    } catch (error) {
+      console.error('GeneArt could not open the asset preview:', error);
+      showToast('This preview could not open. Please refresh the page and try again.');
+    }
   });
 }
 function renderMaterialSubcategoryFilters() {
@@ -13363,7 +13371,15 @@ function showAsset(id) {
   }
   if (asset.category === "Tools") { showToolAsset(asset); return; }
   if (asset.category === "VFX") { showGeneArtVFXAsset(asset); return; }
-  if (asset.category === "Art") { showGeneArtArtAsset(asset); return; }
+  if (asset.category === "Art") {
+    try {
+      showGeneArtArtAsset(asset);
+    } catch (error) {
+      console.error('GeneArt Art preview failed to open:', error);
+      showToast('The artwork preview could not open. Please refresh and try again.');
+    }
+    return;
+  }
   if (asset.category === "Animation") { showAnimationAsset(asset); return; }
 
   const saved = state.saved.includes(asset.id);
@@ -13996,10 +14012,17 @@ function toggleSaved(id) {
 }
 
 function chooseCategory(name) {
-  state.category = name;
-  state.subcategory = 'all';
-  state.quickFilter = 'all';
-  state.audioVisibleLimit = 30;
+  // Category cards should open the full category, not inherit an unrelated
+  // search query, asset-type filter or quick filter from a previous visit.
+  Object.assign(state, {
+    category: name,
+    subcategory: 'all',
+    quickFilter: 'all',
+    search: '',
+    type: 'all',
+    audioVisibleLimit: 30
+  });
+  syncControls();
   renderAssets();
   const section = $('#explore');
   if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
