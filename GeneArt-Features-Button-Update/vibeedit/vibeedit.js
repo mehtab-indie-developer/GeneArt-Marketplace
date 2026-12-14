@@ -116,7 +116,7 @@ const STICKER_CATALOG={
   'BOOM!','POW!','ZAP!','BANG!','POP!','WOW!','WHOOSH','SPARK','BLAST','GLOW UP','LEVEL UP','FLASH','HYPE!','EPIC!','SMASH','CLAP!','SWOOSH','CLICK!','DING!','KABOOM!','HIT!','ZOOM!'
  ]
 };
-const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],markers:[],selectedMarkerId:null,selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,installPrompt:null,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,graphSegmentId:null,graphEditorClipId:null,motionPathClipId:null,motionPathDrag:null,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
+const state={projectId:null,projectName:'Untitled project',inspectorTab:'video',textInspectorPanel:'animation',stickerCategory:'YouTube',transitionTargetId:null,assets:[],clips:[],markers:[],selectedMarkerId:null,selectedId:null,playhead:0,ratio:'landscape',backgroundColor:'#080c16',backgroundMode:'color',backgroundAssetId:'',backgroundFit:'cover',backgroundScale:1,backgroundBlur:24,fps:30,zoom:8,playing:false,raf:0,lastTick:0,db:null,audioContext:null,masterGain:null,audioDestination:null,exporting:false,recorder:null,exportCancelled:false,writeChain:Promise.resolve(),fileWriter:null,exportHandle:null,toastTimer:0,drag:null,canvasDrag:null,dragAssetId:null,saveTimer:0,restoring:false,toolTab:'media',templateDraft:null,transitionPair:null,inlineEditingId:null,snap:true,scrubbing:false,graphSegmentId:null,graphEditorClipId:null,motionPathClipId:null,motionPathDrag:null,history:[],historyIndex:-1,historyTimer:0,historyApplying:false};
 let editorLoadingTimer=null;
 const canvas=$('#previewCanvas'),ctx=canvas.getContext('2d',{alpha:false});
 const tempCanvas=document.createElement('canvas'),tempCtx=tempCanvas.getContext('2d',{willReadFrequently:true});
@@ -2128,8 +2128,6 @@ function init(){
  $$('[data-add-track]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.addTrack==='text')addTextClip();else if(b.dataset.addTrack==='particle')addParticleEffect('sparkles');else $('#mediaInput').click();}));
  window.addEventListener('resize',()=>{requestAnimationFrame(()=>{setCanvasSize(Number($('#previewQuality')?.value)||540);drawFrame(state.playhead);});});
  window.addEventListener('online',setOnline);window.addEventListener('offline',setOnline);setOnline();mobilePanels();
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.installPrompt=e;$('#installButton').hidden=false;});
- $('#installButton').addEventListener('click',async()=>{if(!state.installPrompt)return;state.installPrompt.prompt();await state.installPrompt.userChoice;state.installPrompt=null;$('#installButton').hidden=true;});
  document.addEventListener('keydown',e=>{
   const active=document.activeElement,typing=['INPUT','TEXTAREA','SELECT'].includes(active?.tagName)||!!active?.isContentEditable,mod=e.ctrlKey||e.metaKey;
   if(mod&&e.key.toLowerCase()==='s'){e.preventDefault();saveProject(false);return;}
