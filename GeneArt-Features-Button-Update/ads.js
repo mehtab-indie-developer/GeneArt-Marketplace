@@ -46,8 +46,8 @@
   }
 
   function responsiveBanner(width) {
-    if (width >= 980) return AD.iframe.desktop;
-    if (width >= 600) return AD.iframe.tablet;
+    if (width >= 700) return AD.iframe.desktop;
+    if (width >= 450) return AD.iframe.tablet;
     return AD.iframe.mobile;
   }
   function responsiveSidebar(width, height) {
