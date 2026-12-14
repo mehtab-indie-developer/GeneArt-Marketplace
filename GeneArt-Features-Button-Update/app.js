@@ -8944,7 +8944,47 @@ function saveGeneArtModelPoster(id, imageData) {
   try { localStorage.setItem('geneart:model-poster:v2:' + id, imageData); }
   catch (_) { /* Keep the live model preview when local storage is unavailable. */ }
 }
+function getSketchfabModelId(asset) {
+  const source = String(asset && asset.originalSourceUrl || '').trim();
+  if (!source) return '';
+  try {
+    const parsed = new URL(source);
+    if (parsed.hostname !== 'sketchfab.com' && !parsed.hostname.endsWith('.sketchfab.com')) return '';
+    const finalPathPart = parsed.pathname.split('/').filter(Boolean).pop() || '';
+    const match = finalPathPart.match(/([a-f0-9]{32})$/i);
+    return match ? match[1].toLowerCase() : '';
+  } catch (_) {
+    return '';
+  }
+}
+function getSketchfabEmbedUrl(asset, compact = false) {
+  const modelId = getSketchfabModelId(asset);
+  if (!modelId) return '';
+  const params = new URLSearchParams({
+    autostart: '1',
+    autospin: compact ? '0.18' : '0.12',
+    camera: '0',
+    dnt: '1',
+    preload: '1',
+    transparent: '1',
+    ui_color: '65c9ef',
+    ui_theme: 'dark',
+    ui_infos: '0',
+    ui_controls: compact ? '0' : '1',
+    ui_watermark: '1',
+    ui_watermark_link: '1'
+  });
+  return 'https://sketchfab.com/models/' + modelId + '/embed?' + params.toString();
+}
 function modelCardPreviewMarkup(asset) {
+  const sketchfabId = getSketchfabModelId(asset);
+  if (sketchfabId) {
+    return '<div class="ga-model-card-art ga-model-card-sketchfab" aria-label="Interactive Sketchfab 3D model preview">' +
+      '<iframe class="ga-model-card-sketchfab-frame" src="' + escapeHTML(getSketchfabEmbedUrl(asset, true)) + '"' +
+      ' title="' + escapeHTML(asset.name) + ' interactive 3D preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"' +
+      ' allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen tabindex="-1" aria-hidden="true"></iframe>' +
+      '<small>LIVE 3D MODEL / OPEN OBJECT CHAMBER</small></div>';
+  }
   const cachedPoster = getGeneArtModelPoster(asset.id);
   if (cachedPoster) {
     return '<div class="ga-model-card-art ga-model-card-poster" aria-label="Rendered 3D model preview">' +
@@ -10814,6 +10854,23 @@ function init3DModelViewer(asset) {
   const loading = $('[data-ga-model-loading]');
   const status = $('[data-ga-model-status]');
   const page = $('.ga-model-detail-page');
+  const sketchfabId = getSketchfabModelId(asset);
+  if (sketchfabId && stage && canvas && page) {
+    const embed = document.createElement('iframe');
+    embed.className = 'ga-model-sketchfab-viewport';
+    embed.src = getSketchfabEmbedUrl(asset, false);
+    embed.title = (asset.name || 'GeneArt') + ' interactive 3D model';
+    embed.loading = 'eager';
+    embed.referrerPolicy = 'strict-origin-when-cross-origin';
+    embed.allow = 'autoplay; fullscreen; xr-spatial-tracking';
+    embed.allowFullscreen = true;
+    embed.setAttribute('frameborder', '0');
+    canvas.replaceWith(embed);
+    page.classList.add('ga-model-sketchfab-mode');
+    if (loading) loading.classList.add('is-hidden');
+    if (status) status.textContent = 'SKETCHFAB 3D VIEWER READY';
+    return;
+  }
   if (!stage || !canvas || !page) return;
 
   // Keep the allowed inspection modes in the same scope as setMode().
