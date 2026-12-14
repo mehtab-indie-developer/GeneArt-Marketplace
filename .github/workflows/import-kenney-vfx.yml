@@ -1,9 +1,6 @@
 name: Import Kenney CC0 VFX source packs
 
 on:
-  push:
-    paths:
-      - 'GeneArt-Features-Button-Update/app.js'
   workflow_dispatch:
 
 permissions:
