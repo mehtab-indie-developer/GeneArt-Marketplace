@@ -45,29 +45,35 @@
     });
   }
 
-  function responsiveBanner(width, variant) {
-    if (variant === 'upload') return width < 600 ? AD.iframe.mobile : AD.iframe.tablet;
-    if (width < 600) return AD.iframe.mobile;
-    if (width < 1000) return AD.iframe.tablet;
-    return AD.iframe.desktop;
+  function responsiveBanner(width) {
+    if (width >= 980) return AD.iframe.desktop;
+    if (width >= 600) return AD.iframe.tablet;
+    return AD.iframe.mobile;
   }
   function responsiveSidebar(width, height) {
     if (width >= 1350 && height >= 760) return AD.iframe.verticalTall;
     if (width >= 1000) return AD.iframe.verticalCompact;
     return AD.iframe.square;
   }
+  function slotWidth(slot) {
+    const parentWidth = slot && slot.parentElement ? slot.parentElement.getBoundingClientRect().width : 0;
+    const ownWidth = slot ? slot.getBoundingClientRect().width : 0;
+    return Math.max(0, Math.floor(Math.min(
+      ownWidth || Number.POSITIVE_INFINITY,
+      parentWidth || Number.POSITIVE_INFINITY,
+      window.innerWidth || document.documentElement.clientWidth || 0
+    )));
+  }
+
 
   function mountStaticSlots() {
-    const width = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
-    const height = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
-    document.querySelectorAll('[data-ga-ad-slot="wide"]').forEach(function (slot) {
-      createSlotAd(slot, responsiveBanner(width, 'wide'));
+    const viewportWidth = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+    const viewportHeight = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+    document.querySelectorAll('[data-ga-ad-slot="wide"], [data-ga-ad-slot="upload-footer"]').forEach(function (slot) {
+      createSlotAd(slot, responsiveBanner(slotWidth(slot) || viewportWidth));
     });
     document.querySelectorAll('[data-ga-ad-slot="sidebar"]').forEach(function (slot) {
-      createSlotAd(slot, responsiveSidebar(width, height));
-    });
-    document.querySelectorAll('[data-ga-ad-slot="upload-footer"]').forEach(function (slot) {
-      createSlotAd(slot, responsiveBanner(width, 'upload'));
+      createSlotAd(slot, responsiveSidebar(viewportWidth, viewportHeight));
     });
   }
 
@@ -87,7 +93,9 @@
       '<span class="ga-ad-slot-label">ADVERTISEMENT</span>' +
       '<div class="ga-ad-slot-frame" data-ga-ad-slot="detail"></div>';
     detail.appendChild(section);
-    createSlotAd(section.querySelector('[data-ga-ad-slot="detail"]'), AD.iframe.square);
+    const detailSlot = section.querySelector('[data-ga-ad-slot="detail"]');
+    const width = slotWidth(detail) || window.innerWidth || document.documentElement.clientWidth;
+    createSlotAd(detailSlot, responsiveBanner(width));
   }
 
   function mountSocialBar() {
