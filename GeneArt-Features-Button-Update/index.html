@@ -40,6 +40,7 @@
 </script>
 <script src="app.js?geneart-real-3d-preview-fastload-20261215-04" defer></script>
   <script src="vfx-lab.js?geneart-vfx-source-packs-20261214-01" defer></script>
+  <script src="ads.js?geneart-ad-units-20261215-01" defer></script>
 </head>
 <body>
   <div class="site-reflections" aria-hidden="true"><span></span><span></span></div>
@@ -128,6 +129,12 @@
       <div class="hero-bottom shell"><span>3D & REALTIME</span><i></i><span>ART & DESIGN</span><i></i><span>ANIMATION & VFX</span><i></i><span>AUDIO & INTERACTION</span></div>
     </section>
 
+    <section class="ga-ad-band" aria-label="Sponsored advertisement">
+      <div class="shell ga-ad-band-inner">
+        <span class="ga-ad-slot-label">ADVERTISEMENT</span>
+        <div class="ga-ad-slot-frame" data-ga-ad-slot="wide" aria-label="Sponsored banner"></div>
+      </div>
+    </section>
     <section class="value-strip" aria-label="Marketplace highlights">
       <div class="shell value-grid">
         <div><span class="value-icon">✦</span><p><strong>Curated digital resources</strong><small>Discover assets across creative fields</small></p></div>
@@ -201,8 +208,16 @@
           </div>
         </div>
         <div class="active-filter-line"><span id="resultsLabel">Showing curated picks</span></div>
-        <div class="asset-grid" id="assetGrid"></div>
-        <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No matching assets</h3><p>Try another search or category.</p></div>
+        <div class="ga-explore-results-layout">
+          <div class="ga-explore-results-main">
+            <div class="asset-grid" id="assetGrid"></div>
+            <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No matching assets</h3><p>Try another search or category.</p></div>
+          </div>
+          <aside class="ga-explore-ad-sidebar">
+            <span class="ga-ad-slot-label">ADVERTISEMENT</span>
+            <div class="ga-ad-slot-frame" data-ga-ad-slot="sidebar" aria-label="Sponsored display advertisement"></div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -248,6 +263,10 @@
           </div>
           <div class="ga-ad-screen-footer"><span>ADVERTISING SPACE</span><span>GENEART <i>✦</i> CREATIVE NETWORK</span></div>
         </div>
+      </div>
+      <div class="shell ga-native-ad-wrap">
+        <span class="ga-ad-slot-label">ADVERTISEMENT</span>
+        <div class="ga-native-ad-slot" data-ga-ad-slot="native" aria-label="Sponsored native advertisements"></div>
       </div>
     </section>
     <section class="about-section" id="about">

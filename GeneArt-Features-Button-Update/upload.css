@@ -849,3 +849,7 @@ body:has(.ga-upload-page){margin:0;overflow-x:hidden;background:#0c0818}
 
 /* Preserve sticky category navigation while allowing the upload page to scroll. */
 .ga-upload-page{overflow:visible!important}
+
+/* GeneArt creator upload sponsored placement */
+.ga-upload-ad-wrap{max-width:1320px;margin:26px auto 12px;padding:18px 12px;border:1px solid rgba(202,182,239,.15);border-radius:14px;background:rgba(255,255,255,.025)}
+.ga-upload-ad-wrap .ga-ad-slot-frame{min-height:50px}

@@ -10510,3 +10510,28 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
 .ga-model-detail-page.ga-model-sketchfab-mode .ga-model-sketchfab-viewport{
   background:#071321!important;
 }
+
+/* GeneArt responsive advertising placements */
+.ga-ad-band{position:relative;padding:15px 0 20px;background:linear-gradient(90deg,rgba(12,17,34,.96),rgba(18,21,43,.9),rgba(12,17,34,.96));border-bottom:1px solid rgba(142,162,220,.12)}
+.ga-ad-band-inner,.ga-native-ad-wrap,.ga-upload-ad-wrap{display:grid;justify-items:center;gap:8px;min-width:0}
+.ga-ad-slot-label{display:block;color:#7787a9;font-size:8px;font-weight:850;letter-spacing:.17em;text-align:center}
+.ga-ad-slot-frame{display:flex;align-items:center;justify-content:center;max-width:100%;min-width:0;overflow:hidden}
+.ga-ad-slot-frame iframe{display:block;max-width:100%;border:0}
+.ga-ad-slot-mounted{min-height:1px}
+.ga-native-ad-wrap{margin-top:25px;padding:18px 14px;border:1px solid rgba(169,190,239,.13);border-radius:15px;background:rgba(7,11,24,.32)}
+.ga-native-ad-slot{width:100%;min-width:0;display:flex;justify-content:center;align-items:center}
+.ga-explore-results-layout{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:24px;align-items:start}
+.ga-explore-results-main{min-width:0}
+.ga-explore-ad-sidebar{position:sticky;top:110px;display:grid;justify-items:center;gap:9px;min-width:0;min-height:250px;padding:13px 5px;border:1px solid rgba(136,157,215,.15);border-radius:13px;background:rgba(255,255,255,.45)}
+.ga-explore-ad-sidebar .ga-ad-slot-frame{width:100%;min-height:250px}
+.ga-modal-ad-slot{display:grid;justify-items:center;gap:9px;width:min(100%,420px);margin:28px auto 10px;padding:16px 12px;border:1px solid rgba(130,155,215,.17);border-radius:14px;background:rgba(11,16,32,.055)}
+.ga-upload-ad-wrap{max-width:1320px;margin:26px auto 12px;padding:18px 12px;border:1px solid rgba(202,182,239,.15);border-radius:14px;background:rgba(255,255,255,.025)}
+@media(max-width:1100px){
+  .ga-explore-results-layout{grid-template-columns:minmax(0,1fr)}
+  .ga-explore-ad-sidebar{position:static;justify-self:center;width:min(100%,330px);min-height:250px;margin-top:12px}
+}
+@media(max-width:620px){
+  .ga-ad-band{padding:12px 0 16px}
+  .ga-native-ad-wrap{padding:13px 8px}
+  .ga-modal-ad-slot{margin:20px auto 6px;padding:12px 6px}
+}
