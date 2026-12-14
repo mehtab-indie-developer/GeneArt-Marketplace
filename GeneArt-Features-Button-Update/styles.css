@@ -10817,34 +10817,7 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
  .ga-native-ad-in-popup .ga-native-ad-slot{min-height:160px}
 }
 
-/* Support popup — make the platform-selection label clearly visible */
-.support-options-heading {
-  align-items: center;
-}
-.support-options-heading span:first-child {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  max-width: 100%;
-  padding: 9px 13px;
-  border: 1px solid rgba(255, 102, 117, .9);
-  border-radius: 8px;
-  background: linear-gradient(135deg, #e52b43, #b91531);
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 950;
-  line-height: 1.35;
-  letter-spacing: .12em;
-  text-shadow: 0 1px 2px rgba(70, 0, 12, .35);
-  box-shadow: 0 5px 18px rgba(220, 35, 61, .34), inset 0 1px rgba(255,255,255,.2);
-}
-@media (max-width: 700px) {
-  .support-options-heading span:first-child {
-    align-self: flex-start;
-    font-size: 10px;
-  }
-}
+/* Support platform heading retains its original label styling. */
 
 
 /* Minimal 3D model catalogue cards: show the live model and its name only. */
@@ -10943,5 +10916,76 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
   }
   .asset-card-3d-model .asset-body-3d-model {
     padding: 12px 13px 14px;
+  }
+}
+
+/* SUPPORT PLATFORMS — ruby-red glass cards with a moving glass reflection */
+.support-popup .support-modal-grid .support-link,
+.support-popup .support-modal-grid .support-link:visited {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 136, 153, .78) !important;
+  background:
+    linear-gradient(132deg, rgba(255, 78, 99, .88) 0%, rgba(190, 24, 53, .91) 48%, rgba(83, 7, 27, .96) 100%) !important;
+  color: #fff !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 -1px 0 rgba(42,0,10,.42),
+    0 12px 28px rgba(108, 0, 24, .28),
+    0 0 22px rgba(237, 39, 69, .19) !important;
+}
+.support-popup .support-modal-grid .support-link::after {
+  z-index: 0;
+  inset: -80% -65%;
+  background: linear-gradient(
+    112deg,
+    transparent 43%,
+    rgba(255,255,255,.04) 46%,
+    rgba(255,255,255,.48) 49.5%,
+    rgba(255,220,226,.2) 51.5%,
+    transparent 56%
+  ) !important;
+  mix-blend-mode: screen;
+  transform: translateX(-72%);
+  animation: gaSupportRubyGlassSweep 3.8s ease-in-out infinite;
+}
+.support-popup .support-modal-grid .support-link > * {
+  position: relative;
+  z-index: 1;
+}
+.support-popup .support-modal-grid .support-link .support-link-icon {
+  border-color: rgba(255, 218, 224, .52) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.25), rgba(107,0,24,.3)) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 4px 12px rgba(72,0,14,.18) !important;
+}
+.support-popup .support-modal-grid .support-link .support-link-copy strong,
+.support-popup .support-modal-grid .support-link .support-link-copy small,
+.support-popup .support-modal-grid .support-link .support-link-arrow {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(54,0,12,.35);
+}
+.support-popup .support-modal-grid .support-link:hover,
+.support-popup .support-modal-grid .support-link:focus-visible {
+  transform: translateY(-5px);
+  border-color: rgba(255, 211, 218, .98) !important;
+  background: linear-gradient(132deg, rgba(255, 105, 125, .96), rgba(205, 25, 58, .97) 50%, rgba(101, 7, 31, .99)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    0 18px 36px rgba(109,0,23,.4),
+    0 0 30px rgba(255,44,78,.3) !important;
+}
+@keyframes gaSupportRubyGlassSweep {
+  0%, 12% { transform: translateX(-72%); opacity: .35; }
+  62%, 100% { transform: translateX(72%); opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .support-popup .support-modal-grid .support-link::after {
+    animation: none !important;
+    transform: translateX(0);
+    opacity: .45;
   }
 }
