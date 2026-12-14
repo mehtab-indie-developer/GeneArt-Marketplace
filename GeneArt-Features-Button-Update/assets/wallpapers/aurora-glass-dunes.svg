@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+ <linearGradient id="night" x2="0" y2="1"><stop stop-color="#050e28"/><stop offset=".46" stop-color="#112d50"/><stop offset=".78" stop-color="#2e5870"/><stop offset="1" stop-color="#b67c83"/></linearGradient>
+ <linearGradient id="aurora" x2="0" y2="1"><stop stop-color="#9effe4" stop-opacity="0"/><stop offset=".35" stop-color="#5ce8ce" stop-opacity=".65"/><stop offset=".62" stop-color="#b3b8ff" stop-opacity=".45"/><stop offset="1" stop-color="#83d9ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="dune" x2="0" y2="1"><stop stop-color="#c2a8a8"/><stop offset=".42" stop-color="#6b788f"/><stop offset="1" stop-color="#172c48"/></linearGradient>
+ <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#f1c3a6"/><stop offset=".32" stop-color="#b48d9a"/><stop offset="1" stop-color="#385d78"/></linearGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#98eadf"/><stop offset=".36" stop-color="#2d8799"/><stop offset="1" stop-color="#0a2344"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#fff0d6"/><stop offset=".78" stop-color="#c6d4df"/><stop offset="1" stop-color="#7f9bb0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="40"/></filter><filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="url(#night)"/><circle cx="1440" cy="290" r="210" fill="#59e5cd" opacity=".16" filter="url(#blur)"/>
+<path d="M-80 375q220-310 480-104t470 8q258-231 480-25t660-118v310q-288 101-525 25t-435 65q-265 147-500-4T-80 554z" fill="url(#aurora)" opacity=".85"/>
+<path d="M-40 440q230-265 475-83t477-8q245-173 454-26t560-75" fill="none" stroke="#adffe7" stroke-opacity=".45" stroke-width="20" filter="url(#glow)"/>
+<path d="M0 518q250-185 490-70t463-4q264-152 493-28t474-58v168q-252 61-480 5t-467 38q-246 91-473-2T0 650z" fill="#718fba" opacity=".18"/>
+<circle cx="330" cy="235" r="78" fill="url(#moon)"/><circle cx="304" cy="208" r="73" fill="#ffffff" opacity=".11"/>
+<g fill="#e8fbff" opacity=".76"><circle cx="104" cy="123" r="2"/><circle cx="189" cy="385" r="2"/><circle cx="550" cy="164" r="2"/><circle cx="720" cy="287" r="2"/><circle cx="919" cy="124" r="2"/><circle cx="1100" cy="200" r="2"/><circle cx="1267" cy="104" r="3"/><circle cx="1610" cy="143" r="2"/><circle cx="1790" cy="345" r="2"/><circle cx="1513" cy="425" r="2"/></g>
+<path d="M0 647 180 533 331 611 492 492 648 617 805 499 957 623 1120 501 1286 613 1454 480 1621 620 1782 515 1920 587v283H0z" fill="#203c5b"/>
+<path d="M0 699 214 606 390 681 560 579 721 689 914 570 1090 684 1280 565 1446 670 1634 570 1800 672 1920 616v260H0z" fill="#2b4a68" opacity=".8"/>
+<g fill="#75c8ce" fill-opacity=".18" stroke="#b4f5eb" stroke-opacity=".35" stroke-width="5"><path d="M235 702l55-210 42 210z"/><path d="M310 702l39-142 33 142z"/><path d="M1510 690l66-244 52 244z"/><path d="M1617 699l39-163 35 163z"/><path d="M1240 663l32-115 28 115z"/></g>
+<path d="M0 776q260-176 520-65q235 102 480-22q277-139 520-24q207 98 400-35v450H0z" fill="url(#dune)"/>
+<path d="M0 817q260-150 505-51q271 112 514-11q284-140 541-17q211 100 360 7v335H0z" fill="url(#sand)" opacity=".88"/>
+<path d="M0 839q260-144 505-51q271 112 514-11q284-140 541-17q211 100 360 7" fill="none" stroke="#ffddc3" stroke-opacity=".4" stroke-width="8"/>
+<path d="M0 873q240-40 470 13q220 51 450-6q258-61 501-5q252 58 499-6v211H0z" fill="url(#lake)"/><ellipse cx="980" cy="900" rx="560" ry="100" fill="#9effea" opacity=".17" filter="url(#blur)"/>
+<g fill="none" stroke-linecap="round"><path d="M710 882q250 16 485-2M650 918q313 27 630-3M780 958q218 16 436-3M895 1003q130 12 268-2" stroke="#c9fff2" stroke-opacity=".55" stroke-width="4"/><path d="M280 926q104 15 185-1M1450 935q130 14 237-2M1120 975q80 9 150-1" stroke="#ffd3c1" stroke-opacity=".42" stroke-width="3"/></g>
+<path d="M0 1010q186-178 390-101q167 62 303 171H0z" fill="#071b33"/><path d="M1920 1003q-180-170-365-95q-178 71-300 172h665z" fill="#081c34"/>
+<g fill="none" stroke-linecap="round" stroke-width="5" opacity=".76"><path d="M80 1024q190-142 374-42M1460 1027q170-137 333-31" stroke="#7ce5d2"/><path d="M151 1049q144-88 248-42M1523 1050q131-92 230-44" stroke="#e9b6b7"/></g>
+<g fill="#a5f5e1"><circle cx="286" cy="927" r="7"/><circle cx="1632" cy="919" r="7"/><circle cx="1700" cy="960" r="4"/><circle cx="216" cy="980" r="4"/></g>
+<rect width="1920" height="1080" fill="none" stroke="#d5fbf2" stroke-opacity=".13" stroke-width="2"/>
+</svg>
