@@ -2723,6 +2723,1035 @@ const ASSETS = [
   "downloads": []
 },
   {
+  "id": "art-polyhaven-hdri-kloofendal-48d-partly-cloudy-puresky",
+  "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/kloofendal-48d-partly-cloudy-puresky-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/kloofendal-48d-partly-cloudy-puresky_1k.zip",
+      "filename": "kloofendal-48d-partly-cloudy-puresky_1k.zip",
+      "bytes": 954465
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/kloofendal-48d-partly-cloudy-puresky_2k.zip",
+      "filename": "kloofendal-48d-partly-cloudy-puresky_2k.zip",
+      "bytes": 3582836
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K unclipped HDRI - midday partly-cloudy pure sky with bright sun, high-contrast natural light and crisp clouds for realistic outdoor lighting.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 0.91 MB · 2K ZIP · 3.42 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Original; Jarod Guest · Sky edits · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "pure skies"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-moonless-golf",
+  "name": "Moonless Golf",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/moonless-golf-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/moonless-golf_1k.zip",
+      "filename": "moonless-golf_1k.zip",
+      "bytes": 1428161
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/moonless-golf_2k.zip",
+      "filename": "moonless-golf_2k.zip",
+      "bytes": 5776012
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K unclipped HDRI of a moonless golf field, clear starry sky with the Milky Way, dim natural starlight with warm clubhouse lamps and medium-contrast night lighting.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.36 MB · 2K ZIP · 5.51 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/moonless_golf",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "grass",
+    "golf",
+    "stars",
+    "milky way",
+    "field"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-lilienstein",
+  "name": "Lilienstein",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/lilienstein-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/lilienstein_1k.zip",
+      "filename": "lilienstein_1k.zip",
+      "bytes": 1405265
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/lilienstein_2k.zip",
+      "filename": "lilienstein_2k.zip",
+      "bytes": 5643334
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 19K unclipped HDRI of a sunlit meadow at sunset: soft warm sun, partly cloudy sky, medium-contrast natural light with long shadows and forest.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.34 MB · 2K ZIP · 5.38 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Andreas Mischok · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/lilienstein",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "sun",
+    "grass",
+    "field",
+    "forest",
+    "meadow"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-dikhololo-night",
+  "name": "Dikhololo Night",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/dikhololo-night-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/dikhololo-night_1k.zip",
+      "filename": "dikhololo-night_1k.zip",
+      "bytes": 1517314
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/dikhololo-night_2k.zip",
+      "filename": "dikhololo-night_2k.zip",
+      "bytes": 6132506
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 24K unclipped HDRI of a clear, low-contrast safari night - soft natural starlight and Milky Way with subtle horizon glow, trees, grass and a road.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.45 MB · 2K ZIP · 5.85 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/dikhololo_night",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "bush",
+    "grass",
+    "road",
+    "safari",
+    "tree",
+    "veld",
+    "milky way",
+    "stars",
+    "astronomy"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-the-sky-is-on-fire",
+  "name": "The Sky Is On Fire",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/the-sky-is-on-fire-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/the-sky-is-on-fire_1k.zip",
+      "filename": "the-sky-is-on-fire_1k.zip",
+      "bytes": 1217618
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/the-sky-is-on-fire_2k.zip",
+      "filename": "the-sky-is-on-fire_2k.zip",
+      "bytes": 4690499
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K HDRI, unclipped - twilight seaside promenade with a fiery sunset, partly cloudy skies, warm reflections on ocean waves and mid-contrast natural light.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.16 MB · 2K ZIP · 4.47 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal; Rico Cilliers · Backplates · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/the_sky_is_on_fire",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "twilight",
+    "rail",
+    "promenade",
+    "path",
+    "ocean",
+    "wave",
+    "backplates"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-studio-small-08",
+  "name": "Studio Small 08",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/studio-small-08-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/studio-small-08_1k.zip",
+      "filename": "studio-small-08_1k.zip",
+      "bytes": 991666
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/studio-small-08_2k.zip",
+      "filename": "studio-small-08_2k.zip",
+      "bytes": 3800624
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K HDRI, unclipped, soft, low-contrast indoor studio lighting with large softboxes and octabox highlights, neutral tone and even wraparound illumination.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 0.95 MB · 2K ZIP · 3.62 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Sergej Majboroda · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/studio_small_08",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "umbrella",
+    "softbox",
+    "infinity",
+    "lamp",
+    "studio",
+    "photo"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-kloppenheim-02",
+  "name": "Kloppenheim 02",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/kloppenheim-02-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/kloppenheim-02_1k.zip",
+      "filename": "kloppenheim-02_1k.zip",
+      "bytes": 1457091
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/kloppenheim-02_2k.zip",
+      "filename": "kloppenheim-02_2k.zip",
+      "bytes": 5843113
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free, unclipped 24K HDRI of a clear, high-contrast night sky over a grassy plain - bright moon halo, dense stars and faint galaxy with cool natural moonlight.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.39 MB · 2K ZIP · 5.57 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/kloppenheim_02",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "dark",
+    "stars",
+    "moon",
+    "galaxy"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-studio-small-03",
+  "name": "Studio Small 03",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/studio-small-03-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/studio-small-03_1k.zip",
+      "filename": "studio-small-03_1k.zip",
+      "bytes": 1337970
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/studio-small-03_2k.zip",
+      "filename": "studio-small-03_2k.zip",
+      "bytes": 5267232
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K unclipped HDRI. Small indoor studio with bright umbrella softbox and ceiling lamp, high-contrast artificial lighting, crisp white floor and deep blacks",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.28 MB · 2K ZIP · 5.02 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/studio_small_03",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "lamp",
+    "studio",
+    "photo",
+    "umbrella"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-spruit-sunrise",
+  "name": "Spruit Sunrise",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/spruit-sunrise-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/spruit-sunrise_1k.zip",
+      "filename": "spruit-sunrise_1k.zip",
+      "bytes": 1219971
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/spruit-sunrise_2k.zip",
+      "filename": "spruit-sunrise_2k.zip",
+      "bytes": 4837183
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K unclipped HDRI of a warm golden sunrise with low morning mist over a grassy field, crisp high-contrast light, clear blue sky and distant power lines.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.16 MB · 2K ZIP · 4.61 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/spruit_sunrise",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "tree",
+    "sun",
+    "grass",
+    "path",
+    "field",
+    "park",
+    "mist",
+    "power line"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-satara-night-no-lamps",
+  "name": "Satara Night (No Lamps)",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/satara-night-no-lamps-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/satara-night-no-lamps_1k.zip",
+      "filename": "satara-night-no-lamps_1k.zip",
+      "bytes": 1652583
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/satara-night-no-lamps_2k.zip",
+      "filename": "satara-night-no-lamps_2k.zip",
+      "bytes": 6635468
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Unclipped, free 16K HDRI: low-contrast clear night with the Milky Way and stars above silhouetted trees. Edited version with street lamps removed.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.58 MB · 2K ZIP · 6.33 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/satara_night_no_lamps",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "stars",
+    "tree",
+    "milky way",
+    "galaxy"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-meadow-2",
+  "name": "Meadow 2",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/meadow-2-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/meadow-2_1k.zip",
+      "filename": "meadow-2_1k.zip",
+      "bytes": 1294502
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/meadow-2_2k.zip",
+      "filename": "meadow-2_2k.zip",
+      "bytes": 5199426
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K unclipped HDRI: bright, high-contrast morning/afternoon meadow clearing with clear blue sky, direct sun, scattered clouds and warm natural light.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.23 MB · 2K ZIP · 4.96 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Sergej Majboroda · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/meadow_2",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "grass",
+    "tree",
+    "sun",
+    "clearing",
+    "path",
+    "park",
+    "backplates"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-canary-wharf",
+  "name": "Canary Wharf",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/canary-wharf-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/canary-wharf_1k.zip",
+      "filename": "canary-wharf_1k.zip",
+      "bytes": 1342279
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/canary-wharf_2k.zip",
+      "filename": "canary-wharf_2k.zip",
+      "bytes": 5358009
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Unclipped, free 16K HDRI of Canary Wharf - overcast morning, soft natural light, low-contrast partly cloudy sky, cool urban reflections and gentle shadows.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.28 MB · 2K ZIP · 5.11 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Andreas Mischok · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/canary_wharf",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "europe",
+    "london",
+    "architecture",
+    "city",
+    "building",
+    "railing",
+    "concrete",
+    "street"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-kloppenheim-06-puresky",
+  "name": "Kloppenheim 06 (Pure Sky)",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/kloppenheim-06-puresky-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/kloppenheim-06-puresky_1k.zip",
+      "filename": "kloppenheim-06-puresky_1k.zip",
+      "bytes": 777298
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/kloppenheim-06-puresky_2k.zip",
+      "filename": "kloppenheim-06-puresky_2k.zip",
+      "bytes": 2901408
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 24K unclipped HDRI. Soft, low-contrast sunrise with warm sun rays breaking through scattered clouds, cool blue ambient light.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 0.74 MB · 2K ZIP · 2.77 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Original; Jarod Guest · Sky edits · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/kloppenheim_06_puresky",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "pure skies"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-kiara-1-dawn",
+  "name": "Kiara 1 Dawn",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/kiara-1-dawn-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/kiara-1-dawn_1k.zip",
+      "filename": "kiara-1-dawn_1k.zip",
+      "bytes": 1156185
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/kiara-1-dawn_2k.zip",
+      "filename": "kiara-1-dawn_2k.zip",
+      "bytes": 4704231
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K unclipped HDRI of a rocky mountain valley at dawn, soft pastel sunrise glow, partly cloudy sky, medium-contrast natural light with cool violet tones.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.10 MB · 2K ZIP · 4.49 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/kiara_1_dawn",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "mountain",
+    "valley",
+    "rock",
+    "backplates"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-belfast-sunset-puresky",
+  "name": "Belfast Sunset (Pure Sky)",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/belfast-sunset-puresky-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/belfast-sunset-puresky_1k.zip",
+      "filename": "belfast-sunset-puresky_1k.zip",
+      "bytes": 728886
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/belfast-sunset-puresky_2k.zip",
+      "filename": "belfast-sunset-puresky_2k.zip",
+      "bytes": 2732195
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 24K unclipped HDRI showing a low-contrast, partly cloudy sunset over calm water, with a warm golden horizon and soft violet-blue light.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 0.70 MB · 2K ZIP · 2.61 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Processing; Dimitrios Savva · Photography; Jarod Guest · Sky edits · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/belfast_sunset_puresky",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "pure skies"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-autumn-field-puresky",
+  "name": "Autumn Field (Pure Sky)",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/autumn-field-puresky-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/autumn-field-puresky_1k.zip",
+      "filename": "autumn-field-puresky_1k.zip",
+      "bytes": 632889
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/autumn-field-puresky_2k.zip",
+      "filename": "autumn-field-puresky_2k.zip",
+      "bytes": 2591913
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K HDRI, unclipped: clear pure-blue sky with strong morning sun, high-contrast cool tones, crisp shadows and soft reflections over a calm horizon.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 0.60 MB · 2K ZIP · 2.47 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Jarod Guest · Sky Edits; Sergej Majboroda · Original · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/autumn_field_puresky",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "pure skies"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-venice-sunset",
+  "name": "Venice Sunset",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/venice-sunset-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/venice-sunset_1k.zip",
+      "filename": "venice-sunset_1k.zip",
+      "bytes": 1126682
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/venice-sunset_2k.zip",
+      "filename": "venice-sunset_2k.zip",
+      "bytes": 4457611
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free, unclipped 16K HDRI of a clear Venice sunset - warm golden horizon, soft natural light, medium contrast, calm water reflections and stone quay.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.07 MB · 2K ZIP · 4.25 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/venice_sunset",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "sun",
+    "europe",
+    "architecture",
+    "building",
+    "street",
+    "town",
+    "ocean",
+    "river",
+    "cobblestone"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-overcast-soil-puresky",
+  "name": "Overcast Soil (Pure Sky)",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/overcast-soil-puresky-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/overcast-soil-puresky_1k.zip",
+      "filename": "overcast-soil-puresky_1k.zip",
+      "bytes": 723119
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/overcast-soil-puresky_2k.zip",
+      "filename": "overcast-soil-puresky_2k.zip",
+      "bytes": 2650837
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K unclipped HDRI: soft, low-contrast overcast sky with diffused natural morning/afternoon light and a subtle warm horizon glow, calm moody lighting.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 0.69 MB · 2K ZIP · 2.53 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Jarod Guest · Sky Edits; Sergej Majboroda · Original · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/overcast_soil_puresky",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "pure skies"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-noon-grass",
+  "name": "Noon Grass",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/noon-grass-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/noon-grass_1k.zip",
+      "filename": "noon-grass_1k.zip",
+      "bytes": 1259383
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/noon-grass_2k.zip",
+      "filename": "noon-grass_2k.zip",
+      "bytes": 5075913
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Free 16K unclipped HDRI: bright midday sun over an open grassy field with deep blue sky, strong natural light, high-contrast shadows and a warm, neutral outdoor mood.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 1.20 MB · 2K ZIP · 4.84 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Greg Zaal · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/noon_grass",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "tree",
+    "sun",
+    "grass"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
+  "id": "art-polyhaven-hdri-citrus-orchard-road-puresky",
+  "name": "Citrus Orchard Road (Pure Sky)",
+  "category": "Art",
+  "type": "art",
+  "price": "Free",
+  "subcategories": [
+    "HDR Images"
+  ],
+  "artViewerMode": "panorama",
+  "image": "assets/art-library/citrus-orchard-road-puresky-preview.webp",
+  "hdrDownloads": [
+    {
+      "resolution": "1k",
+      "label": "1K HDR · ZIP",
+      "url": "assets/art-library/citrus-orchard-road-puresky_1k.zip",
+      "filename": "citrus-orchard-road-puresky_1k.zip",
+      "bytes": 860350
+    },
+    {
+      "resolution": "2k",
+      "label": "2K HDR · ZIP",
+      "url": "assets/art-library/citrus-orchard-road-puresky_2k.zip",
+      "filename": "citrus-orchard-road-puresky_2k.zip",
+      "bytes": 3239376
+    }
+  ],
+  "panoramaWidth": 1024,
+  "panoramaHeight": 512,
+  "description": "Unclipped, free 20K HDRI: low-contrast sunrise with partly cloudy sky, gentle warm light and soft ambient reflections for outdoor, natural lighting.",
+  "format": "WebP 360° preview · original Radiance HDR in 1K / 2K ZIP",
+  "fileSize": "1K ZIP · 0.82 MB · 2K ZIP · 3.09 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [],
+  "license": "CC0 1.0 Universal — Public Domain · Poly Haven",
+  "creatorName": "Dimitrios Savva · Photography; Jarod Guest · Processing · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/citrus_orchard_road_puresky",
+  "tags": [
+    "hdr",
+    "hdri",
+    "environment",
+    "panorama",
+    "pure skies"
+  ],
+  "featured": true,
+  "date": "2026-12-13",
+  "downloads": []
+},
+  {
   "id": "art-polyhaven-hdri-studio-small-09",
   "name": "Studio Small 09",
   "category": "Art",
