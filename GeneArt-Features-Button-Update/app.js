@@ -9056,12 +9056,6 @@ function modelCardPreviewMarkup(asset) {
       '<div class="ga-model-card-loading" data-ga-sketchfab-loading>3D MODEL READYING</div>' +
       '<small>LIVE 3D MODEL / OPEN OBJECT CHAMBER</small></div>';
   }
-  const cachedPoster = getGeneArtModelPoster(asset.id);
-  if (cachedPoster) {
-    return '<div class="ga-model-card-art ga-model-card-poster" aria-label="Rendered 3D model preview">' +
-      '<img class="ga-model-card-snapshot" src="' + escapeHTML(cachedPoster) + '" alt="' + escapeHTML(asset.name) + ' 3D model preview">' +
-      '<small>3D MODEL / OPEN VIEWER</small></div>';
-  }
   return '<div class="ga-model-card-art ga-model-card-live" aria-label="Live 3D model preview">' +
     '<model-viewer class="ga-model-card-viewer" data-ga-model-card-viewer data-model-id="' + escapeHTML(asset.id) + '"' +
       ' src="' + escapeHTML(asset.modelViewerUrl) + '" alt="' + escapeHTML(asset.name) + '"' +
@@ -9124,39 +9118,20 @@ function bootGeneArtModelCardPreviews(root) {
   if (!viewers.length) return;
   ensureGeneArtModelViewer().then(() => {
     viewers.forEach(viewer => {
-      if (viewer.dataset.gaPosterBound === 'true') return;
-      viewer.dataset.gaPosterBound = 'true';
-      const host = viewer.closest('.ga-model-card-art');
-      const loading = host && host.querySelector('[data-ga-model-card-loading]');
-      let captured = false;
+      if (viewer.dataset.gaPreviewBound === 'true') return;
+      viewer.dataset.gaPreviewBound = 'true';
+      const loading = viewer.closest('.ga-model-card-art')?.querySelector('[data-ga-model-card-loading]');
       viewer.addEventListener('progress', event => {
-        if (!loading || captured) return;
+        if (!loading || loading.classList.contains('is-hidden')) return;
         const percent = Math.round(((event.detail && event.detail.totalProgress) || 0) * 100);
-        loading.textContent = 'LOADING 3D MODEL PREVIEW ' + percent + '%';
+        loading.textContent = 'LOADING 3D MODEL ' + percent + '%';
       });
       viewer.addEventListener('load', () => {
         if (loading) loading.classList.add('is-hidden');
-        if (captured) return;
-        captured = true;
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          try {
-            const poster = viewer.toDataURL('image/webp', 0.88);
-            if (!poster || !poster.startsWith('data:image/')) return;
-            saveGeneArtModelPoster(viewer.dataset.modelId, poster);
-            const image = document.createElement('img');
-            image.className = 'ga-model-card-snapshot';
-            image.alt = (viewer.getAttribute('alt') || 'GeneArt 3D model') + ' preview';
-            image.src = poster;
-            viewer.replaceWith(image);
-            if (host) host.classList.add('has-captured-image');
-          } catch (error) {
-            console.warn('GeneArt could not cache the 3D model poster:', error);
-          }
-        }));
       }, { once: true });
       viewer.addEventListener('error', () => {
         if (loading) {
-          loading.textContent = '3D PREVIEW COULD NOT LOAD';
+          loading.textContent = '3D MODEL COULD NOT LOAD';
           loading.classList.add('is-error');
         }
       }, { once: true });
