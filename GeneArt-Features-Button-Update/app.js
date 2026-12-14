@@ -7091,6 +7091,1471 @@ const ASSETS = [
   "date": "2026-12-14",
   "downloads": []
 },
+  {
+  "id": "polyhaven-new-texture-asphalt_02",
+  "name": "Asphalt 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-asphalt_02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-asphalt_02/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-asphalt_02/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-asphalt_02/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-asphalt_02/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-asphalt_02/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-asphalt_02/height.webp"
+  },
+  "description": "Free 8K texture of weathered grey asphalt: gritty coarse aggregate, subtle tar cracks, rough matte surface with uneven wear. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 2.4 MB · 2K ZIP 9.8 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/asphalt_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 2.4 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-asphalt_02/asphalt_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 9.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-asphalt_02/asphalt_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Asphalt & Bitumen",
+    "Cracked Asphalt"
+  ],
+  "tags": [
+    "asphalt",
+    "cracked",
+    "flat",
+    "road",
+    "asphalt road",
+    "tarmac road",
+    "gritty",
+    "weathered",
+    "grey",
+    "cracking",
+    "tar",
+    "cracks",
+    "Asphalt & Bitumen",
+    "Cracked Asphalt",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-red_brick",
+  "name": "Red Brick",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-red_brick/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-red_brick/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-red_brick/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-red_brick/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-red_brick/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-red_brick/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-red_brick/height.webp"
+  },
+  "description": "Free 16K texture of red brick wall with rough, weathered surfaces, varied warm tones and recessed grey mortar, strong surface detail and subtle chipped edges. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.5 MB · 2K ZIP 5.9 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/red_brick",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 1.5 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-red_brick/red_brick_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 5.9 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-red_brick/red_brick_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Brick & Block",
+    "Running-Bond"
+  ],
+  "tags": [
+    "brick",
+    "bricks",
+    "wall",
+    "red brick",
+    "brick wall",
+    "rough",
+    "exterior",
+    "Brick & Block",
+    "Running-Bond",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-tiled_floor_001",
+  "name": "Tiled Floor 001",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-tiled_floor_001/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-tiled_floor_001/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-tiled_floor_001/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-tiled_floor_001/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-tiled_floor_001/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-tiled_floor_001/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-tiled_floor_001/height.webp"
+  },
+  "description": "Free 8K material of large square ceramic tiles with warm brown tones, smooth but slightly uneven faces, thin recessed grout lines and subtle wear with fine micro-roughness. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.8 MB · 2K ZIP 3.6 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel & Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/tiled_floor_001",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 0.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-tiled_floor_001/tiled_floor_001_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 3.6 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-tiled_floor_001/tiled_floor_001_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Ceramic",
+    "Glossy Glazed"
+  ],
+  "tags": [
+    "tiles",
+    "clean",
+    "uneven",
+    "smooth",
+    "square",
+    "large",
+    "Ceramic",
+    "Glossy Glazed",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-concrete_floor_worn_001",
+  "name": "Concrete Floor Worn 001",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-concrete_floor_worn_001/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-concrete_floor_worn_001/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-concrete_floor_worn_001/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-concrete_floor_worn_001/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-concrete_floor_worn_001/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-concrete_floor_worn_001/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-concrete_floor_worn_001/height.webp"
+  },
+  "description": "Free 16K concrete floor texture, worn grey slab with fine scratches, chips, stains and subtle roughness and discoloration. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.7 MB · 2K ZIP 3.8 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva & Rico Cilliers · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/concrete_floor_worn_001",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 0.7 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-concrete_floor_worn_001/concrete_floor_worn_001_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 3.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-concrete_floor_worn_001/concrete_floor_worn_001_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Concrete",
+    "Bare Cast"
+  ],
+  "tags": [
+    "worn",
+    "old",
+    "plain",
+    "grey",
+    "weathered",
+    "bare",
+    "discolored",
+    "Concrete",
+    "Bare Cast",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-rocky_terrain_02",
+  "name": "Rocky Terrain 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-rocky_terrain_02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-rocky_terrain_02/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-rocky_terrain_02/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-rocky_terrain_02/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-rocky_terrain_02/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-rocky_terrain_02/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-rocky_terrain_02/height.webp"
+  },
+  "description": "Free, 8K terrain texture of uneven grassy ground with scattered rocks and boulder clusters, subtle height variation and soil patches GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.1 MB · 2K ZIP 4.5 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rocky_terrain_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 1.1 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-rocky_terrain_02/rocky_terrain_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 4.5 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-rocky_terrain_02/rocky_terrain_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Ground & Terrain",
+    "Rocky Landscape"
+  ],
+  "tags": [
+    "rocky",
+    "terrain",
+    "uneven terrain",
+    "grass",
+    "drone",
+    "landscape",
+    "nature",
+    "boulders",
+    "wilderness",
+    "scenic",
+    "mountain",
+    "landform",
+    "natural landscape",
+    "Ground & Terrain",
+    "Rocky Landscape",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-thatch_roof_angled",
+  "name": "Thatch Roof Angled",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-thatch_roof_angled/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-thatch_roof_angled/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-thatch_roof_angled/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-thatch_roof_angled/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-thatch_roof_angled/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-thatch_roof_angled/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-thatch_roof_angled/height.webp"
+  },
+  "description": "Free 8K texture: weathered thatch roof material with dense vertical reed bundles, rough fibrous straw, deep creases and subtle dry, aged color variation. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 2.0 MB · 2K ZIP 7.2 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel & Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/thatch_roof_angled",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 2.0 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-thatch_roof_angled/thatch_roof_angled_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 7.2 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-thatch_roof_angled/thatch_roof_angled_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Organic",
+    "Thatched Roofing"
+  ],
+  "tags": [
+    "rough",
+    "thatch",
+    "reed",
+    "roof",
+    "roofing",
+    "structure",
+    "structural",
+    "weathered",
+    "straw",
+    "grass",
+    "hut",
+    "medieval",
+    "village",
+    "house",
+    "hay",
+    "Organic",
+    "Thatched Roofing",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-decrepit_wallpaper",
+  "name": "Decrepit Wallpaper",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-decrepit_wallpaper/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-decrepit_wallpaper/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-decrepit_wallpaper/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-decrepit_wallpaper/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-decrepit_wallpaper/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-decrepit_wallpaper/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-decrepit_wallpaper/height.webp"
+  },
+  "description": "Free 8K texture of decrepit wallpaper with flaking, peeling, scratched and discolored surface, grime streaks and subtle cracks, worn, grungy wall material. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.8 MB · 2K ZIP 3.6 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/decrepit_wallpaper",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 0.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-decrepit_wallpaper/decrepit_wallpaper_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 3.6 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-decrepit_wallpaper/decrepit_wallpaper_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Paper & Card",
+    "Peeling & Distressed Wallpaper"
+  ],
+  "tags": [
+    "weathered",
+    "wall",
+    "discolored",
+    "peeling",
+    "scratched",
+    "wallpaper",
+    "dilapidated",
+    "worn",
+    "grungy",
+    "flaking",
+    "distressed",
+    "dirty",
+    "Paper & Card",
+    "Peeling & Distressed Wallpaper",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-rubber_tiles",
+  "name": "Rubber Tiles",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-rubber_tiles/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-rubber_tiles/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-rubber_tiles/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-rubber_tiles/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-rubber_tiles/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-rubber_tiles/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-rubber_tiles/height.webp"
+  },
+  "description": "Free 16K rubber tile texture - smooth dark matte tiles with shallow seams, dense waterproof surface with subtle scuffs and stains. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.4 MB · 2K ZIP 2.2 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/rubber_tiles",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 0.4 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-rubber_tiles/rubber_tiles_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 2.2 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-rubber_tiles/rubber_tiles_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Plastic & Rubber",
+    "Rubber Flooring"
+  ],
+  "tags": [
+    "tiles",
+    "smooth",
+    "rubber",
+    "durable flooring",
+    "waterproof tiles",
+    "gym floor",
+    "gym",
+    "square",
+    "Plastic & Rubber",
+    "Rubber Flooring",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-coast_sand_rocks_02",
+  "name": "Coast Sand Rocks 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-coast_sand_rocks_02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-coast_sand_rocks_02/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-coast_sand_rocks_02/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-coast_sand_rocks_02/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-coast_sand_rocks_02/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-coast_sand_rocks_02/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-coast_sand_rocks_02/height.webp"
+  },
+  "description": "Free 8K texture of weathered coastal sand-rock: rough, uneven rock faces with scattered stones, brown sandy soil and patchy green moss coverage. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.8 MB · 2K ZIP 6.7 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/coast_sand_rocks_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 1.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-coast_sand_rocks_02/coast_sand_rocks_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 6.7 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-coast_sand_rocks_02/coast_sand_rocks_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Stone",
+    "Coastal Rock"
+  ],
+  "tags": [
+    "grass",
+    "rock face",
+    "rock",
+    "moss",
+    "rough",
+    "uneven",
+    "weathered",
+    "stones",
+    "cliff",
+    "ground",
+    "seaside",
+    "coastal",
+    "Stone",
+    "Coastal Rock",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-plywood",
+  "name": "Plywood",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-plywood/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-plywood/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-plywood/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-plywood/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-plywood/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-plywood/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-plywood/height.webp"
+  },
+  "description": "Free 8K plywood texture, light warm-brown with smooth, even, continuous linear grain and a flat, low-sheen raw wood surface. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.5 MB · 2K ZIP 6.7 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/plywood",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 1.5 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-plywood/plywood_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 6.7 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-plywood/plywood_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Wood",
+    "Plywood"
+  ],
+  "tags": [
+    "clean",
+    "even",
+    "smooth",
+    "flat",
+    "continuous",
+    "consistent",
+    "Wood",
+    "Plywood",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-aerial_asphalt_01",
+  "name": "Aerial Asphalt 01",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-aerial_asphalt_01/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-aerial_asphalt_01/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-aerial_asphalt_01/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-aerial_asphalt_01/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-aerial_asphalt_01/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-aerial_asphalt_01/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-aerial_asphalt_01/height.webp"
+  },
+  "description": "Free 8K asphalt texture of a flat, worn road with subtle cracks, faint tire marks and gritty surface - ideal for aerial, outdoor, road and floor scenes. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.4 MB · 2K ZIP 6.5 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/aerial_asphalt_01",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 1.4 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-aerial_asphalt_01/aerial_asphalt_01_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 6.5 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-aerial_asphalt_01/aerial_asphalt_01_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Asphalt & Bitumen",
+    "Worn Road Surface"
+  ],
+  "tags": [
+    "road",
+    "flat",
+    "cracked",
+    "Asphalt & Bitumen",
+    "Worn Road Surface",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-red_brick_03",
+  "name": "Red Brick 03",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-red_brick_03/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-red_brick_03/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-red_brick_03/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-red_brick_03/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-red_brick_03/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-red_brick_03/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-red_brick_03/height.webp"
+  },
+  "description": "Free 8K red brick texture with weathered industrial bricks, rough matte surface, defined mortar joints, slight soot and brownish color variation. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.7 MB · 2K ZIP 7.1 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/red_brick_03",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 1.7 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-red_brick_03/red_brick_03_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 7.1 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-red_brick_03/red_brick_03_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Brick & Block",
+    "Running-Bond"
+  ],
+  "tags": [
+    "red",
+    "industrial",
+    "factory",
+    "brown",
+    "Brick & Block",
+    "Running-Bond",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-floor_tiles_08",
+  "name": "Floor Tiles 08",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-floor_tiles_08/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-floor_tiles_08/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-floor_tiles_08/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-floor_tiles_08/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-floor_tiles_08/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-floor_tiles_08/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-floor_tiles_08/height.webp"
+  },
+  "description": "Free 8K texture of beige ceramic square tiles in a regular grid, matte finish with subtle wear, shallow grout lines, tiny chips and fine surface roughness. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.7 MB · 2K ZIP 3.5 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/floor_tiles_08",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 0.7 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-floor_tiles_08/floor_tiles_08_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 3.5 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-floor_tiles_08/floor_tiles_08_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Ceramic",
+    "Quarry & Unglazed"
+  ],
+  "tags": [
+    "tiles",
+    "square",
+    "ceramic",
+    "regular",
+    "grid",
+    "beige",
+    "Ceramic",
+    "Quarry & Unglazed",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-beige_wall_001",
+  "name": "Beige Wall 001",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-beige_wall_001/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-beige_wall_001/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-beige_wall_001/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-beige_wall_001/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-beige_wall_001/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-beige_wall_001/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-beige_wall_001/height.webp"
+  },
+  "description": "Free 16K texture of smooth beige painted plaster with subtle grain and a matte finish, showing soft color variation and surface blemishes. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.6 MB · 2K ZIP 3.0 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva & Rico Cilliers · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/beige_wall_001",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 0.6 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-beige_wall_001/beige_wall_001_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 3.0 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-beige_wall_001/beige_wall_001_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Concrete",
+    "Painted Plaster"
+  ],
+  "tags": [
+    "beige",
+    "painted",
+    "smooth",
+    "suburb",
+    "house",
+    "home",
+    "Concrete",
+    "Painted Plaster",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-forest_leaves_02",
+  "name": "Forest Leaves 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-forest_leaves_02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-forest_leaves_02/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-forest_leaves_02/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-forest_leaves_02/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-forest_leaves_02/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-forest_leaves_02/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-forest_leaves_02/height.webp"
+  },
+  "description": "Free 8K texture of a mossy forest floor: lumpy moss patches, fallen leaves, twigs and organic debris with a rough, high-detail surface. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 2.4 MB · 2K ZIP 8.9 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/forest_leaves_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 2.4 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-forest_leaves_02/forest_leaves_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 8.9 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-forest_leaves_02/forest_leaves_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Ground & Terrain",
+    "Mossy Ground"
+  ],
+  "tags": [
+    "moss",
+    "sticks",
+    "leaves",
+    "twigs",
+    "autumn",
+    "mossy",
+    "mosscovered",
+    "mossy patches",
+    "forest floor",
+    "fallen leaves",
+    "leaf litter",
+    "organic",
+    "plant debris",
+    "Ground & Terrain",
+    "Mossy Ground",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-reed_roof_04",
+  "name": "Reed Roof 04",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-reed_roof_04/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-reed_roof_04/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-reed_roof_04/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-reed_roof_04/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-reed_roof_04/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-reed_roof_04/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-reed_roof_04/height.webp"
+  },
+  "description": "Free 8K texture of weathered reed thatch - dense, rough straw bundles with fibrous surface, muted brown tones and subtle mossy highlights. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 2.4 MB · 2K ZIP 8.7 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/reed_roof_04",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 2.4 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-reed_roof_04/reed_roof_04_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 8.7 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-reed_roof_04/reed_roof_04_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Organic",
+    "Thatched Roofing"
+  ],
+  "tags": [
+    "reed",
+    "rough",
+    "village",
+    "thatch",
+    "hay",
+    "straw",
+    "hut",
+    "medieval",
+    "Organic",
+    "Thatched Roofing",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-polystyrene",
+  "name": "Polystyrene",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-polystyrene/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-polystyrene/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-polystyrene/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-polystyrene/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-polystyrene/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-polystyrene/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-polystyrene/height.webp"
+  },
+  "description": "Free 8K texture of worn white polystyrene foam: flat, slightly discolored, scratched and pitted with subtle seams, scuffs and a rough bead-like surface. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 1.7 MB · 2K ZIP 6.5 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dario Barresi & Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/polystyrene",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 1.7 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-polystyrene/polystyrene_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 6.5 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-polystyrene/polystyrene_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Plastic & Rubber",
+    "Foam"
+  ],
+  "tags": [
+    "damaged",
+    "discolored",
+    "worn",
+    "white",
+    "scratched",
+    "flat",
+    "Plastic & Rubber",
+    "Foam",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-aerial_rocks_02",
+  "name": "Aerial Rocks 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-aerial_rocks_02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-aerial_rocks_02/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-aerial_rocks_02/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-aerial_rocks_02/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-aerial_rocks_02/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-aerial_rocks_02/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-aerial_rocks_02/height.webp"
+  },
+  "description": "Free 8K texture of rough weathered cliff rock, showing coarse stone faces, deep fractures and patches of green moss. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 2.0 MB · 2K ZIP 7.4 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Rob Tuytel · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/aerial_rocks_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 2.0 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-aerial_rocks_02/aerial_rocks_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 7.4 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-aerial_rocks_02/aerial_rocks_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Stone",
+    "Rough Rock Faces"
+  ],
+  "tags": [
+    "rocks",
+    "rough",
+    "moss",
+    "cliff",
+    "rock face",
+    "cave",
+    "Stone",
+    "Rough Rock Faces",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-laminate_floor_02",
+  "name": "Laminate Floor 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-laminate_floor_02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-laminate_floor_02/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-laminate_floor_02/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-laminate_floor_02/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-laminate_floor_02/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-laminate_floor_02/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-laminate_floor_02/height.webp"
+  },
+  "description": "Free 8K laminate floor texture. Smooth, even brown wood-plank material with subtle grain, light satin sheen and fine seams, clean indoor appearance. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 0.8 MB · 2K ZIP 4.3 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dario Barresi & Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/laminate_floor_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 0.8 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-laminate_floor_02/laminate_floor_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 4.3 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-laminate_floor_02/laminate_floor_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Wood",
+    "Laminate"
+  ],
+  "tags": [
+    "even",
+    "flat",
+    "wooden",
+    "floor",
+    "laminate",
+    "smooth",
+    "tiles",
+    "brown",
+    "wood",
+    "planks",
+    "Wood",
+    "Laminate",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-new-texture-asphalt_01",
+  "name": "Asphalt 01",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-new-texture-asphalt_01/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-new-texture-asphalt_01/base.webp",
+    "normal": "assets/materials/polyhaven-new-texture-asphalt_01/normal.webp",
+    "roughness": "assets/materials/polyhaven-new-texture-asphalt_01/arm.webp",
+    "metallic": "assets/materials/polyhaven-new-texture-asphalt_01/arm.webp",
+    "ao": "assets/materials/polyhaven-new-texture-asphalt_01/ao.webp",
+    "height": "assets/materials/polyhaven-new-texture-asphalt_01/height.webp"
+  },
+  "description": "Free 8K asphalt texture: worn, dirty road surface with a coarse, rough aggregate, compacted bumps and subtle grime discoloration. GeneArt hosts optimized WebP Material Lab previews and local 1K / 2K PBR packages. CC0 1.0 Universal. Powered by Poly Haven.",
+  "format": "WebP preview maps · JPEG PBR ZIP",
+  "fileSize": "1K ZIP 2.1 MB · 2K ZIP 8.0 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dario Barresi & Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/asphalt_01",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 × 1024 PBR maps · 2.1 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-asphalt_01/asphalt_01_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 × 2048 PBR maps · 8.0 MB ZIP",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-new-texture-asphalt_01/asphalt_01_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Asphalt & Bitumen",
+    "Worn Road Surface"
+  ],
+  "tags": [
+    "rough",
+    "dirty",
+    "asphalt",
+    "road",
+    "worn",
+    "Asphalt & Bitumen",
+    "Worn Road Surface",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
   {id:'clean-asphalt',name:'Clean Asphalt',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_diff_1k.webp',materialMaps:{base:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_diff_1k.webp',roughness:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_arm_1k.webp',metallic:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_arm_1k.webp',ao:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_ao_1k.webp',height:'assets/texture_image_preview/Clean%20Asphalt%20PREVIEW/clean_asphalt_disp_1k.webp'},description:'Clean Asphalt PBR surface material. Inspect the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab preview.',format:'PNG / JPG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0 1.0 Universal',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=1ZluEdhGr9JTFFou5Vimb_q4r0BbvP9zA&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1-PEfBgrUoQRS1-Hwh5HH9MoAkhr4c4Bn&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','road','concrete','PBR'],featured:true,date:'2026-12-07',downloads:[]},
   {id:'asphalt-02',name:'Asphalt_02',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/asphalt_02_1k/asphalt_02_diff_1k.webp',materialMaps:{base:'assets/asphalt_02_1k/asphalt_02_diff_1k.webp',roughness:'assets/asphalt_02_1k/asphalt_02_arm_1k.webp',metallic:'assets/asphalt_02_1k/asphalt_02_arm_1k.webp',ao:'assets/asphalt_02_1k/asphalt_02_ao_1k.webp',height:'assets/asphalt_02_1k/asphalt_02_disp_1k.webp'},description:'Asphalt_02 PBR surface material. Inspect the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab preview.',format:'PNG / JPG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0 1.0 Universal',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=12S5C-pyFPP81_IIQD0P76ggVzE6iUS6R&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1MCw3uA6UiRDTrBLScPytYaegc__7u1mv&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','road','surface','PBR'],featured:false,date:'2026-12-08',downloads:[]},
   {id:'asphalt-06',name:'asphalt_06',category:'Textures & Materials',type:'3d',price:'Free',image:'assets/asphalt_06/asphalt_06_diff_1k.webp',materialMaps:{base:'assets/asphalt_06/asphalt_06_diff_1k.webp',roughness:'assets/asphalt_06/asphalt_06_arm_1k.webp',metallic:'assets/asphalt_06/asphalt_06_arm_1k.webp',ao:'assets/asphalt_06/asphalt_06_ao_1k.webp',height:'assets/asphalt_06/asphalt_06_disp_1k.webp'},description:'asphalt_06 PBR surface material. Inspect the uploaded 1K diffuse, packed ARM, ambient occlusion and displacement maps in the Material Lab preview.',format:'PNG / JPG',fileSize:'1K and 2K ZIP packages linked',compatibility:'Blender · Unreal Engine · Unity',platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],license:'CC0 1.0 Universal',creatorName:'Creator',creatorUrl:'',resolutions:[{label:'1K',size:'1024 × 1024',url:'https://drive.usercontent.google.com/download?id=1f3QWt1NKrBmc-J9IIlLL9gtTmybCrOj2&export=download&confirm=t'},{label:'2K',size:'2048 × 2048',url:'https://drive.usercontent.google.com/download?id=1RxocjZDDOUr4kRaE8xoWxU01EYIQ-IeO&export=download&confirm=t'}],subcategories:['Asphalt'],tags:['asphalt','road','surface','PBR'],featured:false,date:'2026-12-08',downloads:[]},
