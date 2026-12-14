@@ -867,7 +867,7 @@ const geneArtButtonPackAssets=geneArtButtonPackDefinitions.map(pack=>{
  };
 });
 
-// Demo entries show how a finished listing will look. Add real URLs before publishing.
+// Public catalogue entries: verified third-party tools and GeneArt resources.
 
 const ASSETS = [
   ,
@@ -3392,68 +3392,388 @@ const ASSETS = [
     ]
   },
   {
-    id: 'toolkit-utility',
-    name: 'VertexFlow — Blender Workflow Add-on',
-    category: 'Tools',
-    type: 'tool',
-    toolType: 'Blender Add-on',
-    price: 'Free',
-    image: 'assets/tools-demo/vertexflow-icon.svg',
-    subcategories: ['Blender Add-ons'],
-    shortDescription: 'A sample Blender add-on listing showing how tools, extensions and workflow utilities will appear on GeneArt.',
-    description: 'VertexFlow is a fictional Blender workflow add-on created to demonstrate the GeneArt Tools detail page. This example shows a geometry workspace, a node-based workflow and an export panel. It is a layout demo, not a real add-on package.',
-    toolPreviewImages: [
-      'assets/tools-demo/vertexflow-workspace.svg',
-      'assets/tools-demo/vertexflow-nodes.svg',
-      'assets/tools-demo/vertexflow-export.svg'
+    "id": "bool-tool-blender",
+    "name": "Bool Tool",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · Hard-surface Modeling",
+    "price": "Free",
+    "image": "assets/tools/bool-tool/cover.svg",
+    "subcategories": [
+      "Blender Add-ons",
+      "Hard Surface Modeling",
+      "Boolean Modeling"
     ],
-    previewVideoUrl: '',
-    appVersion: '1.4.0 · Demo',
-    updatedDate: 'December 2026 · Demo',
-    format: 'ZIP add-on package · example',
-    fileSize: '2.8 MB · sample',
-    compatibility: 'Blender 4.2 or later · sample requirement',
-    platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Linux', icon: 'L' }],
-    license: 'Demo listing · final license to be supplied',
-    systemRequirements: ['Blender 4.2 or later (sample requirement)', '64-bit operating system', 'Internet access is not required for local use (sample detail)'],
-    features: ['Geometry workflow helpers', 'Reusable node-based presets', 'Mesh cleanup and validation tools', 'Export preparation panel'],
-    installationSteps: ['Download the add-on ZIP package.', 'Open Blender Preferences and choose the add-on installation option.', 'Select the ZIP file and enable the add-on.'],
-    tags: ['Blender', 'add-on', 'geometry', 'workflow', '3D tools'],
-    featured: true,
-    date: '2026-12-11',
-    downloads: []
+    "shortDescription": "Free open-source Boolean and cutter-management toolkit for Blender hard-surface modeling.",
+    "description": "Bool Tool adds a practical set of Boolean workflows to Blender. It includes quick Boolean operators, utilities for managing cutters and canvases, and Carver tools for drawing cutters interactively. The current 2.1.0 release includes updated workflows for Blender 5.2, including improved cutter management and safeguards for objects with shape keys. The Blender Extensions listing marks it free, GPL-3.0-or-later, and requiring no special permissions. GeneArt links to the official Blender Extensions listing; the package is downloaded from the original platform, not re-hosted by GeneArt.",
+    "previewNote": "GeneArt-created cover artwork for identification only; this is not an official screenshot or a modified copy of Bool Tool. Open the official Blender Extensions page for project information and the current package.",
+    "previewHeading": "GENEART COVER ART",
+    "previewModeLabel": "PRODUCT IDENTIFIER · NOT A UI SCREENSHOT",
+    "previewVideoUrl": "",
+    "appVersion": "2.1.0",
+    "version": "2.1.0",
+    "updatedDate": "July 14, 2026 · Official 2.1.0 release",
+    "format": "Official Blender Extension ZIP",
+    "fileSize": "169.0 KB",
+    "compatibility": "Blender 4.5 LTS and newer · release adapted to Blender 5.2",
+    "platforms": [
+      {
+        "name": "Blender 4.5 LTS+",
+        "icon": "B"
+      }
+    ],
+    "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
+    "licenseUrl": "https://extensions.blender.org/add-ons/bool-tool/",
+    "creatorName": "nickberckley",
+    "developer": "nickberckley",
+    "creatorUrl": "https://github.com/nickberckley",
+    "sourceUrl": "https://github.com/nickberckley/bool_tool",
+    "documentationUrl": "https://nickberckley.github.io/bool_tool/",
+    "officialExtensionUrl": "https://extensions.blender.org/add-ons/bool-tool/",
+    "systemRequirements": [
+      "Blender 4.5 LTS or newer.",
+      "Internet access to install through Blender's official Extensions repository, or open the official listing to download the package.",
+      "The official listing declares no special permissions."
+    ],
+    "features": [
+      "Quick Boolean operations for hard-surface modeling.",
+      "Cutter and canvas management utilities.",
+      "Interactive Carver tools for drawing cutters.",
+      "Cut, Slice, Make, Join and Intersect workflows.",
+      "Improved cutter selection and modifier management."
+    ],
+    "installationSteps": [
+      "Open Blender 4.5 LTS or newer.",
+      "Go to Edit → Preferences → Get Extensions and allow online access if Blender asks.",
+      "Search for Bool Tool and choose Install; or open the official listing and select Get Add-on.",
+      "Enable the extension, then use its Boolean tools in the 3D Viewport."
+    ],
+    "tags": [
+      "Blender",
+      "Boolean",
+      "Hard Surface",
+      "Modeling",
+      "Open Source",
+      "GPL-3.0-or-later"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+    "downloads": [
+      {
+        "label": "Official Blender Extensions page · Get Add-on",
+        "platform": "Blender 4.5+ · 169.0 KB · click Get Add-on to download",
+        "url": "https://extensions.blender.org/add-ons/bool-tool/"
+      }
+    ]
   },
   {
-    id: 'pagepilot-web-tool',
-    name: 'PagePilot — Website Builder',
-    category: 'Tools',
-    type: 'tool',
-    toolType: 'Web Tool',
-    price: 'Free',
-    image: 'assets/tools-demo/pagepilot-icon.svg',
-    subcategories: ['Web Tools'],
-    shortDescription: 'A fictional browser-based website builder sample for the GeneArt Web Tools collection.',
-    description: 'PagePilot is a fictional web-based website builder shown here to demonstrate how browser tools will appear in GeneArt. Its sample workspace includes page editing, reusable components and responsive preview controls. This is a visual listing demo, not a real online service.',
-    toolPreviewImages: [
-      'assets/tools-demo/pagepilot-workspace.svg',
-      'assets/tools-demo/pagepilot-components.svg',
-      'assets/tools-demo/pagepilot-responsive.svg'
+    "id": "looptools-blender",
+    "name": "LoopTools",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · Mesh Modeling",
+    "price": "Free",
+    "image": "assets/tools/looptools/cover.svg",
+    "subcategories": [
+      "Blender Add-ons",
+      "Mesh Modeling",
+      "Edit Mode"
     ],
-    previewVideoUrl: '',
-    appVersion: 'Web demo · 1.0',
-    updatedDate: 'December 2026 · Demo',
-    format: 'Browser-based web application',
-    fileSize: 'No installation · sample',
-    compatibility: 'Modern desktop and mobile browsers · sample',
-    platforms: [{ name: 'Web Browser', icon: '◎' }, { name: 'Windows', icon: '⊞' }, { name: 'macOS', icon: '⌘' }, { name: 'Linux', icon: 'L' }, { name: 'Android', icon: 'A' }],
-    license: 'Demo listing · final license to be supplied',
-    systemRequirements: ['A modern web browser', 'Internet connection for online workspace features', 'Desktop or mobile device'],
-    features: ['Visual page layout editor', 'Reusable interface components', 'Responsive device preview', 'Browser-based workspace'],
-    installationSteps: ['Open the web tool from its verified official website.', 'Create or open a workspace.', 'Use the editor and preview controls in your browser.'],
-    tags: ['Web Tool', 'Website Builder', 'Browser App', 'Web Design', 'No Installation'],
-    featured: false,
-    date: '2026-12-11',
-    downloads: []
+    "shortDescription": "A free mesh-modeling toolkit for bridging, relaxing, flattening and spacing selected loops.",
+    "description": "LoopTools adds a collection of mesh-editing utilities to Blender's Edit Mode. Its familiar tools include Bridge, Circle, Curve, Flatten, Loft, Relax and Space, helping artists refine edge loops and selected mesh regions. The official listing states Blender 4.2 LTS and newer, a GPL-2.0-or-later license, and no special permissions. The Blender Extensions page notes that this was previously bundled with Blender 4.1 and is now provided as-is with limited support. GeneArt links to the official package listing rather than repackaging the extension.",
+    "previewNote": "GeneArt-created cover artwork for identification only; this is not an official screenshot or a modified copy of LoopTools. Open the official Blender Extensions page for the source project and installation.",
+    "previewHeading": "GENEART COVER ART",
+    "previewModeLabel": "PRODUCT IDENTIFIER · NOT A UI SCREENSHOT",
+    "previewVideoUrl": "",
+    "appVersion": "4.7.7",
+    "version": "4.7.7",
+    "updatedDate": "May 14, 2024 · Official 4.7.7 release",
+    "format": "Official Blender Extension ZIP",
+    "fileSize": "29.8 KB",
+    "compatibility": "Blender 4.2 LTS and newer",
+    "platforms": [
+      {
+        "name": "Blender 4.2 LTS+",
+        "icon": "B"
+      }
+    ],
+    "license": "GNU General Public License v2.0 or later (GPL-2.0-or-later)",
+    "licenseUrl": "https://extensions.blender.org/add-ons/looptools/",
+    "creatorName": "Blender Extensions Community",
+    "developer": "Blender Extensions Community · original authors Bart Crouch and Vladimir Spivak",
+    "creatorUrl": "https://extensions.blender.org/team/community/",
+    "sourceUrl": "https://projects.blender.org/extensions/mesh_looptools",
+    "documentationUrl": "https://blender.stackexchange.com/questions/tagged/looptools",
+    "officialExtensionUrl": "https://extensions.blender.org/add-ons/looptools/",
+    "systemRequirements": [
+      "Blender 4.2 LTS or newer.",
+      "A mesh object selected in the 3D Viewport; tools are used in Edit Mode.",
+      "The official listing declares no special permissions.",
+      "Support note: the official listing describes the extension as provided as-is with limited support."
+    ],
+    "features": [
+      "Bridge selected edge loops or face regions.",
+      "Create circular and curved loop arrangements.",
+      "Flatten selected vertices or edge loops.",
+      "Loft between multiple selected loops.",
+      "Relax and space vertices along selected loops."
+    ],
+    "installationSteps": [
+      "Open Blender 4.2 LTS or newer.",
+      "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
+      "Search for LoopTools and choose Install; or open the official listing and select Get Add-on.",
+      "Select a mesh, enter Edit Mode, then find LoopTools in the 3D Viewport Sidebar Edit tab or the Edit Mode context menu."
+    ],
+    "tags": [
+      "Blender",
+      "Mesh Modeling",
+      "Edit Mode",
+      "Loops",
+      "Open Source",
+      "GPL-2.0-or-later"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+    "downloads": [
+      {
+        "label": "Official Blender Extensions page · Get Add-on",
+        "platform": "Blender 4.2+ · 29.8 KB · click Get Add-on to download",
+        "url": "https://extensions.blender.org/add-ons/looptools/"
+      }
+    ]
+  },
+  {
+    "id": "f2-blender",
+    "name": "F2",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · Mesh Modeling",
+    "price": "Free",
+    "image": "assets/tools/f2/cover.svg",
+    "subcategories": [
+      "Blender Add-ons",
+      "Mesh Modeling",
+      "Retopology"
+    ],
+    "shortDescription": "Speed up Edit Mode face creation with an extended Make Edge/Face workflow.",
+    "description": "F2 extends Blender's Make Edge/Face functionality to make creating faces from selected vertices and edges more efficient. It is useful for polygon modeling and retopology workflows where artists build faces progressively from mesh selections. The official Blender Extensions listing shows version 1.8.5, Blender 4.2 LTS and newer, and a GPL-3.0-or-later license. The listing also notes that the extension was part of Blender 4.1's bundled add-ons and is now offered with limited support. GeneArt links to the official extension source and download page.",
+    "previewNote": "GeneArt-created cover artwork for identification only; this is not an official screenshot or a modified copy of F2. Open the official Blender Extensions page for product details and installation.",
+    "previewHeading": "GENEART COVER ART",
+    "previewModeLabel": "PRODUCT IDENTIFIER · NOT A UI SCREENSHOT",
+    "previewVideoUrl": "",
+    "appVersion": "1.8.5",
+    "version": "1.8.5",
+    "updatedDate": "May 14, 2024 · Official 1.8.5 release",
+    "format": "Official Blender Extension ZIP",
+    "fileSize": "5.4 KB",
+    "compatibility": "Blender 4.2 LTS and newer",
+    "platforms": [
+      {
+        "name": "Blender 4.2 LTS+",
+        "icon": "B"
+      }
+    ],
+    "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
+    "licenseUrl": "https://extensions.blender.org/add-ons/f2/",
+    "creatorName": "Blender Extensions Community",
+    "developer": "Blender Extensions Community · original authors Bart Crouch, Alexander Nedovizin and Adrian Rutkowski",
+    "creatorUrl": "https://extensions.blender.org/team/community/",
+    "sourceUrl": "https://projects.blender.org/extensions/mesh_f2",
+    "officialExtensionUrl": "https://extensions.blender.org/add-ons/f2/",
+    "systemRequirements": [
+      "Blender 4.2 LTS or newer.",
+      "A mesh object in Edit Mode.",
+      "The official listing declares no special permissions."
+    ],
+    "features": [
+      "Extends the Make Edge/Face workflow.",
+      "Create faces more quickly from vertex and edge selections.",
+      "Useful for polygon modeling and retopology.",
+      "Available from Edit Mode using the F shortcut."
+    ],
+    "installationSteps": [
+      "Open Blender 4.2 LTS or newer.",
+      "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
+      "Search for F2 and choose Install; or open the official listing and select Get Add-on.",
+      "Select a mesh, enter Edit Mode, and use the F face-creation workflow."
+    ],
+    "tags": [
+      "Blender",
+      "F2",
+      "Mesh Modeling",
+      "Edit Mode",
+      "Retopology",
+      "Open Source",
+      "GPL-3.0-or-later"
+    ],
+    "featured": false,
+    "date": "2026-12-14",
+    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+    "downloads": [
+      {
+        "label": "Official Blender Extensions page · Get Add-on",
+        "platform": "Blender 4.2+ · 5.4 KB · click Get Add-on to download",
+        "url": "https://extensions.blender.org/add-ons/f2/"
+      }
+    ]
+  },
+  {
+    "id": "texel-density-checker-blender",
+    "name": "Texel Density Checker",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · UV & Texture Workflow",
+    "price": "Free",
+    "image": "assets/tools/texel-density-checker/cover.svg",
+    "subcategories": [
+      "Blender Add-ons",
+      "UV Tools",
+      "Texture Workflow"
+    ],
+    "shortDescription": "Measure, match and visualize texel density across Blender meshes and UV layouts.",
+    "description": "Texel Density Checker helps artists keep texture resolution consistent across a 3D asset. It can calculate texel density for square and non-square texture sizes, rescale UVs to a target density, copy density from one object to another, select faces by matching density or UV-space size, and visualize density with checker materials and vertex colors. The official Blender Extensions package is version 2026.1.1, supports Blender 4.2 LTS and newer, and is licensed GPL-3.0-or-later. Important package note: the official Extensions build does not include the project's optional C++ backend. GeneArt links to the official package page.",
+    "previewNote": "GeneArt-created cover artwork for identification only; this is not an official screenshot or a modified copy of Texel Density Checker. Open the official listing for the original project screenshots and package details.",
+    "previewHeading": "GENEART COVER ART",
+    "previewModeLabel": "PRODUCT IDENTIFIER · NOT A UI SCREENSHOT",
+    "previewVideoUrl": "",
+    "appVersion": "2026.1.1",
+    "version": "2026.1.1",
+    "updatedDate": "July 6, 2026 · Official 2026.1.1 release",
+    "format": "Official Blender Extension ZIP",
+    "fileSize": "25.6 KB",
+    "compatibility": "Blender 4.2 LTS and newer",
+    "platforms": [
+      {
+        "name": "Blender 4.2 LTS+",
+        "icon": "B"
+      }
+    ],
+    "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
+    "licenseUrl": "https://github.com/mrven/Blender-Texel-Density-Checker/blob/master/LICENSE",
+    "creatorName": "Ivan Vostrikov",
+    "developer": "Ivan Vostrikov",
+    "creatorUrl": "https://github.com/mrven",
+    "sourceUrl": "https://github.com/mrven/Blender-Texel-Density-Checker",
+    "documentationUrl": "https://github.com/mrven/Blender-Texel-Density-Checker#readme",
+    "officialExtensionUrl": "https://extensions.blender.org/add-ons/texel-density-checker/",
+    "systemRequirements": [
+      "Blender 4.2 LTS or newer.",
+      "A mesh with UV coordinates to inspect or adjust.",
+      "The Blender Extensions edition does not include the optional C++ backend.",
+      "The official listing declares no special permissions."
+    ],
+    "features": [
+      "Calculate texel density for square, non-square and custom texture sizes.",
+      "Rescale UVs to a target texel density.",
+      "Copy texel density between objects.",
+      "Select faces with matching density or UV-space usage.",
+      "Visualize density, UVs and islands using checker materials and vertex colors."
+    ],
+    "installationSteps": [
+      "Open Blender 4.2 LTS or newer.",
+      "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
+      "Search for Texel Density Checker and choose Install; or open the official listing and select Get Add-on.",
+      "Select a mesh or mesh faces, set the target texture dimensions and run the required density operation."
+    ],
+    "tags": [
+      "Blender",
+      "Texel Density",
+      "UV",
+      "Game Art",
+      "Texture Resolution",
+      "Open Source",
+      "GPL-3.0-or-later"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+    "downloads": [
+      {
+        "label": "Official Blender Extensions page · Get Add-on",
+        "platform": "Blender 4.2+ · 25.6 KB · click Get Add-on to download",
+        "url": "https://extensions.blender.org/add-ons/texel-density-checker/"
+      }
+    ]
+  },
+  {
+    "id": "ucupaint-blender",
+    "name": "Ucupaint",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · Layer-based Texture Painting",
+    "price": "Free",
+    "image": "assets/tools/ucupaint/cover.svg",
+    "subcategories": [
+      "Blender Add-ons",
+      "Materials & Texturing",
+      "Texture Painting"
+    ],
+    "shortDescription": "Free layer-based painting and material workflow tools for Blender Eevee and Cycles.",
+    "description": "Ucupaint is a layer-based painting extension for Blender materials in Eevee and Cycles. It lets artists build editable texture stacks with channels, layers, masks and baking tools, helping manage complex material painting workflows without flattening the source layer setup. The official Blender Extensions listing shows version 2.4.9, Blender 4.2 LTS and newer, and a GPL-3.0-or-later license. The current listing declares filesystem access for loading and saving images. GeneArt links to the original project's official extension page, documentation and source code; no modified package is distributed here.",
+    "previewNote": "GeneArt-created cover artwork for identification only; this is not an official screenshot or a modified copy of Ucupaint. Open the official listing or documentation for real interface examples and the current package.",
+    "previewHeading": "GENEART COVER ART",
+    "previewModeLabel": "PRODUCT IDENTIFIER · NOT A UI SCREENSHOT",
+    "previewVideoUrl": "",
+    "appVersion": "2.4.9",
+    "version": "2.4.9",
+    "updatedDate": "Version 2.4.9 · Official Blender Extensions release",
+    "format": "Official Blender Extension ZIP",
+    "fileSize": "1.9 MB",
+    "compatibility": "Blender 4.2 LTS and newer",
+    "platforms": [
+      {
+        "name": "Blender 4.2 LTS+",
+        "icon": "B"
+      }
+    ],
+    "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
+    "licenseUrl": "https://github.com/ucupumar/ucupaint/blob/master/LICENSE",
+    "creatorName": "ucupumar",
+    "developer": "ucupumar",
+    "creatorUrl": "https://github.com/ucupumar",
+    "sourceUrl": "https://github.com/ucupumar/ucupaint",
+    "documentationUrl": "https://ucupumar.github.io/ucupaint-wiki/",
+    "officialExtensionUrl": "https://extensions.blender.org/add-ons/ucupaint/",
+    "systemRequirements": [
+      "Blender 4.2 LTS or newer.",
+      "Filesystem permission is used to load and save image files.",
+      "Use a Blender build compatible with the extension's published Blender 4.2+ support."
+    ],
+    "features": [
+      "Layer-based texture painting for Eevee and Cycles materials.",
+      "Organize material channels into editable layers and groups.",
+      "Use masks and painting tools to control layer contributions.",
+      "Bake material channels and texture results.",
+      "Manage complex material painting workflows while keeping layer structure editable."
+    ],
+    "installationSteps": [
+      "Open Blender 4.2 LTS or newer.",
+      "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
+      "Search for Ucupaint and choose Install; or open the official listing and select Get Add-on.",
+      "Enable the extension and use its layer-based painting tools in the Shader Editor and related panels."
+    ],
+    "tags": [
+      "Blender",
+      "Texture Painting",
+      "Eevee",
+      "Cycles",
+      "PBR Materials",
+      "Layered Materials",
+      "Open Source",
+      "GPL-3.0-or-later"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+    "downloads": [
+      {
+        "label": "Official Blender Extensions page · Get Add-on",
+        "platform": "Blender 4.2+ · 1.9 MB · click Get Add-on to download",
+        "url": "https://extensions.blender.org/add-ons/ucupaint/"
+      }
+    ]
   },
   {
     id: 'indie-game-pack', name: 'Indie Game Starter Pack', category: 'Apps & Games', type: 'tool', price: 'Free',
@@ -10853,9 +11173,9 @@ function showToolAsset(asset) {
         escapeHTML(item.platform || item.format || 'Tool package') +
         '</small></span><b>↓</b></a>'
       ).join('') + '</div>'
-    : '<div class="ga-tool-download-empty"><span class="ga-tool-download-icon">↓</span><span><strong>Sample package not attached</strong><small>The real tool file and verified download link will be added when this listing is published.</small></span></div>';
+    : '<div class="ga-tool-download-empty"><span class="ga-tool-download-icon">↓</span><span><strong>Official download not linked</strong><small>The publisher has not supplied a verified package link for this listing.</small></span></div>';
   const primaryDownload = downloads.length
-    ? '<a class="ga-tool-download-button" href="' + escapeHTML(downloads[0].safeUrl) + '" rel="noopener" download>↓ &nbsp; DOWNLOAD TOOL</a>'
+    ? '<a class="ga-tool-download-button" href="' + escapeHTML(downloads[0].safeUrl) + '" target="_blank" rel="noopener noreferrer">↓ &nbsp; ' + escapeHTML(asset.downloadButtonLabel || 'DOWNLOAD TOOL') + '</a>'
     : '<button class="ga-tool-download-button is-disabled" type="button" disabled>↓ &nbsp; DOWNLOAD NOT ADDED</button>';
   const videoMarkup = videoUrl
     ? '<video class="ga-tool-video" controls autoplay muted loop playsinline poster="' + escapeHTML(firstImage) + '"><source src="' + escapeHTML(videoUrl) + '">Your browser does not support embedded video.</video><span class="ga-tool-preview-mode">HOW IT WORKS · VIDEO</span>'
@@ -10863,7 +11183,7 @@ function showToolAsset(asset) {
       (previews.length > 1
         ? '<button type="button" class="ga-tool-slide-arrow is-prev" data-tool-slide-step="-1" aria-label="Previous preview image">‹</button><button type="button" class="ga-tool-slide-arrow is-next" data-tool-slide-step="1" aria-label="Next preview image">›</button>'
         : '') +
-      '<span class="ga-tool-preview-mode">HOW IT WORKS · IMAGE WALKTHROUGH</span>' +
+      '<span class="ga-tool-preview-mode">' + escapeHTML(asset.previewModeLabel || 'HOW IT WORKS · IMAGE WALKTHROUGH') + '</span>' +
       '<span class="ga-tool-slide-counter" data-tool-slide-counter>01 / ' + String(previews.length).padStart(2, '0') + '</span></div>';
   const thumbMarkup = !videoUrl && previews.length > 1
     ? '<div class="ga-tool-preview-thumbs" role="group" aria-label="Tool preview images">' +
@@ -10907,6 +11227,7 @@ function showToolAsset(asset) {
     .map(item => '<span class="ga-tool-tag">' + escapeHTML(item) + '</span>').join('');
   const resourceLinks = [
     { url: asset.documentationUrl, label: 'OPEN DOCUMENTATION' },
+    { url: asset.officialExtensionUrl, label: 'OFFICIAL EXTENSION PAGE' },
     { url: asset.sourceUrl, label: 'SOURCE CODE' },
     { url: asset.creatorUrl, label: 'DEVELOPER PAGE' },
     { url: asset.licenseUrl, label: 'LICENSE DETAILS' }
@@ -10931,7 +11252,7 @@ function showToolAsset(asset) {
         '<div class="ga-tools-main-grid">' +
           '<section class="ga-tools-preview-column">' +
             '<div class="ga-tools-preview-card">' +
-              '<div class="ga-tools-section-heading"><span><i></i> ' + (videoUrl ? 'VIDEO DEMONSTRATION' : 'VISUAL WALKTHROUGH') + '</span><small>' + (videoUrl ? 'PLAYING PREVIEW' : String(previews.length).padStart(2, '0') + ' IMAGES') + '</small></div>' +
+              '<div class="ga-tools-section-heading"><span><i></i> ' + (videoUrl ? 'VIDEO DEMONSTRATION' : (asset.previewHeading || 'VISUAL WALKTHROUGH')) + '</span><small>' + (videoUrl ? 'PLAYING PREVIEW' : String(previews.length).padStart(2, '0') + ' IMAGES') + '</small></div>' +
               '<div class="ga-tools-preview-frame">' + (videoUrl ? videoMarkup : (firstImage ? videoMarkup : '<div class="ga-tool-no-preview">TOOL PREVIEW WILL APPEAR HERE</div>')) + '</div>' +
               thumbMarkup +
             '</div>' +
