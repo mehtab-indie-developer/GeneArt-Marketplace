@@ -3321,6 +3321,77 @@ const ASSETS = [
     featured: false, date: '2026-12-14', downloads: []
   },
   {
+    id: 'cad-sketcher-blender',
+    name: 'CAD Sketcher',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Blender Extension',
+    price: 'Free',
+    image: 'assets/tools/cad-sketcher/core-dark.svg',
+    subcategories: ['Blender Add-ons', 'CAD & Modeling', 'Parametric Modeling'],
+    shortDescription: 'Free, open-source parametric CAD-style sketching and precision modelling tools for Blender.',
+    description: 'CAD Sketcher is a constraint-based, parametric 2D sketching extension for Blender. Draw points, lines, arcs and circles, then add geometric and dimensional constraints such as coincident, horizontal, vertical, parallel, perpendicular, equal, tangent, midpoint, distance, angle and diameter. It uses native Blender Curves for sketch geometry and supports workplanes attached to empties or mesh faces, projection of external geometry, snapping, parametric Extrude and Revolve, linear arrays and Boolean operations.\n\nImportant stability note: the upstream developer describes this extension as experimental and still in active development, and advises users not to use it on production files without a backup. Test it on copies of your projects before relying on it for important work.\n\nDeveloper: hlorus and contributors. GeneArt links to the unmodified official release packages hosted by the original project. License: GNU GPL v3.0 or later.',
+    toolPreviewImages: [
+      'assets/tools/cad-sketcher/workspace-tools.png',
+      'assets/tools/cad-sketcher/dimensioned-rectangle.png',
+      'assets/tools/cad-sketcher/sidebar.png'
+    ],
+    previewNote: 'Official screenshots from the CAD Sketcher documentation, showing the Blender sketching workspace, dimensional constraints and tool panel.',
+    previewVideoUrl: '',
+    appVersion: '0.32.1',
+    version: '0.32.1',
+    updatedDate: 'September 28, 2026 · Official upstream release',
+    format: 'Platform-specific Blender Extension ZIP',
+    fileSize: 'Windows 1.22 MiB · macOS Intel 1.21 MiB · macOS Apple Silicon 1.15 MiB · Linux 13.32 MiB',
+    compatibility: 'Blender 5.0 or newer · Windows x64 · macOS Intel / Apple Silicon · Linux x64',
+    platforms: [
+      { name: 'Blender 5.0+', icon: 'B' },
+      { name: 'Windows x64', icon: '⊞' },
+      { name: 'macOS Intel / Apple Silicon', icon: '⌘' },
+      { name: 'Linux x64', icon: 'L' }
+    ],
+    license: 'GNU General Public License v3.0 or later (GPL-3.0-or-later)',
+    licenseUrl: 'https://github.com/hlorus/CAD_Sketcher/blob/v0.32.1/LICENSE',
+    creatorName: 'hlorus',
+    developer: 'hlorus',
+    creatorUrl: 'https://github.com/hlorus',
+    sourceUrl: 'https://github.com/hlorus/CAD_Sketcher/tree/v0.32.1',
+    documentationUrl: 'https://hlorus.github.io/CAD_Sketcher/',
+    officialExtensionUrl: 'https://extensions.blender.org/add-ons/cad-sketcher/',
+    systemRequirements: [
+      'Blender 5.0 or newer; Blender 4.x is not supported by this release.',
+      'Windows x64, macOS Intel, macOS Apple Silicon or Linux x64.',
+      'The official extension packages bundle the SolveSpace solver wheels; a separate solver installation is normally not required.',
+      'Use an official Blender build with a supported bundled Python version. The upstream documentation notes that Python 3.14 is not supported by the bundled solver wheels.'
+    ],
+    features: [
+      'Constraint-based sketching with live geometric and dimensional constraints.',
+      'Draw points, lines, arcs and circles with snapping and automatic constraints.',
+      'Coincident, horizontal, vertical, parallel, perpendicular, equal, tangent, midpoint, ratio, distance, angle and diameter constraints.',
+      'Native Blender Curves as editable sketch geometry.',
+      'Workplanes attached to empties or mesh faces.',
+      'Parametric Extrude and Revolve operations.',
+      'Project external geometry into sketches and keep references linked to their source.',
+      'Linear Array and Boolean modelling tools.'
+    ],
+    installationSteps: [
+      'Choose the ZIP that matches your operating system from the download links. Keep the ZIP compressed; do not extract it.',
+      'Open Blender 5.0 or newer and go to Edit → Preferences → Get Extensions.',
+      'Open the Extensions settings menu in the top-right corner and choose Install from Disk.',
+      'Select the downloaded CAD_Sketcher ZIP package and confirm Install from Disk.',
+      'For the in-app alternative, search for CAD Sketcher under Get Extensions and press Install.'
+    ],
+    tags: ['Blender', 'Blender Extension', 'Blender Add-on', 'CAD', 'Parametric Modeling', 'Constraints', '3D Modeling', 'Open Source', 'GPL-3.0-or-later'],
+    featured: true,
+    date: '2026-12-14',
+    downloads: [
+      { label: 'Windows x64 · ZIP', platform: '1.22 MiB · Blender 5.0+', url: 'https://github.com/hlorus/CAD_Sketcher/releases/download/v0.32.1/CAD_Sketcher-0.32.1-windows_x64.zip' },
+      { label: 'macOS Intel · ZIP', platform: '1.21 MiB · Blender 5.0+', url: 'https://github.com/hlorus/CAD_Sketcher/releases/download/v0.32.1/CAD_Sketcher-0.32.1-macos_x64.zip' },
+      { label: 'macOS Apple Silicon · ZIP', platform: '1.15 MiB · Blender 5.0+', url: 'https://github.com/hlorus/CAD_Sketcher/releases/download/v0.32.1/CAD_Sketcher-0.32.1-macos_arm64.zip' },
+      { label: 'Linux x64 · ZIP', platform: '13.32 MiB · Blender 5.0+', url: 'https://github.com/hlorus/CAD_Sketcher/releases/download/v0.32.1/CAD_Sketcher-0.32.1-linux_x64.zip' }
+    ]
+  },
+  {
     id: 'toolkit-utility',
     name: 'VertexFlow — Blender Workflow Add-on',
     category: 'Tools',
@@ -10736,6 +10807,7 @@ function showToolAsset(asset) {
     : '';
   const infoRows = [
     ['Tool type', type],
+    ['Developer', asset.developer || asset.creatorName || asset.creator],
     ['Version', asset.appVersion || asset.version],
     ['Updated', asset.updatedDate],
     ['Package format', asset.format],
@@ -10764,10 +10836,20 @@ function showToolAsset(asset) {
     : '';
   const tags = (Array.isArray(asset.tags) ? asset.tags : []).filter(Boolean)
     .map(item => '<span class="ga-tool-tag">' + escapeHTML(item) + '</span>').join('');
-  const docsUrl = safeDownloadURL(asset.documentationUrl);
-  const docsMarkup = docsUrl
-    ? '<a class="ga-tool-secondary-link" href="' + escapeHTML(docsUrl) + '" target="_blank" rel="noopener noreferrer">OPEN DOCUMENTATION ↗</a>'
+  const resourceLinks = [
+    { url: asset.documentationUrl, label: 'OPEN DOCUMENTATION' },
+    { url: asset.sourceUrl, label: 'SOURCE CODE' },
+    { url: asset.creatorUrl, label: 'DEVELOPER PAGE' },
+    { url: asset.licenseUrl, label: 'LICENSE DETAILS' }
+  ].map(item => ({ url: safeDownloadURL(item.url), label: item.label })).filter(item => item.url);
+  const resourceLinksMarkup = resourceLinks.length
+    ? '<div class="ga-tools-docs-link">' + resourceLinks.map(item =>
+        '<a class="ga-tool-secondary-link" href="' + escapeHTML(item.url) + '" target="_blank" rel="noopener noreferrer">' + item.label + ' ↗</a>'
+      ).join('<span aria-hidden="true"> · </span>') + '</div>'
     : '';
+  const previewNote = clean(asset.previewNote) || (videoUrl
+    ? 'Watch the tool workflow in the video preview.'
+    : 'No video preview is attached. Browse the screenshots to review the tool workflow.');
 
   openModal(
     '<div class="ga-tools-detail-page">' +
@@ -10784,14 +10866,14 @@ function showToolAsset(asset) {
               '<div class="ga-tools-preview-frame">' + (videoUrl ? videoMarkup : (firstImage ? videoMarkup : '<div class="ga-tool-no-preview">TOOL PREVIEW WILL APPEAR HERE</div>')) + '</div>' +
               thumbMarkup +
             '</div>' +
-            '<div class="ga-tools-preview-note"><span>✦</span><p>' + (videoUrl ? 'Watch the tool workflow in the video preview.' : 'No video has been added to this sample, so the image walkthrough is shown instead. A direct MP4 or WebM preview can replace this slideshow later.') + '</p></div>' +
+            '<div class="ga-tools-preview-note"><span>✦</span><p>' + escapeHTML(previewNote) + '</p></div>' +
           '</section>' +
           '<aside class="ga-tools-product-panel">' +
             '<div class="ga-tools-product-head">' +
               '<div class="ga-tools-product-icon"><img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' icon" decoding="async"></div>' +
               '<div class="ga-tools-product-title"><span>GENEART TOOL LISTING</span><h1 id="modalTitle">' + escapeHTML(asset.name) + '</h1><p>' + escapeHTML(type) + '</p></div>' +
             '</div>' +
-            '<div class="ga-tools-demo-label">SAMPLE DETAIL PAGE · FICTIONAL TOOL</div>' +
+            '<div class="ga-tools-demo-label">' + (asset.sourceUrl ? 'OFFICIAL THIRD-PARTY TOOL' : 'SAMPLE DETAIL PAGE · FICTIONAL TOOL') + '</div>' +
             '<p class="ga-tools-short-description">' + escapeHTML(asset.shortDescription || asset.description || 'Tool information will be added by the creator.') + '</p>' +
             '<div class="ga-tools-meta-grid">' +
               '<div><small>VERSION</small><strong>' + escapeHTML(clean(asset.appVersion || asset.version) || '—') + '</strong></div>' +
@@ -10802,7 +10884,7 @@ function showToolAsset(asset) {
             '</div>' +
             '<div class="ga-tools-info-list">' + infoMarkup + '</div>' +
             (platformMarkupList ? '<section class="ga-tools-side-section"><h2>SUPPORTED PLATFORMS</h2>' + platformMarkupList + '</section>' : '') +
-            (docsMarkup ? '<div class="ga-tools-docs-link">' + docsMarkup + '</div>' : '') +
+            resourceLinksMarkup +
             (tags ? '<div class="ga-tools-tags">' + tags + '</div>' : '') +
           '</aside>' +
         '</div>' +
