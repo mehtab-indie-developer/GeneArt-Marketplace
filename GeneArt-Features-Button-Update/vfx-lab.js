@@ -54,7 +54,7 @@ function showGeneArtVFXAsset(asset) {
       '<header class="ga-vfx-topbar">' +
         '<div class="ga-vfx-brand"><span class="ga-vfx-brand-mark">FX</span><div><strong>GENEART / VFX LAB</strong><small>INTERACTIVE EFFECT LIBRARY</small></div></div>' +
         '<div class="ga-vfx-top-status"><i></i> ' + (isSourcePack ? 'ORIGINAL ASSET PACK' : 'REALTIME VIEWPORT') + ' <span>·</span> ' + (isSourcePack ? 'SOURCE PNG FILES' : 'BROWSER SIMULATION') + '</div>' +
-        '<button type="button" class="ga-vfx-close" data-modal-close data-ga-object-close aria-label="Return to GeneArt home">← BACK TO HOME</button>' +
+        '<button type="button" class="ga-vfx-close" data-modal-close aria-label="Return to GeneArt home">← BACK TO HOME</button>' +
       '</header>' +
       '<main class="ga-vfx-main">' +
         '<div class="ga-vfx-hero-grid">' +
@@ -136,6 +136,19 @@ function showGeneArtVFXAsset(asset) {
   if (backdrop) backdrop.classList.add('ga-fullscreen-detail-open');
   const root = $('#modalContent .ga-vfx-detail-page');
   if (!root) return;
+
+  // Give the fullscreen VFX viewer its own direct exit handler so Home works
+  // even when an outer delegated click listener is interrupted.
+  const backHomeButton = root.querySelector('.ga-vfx-close');
+  if (backHomeButton && !backHomeButton.dataset.homeClickBound) {
+    backHomeButton.dataset.homeClickBound = 'true';
+    backHomeButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      closeModal();
+    });
+  }
+
   bindAssetOpeners(root);
   if (!isSourcePack) initGeneArtVFXViewport(asset);
 }
