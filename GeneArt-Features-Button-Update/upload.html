@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09131f">
+  <meta name="description" content="Submit creative assets to GeneArt for review.">
+  <title>Upload to GeneArt — Creator Submissions</title>
+  <link rel="icon" type="image/png" href="assets/pwa/geneart-favicon-32-20261214.png">
+  <link rel="stylesheet" href="styles.css?geneart-vfx-source-packs-20261214-01">
+  <link rel="stylesheet" href="upload.css?geneart-upload-20261214-01">
+  <script src="upload.js?geneart-upload-20261214-01" defer></script>
+</head>
+<body>
+  <main class="ga-app-submit-page ga-upload-page" id="uploadPageRoot">
+    <header class="ga-app-submit-topbar ga-upload-topbar">
+      <a class="ga-upload-home-brand" href="./#top" aria-label="Return to GeneArt home">
+        <img src="assets/branding/geneart-logo.webp" alt="">
+        <span>GENEART<small>CREATOR UPLOAD / ZGENE NETWORK STUDIO</small></span>
+      </a>
+      <span>OPEN CREATOR SUBMISSIONS / FREE</span>
+    </header>
+    <a class="ga-upload-close" href="./#top" aria-label="Close upload page and return home" title="Return to home">
+      <span aria-hidden="true">×</span><span class="ga-upload-close-label">HOME</span>
+    </a>
+
+    <section class="ga-app-submit-hero">
+      <div class="ga-app-submit-hero-copy">
+        <div class="ga-app-submit-eyebrow">GENEART / CREATOR PORTAL <b>OPEN</b></div>
+        <h1>Share your work.<br><em>Bring it to GeneArt.</em></h1>
+        <p>Submit resources from every GeneArt category — 3D models, textures, audio, VRM characters, apps, tools, art, VFX, animation and UI assets. Every submission is reviewed before it can appear in the public library.</p>
+        <div class="ga-app-submit-hero-facts">
+          <span><b>01</b> CHOOSE A CATEGORY</span><span><b>02</b> ADD YOUR FILES</span><span><b>03</b> SEND FOR REVIEW</span>
+        </div>
+      </div>
+      <aside class="ga-app-submit-hero-note">
+        <span class="ga-app-submit-note-icon">↑</span>
+        <strong>One upload space for every category</strong>
+        <p>No GeneArt account or payment is required for this beta submission flow. Your asset is not published automatically; the GeneArt team reviews it first.</p>
+        <span class="ga-upload-secure-tag"><i></i> SECURE FILE REQUEST AVAILABLE</span>
+      </aside>
+    </section>
+
+    <div class="ga-app-submit-upload-state is-ready" role="status">
+      <span class="ga-app-submit-upload-state-icon">✓</span>
+      <div>
+        <strong>Secure file-request destination is connected</strong>
+        <p>After you prepare the submission details, the secure file-request page opens in a new tab. Add the same original files there together with the details file. Files selected in this browser are previewed here but are not silently transferred to another website.</p>
+      </div>
+    </div>
+
+    <form class="ga-app-submit-form" id="gaCreatorUploadForm">
+      <section class="ga-app-submit-section">
+        <div class="ga-app-submit-section-heading"><span>01 / CREATOR CONTACT</span><small>PRIVATE REVIEW INFORMATION</small></div>
+        <div class="ga-app-submit-grid">
+          <label class="ga-app-submit-field"><span>Your name <b>*</b></span><input name="submitterName" type="text" maxlength="100" autocomplete="name" placeholder="Name of the person submitting" required></label>
+          <label class="ga-app-submit-field"><span>Contact email <b>*</b></span><input name="contactEmail" type="email" maxlength="160" autocomplete="email" placeholder="you@example.com" required><small>Used only if GeneArt needs to contact you about this submission.</small></label>
+          <label class="ga-app-submit-field"><span>Creator / studio name</span><input name="creatorName" type="text" maxlength="100" placeholder="Public creator name (optional)"></label>
+          <label class="ga-app-submit-field"><span>Creator profile or website</span><input name="creatorLink" type="url" maxlength="400" placeholder="https://... (optional)"></label>
+        </div>
+      </section>
+
+      <section class="ga-app-submit-section">
+        <div class="ga-app-submit-section-heading"><span>02 / ASSET LISTING DETAILS</span><small>APPLIES TO EVERY GENEART CATEGORY</small></div>
+        <div class="ga-app-submit-grid">
+          <label class="ga-app-submit-field"><span>Asset title <b>*</b></span><input name="assetName" type="text" maxlength="120" placeholder="Name of your asset or resource" required></label>
+          <label class="ga-app-submit-field"><span>Category <b>*</b></span><select name="category" id="gaUploadCategory" required><option value="">Choose a GeneArt category</option></select></label>
+          <label class="ga-app-submit-field ga-app-submit-field-full"><span>Short description <b>*</b></span><input name="shortDescription" type="text" maxlength="180" placeholder="Describe your resource in one clear sentence" required></label>
+          <label class="ga-app-submit-field ga-app-submit-field-full"><span>Full description <b>*</b></span><textarea name="fullDescription" rows="4" maxlength="4000" placeholder="Explain what it contains, how it is used and what makes it useful." required></textarea></label>
+          <label class="ga-app-submit-field"><span>License / usage terms <b>*</b></span><select name="license" required><option value="">Choose the correct license</option><option>CC0 / Public Domain</option><option>CC BY</option><option>CC BY-SA</option><option>Freeware</option><option>Open Source</option><option>Creator-owned / All Rights Reserved</option><option>Other — explain in notes</option></select></label>
+          <label class="ga-app-submit-field"><span>Format / file type</span><input name="format" type="text" maxlength="160" placeholder="e.g. FBX, GLB, PNG, WAV, ZIP"></label>
+          <label class="ga-app-submit-field"><span>Supported software / platform</span><input name="compatibility" type="text" maxlength="240" placeholder="e.g. Blender, Unreal Engine, Unity"></label>
+          <label class="ga-app-submit-field"><span>Tags / keywords</span><input name="tags" type="text" maxlength="300" placeholder="Separate keywords with commas"></label>
+          <label class="ga-app-submit-field ga-app-submit-field-full"><span>License notes / source URL</span><textarea name="licenseNotes" rows="2" maxlength="1500" placeholder="Add the license link, source credit or any restrictions users must follow."></textarea></label>
+        </div>
+      </section>
+
+      <section class="ga-app-submit-section">
+        <div class="ga-app-submit-section-heading"><span>03 / ORIGINAL FILES</span><small>SELECT MULTIPLE FILES — ANY FORMAT</small></div>
+        <label class="ga-upload-dropzone" id="gaUploadDropzone" for="gaUploadFiles" tabindex="-1">
+          <span class="ga-upload-drop-icon" aria-hidden="true">↑</span>
+          <strong>Drop your files here or click to browse</strong>
+          <small>Images, videos, audio, 3D models, project files, archives, documents and other creative resources.</small>
+          <input id="gaUploadFiles" name="files" type="file" multiple>
+        </label>
+        <div class="ga-upload-file-meta"><span id="gaUploadFileCount">No files selected</span><span>Multiple files supported</span></div>
+        <div class="ga-upload-file-list" id="gaUploadFileList" aria-live="polite"><div class="ga-upload-empty-files">Your selected files will appear here.</div></div>
+        <div class="ga-upload-transfer-note">
+          <strong>How the secure upload step works</strong>
+          When you continue, the secure file-request page opens in a new tab. Add the same original files there, plus the downloaded GeneArt details file. This page does not claim a submission has been received until the secure upload is completed.
+          <a id="gaUploadDestination" href="https://mega.nz/filerequest/wAN1u_n4q8k" target="_blank" rel="noopener noreferrer">Open secure file request ↗</a>
+        </div>
+      </section>
+
+      <section class="ga-app-submit-section">
+        <div class="ga-app-submit-section-heading"><span>04 / CREATOR DECLARATION</span><small>REQUIRED BEFORE SUBMISSION</small></div>
+        <label class="ga-app-submit-consent"><input type="checkbox" name="rightsConfirmed" value="Yes" required><span>I own these files or have permission to submit them and let GeneArt display or distribute them under the license stated above.</span></label>
+        <label class="ga-app-submit-consent"><input type="checkbox" name="safetyConfirmed" value="Yes" required><span>The information is accurate, and the files do not contain malware, hidden tracking or harmful functionality.</span></label>
+        <label class="ga-app-submit-consent"><input type="checkbox" name="reviewConfirmed" value="Yes" required><span>I understand that submitting is free but does not guarantee approval or immediate publication. GeneArt reviews submissions before listing them.</span></label>
+      </section>
+
+      <div class="ga-app-submit-form-footer">
+        <div class="ga-app-submit-status" id="gaUploadStatus" role="status" aria-live="polite">
+          <strong>Ready when you are</strong><span>Complete the details, select your original files, and prepare the submission package.</span>
+        </div>
+        <button class="ga-app-submit-button" type="submit"><span>PREPARE DETAILS &amp; OPEN SECURE UPLOAD</span><b>↗</b></button>
+        <p>Your listing is not public until the GeneArt team has reviewed and approved it.</p>
+      </div>
+    </form>
+
+    <footer class="ga-app-submit-footer ga-upload-footer">
+      <span>GENEART / CREATOR UPLOAD</span><span>SUBMIT → REVIEW → APPROVE → PUBLISH</span>
+    </footer>
+  </main>
+</body>
+</html>
