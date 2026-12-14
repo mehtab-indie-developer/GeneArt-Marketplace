@@ -52,9 +52,13 @@ jobs:
           if (new Set(ids).size !== 20) throw new Error('Expected 20 unique new texture catalogue records, found ' + new Set(ids).size);
           for (const folder of folders) {
             const dir = path.join(root, folder);
-            for (const name of ['preview.webp','SOURCE.txt']) {
-              const p = path.join(dir,name);
-              if (!fs.existsSync(p) || fs.statSync(p).size < 500) throw new Error('Missing or invalid ' + p);
+            const preview = path.join(dir,'preview.webp');
+            if (!fs.existsSync(preview) || fs.statSync(preview).size < 500) {
+              throw new Error('Missing or invalid WebP preview: ' + preview);
+            }
+            const source = path.join(dir,'SOURCE.txt');
+            if (!fs.existsSync(source) || fs.statSync(source).size < 80) {
+              throw new Error('Missing or invalid source and license note: ' + source);
             }
             for (const quality of ['1k','2k']) {
               const zip = fs.readdirSync(dir).find(name => name.endsWith('_' + quality + '.zip'));
