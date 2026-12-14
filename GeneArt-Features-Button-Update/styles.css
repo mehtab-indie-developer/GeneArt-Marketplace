@@ -9936,3 +9936,54 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
 .mat-download-map-link{min-height:36px;padding:8px 9px;font-size:9px;letter-spacing:.035em;text-align:center;text-decoration:none;white-space:normal}
 @media(max-width:850px){.mat-download-column{max-width:100%;width:100%}}
 @media(max-width:560px){.mat-download-primary-row{flex-direction:column;align-items:stretch}.mat-download-primary-row select,.mat-download-primary-row button{width:100%}.mat-download-2k-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* GeneArt advertising placements preview — isolated homepage section */
+.ga-advertising-section{padding:76px 0 82px;position:relative;isolation:isolate}
+.ga-advertising-layout{display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(34px,5vw,76px);position:relative;z-index:1}
+.ga-advertising-copy{max-width:470px}
+.ga-advertising-copy .eyebrow{display:flex;align-items:center}
+.ga-advertising-copy h2{font-size:clamp(42px,5vw,61px);line-height:.98;letter-spacing:-.065em;margin:19px 0 17px;color:#fff}
+.ga-advertising-copy h2 em{font-family:Georgia,serif;font-weight:400;color:#a9e7e5;letter-spacing:-.05em}
+.ga-advertising-copy>p{font-size:13px;line-height:1.8;color:#c0c5d9;max-width:390px;margin:0 0 24px}
+.ga-advertising-formats{display:grid;gap:10px;max-width:405px}
+.ga-ad-format-card{min-height:67px;display:flex;align-items:center;gap:14px;padding:12px 15px;border:1px solid rgba(255,255,255,.13);border-radius:13px;background:linear-gradient(110deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:0 10px 26px rgba(0,0,0,.12);transition:transform .2s,border-color .2s,background .2s}
+.ga-ad-format-card:hover{transform:translateX(4px);border-color:rgba(154,230,227,.4);background:rgba(255,255,255,.09)}
+.ga-ad-format-index{width:31px;height:31px;display:grid;place-items:center;flex:0 0 31px;border-radius:9px;background:rgba(137,221,217,.13);color:#a9e7e5;font-size:10px;font-weight:850;letter-spacing:.06em}
+.ga-ad-format-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ga-ad-format-copy strong{font-size:13px;font-weight:800;color:#f5f7ff}
+.ga-ad-format-copy small{font-size:10px;color:#aeb6cf;letter-spacing:.025em}
+.ga-ad-format-mark{margin-left:auto;color:#a9e7e5;font-size:16px}
+.ga-ad-screen{min-width:0;overflow:hidden;border:1px solid rgba(190,200,255,.24);border-radius:20px;background:linear-gradient(145deg,#12172d,#090e1c 80%);box-shadow:0 28px 76px rgba(0,0,0,.34),0 0 0 7px rgba(255,255,255,.025),0 0 48px rgba(105,177,218,.09)}
+.ga-ad-screen-topbar{min-height:49px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 19px;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035)}
+.ga-ad-screen-brand{display:flex;align-items:center;gap:9px;color:#eef4ff}
+.ga-ad-screen-brand strong{font-size:9px;letter-spacing:.17em}
+.ga-ad-screen-brand small{padding-left:9px;border-left:1px solid rgba(255,255,255,.18);font-size:8px;letter-spacing:.14em;color:#98a4c2}
+.ga-ad-screen-dot{width:7px;height:7px;border-radius:50%;background:#6fe0bd;box-shadow:0 0 12px rgba(111,224,189,.75)}
+.ga-ad-screen-status{font-size:8px;font-weight:800;letter-spacing:.15em;color:#92a3c9}
+.ga-ad-screen-content{display:grid;gap:13px;padding:19px}
+.ga-ad-native-preview{display:grid;grid-template-columns:.88fr 1.12fr;min-height:163px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:linear-gradient(120deg,#f5f8fc,#e8edf6);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.ga-ad-native-art{position:relative;min-height:163px;overflow:hidden;background:#20294d}
+.ga-ad-native-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 65%,rgba(10,15,30,.24))}
+.ga-ad-native-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;display:block}
+.ga-ad-native-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:17px 20px;color:#161d32}
+.ga-ad-placement-label{display:inline-flex;align-items:center;gap:5px;font-size:8px;font-weight:900;letter-spacing:.16em;color:#2d8c83}
+.ga-ad-native-copy>strong{font-size:clamp(14px,1.5vw,20px);line-height:1.14;letter-spacing:-.035em;margin:9px 0 6px;color:#161d32}
+.ga-ad-native-copy>small{font-size:9px;line-height:1.55;color:#667089;max-width:275px}
+.ga-ad-native-foot{margin-top:13px;font-size:7px;font-weight:850;letter-spacing:.12em;color:#7b859b}
+.ga-ad-native-foot i{font-style:normal;padding:0 5px;color:#35a18d}
+.ga-ad-banner-preview{position:relative;min-height:83px;display:flex;align-items:center;gap:15px;overflow:hidden;padding:13px 17px;border:1px solid rgba(149,187,255,.25);border-radius:12px;background:radial-gradient(ellipse at 85% 5%,rgba(115,145,255,.38),transparent 40%),linear-gradient(105deg,#23295a,#14254b 58%,#172f54)}
+.ga-ad-banner-art{width:64px;height:48px;position:relative;flex:0 0 64px}
+.ga-ad-banner-art i{position:absolute;display:block;width:28px;height:28px;border:1px solid rgba(208,239,255,.72);background:linear-gradient(135deg,rgba(129,229,220,.78),rgba(125,126,246,.45));transform:rotate(45deg);border-radius:4px;box-shadow:0 0 19px rgba(133,208,255,.22)}
+.ga-ad-banner-art i:nth-child(1){left:1px;top:10px;width:23px;height:23px}
+.ga-ad-banner-art i:nth-child(2){left:23px;top:0;width:35px;height:35px;background:linear-gradient(135deg,rgba(141,236,225,.9),rgba(115,145,248,.68))}
+.ga-ad-banner-art i:nth-child(3){right:0;bottom:0;width:18px;height:18px}
+.ga-ad-banner-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ga-ad-banner-copy .ga-ad-placement-label{color:#a4e7e1}
+.ga-ad-banner-copy strong{font-size:clamp(11px,1.2vw,15px);line-height:1.25;color:#fff;letter-spacing:-.02em}
+.ga-ad-banner-size{margin-left:auto;align-self:flex-start;padding:5px 7px;border:1px solid rgba(255,255,255,.18);border-radius:5px;font-size:7px;font-weight:900;letter-spacing:.12em;color:#d4e1ff}
+.ga-ad-screen-footer{min-height:35px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 19px;border-top:1px solid rgba(255,255,255,.08);font-size:7px;font-weight:800;letter-spacing:.14em;color:#7787ab}
+.ga-ad-screen-footer i{font-style:normal;color:#9ce4df;padding-left:5px}
+@media(max-width:900px){.ga-advertising-layout{grid-template-columns:minmax(240px,.82fr) minmax(0,1.18fr);gap:28px}.ga-advertising-section{padding:60px 0}.ga-ad-screen-content{padding:14px}.ga-ad-native-copy{padding:13px}.ga-ad-native-preview,.ga-ad-native-art{min-height:145px}}
+@media(max-width:700px){.ga-advertising-layout{grid-template-columns:1fr;gap:28px}.ga-advertising-copy{max-width:620px}.ga-advertising-formats{grid-template-columns:1fr 1fr;max-width:none}.ga-ad-format-card{gap:9px;padding:11px}.ga-ad-screen{width:100%}.ga-ad-native-preview{grid-template-columns:.82fr 1.18fr}}
+@media(max-width:480px){.ga-advertising-section{padding:53px 0}.ga-advertising-copy h2{font-size:43px}.ga-advertising-copy>p{font-size:12px}.ga-advertising-formats{grid-template-columns:1fr}.ga-ad-format-card{min-height:61px}.ga-ad-screen-topbar{padding:0 13px}.ga-ad-screen-content{padding:11px;gap:10px}.ga-ad-native-preview{grid-template-columns:1fr;min-height:0}.ga-ad-native-art{min-height:125px}.ga-ad-native-copy{padding:13px 15px}.ga-ad-native-copy>strong{font-size:16px}.ga-ad-native-copy>small{font-size:9px}.ga-ad-native-foot{margin-top:9px}.ga-ad-banner-preview{gap:9px;padding:11px;min-height:75px}.ga-ad-banner-art{width:46px;flex-basis:46px;transform:scale(.82);transform-origin:left center}.ga-ad-banner-copy strong{font-size:11px}.ga-ad-banner-size{font-size:6px;padding:4px}.ga-ad-screen-footer{padding:0 12px;font-size:6px}}
