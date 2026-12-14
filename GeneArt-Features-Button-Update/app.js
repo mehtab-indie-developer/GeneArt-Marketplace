@@ -168,19 +168,178 @@ function geneArtUiPreviewSvg(pack,slide){
 }
 function geneArtUiPreviewDataUrl(pack,slide){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(geneArtUiPreviewSvg(pack,slide));}
 function buildGeneArtUiComponents(pack){
- return pack.modules.map((module,index)=>{
-  const [bg,a,b,c]=pack.palette,w=1000,h=660;
-  const title=geneArtUiText(65,86,pack.name.toUpperCase(),13,'#9eb4cb',800)+geneArtUiText(790,86,'GENEART / UI',10,c,800)+geneArtUiText(65,148,module.toUpperCase(),18,'#eef6ff',900);
-  let visual='';
-  if(index===0)visual=Array.from({length:6},(_,i)=>{const x=65+i%3*295,y=192+Math.floor(i/3)*190;return '<rect x="'+x+'" y="'+y+'" width="265" height="155" rx="13" fill="#0a1423" stroke="'+[a,b,c][i%3]+'" stroke-width="2"/><circle cx="'+(x+132)+'" cy="'+(y+58)+'" r="33" fill="'+[a,b,c][i%3]+'" fill-opacity=".2" stroke="'+[a,b,c][i%3]+'"/>'+geneArtUiText(x+22,y+130,['PRIMARY','SECONDARY','UTILITY','SPECIAL','PROFILE','SYSTEM'][i],10,'#dbeaff',800);}).join('');
-  else if(index===1)visual=Array.from({length:12},(_,i)=>{const x=65+i%4*222,y=193+Math.floor(i/4)*130;return '<rect x="'+x+'" y="'+y+'" width="190" height="108" rx="12" fill="#0a1423" stroke="'+[a,b,c][i%3]+'"/><path d="M'+(x+95)+' '+(y+18)+'l30 35 -30 35 -30 -35z" fill="'+[a,b,c][i%3]+'" fill-opacity=".7"/>'+geneArtUiText(x+22,y+97,'SLOT '+String(i+1).padStart(2,'0'),9,'#dbeaff',700);}).join('');
-  else if(index===2)visual=['HEALTH','SHIELD','ENERGY','EXPERIENCE'].map((v,i)=>geneArtUiText(75,240+i*92,v,13,'#b7c9dc',800)+geneArtUiBar(230,218+i*92,660,24,[.9,.72,.83,.55][i],[a,b,c,a][i])).join('');
-  else if(index===3)visual=['PRIMARY ACTION','SECONDARY','TERTIARY','DISABLED'].map((v,i)=>'<rect x="70" y="'+(200+i*94)+'" width="860" height="64" rx="13" fill="'+(i===0?a:'#13243a')+'" fill-opacity="'+(i===0?'.28':'1')+'" stroke="'+[a,b,c,'#52647a'][i]+'" stroke-width="2"/>'+geneArtUiText(104,240+i*94,v,13,'#edf6ff',800)).join('');
-  else if(index===4)visual=geneArtUiThemeArt(pack,1,210);
-  else visual=['NEW OBJECTIVE','SYSTEM READY','ITEM ACQUIRED'].map((v,i)=>geneArtUiPanel(70,205+i*132,860,106,[a,b,c][i],13)+geneArtUiText(105,265+i*132,v,15,'#fff',900)+geneArtUiText(105,292+i*132,'Notification details and supporting information',11,'#9bb3c9',700)).join('');
-  const body='<rect x="25" y="25" width="950" height="610" rx="24" fill="none" stroke="'+a+'" stroke-opacity=".55" stroke-width="2"/>'+geneArtUiPanel(45,45,910,570,a,20)+title+visual;
-  return {name:String(index+1).padStart(2,'0')+'-'+module.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),width:w,height:h,svg:geneArtUiSvg(w,h,pack.palette,body,false)};
- });
+ const [bg,a,b,c]=pack.palette,items=[];
+ const radius=pack.theme==='fantasy'?18:pack.theme==='farm'||pack.theme==='pastel'?20:pack.theme==='tactical'?8:14;
+ const T=(x,y,label,size,color,weight)=>geneArtUiText(x,y,label,size,color,weight);
+ const P=(x,y,w,h,edge,fill,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||radius)+'" fill="'+(fill||'#0a1523')+'" stroke="'+(edge||a)+'" stroke-width="2"/><path d="M'+(x+16)+' '+(y+2)+'H'+(x+w-16)+'" stroke="#fff" stroke-opacity=".15" stroke-width="2"/>';
+ const B=(x,y,w,h,ratio,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(h/2)+'" fill="#050c16" stroke="#40556b"/><rect x="'+x+'" y="'+y+'" width="'+Math.max(h,Math.round(w*ratio))+'" height="'+h+'" rx="'+(h/2)+'" fill="'+(color||a)+'"/>';
+ const G=(cx,cy,r,kind,color)=>{const col=color||a,paths={
+  diamond:'<path d="M0 '+(-r)+'L'+r*.72+' 0 0 '+r+' '+(-r*.72)+' 0Z" fill="'+col+'" fill-opacity=".24" stroke="'+col+'" stroke-width="3"/><path d="M0 '+(-r)+'V'+r+'M'+(-r*.72)+' 0H'+r*.72+'" stroke="'+c+'" stroke-opacity=".6"/>',
+  shield:'<path d="M0 '+(-r)+'L'+(r*.78)+' '+(-r*.68)+'L'+(r*.66)+' '+(r*.34)+'Q0 '+r+' '+(-r*.66)+' '+(r*.34)+'L'+(-r*.78)+' '+(-r*.68)+'Z" fill="'+col+'" fill-opacity=".18" stroke="'+col+'" stroke-width="3"/><path d="m'+(-r*.35)+' 0 '+(r*.23)+' '+(r*.25)+' '+(r*.48)+' '+(-r*.52)+'" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  bolt:'<path d="M'+(r*.18)+' '+(-r)+'L'+(-r*.62)+' '+(r*.1)+'H'+(-r*.12)+'L'+(-r*.26)+' '+r+'L'+(r*.68)+' '+(-r*.2)+'H'+(r*.12)+'Z" fill="'+col+'" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>',
+  star:'<path d="M0 '+(-r)+'L'+(r*.24)+' '+(-r*.3)+'L'+r+' '+(-r*.22)+'L'+(r*.42)+' '+(r*.2)+'L'+(r*.58)+' '+r+'L0 '+(r*.55)+'L'+(-r*.58)+' '+r+'L'+(-r*.42)+' '+(r*.2)+'L'+(-r)+' '+(-r*.22)+'L'+(-r*.24)+' '+(-r*.3)+'Z" fill="'+col+'" fill-opacity=".26" stroke="'+col+'" stroke-width="3"/>',
+  leaf:'<path d="M'+(-r*.78)+' '+(r*.72)+'Q'+(-r*.82)+' '+(-r*.72)+' '+(r*.8)+' '+(-r*.82)+'Q'+(r*.86)+' '+(r*.7)+' '+(-r*.78)+' '+(r*.72)+'Z" fill="'+col+'" fill-opacity=".25" stroke="'+col+'" stroke-width="3"/><path d="M'+(-r*.65)+' '+(r*.58)+'L'+(r*.58)+' '+(-r*.58)+'M'+(-r*.1)+' '+0+'l-'+(r*.05)+'-'+(r*.35)+'" stroke="'+c+'" stroke-width="2"/>',
+  person:'<circle cx="0" cy="'+(-r*.35)+'" r="'+(r*.28)+'" fill="'+col+'"/><path d="M'+(-r*.7)+' '+(r*.75)+'Q'+(-r*.58)+' '+(r*.02)+' 0 '+(r*.08)+'Q'+(r*.58)+' '+(r*.02)+' '+(r*.7)+' '+(r*.75)+'Z" fill="'+col+'" fill-opacity=".38" stroke="'+col+'" stroke-width="3"/>',
+  cross:'<path d="M0 '+(-r)+'V'+r+'M'+(-r)+' 0H'+r+'" stroke="'+col+'" stroke-width="5" stroke-linecap="round"/>',
+  orbit:'<circle r="'+(r*.3)+'" fill="'+col+'"/><ellipse rx="'+r+'" ry="'+(r*.34)+'" fill="none" stroke="'+col+'" stroke-width="3" transform="rotate(-28)"/><ellipse rx="'+r+'" ry="'+(r*.34)+'" fill="none" stroke="'+c+'" stroke-width="2" transform="rotate(48)"/>'
+ };return '<g transform="translate('+cx+' '+cy+')">'+(paths[kind]||paths.diamond)+'</g>';};
+ const add=(name,w,h,body)=>items.push({name,width:w,height:h,svg:geneArtUiSvg(w,h,pack.palette,body,false)});
+ const accent=[a,b,c];
+ add('01-top-navigation-bar',1280,142,
+  P(5,5,1270,132,a,'#091522',18)+G(54,70,26,'orbit',b)+T(98,58,pack.heroTitle.toUpperCase(),18,'#f3f7ff',900)+T(98,84,'SESSION / ONLINE',9,c,800)+
+  ['OVERVIEW','INVENTORY','MISSIONS','PROFILE'].map((v,i)=>'<rect x="'+(470+i*132)+'" y="47" width="120" height="48" rx="9" fill="'+(i===0?'#17354a':'#0b1b2b')+'" stroke="'+accent[i%3]+'" stroke-opacity="'+(i===0?'.95':'.42')+'"/>'+T(487+i*132,76,v,9,i===0?'#fff':'#afc3d6',850)).join('')+
+  P(1018,38,112,64,b,'#0c1c2b',10)+G(1048,69,15,'star',c)+T(1073,75,'084,920',13,'#fff',850)+
+  '<circle cx="1205" cy="70" r="29" fill="#142c3f" stroke="'+a+'" stroke-width="2"/>'+G(1205,70,20,'person',b)
+ );
+ add('02-primary-side-navigation',330,760,
+  P(5,5,320,750,a,'#081522',18)+G(55,55,24,'shield',b)+T(94,53,'COMMAND',14,'#f3f8ff',900)+T(94,76,'MAIN MENU',8,c,800)+
+  '<path d="M24 105H306" stroke="'+a+'" stroke-opacity=".4"/>'+
+  ['DASHBOARD','INVENTORY','MISSIONS','CHARACTERS','MAP / WORLD','COLLECTION','SETTINGS'].map((v,i)=>'<rect x="20" y="'+(132+i*76)+'" width="290" height="58" rx="9" fill="'+(i===0?'#17364b':'#0b1a29')+'" stroke="'+(i===0?a:'#30465b')+'" stroke-opacity="'+(i===0?'.9':'.55')+'"/>'+G(51,161+i*76,14,['orbit','diamond','star','person','cross','shield','bolt'][i],accent[i%3])+T(82,166+i*76,v,10,i===0?'#fff':'#b6c7d8',850)+(i===0?'<rect x="20" y="'+(132+i*76)+'" width="4" height="58" rx="2" fill="'+c+'"/>':'')).join('')+
+  '<path d="M24 680H306" stroke="'+a+'" stroke-opacity=".35"/>'+T(30,713,'BUILD  /  01.08.26',9,'#8fa8bd',700)+T(30,737,'PROFILE CONNECTED',8,c,800)
+ );
+ add('03-tab-navigation-strip',900,142,
+  P(5,5,890,132,a,'#091522',16)+
+  ['OVERVIEW','EQUIPMENT','ABILITIES','MISSIONS','ARCHIVE'].map((v,i)=>'<rect x="'+(20+i*173)+'" y="21" width="160" height="94" rx="10" fill="'+(i===1?'#17354a':'#0c1b2a')+'" stroke="'+accent[i%3]+'" stroke-opacity="'+(i===1?'.95':'.4')+'"/>'+G(99+i*173,55,17,['orbit','shield','bolt','star','diamond'][i],accent[i%3])+T(49+i*173,91,v,9,i===1?'#fff':'#afc3d7',850)+(i===1?'<path d="M'+(43+i*173)+' 109H'+(157+i*173)+'" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/>':'')).join('')
+ );
+ add('04-player-profile-card',680,250,
+  P(5,5,670,240,a,'#0a1726',18)+'<circle cx="116" cy="125" r="76" fill="#07101b" stroke="'+b+'" stroke-width="4"/><circle cx="116" cy="125" r="61" fill="none" stroke="'+c+'" stroke-opacity=".55" stroke-dasharray="4 7" stroke-width="2"/>'+G(116,124,42,'person',a)+
+  T(225,72,'PLAYER / OPERATIVE',10,c,850)+T(225,116,'NOVA  /  07',28,'#f5f8ff',900)+T(225,145,'LEVEL 42  ·  ELITE RANK',11,'#adc2d5',750)+B(225,169,385,14,.78,b)+T(225,211,'XP 18,450 / 24,000',10,'#c6d5e3',700)+
+  '<rect x="560" y="34" width="82" height="30" rx="15" fill="#123b34" stroke="'+c+'"/>'+T(577,54,'ONLINE',8,c,900)
+ );
+ add('05-avatar-portrait-frame',320,360,
+  '<path d="M30 26H290V334H30Z" fill="#081523" stroke="'+a+'" stroke-width="4"/><path d="M18 83V18H83M237 18H302V83M18 277V342H83M237 342H302V277" fill="none" stroke="'+b+'" stroke-width="5"/>'+
+  '<circle cx="160" cy="143" r="78" fill="#112b3d" stroke="'+c+'" stroke-width="3"/>'+G(160,143,54,'person',b)+'<path d="M54 298Q61 218 160 218Q259 218 266 298" fill="#142f42" stroke="'+a+'" stroke-width="4"/>'+
+  T(160,325,'PORTRAIT / FRAME',9,'#d8e7f2',850)
+ );
+ add('06-vital-status-bars',800,270,
+  P(5,5,790,260,a,'#091522',18)+T(36,47,'VITAL SYSTEMS',15,'#edf6ff',900)+T(662,47,'LIVE STATUS',9,c,850)+
+  [['HEALTH',.86,a,'86%'],['SHIELD',.68,b,'68%'],['ENERGY',.94,c,'94%']].map((row,i)=>T(36,101+i*62,row[0],10,'#b6c8d8',850)+B(165,80+i*62,500,18,row[1],row[2])+T(694,101+i*62,row[3],11,'#f5f8ff',900)).join('')+
+  '<path d="M36 236H758" stroke="'+a+'" stroke-opacity=".35"/>'+T(36,254,'STATUS EFFECTS / STABLE',8,'#91aabd',750)
+ );
+ add('07-experience-progression-bar',760,144,
+  P(5,5,750,134,b,'#0a1725',14)+G(54,72,27,'star',c)+T(100,56,'EXPERIENCE',10,'#b7c9d8',850)+T(100,88,'LEVEL 42',23,'#f6f8ff',900)+B(270,68,420,18,.72,a)+T(270,112,'18,450 / 24,000 XP',9,'#bed0de',750)+T(700,84,'72%',12,c,900)
+ );
+ add('08-inventory-grid-12-slots',760,570,
+  P(5,5,750,560,a,'#081522',18)+T(32,44,'INVENTORY / 12 SLOTS',14,'#f0f6ff',900)+T(550,43,'FILTER  /  ALL ITEMS',9,c,800)+
+  Array.from({length:12},(_,i)=>{const x=32+(i%4)*178,y=76+Math.floor(i/4)*150,co=accent[i%3];return '<rect x="'+x+'" y="'+y+'" width="160" height="132" rx="10" fill="#0b1a29" stroke="'+co+'" stroke-width="2"/><rect x="'+(x+7)+'" y="'+(y+7)+'" width="146" height="118" rx="7" fill="'+co+'" fill-opacity=".055"/>'+G(x+80,y+57,32,['diamond','shield','bolt','star'][i%4],co)+T(x+14,y+113,'ITEM '+String(i+1).padStart(2,'0'),8,'#d4e1ed',850)+(i===2?'<path d="M'+(x+126)+' '+(y+13)+'l13 0 0 13" stroke="'+c+'" stroke-width="3"/>':'');}).join('')
+ );
+ add('09-inventory-slot-state-set',760,190,
+  P(5,5,750,180,a,'#091522',15)+
+  ['NORMAL','HOVER','SELECTED','LOCKED'].map((v,i)=>{const x=28+i*184,co=accent[i%3];return '<rect x="'+x+'" y="27" width="164" height="108" rx="11" fill="'+(i===3?'#080d14':'#102033')+'" stroke="'+co+'" stroke-width="'+(i===2?4:2)+'" stroke-dasharray="'+(i===3?'5 4':'none')+'"/>'+G(x+82,78,30,['diamond','shield','star','cross'][i],co)+T(x+50,158,v,8,'#d2dfec',850)+(i===2?'<path d="M'+(x+8)+' 43v-14h14M'+(x+150)+' 43V29h-14M'+(x+8)+' 119v14h14M'+(x+150)+' 119v14h-14" fill="none" stroke="'+c+'" stroke-width="3"/>':'');}).join('')
+ );
+ add('10-rare-item-detail-card',430,580,
+  P(5,5,420,570,a,'#091522',18)+T(28,43,'ITEM INSPECTOR',9,c,850)+
+  '<rect x="30" y="67" width="370" height="230" rx="12" fill="#13273a" stroke="'+b+'" stroke-width="2"/>'+G(215,180,74,'diamond',c)+
+  T(30,338,'AETHER RELIC',22,'#f6f8ff',900)+T(30,366,'EPIC  /  LEVEL 40+',9,c,850)+
+  '<path d="M30 390H398" stroke="'+a+'" stroke-opacity=".4"/>'+T(30,424,'POWER',9,'#99b0c2',800)+T(340,424,'+184',13,'#fff',900)+T(30,461,'COOLDOWN',9,'#99b0c2',800)+T(340,461,'08 SEC',13,'#fff',900)+
+  T(30,510,'UNIQUE PASSIVE',9,c,850)+T(30,540,'Increases output after each',10,'#c4d3e0',700)+T(30,558,'successful action.',10,'#c4d3e0',700)
+ );
+ add('11-item-tooltip-panel',560,290,
+  P(5,5,550,280,b,'#0a1625',16)+G(62,75,34,'shard',c)+T(120,58,'VOID SPEAR',18,'#f4f8ff',900)+T(120,82,'LEGENDARY  /  LV 42',9,c,850)+
+  '<path d="M28 126H532" stroke="'+a+'" stroke-opacity=".4"/>'+
+  [['DAMAGE','184'],['CRITICAL','22%'],['COOLDOWN','08s'],['DURABILITY','96%']].map((v,i)=>T(34+(i%2)*252,164+Math.floor(i/2)*50,v[0],8,'#9bb0c2',800)+T(185+(i%2)*252,164+Math.floor(i/2)*50,v[1],11,'#eff6ff',850)).join('')+
+  T(30,266,'A crafted item for advanced loadouts.',9,'#b5c7d6',700)
+ );
+ add('12-equipment-loadout-panel',700,540,
+  P(5,5,690,530,a,'#091522',18)+T(34,45,'EQUIPMENT / LOADOUT',14,'#eff6ff',900)+
+  ['HEAD','CHEST','HANDS','LEGS','PRIMARY','SECONDARY','UTILITY','RELIC'].map((v,i)=>{const x=30+(i%2)*330,y=72+Math.floor(i/2)*108,co=accent[i%3];return '<rect x="'+x+'" y="'+y+'" width="300" height="92" rx="10" fill="#0d1d2c" stroke="'+co+'" stroke-opacity=".75"/>'+G(x+48,y+45,25,['shield','diamond','star','leaf','bolt','shield','orbit','star'][i],co)+T(x+92,y+39,v,9,'#a9bfd0',850)+T(x+92,y+62,i<4?'DEFENSE / +12':'POWER / +24',10,'#f1f6fb',800)+T(x+256,y+55,'01',9,co,900);}).join('')
+ );
+ add('13-quest-tracker-panel',700,390,
+  P(5,5,690,380,a,'#091522',18)+T(32,48,'MISSION LOG',15,'#f5f8ff',900)+T(32,76,'ACTIVE OBJECTIVES / MAIN STORY',9,c,850)+
+  [['Reach the relay tower','COMPLETE'],['Recover the signal core','IN PROGRESS'],['Return to the outpost','LOCKED']].map((v,i)=>{const y=112+i*82;return '<rect x="28" y="'+y+'" width="644" height="68" rx="9" fill="#0d1d2c" stroke="'+accent[i%3]+'" stroke-opacity=".65"/>'+G(62,y+34,17,i===0?'star':'diamond',accent[i%3])+T(96,y+29,v[0].toUpperCase(),10,'#edf5fc',800)+T(96,y+49,v[1],8,accent[i%3],850)+B(500,y+26,132,9,i===0?1:i===1?.58:.08,accent[i%3]);}).join('')
+ );
+ add('14-objective-reward-card',640,230,
+  P(5,5,630,220,b,'#0a1725',16)+G(76,110,42,'crown',c)+T(145,66,'QUEST COMPLETE',9,c,850)+T(145,104,'THE SILENT ARCHIVE',19,'#f7f7f1',900)+T(145,132,'Archive key recovered.',10,'#d7d0c1',700)+
+  '<path d="M28 166H612" stroke="'+a+'" stroke-opacity=".35"/>'+T(30,198,'REWARD',8,'#9db2c5',800)+T(500,198,'2,400 XP  +  120 COINS',11,'#f3d69a',900)
+ );
+ add('15-dialogue-window',1200,330,
+  P(5,5,1190,320,a,'#091522',18)+'<circle cx="126" cy="153" r="78" fill="#11293d" stroke="'+b+'" stroke-width="3"/>'+G(126,151,54,'person',c)+
+  T(236,79,'COMMANDER ARA',11,c,850)+T(236,133,'We found a signal from the old station.',23,'#f5f8ff',800)+T(236,175,'The navigation core may still be active.',16,'#c3d4e1',650)+T(236,208,'Check the coordinates and stay alert.',16,'#c3d4e1',650)+
+  '<rect x="236" y="248" width="480" height="48" rx="9" fill="#15374a" stroke="'+a+'"/>'+T(260,278,'UNDERSTOOD. I AM ON MY WAY.',10,'#f1fbff',850)+T(1030,280,'ENTER / CONTINUE',9,c,850)
+ );
+ add('16-primary-action-button-states',800,190,
+  P(5,5,790,180,a,'#091522',15)+
+  ['DEFAULT','HOVER','PRESSED'].map((v,i)=>{const x=28+i*256;return '<rect x="'+x+'" y="36" width="224" height="92" rx="'+radius+'" fill="'+(i===1?'url(#ga-ui-panel)':'#132c3d')+'" stroke="'+accent[i%3]+'" stroke-width="'+(i===1?4:2)+'"/><path d="M'+(x+14)+' 51H'+(x+210)+'" stroke="#fff" stroke-opacity=".19"/>'+T(x+45,92,['CONTINUE','CONTINUE','CONTINUE'][i],12,'#f6fbff',900)+T(x+77,159,v,8,'#9fb3c7',850)+(i===1?'<path d="M'+(x+12)+' 133H'+(x+212)+'" stroke="'+c+'" stroke-width="2"/>':'');}).join('')
+ );
+ add('17-secondary-action-button-states',800,190,
+  P(5,5,790,180,b,'#091522',15)+
+  ['OUTLINE','GHOST','DISABLED'].map((v,i)=>{const x=28+i*256;return '<rect x="'+x+'" y="36" width="224" height="92" rx="'+radius+'" fill="'+(i===0?'#13293b':i===1?'#0b1725':'#273442')+'" fill-opacity="'+(i===1?'.22':'.95')+'" stroke="'+(i===2?'#657283':accent[i%3])+'" stroke-width="2" stroke-dasharray="'+(i===1?'5 4':'none')+'"/>'+T(x+42,92,['VIEW DETAILS','SKIP FOR NOW','UNAVAILABLE'][i],10,i===2?'#aab3c0':'#e7f1f7',850)+T(x+70,159,v,8,'#9fb3c7',850);}).join('')
+ );
+ add('18-icon-action-button-set',660,190,
+  P(5,5,650,180,a,'#091522',15)+
+  ['orbit','shield','bolt','star','diamond'].map((v,i)=>{const x=84+i*122,co=accent[i%3];return '<rect x="'+(x-45)+'" y="25" width="90" height="104" rx="13" fill="#102338" stroke="'+co+'" stroke-width="2"/>'+G(x,70,24,v,co)+T(x-27,158,['MAP','GUARD','SKILL','QUEST','ITEM'][i],8,'#d3e1ee',850);}).join('')
+ );
+ add('19-confirmation-modal',820,500,
+  P(5,5,810,490,a,'#091522',19)+G(58,58,22,'shield',c)+T(98,65,'CONFIRM ACTION',15,'#f4f8ff',900)+
+  '<circle cx="765" cy="58" r="17" fill="#13273a" stroke="'+b+'"/>'+T(760,64,'×',19,'#fff',800)+
+  '<path d="M28 95H792" stroke="'+a+'" stroke-opacity=".4"/>'+T(42,159,'Are you sure you want to continue?',22,'#f7f8fb',800)+T(42,195,'This action will update the current mission state.',11,'#aec1d2',700)+
+  '<rect x="42" y="244" width="736" height="1" fill="'+a+'" fill-opacity=".25"/>'+T(42,285,'ACTION CANNOT BE UNDONE',9,'#9cb2c6',850)+
+  '<rect x="42" y="356" width="330" height="74" rx="10" fill="'+a+'" stroke="'+c+'" stroke-width="2"/>'+T(146,402,'CONFIRM',13,'#06121d',900)+
+  '<rect x="392" y="356" width="386" height="74" rx="10" fill="#0d1c2a" stroke="'+b+'" stroke-width="2"/>'+T(540,402,'CANCEL',13,'#edf5ff',850)
+ );
+ add('20-notification-toast-stack',660,390,
+  P(5,5,650,380,a,'#091522',17)+T(32,46,'NOTIFICATIONS',12,'#dbe8f3',900)+
+  [['OBJECTIVE UPDATED','New mission data available.',a],['ITEM ACQUIRED','A rare item was added.',b],['SYSTEM ONLINE','All modules synchronized.',c]].map((v,i)=>{const y=76+i*94;return '<rect x="26" y="'+y+'" width="608" height="80" rx="10" fill="#0e1d2c" stroke="'+v[2]+'" stroke-opacity=".7"/><rect x="26" y="'+y+'" width="5" height="80" rx="2" fill="'+v[2]+'"/>'+G(72,y+40,19,i===1?'diamond':'star',v[2])+T(112,y+33,v[0],9,'#f1f6fc',850)+T(112,y+57,v[1],10,'#aebfcf',650)+T(560,y+27,i===0?'NOW':'1M',8,v[2],850);}).join('')
+ );
+ add('21-rarity-badge-set',720,190,
+  P(5,5,710,180,b,'#091522',15)+
+  ['COMMON','RARE','EPIC','LEGENDARY','MYTHIC'].map((v,i)=>{const x=76+i*140,co=['#8da4b8','#58cde0','#a98cff','#e7ba67','#f08bb4'][i];return '<path d="M'+x+' 32h92l16 40-16 62H'+x+'l-16-62z" fill="#122237" stroke="'+co+'" stroke-width="2"/>'+G(x+46,73,22,['diamond','shield','star','crown','petal'][i],co)+T(x+9,153,v,8,co,900);}).join('')
+ );
+ add('22-resource-counter-strip',800,160,
+  P(5,5,790,150,a,'#091522',15)+
+  [['CREDITS','084,920',a,'star'],['CRYSTALS','2,480',b,'diamond'],['TOKENS','042',c,'shield']].map((v,i)=>{const x=30+i*250;return '<rect x="'+x+'" y="28" width="232" height="100" rx="10" fill="#0d1d2c" stroke="'+v[2]+'" stroke-opacity=".75"/>'+G(x+38,78,22,v[3],v[2])+T(x+76,63,v[0],8,'#a9bdcf',850)+T(x+76,96,v[1],19,'#f5f9fc',900);}).join('')
+ );
+ add('23-minimap-widget',470,470,
+  '<circle cx="235" cy="235" r="220" fill="#071522" stroke="'+a+'" stroke-width="5"/><circle cx="235" cy="235" r="192" fill="#102a38" stroke="'+b+'" stroke-opacity=".6" stroke-width="2"/><circle cx="235" cy="235" r="140" fill="none" stroke="'+c+'" stroke-opacity=".45" stroke-dasharray="8 10"/><circle cx="235" cy="235" r="84" fill="none" stroke="#8eb2c8" stroke-opacity=".25"/><path d="M235 24V446M24 235H446M86 86L384 384M384 86L86 384" stroke="#8eabc1" stroke-opacity=".18" stroke-width="2"/><path d="M75 322 130 276 180 296 234 218 292 234 366 132" fill="none" stroke="'+c+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="235" cy="235" r="12" fill="'+a+'" stroke="#fff" stroke-width="3"/><circle cx="366" cy="132" r="10" fill="'+c+'"/>'+T(222,57,'N',16,'#f1f7ff',900)+T(425,241,'E',11,'#bbcfdd',800)+T(228,430,'S',11,'#bbcfdd',800)+T(35,241,'W',11,'#bbcfdd',800)
+ );
+ add('24-compass-navigation-strip',1180,170,
+  P(5,5,1170,160,a,'#091522',15)+T(32,49,'NAV',9,'#9eb4c8',850)+T(32,99,'024',27,'#f3f8ff',900)+
+  '<path d="M180 80H1130" stroke="'+b+'" stroke-opacity=".65" stroke-width="2"/>'+
+  Array.from({length:25},(_,i)=>{const x=205+i*37,tall=i%6===0?55:i%3===0?34:19;return '<path d="M'+x+' '+(80-tall/2)+'v'+tall+'" stroke="'+(i%6===0?c:a)+'" stroke-width="'+(i%6===0?3:1.5)+'"/>'+(i%6===0?T(x-10,134,String(i*15).padStart(3,'0'),8,'#b7cbd9',700):'');}).join('')+
+  '<path d="m646 34-14 23h28z" fill="'+c+'"/>'+T(630,153,'N',9,c,900)+T(900,50,'WAYPOINT / 1.4 KM',9,'#a9bdcf',800)
+ );
+ add('25-circular-stat-gauge',320,320,
+  '<circle cx="160" cy="160" r="136" fill="#091522" stroke="#2e4359" stroke-width="18"/><circle cx="160" cy="160" r="136" fill="none" stroke="'+a+'" stroke-width="18" stroke-dasharray="575 855" stroke-linecap="round" transform="rotate(-90 160 160)"/><circle cx="160" cy="160" r="108" fill="none" stroke="'+b+'" stroke-opacity=".35" stroke-width="2"/>'+T(111,133,'POWER',10,'#a9bfd0',850)+T(105,196,'82',52,'#f7faff',900)+T(210,196,'%',15,c,900)+T(122,225,'OPTIMAL',8,'#9fb6c7',850)
+ );
+ add('26-settings-slider-toggle-deck',800,260,
+  P(5,5,790,250,a,'#091522',16)+T(32,48,'SETTINGS / CONTROLS',13,'#f2f7fc',900)+
+  T(32,98,'MASTER VOLUME',9,'#a9bdcf',850)+B(230,79,350,14,.72,a)+T(610,98,'72%',10,c,900)+
+  T(32,151,'DISPLAY BRIGHTNESS',9,'#a9bdcf',850)+B(230,132,350,14,.84,b)+T(610,151,'84%',10,c,900)+
+  ['V-SYNC','MOTION BLUR','AUTO SAVE'].map((v,i)=>{const y=190+i*22;return T(32,y+5,v,8,'#d3e0eb',800)+'<rect x="648" y="'+(y-10)+'" width="94" height="28" rx="14" fill="'+(i===1?'#253547':a)+'" stroke="'+(i===1?'#52677b':c)+'"/><circle cx="'+(i===1?662:727)+'" cy="'+(y+4)+'" r="10" fill="#fff"/>';}).join('')
+ );
+ add('27-radial-quick-action-menu',540,540,
+  '<circle cx="270" cy="270" r="232" fill="#071321" fill-opacity=".94" stroke="'+a+'" stroke-width="4"/><circle cx="270" cy="270" r="155" fill="none" stroke="'+b+'" stroke-opacity=".45" stroke-dasharray="7 10" stroke-width="3"/><circle cx="270" cy="270" r="74" fill="#10263a" stroke="'+c+'" stroke-width="3"/>'+G(270,270,40,'orbit',c)+
+  ['MAP','ITEMS','QUEST','SKILL','TEAM','MENU'].map((v,i)=>{const ang=(-90+i*60)*Math.PI/180,cx=270+168*Math.cos(ang),cy=270+168*Math.sin(ang);return '<path d="M270 270L'+cx+' '+cy+'" stroke="'+accent[i%3]+'" stroke-opacity=".24" stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="48" fill="#11283b" stroke="'+accent[i%3]+'" stroke-width="3"/>'+G(cx,cy-7,22,['cross','diamond','star','bolt','person','shield'][i],accent[i%3])+T(cx-18,cy+31,v,8,'#e3edf5',850);}).join('')
+ );
+ add('28-mobile-touch-control-cluster',860,460,
+  P(5,5,850,450,a,'#091522',17)+T(32,45,'MOBILE TOUCH CONTROLS',12,'#eef6fc',900)+
+  '<circle cx="210" cy="268" r="150" fill="#071321" stroke="'+a+'" stroke-width="4"/><circle cx="210" cy="268" r="110" fill="#122c40" stroke="'+b+'" stroke-width="2"/><circle cx="210" cy="268" r="54" fill="#1a3d52" stroke="'+c+'" stroke-width="3"/><path d="M210 137v72m0 118v72m-131-131h72m118 0h72" stroke="'+a+'" stroke-width="5" stroke-linecap="round"/>'+
+  [['A',585,150,a],['B',735,235,b],['X',585,330,c],['Y',735,380,a]].map(v=>'<circle cx="'+v[1]+'" cy="'+v[2]+'" r="53" fill="#10263a" stroke="'+v[3]+'" stroke-width="4"/>'+T(v[1]-10,v[2]+8,v[0],26,'#f6f9fc',900)).join('')+
+  T(490,440,'TAP  /  HOLD  /  DRAG',8,'#9eb2c4',800)
+ );
+ add('29-mobile-status-screen',430,780,
+  '<rect x="8" y="8" width="414" height="764" rx="34" fill="#050b12" stroke="'+b+'" stroke-width="4"/><rect x="24" y="30" width="382" height="724" rx="25" fill="#0a1725" stroke="'+a+'" stroke-width="2"/><rect x="150" y="42" width="130" height="12" rx="6" fill="#425a6c"/>'+
+  T(48,93,'PLAYER STATUS',10,'#eaf3f9',900)+P(42,115,346,108,a,'#102438',12)+G(85,168,34,'person',c)+T(137,157,'NOVA / 07',15,'#fff',900)+T(137,183,'LEVEL 42 / ONLINE',8,c,850)+
+  P(42,245,346,148,b,'#0c1c2a',12)+T(60,280,'VITALS',10,'#eaf2f8',850)+B(60,300,300,12,.82,a)+B(60,332,300,12,.68,b)+B(60,364,300,12,.94,c)+
+  P(42,413,346,176,a,'#0c1c2a',12)+T(60,448,'QUICK ACCESS',10,'#eaf2f8',850)+
+  Array.from({length:4},(_,i)=>'<rect x="'+(60+(i%2)*152)+'" y="'+(469+Math.floor(i/2)*53)+'" width="132" height="42" rx="8" fill="#122b40" stroke="'+accent[i%3]+'"/>'+G(82+(i%2)*152,490+Math.floor(i/2)*53,12,['orbit','diamond','star','bolt'][i],accent[i%3])+T(104+(i%2)*152,495+Math.floor(i/2)*53,['MAP','ITEMS','QUEST','TEAM'][i],8,'#e9f3fa',850)).join('')+
+  P(42,610,346,112,a,'#0c1c2a',12)+T(60,646,'MISSIONS',9,c,850)+T(60,678,'Reach the north relay',11,'#edf5fa',800)+B(60,692,300,7,.62,b)
+ );
+ add('30-loading-progress-screen',960,410,
+  P(5,5,950,400,a,'#071321',20)+G(480,126,54,'orbit',c)+T(480,216,'SYNCHRONIZING WORLD',20,'#f3f8ff',900)+T(480,248,'Loading resources / preparing session',10,'#a8bdce',700)+
+  '<rect x="120" y="290" width="720" height="18" rx="9" fill="#0d2031" stroke="#40566b"/><rect x="120" y="290" width="525" height="18" rx="9" fill="'+a+'"/><path d="M132 294H630" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>'+T(120,344,'72% / LOADING',9,c,850)+T(700,344,'GENEART UI SYSTEM',8,'#8fa8bc',800)
+ );
+ add('31-empty-state-panel',760,370,
+  P(5,5,750,360,a,'#091522',18)+G(380,130,52,'orbit',b)+T(380,220,'NOTHING HERE YET',16,'#f4f8fb',900)+T(380,250,'Your collection will appear here when items are added.',10,'#a8bbcb',700)+
+  '<rect x="244" y="286" width="272" height="48" rx="9" fill="#153247" stroke="'+a+'"/>'+T(320,316,'EXPLORE ITEMS',9,'#f4faff',900)
+ );
+ add('32-interaction-prompt-panel',760,190,
+  P(5,5,750,180,a,'#091522',15)+
+  '<rect x="32" y="40" width="62" height="62" rx="12" fill="#15364a" stroke="'+b+'" stroke-width="2"/>'+T(52,80,'E',23,'#fff',900)+
+  T(122,68,'INTERACT',9,c,850)+T(122,100,'Open supply container',16,'#f3f8fc',900)+T(122,134,'HOLD TO SEARCH  /  RELEASE TO CANCEL',8,'#a5b8c8',800)+
+  '<rect x="560" y="68" width="140" height="12" rx="6" fill="#1b3144"/><rect x="560" y="68" width="92" height="12" rx="6" fill="'+c+'"/>'
+ );
+ return items;
 }
 
 /* ==========================================================
