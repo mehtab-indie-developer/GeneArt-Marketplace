@@ -2176,7 +2176,7 @@ html[data-site-theme="poison"]{background:#26320b!important}
   display:block!important;
   visibility:visible!important;
   min-width:0;
-  min-height:154px;
+  min-height:0;
   opacity:1!important;
   animation:categoryCardEnter .52s cubic-bezier(.2,.72,.2,1) both;
 }
