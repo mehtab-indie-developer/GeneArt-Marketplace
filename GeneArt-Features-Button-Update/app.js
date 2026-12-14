@@ -1,3 +1,4 @@
+/* Public catalogue cleanup: only real listings remain; demo test-feed content removed. */
 /* ==========================================================
    GENEART MARKETPLACE — STABLE FRONT-END
    Edit CATEGORIES and ASSETS below to customize the library.
