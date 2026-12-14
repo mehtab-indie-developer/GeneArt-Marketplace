@@ -34,46 +34,47 @@ jobs:
       - name: Install image optimizer
         run: npm install --no-save --prefix "$RUNNER_TEMP/geneart-art-tools" sharp
 
-      - name: Import real paintings and historical scene images
+      - name: Import real public-domain paintings and scenario images from Wikimedia Commons
         run: |
           export NODE_PATH="$RUNNER_TEMP/geneart-art-tools/node_modules"
           node .github/scripts/import-aic-public-domain-artwork.js
 
-      - name: Validate artwork, local WebP files and CC0 source notes
+      - name: Validate artwork, local WebP files and source/license notes
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const path = require('node:path');
           const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js', 'utf8');
           const dir = 'GeneArt-Features-Button-Update/assets/wallpapers';
-          const ids = [...app.matchAll(/["']?id["']?\\s*:\\s*["']art-aic-\\d+["']/g)].map(m => m[0]);
-          const newIds = [...new Set(ids)];
+          const ids = [...app.matchAll(/["']?id["']?\\s*:\\s*["']art-commons-\\d+["']/g)].map(m => m[0]);
+          const uniqueIds = [...new Set(ids)];
           const files = fs.readdirSync(dir);
-          const images = files.filter(f => /^aic-openaccess-\\d+-.*\\.webp$/.test(f) && !f.endsWith('-preview.webp'));
-          const previews = files.filter(f => /^aic-openaccess-\\d+-.*-preview\\.webp$/.test(f));
-          const notes = files.filter(f => /^aic-openaccess-\\d+-.*-SOURCE\\.txt$/.test(f));
-          if (newIds.length < 20) throw new Error('Expected at least 20 unique AIC catalogue entries, found ' + newIds.length);
-          if (images.length < 20 || previews.length < 20 || notes.length < 20) {
-            throw new Error('Incomplete assets: full=' + images.length + ', previews=' + previews.length + ', notes=' + notes.length);
+          const full = files.filter(f => /^commons-openaccess-\\d+-.*\\.webp$/.test(f) && !f.endsWith('-preview.webp'));
+          const previews = files.filter(f => /^commons-openaccess-\\d+-.*-preview\\.webp$/.test(f));
+          const notes = files.filter(f => /^commons-openaccess-\\d+-.*-SOURCE\\.txt$/.test(f));
+          if (uniqueIds.length < 20) throw new Error('Expected 20 unique Commons catalogue entries, got ' + uniqueIds.length);
+          if (full.length < 20 || previews.length < 20 || notes.length < 20) {
+            throw new Error('Incomplete local files: full=' + full.length + ', previews=' + previews.length + ', source notes=' + notes.length);
           }
-          for (const file of [...images, ...previews]) {
-            const size = fs.statSync(path.join(dir, file)).size;
-            if (size < 3000 || size > 24 * 1024 * 1024) throw new Error('Invalid image size ' + file + ': ' + size);
+          for (const file of [...full, ...previews]) {
+            const bytes = fs.statSync(path.join(dir, file)).size;
+            if (bytes < 3000 || bytes > 24 * 1024 * 1024) throw new Error('Invalid image size ' + file + ': ' + bytes);
           }
           for (const file of notes) {
             const content = fs.readFileSync(path.join(dir, file), 'utf8');
-            if (!content.includes('License: CC0 1.0') || !content.includes('Object page: https://www.artic.edu/artworks/')) {
-              throw new Error('Missing source/license details in ' + file);
+            if (!content.includes('Source page: https://commons.wikimedia.org/') ||
+                !/(License name: Public domain|License name: CC0 1\.0)/.test(content)) {
+              throw new Error('Missing provenance/license metadata in ' + file);
             }
           }
-          console.log('Validated ' + newIds.length + ' catalogue entries, ' + images.length + ' full images, ' + previews.length + ' previews and ' + notes.length + ' provenance notes.');
+          console.log('Validated ' + uniqueIds.length + ' catalogue entries, ' + full.length + ' full WebP, ' + previews.length + ' previews and ' + notes.length + ' source notes.');
           NODE
 
       - name: Commit and safely push artwork assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add GeneArt-Features-Button-Update/assets/wallpapers/aic-openaccess-* GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html
+          git add GeneArt-Features-Button-Update/assets/wallpapers/commons-openaccess-* GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html
           git diff --cached --quiet && { echo "No new artwork to commit."; exit 0; }
           git commit -m "Add public-domain paintings and scenario images"
           for attempt in 1 2 3 4 5 6 7 8; do
