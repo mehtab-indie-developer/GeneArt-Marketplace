@@ -158,7 +158,7 @@ function geneArtUiPreviewSvg(pack,slide){
  if(slide===0){
   body=geneArtUiPanel(48,232,900,522,a,22)+geneArtUiText(80,280,pack.heroTitle.toUpperCase(),13,'#dbeaff',900)+geneArtUiThemeArt(pack,90,310)+geneArtUiPanel(980,232,370,235,b,18)+geneArtUiText(1010,273,'SYSTEM STATUS',12,'#a9bfd5',900)+['PLAYER / LEVEL 42','MISSION / ACTIVE','SYNC / ONLINE','PROFILE / VERIFIED'].map((v,i)=>geneArtUiText(1010,325+i*36,v,11,i===1?c:'#e7f1ff',800)).join('')+geneArtUiPanel(980,492,370,262,c,18)+geneArtUiText(1010,535,'QUICK CONTROLS',12,'#a9bfd5',900)+['ACTION / CONFIRM','NAVIGATION / MAP','INVENTORY / OPEN','SETTINGS / SYSTEM'].map((v,i)=>'<rect x="1010" y="'+(562+i*39)+'" width="305" height="28" rx="6" fill="#102038" stroke="'+a+'" stroke-opacity=".55"/>'+geneArtUiText(1025,581+i*39,v,10,'#e5efff',800)).join('');
  }else if(slide===1){
-  body=geneArtUiText(60,264,'COMPONENT PREVIEW / INCLUDED IN THIS PACK',12,b,900)+pack.modules.map((m,i)=>{const x=48+(i%3)*444,y=290+Math.floor(i/3)*220;return geneArtUiPanel(x,y,420,192,[a,b,c][i%3],15)+geneArtUiText(x+22,y+39,String(i+1).padStart(2,'0')+' / '+m.toUpperCase(),11,'#f0f6ff',900)+'<rect x="'+(x+24)+'" y="'+(y+58)+'" width="370" height="96" rx="10" fill="#081321" stroke="#2e435b"/>'+Array.from({length:4},(_,j)=>'<rect x="'+(x+42+j*86)+'" y="'+(y+77+(j%2)*12)+'" width="66" height="56" rx="8" fill="'+[a,b,c][j%3]+'" fill-opacity=".28" stroke="'+[a,b,c][j%3]+'"/>').join('')+geneArtUiText(x+24,y+180,'EDITABLE VECTOR COMPONENT',9,'#8ea8c5',800);}).join('');
+  body=geneArtUiText(60,264,'COMPONENT PREVIEW / 32 SEPARATE EDITABLE UI ELEMENTS',12,b,900)+pack.modules.map((m,i)=>{const x=48+(i%3)*444,y=290+Math.floor(i/3)*220;return geneArtUiPanel(x,y,420,192,[a,b,c][i%3],15)+geneArtUiText(x+22,y+39,String(i+1).padStart(2,'0')+' / '+m.toUpperCase(),11,'#f0f6ff',900)+'<rect x="'+(x+24)+'" y="'+(y+58)+'" width="370" height="96" rx="10" fill="#081321" stroke="#2e435b"/>'+Array.from({length:4},(_,j)=>'<rect x="'+(x+42+j*86)+'" y="'+(y+77+(j%2)*12)+'" width="66" height="56" rx="8" fill="'+[a,b,c][j%3]+'" fill-opacity=".28" stroke="'+[a,b,c][j%3]+'"/>').join('')+geneArtUiText(x+24,y+180,'EDITABLE VECTOR COMPONENT',9,'#8ea8c5',800);}).join('');
  }else{
   body=geneArtUiText(60,264,'RESPONSIVE / DESKTOP + MOBILE PREVIEW',12,b,900)+geneArtUiPanel(82,292,500,474,a,26)+'<rect x="105" y="315" width="454" height="428" rx="18" fill="#07111e" stroke="'+b+'"/>'+geneArtUiText(136,362,pack.heroTitle.toUpperCase(),12,'#fff',900)+geneArtUiThemeArt(pack,125,390)+geneArtUiPanel(660,292,286,474,c,24)+'<rect x="680" y="315" width="246" height="428" rx="18" fill="#07111e" stroke="'+a+'"/>'+geneArtUiText(706,362,'QUICK PANEL',12,'#fff',900)+['STATUS','INVENTORY','QUESTS','MAP','SETTINGS'].map((v,i)=>'<rect x="706" y="'+(395+i*62)+'" width="195" height="43" rx="8" fill="#14243a" stroke="'+[a,b,c][i%3]+'"/>'+geneArtUiText(721,422+i*62,v,9,'#e9f3ff',900)).join('')+geneArtUiPanel(980,292,320,474,b,20)+geneArtUiText(1010,342,'TOUCH INPUT',12,'#fff',900)+'<circle cx="1140" cy="500" r="86" fill="#10243a" stroke="'+a+'" stroke-width="3"/><circle cx="1140" cy="500" r="36" fill="'+a+'" fill-opacity=".2" stroke="'+c+'" stroke-width="3"/>'+['A','B','X','Y'].map((v,i)=>'<circle cx="'+(1060+i%2*160)+'" cy="'+(650+Math.floor(i/2)*58)+'" r="22" fill="#11243b" stroke="'+[a,b,c][i%3]+'"/>'+geneArtUiText(1054+i%2*160,655+Math.floor(i/2)*58,v,13,'#fff',900)).join('');
  }
@@ -808,7 +808,7 @@ const geneArtUiCutoutAssets=geneArtUiCutoutPackDefinitions.map(pack=>{
   compatibility:'Figma · Adobe Illustrator · Inkscape · Affinity Designer · Unity · Unreal Engine · Godot',
   platforms:[{name:'Figma',icon:'F'},{name:'Illustrator',icon:'Ai'},{name:'Inkscape',icon:'I'},{name:'Unity',icon:'◈'},{name:'Unreal Engine',icon:'U'},{name:'Godot',icon:'G'}],
   license:'Free for use in your own projects. Do not resell or redistribute this pack as a standalone asset.',
-  creatorName:'ZGene Network Studio',tags:pack.tags,featured:true,date:'2026-12-14',downloads:[],uiComponents:components,
+  creatorName:'ZGene Network Studio',tags:pack.tags,featured:true,date:'2026-12-14',downloads:[],theme:pack.theme,palette:pack.palette,heroTitle:pack.heroTitle,uiComponents:components,
   uiPackKind:'cutout'
  };
 });
@@ -824,19 +824,23 @@ const geneArtUiPackDefinitions=[
  {id:'fitness-health-hud',name:'Fitness & Health Tracking UI',subtitle:'Readable activity, wellness and performance screens',theme:'health',palette:['#102932','#4ee0bc','#69b8ff','#f18eaa'],heroTitle:'Activity / daily performance',modules:['Activity rings','Heart rate panel','Workout summary','Goal progress cards','Sleep stats panel','Training notification'],tags:['fitness','health','tracking','sports','activity','mobile app']},
  {id:'space-strategy-command-ui',name:'Space Strategy Command UI',subtitle:'A strategic interface for fleets and star systems',theme:'space',palette:['#10172e','#71c8ff','#b69aff','#f1c56e'],heroTitle:'Fleet command / star chart',modules:['Star map panel','Fleet roster','Planet profile card','Mission objectives','Resource counters','Transmission window'],tags:['space','strategy','sci-fi','fleet','star map','command UI']}
 ];
-const geneArtUiAssets=geneArtUiPackDefinitions.map(pack=>({
- id:pack.id,name:pack.name,category:'UI',type:'ui',price:'Free',
- image:geneArtUiPreviewDataUrl(pack,0),
- previewImages:[geneArtUiPreviewDataUrl(pack,1),geneArtUiPreviewDataUrl(pack,2)],
- description:pack.subtitle+'. This original GeneArt vector collection includes '+pack.modules.length+' editable interface components. Download the complete pack as SVG, PNG or JPG. PNG keeps transparency; JPG uses a dark background.',
- format:pack.modules.length+' editable components / SVG / PNG / JPG / 3 preview slides',
- fileSize:'ZIP package generated locally on download',
- compatibility:'Figma · Adobe Illustrator · Inkscape · Affinity Designer · Unity · Unreal Engine',
- platforms:[{name:'Figma',icon:'F'},{name:'Illustrator',icon:'Ai'},{name:'Inkscape',icon:'I'},{name:'Unity',icon:'◈'},{name:'Unreal Engine',icon:'U'}],
- license:'Free to use in your own projects. Do not resell or redistribute this pack as a standalone asset.',
- creatorName:'ZGene Network Studio',tags:pack.tags,featured:true,date:'2026-12-13',downloads:[],
- uiComponents:buildGeneArtUiComponents(pack)
-}));
+const geneArtUiAssets=geneArtUiPackDefinitions.map(pack=>{
+ const components=buildGeneArtUiComponents(pack);
+ return {
+  id:pack.id,name:pack.name,category:'UI',type:'ui',price:'Free',
+  image:geneArtUiPreviewDataUrl(pack,0),
+  previewImages:[geneArtUiPreviewDataUrl(pack,1),geneArtUiPreviewDataUrl(pack,2)],
+  description:pack.subtitle+'. Includes '+components.length+' separate, editable UI components rather than one flattened screen image. The ZIP also includes an interactive HTML demo with working tabs, selectable inventory, toggles, sliders, modal and notifications. Export the individual elements as transparent PNG, JPG or editable SVG.',
+  format:components.length+' modular components / interactive HTML demo / SVG / PNG / JPG',
+  fileSize:'ZIP package generated locally on download',
+  compatibility:'Figma · Adobe Illustrator · Inkscape · Affinity Designer · Unity · Unreal Engine · Godot · Web',
+  platforms:[{name:'Figma',icon:'F'},{name:'Illustrator',icon:'Ai'},{name:'Inkscape',icon:'I'},{name:'Unity',icon:'◈'},{name:'Unreal Engine',icon:'U'},{name:'Godot',icon:'G'}],
+  license:'Free to use in your own projects. Do not resell or redistribute this pack as a standalone asset.',
+  creatorName:'ZGene Network Studio',tags:pack.tags,featured:true,date:'2026-12-14',downloads:[],
+  theme:pack.theme,palette:pack.palette,heroTitle:pack.heroTitle,
+  uiComponents:components,uiPackKind:'modular'
+ };
+});
 
 
 /* ==========================================================
@@ -1018,7 +1022,7 @@ const geneArtButtonPackAssets=geneArtButtonPackDefinitions.map(pack=>{
   compatibility:'Figma · Adobe Illustrator · Inkscape · Affinity Designer · Unity · Unreal Engine · Godot · Web projects',
   platforms:[{name:'Figma',icon:'F'},{name:'Illustrator',icon:'Ai'},{name:'Inkscape',icon:'I'},{name:'Unity',icon:'◈'},{name:'Unreal Engine',icon:'U'},{name:'Godot',icon:'G'}],
   license:'Original GeneArt artwork by ZGene Network Studio. Free for use in your own projects; do not resell or redistribute this pack as a standalone asset.',
-  creatorName:'ZGene Network Studio',tags:pack.tags,featured:true,date:'2026-12-14',downloads:[],
+  creatorName:'ZGene Network Studio',tags:pack.tags,featured:true,date:'2026-12-14',downloads:[],theme:pack.theme,palette:pack.palette,
   uiComponents:components,uiPackKind:'buttons'
  };
 });
@@ -2140,7 +2144,7 @@ const ASSETS = [
     license: 'Original GeneArt UI artwork by ZGene Network Studio. Contact the studio for redistribution or commercial licensing terms.',
     creatorName: 'ZGene Network Studio',
     tags: ['UI', 'HUD', 'game interface', 'sci-fi', 'inventory', 'buttons', 'mobile UI', 'SVG', 'PNG', 'JPG'],
-    featured: true, date: '2026-12-13', downloads: [], uiComponents: orbitHudComponents
+    featured: true, date: '2026-12-14', downloads: [], theme: 'sci-fi', palette: ['#10192a','#66d7e8','#9b83f2','#e6c77d'], uiComponents: orbitHudComponents
   },
   ...geneArtUiAssets,
   ...geneArtUiCutoutAssets,
