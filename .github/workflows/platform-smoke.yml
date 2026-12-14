@@ -44,6 +44,9 @@ jobs:
           cat /tmp/geneart-wrangler.log
           exit 1
 
+      - name: Test GeneArt upload category dock and responsive layout in Chromium
+        run: node tests/upload-page-layout-smoke.cjs
+
       # Run the isolated Artora launcher first, before unrelated feature-preview checks.
       - name: Test Artora startup and editor in Chromium
         run: node tests/artora-launch-smoke.cjs

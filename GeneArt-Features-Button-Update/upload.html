@@ -8,7 +8,7 @@
   <title>Upload to GeneArt — Creator Submissions</title>
   <link rel="icon" type="image/png" href="assets/pwa/geneart-favicon-32-20261214.png">
   <link rel="stylesheet" href="styles.css?geneart-vfx-source-packs-20261214-01">
-  <link rel="stylesheet" href="upload.css?geneart-upload-purple-20261214-02">
+  <link rel="stylesheet" href="upload.css?geneart-upload-layout-20261214-03">
   <script src="upload.js?geneart-category-forms-20261214-02" defer></script>
 </head>
 <body>
@@ -18,11 +18,31 @@
         <img src="assets/branding/geneart-logo.webp" alt="">
         <span>GENEART<small>CREATOR UPLOAD / ZGENE NETWORK STUDIO</small></span>
       </a>
-      <span>OPEN CREATOR SUBMISSIONS / FREE</span>
-    </header>
-    <a class="ga-upload-close" href="./#top" aria-label="Close upload page and return home" title="Return to home">
+      <span class="ga-upload-header-note">OPEN CREATOR SUBMISSIONS / FREE</span>
+<a class="ga-upload-close" href="./#top" aria-label="Close upload page and return home" title="Return to home">
       <span aria-hidden="true">×</span><span class="ga-upload-close-label">HOME</span>
     </a>
+    </header>
+
+
+    <section class="ga-category-panel" aria-labelledby="gaCategoryTitle">
+      <div class="ga-category-panel-heading">
+        <div class="ga-category-panel-title">
+          <span class="ga-upload-kicker">UPLOAD CATEGORY</span>
+          <h2 id="gaCategoryTitle">Choose a category</h2>
+        </div>
+        <span class="ga-category-counter" id="gaCategoryCounter">10 CATEGORIES</span>
+      </div>
+       <span class="ga-category-counter" id="gaCategoryCounter">10 CATEGORIES</span>
+      </div>
+      <div class="ga-category-grid" id="gaCategorySelector" role="group" aria-label="Upload category"></div>
+      <div class="ga-category-selection-note" id="gaCategoryPrompt" aria-live="polite">
+        <span class="ga-category-note-symbol">✦</span>
+        <span>Select a category above to load its dedicated upload form.</span>
+      </div>
+    </section>
+
+
 
     <section class="ga-upload-intro">
       <div class="ga-app-submit-eyebrow"><i></i> GENEART / CREATOR PORTAL <b>OPEN</b></div>
@@ -30,7 +50,7 @@
       <p>Choose one category to open its dedicated submission form. Only the fields and file guidance for the selected category will appear.</p>
     </section>
 
-    <section class="ga-category-panel" aria-labelledby="gaCategoryTitle">
+        <section class="ga-category-panel" aria-labelledby="gaCategoryTitle">
       <div class="ga-category-panel-heading">
         <div>
           <span class="ga-upload-kicker">01 / SELECT A CATEGORY</span>
