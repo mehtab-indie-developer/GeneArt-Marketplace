@@ -25,6 +25,46 @@ const BASE = 'http://127.0.0.1:8787';
         window.dispatchEvent(new CustomEvent('artora-ai-ready'));
       `
     }));
+    // Use a tiny deterministic Three.js test double for HDR Art previews.
+    // This verifies the panorama viewer wiring without depending on WebGL hardware or a CDN.
+    await page.route('https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js', route => route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: `
+        export const SRGBColorSpace = 'srgb';
+        export const LinearSRGBColorSpace = 'linear-srgb';
+        export const ACESFilmicToneMapping = 1;
+        export const FrontSide = 0;
+        export const BackSide = 1;
+        export const UVMapping = 2;
+        export const MathUtils = { degToRad: value => value * Math.PI / 180 };
+        export class Color { constructor(value) { this.value = value; } }
+        export class Scene { constructor() { this.children = []; } add(item) { this.children.push(item); } }
+        export class PerspectiveCamera {
+          constructor() { this.position = { set() {} }; }
+          updateProjectionMatrix() {}
+        }
+        export class WebGLRenderer {
+          constructor() { this.domElement = document.createElement('canvas'); }
+          setPixelRatio() {}
+          setSize(width, height) { this.domElement.width = width; this.domElement.height = height; }
+          render() {}
+          dispose() {}
+          forceContextLoss() {}
+        }
+        export class TextureLoader {
+          async loadAsync() { return { colorSpace: null, dispose() {} }; }
+        }
+        export class Group {
+          constructor() { this.rotation = { x: 0, y: 0 }; this.children = []; }
+          add(item) { this.children.push(item); }
+          traverse(callback) { this.children.forEach(callback); }
+        }
+        export class SphereGeometry { dispose() {} }
+        export class MeshBasicMaterial { constructor(options) { Object.assign(this, options); } dispose() {} }
+        export class Mesh { constructor(geometry, material) { this.geometry = geometry; this.material = material; } }
+      `
+    }));
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {
       if (message.type() === 'error') errors.push('console: ' + message.text());
@@ -43,6 +83,59 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#categoryGrid [data-category]').first().click();
     const initialAssetCards = await page.locator('#assetGrid .asset-card').count();
     assert(initialAssetCards > 0, 'Category browsing did not show any asset cards');
+
+    // Art category regression: changing category must clear stale type/search filters.
+    await page.locator('#typeFilter').selectOption('3d');
+    await page.locator('#assetSearch').fill('this-search-must-not-carry-into-art');
+    await page.locator('#categoryGrid [data-category="Art"]').click();
+    await page.locator('#assetGrid [data-open-asset="art-gothic-space-garden"]').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#typeFilter').inputValue(), 'all',
+      'Opening the Art category kept the previous 3D-only asset filter');
+    assert.equal(await page.locator('#assetSearch').inputValue(), '',
+      'Opening the Art category kept a stale search query');
+    assert((await page.locator('#resultsLabel').innerText()).includes('Art'),
+      'The Art category result label did not update');
+
+    // Images must open the dedicated Art detail page and show the full-size artwork.
+    await page.locator('#assetGrid [data-open-asset="art-gothic-space-garden"]').click();
+    await page.locator('#modalBackdrop:not([hidden]) .ga-art-detail').waitFor({ state: 'visible' });
+    assert((await page.locator('.ga-art-detail-head').innerText()).includes('IMAGES'),
+      'The Art image preview opened the wrong collection');
+    const artImageInfo = await page.locator('.ga-art-main-stage > img[data-art-main-preview]').evaluate(async img => {
+      await img.decode();
+      return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight };
+    });
+    assert(artImageInfo.src.includes('gothic-space-garden-preview.webp') &&
+      artImageInfo.width > 0 && artImageInfo.height > 0,
+      'The Art image preview did not load its artwork: ' + JSON.stringify(artImageInfo));
+    await page.keyboard.press('Escape');
+    await page.locator('#modalBackdrop').waitFor({ state: 'hidden' });
+
+    // Paintings must open the same detail system with slideshow controls.
+    await page.locator('#assetGrid').scrollIntoViewIfNeeded();
+    await page.locator('#materialSubcategoryFilters [data-asset-subcategory="Paintings"]').click();
+    await page.locator('#assetGrid [data-open-asset="art-allegory-life-death"]').waitFor({ state: 'visible' });
+    await page.locator('#assetGrid [data-open-asset="art-allegory-life-death"]').click();
+    await page.locator('#modalBackdrop:not([hidden]) .ga-art-detail').waitFor({ state: 'visible' });
+    const slideshowButton = page.locator('.ga-art-view-controls [data-art-slideshow]');
+    await slideshowButton.waitFor({ state: 'visible' });
+    await slideshowButton.click();
+    assert.match(await slideshowButton.innerText(), /PAUSE SLIDESHOW/,
+      'The painting slideshow control did not start');
+    await slideshowButton.click();
+    await page.keyboard.press('Escape');
+    await page.locator('#modalBackdrop').waitFor({ state: 'hidden' });
+
+    // HDR environments must open the same preview page and initialize the 3D sphere.
+    await page.locator('#materialSubcategoryFilters [data-asset-subcategory="HDR Images"]').click();
+    await page.locator('#assetGrid [data-open-asset="art-autumn-field-hdri"]').waitFor({ state: 'visible' });
+    await page.locator('#assetGrid [data-open-asset="art-autumn-field-hdri"]').click();
+    await page.locator('#modalBackdrop:not([hidden]) .ga-art-detail').waitFor({ state: 'visible' });
+    await page.locator('.ga-art-panorama canvas').waitFor({ state: 'visible' });
+    assert((await page.locator('[data-art-stage-label]').innerText()).includes('360°'),
+      'The HDR Art preview did not enter panorama mode');
+    await page.keyboard.press('Escape');
+    await page.locator('#modalBackdrop').waitFor({ state: 'hidden' });
 
     // VFX library: verify the real Kenney CC0 particle pack, original preview and ZIP.
     await page.locator('#categoryGrid [data-category="VFX"]').click();
