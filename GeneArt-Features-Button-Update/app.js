@@ -3172,136 +3172,124 @@ const ASSETS = [
 },
 
   {
-    id: 'animation-elf-cartographer',
-    name: 'Elf Cartographer — 8 Direction Character Sprite Pack',
-    category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
-    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 0,
-    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
-    animationCount: 2, clipCount: 2,
-    animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
-    animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
-    animationScaleVariants: ['1×', '2×'],
-    animationOriginalFormat: 'PNG sprite sheets · JSON Hash atlas · WebP preview',
-    animationSourceType: '2D sprite animation',
-    animationZipSize: '12.38 MB',
-    animationWalkSpeed: '1.48 m/s', animationRunSpeed: '5.3 m/s', animationHeight: '1.69 m',
-    license: 'CC0 1.0 Universal',
-    creatorName: 'Grab3D', creatorUrl: 'https://grab3d.com', creatorOrigin: 'AI-assisted',
-    platforms: [{ name: 'Godot 4', icon: 'godot' }, { name: 'Unity', icon: 'unity' }, { name: 'Phaser', icon: 'phaser' }, { name: 'PixiJS', icon: 'pixijs' }, { name: 'TexturePacker', icon: 'texturepacker' }],
-    description: '', subcategories: ['Characters', '2D Sprite Animation'],
-    tags: ['elf', 'character', 'walk', 'run', 'isometric', '2D sprites', 'CC0'],
-    featured: true, date: '2026-12-13', downloads: []
-  },
-  {
-    id: 'animation-alien-grey',
-    name: 'Grey Alien — 8 Direction Character Sprite Pack',
-    category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
-    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 1,
-    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
-    animationCount: 2, clipCount: 2,
-    animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
-    animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
-    animationScaleVariants: ['1×', '2×'],
-    animationOriginalFormat: 'PNG sprite sheets · JSON Hash atlas · WebP preview',
-    animationSourceType: '2D sprite animation',
-    animationZipSize: '8.60 MB',
-    animationWalkSpeed: '1.14 m/s', animationRunSpeed: '4.1 m/s', animationHeight: '1.37 m',
-    license: 'CC0 1.0 Universal',
-    creatorName: 'Grab3D', creatorUrl: 'https://grab3d.com', creatorOrigin: 'AI-assisted',
-    platforms: [{ name: 'Godot 4', icon: 'godot' }, { name: 'Unity', icon: 'unity' }, { name: 'Phaser', icon: 'phaser' }, { name: 'PixiJS', icon: 'pixijs' }, { name: 'TexturePacker', icon: 'texturepacker' }],
-    description: '', subcategories: ['Characters', '2D Sprite Animation'],
-    tags: ['alien', 'character', 'walk', 'run', 'isometric', '2D sprites', 'CC0'],
-    featured: true, date: '2026-12-13', downloads: []
-  },
-  {
-    id: 'animation-dwarf-gem-cutter',
-    name: 'Dwarf Gem Cutter — 8 Direction Character Sprite Pack',
-    category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
-    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 2,
-    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
-    animationCount: 2, clipCount: 2,
-    animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
-    animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
-    animationScaleVariants: ['1×', '2×'],
-    animationOriginalFormat: 'PNG sprite sheets · JSON Hash atlas · WebP preview',
-    animationSourceType: '2D sprite animation',
-    animationZipSize: '12.35 MB',
-    animationWalkSpeed: '1.09 m/s', animationRunSpeed: '3.8 m/s', animationHeight: '1.39 m',
-    license: 'CC0 1.0 Universal',
-    creatorName: 'Grab3D', creatorUrl: 'https://grab3d.com', creatorOrigin: 'AI-assisted',
-    platforms: [{ name: 'Godot 4', icon: 'godot' }, { name: 'Unity', icon: 'unity' }, { name: 'Phaser', icon: 'phaser' }, { name: 'PixiJS', icon: 'pixijs' }, { name: 'TexturePacker', icon: 'texturepacker' }],
-    description: '', subcategories: ['Characters', '2D Sprite Animation'],
-    tags: ['dwarf', 'character', 'walk', 'run', 'isometric', '2D sprites', 'CC0'],
-    featured: true, date: '2026-12-13', downloads: []
-  },
-  {
-    id: 'animation-elderly-woman',
-    name: 'Elderly Woman — 8 Direction Character Sprite Pack',
-    category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
-    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 3,
-    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
-    animationCount: 2, clipCount: 2,
-    animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
-    animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
-    animationScaleVariants: ['1×', '2×'],
-    animationOriginalFormat: 'PNG sprite sheets · JSON Hash atlas · WebP preview',
-    animationSourceType: '2D sprite animation',
-    animationZipSize: '11.50 MB',
-    animationWalkSpeed: '1.29 m/s', animationRunSpeed: '4.8 m/s', animationHeight: '1.56 m',
-    license: 'CC0 1.0 Universal',
-    creatorName: 'Grab3D', creatorUrl: 'https://grab3d.com', creatorOrigin: 'AI-assisted',
-    platforms: [{ name: 'Godot 4', icon: 'godot' }, { name: 'Unity', icon: 'unity' }, { name: 'Phaser', icon: 'phaser' }, { name: 'PixiJS', icon: 'pixijs' }, { name: 'TexturePacker', icon: 'texturepacker' }],
-    description: '', subcategories: ['Characters', '2D Sprite Animation'],
-    tags: ['elderly woman', 'character', 'walk', 'run', 'isometric', '2D sprites', 'CC0'],
-    featured: true, date: '2026-12-13', downloads: []
-  },
-  {
-    id: 'animation-teen',
-    name: 'Teen — 8 Direction Character Sprite Pack',
-    category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
-    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 4,
-    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
-    animationCount: 2, clipCount: 2,
-    animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
-    animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
-    animationScaleVariants: ['1×', '2×'],
-    animationOriginalFormat: 'PNG sprite sheets · JSON Hash atlas · WebP preview',
-    animationSourceType: '2D sprite animation',
-    animationZipSize: '12.34 MB',
-    animationWalkSpeed: '1.32 m/s', animationRunSpeed: '4.8 m/s', animationHeight: '1.61 m',
-    license: 'CC0 1.0 Universal',
-    creatorName: 'Grab3D', creatorUrl: 'https://grab3d.com', creatorOrigin: 'AI-assisted',
-    platforms: [{ name: 'Godot 4', icon: 'godot' }, { name: 'Unity', icon: 'unity' }, { name: 'Phaser', icon: 'phaser' }, { name: 'PixiJS', icon: 'pixijs' }, { name: 'TexturePacker', icon: 'texturepacker' }],
-    description: '', subcategories: ['Characters', '2D Sprite Animation'],
-    tags: ['teen', 'character', 'walk', 'run', 'isometric', '2D sprites', 'CC0'],
-    featured: true, date: '2026-12-13', downloads: []
-  },
-  {
-    id: 'animation-goblin-tinkerer',
-    name: 'Goblin Tinkerer — 8 Direction Character Sprite Pack',
-    category: 'Animation', type: 'animation', price: 'Free',
-    image: 'assets/animation-previews/animation-static-contact-sheet.webp',
-    animationPreviewSheet: 'assets/animation-previews/animation-static-contact-sheet.webp', animationPreviewColumn: 5,
-    animationPreviewLabels: ['IDLE / FRONT', 'WALK POSE', 'RUN POSE', 'ALTERNATE ANGLE'],
-    animationCount: 2, clipCount: 2,
-    animationClipSpecs: [{ name: 'Walk', frames: 12, fps: 12 }, { name: 'Run', frames: 8, fps: 12 }, { name: 'Idle', frames: 1, still: true }],
-    animationDirections: 8, animationFps: 12, animationSpriteCount: 420,
-    animationScaleVariants: ['1×', '2×'],
-    animationOriginalFormat: 'PNG sprite sheets · JSON Hash atlas · WebP preview',
-    animationSourceType: '2D sprite animation',
-    animationZipSize: '8.33 MB',
-    animationWalkSpeed: '0.83 m/s', animationRunSpeed: '2.9 m/s', animationHeight: '1.08 m',
-    license: 'CC0 1.0 Universal',
-    creatorName: 'Grab3D', creatorUrl: 'https://grab3d.com', creatorOrigin: 'AI-assisted',
-    platforms: [{ name: 'Godot 4', icon: 'godot' }, { name: 'Unity', icon: 'unity' }, { name: 'Phaser', icon: 'phaser' }, { name: 'PixiJS', icon: 'pixijs' }, { name: 'TexturePacker', icon: 'texturepacker' }],
-    description: '', subcategories: ['Characters', '2D Sprite Animation'],
-    tags: ['goblin', 'character', 'walk', 'run', 'isometric', '2D sprites', 'CC0'],
-    featured: true, date: '2026-12-13', downloads: []
+    "id": "kinemiq-free-humanoid-animation-pack",
+    "name": "KinemIQ — 35 Humanoid Game Animations",
+    "category": "Animation",
+    "type": "animation",
+    "price": "Free",
+    "image": "assets/animations/kinemiq-animation-cover.svg",
+    "subcategories": [
+      "3D Character Animations",
+      "Humanoid",
+      "Locomotion",
+      "Combat",
+      "Actions & Emotes"
+    ],
+    "shortDescription": "35 humanoid game animations · 66-bone rig · 30 fps · FBX + GLB · CC0 1.0.",
+    "description": "A real downloadable set of 35 humanoid game animations prepared by KinemIQ from Quaternius' Universal Animation Library. The pack includes idle, walk, run, sprint, crouch, jumps (take-off, airborne and landing), roll, punches, hit reactions, death, get-up, sit-down / stand-up, dance, climb, pick-up, and sword slash / idle / block moves. All clips share one 66-bone humanoid skeleton and are exported at 30 fps, with a mannequin character included. The animations are supplied under CC0 1.0 (public domain), so they may be used in commercial games without a required credit. Credit to KinemIQ and Quaternius is appreciated.",
+    "previewImages": [
+      "https://kinemiq.app/wp-content/themes/kinemiq/assets/app-timeline.webp?v=1792189566"
+    ],
+    "animationPreviewLabels": [
+      "GENEART COVER ART · ILLUSTRATIVE",
+      "KINEMIQ STUDIO · OFFICIAL SCREENSHOT"
+    ],
+    "previewNote": "The first image is original GeneArt promotional artwork, not a frame extracted from the pack. The second is an official KinemIQ Studio screenshot showing a humanoid character and animation timeline. Use the publisher's live preview link to inspect more motion.",
+    "previewUrl": "https://kinemiq.app/free-game-animations/",
+    "officialReleaseUrl": "https://github.com/Kinemiq/free-game-animations/releases/tag/v1.0",
+    "sourceUrl": "https://github.com/Kinemiq/free-game-animations",
+    "licenseUrl": "https://github.com/Kinemiq/free-game-animations/blob/main/LICENSE",
+    "creatorUrl": "https://kinemiq.app/free-game-animations/",
+    "creatorName": "KinemIQ (retargeting and packaging) · Quaternius (original animation source)",
+    "developer": "KinemIQ · Quaternius Universal Animation Library",
+    "license": "CC0 1.0 Universal · Public Domain",
+    "appVersion": "1.0",
+    "version": "1.0",
+    "updatedDate": "November 7, 2026 · Official v1.0 release",
+    "format": "FBX and GLB / glTF ZIP packages",
+    "fileSize": "FBX ZIP · 2.59 MB  |  GLB ZIP · 2.22 MB",
+    "compatibility": "Unity (Humanoid) · Unreal Engine · Blender · Godot",
+    "platforms": [
+      {
+        "name": "Unity · Humanoid",
+        "icon": "unity"
+      },
+      {
+        "name": "Unreal Engine",
+        "icon": "unreal"
+      },
+      {
+        "name": "Blender",
+        "icon": "blender"
+      },
+      {
+        "name": "Godot",
+        "icon": "godot"
+      }
+    ],
+    "animationCount": 35,
+    "clipCount": 35,
+    "animationFps": 30,
+    "animationSkeletonBones": 66,
+    "animationSkeleton": "One shared humanoid skeleton · 66 bones",
+    "animationSourceType": "3D humanoid character animation · FBX + GLB",
+    "animationClipGroups": [
+      "Locomotion: idle, walk, run, sprint and crouch.",
+      "Jumping and traversal: take-off, airborne, landing, roll and climb.",
+      "Combat: punches, hit reactions and sword slash / idle / block.",
+      "Character actions: death, get-up, sit-down / stand-up, dance and pick-up."
+    ],
+    "systemRequirements": [
+      "35 animation clips and a mannequin character are included in the downloadable pack.",
+      "All clips share one 66-bone humanoid skeleton and run at 30 fps.",
+      "Unity: import KinemIQ_Mannequin.fbx, set the rig to Humanoid, then set each animation clip to Copy From Other Avatar.",
+      "Unreal Engine, Blender and Godot: import the supplied FBX or GLB / glTF files and retarget to your character where needed."
+    ],
+    "features": [
+      "35 humanoid game animation clips in one shared skeleton.",
+      "66-bone rig at 30 frames per second.",
+      "Idle, walk, run, sprint and crouch movement.",
+      "Jump take-off, airborne, landing and roll actions.",
+      "Punches, hit reactions, death and get-up animations.",
+      "Dance, climb, pick-up and sword moves.",
+      "Includes a mannequin character for testing and retargeting.",
+      "CC0 1.0 public-domain licence for personal and commercial use."
+    ],
+    "installationSteps": [
+      "Download the FBX ZIP for Unity, Unreal Engine or Blender, or the GLB ZIP for Godot, Blender and other glTF-compatible tools.",
+      "Extract the downloaded ZIP into a project folder.",
+      "Unity: import KinemIQ_Mannequin.fbx and set its rig to Humanoid. For each clip, choose Copy From Other Avatar.",
+      "Unreal Engine: import the FBX files and retarget the shared humanoid skeleton to your project's character skeleton.",
+      "Blender: use File → Import → FBX or glTF 2.0, then inspect the imported actions in the Action Editor.",
+      "Godot: import the GLB / glTF pack and use the included humanoid mannequin and animation clips."
+    ],
+    "tags": [
+      "3D Animation",
+      "Game Ready",
+      "Humanoid",
+      "FBX",
+      "GLB",
+      "Unity",
+      "Unreal Engine",
+      "Blender",
+      "Godot",
+      "CC0 1.0",
+      "Commercial Use"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloads": [
+      {
+        "label": "Download FBX Animation Pack · ZIP",
+        "platform": "2.59 MB · Unity Humanoid · Unreal Engine · Blender",
+        "url": "https://github.com/Kinemiq/free-game-animations/releases/download/v1.0/KinemIQ_Free_Animations_CC0_FBX.zip"
+      },
+      {
+        "label": "Download GLB / glTF Animation Pack · ZIP",
+        "platform": "2.22 MB · Godot · Blender · glTF compatible tools",
+        "url": "https://github.com/Kinemiq/free-game-animations/releases/download/v1.0/KinemIQ_Free_Animations_CC0_GLB.zip"
+      }
+    ]
   },
   {
     id: 'vrm-character-demo',
@@ -8620,66 +8608,6 @@ function creatorOriginBadgeMarkup(asset) {
   if (origin.key === 'unset') return '';
   return '<span class="asset-origin-badge is-' + origin.key + '">' + escapeHTML(origin.label) + '</span>';
 }
-function getAnimationReferenceStyles() {
-  return [
-    {
-      id: 'walk', title: 'Walk Cycle', type: 'LOCOMOTION', position: 'walk',
-      detail: 'A steady locomotion reference for studying foot contact, body rhythm and natural weight shifts.',
-      focus: 'Grounded movement'
-    },
-    {
-      id: 'run', title: 'Run Cycle', type: 'LOCOMOTION', position: 'run',
-      detail: 'A faster movement reference focused on stride rhythm, forward momentum and coordinated arm motion.',
-      focus: 'Fast locomotion'
-    },
-    {
-      id: 'dance', title: 'Dance Motion', type: 'PERFORMANCE', position: 'dance',
-      detail: 'A performance reference for expressive posing, rhythmic movement and smooth transitions between beats.',
-      focus: 'Expressive motion'
-    },
-    {
-      id: 'jump', title: 'Jump & Land', type: 'ACTION', position: 'jump',
-      detail: 'An action reference that highlights anticipation, take-off, the airborne pose and a balanced landing.',
-      focus: 'Full-body action'
-    }
-  ];
-}
-function showAnimationReferenceDetail(asset, referenceId) {
-  const reference = getAnimationReferenceStyles().find(item => item.id === referenceId);
-  if (!reference) return;
-
-  window.clearInterval(geneArtAnimationPlayerTimer);
-  geneArtAnimationPlayerTimer = 0;
-
-  const page = '<div class="ga-animation-detail-page ga-animation-reference-detail">' +
-    '<header class="ga-animation-topbar"><button type="button" data-animation-reference-back aria-label="Back to animation pack">← <span>BACK TO PACK</span></button><span>GENEART <i>/</i> ANIMATION</span><small>MOTION REFERENCE</small></header>' +
-    '<main class="ga-animation-content">' +
-      '<div class="ga-animation-reference-detail-layout">' +
-        '<section class="ga-animation-reference-detail-stage"><div class="ga-animation-reference-art is-' + reference.position + ' is-expanded" role="img" aria-label="' + escapeHTML(reference.title) + ' reference image"></div><div class="ga-animation-reference-stage-caption"><span>VISUAL REFERENCE</span><strong>REF / ' + escapeHTML(reference.id.toUpperCase()) + '</strong></div></section>' +
-        '<aside class="ga-animation-reference-info"><span class="ga-animation-reference-kicker">ANIMATION STYLE REFERENCE</span><h1>' + escapeHTML(reference.title) + '</h1><span class="ga-animation-reference-type">' + escapeHTML(reference.type) + '</span><p>' + escapeHTML(reference.detail) + '</p>' +
-          '<div class="ga-animation-reference-facts"><div><small>MOTION FOCUS</small><strong>' + escapeHTML(reference.focus) + '</strong></div><div><small>CONTENT TYPE</small><strong>Reference image</strong></div></div>' +
-          '<div class="ga-animation-reference-note"><span>ⓘ</span><p>This is a visual reference, not a downloadable animation pack. Verified asset details and download options appear on their own listings.</p></div>' +
-          '<button type="button" class="ga-animation-reference-back-button" data-animation-reference-back>← BACK TO ANIMATION PACK</button>' +
-        '</aside>' +
-      '</div>' +
-      '<footer class="ga-animation-footer"><span>GENEART / ANIMATION</span><span>FREE RESOURCES</span></footer>' +
-    '</main></div>';
-
-  openModal(page);
-  const panel = $('.modal-panel');
-  if (panel) panel.classList.add('ga-app-store-modal-panel');
-  const backdrop = $('#modalBackdrop');
-  if (backdrop) backdrop.classList.add('ga-fullscreen-detail-open');
-  const root = $('#modalContent');
-  if (!root) return;
-
-  root.querySelectorAll('[data-animation-reference-back]').forEach(button => {
-    button.addEventListener('click', () => showAnimationAsset(asset));
-  });
-  root.querySelectorAll('[data-animation-reference]').forEach(button => {
-    button.addEventListener('click', () => showAnimationReferenceDetail(asset, button.dataset.animationReference));
-  });
-}
 function relatedItemsMarkup(asset) {
   const category = String(asset && asset.category || 'Assets').trim();
   const isAudio = category === 'Audio';
@@ -11815,69 +11743,200 @@ let geneArtToolGalleryTimer = null;
 let geneArtAnimationPlayerTimer = null;
 
 function showAnimationAsset(asset) {
-  window.clearInterval(geneArtAnimationPlayerTimer);
-  geneArtAnimationPlayerTimer=0;
-  const saved=state.saved.includes(asset.id);
-  const clean=value=>{const s=String(value??'').trim();return !s||/^(not supplied|not specified|unknown|n\/a|none)$/i.test(s)?'':s;};
-  const creator=clean(asset.creatorName||asset.creator||asset.author);
-  const creatorUrl=safeDownloadURL(asset.creatorUrl||asset.creatorLink||asset.authorUrl);
-  // Animation listings use a static contact sheet only. Animated WebP, video and 3D sources are never mounted here.
-  const gallerySheetPath=clean(asset.animationPreviewSheet);
-  const gallerySheet=gallerySheetPath?geneArtResolveAssetUrl(gallerySheetPath):'';
-  const galleryColumn=Math.min(5,Math.max(0,Number(asset.animationPreviewColumn)||0));
-  const previewLabels=(Array.isArray(asset.animationPreviewLabels)?asset.animationPreviewLabels:[]).slice(0,4);
-  while(previewLabels.length<4)previewLabels.push('IMAGE '+String(previewLabels.length+1).padStart(2,'0'));
-  const count=Number(asset.animationCount||asset.totalAnimations||asset.clipCount);
-  const hasCount=Number.isFinite(count)&&count>0;
-  const license=clean(asset.license||asset.licence);
-  const attribution=getAssetAttribution(asset);
-  const downloads=(Array.isArray(asset.downloads)?asset.downloads:[]).map(item=>({...item,safeUrl:safeDownloadURL(item&&item.url)})).filter(item=>item.safeUrl);
-  const primaryDownload=downloads.length
-    ?'<a class="ga-animation-download-button" href="'+escapeHTML(downloads[0].safeUrl)+'" rel="noopener" download><span>DOWNLOAD</span><b>↓</b></a>'
-    :'<button class="ga-animation-download-button is-disabled" type="button" disabled><span>DOWNLOAD</span><b>↓</b></button>';
-  const platformIcon=platform=>{
-    const name=String(platform&&platform.name||'').toLowerCase();
-    const label=escapeHTML(platform&&platform.name||'Compatible platform');
-    if(name.includes('godot'))return '<span class="ga-animation-platform-symbol is-godot" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#478CBF" d="M9.5598.683c-1.096.244-2.1812.5831-3.1983 1.0951.023.8981.081 1.7582.199 2.6323-.395.253-.81.47-1.178.766-.375.288-.7581.564-1.0971.9011-.6781-.448-1.3962-.869-2.1352-1.2411C1.3532 5.6934.608 6.6186 0 7.6546c.458.7411.936 1.4352 1.4521 2.0942h.014v6.3565c.012 0 .023.003.035.003l3.8963.376c.204.02.364.184.378.3891l.12 1.7201 3.3994.242.234-1.587c.03-.206.207-.358.415-.358h4.1114c.208 0 .385.152.415.358l.234 1.587 3.3993-.242.12-1.72a.4196.4196 0 01.378-.3891l3.8954-.376c.012 0 .023-.003.035-.003v-.5071h.002V9.7498h.014c.516-.659.994-1.3531 1.4521-2.0942-.608-1.036-1.3541-1.9611-2.1512-2.8192-.739.372-1.4571.793-2.1352 1.2411-.339-.337-.721-.613-1.096-.901-.369-.296-.7841-.5131-1.1781-.7661.117-.8741.175-1.7342.199-2.6323-1.0171-.512-2.1012-.851-3.1983-1.095-.438.736-.838 1.533-1.1871 2.3121-.414-.069-.829-.094-1.2461-.099h-.016c-.417.005-.832.03-1.2461.099-.349-.779-.749-1.576-1.1881-2.3121zM6.4765 9.9889c1.2971 0 2.3492 1.0511 2.3492 2.3482s-1.052 2.3482-2.3492 2.3482c-1.296 0-2.3482-1.051-2.3482-2.3482 0-1.297 1.0511-2.3482 2.3482-2.3482zm11.049 0c1.296 0 2.3482 1.0511 2.3482 2.3482s-1.0511 2.3482-2.3482 2.3482-2.3492-1.051-2.3492-2.3482c0-1.297 1.051-2.3481 2.3492-2.3481zm-10.824.9301c-.861 0-1.559.698-1.559 1.5591s.698 1.5582 1.559 1.5582c.8611 0 1.5592-.698 1.5592-1.5582 0-.86-.697-1.559-1.5591-1.559zm10.598.0001c-.8611 0-1.5582.697-1.5582 1.559s.697 1.5582 1.5581 1.5582c.8611 0 1.5592-.698 1.5592-1.5582s-.697-1.559-1.5592-1.559z"/></svg></span>';
-    if(name.includes('blender'))return '<span class="ga-animation-platform-symbol is-blender" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E87D0D" d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span>';
-    if(name.includes('unreal'))return '<span class="ga-animation-platform-symbol is-unreal" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#171717" d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></svg></span>';
-    if(name.includes('phaser'))return '<span class="ga-animation-platform-symbol is-phaser" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 20.7 7v10L12 21.6 3.3 17V7L12 2.4Z" fill="#ef7d32"/><path d="M14.9 6.6h-5L7.8 12h3.1l-1.3 5.4 6.6-7.7h-3.4l2.1-3.1Z" fill="#fff"/></svg></span>';
-    if(name.includes('pixi'))return '<span class="ga-animation-platform-symbol is-pixi" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 14.4 8l6.2-2.3-2.3 6.3 6 2.2-6.1 2.3 2.3 6.1-6.2-2.3-2.3 6.1-2.2-6.1-6.3 2.3 2.3-6.1-6.1-2.3 6.1-2.2L3.5 5.7 9.7 8 12 1.8Z" transform="translate(1.5 -1.5) scale(.92)" fill="#8b50cc"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></span>';
-    if(name.includes('texturepacker'))return '<span class="ga-animation-platform-symbol is-texturepacker" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1" fill="#26975c"/><rect x="13" y="3" width="8" height="5" rx="1" fill="#8bcf9f"/><rect x="13" y="10" width="8" height="11" rx="1" fill="#4b9dce"/><rect x="3" y="13" width="8" height="8" rx="1" fill="#e1b957"/></svg></span>';
-    if(name.includes('unity'))return '<span class="ga-animation-platform-symbol is-unity" role="img" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#171717" d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg></span>';
-    return '<span class="ga-animation-platform-symbol" role="img" aria-label="'+label+'" title="'+label+'"><span>'+escapeHTML(platform&&platform.icon||'◇')+'</span></span>';
+  const saved = state.saved.includes(asset.id);
+  const clean = value => {
+    const text = String(value ?? '').trim();
+    return !text || /^(not supplied|not specified|unknown|n\/a|none)$/i.test(text) ? '' : text;
   };
-  const platforms=(Array.isArray(asset.platforms)?asset.platforms:[]).filter(x=>x&&clean(x.name)).map(platformIcon).join('');
-  const licenseMarkup=license?'<div class="ga-animation-license-row"><span class="ga-animation-license-chip">'+escapeHTML(license)+'</span><button type="button" class="ga-animation-copy" data-copy-license="'+escapeHTML(attribution)+'" aria-label="Copy attribution" title="Copy asset, creator and license"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg></button></div>':'';
-  const creatorOrigin=clean(asset.creatorOrigin||asset.origin||'');
-  const creatorMarkup=creator?'<div class="ga-animation-creator-row"><div class="ga-animation-creator-ident"><strong>'+escapeHTML(creator)+'</strong>'+(creatorOrigin?'<small>'+escapeHTML(creatorOrigin)+'</small>':'')+'</div>'+(creatorUrl?'<a href="'+escapeHTML(creatorUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Visit creator page" title="Visit creator page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></a>':'<span class="ga-animation-creator-link-empty" aria-label="Creator link not added" title="Creator link not added"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></span>')+'</div>':'';
-  const colPosition=String(galleryColumn*20)+'%';
-  const slideshow=gallerySheet
-    ?'<div class="ga-animation-image-stage ga-animation-static-stage" data-animation-static-stage role="img" aria-label="'+escapeHTML(asset.name)+' still image 1 of 4" style="background-image:url(&quot;'+escapeHTML(gallerySheet)+'&quot;);background-size:600% 400%;background-position:'+colPosition+' 0%;"><button type="button" data-animation-step="-1" class="ga-animation-image-arrow is-prev" aria-label="Previous image">‹</button><button type="button" data-animation-step="1" class="ga-animation-image-arrow is-next" aria-label="Next image">›</button><span class="ga-animation-image-counter" data-animation-image-counter>01 / 04</span></div>'
-    :'<div class="ga-animation-empty-preview"><span>✦</span><strong>STATIC PREVIEW NOT ADDED</strong><small>Add still WebP images to this listing to display its slideshow.</small></div>';
-  const viewport=slideshow;
-  const controls='';
-  const thumbs=gallerySheet?'<div class="ga-animation-thumbnails ga-animation-static-thumbnails">'+previewLabels.map((label,index)=>'<button type="button" data-animation-thumb="'+index+'" class="'+(index===0?'is-active':'')+'" aria-label="Show '+escapeHTML(label)+'" aria-pressed="'+(index===0?'true':'false')+'" style="background-image:url(&quot;'+escapeHTML(gallerySheet)+'&quot;);background-size:600% 400%;background-position:'+colPosition+' '+String(index*100/3)+'%;"><span>'+String(index+1).padStart(2,'0')+'</span></button>').join('')+'</div>':'';
-  const clipSpecs=Array.isArray(asset.animationClipSpecs)?asset.animationClipSpecs:[];
-  const clipText=clipSpecs.map(item=>item.still?(item.name+' STILL'):(item.name+' '+item.frames+' FRAMES')).join(' · ');
-  const factItems=[asset.animationDirections?asset.animationDirections+' DIRECTIONS':'',asset.animationFps?asset.animationFps+' FPS':'',asset.animationSpriteCount?asset.animationSpriteCount+' SPRITES':'',(Array.isArray(asset.animationScaleVariants)?asset.animationScaleVariants.join(' / '):'')].filter(Boolean);
-  const specsMarkup=factItems.length?'<section class="ga-animation-spec-strip"><div class="ga-animation-spec-facts">'+factItems.map(item=>'<span>'+escapeHTML(item)+'</span>').join('')+'</div>'+(clipText?'<div class="ga-animation-spec-clips">'+escapeHTML(clipText)+'</div>':'')+(asset.animationWalkSpeed&&asset.animationRunSpeed?'<div class="ga-animation-spec-speed">WALK '+escapeHTML(asset.animationWalkSpeed)+' <i>·</i> RUN '+escapeHTML(asset.animationRunSpeed)+' <i>·</i> HEIGHT '+escapeHTML(asset.animationHeight||'')+'</div>':'')+'</section>':'';
-  openModal('<div class="ga-animation-detail-page"><header class="ga-animation-topbar"><button type="button" data-animation-back aria-label="Back to library">←</button><span>GENEART <i>/</i> ANIMATION</span><small>ANIMATION DETAILS</small></header><main class="ga-animation-content"><div class="ga-animation-main-grid"><section class="ga-animation-preview-column"><div class="ga-animation-preview-card"><div class="ga-animation-preview-heading"><span><i></i> '+'STATIC IMAGE SLIDESHOW'+'</span><small>'+'4 STILL IMAGES'+'</small></div><div class="ga-animation-viewport">'+viewport+'</div>'+controls+thumbs+'</div></section><aside class="ga-animation-product-panel"><div class="ga-animation-title-row"><div class="ga-animation-icon ga-animation-icon-static" role="img" aria-label="'+escapeHTML(asset.name)+' still preview" style="background-image:url(&quot;'+escapeHTML(gallerySheet)+'&quot;);background-size:600% 400%;background-position:'+String(galleryColumn*20)+'% 0%;"></div><div><h1 id="modalTitle">'+escapeHTML(asset.name)+'</h1></div></div>'+(hasCount?'<div class="ga-animation-pack-count"><strong>'+escapeHTML(count)+'</strong><span>ANIMATIONS</span></div>':'')+(licenseMarkup?'<section class="ga-animation-meta-block"><span class="ga-animation-meta-label">LICENSE</span>'+licenseMarkup+'</section>':'')+(platforms?'<section class="ga-animation-meta-block"><span class="ga-animation-meta-label">COMPATIBILITY</span><div class="ga-animation-platforms">'+platforms+'</div></section>':'')+(creatorMarkup?'<section class="ga-animation-meta-block"><span class="ga-animation-meta-label">CREATOR</span>'+creatorMarkup+'</section>':'')+'<div class="ga-animation-action-row">'+primaryDownload+'<button type="button" class="ga-animation-save" data-modal-save="'+escapeHTML(asset.id)+'" aria-label="'+(saved?'Remove from saved':'Save animation')+'">'+(saved?'♥':'♡')+'</button></div></aside></div>'+specsMarkup+relatedItemsMarkup(asset)+'<footer class="ga-animation-footer"><span>GENEART / ANIMATION</span><span>FREE RESOURCES</span></footer></main></div>');
-  const panel=$('.modal-panel');if(panel)panel.classList.add('ga-app-store-modal-panel');
-  const backdrop=$('#modalBackdrop');if(backdrop)backdrop.classList.add('ga-fullscreen-detail-open');
-  const root=$('#modalContent');bindAssetOpeners(root);
-  if(root)root.querySelectorAll('[data-animation-reference]').forEach(button=>button.addEventListener('click',()=>showAnimationReferenceDetail(asset,button.dataset.animationReference)));
-  const back=root&&root.querySelector('[data-animation-back]');if(back)back.addEventListener('click',closeModal);
-  if(gallerySheet&&root){
-    let current=0;
-    const setSlide=next=>{current=(next+4)%4;const stage=root.querySelector('[data-animation-static-stage]');if(stage){stage.style.backgroundPosition=colPosition+' '+String(current*100/3)+'%';stage.setAttribute('aria-label',asset.name+' still image '+(current+1)+' of 4');}const counter=root.querySelector('[data-animation-image-counter]');if(counter)counter.textContent=String(current+1).padStart(2,'0')+' / 04';root.querySelectorAll('[data-animation-thumb]').forEach(button=>{const active=Number(button.dataset.animationThumb)===current;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',active?'true':'false');});};
-    root.querySelectorAll('[data-animation-step]').forEach(button=>button.addEventListener('click',()=>setSlide(current+Number(button.dataset.animationStep))));
-    root.querySelectorAll('[data-animation-thumb]').forEach(button=>button.addEventListener('click',()=>setSlide(Number(button.dataset.animationThumb))));
+  const previews = Array.from(new Set([asset.image, ...(Array.isArray(asset.previewImages) ? asset.previewImages : [])].filter(Boolean)));
+  const labels = (Array.isArray(asset.animationPreviewLabels) ? asset.animationPreviewLabels : []).slice(0, previews.length);
+  while (labels.length < previews.length) labels.push('PREVIEW ' + String(labels.length + 1).padStart(2, '0'));
+  const count = Number(asset.animationCount || asset.clipCount);
+  const downloads = (Array.isArray(asset.downloads) ? asset.downloads : [])
+    .map(item => ({ ...item, safeUrl: safeDownloadURL(item && item.url) }))
+    .filter(item => item.safeUrl);
+  const license = clean(asset.license || asset.licence);
+  const attribution = getAssetAttribution(asset);
+  const firstPreview = previews[0] || '';
+
+  const previewMarkup = firstPreview
+    ? '<div class="ga-animation-image-stage">' +
+        '<img data-animation-slide-image src="' + escapeHTML(firstPreview) + '" alt="' + escapeHTML(asset.name) + ' preview image 1" decoding="async">' +
+        (previews.length > 1
+          ? '<button type="button" data-animation-step="-1" class="ga-animation-image-arrow is-prev" aria-label="Previous preview">‹</button>' +
+            '<button type="button" data-animation-step="1" class="ga-animation-image-arrow is-next" aria-label="Next preview">›</button>'
+          : '') +
+        '<span class="ga-animation-preview-label">' + escapeHTML(labels[0]) + '</span>' +
+        '<span class="ga-animation-image-counter" data-animation-image-counter>01 / ' + String(previews.length).padStart(2, '0') + '</span>' +
+      '</div>'
+    : '<div class="ga-animation-empty-preview"><span>✦</span><strong>PREVIEW NOT ADDED</strong></div>';
+
+  const thumbMarkup = previews.length > 1
+    ? '<div class="ga-animation-thumbnails" role="group" aria-label="Animation pack preview images">' +
+        previews.map((src, index) =>
+          '<button type="button" data-animation-thumb="' + index + '"' + (index === 0 ? ' class="is-active"' : '') +
+          ' aria-label="Show ' + escapeHTML(labels[index]) + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '">' +
+          '<img src="' + escapeHTML(src) + '" alt="" loading="lazy" decoding="async">' +
+          '<span>' + String(index + 1).padStart(2, '0') + '</span></button>'
+        ).join('') + '</div>'
+    : '';
+
+  const infoRows = [
+    ['Version', asset.appVersion || asset.version],
+    ['Included animations', Number.isFinite(count) && count > 0 ? count + ' clips' : ''],
+    ['Skeleton', asset.animationSkeleton],
+    ['Frame rate', asset.animationFps ? asset.animationFps + ' fps' : ''],
+    ['File formats', asset.format],
+    ['File sizes', asset.fileSize],
+    ['Compatibility', asset.compatibility],
+    ['License', license]
+  ].filter(([, value]) => clean(value));
+  const infoMarkup = infoRows.length
+    ? '<div class="ga-animation-info-list">' + infoRows.map(([label, value]) =>
+        '<div class="ga-animation-info-row"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(value) + '</strong></div>'
+      ).join('') + '</div>'
+    : '<p class="ga-animation-muted">Pack information is not available.</p>';
+
+  const downloadMarkup = downloads.length
+    ? '<div class="ga-animation-download-list">' + downloads.map(item =>
+        '<a class="ga-animation-download-row" href="' + escapeHTML(item.safeUrl) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span><strong>' + escapeHTML(item.label || 'Download pack') + '</strong><small>' +
+        escapeHTML(item.platform || item.format || 'Official package') +
+        '</small></span><b>↓</b></a>'
+      ).join('') + '</div>'
+    : '<div class="ga-animation-download-empty"><span>↓</span><div><strong>Official download not linked</strong><small>The publisher has not supplied a verified package link.</small></div></div>';
+
+  const resourceLinks = [
+    { url: asset.previewUrl, label: 'LIVE ANIMATION PREVIEW' },
+    { url: asset.officialReleaseUrl, label: 'OFFICIAL RELEASE' },
+    { url: asset.sourceUrl, label: 'SOURCE FILES & README' },
+    { url: asset.licenseUrl, label: 'CC0 LICENSE' }
+  ].map(item => ({ ...item, safeUrl: safeDownloadURL(item.url) })).filter(item => item.safeUrl);
+  const linksMarkup = resourceLinks.length
+    ? '<div class="ga-animation-extra-links">' + resourceLinks.map(item =>
+        '<a class="ga-animation-docs" href="' + escapeHTML(item.safeUrl) + '" target="_blank" rel="noopener noreferrer">' +
+        escapeHTML(item.label) + ' ↗</a>'
+      ).join('') + '</div>'
+    : '';
+
+  const licenseMarkup = license
+    ? '<div class="ga-animation-license-row"><span class="ga-animation-license-chip">' + escapeHTML(license) +
+      '</span><button type="button" class="ga-animation-copy" data-copy-license="' + escapeHTML(attribution) +
+      '" aria-label="Copy asset attribution and license" title="Copy asset attribution and license">COPY CREDIT</button></div>'
+    : '';
+  const features = Array.isArray(asset.features) ? asset.features.filter(Boolean) : [];
+  const featuresMarkup = features.length
+    ? '<section class="ga-animation-features"><div><span>PACK CONTENTS</span><h2>35 game-ready clips</h2></div><ul class="ga-animation-list">' +
+      features.map(item => '<li>' + escapeHTML(item) + '</li>').join('') + '</ul></section>'
+    : '';
+  const groups = Array.isArray(asset.animationClipGroups) ? asset.animationClipGroups.filter(Boolean) : [];
+  const groupsMarkup = groups.length
+    ? '<section class="ga-animation-detail-block"><h2>ANIMATION CATEGORIES</h2><ul class="ga-animation-list">' +
+      groups.map(item => '<li>' + escapeHTML(item) + '</li>').join('') + '</ul></section>'
+    : '';
+  const requirements = Array.isArray(asset.systemRequirements) ? asset.systemRequirements.filter(Boolean) : [];
+  const requirementsMarkup = requirements.length
+    ? '<section class="ga-animation-detail-block"><h2>COMPATIBILITY & IMPORT NOTES</h2><ul class="ga-animation-list">' +
+      requirements.map(item => '<li>' + escapeHTML(item) + '</li>').join('') + '</ul></section>'
+    : '';
+  const steps = Array.isArray(asset.installationSteps) ? asset.installationSteps.filter(Boolean) : [];
+  const stepsMarkup = steps.length
+    ? '<section class="ga-animation-detail-block"><h2>INSTALLATION</h2><ol class="ga-animation-list">' +
+      steps.map(item => '<li>' + escapeHTML(item) + '</li>').join('') + '</ol></section>'
+    : '';
+  const tags = (Array.isArray(asset.tags) ? asset.tags : []).filter(Boolean);
+  const tagsMarkup = tags.length
+    ? '<div class="ga-animation-tags">' + tags.map(tag => '<span>' + escapeHTML(tag) + '</span>').join('') + '</div>'
+    : '';
+
+  const primaryDownload = downloads.length
+    ? '<a class="ga-animation-download-button" href="' + escapeHTML(downloads[0].safeUrl) +
+      '" target="_blank" rel="noopener noreferrer"><span>DOWNLOAD FBX / GLB PACK</span><b>↓</b></a>'
+    : '<button class="ga-animation-download-button is-disabled" type="button" disabled><span>DOWNLOAD</span><b>↓</b></button>';
+
+  openModal(
+    '<div class="ga-animation-detail-page">' +
+      '<header class="ga-animation-topbar">' +
+        '<button type="button" data-animation-back aria-label="Back to library">← <span>BACK TO LIBRARY</span></button>' +
+        '<span>GENEART <i>/</i> ANIMATION</span><small>VERIFIED FREE PACK</small>' +
+      '</header>' +
+      '<main class="ga-animation-content">' +
+        '<div class="ga-animation-main-grid">' +
+          '<section class="ga-animation-preview-column">' +
+            '<div class="ga-animation-preview-card">' +
+              '<div class="ga-animation-preview-heading"><span><i></i> PACK PREVIEW GALLERY</span><small>' +
+                String(previews.length).padStart(2, '0') + ' IMAGES</small></div>' +
+              '<div class="ga-animation-viewport">' + previewMarkup + '</div>' +
+              thumbMarkup +
+            '</div>' +
+            '<div class="ga-animation-preview-footnote"><span>ⓘ</span><p>' +
+              escapeHTML(asset.previewNote || 'Static preview images only. No auto-playing animation is used on this page.') +
+            '</p></div>' +
+          '</section>' +
+          '<aside class="ga-animation-product-panel">' +
+            '<div class="ga-animation-title-row"><div class="ga-animation-icon ga-animation-icon-static" role="img" aria-label="Animation pack cover" style="background-image:url(&quot;' +
+              escapeHTML(asset.image || '') + '&quot;);background-size:cover;background-position:center"></div>' +
+              '<div><h1 id="modalTitle">' + escapeHTML(asset.name) + '</h1><p class="ga-animation-description">' +
+                escapeHTML(asset.shortDescription || '') + '</p></div></div>' +
+            '<div class="ga-animation-pack-count"><strong>' + (Number.isFinite(count) ? escapeHTML(count) : '—') +
+              '</strong><span>ANIMATIONS</span></div>' +
+            '<div class="ga-animation-action-row">' + primaryDownload +
+              '<button type="button" class="ga-animation-save" data-modal-save="' + escapeHTML(asset.id) +
+                '" aria-label="' + (saved ? 'Remove from saved' : 'Save animation pack') + '">' + (saved ? '♥ SAVED' : '♡ SAVE') + '</button>' +
+            '</div>' +
+            '<section class="ga-animation-detail-block"><h2>PACK INFORMATION</h2>' + infoMarkup + '</section>' +
+            (licenseMarkup ? '<section class="ga-animation-detail-block"><h2>LICENSE & ATTRIBUTION</h2>' + licenseMarkup + '</section>' : '') +
+            '<section class="ga-animation-detail-block"><h2>DOWNLOAD FILES</h2>' + downloadMarkup + '</section>' +
+            linksMarkup +
+            tagsMarkup +
+          '</aside>' +
+        '</div>' +
+        '<section class="ga-animation-detail-block"><h2>ABOUT THIS PACK</h2><p class="ga-animation-description">' +
+          escapeHTML(asset.description || '') + '</p></section>' +
+        groupsMarkup + requirementsMarkup + stepsMarkup +
+        featuresMarkup +
+        relatedItemsMarkup(asset) +
+        '<footer class="ga-animation-footer"><span>GENEART / ANIMATION</span><span>ONE VERIFIED CC0 PACK · FBX + GLB</span></footer>' +
+      '</main>' +
+    '</div>'
+  );
+
+  const panel = $('.modal-panel');
+  if (panel) panel.classList.add('ga-app-store-modal-panel');
+  const backdrop = $('#modalBackdrop');
+  if (backdrop) backdrop.classList.add('ga-fullscreen-detail-open');
+  const root = $('#modalContent');
+  bindAssetOpeners(root);
+  const back = root && root.querySelector('[data-animation-back]');
+  if (back) back.addEventListener('click', closeModal);
+
+  if (root && previews.length > 1) {
+    let current = 0;
+    const setSlide = next => {
+      current = (next + previews.length) % previews.length;
+      const image = root.querySelector('[data-animation-slide-image]');
+      if (image) {
+        image.src = previews[current];
+        image.alt = asset.name + ' preview image ' + (current + 1);
+      }
+      const label = root.querySelector('.ga-animation-preview-label');
+      if (label) label.textContent = labels[current];
+      const counter = root.querySelector('[data-animation-image-counter]');
+      if (counter) counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(previews.length).padStart(2, '0');
+      root.querySelectorAll('[data-animation-thumb]').forEach(button => {
+        const active = Number(button.dataset.animationThumb) === current;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    };
+    root.querySelectorAll('[data-animation-step]').forEach(button =>
+      button.addEventListener('click', () => setSlide(current + Number(button.dataset.animationStep)))
+    );
+    root.querySelectorAll('[data-animation-thumb]').forEach(button =>
+      button.addEventListener('click', () => setSlide(Number(button.dataset.animationThumb)))
+    );
   }
-
 }
-
-let geneArtArtRuntime = null;
 function geneArtResolveAssetUrl(path) {
   if (!path) return '';
   try {

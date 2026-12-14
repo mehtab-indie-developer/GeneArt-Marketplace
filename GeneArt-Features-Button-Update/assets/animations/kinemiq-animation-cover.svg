@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">KinemIQ 35 Humanoid Game Animations — GeneArt cover art</title>
+<desc id="desc">Original GeneArt promotional illustration of humanoid mannequins in idle, sprint, jump and combat poses. Illustrative cover art, not an extracted frame from the pack.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111e"/><stop offset=".56" stop-color="#0c2234"/><stop offset="1" stop-color="#07101a"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#1ba6a1" stop-opacity=".3"/><stop offset="1" stop-color="#1ba6a1" stop-opacity="0"/></radialGradient>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd29c"/><stop offset=".45" stop-color="#f28d47"/><stop offset="1" stop-color="#a94a2c"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7df3eb"/><stop offset="1" stop-color="#3379a6"/></linearGradient>
+ <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/><circle cx="800" cy="390" r="620" fill="url(#halo)"/>
+<g stroke="#55d5df" stroke-opacity=".12" stroke-width="2">
+ <path d="M0 150H1600M0 230H1600M0 310H1600M0 390H1600M0 470H1600M0 550H1600M0 630H1600M0 710H1600"/>
+ <path d="M130 0V770M250 0V770M370 0V770M490 0V770M610 0V770M730 0V770M850 0V770M970 0V770M1090 0V770M1210 0V770M1330 0V770M1450 0V770"/>
+</g>
+<path d="M0 700H1600" stroke="url(#metal)" stroke-opacity=".45" stroke-width="3"/>
+<g fill="#0b1825" opacity=".8" filter="url(#shadow)"><ellipse cx="245" cy="700" rx="112" ry="22"/><ellipse cx="620" cy="700" rx="120" ry="20"/><ellipse cx="1000" cy="700" rx="126" ry="20"/><ellipse cx="1370" cy="700" rx="120" ry="20"/></g>
+<g stroke="#341f32" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M240 282L185 405L175 522M280 282L330 405L335 520M245 435L220 560L218 676M280 435L310 560L312 676"/>
+ <path d="M610 285L545 370L485 410M675 290L750 330L795 390M632 430L555 540L495 638M680 430L738 525L820 565"/>
+ <path d="M990 275L905 225L855 166M1050 270L1138 224L1192 172M1000 430L940 520L875 565M1050 430L1105 500L1185 535"/>
+ <path d="M1370 300L1300 365L1255 330M1410 300L1460 230L1492 204M1375 430L1315 535L1260 625M1410 430L1470 520L1515 620"/>
+</g>
+<g fill="url(#body)" stroke="#5b2c35" stroke-width="5">
+ <circle cx="260" cy="185" r="43"/><path d="M218 241Q260 220 303 241L320 390Q300 425 260 428Q220 425 200 390Z"/><path d="M216 400Q260 380 304 400L292 455Q260 478 228 455Z"/>
+ <circle cx="645" cy="185" r="43"/><path d="M600 240Q646 222 688 246L708 395Q682 426 644 423Q602 420 583 390Z"/><path d="M600 395Q650 382 705 405L694 454Q651 475 612 448Z"/>
+ <circle cx="1022" cy="168" r="43"/><path d="M976 225Q1022 207 1064 232L1084 375Q1060 408 1020 410Q980 405 960 375Z"/><path d="M976 375Q1020 360 1075 384L1065 438Q1028 458 985 434Z"/>
+ <circle cx="1390" cy="185" r="43"/><path d="M1343 240Q1390 222 1435 246L1450 390Q1425 422 1385 425Q1348 421 1328 390Z"/><path d="M1340 392Q1390 375 1440 398L1428 454Q1390 476 1350 451Z"/>
+</g>
+<g fill="#4c2840" stroke="#9a5a65" stroke-width="4">
+ <circle cx="185" cy="405" r="16"/><circle cx="330" cy="405" r="16"/><circle cx="220" cy="560" r="16"/><circle cx="310" cy="560" r="16"/>
+ <circle cx="545" cy="370" r="17"/><circle cx="750" cy="330" r="17"/><circle cx="555" cy="540" r="17"/><circle cx="738" cy="525" r="17"/>
+ <circle cx="905" cy="225" r="17"/><circle cx="1138" cy="224" r="17"/><circle cx="940" cy="520" r="17"/><circle cx="1105" cy="500" r="17"/>
+ <circle cx="1300" cy="365" r="17"/><circle cx="1460" cy="230" r="17"/><circle cx="1315" cy="535" r="17"/><circle cx="1470" cy="520" r="17"/>
+</g>
+<rect x="64" y="760" width="1472" height="2" fill="url(#metal)" opacity=".7"/>
+<text x="80" y="820" fill="#f0f7ff" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="800" letter-spacing="6">35 HUMANOID GAME ANIMATIONS</text>
+<text x="82" y="862" fill="#92b8c8" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" letter-spacing="3">FBX / GLB  ·  66-BONE RIG  ·  30 FPS  ·  CC0 1.0</text>
+<text x="1510" y="862" text-anchor="end" fill="#66e0d1" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="800" letter-spacing="2">GENEART PROMOTIONAL ART</text>
+</svg>
