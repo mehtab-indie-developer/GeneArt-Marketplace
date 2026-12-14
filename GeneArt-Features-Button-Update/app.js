@@ -9624,6 +9624,8 @@ function vfxCardPreviewMarkup(asset) {
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const isAudioAsset = asset.category === 'Audio';
+  const is3DModelAsset = asset.category === '3D Models' &&
+    (asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz');
   const isAnimationAsset = asset.category === 'Animation' && !!asset.animationPreviewSheet;
   const animationCardColumn = Math.min(5,Math.max(0,Number(asset.animationPreviewColumn)||0));
   const animationCardPreview = isAnimationAsset ? '<div class="ga-animation-card-static" role="img" aria-label="'+escapeHTML(asset.name)+' still image preview" style="background-image:url(&quot;'+escapeHTML(geneArtResolveAssetUrl(asset.animationPreviewSheet))+'&quot;);background-size:600% 400%;background-position:'+String(animationCardColumn*20)+'% 0%;"></div>' : '';
@@ -9631,8 +9633,6 @@ function assetCard(asset) {
   const isUiAsset = asset.category === 'UI' && Array.isArray(asset.uiComponents);
   const isArtPainting = isArtAsset && asset.artViewerMode === 'slideshow';
   if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
-  const showsCreatorOrigin = asset.category === '3D Models' || isAudioAsset;
-  const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
   const previewContent = asset.category === 'VFX'
     ? vfxCardPreviewMarkup(asset)
     : isAnimationAsset
@@ -9640,6 +9640,22 @@ function assetCard(asset) {
       : asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
         ? modelCardPreviewMarkup(asset)
         : '<img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" decoding="async" fetchpriority="low">';
+
+  // 3D catalogue cards are intentionally minimal. The complete information,
+  // save action and download controls remain inside the Object Chamber page.
+  if (is3DModelAsset) {
+    return '<article class="asset-card asset-card-3d-model">' +
+      '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
+        '<div class="asset-preview asset-preview-3d-model">' + previewContent + '</div>' +
+        '<div class="asset-body asset-body-3d-model">' +
+          '<h3 title="' + escapeHTML(asset.name) + '">' + escapeHTML(asset.name) + '</h3>' +
+        '</div>' +
+      '</a>' +
+    '</article>';
+  }
+
+  const showsCreatorOrigin = isAudioAsset;
+  const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
   return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + (isUiAsset ? ' asset-card-ui' : '') + '">' +
     '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
       '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + (isUiAsset ? ' asset-preview-ui' : '') + '">' +
