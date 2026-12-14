@@ -148,3 +148,59 @@
     min-height:75px;
   }
 }
+
+
+/* ConvertHub: compact single banner placed immediately below results. */
+.ga-feature-ad-section.ga-converter-inline-ad{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  gap:4px;
+  width:min(500px,100%);
+  max-width:100%;
+  min-width:0;
+  margin:9px auto 10px;
+  padding:5px 8px 7px;
+  border:1px solid rgba(106,178,216,.14);
+  border-radius:8px;
+  background:rgba(10,22,36,.56);
+  box-shadow:none;
+}
+.ga-converter-inline-ad .ga-feature-ad-heading{
+  justify-content:flex-start;
+  width:100%;
+  color:#789bb2;
+  font-size:7px;
+  letter-spacing:.12em;
+  line-height:1;
+}
+.ga-converter-inline-ad .ga-feature-ad-heading small{display:none}
+.ga-converter-inline-ad .ga-feature-ad-banner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:480px;
+  min-width:0;
+  min-height:60px;
+  margin:0 auto;
+  overflow:visible;
+}
+.ga-converter-inline-ad .ga-feature-ad-banner iframe{
+  display:block;
+  max-width:100%;
+  margin-inline:auto;
+  border:0;
+}
+@media(max-width:620px){
+  .ga-feature-ad-section.ga-converter-inline-ad{
+    width:100%;
+    margin:7px auto 9px;
+    padding:4px 5px 6px;
+    border-radius:7px;
+  }
+  .ga-converter-inline-ad .ga-feature-ad-banner{
+    max-width:340px;
+    min-height:50px;
+  }
+}
