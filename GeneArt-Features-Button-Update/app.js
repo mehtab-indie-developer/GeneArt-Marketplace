@@ -3315,19 +3315,6 @@ const ASSETS = [
     downloads: []
   },
   {
-    id: 'vfx-particles', name: 'Prism Particle Burst', category: 'VFX', type: 'vfx', price: 'Free',
-    image: 'assets/previews/vfx-prism.svg', vfxScene: 'particles', subcategories: ['Particles', 'Energy'],
-    vfxType: 'Particle System · Energy Burst', vfxPipeline: 'Particle field · Bloom · Radial shockwave',
-    vfxQuality: 'Realtime interactive browser preview',
-    description: 'A cinematic energy burst built from orbiting particles, luminous filaments, a radiant core and an expanding shockwave. Adjust the environment, lighting, bloom, lightning and playback speed in the live viewport.',
-    format: 'Interactive Canvas VFX preview · procedural simulation', fileSize: 'Browser demo only · no source project attached',
-    compatibility: 'Workflow showcase for Unreal Engine 5, Unity URP/HDRP and Blender. Native project files are not included.',
-    platforms: [{ name: 'Unreal Engine 5', icon: 'U' }, { name: 'Unity URP / HDRP', icon: '◈' }, { name: 'Blender', icon: 'B' }, { name: 'Godot', icon: 'G' }],
-    license: 'ZGene Network Studio — showcase demo only; no source-file redistribution rights are granted.',
-    creatorName: 'ZGene Network Studio', tags: ['VFX', 'particles', 'energy', 'shockwave', 'bloom', 'realtime'],
-    featured: true, date: '2026-12-12', downloads: []
-  },
-  {
     id: 'vfx-arcstorm-lightning', name: 'Arcstorm Lightning Rift', category: 'VFX', type: 'vfx', price: 'Free',
     image: 'assets/previews/vfx-prism.svg', vfxScene: 'lightning', subcategories: ['Lightning', 'Storms'],
     vfxType: 'Electricity · Lightning Simulation', vfxPipeline: 'Branching bolts · plasma arcs · atmospheric flash',
