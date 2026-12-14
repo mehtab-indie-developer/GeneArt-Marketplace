@@ -8623,7 +8623,9 @@ function relatedItemsMarkup(asset) {
         ? vfxCardPreviewMarkup(item) +
           '<span class="ga-vfx-reference-stamp">REFERENCE ' + String(index + 1).padStart(2, '0') + '</span>' +
           '<span class="ga-vfx-reference-scene">' + escapeHTML(item.vfxType || subcategory) + '</span>'
-        : '<img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2">';
+        : is3DModel
+          ? modelCardPreviewMarkup(item)
+          : '<img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2">';
     return '<button class="mat-related-card ga-related-card' + (isVfx ? ' ga-vfx-reference-card' : '') + '" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.name) + '">' +
       '<span class="mat-related-preview' + (isVfx ? ' ga-vfx-reference-preview' : '') + '">' + preview + '</span>' +
       '<span class="mat-related-copy"><strong>' + escapeHTML(item.name) + '</strong><small>' + (isVfx ? 'VFX EXAMPLE · ' : '') + escapeHTML(subcategory) + (origin ? ' · ' + origin : '') + '</small>' +
@@ -9047,9 +9049,11 @@ function modelCardPreviewMarkup(asset) {
   const sketchfabId = getSketchfabModelId(asset);
   if (sketchfabId) {
     return '<div class="ga-model-card-art ga-model-card-sketchfab" aria-label="Interactive Sketchfab 3D model preview">' +
-      '<iframe class="ga-model-card-sketchfab-frame" src="' + escapeHTML(getSketchfabEmbedUrl(asset, true)) + '"' +
-      ' title="' + escapeHTML(asset.name) + ' interactive 3D preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"' +
-      ' allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen tabindex="-1" aria-hidden="true"></iframe>' +
+      '<iframe class="ga-model-card-sketchfab-frame" data-ga-sketchfab-src="' + escapeHTML(getSketchfabEmbedUrl(asset, true)) + '"' +
+      ' src="about:blank" title="' + escapeHTML(asset.name) + ' interactive 3D preview" loading="lazy"' +
+      ' referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; xr-spatial-tracking"' +
+      ' allowfullscreen tabindex="-1" aria-hidden="true"></iframe>' +
+      '<div class="ga-model-card-loading" data-ga-sketchfab-loading>3D MODEL READYING</div>' +
       '<small>LIVE 3D MODEL / OPEN OBJECT CHAMBER</small></div>';
   }
   const cachedPoster = getGeneArtModelPoster(asset.id);
@@ -9065,6 +9069,35 @@ function modelCardPreviewMarkup(asset) {
       ' exposure="1.08" camera-orbit="0deg 75deg auto" interaction-prompt="none"></model-viewer>' +
     '<div class="ga-model-card-loading" data-ga-model-card-loading>LOADING 3D MODEL PREVIEW</div>' +
     '<small>3D MODEL / OPEN VIEWER</small></div>';
+}
+function bootGeneArtSketchfabPreviews(root) {
+  const scope = root || document;
+  const frames = Array.from(scope.querySelectorAll('iframe[data-ga-sketchfab-src]'));
+  if (!frames.length) return;
+  const start = frame => {
+    if (!frame || frame.dataset.gaSketchfabStarted === 'true') return;
+    const url = frame.dataset.gaSketchfabSrc;
+    if (!url) return;
+    frame.dataset.gaSketchfabStarted = 'true';
+    frame.addEventListener('load', () => {
+      const loading = frame.closest('.ga-model-card-art')?.querySelector('[data-ga-sketchfab-loading]');
+      if (loading) loading.classList.add('is-hidden');
+    }, { once: true });
+    frame.src = url;
+    delete frame.dataset.gaSketchfabSrc;
+  };
+  if (!('IntersectionObserver' in window)) {
+    frames.forEach(start);
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      start(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { root: null, rootMargin: '280px 0px', threshold: 0.01 });
+  frames.forEach(frame => observer.observe(frame));
 }
 function bootGeneArtModelCardPreviews(root) {
   const viewers = Array.from((root || document).querySelectorAll('model-viewer[data-ga-model-card-viewer]'));
@@ -9840,6 +9873,7 @@ function renderAssets() {
   bindAssetOpeners(grid);
   bindGeneArtAudioTrackPlayers(grid);
   bootGeneArtModelCardPreviews(grid);
+  bootGeneArtSketchfabPreviews(grid);
   const empty = $('#emptyState');
   if (empty) empty.hidden = displayedCount !== 0;
   grid.hidden = displayedCount === 0;
@@ -10595,6 +10629,7 @@ function show3DModelAsset(asset) {
   const panel = $('.modal-panel');
   if (panel) panel.classList.add('ga-model-modal-panel');
   bindAssetOpeners($('#modalContent'));
+  bootGeneArtSketchfabPreviews($('#modalContent'));
   init3DModelViewer(asset);
 }
 
@@ -10975,17 +11010,21 @@ function init3DModelViewer(asset) {
   if (sketchfabId && stage && canvas && page) {
     const embed = document.createElement('iframe');
     embed.className = 'ga-model-sketchfab-viewport';
-    embed.src = getSketchfabEmbedUrl(asset, false);
     embed.title = (asset.name || 'GeneArt') + ' interactive 3D model';
     embed.loading = 'eager';
     embed.referrerPolicy = 'strict-origin-when-cross-origin';
     embed.allow = 'autoplay; fullscreen; xr-spatial-tracking';
     embed.allowFullscreen = true;
     embed.setAttribute('frameborder', '0');
+    embed.addEventListener('load', () => {
+      if (status) status.textContent = 'LIVE 3D MODEL';
+      if (loading) loading.classList.add('is-hidden');
+    }, { once: true });
     canvas.replaceWith(embed);
     page.classList.add('ga-model-sketchfab-mode');
     if (loading) loading.classList.add('is-hidden');
-    if (status) status.textContent = 'SKETCHFAB 3D VIEWER READY';
+    if (status) status.textContent = 'CONNECTING TO 3D MODEL';
+    embed.src = getSketchfabEmbedUrl(asset, false);
     return;
   }
   if (!stage || !canvas || !page) return;
