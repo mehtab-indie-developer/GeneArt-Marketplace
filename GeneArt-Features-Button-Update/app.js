@@ -9045,12 +9045,13 @@ function modelCardPreviewMarkup(asset) {
   }
   return '<div class="ga-model-card-art ga-model-card-live" aria-label="Live 3D model preview">' +
     '<model-viewer class="ga-model-card-viewer" data-ga-model-card-viewer data-model-id="' + escapeHTML(asset.id) + '"' +
-      ' src="' + escapeHTML(asset.modelViewerUrl) + '" alt="' + escapeHTML(asset.name) + '"' +
+      ' data-ga-model-src="' + escapeHTML(asset.modelViewerUrl) + '" alt="' + escapeHTML(asset.name) + '"' +
       ' loading="lazy" reveal="auto" auto-rotate rotation-per-second="22deg" shadow-intensity="1"' +
       ' exposure="1.08" camera-orbit="0deg 75deg auto" interaction-prompt="none"></model-viewer>' +
-    '<div class="ga-model-card-loading" data-ga-model-card-loading>LOADING 3D MODEL PREVIEW</div>' +
-    '<small>3D MODEL / OPEN VIEWER</small></div>';
+    '<div class="ga-model-card-loading" data-ga-model-card-loading>3D PREVIEW READY · LOADING WHEN VISIBLE</div>' +
+    '<small>LIVE 3D MODEL / OPEN VIEWER</small></div>';
 }
+
 function bootGeneArtSketchfabPreviews(root) {
   const scope = root || document;
   const frames = Array.from(scope.querySelectorAll('iframe[data-ga-sketchfab-src]'));
@@ -9101,38 +9102,108 @@ function bootGeneArtSketchfabPreviews(root) {
   frames.forEach(frame => observer.observe(frame));
 }
 function bootGeneArtModelCardPreviews(root) {
-  const viewers = Array.from((root || document).querySelectorAll('model-viewer[data-ga-model-card-viewer]'));
+  const scope = root || document;
+  const viewers = Array.from(scope.querySelectorAll('model-viewer[data-ga-model-card-viewer][data-ga-model-src]'));
   if (!viewers.length) return;
-  ensureGeneArtModelViewer().then(() => {
-    viewers.forEach(viewer => {
-      if (viewer.dataset.gaPreviewBound === 'true') return;
-      viewer.dataset.gaPreviewBound = 'true';
+
+  // Only fetch the viewer runtime and model files as their cards approach the viewport.
+  // Keep at most two model downloads active so a large category cannot flood the network.
+  const queue = [];
+  let active = 0;
+  let runtimePromise = null;
+
+  const pump = () => {
+    while (active < 2 && queue.length) {
+      const viewer = queue.shift();
+      if (!viewer || !viewer.isConnected || viewer.dataset.gaPreviewStarted === 'true') continue;
+
+      viewer.dataset.gaPreviewStarted = 'true';
+      active += 1;
       const loading = viewer.closest('.ga-model-card-art')?.querySelector('[data-ga-model-card-loading]');
-      viewer.addEventListener('progress', event => {
-        if (!loading || loading.classList.contains('is-hidden')) return;
-        const percent = Math.round(((event.detail && event.detail.totalProgress) || 0) * 100);
-        loading.textContent = 'LOADING 3D MODEL ' + percent + '%';
-      });
-      viewer.addEventListener('load', () => {
-        if (loading) loading.classList.add('is-hidden');
-      }, { once: true });
-      viewer.addEventListener('error', () => {
-        if (loading) {
-          loading.textContent = '3D MODEL COULD NOT LOAD';
-          loading.classList.add('is-error');
+      let finished = false;
+      let timeoutId = 0;
+
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (timeoutId) window.clearTimeout(timeoutId);
+        active = Math.max(0, active - 1);
+        pump();
+      };
+
+      const startModel = async () => {
+        try {
+          runtimePromise = runtimePromise || ensureGeneArtModelViewer();
+          await runtimePromise;
+          if (!viewer.isConnected) {
+            finish();
+            return;
+          }
+
+          viewer.addEventListener('progress', event => {
+            if (!loading || loading.classList.contains('is-hidden')) return;
+            const percent = Math.round(((event.detail && event.detail.totalProgress) || 0) * 100);
+            loading.textContent = 'LOADING 3D MODEL ' + percent + '%';
+          });
+
+          viewer.addEventListener('load', () => {
+            if (loading) loading.classList.add('is-hidden');
+            finish();
+          }, { once: true });
+
+          viewer.addEventListener('error', () => {
+            if (loading) {
+              loading.textContent = '3D MODEL PREVIEW UNAVAILABLE';
+              loading.classList.add('is-error');
+            }
+            finish();
+          }, { once: true });
+
+          viewer.setAttribute('loading', 'eager');
+          viewer.setAttribute('src', viewer.dataset.gaModelSrc);
+          delete viewer.dataset.gaModelSrc;
+
+          timeoutId = window.setTimeout(() => {
+            if (loading && !loading.classList.contains('is-hidden')) {
+              loading.textContent = 'MODEL TAKING LONGER TO LOAD · OPEN VIEWER';
+            }
+            finish();
+          }, 20000);
+        } catch (error) {
+          if (loading) {
+            loading.textContent = '3D VIEWER UNAVAILABLE · CHECK CONNECTION';
+            loading.classList.add('is-error');
+          }
+          console.error('GeneArt model preview runtime error:', error);
+          finish();
         }
-      }, { once: true });
-    });
-  }).catch(error => {
-    viewers.forEach(viewer => {
-      const loading = viewer.closest('.ga-model-card-art')?.querySelector('[data-ga-model-card-loading]');
-      if (loading) {
-        loading.textContent = '3D VIEWER UNAVAILABLE';
-        loading.classList.add('is-error');
-      }
-    });
-    console.error('GeneArt model preview runtime error:', error);
-  });
+      };
+
+      startModel();
+    }
+  };
+
+  const enqueue = viewer => {
+    if (!viewer || viewer.dataset.gaPreviewQueued === 'true' || viewer.dataset.gaPreviewStarted === 'true') return;
+    viewer.dataset.gaPreviewQueued = 'true';
+    queue.push(viewer);
+    pump();
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        enqueue(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { root: null, rootMargin: '180px 0px', threshold: 0.01 });
+
+    viewers.forEach(viewer => observer.observe(viewer));
+  } else {
+    // Older browsers still get previews, but the two-at-a-time queue prevents a load spike.
+    viewers.forEach(enqueue);
+  }
 }
 
 function audioArtworkMarkup(asset) {
