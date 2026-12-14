@@ -3491,7 +3491,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'game',
     price: 'Free',
-    image: 'https://f-droid.org/repo/com.unciv.app/en-US/icon_sZApOXTOdudh1zFJUN27SZ-DHeo2Pf1WHAKLDWBB4oA=.png',
+    image: 'assets/app-demo/unciv/icon.png',
     developer: 'Yair Morgenstern',
     creatorName: 'Yair Morgenstern',
     creatorUrl: 'https://github.com/yairm210',
@@ -3519,9 +3519,10 @@ const ASSETS = [
       { name: 'Linux 64-bit', icon: 'L' }
     ],
     screenshots: [
-      'https://play-lh.googleusercontent.com/FiLm6k7A4OskcIbpL5PjZL14uk5SzmjHKkNyX6SfajrvyRfi4S6uEdlv83cJqB5CMOpWlyj_XmJOLoMdFssofQ=w526-h296',
-      'https://play-lh.googleusercontent.com/IVvuIY-nqFM3JqC8cfWv9C-8r88t1UFHrQJB_8h9QiNGGTYxZvJy1RM2Nhm42ocK9G0VdLzkCRvMuZxTIPSk=w526-h296',
-      'https://play-lh.googleusercontent.com/9UmzituO1PP6Gbwsud0ObUmLu3N_ihjE2opsaMjYh52RHGzLg0YZ67eKSQul8Ca-AgwP46zG94pNL2nkbJGrI3U=w526-h296'
+      'assets/app-demo/unciv/screenshot-01-world.jpg',
+      'assets/app-demo/unciv/screenshot-02-city.jpg',
+      'assets/app-demo/unciv/screenshot-03-civilizations.jpg',
+      'assets/app-demo/unciv/screenshot-04-technology.jpg'
     ],
     format: 'Android APK · Windows ZIP/MSI · Linux ZIP · Java JAR',
     fileSize: 'Android APK 26.4 MiB · desktop packages 55.4–100.3 MiB',
@@ -3536,7 +3537,7 @@ const ASSETS = [
     ],
     contentRating: 'Everyone',
     license: 'Open source · Mozilla Public License 2.0 (MPL-2.0)',
-    licenseNotes: 'F-Droid identifies the app as MPL-2.0; the upstream GitHub repository lists MPL-2.0 and CC0-1.0 licenses. Individual bundled assets or community mods may carry separate notices. Check the upstream license files before redistribution.',
+    licenseNotes: 'The Unciv project lists MPL-2.0 and CC0-1.0 licenses. Screenshots and icon are copied from the project’s own Fastlane store artwork folder for this reference listing; see the upstream repository and license notices before reusing or redistributing any game artwork or mods.',
     rating: 4.5,
     reviewCount: '55K Google Play reviews',
     downloadCount: '1M+ Google Play downloads',
