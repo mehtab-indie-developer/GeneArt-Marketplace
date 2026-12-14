@@ -30,9 +30,21 @@ function showGeneArtVFXAsset(asset) {
   const subtypes = (Array.isArray(asset.subcategories) ? asset.subcategories : []).join(' · ');
   const isSourcePack = !!(asset && asset.vfxAssetPack && asset.downloadUrl);
   const sourcePackPreviewMarkup = '<div class="ga-vfx-screen-shell"><div class="ga-vfx-screen ga-vfx-source-pack-screen">' +
-    '<img src="' + escapeHTML(geneArtResolveAssetUrl(asset.image || '')) + '" alt="' + escapeHTML(asset.name + ' original source preview') + '" loading="lazy" decoding="async">' +
-    '<span class="ga-vfx-source-pack-label">ORIGINAL SOURCE PACK PREVIEW · PNG TEXTURES</span>' +
+    '<img src="' + escapeHTML(geneArtResolveAssetUrl(asset.image || '')) + '" alt="' + escapeHTML(asset.name + ' official original particle atlas preview') + '" loading="lazy" decoding="async">' +
+    '<span class="ga-vfx-source-pack-label">' + escapeHTML(asset.vfxPreviewCaption || 'ORIGINAL SOURCE PACK PREVIEW · PNG TEXTURES') + '</span>' +
     '</div></div>';
+  const sourcePackDetailsMarkup = isSourcePack && Array.isArray(asset.vfxPackDetails) && asset.vfxPackDetails.length
+    ? '<div class="ga-vfx-info-divider"></div><div class="ga-vfx-spec-heading"><span>PACK CONTENTS</span><small>VERIFIED SOURCE FILES</small></div>' +
+      '<div class="ga-vfx-spec-grid">' + asset.vfxPackDetails.map(item =>
+        '<div><small>' + escapeHTML(item.label || 'DETAIL') + '</small><strong>' + escapeHTML(item.value || '') + '</strong></div>'
+      ).join('') + '</div>'
+    : '';
+  const sourcePackWorkflowMarkup = isSourcePack && Array.isArray(asset.vfxWorkflowGuidance) && asset.vfxWorkflowGuidance.length
+    ? '<div class="ga-vfx-info-divider"></div><div class="ga-vfx-spec-heading"><span>ENGINE WORKFLOW NOTES</span><small>TEXTURES ONLY · NO NATIVE PROJECTS</small></div>' +
+      '<div class="ga-vfx-spec-grid">' + asset.vfxWorkflowGuidance.map(item =>
+        '<div><small>' + escapeHTML(item.label || 'WORKFLOW') + '</small><strong>' + escapeHTML(item.value || '') + '</strong></div>'
+      ).join('') + '</div>'
+    : '';
   const sourcePackDownloadMarkup = '<div class="ga-vfx-transport ga-vfx-source-pack-transport">' +
     '<a class="ga-vfx-source-download" href="' + escapeHTML(geneArtResolveAssetUrl(asset.downloadUrl || '')) + '" download="' + escapeHTML(asset.downloadFilename || 'source-pack.zip') + '">↓ DOWNLOAD ORIGINAL SOURCE ZIP</a>' +
     '<span class="ga-vfx-transport-note">' + escapeHTML(asset.fileSize || 'SOURCE ZIP') + ' · ' + escapeHTML(license) + '</span>' +
@@ -91,6 +103,8 @@ function showGeneArtVFXAsset(asset) {
               '<div class="ga-vfx-spec-wide"><small>RENDER PIPELINE</small><strong>' + escapeHTML(asset.vfxPipeline || 'Procedural realtime effect') + '</strong></div>' +
               '<div class="ga-vfx-spec-wide"><small>PACKAGE STATUS</small><strong>' + (isSourcePack ? 'Original source ZIP attached · direct download available' : 'Interactive demo · source package not attached') + '</strong></div>' +
             '</div>' +
+            sourcePackDetailsMarkup +
+            sourcePackWorkflowMarkup +
             '<div class="ga-vfx-info-divider"></div>' +
             '<section class="ga-vfx-owner-block">' +
               '<div class="ga-vfx-meta-heading"><span>04 / CREATOR</span><small>ORIGIN & ATTRIBUTION</small></div>' +
