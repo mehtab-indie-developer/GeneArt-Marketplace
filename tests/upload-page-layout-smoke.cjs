@@ -6,6 +6,17 @@ const BASE = 'http://127.0.0.1:8787';
   const browser = await chromium.launch({ headless: true });
   const errors = [];
   try {
+    const noJsPage=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});
+    const initialRequests=[];
+    noJsPage.on('request',request=>initialRequests.push(new URL(request.url()).pathname));
+    const noJsResponse=await noJsPage.goto(BASE+'/upload.html',{waitUntil:'domcontentloaded',timeout:15000});
+    assert(noJsResponse&&noJsResponse.ok(),'Upload HTML must display without waiting for page JavaScript');
+    assert.equal(await noJsPage.locator('#gaCategorySelector [data-category]').count(),10,'All ten category buttons must be present in the initial HTML');
+    assert(await noJsPage.locator('#gaCategorySelector').isVisible(),'Category bar must appear before JavaScript starts');
+    assert(!initialRequests.includes('/styles.css'),'Upload page must not download the full marketplace stylesheet');
+    assert(!initialRequests.includes('/ads.js'),'Upload page must not wait for the advertising script');
+    await noJsPage.close();
+
     for (const viewport of [{width:1440,height:960},{width:390,height:844}]) {
       const page = await browser.newPage({ viewport });
       page.on('pageerror', error => errors.push(error.message));

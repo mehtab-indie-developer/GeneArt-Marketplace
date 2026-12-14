@@ -7,11 +7,11 @@
   <meta name="description" content="Submit creative assets to GeneArt for review.">
   <title>Upload to GeneArt — Creator Submissions</title>
   <link rel="icon" type="image/png" href="assets/pwa/geneart-favicon-32-20261214.png">
-  <link rel="stylesheet" href="styles.css?geneart-vfx-source-packs-20261214-01">
-  <link rel="stylesheet" href="upload.css?geneart-provider-upload-20261214-01">
+
+  <link rel="stylesheet" href="upload.css?geneart-fast-upload-20261215-01">
   <script src="upload.js?geneart-category-forms-20261214-03" defer></script>
-  <script src="ads.js?geneart-ad-units-20261215-01" defer></script>
-  <script src="upload-providers.js?geneart-provider-upload-20261214-01" defer></script>
+
+  <script src="upload-providers.js?geneart-fast-upload-20261215-01" defer></script>
 </head>
 <body>
   <main class="ga-app-submit-page ga-upload-page" id="uploadPageRoot">
@@ -34,7 +34,48 @@
         </div>
         <span class="ga-category-counter" id="gaCategoryCounter">10 CATEGORIES</span>
       </div>
-      <div class="ga-category-grid" id="gaCategorySelector" role="group" aria-label="Upload category"></div>
+      <div class="ga-category-grid" id="gaCategorySelector" role="group" aria-label="Upload category">
+        <button class="ga-category-button" type="button" data-category="Textures &amp; Materials" aria-pressed="false">
+          <span class="ga-category-number">01</span><span class="ga-category-icon">◈</span>
+          <span class="ga-category-name">Textures &amp; Materials</span><span class="ga-category-arrow">↗</span>
+        </button>
+        <button class="ga-category-button" type="button" data-category="3D Models" aria-pressed="false">
+          <span class="ga-category-number">02</span><span class="ga-category-icon">⬡</span>
+          <span class="ga-category-name">3D Models</span><span class="ga-category-arrow">↗</span>
+        </button>
+        <button class="ga-category-button" type="button" data-category="Audio" aria-pressed="false">
+          <span class="ga-category-number">03</span><span class="ga-category-icon">♫</span>
+          <span class="ga-category-name">Audio</span><span class="ga-category-arrow">↗</span>
+        </button>
+        <button class="ga-category-button" type="button" data-category="VRoid / VRM" aria-pressed="false">
+          <span class="ga-category-number">04</span><span class="ga-category-icon">◉</span>
+          <span class="ga-category-name">VRoid / VRM</span><span class="ga-category-arrow">↗</span>
+        </button>
+        <button class="ga-category-button" type="button" data-category="Apps &amp; Games" aria-pressed="false">
+          <span class="ga-category-number">05</span><span class="ga-category-icon">▣</span>
+          <span class="ga-category-name">Apps &amp; Games</span><span class="ga-category-arrow">↗</span>
+        </button>
+        <button class="ga-category-button" type="button" data-category="Tools" aria-pressed="false">
+          <span class="ga-category-number">06</span><span class="ga-category-icon">⌘</span>
+          <span class="ga-category-name">Tools</span><span class="ga-category-arrow">↗</span>
+        </button>
+        <button class="ga-category-button" type="button" data-category="Art" aria-pressed="false">
+          <span class="ga-category-number">07</span><span class="ga-category-icon">✧</span>
+          <span class="ga-category-name">Art</span><span class="ga-category-arrow">↗</span>
+        </button>
+        <button class="ga-category-button" type="button" data-category="VFX" aria-pressed="false">
+          <span class="ga-category-number">08</span><span class="ga-category-icon">✦</span>
+          <span class="ga-category-name">VFX</span><span class="ga-category-arrow">↗</span>
+        </button>
+        <button class="ga-category-button" type="button" data-category="Animation" aria-pressed="false">
+          <span class="ga-category-number">09</span><span class="ga-category-icon">▤</span>
+          <span class="ga-category-name">Animation</span><span class="ga-category-arrow">↗</span>
+        </button>
+        <button class="ga-category-button" type="button" data-category="UI" aria-pressed="false">
+          <span class="ga-category-number">10</span><span class="ga-category-icon">▦</span>
+          <span class="ga-category-name">UI</span><span class="ga-category-arrow">↗</span>
+        </button>
+      </div>
       <div class="ga-category-selection-note" id="gaCategoryPrompt" aria-live="polite">
         <span class="ga-category-note-symbol">✦</span>
         <span>Select a category above to load its dedicated upload form.</span>
@@ -154,10 +195,7 @@
       </div>
     </form>
 
-    <section class="ga-upload-ad-wrap" aria-label="Sponsored advertisement">
-      <span class="ga-ad-slot-label">ADVERTISEMENT</span>
-      <div class="ga-ad-slot-frame" data-ga-ad-slot="upload-footer" aria-label="Sponsored banner"></div>
-    </section>
+
     <footer class="ga-app-submit-footer ga-upload-footer">
       <span>GENEART / CREATOR UPLOAD</span><span>SUBMIT → REVIEW → APPROVE → PUBLISH</span>
     </footer>
