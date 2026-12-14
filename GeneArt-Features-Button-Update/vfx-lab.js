@@ -54,7 +54,7 @@ function showGeneArtVFXAsset(asset) {
       '<header class="ga-vfx-topbar">' +
         '<div class="ga-vfx-brand"><span class="ga-vfx-brand-mark">FX</span><div><strong>GENEART / VFX LAB</strong><small>INTERACTIVE EFFECT LIBRARY</small></div></div>' +
         '<div class="ga-vfx-top-status"><i></i> ' + (isSourcePack ? 'ORIGINAL ASSET PACK' : 'REALTIME VIEWPORT') + ' <span>·</span> ' + (isSourcePack ? 'SOURCE PNG FILES' : 'BROWSER SIMULATION') + '</div>' +
-        '<button type="button" class="ga-vfx-close" data-modal-close aria-label="Return to GeneArt home">← BACK TO HOME</button>' +
+        '<a class="ga-vfx-close" href="./index.html?home=1#top" aria-label="Return to GeneArt home">← BACK TO HOME</a>' +
       '</header>' +
       '<main class="ga-vfx-main">' +
         '<div class="ga-vfx-hero-grid">' +
@@ -137,15 +137,57 @@ function showGeneArtVFXAsset(asset) {
   const root = $('#modalContent .ga-vfx-detail-page');
   if (!root) return;
 
-  // Give the fullscreen VFX viewer its own direct exit handler so Home works
-  // even when an outer delegated click listener is interrupted.
+  // Use a real homepage URL for the exit control. A full navigation also clears
+  // stale modal/scroll locks if a previous viewer left the page in a bad state.
   const backHomeButton = root.querySelector('.ga-vfx-close');
-  if (backHomeButton && !backHomeButton.dataset.homeClickBound) {
-    backHomeButton.dataset.homeClickBound = 'true';
-    backHomeButton.addEventListener('click', event => {
+  if (backHomeButton) backHomeButton.setAttribute('href', './index.html?home=1#top');
+
+  // Source-pack pages do not start the live canvas runtime, so common actions
+  // must be bound here rather than only inside initGeneArtVFXViewport().
+  const creatorCopyButton = root.querySelector('[data-vfx-copy-creator]');
+  if (creatorCopyButton && !creatorCopyButton.dataset.copyClickBound) {
+    creatorCopyButton.dataset.copyClickBound = 'true';
+    creatorCopyButton.addEventListener('click', async event => {
       event.preventDefault();
       event.stopPropagation();
-      closeModal();
+      const originalLabel = creatorCopyButton.dataset.originalLabel || creatorCopyButton.textContent.trim() || 'COPY CREATOR';
+      creatorCopyButton.dataset.originalLabel = originalLabel;
+      creatorCopyButton.disabled = true;
+      creatorCopyButton.textContent = 'COPYING…';
+      try {
+        await copyTextToClipboard(creatorCopyButton.dataset.vfxCopyCreator || '');
+        creatorCopyButton.textContent = 'COPIED ✓';
+        showToast('Creator name copied.');
+      } catch (_) {
+        creatorCopyButton.textContent = 'RETRY COPY';
+        showToast('Could not copy the creator name. Check browser clipboard permissions.');
+      }
+      window.setTimeout(() => {
+        if (!creatorCopyButton.isConnected) return;
+        creatorCopyButton.disabled = false;
+        creatorCopyButton.textContent = originalLabel;
+      }, 1400);
+    });
+  }
+
+  const licenseCopyButton = root.querySelector('[data-copy-license]');
+  if (licenseCopyButton && !licenseCopyButton.dataset.vfxCopyClickBound) {
+    licenseCopyButton.dataset.vfxCopyClickBound = 'true';
+    licenseCopyButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      handleLicenseCopy(licenseCopyButton);
+    });
+  }
+
+  const saveButton = root.querySelector('.ga-vfx-save-button');
+  if (saveButton && !saveButton.dataset.vfxSaveClickBound) {
+    saveButton.dataset.vfxSaveClickBound = 'true';
+    saveButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleSaved(asset.id);
+      showGeneArtVFXAsset(asset);
     });
   }
 
@@ -421,17 +463,6 @@ function initGeneArtVFXViewport(asset) {
           }, 'image/png');
         }
       }
-    }
-    const copyCreator = event.target.closest('[data-vfx-copy-creator]');
-    if (copyCreator) {
-      const label = copyCreator.textContent;
-      try {
-        await copyTextToClipboard(copyCreator.dataset.vfxCopyCreator || '');
-        copyCreator.textContent = 'COPIED ✓'; showToast('Creator name copied.');
-      } catch (_) {
-        copyCreator.textContent = 'RETRY COPY'; showToast('Could not copy the creator name.');
-      }
-      window.setTimeout(() => { if (copyCreator.isConnected) copyCreator.textContent = label; }, 1400);
     }
   };
   const pointerMove = function (event) {
