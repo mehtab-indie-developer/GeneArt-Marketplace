@@ -107,31 +107,10 @@ function readProfiles(){
  try{const value=JSON.parse(localStorage.getItem(storeKey)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}
  catch(_){return {};}
 }
-const demoCreatorCode='GTV-TEST-CATALOGUE';
 function getCreatorProfileByCode(rawCode){
  const code=String(rawCode||'').trim().toUpperCase();
  const saved=readProfiles()[code];
- if(saved&&typeof saved==='object')return saved;
- if(code!==demoCreatorCode)return null;
- const demoVideos=(Array.isArray(window.GTV_TEST_FEED)?window.GTV_TEST_FEED:[])
-  .filter(video=>video&&typeof video==='object')
-  .map(video=>({
-   ...video,
-   contentType:['short','shorts'].includes(String(video.contentType||'video').toLowerCase())?'short':'video',
-   status:'approved',
-   approved:true
-  }));
- if(!demoVideos.length)return null;
- return {
-  name:'GTV Beta Test Catalogue',
-  bio:'Demo creator profile. This sample account lets you test GTV Beta Version subscriptions and browse the catalogue videos and Shorts.',
-  avatar:'avatar-01',
-  youtubeChannelUrl:'',
-  platforms:[],
-  socials:[],
-  videos:demoVideos,
-  createdAt:''
- };
+ return saved&&typeof saved==='object'?saved:null;
 }
 function writeProfiles(value){
  try{localStorage.setItem(storeKey,JSON.stringify(value));return true;}catch(_){return false;}
@@ -632,10 +611,10 @@ function getCreatorDetailItems(item,profile){
  const items=videos.filter(video=>{
   if(!video||typeof video!=='object')return false;
   const status=String(video.status||'').toLowerCase();
-  return isOwner||video.approved===true||status==='approved'||code===demoCreatorCode;
+  return isOwner||video.approved===true||status==='approved';
  }).map(video=>{
   const rawType=String(video.contentType||'video').toLowerCase();
-  return {video,profile,gCode:code,contentType:rawType==='short'||rawType==='shorts'?'short':'video',isTest:code===demoCreatorCode};
+  return {video,profile,gCode:code,contentType:rawType==='short'||rawType==='shorts'?'short':'video'};
  });
  if(item&&item.video&&!items.some(entry=>entry.video===item.video||(entry.video.id&&entry.video.id===item.video.id)))items.unshift({...item,profile});
  return items.sort((a,b)=>new Date(b.video.createdAt||0).getTime()-new Date(a.video.createdAt||0).getTime());
@@ -941,13 +920,6 @@ function getApprovedFeedVideos(){
    items.push({video,profile,gCode:code,contentType});
   });
  });
- const testProfile={name:'GTV Beta Test Catalogue',avatar:'avatar-01'};
- (Array.isArray(window.GTV_TEST_FEED)?window.GTV_TEST_FEED:[]).forEach(video=>{
-  if(!video||typeof video!=='object')return;
-  const rawType=String(video.contentType||'video').toLowerCase();
-  const contentType=rawType==='short'||rawType==='shorts'?'short':'video';
-  items.push({video,profile:testProfile,gCode:'GTV-TEST-CATALOGUE',contentType,isTest:true});
- });
  return items.sort((a,b)=>new Date(b.video.createdAt||0).getTime()-new Date(a.video.createdAt||0).getTime());
 }
 function createFeedVideoCard(item){
@@ -967,17 +939,17 @@ function createFeedVideoCard(item){
  const info=document.createElement('div');info.className='gtv-feed-video-info';
  const creatorRow=document.createElement('div');creatorRow.className='gtv-feed-creator-row';
  const avatar=makeAvatarFrame(profile.avatar||'avatar-01');avatar.classList.add('gtv-feed-creator-avatar');creatorRow.append(avatar);
- const creator=item.isTest?document.createElement('span'):document.createElement('button');
- creator.className='gtv-feed-creator-name'+(item.isTest?' gtv-feed-creator-static':' gtv-feed-creator-profile-link');
+ const creator=document.createElement('button');
+ creator.type='button';
+ creator.className='gtv-feed-creator-name gtv-feed-creator-profile-link';
  creator.textContent=String(profile.name||'GTV Beta Version creator');
- if(item.isTest){creator.title='Separate GTV Beta Version test catalogue';}
- else{creator.type='button';creator.title='Open creator profile';creator.addEventListener('click',()=>showProfile(item.gCode));}
+ creator.title='Open creator profile';
+ creator.addEventListener('click',()=>showProfile(item.gCode));
  creatorRow.append(creator);
  const title=document.createElement('button');title.type='button';title.className='gtv-feed-video-title gtv-feed-video-title-display';
  title.textContent=String(video.title||'Untitled video');title.addEventListener('click',()=>showVideoDetail(item));
  const tags=document.createElement('div');tags.className='gtv-feed-video-tags';
  const typeTag=document.createElement('span');typeTag.className='gtv-video-type-tag';typeTag.textContent=item.contentType==='short'?'SHORT':'VIDEO';tags.append(typeTag);
- if(item.isTest){const testTag=document.createElement('span');testTag.className='gtv-test-content-tag';testTag.textContent='TEST DATA';tags.append(testTag);}
  (Array.isArray(video.categories)?video.categories:[]).forEach(category=>{
   const tag=document.createElement('span');tag.className='gtv-video-category-tag';tag.textContent=String(category);tags.append(tag);
  });
@@ -989,7 +961,6 @@ function createFeedVideoCard(item){
  const gtvSubscribe=document.createElement('button');gtvSubscribe.type='button';gtvSubscribe.className='gtv-gtv-subscribe-button';
  updateSubscriptionButton(gtvSubscribe,item.gCode);
  gtvSubscribe.addEventListener('click',()=>setCreatorSubscription(item.gCode,!isSubscribed(item.gCode)));
- if(item.isTest)gtvSubscribe.classList.add('gtv-test-subscribe-button');
  actions.append(gtvSubscribe);info.append(actions);
 
  const followArea=document.createElement('section');followArea.className='gtv-feed-creator-follow-area';
@@ -1019,8 +990,7 @@ function renderPublicFeed(){
  status.textContent=shortsOnlyMode
   ?'Showing '+filtered.length+' of '+scopedTotal+' Shorts'
   :'Showing '+filtered.length+' of '+all.length+' approved video'+(all.length===1?'':'s')+
-   ' · '+(feedCategory==='all'?'all categories':feedCategory)+' · '+(feedType==='all'?'all formats':feedType==='short'?'Shorts':'videos')+
-   (Array.isArray(window.GTV_TEST_FEED)&&window.GTV_TEST_FEED.length?' · '+window.GTV_TEST_FEED.length+' test samples':'');
+   ' · '+(feedCategory==='all'?'all categories':feedCategory)+' · '+(feedType==='all'?'all formats':feedType==='short'?'Shorts':'videos');
  $('#gtvFeedToolbar').hidden=shortsOnlyMode;
  if(!all.length){
   $('#gtvWelcomeTitle').textContent='No approved videos yet';

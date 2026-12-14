@@ -21,10 +21,9 @@ const CATEGORIES = [
 const FEATURE_ITEMS = [
   { id: 'artora', name: 'Artora Beta Version', detail: 'Professional Image Editor', image: 'assets/features/cards/artora.svg?v=20261212-neon-brand-05', number: '01' },
   { id: 'converthub', name: 'ConvertHub', detail: 'File Conversion', image: 'assets/features/cards/converthub.webp', number: '02' },
-  { id: 'vtuber-kit', name: 'VTuber Kit', detail: 'Create · Stream · Share', image: 'assets/features/cards/vtuber-kit.webp', number: '03' },
-  { id: 'vibeedit', name: 'VibeEdit Beta Version', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '04' },
-  { id: 'gtv', name: 'GTV Beta Version', detail: 'Video Sharing & Discovery · Free on Web', image: 'assets/features/cards/gtv.webp', number: '05' },
-  { id: '3d-clone-studio', name: '3D Clone Studio', detail: '3D Model Cloning & Texture Studio', image: 'assets/features/cards/3d-clone-studio.svg', number: '06' }
+  { id: 'vibeedit', name: 'VibeEdit Beta Version', detail: 'Video Editing', image: 'assets/features/cards/vibeedit.webp', number: '03' },
+  { id: 'gtv', name: 'GTV Beta Version', detail: 'Video Sharing & Discovery · Free on Web', image: 'assets/features/cards/gtv.webp', number: '04' },
+  { id: '3d-clone-studio', name: '3D Clone Studio', detail: '3D Model Cloning & Texture Studio', image: 'assets/features/cards/3d-clone-studio.svg', number: '05' }
 ];
 
 function orbitHudSvg(width, height, body) {
@@ -3266,92 +3265,6 @@ const ASSETS = [
         "url": "https://github.com/Kinemiq/free-game-animations/releases/download/v1.0/KinemIQ_Free_Animations_CC0_GLB.zip"
       }
     ]
-  },
-  {
-    id: 'vrm-character-demo',
-    name: 'VRM Character Demo',
-    category: 'VRoid / VRM',
-    type: '3d',
-    price: 'Free',
-    image: 'assets/VRM%20MODEL%201/vrm1.p.1.png',
-    vrmPreviewImages: [
-      'assets/VRM%20MODEL%201/vrm1.p.1.png',
-      'assets/VRM%20MODEL%201/vrm.1.p.2.png',
-      'assets/VRM%20MODEL%201/vrm.1.p.3.png'
-    ],
-    description: 'VRM 0.0 avatar preview with three image views. Review the model information and creator-provided Conditions of Use before downloading the original VRM file.',
-    format: 'VRM 0.0 (.vrm)',
-    fileSize: 'VRM file · Google Drive',
-    compatibility: 'VRoid Studio · Blender (VRM add-on) · Unity (UniVRM) — verify exact versions',
-    platforms: [{ name: 'VRoid Studio', icon: 'V' }, { name: 'Blender', icon: 'B' }, { name: 'Unity', icon: '◈' }],
-    license: 'See model-specific Conditions of Use',
-    creatorName: '',
-    creatorOrigin: '',
-    
-    vrmVersion: 'VRM 0.0',
-    assetVersion: '1.0.0 · Demo',
-    modelType: 'Humanoid avatar',
-    modelUsage: 'VTuber avatar · virtual streaming · animation · compatible social-VR workflows',
-    sourceTool: 'VRoid Studio · Example',
-    rigType: 'VRM Humanoid',
-    expressions: 'To be confirmed on the final model',
-    physics: 'Spring Bone settings · To be confirmed',
-    conditionsOfUse: {
-      avatarUse: 'Allow',
-      violentActs: 'Allow',
-      sexualActs: 'Allow',
-      corporateUse: 'Allow',
-      individualCommercialUse: 'Allow',
-      redistribution: 'Allow',
-      alterations: 'Allow',
-      attribution: 'Not required'
-    },
-    vrmDownloadUrl: 'https://drive.usercontent.google.com/download?id=1jDaZpt_dR-WJpfm9dzszeJU7iPw0ar-W&export=download&confirm=t',
-    vrmDownloadName: 'VRM_Character_Demo.vrm',
-    subcategories: ['Avatars', 'VTuber'],
-    tags: ['VRM', 'VRoid', 'avatar', 'VTuber', 'humanoid'],
-    featured: false,
-    date: '2026-12-11',
-    downloads: []
-  },
-  {
-    id: 'vfx-arcstorm-lightning', name: 'Arcstorm Lightning Rift', category: 'VFX', type: 'vfx', price: 'Free',
-    image: 'assets/previews/vfx-prism.svg', vfxScene: 'lightning', subcategories: ['Lightning', 'Storms'],
-    vfxType: 'Electricity · Lightning Simulation', vfxPipeline: 'Branching bolts · plasma arcs · atmospheric flash',
-    vfxQuality: 'Realtime interactive browser preview',
-    description: 'An electric rift with branching lightning, plasma arcs and reactive storm lighting. Change the scene environment and lightning intensity to explore different cinematic looks.',
-    format: 'Interactive Canvas VFX preview · procedural simulation', fileSize: 'Browser demo only · no source project attached',
-    compatibility: 'Workflow showcase for Unreal Engine 5 Niagara, Unity VFX Graph and Blender. Native project files are not included.',
-    platforms: [{ name: 'Unreal Engine 5 Niagara', icon: 'U' }, { name: 'Unity VFX Graph', icon: '◈' }, { name: 'Blender', icon: 'B' }],
-    license: 'ZGene Network Studio — showcase demo only; no source-file redistribution rights are granted.',
-    creatorName: 'ZGene Network Studio', tags: ['VFX', 'lightning', 'electricity', 'storm', 'plasma', 'realtime'],
-    featured: true, date: '2026-12-12', downloads: []
-  },
-  {
-    id: 'vfx-nebula-portal', name: 'Nebula Gate Portal', category: 'VFX', type: 'vfx', price: 'Free',
-    image: 'assets/previews/vfx-prism.svg', vfxScene: 'portal', subcategories: ['Portals', 'Energy'],
-    vfxType: 'Portal · Dimensional Energy', vfxPipeline: 'Layered energy rings · volumetric glow · orbital sparks',
-    vfxQuality: 'Realtime interactive browser preview',
-    description: 'A dimensional gateway surrounded by layered energy rings, orbital sparks and atmospheric volumetric light. Switch environments and light rigs directly in the viewport.',
-    format: 'Interactive Canvas VFX preview · procedural simulation', fileSize: 'Browser demo only · no source project attached',
-    compatibility: 'Workflow showcase for Unreal Engine 5, Unity URP/HDRP and Blender. Native project files are not included.',
-    platforms: [{ name: 'Unreal Engine 5', icon: 'U' }, { name: 'Unity URP / HDRP', icon: '◈' }, { name: 'Blender', icon: 'B' }],
-    license: 'ZGene Network Studio — showcase demo only; no source-file redistribution rights are granted.',
-    creatorName: 'ZGene Network Studio', tags: ['VFX', 'portal', 'energy', 'nebula', 'magic', 'realtime'],
-    featured: true, date: '2026-12-12', downloads: []
-  },
-  {
-    id: 'vfx-emberfall-cascade', name: 'Emberfall Cascade', category: 'VFX', type: 'vfx', price: 'Free',
-    image: 'assets/previews/vfx-prism.svg', vfxScene: 'embers', subcategories: ['Fire', 'Atmosphere'],
-    vfxType: 'Fire · Embers · Atmospheric Particles', vfxPipeline: 'Rising embers · heat glow · volumetric haze',
-    vfxQuality: 'Realtime interactive browser preview',
-    description: 'A dramatic ember cascade with rising sparks, hot-core lighting and a smoky atmospheric backdrop. Use the preview controls to shift the environment and lighting mood.',
-    format: 'Interactive Canvas VFX preview · procedural simulation', fileSize: 'Browser demo only · no source project attached',
-    compatibility: 'Workflow showcase for Unreal Engine 5 Niagara, Unity VFX Graph and Blender. Native project files are not included.',
-    platforms: [{ name: 'Unreal Engine 5 Niagara', icon: 'U' }, { name: 'Unity VFX Graph', icon: '◈' }, { name: 'Blender', icon: 'B' }],
-    license: 'ZGene Network Studio — showcase demo only; no source-file redistribution rights are granted.',
-    creatorName: 'ZGene Network Studio', tags: ['VFX', 'fire', 'embers', 'sparks', 'atmosphere', 'realtime'],
-    featured: false, date: '2026-12-12', downloads: []
   },
   {
     id: 'vfx-kenney-particle-pack',
@@ -10411,17 +10324,14 @@ function showMaterialAsset(asset) {
       ${mapSrc?`<span class="mat-map-image-wrap"><img class="mat-map-thumb mat-map-image" src="${escapeHTML(mapSrc)}" alt="${escapeHTML(label)} texture map" loading="eager" decoding="async"></span>`:`<span class="mat-map-thumb mat-map-${key}"></span>`}<strong>${label}</strong><small>${key.toUpperCase()} MAP</small>
     </button>`;}).join('');
   const related = ASSETS.filter(item=>item.category==='Textures & Materials' && item.id!==asset.id);
-  const relatedMarkup = related.length ? related.map((item,index)=>`
+  const relatedMarkup = related.length ? related.map(item=>`
     <button class="mat-related-card" type="button" data-open-asset="${escapeHTML(item.id)}" aria-label="Open ${escapeHTML(item.name)} in Material Lab">
       <span class="mat-related-preview"><img src="${escapeHTML(item.image)}" alt="" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.classList.add('image-failed')}">${textureBadgeMarkup(item)}</span>
       <span class="mat-related-copy"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.format)} · FREE RESOURCE</small><p>${escapeHTML(item.description)}</p><em>OPEN MATERIAL LAB ↗</em></span>
-    </button>`).join('') : `
-      <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art"></div><span><strong>More material studies</strong><small>Additional texture packs will appear here</small></span></div>
-      <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art alt"></div><span><strong>Surface collection</strong><small>Coming with the next asset upload</small></span></div>
-      <div class="mat-related-card mat-related-placeholder"><div class="mat-related-art third"></div><span><strong>Procedural materials</strong><small>Coming with the next asset upload</small></span></div>`;
+    </button>`).join('') : '<p class="mat-related-empty">No related material packs are currently listed.</p>';
   openModal(`
     <div class="material-detail-page">
-      <div class="mat-topbar"><div><span class="mat-kicker">GENEART / MATERIAL LAB</span><span class="mat-breadcrumb">TEXTURES & MATERIALS <i>/</i> PBR PREVIEW</span></div><span class="mat-demo-tag"><i></i> INTERACTIVE DEMO</span></div>
+      <div class="mat-topbar"><div><span class="mat-kicker">GENEART / MATERIAL LAB</span><span class="mat-breadcrumb">TEXTURES & MATERIALS <i>/</i> PBR PREVIEW</span></div><span class="mat-demo-tag"><i></i> LIVE MATERIAL LAB</span></div>
       <div class="mat-title-row"><div><h2 id="modalTitle">${escapeHTML(asset.name)}</h2><p>Inspect the surface, switch texture maps and explore the material in real time.</p></div><button class="mat-save-button" type="button" data-modal-save="${escapeHTML(asset.id)}">${saved?'♥ Saved':'♡ Save asset'}</button></div>
       <section class="mat-workspace">
         <div class="mat-viewer-panel">
@@ -10479,7 +10389,7 @@ function showMaterialAsset(asset) {
       </section>
       <section class="mat-download-row"><div><span class="mat-section-label">GET THIS ASSET</span><strong>Download this material</strong><small>${asset.mapDownloads2k&&asset.mapDownloads2k.length?'Choose the 1K package or download individual 2K maps. Preview images are optimized WebP.':'Choose an available resolution and download the original package.'}</small></div><div class="mat-download-actions mat-download-column"><div class="mat-download-inline mat-download-primary-row"><select data-material-resolution aria-label="Select texture resolution"><option value="">Select resolution</option>${(asset.resolutions||[]).map(item=>`<option value="${escapeHTML(item.label)}" ${item.url?'':'disabled'}>${escapeHTML(item.label)} · ${item.url?(item.kind==='folder'?'Drive folder':'ZIP ready'):'ZIP not uploaded yet'}</option>`).join('')}</select><button class="mat-open-download" type="button" data-download-material>${(asset.resolutions||[]).some(item=>item.kind==='folder')?'↗ OPEN DRIVE FOLDER':'↓ DOWNLOAD 1K ZIP'}</button></div>${asset.mapDownloads2k&&asset.mapDownloads2k.length?`<div class="mat-download-2k-label">2K TEXTURE MAPS · DOWNLOAD INDIVIDUALLY</div><div class="mat-download-2k-grid">${asset.mapDownloads2k.map(item=>`<a class="mat-open-download mat-download-map-link" href="${escapeHTML(safeDownloadURL(item.url))}" download="${escapeHTML(item.filename)}">${escapeHTML(item.label)}</a>`).join('')}</div>`:''}</div></section>
       <section class="mat-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>More textures & materials</h3></div><span>RELATED MATERIALS</span></div><div class="mat-related-grid">${relatedMarkup}</div></section>
-      <div class="mat-footer-line"><span>GENEART MATERIAL LAB</span><span>PREVIEW CONTENT · SAMPLE MATERIAL ONLY</span></div>
+      <div class="mat-footer-line"><span>GENEART MATERIAL LAB</span><span>PBR MATERIAL INSPECTION · ORIGINAL TEXTURE MAPS</span></div>
     </div>`);
   const panel=$('.modal-panel');
   if(panel) panel.classList.add('material-viewer-panel');
@@ -11835,7 +11745,7 @@ function showToolAsset(asset) {
               '<div class="ga-tools-product-icon"><img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' icon" decoding="async"></div>' +
               '<div class="ga-tools-product-title"><span>GENEART TOOL LISTING</span><h1 id="modalTitle">' + escapeHTML(asset.name) + '</h1><p>' + escapeHTML(type) + '</p></div>' +
             '</div>' +
-            '<div class="ga-tools-demo-label">' + (asset.sourceUrl ? 'OFFICIAL THIRD-PARTY TOOL' : 'SAMPLE DETAIL PAGE · FICTIONAL TOOL') + '</div>' +
+            '<div class="ga-tools-demo-label">' + (asset.sourceUrl ? 'OFFICIAL THIRD-PARTY TOOL' : 'SOURCE DETAILS NOT PROVIDED') + '</div>' +
             '<p class="ga-tools-short-description">' + escapeHTML(asset.shortDescription || asset.description || 'Tool information will be added by the creator.') + '</p>' +
             '<div class="ga-tools-meta-grid">' +
               '<div><small>VERSION</small><strong>' + escapeHTML(clean(asset.appVersion || asset.version) || '—') + '</strong></div>' +
@@ -12659,7 +12569,7 @@ function showAsset(id) {
 }
 function showSaved() {
   const savedAssets = ASSETS.filter(asset => state.saved.includes(asset.id));
-  openModal(`<div class="modal-info"><div class="eyebrow">YOUR PERSONAL SHORTLIST</div><h2 id="modalTitle">Saved assets</h2><p>${savedAssets.length ? 'Your saved sample listings are collected here on this device.' : 'You have not saved any assets yet. Select the heart on an asset card to add one here.'}</p></div><div class="asset-grid saved-modal-grid">${savedAssets.map(assetCard).join('')}</div>`);
+  openModal(`<div class="modal-info"><div class="eyebrow">YOUR PERSONAL SHORTLIST</div><h2 id="modalTitle">Saved assets</h2><p>${savedAssets.length ? 'Your saved assets are collected here on this device.' : 'You have not saved any assets yet. Select the heart on an asset card to add one here.'}</p></div><div class="asset-grid saved-modal-grid">${savedAssets.map(assetCard).join('')}</div>`);
 }
 function showSupport() {
   openModal(`<div class="support-popup">
@@ -12798,7 +12708,6 @@ function showFeatures() {
   const FEATURE_CAPABILITIES = {
  artora:['Image editing and retouching tools','Brush, eraser, lasso and selection tools','Layers, history and canvas controls','Text and typography controls','UI design and component layouts','YouTube thumbnail workspace','Starter templates and creator assets','Signature and decorative badge studio','Background remover workflow','PNG, JPEG and WebP export'],
  converthub:['Image Converter — PNG, JPG, WebP, AVIF and resize','Audio Converter — WAV and MP3','Video Converter — local video to WebM','PDF Tools — images to PDF, merge, split and PNG','Document Converter — TXT, HTML, Markdown and DOCX','Data Converter — CSV, JSON, XML, YAML and TSV','Archive Tools — ZIP, extract and GZIP','3D Model Converter — GLB, OBJ, STL and PLY','2D to 3D — image relief, raised text and STL','Vector & Technical — SVG, GeoJSON, KML and CSV'],
- 'vtuber-kit':['Import a 2D avatar image (PNG, JPG or WEBP)','Adjust avatar size and creator display name','Preview expression presets: neutral, happy, wink, surprised, angry and sad','Try pose presets: relaxed, wave, peace and thinking','Choose gaming, chatting, vertical-video and podcast scene layouts','Customize background colors, canvas ratio and nameplate visibility','Preview browser webcam and screen-sharing inputs','Export a scene snapshot as PNG or record the canvas as WebM','Save the demo setup locally in this browser'],
  vibeedit:['Local video, image and audio import','Video, overlay, title and audio timeline tracks','Trim, move, split, duplicate and delete clips','Preview monitor with 16:9, 9:16, 1:1 and 4:3 formats','Text titles, subtitles, font and placement controls','Image crop, fit, scale, position and opacity','Nine visual looks, brightness, contrast and saturation','Basic green-screen colour key','Clip speed, volume, mute and audio fades','Offline-ready local projects and undo / redo','WebM or MP4 export when the browser supports it'],
  '3d-clone-studio':['Import GLB, GLTF, FBX, OBJ, STL, PLY, 3DS, DAE, VRM and USDZ references','Inspect the reference in an interactive 3D viewer','Generate a separate editable geometry variant','Adjust width, height, depth and shape variation','Apply base color, roughness, metalness and glow','Apply and adjust image textures across clone surfaces','Choose all surfaces or a specific mesh','Export the new variant as GLB, OBJ or STL']
 };

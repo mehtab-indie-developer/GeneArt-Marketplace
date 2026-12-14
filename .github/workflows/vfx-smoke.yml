@@ -1,4 +1,4 @@
-name: GeneArt VFX browser demo checks
+name: GeneArt VFX asset-pack checks
 
 on:
   push:
@@ -41,7 +41,7 @@ jobs:
           done
           cat /tmp/geneart-vfx-wrangler.log
           exit 1
-      - name: Test VFX viewport, controls, creator and related effects
+      - name: Test original VFX previews, source ZIP downloads, CC0 details and related packs
         run: node tests/vfx-smoke.cjs
       - name: Upload VFX browser preview
         if: always()

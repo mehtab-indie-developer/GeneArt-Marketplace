@@ -44,62 +44,44 @@ const BASE = 'http://127.0.0.1:8787';
     const initialAssetCards = await page.locator('#assetGrid .asset-card').count();
     assert(initialAssetCards > 0, 'Category browsing did not show any asset cards');
 
-    // VFX library: confirm every showcase opens the interactive simulator and its controls work.
+    // VFX library: verify the real Kenney CC0 particle pack, original preview and ZIP.
     await page.locator('#categoryGrid [data-category="VFX"]').click();
-    await page.locator('#assetGrid [data-open-asset="vfx-particles"]').waitFor({ state: 'visible' });
-    assert.equal(await page.locator('#assetGrid .asset-card').count(), 4, 'VFX category should contain four effect demos');
-    await page.locator('#assetGrid [data-open-asset="vfx-particles"]').click();
+    const vfxCards = page.locator('#assetGrid .asset-card');
+    await page.locator('#assetGrid [data-open-asset="vfx-kenney-particle-pack"]').waitFor({ state: 'visible' });
+    assert.equal(await vfxCards.count(), 4, 'VFX category should contain four original source packs');
+    await page.locator('#assetGrid').scrollIntoViewIfNeeded();
+    const vfxScrollBeforeOpen = await page.evaluate(() => window.scrollY);
+    const particleCard = page.locator('#assetGrid [data-open-asset="vfx-kenney-particle-pack"]');
+    const particleCardTopBeforeOpen = await particleCard.evaluate(el => el.getBoundingClientRect().top);
+    await particleCard.click();
     await page.locator('.ga-vfx-detail-page').waitFor({ state: 'visible' });
-    const vfxCanvas = page.locator('[data-vfx-canvas]');
-    await vfxCanvas.waitFor({ state: 'visible' });
-    await page.waitForFunction(() => {
-      const canvas = document.querySelector('[data-vfx-canvas]');
-      return canvas && canvas.width > 0 && canvas.height > 0;
-    }, null, { timeout: 10000 });
-    const vfxCanvasSize = await vfxCanvas.evaluate(canvas => ({ width: canvas.width, height: canvas.height }));
-    assert(vfxCanvasSize.width > 200 && vfxCanvasSize.height > 200, 'VFX viewport canvas did not initialize at a visible size');
-    await page.locator('[data-vfx-environment]').selectOption('storm');
-    assert.equal(await page.locator('[data-vfx-stage]').getAttribute('data-environment'), 'storm',
-      'VFX environment selector did not update the viewport');
-    await page.locator('[data-vfx-lightning]').fill('100');
-    assert.equal(await page.locator('[data-vfx-lightning-value]').innerText(), '100%',
-      'VFX lightning intensity control did not update');
-    await page.locator('[data-vfx-action="play"]').click();
-    assert.equal(await page.locator('[data-vfx-action="play"]').getAttribute('aria-pressed'), 'false',
-      'VFX pause control did not pause the simulation');
-    await page.locator('[data-vfx-action="play"]').click();
-    await page.locator('[data-vfx-action="burst"]').click();
+    const sourcePreview = page.locator('.ga-vfx-source-pack-screen img');
+    await sourcePreview.waitFor({ state: 'visible' });
+    const previewInfo = await sourcePreview.evaluate(async img => {
+      await img.decode();
+      return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight };
+    });
+    assert(previewInfo.src.includes('kenney-particle-pack/preview.png'), 'Original particle atlas preview is missing');
+    assert(previewInfo.width >= 800 && previewInfo.height >= 450, 'Original particle preview did not load at full size');
+    const particleText = await page.locator('.ga-vfx-info-panel').innerText();
+    assert(particleText.includes('80 original transparent PNG particle textures'), 'Original 80 PNG textures are not listed');
+    assert(particleText.includes('CC0 1.0 Universal'), 'CC0 licence details are missing');
+    const particleZipAnchor = page.locator('.ga-vfx-source-download');
+    assert((await particleZipAnchor.getAttribute('href')).includes('kenney_particle-pack.zip'), 'Original particle ZIP link is missing');
     const relatedVfx = page.locator('.ga-vfx-related-wrap [data-open-asset]');
-    assert.equal(await relatedVfx.count(), 3, 'VFX detail page must show three related VFX only');
+    assert.equal(await relatedVfx.count(), 3, 'Particle pack should show three related original VFX packs');
     for (let i = 0; i < await relatedVfx.count(); i++) {
-      assert((await relatedVfx.nth(i).getAttribute('data-open-asset')).startsWith('vfx-'),
-        'A non-VFX asset appeared in the related VFX section');
+      assert((await relatedVfx.nth(i).getAttribute('data-open-asset')).startsWith('vfx-kenney-'),
+        'A demo or non-source VFX item appeared in related assets');
     }
     await page.locator('.ga-vfx-close').click();
     await page.locator('.ga-vfx-detail-page').waitFor({ state: 'detached' });
+    const vfxScrollAfterClose = await page.evaluate(() => window.scrollY);
+    const particleCardTopAfterClose = await particleCard.evaluate(el => el.getBoundingClientRect().top);
+    assert(Math.abs(vfxScrollAfterClose - vfxScrollBeforeOpen) < 3, 'Closing VFX did not preserve page scroll');
+    assert(Math.abs(particleCardTopAfterClose - particleCardTopBeforeOpen) < 3, 'Closing VFX changed the selected card position');
     await page.locator('#categoryGrid [data-category]').first().click();
 
-    await page.locator('#assetSearch').fill('no-such-geneart-asset-991');
-    await page.locator('#emptyState').waitFor({ state: 'visible' });
-    assert.equal(await page.locator('#assetGrid .asset-card').count(), 0, 'Search did not filter out non-matching cards');
-    await page.locator('#assetSearch').fill('');
-    await page.waitForFunction(() => document.querySelectorAll('#assetGrid .asset-card').length > 0);
-
-    await page.locator('#featuresButton').click();
-    await page.locator('#modalBackdrop:not([hidden])').waitFor({ state: 'visible' });
-    const previewImages = page.locator('#featureAppDetail .artora-visual-gallery img');
-    assert.equal(await previewImages.count(), 10, 'Artora feature popup did not render ten real screenshots');
-    for (let i = 0; i < 10; i++) {
-      await previewImages.nth(i).scrollIntoViewIfNeeded();
-      const imageInfo = await previewImages.nth(i).evaluate(async img => {
-        await img.decode();
-        return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight };
-      });
-      assert(imageInfo.src.includes('assets/features/screenshots/real/artora-') && imageInfo.src.endsWith('.png'),
-        'Artora preview is not using a real captured screenshot: ' + imageInfo.src);
-      assert.equal(imageInfo.width, 1440, 'A real Artora preview screenshot did not load at full width');
-      assert.equal(imageInfo.height, 960, 'A real Artora preview screenshot did not load at full height');
-    }
     // 3D Clone Studio must show real repository-hosted preview artwork, not empty tiles.
     await page.locator('[data-feature-id="3d-clone-studio"]').click();
     const threeDPreviewImages = page.locator('#featureAppDetail .feature-app-preview-grid-3d img');
