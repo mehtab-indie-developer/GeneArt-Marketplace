@@ -10845,3 +10845,103 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
     font-size: 10px;
   }
 }
+
+
+/* Minimal 3D model catalogue cards: show the live model and its name only. */
+.asset-card-3d-model {
+  display: flex;
+  min-width: 0;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #111b2b, #090f1b);
+}
+.asset-card-3d-model .asset-card-link {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.asset-card-3d-model .asset-preview-3d-model {
+  height: 248px;
+  min-height: 248px;
+  flex: 1 0 248px;
+  border: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 44%, rgba(63, 174, 224, .18), transparent 58%), #081321;
+}
+.asset-card-3d-model .asset-preview-3d-model:after {
+  display: none !important;
+}
+.asset-card-3d-model .ga-model-card-art,
+.asset-card-3d-model .ga-model-card-live,
+.asset-card-3d-model .ga-model-card-sketchfab {
+  width: 100%;
+  height: 100%;
+  min-height: 248px;
+}
+.asset-card-3d-model .ga-model-card-viewer,
+.asset-card-3d-model .ga-model-card-sketchfab-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 248px;
+}
+.asset-card-3d-model .ga-model-card-art > small {
+  display: none !important;
+}
+.asset-card-3d-model .ga-model-card-loading {
+  left: 50%;
+  right: auto;
+  top: 50%;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(116, 218, 255, .22);
+  border-top-color: #78d9ff;
+  border-radius: 50%;
+  color: transparent;
+  font-size: 0;
+  letter-spacing: 0;
+  text-shadow: none;
+  animation: gaModelCardSpinner .85s linear infinite;
+}
+.asset-card-3d-model .ga-model-card-loading.is-hidden,
+.asset-card-3d-model .ga-model-card-loading.is-error {
+  display: none !important;
+}
+@keyframes gaModelCardSpinner {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.asset-card-3d-model .asset-body-3d-model {
+  padding: 14px 17px 16px;
+  border-top: 1px solid rgba(151, 207, 255, .12);
+  background: linear-gradient(145deg, rgba(17, 26, 43, .98), rgba(9, 14, 25, .98));
+}
+.asset-card-3d-model .asset-body-3d-model h3 {
+  margin: 0;
+  overflow: hidden;
+  color: #f4f8ff;
+  font-size: 14px;
+  font-weight: 760;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.asset-card-3d-model:hover {
+  border-color: rgba(101, 205, 255, .48);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .4), 0 0 26px rgba(69, 176, 231, .12);
+}
+@media (max-width: 560px) {
+  .asset-card-3d-model .asset-preview-3d-model,
+  .asset-card-3d-model .ga-model-card-art,
+  .asset-card-3d-model .ga-model-card-live,
+  .asset-card-3d-model .ga-model-card-sketchfab,
+  .asset-card-3d-model .ga-model-card-viewer,
+  .asset-card-3d-model .ga-model-card-sketchfab-frame {
+    height: 196px;
+    min-height: 196px;
+    flex-basis: 196px;
+  }
+  .asset-card-3d-model .asset-body-3d-model {
+    padding: 12px 13px 14px;
+  }
+}
