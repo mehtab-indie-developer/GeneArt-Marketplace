@@ -753,6 +753,7 @@ body:has(.ga-upload-page){margin:0;overflow-x:hidden;background:#0c0818}
 .ga-upload-submit-footer .ga-app-submit-button{
   min-height:52px;padding:0 20px;border-radius:10px;font-size:10px
 }
+.ga-upload-form{scroll-margin-top:138px}
 .ga-upload-page .ga-upload-section,
 .ga-upload-page #gaCategoryFieldsSection{scroll-margin-top:138px}
 @media(max-width:1100px){.ga-category-button{flex:0 0 112px;min-width:112px}.ga-upload-form{max-width:980px}}

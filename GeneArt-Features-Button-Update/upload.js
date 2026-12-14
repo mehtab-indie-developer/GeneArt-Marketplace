@@ -426,6 +426,8 @@
     categoryPrompt.append(el('span','ga-category-note-symbol','✓'),el('span','',name+' form selected. Only '+name+'-specific requirements are shown below.'));
     renderCategoryFields(name);
     setStatus('Complete the '+name+' form','Fill the required category details, select a cover image and add the original files.',false);
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    form.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
   }
 
   function revokeFilePreviews() {
