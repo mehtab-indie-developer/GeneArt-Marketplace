@@ -9074,26 +9074,46 @@ function bootGeneArtSketchfabPreviews(root) {
   const scope = root || document;
   const frames = Array.from(scope.querySelectorAll('iframe[data-ga-sketchfab-src]'));
   if (!frames.length) return;
-  const start = frame => {
-    if (!frame || frame.dataset.gaSketchfabStarted === 'true') return;
-    const url = frame.dataset.gaSketchfabSrc;
-    if (!url) return;
-    frame.dataset.gaSketchfabStarted = 'true';
-    frame.addEventListener('load', () => {
-      const loading = frame.closest('.ga-model-card-art')?.querySelector('[data-ga-sketchfab-loading]');
-      if (loading) loading.classList.add('is-hidden');
-    }, { once: true });
-    frame.src = url;
-    delete frame.dataset.gaSketchfabSrc;
+  const queue = [];
+  let active = 0;
+  const pump = () => {
+    while (active < 2 && queue.length) {
+      const frame = queue.shift();
+      if (!frame || !frame.isConnected || frame.dataset.gaSketchfabStarted === 'true') continue;
+      const url = frame.dataset.gaSketchfabSrc;
+      if (!url) continue;
+      frame.dataset.gaSketchfabStarted = 'true';
+      active += 1;
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        active = Math.max(0, active - 1);
+        const loading = frame.closest('.ga-model-card-art')?.querySelector('[data-ga-sketchfab-loading]');
+        if (loading) loading.classList.add('is-hidden');
+        pump();
+      };
+      frame.addEventListener('load', finish, { once: true });
+      frame.addEventListener('error', finish, { once: true });
+      window.setTimeout(finish, 12000);
+      frame.src = url;
+      delete frame.dataset.gaSketchfabSrc;
+    }
+  };
+  const enqueue = frame => {
+    if (!frame || frame.dataset.gaSketchfabQueued === 'true') return;
+    frame.dataset.gaSketchfabQueued = 'true';
+    queue.push(frame);
+    pump();
   };
   if (!('IntersectionObserver' in window)) {
-    frames.forEach(start);
+    frames.forEach(enqueue);
     return;
   }
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      start(entry.target);
+      enqueue(entry.target);
       observer.unobserve(entry.target);
     });
   }, { root: null, rootMargin: '280px 0px', threshold: 0.01 });
