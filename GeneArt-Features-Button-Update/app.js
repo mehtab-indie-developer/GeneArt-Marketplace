@@ -3170,7 +3170,7 @@ const ASSETS = [
       "GENEART COVER ART · ILLUSTRATIVE",
       "KINEMIQ STUDIO · OFFICIAL SCREENSHOT"
     ],
-    "previewNote": "The first image is original GeneArt promotional artwork, not a frame extracted from the pack. The second is an official KinemIQ Studio screenshot showing a humanoid character and animation timeline. Use the publisher's live preview link to inspect more motion.",
+    "previewNote": "The first image is original GeneArt promotional artwork, not a frame extracted from the pack. The second is an official KinemIQ Studio screenshot showing a humanoid character and animation timeline. The online studio contains a larger 460-clip library with mixed CC0 and CC BY licences; only the 35 clips in these downloadable ZIPs are CC0. This page uses static images only and does not autoplay animation.",
     "previewUrl": "https://kinemiq.app/free-game-animations/",
     "officialReleaseUrl": "https://github.com/Kinemiq/free-game-animations/releases/tag/v1.0",
     "sourceUrl": "https://github.com/Kinemiq/free-game-animations",
@@ -11877,7 +11877,7 @@ function showAnimationAsset(asset) {
 
   const primaryDownload = downloads.length
     ? '<a class="ga-animation-download-button" href="' + escapeHTML(downloads[0].safeUrl) +
-      '" target="_blank" rel="noopener noreferrer"><span>DOWNLOAD FBX / GLB PACK</span><b>↓</b></a>'
+      '" target="_blank" rel="noopener noreferrer"><span>DOWNLOAD FBX PACK</span><b>↓</b></a>'
     : '<button class="ga-animation-download-button is-disabled" type="button" disabled><span>DOWNLOAD</span><b>↓</b></button>';
 
   openModal(
