@@ -12948,7 +12948,7 @@ function initHeroShowcase() {
         detail: 'Discover GeneArt resources in ' + category.name + '.'
       };
       return {
-        kind: 'category', name: category.name, image: category.image,
+        kind: 'category', name: category.name, category: category.name, image: category.image,
         label: 'CATEGORY SPOTLIGHT',
         eyebrow: category.name.toUpperCase() + ' / GENEART CATEGORY',
         headline: copy.headline, emphasis: copy.emphasis, detail: copy.detail,
@@ -12961,13 +12961,22 @@ function initHeroShowcase() {
       headline: 'Explore', emphasis: item.name, detail: item.detail
     };
     return {
-      kind: 'feature', name: item.name, image: item.image,
+      kind: 'feature', name: item.name, featureId: item.id, image: item.image,
       label: 'GENEART FEATURE',
       eyebrow: item.name.toUpperCase() + ' / GENEART APPLICATION',
       headline: copy.headline, emphasis: copy.emphasis, detail: copy.detail,
       alt: item.name + ' GeneArt feature artwork'
     };
   });
+
+  const featureRoutes = {
+    artora: '/artora/',
+    converthub: 'converthub/index.html',
+    'vtuber-kit': 'vtuber-kit/index.html',
+    vibeedit: 'vibeedit/index.html',
+    gtv: 'gtv/index.html',
+    '3d-clone-studio': '3d-clone-studio/index.html'
+  };
 
   const deck = [...categorySlides, ...featureSlides];
   if (!deck.length) return;
@@ -12978,8 +12987,16 @@ function initHeroShowcase() {
     [deck[i], deck[j]] = [deck[j], deck[i]];
   }
 
-  screen.innerHTML = deck.map((item, index) => `
-    <article class="hero-showcase-slide${index === 0 ? ' is-active' : ''}" data-hero-slide aria-hidden="${index === 0 ? 'false' : 'true'}">
+  screen.innerHTML = deck.map((item, index) => {
+    const destinationAttribute = item.kind === 'feature'
+      ? `data-hero-feature="${escapeHTML(item.featureId)}"`
+      : `data-hero-category="${escapeHTML(item.category)}"`;
+    const destinationLabel = item.kind === 'feature' ? item.name : item.name + ' category';
+    const actionLabel = item.kind === 'feature' ? 'OPEN APPLICATION ↗' : 'BROWSE CATEGORY ↗';
+    return `
+    <article class="hero-showcase-slide${index === 0 ? ' is-active' : ''}" data-hero-slide ${destinationAttribute}
+      role="link" tabindex="${index === 0 ? '0' : '-1'}"
+      aria-label="Open ${escapeHTML(destinationLabel)}" aria-hidden="${index === 0 ? 'false' : 'true'}">
       <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
       <div class="hero-slide-shade"></div>
       <div class="hero-slide-top-label"><span>${String(index + 1).padStart(2, '0')}</span> ${escapeHTML(item.label)}</div>
@@ -12988,7 +13005,9 @@ function initHeroShowcase() {
         <h2>${escapeHTML(item.headline)}<br><em>${escapeHTML(item.emphasis)}</em></h2>
         <p>${escapeHTML(item.detail)}</p>
       </div>
-    </article>`).join('') + `
+      <span class="hero-slide-action" aria-hidden="true">${actionLabel}</span>
+    </article>`;
+  }).join('') + `
     <div class="hero-showcase-glass-sweep" aria-hidden="true"></div>
     <div class="hero-showcase-corner" aria-hidden="true">GA / 2026</div>`;
 
@@ -13024,12 +13043,36 @@ function initHeroShowcase() {
     timer = window.setInterval(() => show(current + 1), duration);
   }
 
+  function activateSlide(slide) {
+    if (!slide || !slide.classList.contains('is-active')) return;
+    const category = slide.dataset.heroCategory;
+    if (category) {
+      chooseCategory(category);
+      return;
+    }
+    const destination = featureRoutes[slide.dataset.heroFeature];
+    if (destination) window.location.assign(destination);
+  }
+
+  screen.addEventListener('click', event => {
+    const slide = event.target.closest('[data-hero-slide]');
+    if (slide) activateSlide(slide);
+  });
+  screen.addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return;
+    const slide = event.target.closest('[data-hero-slide]');
+    if (!slide) return;
+    event.preventDefault();
+    activateSlide(slide);
+  });
+
   function show(index) {
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       const active = i === current;
       slide.classList.toggle('is-active', active);
       slide.setAttribute('aria-hidden', String(!active));
+      slide.tabIndex = active ? 0 : -1;
     });
     dots.forEach((dot, i) => {
       const active = i === current;
