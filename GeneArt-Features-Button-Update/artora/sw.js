@@ -1,8 +1,8 @@
 'use strict';
-const CACHE_NAME='artora-offline-shell-v32';
+const CACHE_NAME='artora-offline-shell-v33';
 const APP_SHELL=[
  './welcome.html','./welcome.css','./index.html','./artora.css','./artora.js',
- './manifest.webmanifest','./assets/artora-handpainted-splash.svg',
+'./assets/artora-handpainted-splash.svg',
  
  
  
