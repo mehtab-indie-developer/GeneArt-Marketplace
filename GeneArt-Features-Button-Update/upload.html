@@ -8,8 +8,9 @@
   <title>Upload to GeneArt — Creator Submissions</title>
   <link rel="icon" type="image/png" href="assets/pwa/geneart-favicon-32-20261214.png">
   <link rel="stylesheet" href="styles.css?geneart-vfx-source-packs-20261214-01">
-  <link rel="stylesheet" href="upload.css?geneart-upload-layout-20261214-03">
+  <link rel="stylesheet" href="upload.css?geneart-provider-upload-20261214-01">
   <script src="upload.js?geneart-category-forms-20261214-03" defer></script>
+  <script src="upload-providers.js?geneart-provider-upload-20261214-01" defer></script>
 </head>
 <body>
   <main class="ga-app-submit-page ga-upload-page" id="uploadPageRoot">
@@ -104,8 +105,20 @@
               <img id="gaCoverPreview" alt="Selected cover preview" hidden>
             </label>
             <div class="ga-upload-cover-file" id="gaCoverFileName">No cover image selected</div>
+            <div class="ga-preview-extra-block">
+              <label class="ga-preview-extra-label" for="gaPreviewImages"><strong>Additional preview images</strong><small>Up to 4 more images. Total limit: 5 including the main cover.</small></label>
+              <label class="ga-preview-extra-picker" for="gaPreviewImages">
+                <input id="gaPreviewImages" type="file" accept="image/webp,image/png,image/jpeg,.webp,.png,.jpg,.jpeg" multiple>
+                <span>＋ Add WEBP / PNG / JPG images</span>
+              </label>
+              <div class="ga-preview-image-meta"><span id="gaPreviewImageCount">0 additional images · 5 maximum with cover</span><span>8 MB each</span></div>
+              <div class="ga-preview-image-grid" id="gaPreviewImageGrid" aria-live="polite"><div class="ga-upload-empty-files">Additional previews will appear here.</div></div>
+            </div>
           </div>
-          <div class="ga-upload-files-side">
+          <div class="ga-upload-files-side ga-storage-side">
+            <div id="gaStorageProviderMount"></div>
+            <div class="ga-storage-hidden-legacy" hidden>
+
             <div class="ga-upload-dropzone" id="gaUploadDropzone" tabindex="0" role="button" aria-label="Choose or drop original asset files">
               <input id="gaUploadFiles" name="files" type="file" multiple>
               <span class="ga-upload-drop-icon" aria-hidden="true">↑</span>
@@ -115,14 +128,14 @@
             </div>
             <div class="ga-upload-file-meta"><span id="gaUploadFileCount">No original files selected</span><span>Multiple files supported</span></div>
             <div class="ga-upload-file-list" id="gaUploadFileList" aria-live="polite"><div class="ga-upload-empty-files">Your selected original files will appear here.</div></div>
+            </div>
           </div>
         </div>
         <div class="ga-upload-transfer-note">
-          <strong>Secure upload hand-off</strong>
-          After preparing the submission details, the secure file-request page opens in a new tab. Add the cover image, every original file and the downloaded GeneArt details file there. This form does not claim that files have reached GeneArt until that upload is completed.
-          <a id="gaUploadDestination" href="https://mega.nz/filerequest/wAN1u_n4q8k" target="_blank" rel="noopener noreferrer">Open secure file request ↗</a>
-        </div>
-      </section>
+          <strong>How storage works</strong>
+          The main cover and up to four additional preview images are stored in GeneArt's GitHub assets folder. Original downloadable files remain on the selected storage platforms. GeneArt prepares provider-specific download links where supported. MEGA, MediaFire and pCloud links may remain provider share pages rather than raw file URLs.
+          <a id="gaUploadDestination" href="#" hidden aria-hidden="true">Legacy upload destination</a>
+        </div>      </section>
 
       <section class="ga-app-submit-section ga-upload-section">
         <div class="ga-app-submit-section-heading"><span>06 / CREATOR DECLARATION</span><small>REQUIRED BEFORE SUBMISSION</small></div>
@@ -133,9 +146,9 @@
 
       <div class="ga-app-submit-form-footer ga-upload-submit-footer">
         <div class="ga-app-submit-status" id="gaUploadStatus" role="status" aria-live="polite">
-          <strong>Complete the selected category form</strong><span>Choose a category, add the requested details and attach your preview and original files.</span>
+          <strong>Complete the selected category form</strong><span>Choose a category, add the requested details, upload preview images and add at least one download link.</span>
         </div>
-        <button class="ga-app-submit-button" type="submit"><span>PREPARE SUBMISSION DETAILS &amp; OPEN SECURE UPLOAD</span><b>↗</b></button>
+        <button class="ga-app-submit-button" type="submit"><span>UPLOAD PREVIEWS &amp; PREPARE SUBMISSION DETAILS</span><b>↗</b></button>
         <p>Your listing remains private until the GeneArt team has reviewed and approved it.</p>
       </div>
     </form>

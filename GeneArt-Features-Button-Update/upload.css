@@ -795,3 +795,53 @@ body:has(.ga-upload-page){margin:0;overflow-x:hidden;background:#0c0818}
 @media(prefers-reduced-motion:reduce){
   .ga-upload-page::before,.ga-upload-section::after,.ga-category-button::after{animation:none!important}
 }
+
+/* CREATOR UPLOAD — STORAGE PROVIDERS AND ADDITIONAL PREVIEW GALLERY */
+.ga-upload-files-side.ga-storage-side{display:block;min-width:0;padding:15px;border:1px solid rgba(196,174,235,.18);border-radius:13px;background:linear-gradient(145deg,rgba(13,10,25,.64),rgba(25,18,39,.55))}
+.ga-storage-hidden-legacy{display:none!important}
+.ga-upload-panel-title{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.ga-upload-panel-step{display:grid;width:30px;height:30px;flex:0 0 30px;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:9px;background:rgba(185,157,230,.13);color:#fff;font-size:11px;font-weight:900}
+.ga-upload-panel-title strong{display:block;color:#fff;font-size:11px;font-weight:900}
+.ga-upload-panel-title small{display:block;margin-top:4px;color:#a99bbc;font-size:8px;line-height:1.5}
+.ga-preview-extra-block{margin-top:14px;padding-top:12px;border-top:1px solid rgba(196,174,235,.16)}
+.ga-preview-extra-label{display:grid;gap:4px;margin-bottom:8px}
+.ga-preview-extra-label strong{color:#eee7fa;font-size:9px}
+.ga-preview-extra-label small{color:#9c8eb3;font-size:8px}
+.ga-preview-extra-picker{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px;border:1px dashed rgba(220,209,247,.36);border-radius:9px;background:rgba(255,255,255,.025);color:#eee5fa;font-size:8px;font-weight:850;cursor:pointer}
+.ga-preview-extra-picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ga-preview-image-meta{display:flex;justify-content:space-between;gap:8px;margin:8px 0;color:#b8accb;font-size:7px;font-weight:800}
+.ga-preview-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ga-preview-image-card{position:relative;min-width:0;overflow:hidden;border:1px solid rgba(196,174,235,.18);border-radius:8px;background:rgba(7,5,15,.68)}
+.ga-preview-image-card>img{display:block;width:100%;height:74px;object-fit:cover}
+.ga-preview-image-caption{display:grid;gap:3px;padding:6px}
+.ga-preview-image-caption strong{color:#f4efff;font-size:7px}
+.ga-preview-image-caption small{overflow:hidden;color:#9e91b3;font-size:7px;text-overflow:ellipsis;white-space:nowrap}
+.ga-preview-image-remove,.ga-storage-link-remove{position:absolute;top:5px;right:5px;display:grid;width:23px;height:23px;place-items:center;border:1px solid rgba(255,255,255,.32);border-radius:7px;background:rgba(9,6,17,.84);color:#fff;font-size:15px;cursor:pointer}
+.ga-storage-provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ga-storage-provider{display:flex;align-items:center;gap:7px;min-width:0;min-height:43px;padding:7px;border:1px solid rgba(196,174,235,.17);border-radius:9px;background:rgba(255,255,255,.025);color:#e7dff3;text-align:left;cursor:pointer}
+.ga-storage-provider:hover{border-color:rgba(255,255,255,.58);background:rgba(174,151,218,.1)}
+.ga-storage-provider.is-active{border-color:rgba(255,255,255,.82);background:linear-gradient(135deg,rgba(130,100,177,.3),rgba(255,255,255,.05))}
+.ga-provider-icon{display:grid;width:27px;height:27px;flex:0 0 27px;place-items:center;border:1px solid color-mix(in srgb,var(--provider-color,#a88be4) 62%,transparent);border-radius:8px;background:color-mix(in srgb,var(--provider-color,#a88be4) 13%,transparent);color:var(--provider-color,#e8def8);font-size:12px;font-weight:950}
+.ga-storage-provider-copy{display:grid;min-width:0;gap:3px}
+.ga-storage-provider-copy strong{overflow:hidden;color:#f0eaff;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.ga-storage-provider-copy small{display:-webkit-box;overflow:hidden;color:#9589a9;font-size:6px;line-height:1.35;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ga-storage-link-entry{margin-top:10px;padding:10px;border:1px solid rgba(196,174,235,.18);border-radius:10px;background:rgba(8,6,17,.47)}
+.ga-storage-link-entry[hidden]{display:none!important}
+.ga-storage-selected-provider{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.ga-storage-selected-provider strong{display:block;color:#fff;font-size:9px}
+.ga-storage-selected-provider small{display:block;margin-top:3px;color:#9e91b3;font-size:7px;line-height:1.4}
+.ga-storage-link-label{display:block;margin:0 0 6px;color:#cfc3e2;font-size:8px;font-weight:800}
+.ga-storage-link-input-row{display:flex;gap:6px}
+.ga-storage-link-input-row input{flex:1;min-width:0;height:35px;padding:0 9px;border:1px solid rgba(196,174,235,.22);border-radius:8px;background:#100c1d;color:#fff;font-size:8px}
+.ga-storage-link-input-row button{flex:0 0 auto;padding:0 9px;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:linear-gradient(120deg,#644889,#3e2d5e);color:#fff;font-size:7px;font-weight:900;cursor:pointer}
+.ga-storage-provider-help{margin:7px 0 0;color:#9e91b3;font-size:7px;line-height:1.55}
+.ga-storage-links-list{display:grid;gap:6px;margin-top:9px}
+.ga-storage-link-card{position:relative;display:flex;align-items:center;gap:8px;min-width:0;padding:8px 34px 8px 8px;border:1px solid rgba(196,174,235,.16);border-radius:9px;background:rgba(8,6,17,.6)}
+.ga-storage-link-card-copy{display:grid;min-width:0;gap:4px}
+.ga-storage-link-card-copy strong{color:#f0eaff;font-size:7px}
+.ga-storage-link-card-copy a{overflow:hidden;color:#ae9bd2;font-size:7px;text-overflow:ellipsis;white-space:nowrap}
+.ga-storage-link-status{margin-top:8px;padding:7px 8px;border:1px solid rgba(196,174,235,.13);border-radius:8px;color:#a99cbb;font-size:7px;line-height:1.5}
+.ga-storage-link-status.is-success{border-color:rgba(126,206,164,.32);color:#b7e6cd}
+.ga-storage-link-status.is-error{border-color:rgba(235,129,144,.35);color:#f0b9c1}
+.ga-upload-submit-footer .ga-app-submit-button:disabled{opacity:.65;cursor:wait}
+@media(max-width:620px){.ga-upload-files-side.ga-storage-side{padding:11px}.ga-storage-link-input-row{flex-direction:column}.ga-storage-link-input-row button{min-height:34px}}

@@ -28,6 +28,31 @@ const BASE = 'http://127.0.0.1:8787';
       assert(dock && dock.y<=2,'Category dock should remain pinned after scroll');
       assert(fields && fields.y>=dock.y+dock.height-2,'Category fields must not be covered by the dock');
 
+      const coverInput=page.locator('#gaCoverImage');
+      await coverInput.setInputFiles({name:'cover.webp',mimeType:'image/webp',buffer:Buffer.from('cover-image')});
+      const gallery=page.locator('#gaPreviewImages');
+      const accept=await gallery.getAttribute('accept');
+      assert(accept.includes('image/webp')&&accept.includes('image/png')&&accept.includes('image/jpeg'),'Additional preview gallery must accept WEBP, PNG and JPG');
+      await gallery.setInputFiles(Array.from({length:5},(_,i)=>({name:'extra-'+i+'.png',mimeType:'image/png',buffer:Buffer.from('image-'+i)})));
+      assert.equal(await page.locator('#gaPreviewImageGrid .ga-preview-image-card').count(),4,'Only four additional images may be added after the cover');
+      assert((await page.locator('#gaPreviewImageCount').innerText()).includes('5 / 5'),'Preview count must include the main cover');
+      await page.locator('[data-provider="google-drive"]').click();
+      await page.locator('#gaStorageLinkUrl').fill('https://drive.google.com/file/d/1AbcDEF_123456789/view?usp=sharing');
+      await page.locator('#gaAddStorageLink').click();
+      const driveUrl=await page.locator('.ga-storage-link-card-copy a').first().getAttribute('href');
+      assert.equal(driveUrl,'https://drive.google.com/uc?export=download&id=1AbcDEF_123456789','Google Drive share links must be converted to download URLs');
+      assert.equal(await page.locator('#gaStorageLinksList .ga-storage-link-card').count(),1,'Prepared download link must appear in the list');
+      const workerUpload=await page.evaluate(async()=>{
+        const data=new FormData();
+        data.append('category','UI');
+        data.append('assetName','Smoke Test');
+        data.append('files',new Blob(['not a real image'],{type:'image/png'}),'smoke.png');
+        const response=await fetch('/api/preview-upload',{method:'POST',body:data});
+        return {status:response.status,result:await response.json()};
+      });
+      assert.equal(workerUpload.status,503,'Worker must fail closed if the GitHub preview token is missing');
+      assert.equal(workerUpload.result.code,'preview-upload-not-configured','Worker must return a clear missing-token response');
+
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
       assert(overflow<=1,'Page must not have horizontal overflow at '+viewport.width+'px');
 

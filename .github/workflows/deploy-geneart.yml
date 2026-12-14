@@ -32,3 +32,13 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy --config wrangler.jsonc
+
+      - name: Configure GitHub preview storage token (when provided)
+        env:
+          GENEART_GITHUB_TOKEN: ${{ secrets.GENEART_GITHUB_TOKEN }}
+        run: |
+          if [ -n "$GENEART_GITHUB_TOKEN" ]; then
+            printf '%s' "$GENEART_GITHUB_TOKEN" | npx wrangler secret put GENEART_GITHUB_TOKEN --config wrangler.jsonc
+          else
+            echo "GENEART_GITHUB_TOKEN is not configured; preview uploads will return a clear setup message."
+          fi

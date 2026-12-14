@@ -6,7 +6,7 @@
   "assets": {
     "directory": "./GeneArt-Features-Button-Update/",
     "binding": "ASSETS",
-    "run_worker_first": ["/model-proxy/*"],
+    "run_worker_first": ["/model-proxy/*", "/api/*"],
     "html_handling": "auto-trailing-slash"
   }
 }
