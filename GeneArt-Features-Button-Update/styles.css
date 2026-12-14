@@ -10760,3 +10760,17 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
     padding: 20px 16px 36px !important;
   }
 }
+
+/* Native ad display — exact publisher embed slot, responsive on all screens */
+.ga-advertising-section{padding:38px 0 48px;position:relative;isolation:isolate}
+.ga-advertising-heading-only{display:flex;justify-content:center;align-items:center;text-align:center}
+.ga-advertising-heading-only h2{margin:0;color:#f5f7ff;font-size:clamp(30px,4vw,46px);font-weight:850;letter-spacing:-.055em;line-height:1.1}
+.ga-native-ad-wrap{width:min(100% - 32px,1240px);margin:22px auto 0;padding:0;border:0;border-radius:0;background:transparent;display:block}
+.ga-native-ad-slot{display:block;width:100%;min-width:0;min-height:190px;max-width:100%;margin:0 auto;overflow:visible;text-align:center}
+#ga-native-ad-container,#container-a7594fe69a8ffb46293f1ae9fabf14c6{display:block;width:100%;max-width:100%;min-height:190px;margin:0 auto}
+.ga-native-ad-slot iframe,#container-a7594fe69a8ffb46293f1ae9fabf14c6 iframe{display:block;max-width:100%;border:0;margin-left:auto;margin-right:auto}
+@media(max-width:620px){
+  .ga-advertising-section{padding:29px 0 36px}
+  .ga-native-ad-wrap{width:min(100% - 20px,1240px);margin-top:16px}
+  .ga-native-ad-slot,#container-a7594fe69a8ffb46293f1ae9fabf14c6{min-height:180px}
+}

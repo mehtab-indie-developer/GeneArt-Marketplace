@@ -2,10 +2,6 @@
 (function () {
   'use strict';
   const AD = {
-    native: {
-      container: 'container-a7594fe69a8ffb46293f1ae9fabf14c6',
-      src: 'https://bicea.org/21/a7594fe69a8ffb46293f1ae9fabf14c6'
-    },
     socialBar: 'https://bicea.org/14/8cdb9ef4b2ca5a19d26a7e563cef990e',
     iframe: {
       mobile: { key: 'cdc1bb443643ee189dab984ad8148cb5', width: 320, height: 50 },
@@ -49,20 +45,6 @@
     });
   }
 
-  function createNativeAd(slot) {
-    if (!slot || slot.dataset.gaAdMounted === 'true') return;
-    slot.dataset.gaAdMounted = 'true';
-    const container = document.createElement('div');
-    container.id = AD.native.container;
-    slot.appendChild(container);
-    const script = document.createElement('script');
-    script.setAttribute('data-cfasync', 'false');
-    script.src = AD.native.src;
-    script.async = false;
-    script.onerror = function () { slot.dataset.gaAdError = 'true'; };
-    slot.appendChild(script);
-  }
-
   function responsiveBanner(width, variant) {
     if (variant === 'upload') return width < 600 ? AD.iframe.mobile : AD.iframe.tablet;
     if (width < 600) return AD.iframe.mobile;
@@ -84,7 +66,6 @@
     document.querySelectorAll('[data-ga-ad-slot="sidebar"]').forEach(function (slot) {
       createSlotAd(slot, responsiveSidebar(width, height));
     });
-    document.querySelectorAll('[data-ga-ad-slot="native"]').forEach(createNativeAd);
     document.querySelectorAll('[data-ga-ad-slot="upload-footer"]').forEach(function (slot) {
       createSlotAd(slot, responsiveBanner(width, 'upload'));
     });
@@ -96,7 +77,7 @@
     const detail = host.querySelector(
       '.asset-detail-page, .material-detail-page, .ga-model-detail-page, ' +
       '.ga-vrm-detail-page, .audio-detail-page, .ga-app-store-page, ' +
-      '.ga-tools-detail-page, .ga-animation-detail-page, .ga-art-detail'
+      '.ga-tools-detail-page, .ga-animation-detail-page, .ga-art-detail, .ga-vfx-detail-page'
     );
     if (!detail || detail.querySelector('.ga-modal-ad-slot')) return;
     const section = document.createElement('section');
