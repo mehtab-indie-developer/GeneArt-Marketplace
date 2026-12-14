@@ -16,7 +16,6 @@ const CATEGORIES = [
   { name: 'Art', image: 'assets/categories/art.webp', mark: 'AR' },
   { name: 'VFX', image: 'assets/categories/vfx.webp', mark: 'FX' },
   { name: 'Animation', image: 'assets/categories/animation.webp', mark: 'AM' },
-  { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' },
 ];
 
 const FEATURE_ITEMS = [
@@ -2127,29 +2126,6 @@ const ASSETS = [
     "date": "2026-12-14",
     "downloads": []
   },
-  {
-    id: 'orbit-game-kit', name: 'Orbit HUD - Sci-Fi Game UI Kit', category: 'UI', type: 'tool', price: 'Free',
-    image: 'assets/previews/pulse-ui.svg',
-    previewImages: [
-      'assets/previews/orbit-ui/02-hud-status.svg',
-      'assets/previews/orbit-ui/03-inventory-items.svg',
-      'assets/previews/orbit-ui/04-menus-controls.svg',
-      'assets/previews/orbit-ui/05-mobile-touch.svg'
-    ],
-    description: 'An original sci-fi game interface kit with 15 editable SVG components: HUD frame, player profile, vital bars, minimap, compass, inventory, rarity cards, quest panel, dialogue, interaction buttons, skill slots, crosshair, notifications, mobile touch controls and loading progress. The five-slide gallery demonstrates the kit in desktop and mobile layouts. Download the components as SVG, PNG or JPG ZIP packages.',
-    format: '15 components / SVG / PNG / JPG / 5 preview slides',
-    fileSize: 'ZIP packages generated locally when downloaded',
-    compatibility: 'Figma / Illustrator / Inkscape / Affinity Designer / SVG-compatible game-engine workflows',
-    platforms: [{ name: 'Figma', icon: 'F' }, { name: 'Unity', icon: '◈' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Inkscape', icon: 'I' }],
-    license: 'Original GeneArt UI artwork by ZGene Network Studio. Contact the studio for redistribution or commercial licensing terms.',
-    creatorName: 'ZGene Network Studio',
-    tags: ['UI', 'HUD', 'game interface', 'sci-fi', 'inventory', 'buttons', 'mobile UI', 'SVG', 'PNG', 'JPG'],
-    featured: true, date: '2026-12-14', downloads: [], theme: 'sci-fi', palette: ['#10192a','#66d7e8','#9b83f2','#e6c77d'], uiComponents: orbitHudComponents
-  },
-  ...geneArtUiAssets,
-  ...geneArtUiCutoutAssets,
-  ...geneArtButtonPackAssets,
-
   {
     id: "art-gothic-space-garden",
     name: "Gothic Space Garden Conservatory",
