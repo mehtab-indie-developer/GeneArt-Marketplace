@@ -286,6 +286,7 @@
     status.classList.toggle('is-ready',Boolean(ready));
   }
   function renderCategoryButtons() {
+    categorySelector.replaceChildren();
     categoryOrder.forEach((name,index) => {
       const config = CATEGORY_CONFIG[name];
       const button = el('button','ga-category-button');
