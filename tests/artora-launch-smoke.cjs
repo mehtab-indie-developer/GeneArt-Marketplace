@@ -29,6 +29,32 @@ const BASE = 'http://127.0.0.1:8787';
     const home = await page.goto(BASE + '/', { waitUntil: 'domcontentloaded', timeout: 30000 });
     assert(home && home.ok(), 'GeneArt homepage did not return HTTP success');
     await page.locator('#featuresButton').waitFor({ state: 'visible', timeout: 15000 });
+    const homepageBefore = await page.evaluate(() => ({
+      readyState: document.readyState,
+      categories: document.querySelectorAll('#categoryGrid [data-category]').length,
+      items: document.querySelectorAll('#assetGrid .asset-card').length,
+      results: document.querySelector('#resultsLabel')?.textContent || '',
+      categoryGridChildren: document.querySelector('#categoryGrid')?.children.length || 0,
+      assetGridHidden: document.querySelector('#assetGrid')?.hidden ?? null,
+      appScript: Array.from(document.scripts).find(script => script.src.includes('/app.js'))?.src || ''
+    }));
+    const firstCategory = page.locator('#categoryGrid [data-category]').first();
+    if (await firstCategory.count()) {
+      await firstCategory.click();
+      await page.waitForTimeout(150);
+    }
+    const homepageAfterCategoryClick = await page.evaluate(() => ({
+      selectedCategory: document.querySelector('#resultsLabel')?.textContent || '',
+      items: document.querySelectorAll('#assetGrid .asset-card').length,
+      assetGridHidden: document.querySelector('#assetGrid')?.hidden ?? null,
+      modalOpen: !!document.querySelector('#modalBackdrop:not([hidden])')
+    }));
+    console.log('GENEART_HOME_DIAGNOSTIC ' + JSON.stringify({
+      before: homepageBefore,
+      afterCategoryClick: homepageAfterCategoryClick,
+      pageErrors: errors,
+      failedRequests: failedRequests.slice(0, 20)
+    }));
     await page.locator('#featuresButton').click();
     await page.locator('#modalBackdrop:not([hidden])').waitFor({ state: 'visible', timeout: 10000 });
     await page.locator('[data-feature-id="artora"]').click();
