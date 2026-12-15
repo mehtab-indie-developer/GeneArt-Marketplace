@@ -238,17 +238,18 @@ function textResponse(message, status) {
 }
 
 
-const GENEART_MUSIC_MASTER_KEY = "music/lost-in-the-shadows.mp3";
+const GENEART_MUSIC_MASTER_PATH = "GeneArt-Features-Button-Update/assets/audio/music/lost-in-the-shadows.mp3";
+const GENEART_MUSIC_MASTER_RAW_URL = "https://raw.githubusercontent.com/mehtab-indie-developer/GeneArt-Marketplace/main/GeneArt-Features-Button-Update/assets/audio/music/lost-in-the-shadows.mp3";
 const GENEART_MUSIC_MASTER_SHA256 = "89f1c680c0aeca7a04f58e659921e092a81fe0fe8890f8467398fa16f8cfdc04";
 const GENEART_MUSIC_MASTER_SIZE = 5334045;
 
-function musicMasterJson(url, available, size) {
+function musicMasterJson(available, size, storageConfigured) {
   return {
     ok: true,
     available,
-    storageConfigured: true,
-    url: available ? "/api/audio-master?stream=1" : null,
-    downloadUrl: available ? "/api/audio-master?download=1" : null,
+    storageConfigured,
+    url: available ? GENEART_MUSIC_MASTER_RAW_URL : null,
+    downloadUrl: available ? GENEART_MUSIC_MASTER_RAW_URL : null,
     size: available ? size : null
   };
 }
@@ -263,91 +264,37 @@ async function handleGeneArtMusicMaster(request, env, url) {
     return jsonResponse({ ok: false, code: "method-not-allowed", error: "Use GET, HEAD or POST for the original music master." }, 405, origin);
   }
 
-  const bucket = env.GENEART_AUDIO;
-  if (!bucket) {
-    if (request.method === "GET" || request.method === "HEAD") {
-      return jsonResponse({ ok: true, available: false, storageConfigured: false }, 200, origin);
-    }
-    return jsonResponse({ ok: false, code: "music-storage-not-configured", error: "Cloudflare audio storage is not configured on the GeneArt Worker." }, 503, origin);
-  }
-
   try {
-    const download = url.searchParams.get("download") === "1";
-    const stream = url.searchParams.get("stream") === "1";
-    const isMediaRequest = request.method === "GET" || request.method === "HEAD";
-    const published = await bucket.head(GENEART_MUSIC_MASTER_KEY);
-
-    if (isMediaRequest && published && (stream || download)) {
-      let object = published;
-      let status = 200;
-      let contentLength = published.size;
-      let contentRange = "";
-      const rangeHeader = request.headers.get("Range");
-      if (request.method === "GET" && rangeHeader) {
-        const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
-        if (!match || (!match[1] && !match[2])) {
-          return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + published.size } });
-        }
-        let offset;
-        let end;
-        if (!match[1]) {
-          const suffixLength = Math.min(Number(match[2]), published.size);
-          offset = published.size - suffixLength;
-          end = published.size - 1;
-        } else {
-          offset = Number(match[1]);
-          end = match[2] ? Math.min(Number(match[2]), published.size - 1) : published.size - 1;
-        }
-        if (!Number.isSafeInteger(offset) || !Number.isSafeInteger(end) || offset < 0 || offset >= published.size || end < offset) {
-          return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + published.size } });
-        }
-        contentLength = end - offset + 1;
-        object = await bucket.get(GENEART_MUSIC_MASTER_KEY, { range: { offset, length: contentLength } });
-        if (!object) return jsonResponse({ ok: false, code: "music-stream-unavailable", error: "The original music file could not be read." }, 404, origin);
-        status = 206;
-        contentRange = "bytes " + offset + "-" + end + "/" + published.size;
-      } else if (request.method === "GET") {
-        object = await bucket.get(GENEART_MUSIC_MASTER_KEY);
-        if (!object) return jsonResponse({ ok: false, code: "music-stream-unavailable", error: "The original music file could not be read." }, 404, origin);
-      }
-
-      const headers = new Headers();
-      if (object && typeof object.writeHttpMetadata === "function") object.writeHttpMetadata(headers);
-      headers.set("Content-Type", "audio/mpeg");
-      headers.set("Cache-Control", "public, max-age=86400");
-      headers.set("Accept-Ranges", "bytes");
-      headers.set("Content-Length", String(contentLength));
-      headers.set("X-Content-Type-Options", "nosniff");
-      headers.set("Content-Disposition", download
-        ? 'attachment; filename="Lost in the Shadows.mp3"'
-        : 'inline; filename="Lost in the Shadows.mp3"');
-      if (contentRange) headers.set("Content-Range", contentRange);
-      if (origin) headers.set("Access-Control-Allow-Origin", origin);
-      headers.set("Vary", "Origin");
-      return new Response(request.method === "HEAD" ? null : object.body, { status, headers });
+    if (request.method === "GET" || request.method === "HEAD") {
+      const check = await fetch(GENEART_MUSIC_MASTER_RAW_URL, {
+        method: "HEAD",
+        headers: { "Cache-Control": "no-cache" }
+      });
+      const available = check.ok;
+      const size = Number(check.headers.get("Content-Length") || 0) || GENEART_MUSIC_MASTER_SIZE;
+      return jsonResponse(musicMasterJson(available, size, !!env.GENEART_GITHUB_TOKEN), 200, origin);
     }
 
-    if (isMediaRequest) {
-      return jsonResponse(musicMasterJson(url, !!published, published && published.size), 200, origin);
-    }
-
-    if (published) {
+    if (!env.GENEART_GITHUB_TOKEN) {
       return jsonResponse({
-        ...musicMasterJson(url, true, published.size),
-        alreadyPublished: true
-      }, 200, origin);
+        ok: false,
+        code: "github-music-storage-not-configured",
+        error: "GitHub music uploads are not configured. Add the GENEART_GITHUB_TOKEN repository secret with Contents: Read and write permission, then redeploy GeneArt."
+      }, 503, origin);
     }
 
     const contentLength = Number(request.headers.get("Content-Length") || 0);
     if (contentLength > GENEART_MUSIC_MASTER_SIZE + 1024 * 1024) {
       return jsonResponse({ ok: false, code: "music-file-too-large", error: "The original MP3 exceeds the approved master file size." }, 413, origin);
     }
+
     const form = await request.formData();
     const file = form.get("file");
     if (!file || typeof file.arrayBuffer !== "function" || !/\.mp3$/i.test(String(file.name || "")) ||
         file.size !== GENEART_MUSIC_MASTER_SIZE || (file.type && !["audio/mpeg", "audio/mp3", "audio/x-mpeg"].includes(file.type))) {
       return jsonResponse({ ok: false, code: "invalid-music-master", error: "Select the verified Lost in the Shadows MP3 master file." }, 400, origin);
     }
+
     const bytes = new Uint8Array(await file.arrayBuffer());
     const digest = await crypto.subtle.digest("SHA-256", bytes);
     const hash = Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, "0")).join("");
@@ -355,23 +302,46 @@ async function handleGeneArtMusicMaster(request, env, url) {
       return jsonResponse({ ok: false, code: "music-master-checksum-mismatch", error: "This file does not match the verified ZGene Network Studio master." }, 422, origin);
     }
 
-    await bucket.put(GENEART_MUSIC_MASTER_KEY, bytes, {
-      httpMetadata: {
-        contentType: "audio/mpeg",
-        cacheControl: "public, max-age=86400"
-      },
-      customMetadata: {
-        title: "Lost in the Shadows",
-        creator: "ZGene Network Studio",
-        sha256: hash
-      }
+    const apiUrl = "https://api.github.com/repos/mehtab-indie-developer/GeneArt-Marketplace/contents/" +
+      GENEART_MUSIC_MASTER_PATH.split("/").map(encodeURIComponent).join("/");
+    const headers = { ...githubApiHeaders(env.GENEART_GITHUB_TOKEN), "Content-Type": "application/json" };
+    const existingResponse = await fetch(apiUrl + "?ref=main", { headers });
+    let existing = null;
+    if (existingResponse.ok) existing = await existingResponse.json();
+    else if (existingResponse.status !== 404) {
+      const detail = await existingResponse.json().catch(() => ({}));
+      throw new Error("GitHub could not check the existing MP3 file (HTTP " + existingResponse.status + "). " + String(detail.message || "").slice(0, 140));
+    }
+
+    const body = {
+      message: "Add Lost in the Shadows original MP3",
+      content: bytesToBase64(bytes),
+      branch: "main"
+    };
+    if (existing && existing.sha) body.sha = existing.sha;
+
+    const uploadResponse = await fetch(apiUrl, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify(body)
     });
+    const uploaded = await uploadResponse.json().catch(() => ({}));
+    if (!uploadResponse.ok || !uploaded.content) {
+      throw new Error("GitHub could not commit the original MP3 (HTTP " + uploadResponse.status + "). " + String(uploaded.message || "").slice(0, 160));
+    }
+
     return jsonResponse({
-      ...musicMasterJson(url, true, bytes.byteLength),
-      alreadyPublished: false
-    }, 201, origin);
+      ...musicMasterJson(true, bytes.byteLength, true),
+      alreadyPublished: !!existing,
+      storage: "github",
+      commit: uploaded.commit && uploaded.commit.sha ? uploaded.commit.sha : null
+    }, existing ? 200 : 201, origin);
   } catch (error) {
-    return jsonResponse({ ok: false, code: "music-master-storage-error", error: "Music master storage failed: " + String(error && error.message || error).slice(0, 200) }, 502, origin);
+    return jsonResponse({
+      ok: false,
+      code: "music-master-github-error",
+      error: "GitHub music upload failed: " + String(error && error.message || error).slice(0, 220)
+    }, 502, origin);
   }
 }
 
