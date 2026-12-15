@@ -11761,8 +11761,10 @@ const ASSETS = [
     id: 'app-libreoffice-2026',
     name: 'LibreOffice',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'https://cdn.simpleicons.org/libreoffice/18A303',
+    image: 'assets/apps/logos/libreoffice.svg',
     developer: 'The Document Foundation', creatorName: 'The Document Foundation',
+    appMark: 'LO',
+    screenshots: ['https://joshmuller.ca/img/libreoffice-default.png'],
     creatorUrl: 'https://www.documentfoundation.org/',
     websiteUrl: 'https://www.libreoffice.org/',
     supportUrl: 'https://help.libreoffice.org/',
@@ -11785,8 +11787,10 @@ const ASSETS = [
     id: 'app-7zip-2026',
     name: '7-Zip',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'https://cdn.simpleicons.org/7zip/000000',
+    image: 'assets/apps/logos/7zip.svg',
     developer: 'Igor Pavlov', creatorName: 'Igor Pavlov',
+    appMark: '7z',
+    screenshots: ['https://upload.wikimedia.org/wikipedia/commons/5/55/7-Zip.png'],
     creatorUrl: 'https://www.7-zip.org/',
     websiteUrl: 'https://www.7-zip.org/',
     supportUrl: 'https://www.7-zip.org/faq.html',
@@ -11809,8 +11813,10 @@ const ASSETS = [
     id: 'app-vscode-2026',
     name: 'Visual Studio Code',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'https://cdn.simpleicons.org/visualstudiocode/007ACC',
+    image: 'assets/apps/logos/vscode.svg',
     developer: 'Microsoft', creatorName: 'Microsoft',
+    appMark: 'VS',
+    screenshots: ['https://legacy-us-images.foundryco.app/images/article/2024/01/welcome-100956498-large.jpg?auto=webp&quality=85%2C70'],
     creatorUrl: 'https://github.com/microsoft',
     websiteUrl: 'https://code.visualstudio.com/',
     supportUrl: 'https://code.visualstudio.com/docs',
@@ -11833,8 +11839,10 @@ const ASSETS = [
     id: 'app-thunderbird-2026',
     name: 'Mozilla Thunderbird',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'https://cdn.simpleicons.org/thunderbird/0A84FF',
+    image: 'assets/apps/logos/thunderbird.svg',
     developer: 'MZLA Technologies Corporation / Mozilla community', creatorName: 'Thunderbird',
+    appMark: 'TB',
+    screenshots: ['https://img.creativemark.co.uk/uploads/images/561/14561/img3File.png'],
     creatorUrl: 'https://www.thunderbird.net/',
     websiteUrl: 'https://www.thunderbird.net/',
     supportUrl: 'https://support.mozilla.org/products/thunderbird',
@@ -11857,8 +11865,10 @@ const ASSETS = [
     id: 'app-freecad-2026',
     name: 'FreeCAD',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'https://cdn.simpleicons.org/freecad/CB333B',
+    image: 'assets/apps/logos/freecad.svg',
     developer: 'FreeCAD community', creatorName: 'FreeCAD contributors',
+    appMark: 'FC',
+    screenshots: ['https://rdnlsmith.com/posts/2025/001/img/1x/freecad-rook.png'],
     creatorUrl: 'https://github.com/FreeCAD',
     websiteUrl: 'https://www.freecad.org/',
     supportUrl: 'https://wiki.freecad.org/',
@@ -11881,8 +11891,10 @@ const ASSETS = [
     id: 'app-keepassxc-2026',
     name: 'KeePassXC',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'https://cdn.simpleicons.org/keepassxc/6CAC4D',
+    image: 'assets/apps/logos/keepassxc.svg',
     developer: 'KeePassXC Team', creatorName: 'KeePassXC Team',
+    appMark: 'KP',
+    screenshots: ['https://content-webapi.tuni.fi/image-style/max_1300x1300/proxy/public/2024-04/keepassxc1.png?itok=gLlTrRH-'],
     creatorUrl: 'https://github.com/keepassxreboot',
     websiteUrl: 'https://keepassxc.org/',
     supportUrl: 'https://keepassxc.org/docs/',
@@ -11905,8 +11917,10 @@ const ASSETS = [
     id: 'app-sharex-2026',
     name: 'ShareX',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'https://cdn.simpleicons.org/sharex/2D9BF0',
+    image: 'assets/apps/logos/sharex.svg',
     developer: 'ShareX Team', creatorName: 'ShareX Team',
+    appMark: 'SX',
+    screenshots: ['https://getsharex.com/img/screenshots/MainWindow.png'],
     creatorUrl: 'https://github.com/ShareX',
     websiteUrl: 'https://getsharex.com/',
     supportUrl: 'https://getsharex.com/docs/',
@@ -11929,8 +11943,10 @@ const ASSETS = [
     id: 'app-filezilla-client-2026',
     name: 'FileZilla Client',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'https://cdn.simpleicons.org/filezilla/BF0000',
+    image: 'assets/apps/logos/filezilla.svg',
     developer: 'FileZilla Project', creatorName: 'FileZilla Project',
+    appMark: 'FZ',
+    screenshots: ['https://api.devtutorial.io/uploads/2023-12-02/656ad6c54e523.png'],
     creatorUrl: 'https://filezilla-project.org/',
     websiteUrl: 'https://filezilla-project.org/',
     supportUrl: 'https://wiki.filezilla-project.org/',
@@ -11953,8 +11969,10 @@ const ASSETS = [
     id: 'app-firefox-2026',
     name: 'Mozilla Firefox',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'https://cdn.simpleicons.org/firefox/FF7139',
+    image: 'assets/apps/logos/firefox.svg',
     developer: 'Mozilla Corporation', creatorName: 'Mozilla',
+    appMark: 'Fx',
+    screenshots: ['https://assets-prod.sumo.prod.webservices.mozgcp.net/media/uploads/gallery/images/2023-09-17-16-31-05-7a5a40.png'],
     creatorUrl: 'https://www.mozilla.org/',
     websiteUrl: 'https://www.mozilla.org/firefox/',
     supportUrl: 'https://support.mozilla.org/products/firefox',
@@ -11977,8 +11995,10 @@ const ASSETS = [
     id: 'app-powertoys-2026',
     name: 'Microsoft PowerToys',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'https://cdn.simpleicons.org/microsoft/5E5E5E',
+    image: 'assets/apps/logos/powertoys.svg',
     developer: 'Microsoft', creatorName: 'Microsoft',
+    appMark: 'PT',
+    screenshots: ['https://learn.microsoft.com/nb-no/windows/images/pt-general.png'],
     creatorUrl: 'https://github.com/microsoft/PowerToys',
     websiteUrl: 'https://learn.microsoft.com/windows/powertoys/',
     supportUrl: 'https://github.com/microsoft/PowerToys/issues',
@@ -13613,9 +13633,18 @@ function relatedItemsMarkup(asset) {
   const isVfx = category === 'VFX';
   // Recommendations are category-specific: never mix different asset categories.
   // Keep the related area deliberately small: show only three same-category picks.
-  const related = ASSETS.filter(item =>
-    item && item.id !== asset.id && item.category === category
-  ).slice(0, 3);
+  let related = ASSETS.filter(item =>
+    item && item.id !== asset.id && item.category === category &&
+    (asset.type !== 'app' || item.type === 'app')
+  );
+  if (asset.type === 'app') {
+    const preferred = new Set((Array.isArray(asset.subcategories) ? asset.subcategories : []).map(value => String(value).toLowerCase()));
+    related.sort((a,b) => {
+      const score = item => (Array.isArray(item.subcategories) ? item.subcategories : []).filter(value => preferred.has(String(value).toLowerCase())).length;
+      return score(b) - score(a) || String(a.name).localeCompare(String(b.name));
+    });
+  }
+  related = related.slice(0, 3);
   const heading = isAudio ? 'More music & sound'
     : is3DModel ? 'More 3D Models'
     : isTexture ? 'More textures & materials'
@@ -13646,7 +13675,7 @@ function relatedItemsMarkup(asset) {
           '<span class="ga-vfx-reference-scene">' + escapeHTML(item.vfxType || subcategory) + '</span>'
         : is3DModel
           ? modelCardPreviewMarkup(item)
-          : '<img src="' + escapeHTML(item.image || '') + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2">';
+          : '<img src="' + escapeHTML(geneArtResolveAssetUrl(item.image || '')) + '" alt="' + escapeHTML(item.name) + ' preview" loading="lazy" decoding="async" onerror="this.style.opacity=.2">';
     return '<button class="mat-related-card ga-related-card' + (isVfx ? ' ga-vfx-reference-card' : '') + '" type="button" data-open-asset="' + escapeHTML(item.id) + '" aria-label="Open ' + escapeHTML(item.name) + '">' +
       '<span class="mat-related-preview' + (isVfx ? ' ga-vfx-reference-preview' : '') + '">' + preview + '</span>' +
       '<span class="mat-related-copy"><strong>' + escapeHTML(item.name) + '</strong><small>' + (isVfx ? 'VFX EXAMPLE · ' : '') + escapeHTML(subcategory) + (origin ? ' · ' + origin : '') + '</small>' +
@@ -14632,13 +14661,16 @@ function assetCard(asset) {
   const animationCardColumn = Math.min(5,Math.max(0,Number(asset.animationPreviewColumn)||0));
   const animationCardPreview = isAnimationAsset ? '<div class="ga-animation-card-static" role="img" aria-label="'+escapeHTML(asset.name)+' still image preview" style="background-image:url(&quot;'+escapeHTML(geneArtResolveAssetUrl(asset.animationPreviewSheet))+'&quot;);background-size:600% 400%;background-position:'+String(animationCardColumn*20)+'% 0%;"></div>' : '';
   const isArtAsset = asset.category === 'Art';
+  const isAppListing = asset.category === 'Apps & Games' && asset.type === 'app';
   const isUiAsset = asset.category === 'UI' && Array.isArray(asset.uiComponents);
   const isArtPainting = isArtAsset && asset.artViewerMode === 'slideshow';
   if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
-  const previewSrc = isArtAsset ? geneArtResolveAssetUrl(asset.image || '') : (asset.image || '');
+  const previewSrc = (isArtAsset || isAppListing) ? geneArtResolveAssetUrl(asset.image || '') : (asset.image || '');
   const previewContent = asset.category === 'VFX'
     ? vfxCardPreviewMarkup(asset)
-    : isAnimationAsset
+    : isAppListing
+      ? '<div class="ga-app-card-art"><img src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(asset.name) + ' app artwork" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>' + escapeHTML(geneArtAppMark(asset)) + '</span></div>'
+      : isAnimationAsset
       ? animationCardPreview
       : asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
         ? modelCardPreviewMarkup(asset)
@@ -14659,7 +14691,7 @@ function assetCard(asset) {
 
   const showsCreatorOrigin = isAudioAsset;
   const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
-  return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + (isUiAsset ? ' asset-card-ui' : '') + '">' +
+  return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isAppListing ? ' asset-card-app' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + (isUiAsset ? ' asset-card-ui' : '') + '">' +
     '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
       '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + (isUiAsset ? ' asset-preview-ui' : '') + '">' +
         previewContent + (isArtAsset ? '<span class="ga-art-preview-fallback" hidden>ARTWORK PREVIEW UNAVAILABLE</span>' : '') + (isUiAsset ? '<span class="ga-ui-card-stamp">' + (asset.uiPackKind === 'cutout' ? 'CUT-OUT ELEMENTS' : asset.uiPackKind === 'buttons' ? 'BUTTON PACK' : 'FREE UI PACK') + '</span><span class="ga-ui-card-formats">' + (asset.uiPackKind === 'cutout' ? 'SEPARATE PNG · JPG · SVG' : asset.uiPackKind === 'buttons' ? asset.uiComponents.length + ' BUTTONS · PNG · JPG' : 'SVG · PNG · JPG') + '</span>' : '') + textureBadgeMarkup(asset) +
@@ -16634,6 +16666,48 @@ function showAudioAsset(asset) {
   });
 }
 
+function geneArtAppMark(asset) {
+  if (asset && asset.appMark) return String(asset.appMark);
+  const words = String(asset && asset.name || 'App').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).filter(Boolean);
+  return (words.length > 1 ? words.slice(0,2).map(word=>word[0]).join('') : (words[0]||'A').slice(0,2)).toUpperCase();
+}
+function bindGeneArtAppPreviewLightbox(root) {
+  if (!root || root.dataset.appPreviewLightboxBound === 'true') return;
+  root.dataset.appPreviewLightboxBound = 'true';
+  root.addEventListener('click', event => {
+    const button = event.target instanceof Element ? event.target.closest('[data-app-preview-image]') : null;
+    if (!button || !root.contains(button)) return;
+    const imageUrl = safeDownloadURL(button.dataset.appPreviewImage);
+    if (!imageUrl) return;
+    let viewer = document.getElementById('geneArtAppPreviewLightbox');
+    if (!viewer) {
+      viewer = document.createElement('div');
+      viewer.id = 'geneArtAppPreviewLightbox';
+      viewer.className = 'ga-app-preview-lightbox';
+      viewer.hidden = true;
+      viewer.innerHTML = '<button type="button" class="ga-app-preview-lightbox-close" aria-label="Close image preview">×</button><figure><img alt=""><figcaption></figcaption></figure>';
+      document.body.appendChild(viewer);
+      viewer.addEventListener('click', closeEvent => {
+        if (closeEvent.target === viewer || closeEvent.target.closest('.ga-app-preview-lightbox-close')) {
+          viewer.hidden = true;
+          document.body.classList.remove('ga-app-preview-open');
+        }
+      });
+      document.addEventListener('keydown', keyEvent => {
+        if (keyEvent.key === 'Escape' && !viewer.hidden) {
+          viewer.hidden = true;
+          document.body.classList.remove('ga-app-preview-open');
+        }
+      });
+    }
+    const image = viewer.querySelector('img');
+    const caption = viewer.querySelector('figcaption');
+    if (image) { image.src = imageUrl; image.alt = button.dataset.appPreviewAlt || 'Application screenshot'; }
+    if (caption) caption.textContent = button.dataset.appPreviewAlt || 'Application screenshot';
+    viewer.hidden = false;
+    document.body.classList.add('ga-app-preview-open');
+  });
+}
 function showAppGameAsset(asset) {
   const saved = state.saved.includes(asset.id);
   const clean = value => {
@@ -16652,6 +16726,19 @@ function showAppGameAsset(asset) {
   const hasRating = Number.isFinite(ratingValue) && ratingValue > 0 && ratingValue <= 5;
   const rating = hasRating ? ratingValue.toFixed(1) : '';
   const reviewCount = clean(asset.reviewCount || asset.reviewsCount);
+  const userReviews = Array.isArray(asset.userReviews) ? asset.userReviews.filter(review => review && clean(review.text || review.body)).slice(0, 6) : [];
+  const reviewCards = userReviews.length ? '<div class="ga-play-review-grid">' + userReviews.map(review => {
+    const score = Number(review.rating);
+    const validScore = Number.isFinite(score) && score >= 1 && score <= 5;
+    return '<article class="ga-play-review-card"><div class="ga-play-review-card-top"><strong>' + escapeHTML(clean(review.author || review.name) || 'Verified reviewer') + '</strong>' +
+      (validScore ? '<span>' + '★'.repeat(Math.round(score)) + '☆'.repeat(5-Math.round(score)) + '</span>' : '') +
+      '</div>' + (clean(review.title) ? '<h3>' + escapeHTML(review.title) + '</h3>' : '') +
+      '<p>' + escapeHTML(review.text || review.body) + '</p>' +
+      (clean(review.date) ? '<small>' + escapeHTML(review.date) + '</small>' : '') + '</article>';
+  }).join('') + '</div>' : '<div class="ga-play-review-empty"><strong>No written reviews supplied yet</strong><p>GeneArt only displays reviews provided by the publisher or verified review source. No customer reviews have been invented for this listing.</p></div>';
+  const ratingsMarkup = '<section class="ga-play-section ga-play-rating-section"><div class="ga-play-section-heading"><h2>Ratings &amp; reviews</h2><span>' + (reviewCount ? escapeHTML(reviewCount) : 'Not yet rated') + '</span></div>' +
+    (hasRating ? '<div class="ga-play-rating-summary"><strong>' + rating + '</strong><span>' + '★'.repeat(Math.round(ratingValue)) + '☆'.repeat(5 - Math.round(ratingValue)) + '</span><small>' + (reviewCount ? escapeHTML(reviewCount) : 'Publisher-supplied rating') + '</small></div>' : '') +
+    reviewCards + '</section>';
   const downloadCount = clean(asset.downloadCount);
   const stats = [];
   if (hasRating) stats.push('<div class="ga-play-stat"><strong>' + rating + ' <span>★</span></strong><small>' + (reviewCount ? escapeHTML(reviewCount) : 'Rating') + '</small></div>');
@@ -16672,9 +16759,9 @@ function showAppGameAsset(asset) {
     : '<p class="ga-play-muted">The official app package will appear here when its publisher adds a download link.</p>';
 
   const screenshotMarkup = screenshots.length
-    ? '<section class="ga-play-section ga-play-screenshots"><div class="ga-play-section-heading"><h2>Preview</h2><span>' + screenshots.length + ' screenshots</span></div><div class="ga-play-screenshot-strip">' +
-      screenshots.map((src, index) => '<figure><img src="' + escapeHTML(src) + '" alt="' + escapeHTML(asset.name) + ' screenshot ' + (index + 1) + '" loading="lazy" decoding="async"></figure>').join('') +
-      '</div></section>'
+    ? '<section class="ga-play-section ga-play-screenshots"><div class="ga-play-section-heading"><h2>Application previews</h2><span>' + screenshots.length + ' reference images</span></div><div class="ga-play-screenshot-strip">' +
+      screenshots.map((src, index) => '<button type="button" class="ga-play-screenshot-card" data-app-preview-image="' + escapeHTML(src) + '" data-app-preview-alt="' + escapeHTML(asset.name) + ' · application preview ' + (index + 1) + '" aria-label="Open application preview ' + (index + 1) + '"><img src="' + escapeHTML(src) + '" alt="' + escapeHTML(asset.name) + ' application preview ' + (index + 1) + '" loading="lazy" decoding="async"><span>VIEW PREVIEW ↗</span></button>').join('') +
+      '</div><p class="ga-play-preview-note">Reference images show the application interface; layouts may differ between versions.</p></section>'
     : '';
 
   const infoRows = [
@@ -16708,7 +16795,7 @@ function showAppGameAsset(asset) {
       '<header class="ga-play-topbar"><span><b>GENEART</b> <i>/</i> APPS &amp; GAMES</span><span>APP DETAILS</span></header>' +
       '<main class="ga-play-page-content">' +
         '<section class="ga-play-app-head">' +
-          '<div class="ga-play-icon"><img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' app icon" onerror="this.style.opacity=.15" decoding="async"></div>' +
+          '<div class="ga-play-icon"><img src="' + escapeHTML(geneArtResolveAssetUrl(asset.image || '')) + '" alt="' + escapeHTML(asset.name) + ' app artwork" onerror="this.remove();this.parentElement.classList.add(\'is-fallback\');this.parentElement.textContent=\'' + escapeHTML(geneArtAppMark(asset)) + '\'" decoding="async"></div>' +
           '<div class="ga-play-app-title">' +
             '<h1 id="modalTitle">' + escapeHTML(asset.name) + '</h1>' +
             (clean(developer) ? '<a class="ga-play-developer">' + escapeHTML(developer) + '</a>' : '') +
@@ -16729,7 +16816,7 @@ function showAppGameAsset(asset) {
         (tags ? '<section class="ga-play-section"><div class="ga-play-section-heading"><h2>Tags</h2></div><div class="ga-play-chips">' + tags + '</div></section>' : '') +
         '<section class="ga-play-section"><div class="ga-play-section-heading"><h2>App support &amp; information</h2><span>⌄</span></div>' + infoMarkup + (privacy ? '<div class="ga-play-privacy">' + privacy + '</div>' : '') + '</section>' +
         '<section class="ga-play-section"><div class="ga-play-section-heading"><h2>Download</h2></div>' + downloadList + '</section>' +
-        (hasRating ? '<section class="ga-play-section ga-play-rating-section"><div class="ga-play-section-heading"><h2>Ratings and reviews</h2><span>' + (reviewCount ? escapeHTML(reviewCount) : '') + '</span></div><div class="ga-play-rating-summary"><strong>' + rating + '</strong><span>' + '★'.repeat(Math.round(ratingValue)) + '☆'.repeat(5 - Math.round(ratingValue)) + '</span><small>' + (reviewCount ? escapeHTML(reviewCount) : 'Ratings supplied by developer') + '</small></div></section>' : '') +
+        ratingsMarkup +
         relatedItemsMarkup(asset) +
         '<footer class="ga-play-footer"><span>GENEART · APPS &amp; GAMES</span><span>All GeneArt resources are free.</span></footer>' +
       '</main>' +
@@ -16739,7 +16826,9 @@ function showAppGameAsset(asset) {
   if (panel) panel.classList.add('ga-app-store-modal-panel');
   const backdrop = $('#modalBackdrop');
   if (backdrop) backdrop.classList.add('ga-fullscreen-detail-open');
-  bindAssetOpeners($('#modalContent'));
+  const appDetailRoot = $('#modalContent');
+  bindAssetOpeners(appDetailRoot);
+  bindGeneArtAppPreviewLightbox(appDetailRoot);
 }
 
 
