@@ -268,6 +268,11 @@ async function handleGeneArtMusicMaster(request, env, url) {
     return jsonResponse({ ok: false, code: "method-not-allowed", error: "Use GET, HEAD or POST for the original music master." }, 405, origin);
   }
   if (!env.GENEART_GITHUB_TOKEN) {
+    // The public music player may query availability before any MP3 is published.
+    // Report the optional service as unavailable without generating a homepage 503.
+    if (request.method === "GET" || request.method === "HEAD") {
+      return jsonResponse({ ok: true, available: false, storageConfigured: false }, 200, origin);
+    }
     return jsonResponse({ ok: false, code: "music-storage-not-configured", error: "Secure music storage is not configured on the GeneArt Worker." }, 503, origin);
   }
   try {
