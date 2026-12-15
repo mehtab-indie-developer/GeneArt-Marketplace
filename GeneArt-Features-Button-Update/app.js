@@ -18182,7 +18182,7 @@ function showGeneArtArtAsset(asset) {
       const resolution=link.dataset.artPolyhavenDownload;
       const url=current.polyhavenDownloads&&current.polyhavenDownloads[resolution];
       link.hidden=!url;
-      if(url){link.href=url;link.download=current.polyhavenId+'_'+resolution+(current.polyhavenType==='hdri'?'.hdr':'_diff_'+resolution+'.jpg');}
+      if(url){link.href=url;link.download=current.polyhavenType==='hdri'?current.polyhavenId+'_'+resolution+'.hdr':current.polyhavenId+'_diff_'+resolution+'.jpg';}
       else link.removeAttribute('href');
     });
     if(polySource){polySource.hidden=!current.polyhavenPage;if(current.polyhavenPage)polySource.href=current.polyhavenPage;}
