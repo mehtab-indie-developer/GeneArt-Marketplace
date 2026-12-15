@@ -80,7 +80,7 @@ const BASE = 'http://127.0.0.1:8787';
       artwork: artwork?.currentSrc || artwork?.src || '',
       imageWidth: artwork?.naturalWidth || 0,
       imageHeight: artwork?.naturalHeight || 0,
-      handpaintedReady: artwork?.dataset.handpaintedReady === 'true',
+      artworkLoaded: !!artwork && artwork.complete && artwork.naturalWidth > 0,
       imageFilter: getComputedStyle(artwork).filter,
       brandBackdrop: getComputedStyle(document.querySelector('.splash-brand')).backdropFilter,
       messageBackdrop: getComputedStyle(document.querySelector('.splash-message')).backdropFilter,
@@ -95,9 +95,9 @@ const BASE = 'http://127.0.0.1:8787';
     assert.equal(splash.credit, 'Made ZGene Network Studio',
       'The studio credit is missing or incorrect');
     assert(splash.fullScreen, 'The splash screen must fill the viewport');
-    assert.equal(splash.handpaintedReady, true, 'The second hand-painted image did not finish loading');
-    assert.equal(splash.imageWidth, 800, 'The second hand-painted splash image width is incorrect');
-    assert.equal(splash.imageHeight, 450, 'The second hand-painted splash image height is incorrect');
+    assert.equal(splash.artworkLoaded, true, 'The published Artora splash artwork did not finish loading');
+    assert.equal(splash.imageWidth, 1600, 'The Artora splash artwork width is incorrect');
+    assert.equal(splash.imageHeight, 900, 'The Artora splash artwork height is incorrect');
     assert.equal(splash.imageFilter, 'none', 'The hand-painted image must not be blurred');
     assert.equal(splash.brandBackdrop, 'none', 'The Artora logo area must not use backdrop blur');
     assert.equal(splash.messageBackdrop, 'none', 'The loading message must not use backdrop blur');
