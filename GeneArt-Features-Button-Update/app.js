@@ -2843,7 +2843,6 @@ const ASSETS = [
   "downloads": []
 },
   {
-    {
     id: 'art-geneart-wallpaper-aurora-beyond-arctic-peaks',
     name: 'Aurora Beyond the Arctic Peaks',
     category: 'Art', type: 'art', price: 'Free',
@@ -2887,6 +2886,7 @@ const ASSETS = [
     tags: ['wallpaper', 'anime', 'cherry blossom', 'citadel', 'sunset', 'fantasy', 'landscape'],
     featured: true, date: '2026-12-15', downloads: []
   },
+  {
   "id": "art-polyhaven-hdri-kloofendal-48d-partly-cloudy-puresky",
   "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
   "category": "Art",
