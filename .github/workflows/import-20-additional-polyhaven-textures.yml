@@ -1,0 +1,207 @@
+name: Import 20 Additional CC0 PBR Textures
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-20-additional-polyhaven-textures.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-additional-pbr-import
+  cancel-in-progress: false
+
+jobs:
+  import-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install ZIP and WebP tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip
+          npm install --prefix "$RUNNER_TEMP/geneart-pbr-tools" sharp@0.34.5
+      - name: Import 20 new CC0 Poly Haven PBR textures
+        id: import
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs'),path=require('node:path');
+          const {execFileSync}=require('node:child_process');
+          const sharp=require(path.join(process.env.RUNNER_TEMP,'geneart-pbr-tools','node_modules','sharp'));
+          const root='GeneArt-Features-Button-Update';
+          const appPath=path.join(root,'app.js'),indexPath=path.join(root,'index.html');
+          const destRoot=path.join(root,'assets','materials','polyhaven-extra-20261215');
+          const tempRoot=path.join(process.env.RUNNER_TEMP,'geneart-pbr-extra');
+          const headers={'User-Agent':'GeneArtMarketplace/1.0 (Powered by Poly Haven; CC0 PBR importer)'};
+          const qs=['1k','2k'],target=20;
+          const specs=[
+            {key:'base',aliases:['diffuse','diff','albedo','basecolor','base_color','color'],suffix:'diff',required:true},
+            {key:'normal',aliases:['normalgl','normgl','nor_gl','normal_gl','normal'],suffix:'nor_gl',required:true},
+            {key:'roughness',aliases:['roughness','rough'],suffix:'rough',required:true},
+            {key:'arm',aliases:['aoroughmetal','arm','aorm','orm'],suffix:'arm'},
+            {key:'metallic',aliases:['metallic','metalness','metal'],suffix:'metal'},
+            {key:'ao',aliases:['ao','ambientocclusion'],suffix:'ao'},
+            {key:'height',aliases:['displacement','disp','height','bump'],suffix:'height'}
+          ];
+          async function json(url){const r=await fetch(url,{headers});if(!r.ok)throw Error('HTTP '+r.status+' '+url);return r.json();}
+          async function bytes(url){const r=await fetch(url,{headers});if(!r.ok)throw Error('Download HTTP '+r.status+' '+url);const b=Buffer.from(await r.arrayBuffer());if(b.length<1000)throw Error('Map too small '+url);return b;}
+          const slugify=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+          const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+          function variant(info,aliases,q){
+            const match=Object.entries(info||{}).find(([k])=>aliases.map(norm).includes(norm(k)));
+            if(!match)return null;
+            const branch=Object.entries(match[1]||{}).find(([k])=>k.toLowerCase()===q);
+            if(!branch)return null;
+            const fmt=Object.entries(branch[1]||{}).find(([k])=>['png','jpg','jpeg'].includes(k.toLowerCase()));
+            if(!fmt)return null;
+            const item=fmt[1],url=typeof item==='string'?item:item&&item.url;
+            return url?{url,ext:fmt[0].toLowerCase()==='jpeg'?'jpg':fmt[0].toLowerCase()}:null;
+          }
+          function mapsFor(info,q){
+            const out={};
+            for(const s of specs){const v=variant(info,s.aliases,q);if(v)out[s.key]=v;else if(s.required)return null;}
+            if(!out.base||!out.normal)return null;
+            if(!out.roughness&&out.arm)out.roughness=out.arm;
+            if(!out.roughness)return null;
+            return out;
+          }
+          const authors=m=>Object.keys(m.authors||{}).join(' & ')||'Poly Haven contributors';
+          async function importOne(id,meta,appended){
+            const slug=slugify(id),folder=path.join(destRoot,slug),tmp=path.join(tempRoot,slug);
+            fs.mkdirSync(folder,{recursive:true});fs.mkdirSync(tmp,{recursive:true});
+            const info=await json('https://api.polyhaven.com/files/'+encodeURIComponent(id));
+            const paths={},zips={},sizes={};
+            const keys=['base','normal','roughness','arm','metallic','ao','height'];
+            for(const q of qs){
+              const selected=mapsFor(info,q);if(!selected)throw Error('No diffuse + normal + roughness set in '+q);
+              const pack=[];
+              for(const key of keys){
+                const v=selected[key];if(!v)continue;
+                const name=id+'_'+key+'_'+q+'.'+v.ext;
+                const targetPath=q==='1k'?path.join(folder,name):path.join(tmp,name);
+                const data=await bytes(v.url);fs.writeFileSync(targetPath,data);pack.push(targetPath);
+                if(q==='1k')paths[key]='assets/materials/polyhaven-extra-20261215/'+slug+'/'+name;
+              }
+              const zip=id+'_'+q+'.zip',zipPath=path.join(folder,zip);
+              execFileSync('zip',['-q','-j',zipPath,...pack]);
+              zips[q]='assets/materials/polyhaven-extra-20261215/'+slug+'/'+zip;
+              sizes[q]=fs.statSync(zipPath).size;
+            }
+            const preview=path.join(folder,'preview.webp');
+            await sharp(path.join(root,paths.base)).resize({width:512,height:512,fit:'inside',withoutEnlargement:true}).webp({quality:82,effort:5}).toFile(preview);
+            if(fs.statSync(preview).size<1000)throw Error('Preview conversion failed');
+            fs.writeFileSync(path.join(folder,'SOURCE.txt'),[
+              meta.name,'Source: https://polyhaven.com/a/'+id,
+              'License: CC0 1.0 Universal (public domain dedication)',
+              'Creator(s): '+authors(meta),
+              'Powered by Poly Haven. Original PBR maps locally hosted by GeneArt Marketplace.',
+              'Includes 1K and 2K PBR ZIP bundles with available diffuse, OpenGL normal, roughness / ORM, metallic, AO and height maps.'
+            ].join('\n')+'\n');
+            const maps={base:paths.base,normal:paths.normal,roughness:paths.roughness,metallic:paths.metallic,ao:paths.ao,height:paths.height};
+            Object.keys(maps).forEach(k=>{if(!maps[k])delete maps[k];});
+            appended.push({
+              id:'polyhaven-extra-'+slug,name:meta.name,category:'Textures & Materials',type:'3d',price:'Free',
+              image:'assets/materials/polyhaven-extra-20261215/'+slug+'/preview.webp',materialMaps:maps,
+              description:(meta.description||('PBR surface texture: '+meta.name+'.'))+' CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.',
+              format:'WebP preview · local 1K / 2K PBR ZIP',
+              fileSize:'1K ZIP · '+(sizes['1k']/1048576).toFixed(2)+' MB · 2K ZIP · '+(sizes['2k']/1048576).toFixed(2)+' MB',
+              compatibility:'Blender · Unreal Engine · Unity · Three.js',
+              platforms:[{name:'Blender',icon:'B'},{name:'Unreal Engine',icon:'U'},{name:'Unity',icon:'◈'}],
+              license:'CC0 1.0 Universal · Poly Haven',creatorName:authors(meta)+' · Poly Haven',creatorUrl:'https://polyhaven.com/a/'+id,
+              resolutions:[
+                {label:'1K PBR ZIP',size:'1024 px maps',kind:'file',url:zips['1k'],downloadName:id+'_1k.zip'},
+                {label:'2K PBR ZIP',size:'2048 px maps',kind:'file',url:zips['2k'],downloadName:id+'_2k.zip'}
+              ],
+              subcategories:['Poly Haven',meta.category||'Surface Materials'],
+              tags:Array.from(new Set([...(meta.tags||[]),'PBR','CC0','Poly Haven'])).slice(0,32),
+              featured:false,date:'2026-12-15',downloads:[]
+            });
+            console.log('Imported',meta.name,'1K',sizes['1k'],'2K',sizes['2k']);
+          }
+          (async()=>{
+            fs.mkdirSync(destRoot,{recursive:true});fs.mkdirSync(tempRoot,{recursive:true});
+            let app=fs.readFileSync(appPath,'utf8');
+            const anchor='\n];\n \n// Real UI Audio files uploaded individually to assets/sound-1.';
+            if(!app.includes(anchor))throw Error('Could not find catalogue insertion point');
+            const existing=new Set();
+            for(const m of app.matchAll(/creatorUrl:\s*['"]https:\/\/polyhaven\.com\/a\/([^'"]+)/g))existing.add(m[1].split(/[?#]/)[0]);
+            for(const m of app.matchAll(/"creatorUrl"\s*:\s*"https:\/\/polyhaven\.com\/a\/([^"]+)/g))existing.add(m[1].split(/[?#]/)[0]);
+            const folders=new Set(fs.readdirSync(path.join(root,'assets','materials'),{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name));
+            const all=await json('https://api.polyhaven.com/assets?type=textures');
+            const candidates=Object.entries(all).filter(([id,meta])=>{
+              const slug=slugify(id);
+              return meta&&meta.type===1&&meta.name&&!existing.has(id)&&
+                !app.includes('polyhaven-extra-'+slug)&&!app.includes('polyhaven-environment-'+slug)&&
+                !app.includes('polyhaven-new-texture-'+id)&&!folders.has(slug)&&!fs.existsSync(path.join(destRoot,slug));
+            }).sort((a,b)=>Number(b[1].date_published||0)-Number(a[1].date_published||0)||Number(b[1].download_count||0)-Number(a[1].download_count||0));
+            console.log('Unique unused texture candidates:',candidates.length);
+            const imported=[],failures=[];
+            for(const [id,meta] of candidates){
+              if(imported.length===target)break;
+              try{await importOne(id,meta,imported);}
+              catch(e){fs.rmSync(path.join(destRoot,slugify(id)),{recursive:true,force:true});failures.push({id,error:e.message||String(e)});console.log('Skipped',id,e.message||e);}
+            }
+            if(imported.length!==target)throw Error('Only imported '+imported.length+'/'+target+' textures. '+JSON.stringify(failures.slice(0,20)));
+            app=app.replace(anchor,'\n'+imported.map(x=>'  '+JSON.stringify(x,null,2)+',').join('\n')+'\n'+anchor);
+            fs.writeFileSync(appPath,app);
+            let html=fs.readFileSync(indexPath,'utf8');
+            if(!/app\.js\?[^"'\s]+/.test(html))throw Error('Missing app.js cache key');
+            html=html.replace(/app\.js\?[^"'\s]+/,'app.js?geneart-20-additional-pbr-20261215-01');
+            fs.writeFileSync(indexPath,html);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,'imported=true\nslugs='+imported.map(x=>x.id.replace('polyhaven-extra-','')).join(',')+'\n');
+            console.log('Completed 20 additional unique Poly Haven textures.');
+          })().catch(e=>{console.error(e.stack||e);process.exit(1);});
+          NODE
+      - name: Validate the 20 previews and 40 resolution ZIPs
+        if: steps.import.outputs.imported == 'true'
+        env:
+          IMPORTED_SLUGS: ${{ steps.import.outputs.slugs }}
+        shell: bash
+        run: |
+          node --check GeneArt-Features-Button-Update/app.js
+          IFS=',' read -ra slugs <<< "$IMPORTED_SLUGS"
+          test "$(printf '%s' "$IMPORTED_SLUGS" | tr -cd ',' | wc -c)" -eq 19
+          for slug in "${slugs[@]}"; do
+            folder="GeneArt-Features-Button-Update/assets/materials/polyhaven-extra-20261215/$slug"
+            test -s "$folder/preview.webp"
+            test -s "$(find "$folder" -maxdepth 1 -name '*_1k.zip' -print -quit)"
+            test -s "$(find "$folder" -maxdepth 1 -name '*_2k.zip' -print -quit)"
+            grep -q "polyhaven-extra-$slug" GeneArt-Features-Button-Update/app.js
+          done
+          echo "Validated 20 new materials and 40 local 1K/2K ZIP downloads."
+      - name: Commit imported textures to main
+        if: steps.import.outputs.imported == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/materials/polyhaven-extra-20261215
+          git commit -m "Add 20 additional Poly Haven CC0 PBR textures"
+          for attempt in $(seq 1 8); do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Retrying push attempt $attempt"
+            sleep $((attempt * 2))
+          done
+          exit 1
+      - name: Deploy storefront to Cloudflare
+        if: steps.import.outputs.imported == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.173.1"
+          command: deploy --config wrangler.jsonc
