@@ -15114,8 +15114,6 @@ const ASSETS = [
 
 // Publish the generated UI collections in the same live catalogue used by
 // homepage picks, category selection, search and saved-asset controls.
-ASSETS.push(...geneArtUiCutoutAssets, ...geneArtUiAssets, ...geneArtButtonPackAssets);
-
 // Add the generated UI libraries to the shared catalogue before rendering categories.
 // They are generated as structured assets above, so keeping them in ASSETS makes
 // category counts, search, filters, detail pages and downloads use one source of truth.
