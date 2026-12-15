@@ -3,7 +3,7 @@
 if(window.__geneArtZgeneMusicV1)return;
 window.__geneArtZgeneMusicV1=true;
 const track={id:'zgn-lost-in-the-shadows',name:'Lost in the Shadows',category:'Audio',type:'audio',price:'Free',
-image:'assets/audio-previews/ambient-soundscape.svg',audioFile:'assets/audio/music/lost-in-the-shadows.mp3',
+image:'assets/audio-previews/ambient-soundscape.svg',audioFile:'assets/Lost in the Shadows.mp3',
 audioFilename:'Lost in the Shadows.mp3',sizeBytes:5334045,description:'An atmospheric original soundtrack by ZGene Network Studio. A cinematic dusk scene of falling autumn leaves, a distant train and the quiet feeling of travelling through the shadows.',
 format:'MP3 (.mp3)',fileSize:'5.1 MB',compatibility:'Web browsers and audio players supporting MPEG audio',
 audioType:'Original music',duration:'3:49',durationSeconds:229.152,sampleRate:'48 kHz · Stereo',
