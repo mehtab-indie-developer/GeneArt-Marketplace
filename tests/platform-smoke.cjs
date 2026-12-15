@@ -202,7 +202,7 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#categoryGrid [data-category="VFX"]').click();
     const vfxCards = page.locator('#assetGrid .asset-card');
     await page.locator('#assetGrid [data-open-asset="vfx-kenney-particle-pack"]').waitFor({ state: 'visible' });
-    assert.equal(await vfxCards.count(), 4, 'VFX category should contain four original source packs');
+    assert.equal(await vfxCards.count(), 8, 'VFX category should contain all eight published original source packs');
     await page.locator('#assetGrid').scrollIntoViewIfNeeded();
     const vfxScrollBeforeOpen = await page.evaluate(() => window.scrollY);
     const particleCard = page.locator('#assetGrid [data-open-asset="vfx-kenney-particle-pack"]');
