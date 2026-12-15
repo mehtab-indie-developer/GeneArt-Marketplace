@@ -15127,6 +15127,3697 @@ const ASSETS = [
       }
     ]
   }
+,
+  /* GENEART_UPLOADED_PAINTINGS_BEGIN */
+  ...[
+  {
+    "id": "geneart-uploaded-painting-001",
+    "name": "Painting 001",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-001.webp",
+    "wallpaperSource": "assets/paintings/full/painting-001.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 122 KB · WebP preview 75 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-002",
+    "name": "Painting 002",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-002.webp",
+    "wallpaperSource": "assets/paintings/full/painting-002.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 128 KB · WebP preview 81 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-003",
+    "name": "Painting 003",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-003.webp",
+    "wallpaperSource": "assets/paintings/full/painting-003.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 142 KB · WebP preview 92 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-004",
+    "name": "Painting 004",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-004.webp",
+    "wallpaperSource": "assets/paintings/full/painting-004.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 142 KB · WebP preview 91 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-005",
+    "name": "Painting 005",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-005.webp",
+    "wallpaperSource": "assets/paintings/full/painting-005.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 124 KB · WebP preview 75 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-006",
+    "name": "Painting 006",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-006.webp",
+    "wallpaperSource": "assets/paintings/full/painting-006.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 123 KB · WebP preview 72 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-007",
+    "name": "Painting 007",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-007.webp",
+    "wallpaperSource": "assets/paintings/full/painting-007.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 119 KB · WebP preview 72 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-008",
+    "name": "Painting 008",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-008.webp",
+    "wallpaperSource": "assets/paintings/full/painting-008.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 130 KB · WebP preview 86 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-009",
+    "name": "Painting 009",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-009.webp",
+    "wallpaperSource": "assets/paintings/full/painting-009.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 102 KB · WebP preview 53 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-010",
+    "name": "Painting 010",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-010.webp",
+    "wallpaperSource": "assets/paintings/full/painting-010.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 158 KB · WebP preview 102 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-011",
+    "name": "Painting 011",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-011.webp",
+    "wallpaperSource": "assets/paintings/full/painting-011.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 143 KB · WebP preview 93 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-012",
+    "name": "Painting 012",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-012.webp",
+    "wallpaperSource": "assets/paintings/full/painting-012.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 114 KB · WebP preview 66 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-013",
+    "name": "Painting 013",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-013.webp",
+    "wallpaperSource": "assets/paintings/full/painting-013.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 119 KB · WebP preview 72 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-014",
+    "name": "Painting 014",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-014.webp",
+    "wallpaperSource": "assets/paintings/full/painting-014.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 132 KB · WebP preview 83 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-015",
+    "name": "Painting 015",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-015.webp",
+    "wallpaperSource": "assets/paintings/full/painting-015.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 148 KB · WebP preview 96 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-016",
+    "name": "Painting 016",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-016.webp",
+    "wallpaperSource": "assets/paintings/full/painting-016.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 116 KB · WebP preview 69 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-017",
+    "name": "Painting 017",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-017.webp",
+    "wallpaperSource": "assets/paintings/full/painting-017.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 123 KB · WebP preview 75 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-018",
+    "name": "Painting 018",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-018.webp",
+    "wallpaperSource": "assets/paintings/full/painting-018.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 123 KB · WebP preview 74 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-019",
+    "name": "Painting 019",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-019.webp",
+    "wallpaperSource": "assets/paintings/full/painting-019.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 126 KB · WebP preview 77 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-020",
+    "name": "Painting 020",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-020.webp",
+    "wallpaperSource": "assets/paintings/full/painting-020.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 114 KB · WebP preview 66 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-021",
+    "name": "Painting 021",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-021.webp",
+    "wallpaperSource": "assets/paintings/full/painting-021.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 141 KB · WebP preview 92 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-022",
+    "name": "Painting 022",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-022.webp",
+    "wallpaperSource": "assets/paintings/full/painting-022.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 151 KB · WebP preview 100 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-023",
+    "name": "Painting 023",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-023.webp",
+    "wallpaperSource": "assets/paintings/full/painting-023.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 123 KB · WebP preview 74 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-024",
+    "name": "Painting 024",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-024.webp",
+    "wallpaperSource": "assets/paintings/full/painting-024.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 109 KB · WebP preview 62 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-025",
+    "name": "Painting 025",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-025.webp",
+    "wallpaperSource": "assets/paintings/full/painting-025.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 127 KB · WebP preview 78 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-026",
+    "name": "Painting 026",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-026.webp",
+    "wallpaperSource": "assets/paintings/full/painting-026.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 129 KB · WebP preview 78 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-027",
+    "name": "Painting 027",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-027.webp",
+    "wallpaperSource": "assets/paintings/full/painting-027.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 136 KB · WebP preview 87 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-028",
+    "name": "Painting 028",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-028.webp",
+    "wallpaperSource": "assets/paintings/full/painting-028.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 105 KB · WebP preview 57 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-029",
+    "name": "Painting 029",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-029.webp",
+    "wallpaperSource": "assets/paintings/full/painting-029.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 121 KB · WebP preview 74 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-030",
+    "name": "Painting 030",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-030.webp",
+    "wallpaperSource": "assets/paintings/full/painting-030.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 121 KB · WebP preview 72 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-031",
+    "name": "Painting 031",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-031.webp",
+    "wallpaperSource": "assets/paintings/full/painting-031.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 124 KB · WebP preview 75 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-032",
+    "name": "Painting 032",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-032.webp",
+    "wallpaperSource": "assets/paintings/full/painting-032.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 133 KB · WebP preview 85 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-033",
+    "name": "Painting 033",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-033.webp",
+    "wallpaperSource": "assets/paintings/full/painting-033.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 142 KB · WebP preview 94 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-034",
+    "name": "Painting 034",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-034.webp",
+    "wallpaperSource": "assets/paintings/full/painting-034.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 140 KB · WebP preview 95 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-035",
+    "name": "Painting 035",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-035.webp",
+    "wallpaperSource": "assets/paintings/full/painting-035.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 132 KB · WebP preview 86 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-036",
+    "name": "Painting 036",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-036.webp",
+    "wallpaperSource": "assets/paintings/full/painting-036.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 129 KB · WebP preview 84 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-037",
+    "name": "Painting 037",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-037.webp",
+    "wallpaperSource": "assets/paintings/full/painting-037.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 153 KB · WebP preview 103 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-038",
+    "name": "Painting 038",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-038.webp",
+    "wallpaperSource": "assets/paintings/full/painting-038.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 131 KB · WebP preview 84 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-039",
+    "name": "Painting 039",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-039.webp",
+    "wallpaperSource": "assets/paintings/full/painting-039.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 142 KB · WebP preview 96 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-040",
+    "name": "Painting 040",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-040.webp",
+    "wallpaperSource": "assets/paintings/full/painting-040.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 137 KB · WebP preview 89 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-041",
+    "name": "Painting 041",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-041.webp",
+    "wallpaperSource": "assets/paintings/full/painting-041.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 139 KB · WebP preview 90 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-042",
+    "name": "Painting 042",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-042.webp",
+    "wallpaperSource": "assets/paintings/full/painting-042.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 139 KB · WebP preview 89 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-043",
+    "name": "Painting 043",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-043.webp",
+    "wallpaperSource": "assets/paintings/full/painting-043.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 157 KB · WebP preview 108 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-044",
+    "name": "Painting 044",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-044.webp",
+    "wallpaperSource": "assets/paintings/full/painting-044.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 145 KB · WebP preview 96 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-045",
+    "name": "Painting 045",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-045.webp",
+    "wallpaperSource": "assets/paintings/full/painting-045.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 154 KB · WebP preview 107 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-046",
+    "name": "Painting 046",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-046.webp",
+    "wallpaperSource": "assets/paintings/full/painting-046.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 129 KB · WebP preview 82 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-047",
+    "name": "Painting 047",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-047.webp",
+    "wallpaperSource": "assets/paintings/full/painting-047.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 157 KB · WebP preview 109 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-048",
+    "name": "Painting 048",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-048.webp",
+    "wallpaperSource": "assets/paintings/full/painting-048.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 146 KB · WebP preview 99 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-049",
+    "name": "Painting 049",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-049.webp",
+    "wallpaperSource": "assets/paintings/full/painting-049.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 128 KB · WebP preview 82 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-050",
+    "name": "Painting 050",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-050.webp",
+    "wallpaperSource": "assets/paintings/full/painting-050.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 149 KB · WebP preview 102 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-051",
+    "name": "Painting 051",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-051.webp",
+    "wallpaperSource": "assets/paintings/full/painting-051.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 115 KB · WebP preview 69 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-052",
+    "name": "Painting 052",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-052.webp",
+    "wallpaperSource": "assets/paintings/full/painting-052.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 133 KB · WebP preview 85 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-053",
+    "name": "Painting 053",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-053.webp",
+    "wallpaperSource": "assets/paintings/full/painting-053.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 146 KB · WebP preview 99 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-054",
+    "name": "Painting 054",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-054.webp",
+    "wallpaperSource": "assets/paintings/full/painting-054.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 149 KB · WebP preview 102 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-055",
+    "name": "Painting 055",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-055.webp",
+    "wallpaperSource": "assets/paintings/full/painting-055.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 135 KB · WebP preview 88 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-056",
+    "name": "Painting 056",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-056.webp",
+    "wallpaperSource": "assets/paintings/full/painting-056.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 138 KB · WebP preview 89 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-057",
+    "name": "Painting 057",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-057.webp",
+    "wallpaperSource": "assets/paintings/full/painting-057.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 136 KB · WebP preview 87 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-058",
+    "name": "Painting 058",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-058.webp",
+    "wallpaperSource": "assets/paintings/full/painting-058.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 154 KB · WebP preview 105 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-059",
+    "name": "Painting 059",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-059.webp",
+    "wallpaperSource": "assets/paintings/full/painting-059.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 154 KB · WebP preview 104 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-060",
+    "name": "Painting 060",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-060.webp",
+    "wallpaperSource": "assets/paintings/full/painting-060.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 119 KB · WebP preview 73 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-061",
+    "name": "Painting 061",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-061.webp",
+    "wallpaperSource": "assets/paintings/full/painting-061.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 125 KB · WebP preview 78 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-062",
+    "name": "Painting 062",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-062.webp",
+    "wallpaperSource": "assets/paintings/full/painting-062.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 141 KB · WebP preview 96 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-063",
+    "name": "Painting 063",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-063.webp",
+    "wallpaperSource": "assets/paintings/full/painting-063.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 150 KB · WebP preview 100 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-064",
+    "name": "Painting 064",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-064.webp",
+    "wallpaperSource": "assets/paintings/full/painting-064.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 131 KB · WebP preview 85 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-065",
+    "name": "Painting 065",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-065.webp",
+    "wallpaperSource": "assets/paintings/full/painting-065.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 93 KB · WebP preview 56 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-066",
+    "name": "Painting 066",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-066.webp",
+    "wallpaperSource": "assets/paintings/full/painting-066.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 89 KB · WebP preview 46 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-067",
+    "name": "Painting 067",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-067.webp",
+    "wallpaperSource": "assets/paintings/full/painting-067.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 83 KB · WebP preview 46 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-068",
+    "name": "Painting 068",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-068.webp",
+    "wallpaperSource": "assets/paintings/full/painting-068.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 102 KB · WebP preview 60 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-069",
+    "name": "Painting 069",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-069.webp",
+    "wallpaperSource": "assets/paintings/full/painting-069.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 110 KB · WebP preview 69 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-070",
+    "name": "Painting 070",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-070.webp",
+    "wallpaperSource": "assets/paintings/full/painting-070.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 82 KB · WebP preview 42 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-071",
+    "name": "Painting 071",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-071.webp",
+    "wallpaperSource": "assets/paintings/full/painting-071.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 86 KB · WebP preview 45 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-072",
+    "name": "Painting 072",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-072.webp",
+    "wallpaperSource": "assets/paintings/full/painting-072.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 87 KB · WebP preview 47 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-073",
+    "name": "Painting 073",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-073.webp",
+    "wallpaperSource": "assets/paintings/full/painting-073.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 79 KB · WebP preview 39 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-074",
+    "name": "Painting 074",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-074.webp",
+    "wallpaperSource": "assets/paintings/full/painting-074.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 60 KB · WebP preview 28 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-075",
+    "name": "Painting 075",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-075.webp",
+    "wallpaperSource": "assets/paintings/full/painting-075.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 63 KB · WebP preview 29 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-076",
+    "name": "Painting 076",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-076.webp",
+    "wallpaperSource": "assets/paintings/full/painting-076.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 62 KB · WebP preview 31 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-077",
+    "name": "Painting 077",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-077.webp",
+    "wallpaperSource": "assets/paintings/full/painting-077.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 64 KB · WebP preview 32 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-078",
+    "name": "Painting 078",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-078.webp",
+    "wallpaperSource": "assets/paintings/full/painting-078.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 72 KB · WebP preview 38 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-079",
+    "name": "Painting 079",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-079.webp",
+    "wallpaperSource": "assets/paintings/full/painting-079.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 73 KB · WebP preview 38 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-080",
+    "name": "Painting 080",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-080.webp",
+    "wallpaperSource": "assets/paintings/full/painting-080.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 65 KB · WebP preview 31 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-081",
+    "name": "Painting 081",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-081.webp",
+    "wallpaperSource": "assets/paintings/full/painting-081.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 108 KB · WebP preview 64 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-082",
+    "name": "Painting 082",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-082.webp",
+    "wallpaperSource": "assets/paintings/full/painting-082.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 78 KB · WebP preview 42 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-083",
+    "name": "Painting 083",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-083.webp",
+    "wallpaperSource": "assets/paintings/full/painting-083.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 83 KB · WebP preview 47 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-084",
+    "name": "Painting 084",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-084.webp",
+    "wallpaperSource": "assets/paintings/full/painting-084.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 65 KB · WebP preview 32 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-085",
+    "name": "Painting 085",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-085.webp",
+    "wallpaperSource": "assets/paintings/full/painting-085.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 82 KB · WebP preview 45 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-086",
+    "name": "Painting 086",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-086.webp",
+    "wallpaperSource": "assets/paintings/full/painting-086.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 79 KB · WebP preview 42 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-087",
+    "name": "Painting 087",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-087.webp",
+    "wallpaperSource": "assets/paintings/full/painting-087.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 86 KB · WebP preview 48 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-088",
+    "name": "Painting 088",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-088.webp",
+    "wallpaperSource": "assets/paintings/full/painting-088.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 80 KB · WebP preview 42 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-089",
+    "name": "Painting 089",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-089.webp",
+    "wallpaperSource": "assets/paintings/full/painting-089.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 88 KB · WebP preview 48 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-090",
+    "name": "Painting 090",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-090.webp",
+    "wallpaperSource": "assets/paintings/full/painting-090.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 83 KB · WebP preview 44 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-091",
+    "name": "Painting 091",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-091.webp",
+    "wallpaperSource": "assets/paintings/full/painting-091.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 84 KB · WebP preview 43 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-092",
+    "name": "Painting 092",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-092.webp",
+    "wallpaperSource": "assets/paintings/full/painting-092.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 74 KB · WebP preview 38 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-093",
+    "name": "Painting 093",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-093.webp",
+    "wallpaperSource": "assets/paintings/full/painting-093.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 72 KB · WebP preview 38 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-094",
+    "name": "Painting 094",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-094.webp",
+    "wallpaperSource": "assets/paintings/full/painting-094.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 73 KB · WebP preview 37 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-095",
+    "name": "Painting 095",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-095.webp",
+    "wallpaperSource": "assets/paintings/full/painting-095.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 66 KB · WebP preview 30 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-096",
+    "name": "Painting 096",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-096.webp",
+    "wallpaperSource": "assets/paintings/full/painting-096.jpg",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 82 KB · WebP preview 45 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "geneart-uploaded-painting-097",
+    "name": "Painting 097",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Paintings"
+    ],
+    "artViewerMode": "slideshow",
+    "image": "assets/paintings/preview/painting-097.webp",
+    "wallpaperSource": "assets/paintings/full/painting-097.png",
+    "wallpaper": true,
+    "wallpaperFormats": [
+      "PNG",
+      "JPG",
+      "WebP"
+    ],
+    "imageWidth": 1536,
+    "imageHeight": 864,
+    "wallpaperOrientation": "Landscape",
+    "wallpaperUse": "Desktop · tablet · mobile backgrounds",
+    "format": "Full-resolution original · PNG / JPG / WebP downloads",
+    "fileSize": "Original 2.82 MB · WebP preview 112 KB",
+    "description": "Artwork from the uploaded GeneArt painting collection. The WebP preview is optimized for display; the original full-resolution file is preserved for downloads.",
+    "compatibility": "Desktop · tablet · mobile · web",
+    "platforms": [],
+    "license": "User-supplied image; usage rights and attribution have not been independently verified.",
+    "creatorName": "Uploaded painting collection",
+    "tags": [
+      "painting",
+      "fine art",
+      "uploaded collection"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloads": []
+  }
+],
+  /* GENEART_UPLOADED_PAINTINGS_END */
 ];
 
 // Publish one complete UI resource in the shared catalogue. Its ZIP contains
