@@ -238,8 +238,8 @@ function textResponse(message, status) {
 }
 
 
-const GENEART_MUSIC_MASTER_PATH = "GeneArt-Features-Button-Update/assets/audio/music/lost-in-the-shadows.mp3";
-const GENEART_MUSIC_MASTER_RAW_URL = "https://raw.githubusercontent.com/mehtab-indie-developer/GeneArt-Marketplace/main/GeneArt-Features-Button-Update/assets/audio/music/lost-in-the-shadows.mp3";
+const GENEART_MUSIC_MASTER_PATH = "GeneArt-Features-Button-Update/assets/Lost in the Shadows.mp3";
+const GENEART_MUSIC_MASTER_RAW_URL = "https://raw.githubusercontent.com/mehtab-indie-developer/GeneArt-Marketplace/main/GeneArt-Features-Button-Update/assets/Lost in the Shadows.mp3";
 const GENEART_MUSIC_MASTER_SHA256 = "89f1c680c0aeca7a04f58e659921e092a81fe0fe8890f8467398fa16f8cfdc04";
 const GENEART_MUSIC_MASTER_SIZE = 5334045;
 
