@@ -58,6 +58,11 @@ const BASE = 'http://127.0.0.1:8787';
 
     await page.locator('#categoryGrid [data-category="Art"]').click();
     await page.locator('#materialSubcategoryFilters').waitFor({ state: 'visible' });
+    assert.equal(
+      await page.locator('#materialSubcategoryFilters [data-asset-subcategory="Textures"]').count(),
+      0,
+      'PBR textures must not appear as a subcategory of Art'
+    );
 
     // Normal images.
     await page.locator('#materialSubcategoryFilters [data-asset-subcategory="Images"]').click();
@@ -141,21 +146,40 @@ const BASE = 'http://127.0.0.1:8787';
     await page.keyboard.press('Escape');
     await page.locator('#modalBackdrop').waitFor({ state: 'hidden' });
 
-    // Poly Haven texture artwork.
+    // All Poly Haven PBR textures must live in Textures & Materials and open
+    // in Material Lab with the diffuse map and both direct download sizes.
+    await page.locator('#categoryGrid [data-category="Textures & Materials"]').click();
+    await page.locator('#materialSubcategoryFilters').waitFor({ state: 'visible' });
     await page.locator('#materialSubcategoryFilters [data-asset-subcategory="Textures"]').click();
+    const textureIds = [
+      'art-polyhaven-texture-rusty_metal_02',
+      'art-polyhaven-texture-aerial_beach_01',
+      'art-polyhaven-texture-marble_01',
+      'art-polyhaven-texture-snow_02',
+      'art-polyhaven-texture-concrete_floor_01',
+      'art-polyhaven-texture-metal_plate',
+      'art-polyhaven-texture-rocky_terrain_02',
+      'art-polyhaven-texture-forrest_ground_01',
+      'art-polyhaven-texture-metal_plate_02',
+      'art-polyhaven-texture-concrete_floor_02'
+    ];
+    for (const id of textureIds) {
+      await page.locator('#assetGrid [data-open-asset="' + id + '"]').waitFor({ state: 'visible' });
+    }
     const textureCard = page.locator('#assetGrid [data-open-asset="art-polyhaven-texture-rusty_metal_02"]');
-    await textureCard.waitFor({ state: 'visible' });
     await textureCard.click();
-    await page.locator('#modalBackdrop:not([hidden]) .ga-art-detail').waitFor({ state: 'visible' });
-    const textureInfo = await page.locator('.ga-art-main-stage img[data-art-main-preview]').evaluate(async img => {
-      await img.decode();
-      return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight };
-    });
-    assert(textureInfo.width > 0 && textureInfo.height > 0,
-      'Poly Haven texture preview image failed: ' + JSON.stringify(textureInfo));
+    await page.locator('#modalBackdrop:not([hidden]) .material-detail-page').waitFor({ state: 'visible' });
+    await page.locator('.mat-map-card[data-material-map="base"] img').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('.mat-map-card').count(), 1,
+      'Poly Haven preview should expose only the real uploaded base-colour map');
+    const textureResolutionOptions = await page.locator('[data-material-resolution] option').allTextContents();
+    assert(textureResolutionOptions.some(option => option.includes('1K') && option.includes('JPG map')),
+      'Poly Haven 1K diffuse map download is missing');
+    assert(textureResolutionOptions.some(option => option.includes('2K') && option.includes('JPG map')),
+      'Poly Haven 2K diffuse map download is missing');
 
-    assert.deepEqual(pageErrors, [], 'JavaScript errors occurred while opening Art previews');
-    console.log('GeneArt Art preview smoke test passed: images, paintings, wallpapers, HDRI panoramas, environment images and textures.');
+    assert.deepEqual(pageErrors, [], 'JavaScript errors occurred while opening Art previews and Material Lab');
+    console.log('GeneArt library smoke test passed: Art excludes textures; all 10 Poly Haven PBR textures open in Material Lab with 1K / 2K downloads.');
   } catch (error) {
     console.error(error);
     process.exitCode = 1;
