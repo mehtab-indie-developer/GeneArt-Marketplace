@@ -58,6 +58,7 @@ function showMusic(asset){
  const seek=page.querySelector('[data-ga-music-seek]'),now=page.querySelector('[data-ga-music-current]'),duration=page.querySelector('[data-ga-music-duration]'),volume=page.querySelector('[data-ga-music-volume]');
  const status=page.querySelector('[data-ga-music-status] span'),fileState=page.querySelector('[data-ga-music-file-state]'),download=page.querySelector('[data-ga-music-download]'),downloadNote=page.querySelector('[data-ga-music-download-note]');
  let objectUrl='';
+ let publishAvailable=true;
  const timeLabel=v=>{if(!Number.isFinite(v)||v<0)return '0:00';const n=Math.floor(v);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
  const update=()=>{const d=Number.isFinite(audio.duration)?audio.duration:0;seek.max=String(Math.max(d,1));seek.value=String(Math.min(audio.currentTime||0,d));seek.style.setProperty('--ga-music-seek-progress',(d?audio.currentTime/d*100:0)+'%');now.textContent=timeLabel(audio.currentTime);if(d)duration.textContent=timeLabel(d);};
  const setStatus=(a,b)=>{status.textContent=a;fileState.textContent=b||a;};
@@ -74,6 +75,7 @@ function showMusic(asset){
   const file=fileInput.files&&fileInput.files[0];if(!file)return;
   if(!/\.mp3$/i.test(file.name)&&file.type!=='audio/mpeg'){showToast('Please choose the original MP3 file.');fileInput.value='';return;}
   if(file.size!==5334045){showToast('Please select the verified Lost in the Shadows MP3 (5,334,045 bytes).');fileInput.value='';return;}
+  if(!publishAvailable){if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);ready(objectUrl,file.name,true);setStatus('LOCAL PLAYBACK READY','ONLINE PUBLISHING IS NOT CONFIGURED · THIS BROWSER ONLY');showToast('This track is playable here. To publish it for everyone, add the GENEART_GITHUB_TOKEN repository secret and redeploy.');return;}
   load.disabled=true;load.textContent='PUBLISHING MASTER...';setStatus('PUBLISHING STUDIO MASTER','UPLOADING THE ORIGINAL MP3 FOR ALL VISITORS');
   const form=new FormData();form.append('file',file,'Lost in the Shadows.mp3');
   try{
@@ -87,15 +89,20 @@ function showMusic(asset){
    objectUrl=URL.createObjectURL(file);ready(objectUrl,file.name,true);
    setStatus('LOCAL PLAYBACK READY · PUBLISH FAILED',String(error&&error.message||error).slice(0,120));
    showToast('Local playback is ready, but online publishing failed: '+String(error&&error.message||error).slice(0,130));
-  }finally{load.disabled=false;load.textContent='PUBLISH MASTER MP3';}
+  }catch(error){
+   publishAvailable=false;
+   if(objectUrl)URL.revokeObjectURL(objectUrl);
+   objectUrl=URL.createObjectURL(file);ready(objectUrl,file.name,true);
+   load.textContent='LOAD MP3 TO PLAY';
+   setStatus('LOCAL PLAYBACK READY · PUBLISH FAILED',String(error&&error.message||error).slice(0,120));
+   showToast('Local playback is ready, but online publishing failed: '+String(error&&error.message||error).slice(0,130));
+  }finally{load.disabled=false;load.textContent=publishAvailable?'PUBLISH MASTER MP3':'LOAD MP3 TO PLAY';}
  });
  fetch('/api/audio-master',{cache:'no-store'}).then(async response=>{
   const result=await response.json().catch(()=>({}));
-  if(response.ok&&result.ok&&result.available&&result.url){
-   ready(result.url,'Lost in the Shadows.mp3',false,result.downloadUrl);
-   setStatus('MASTER ONLINE · READY TO PLAY','ORIGINAL MP3 HOSTED · AVAILABLE TO EVERY VISITOR');
-  }
- }).catch(error=>console.warn('GeneArt audio master status could not be checked:',error));
+  if(!response.ok||!result.ok){publishAvailable=false;load.textContent='LOAD MP3 TO PLAY';setStatus('ONLINE PUBLISHING NOT CONFIGURED','LOAD MP3 TO PLAY IN THIS BROWSER');return;}
+  if(result.available&&result.url){ready(result.url,'Lost in the Shadows.mp3',false,result.downloadUrl);setStatus('MASTER ONLINE · READY TO PLAY','ORIGINAL MP3 HOSTED · AVAILABLE TO EVERY VISITOR');}
+ }).catch(error=>{publishAvailable=false;load.textContent='LOAD MP3 TO PLAY';setStatus('ONLINE PUBLISHING UNAVAILABLE','LOAD MP3 TO PLAY IN THIS BROWSER');console.warn('GeneArt audio master status could not be checked:',error);});
  play.addEventListener('click',async()=>{if(!audio.src){showToast('Load the original MP3 from your device first.');return;}if(!audio.paused){audio.pause();return;}try{await audio.play();}catch(e){setStatus('PLAYBACK COULD NOT START','BROWSER PLAYBACK ERROR · TRY AGAIN');console.warn('GeneArt music playback failed:',e);}});
  seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration)){audio.currentTime=Number(seek.value);update();}});
  volume.addEventListener('input',()=>{audio.volume=Number(volume.value);});
