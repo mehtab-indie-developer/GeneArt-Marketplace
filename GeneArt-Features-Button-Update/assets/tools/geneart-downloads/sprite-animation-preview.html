@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a2b"><title>Sprite Animation Preview · GeneArt Toolbox</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#111f31;--panel2:#16283d;--line:#2a4058;--text:#eef5fc;--muted:#a7b7c8;--accent:#67d7e8;--accent2:#8f9cff;--good:#83dfbd}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% -10%,#254b62 0,transparent 36%),linear-gradient(150deg,#0b1524,#080d16 70%);color:var(--text);font:14px/1.55 Inter,Segoe UI,Arial,sans-serif}
+header{height:58px;padding:0 max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(160,200,228,.14);background:rgba(7,14,24,.78);letter-spacing:.12em;font-size:10px;font-weight:850;color:#b5d9e9}
+header span:last-child{color:#8097ad;font-size:9px}
+main{width:min(1120px,calc(100% - 32px));margin:34px auto 70px}
+.kicker{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.19em}
+h1{margin:6px 0 5px;font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.04em}
+.intro{margin:0 0 24px;color:var(--muted);max-width:740px}
+.panel{padding:20px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(150deg,rgba(24,42,63,.96),rgba(12,22,35,.96));box-shadow:0 16px 45px rgba(0,0,0,.22)}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:grid;gap:6px;color:#c7d6e3;font-size:11px;font-weight:750}
+input,select,textarea{width:100%;min-width:0;border:1px solid #39536d;border-radius:9px;padding:10px 12px;background:#0a1625;color:var(--text);font:inherit}
+input[type=file]{padding:8px}input[type=range]{padding:0;accent-color:var(--accent)}
+button,.button{border:1px solid rgba(103,215,232,.48);border-radius:9px;padding:10px 14px;background:linear-gradient(120deg,#1a5367,#223b68);color:#f2fbff;font:inherit;font-size:11px;font-weight:850;letter-spacing:.04em;cursor:pointer;text-decoration:none}
+button:hover,.button:hover{filter:brightness(1.14);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.muted{color:var(--muted);font-size:11px}.status{min-height:22px;margin-top:12px;color:var(--good);font-size:11px}
+.stage{margin-top:16px;min-height:180px;display:grid;place-items:center;overflow:hidden;border:1px dashed #3b5871;border-radius:12px;background-color:#0a1422;background-image:linear-gradient(45deg,#132238 25%,transparent 25%),linear-gradient(-45deg,#132238 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#132238 75%),linear-gradient(-45deg,transparent 75%,#132238 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}
+.stage img{display:block;max-width:100%;max-height:580px;object-fit:contain}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+footer{width:min(1120px,calc(100% - 32px));margin:-42px auto 28px;color:#788ea4;font-size:10px;border-top:1px solid rgba(160,200,228,.12);padding-top:14px}
+.frame-grid{display:grid;gap:8px;margin-top:16px}.frame-card{padding:7px;border:1px solid #2b4058;border-radius:9px;background:#0b1725}.frame-card img{width:100%;aspect-ratio:1;object-fit:contain;display:block}.frame-card small{display:block;margin:6px 0;color:#9fb3c6;font-size:9px}
+canvas{max-width:100%;height:auto;border-radius:8px;background:#091321}
+@media(max-width:620px){header{padding:0 16px}main{margin-top:22px}.panel{padding:14px}.row>*{flex:1 1 100%}}
+</style></head><body>
+<header><span>GENEART TOOLBOX</span><span>OFFLINE · NO UPLOADS</span></header>
+<main><div class="kicker">ZGENE NETWORK STUDIO / CREATIVE UTILITIES</div><h1>Sprite Animation Preview</h1><p class="intro">Preview a row-major sprite sheet as a looping animation. Adjust rows, columns and frame rate, then export the currently displayed frame.</p>
+<section class="panel"><div class="grid"><label>Sprite sheet<input id="file" type="file" accept="image/*"></label><label>Rows<input id="rows" type="number" min="1" max="100" value="4"></label><label>Columns<input id="cols" type="number" min="1" max="100" value="6"></label><label>Frames per second<input id="fps" type="number" min="1" max="60" value="12"></label></div><div class="actions"><button id="play" disabled>PLAY</button><button id="step" disabled>NEXT FRAME</button><button id="save" disabled>DOWNLOAD CURRENT FRAME</button></div><div class="stage"><canvas id="screen" width="640" height="360"></canvas></div><div class="status" id="status">Select a sprite sheet.</div></section></main>
+<footer>GeneArt original utility · Runs locally in this browser · Your files are not uploaded · MIT License</footer>
+<script>
+'use strict';
+const file=document.getElementById('file'),rows=document.getElementById('rows'),cols=document.getElementById('cols'),fps=document.getElementById('fps'),canvas=document.getElementById('screen'),ctx=canvas.getContext('2d'),play=document.getElementById('play'),step=document.getElementById('step'),saveBtn=document.getElementById('save'),status=document.getElementById('status');let image=null,index=0,running=false,last=0,raf=0;
+file.addEventListener('change',async()=>{if(!file.files[0])return;image=await createImageBitmap(file.files[0]);index=0;play.disabled=step.disabled=saveBtn.disabled=false;draw();status.textContent=image.width+' × '+image.height+' · '+count()+' frames';});
+function count(){return Math.max(1,Number(rows.value)||1)*Math.max(1,Number(cols.value)||1);}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);if(!image)return;const c=Math.max(1,Number(cols.value)||1),w=image.width/c,h=image.height/Math.max(1,Number(rows.value)||1);const x=(index%c)*w,y=Math.floor(index/c)*h;const fit=Math.min((canvas.width-30)/w,(canvas.height-30)/h);const dw=w*fit,dh=h*fit;ctx.imageSmoothingEnabled=false;ctx.drawImage(image,x,y,w,h,(canvas.width-dw)/2,(canvas.height-dh)/2,dw,dh);status.textContent='Frame '+(index+1)+' / '+count()+' · '+(Number(fps.value)||12)+' FPS';}
+function loop(t){if(!running)return;const interval=1000/Math.max(1,Math.min(60,Number(fps.value)||12));if(t-last>=interval){index=(index+1)%count();draw();last=t;}raf=requestAnimationFrame(loop);}
+play.addEventListener('click',()=>{running=!running;play.textContent=running?'PAUSE':'PLAY';if(running){last=0;raf=requestAnimationFrame(loop);}else cancelAnimationFrame(raf);});
+step.addEventListener('click',()=>{running=false;play.textContent='PLAY';index=(index+1)%count();draw();});
+[rows,cols].forEach(x=>x.addEventListener('change',()=>{index=0;draw();}));
+saveBtn.addEventListener('click',()=>{if(!image)return;const c=Math.max(1,Number(cols.value)||1),w=Math.floor(image.width/c),h=Math.floor(image.height/Math.max(1,Number(rows.value)||1)),out=document.createElement('canvas');out.width=w;out.height=h;out.getContext('2d').drawImage(image,(index%c)*w,Math.floor(index/c)*h,w,h,0,0,w,h);out.toBlob(b=>{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='animation-frame-'+String(index+1).padStart(3,'0')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);});});
+window.addEventListener('beforeunload',()=>cancelAnimationFrame(raf));
+</script></body></html>
