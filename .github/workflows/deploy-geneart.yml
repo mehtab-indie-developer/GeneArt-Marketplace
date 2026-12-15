@@ -57,7 +57,7 @@ jobs:
           GENEART_GITHUB_TOKEN: ${{ secrets.GENEART_GITHUB_TOKEN }}
         run: |
           if [ -n "$GENEART_GITHUB_TOKEN" ]; then
-            printf '%s' "$GENEART_GITHUB_TOKEN" | npx wrangler secret put GENEART_GITHUB_TOKEN --config wrangler.jsonc
+            printf '%s' "$GENEART_GITHUB_TOKEN" | npx wrangler secret put GENEART_GITHUB_TOKEN --config ${{ steps.audio-storage.outputs.config }}
           else
             echo "GENEART_GITHUB_TOKEN is not configured; preview uploads will return a clear setup message."
           fi
