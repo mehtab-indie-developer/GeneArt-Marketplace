@@ -13227,14 +13227,14 @@ const ASSETS = [
   {
     "id": "art-polyhaven-texture-rusty_metal_02",
     "name": "Rusty Metal 02",
-    "category": "Art",
-    "type": "art",
+    "category": "Textures & Materials",
+    "type": "3d",
     "price": "Free",
     "subcategories": [
       "Textures"
     ],
-    "artViewerMode": "image",
     "image": "https://cdn.polyhaven.com/asset_img/thumbs/rusty_metal_02.png?width=960&height=960&format=webp",
+    "materialMaps": { "base": "https://cdn.polyhaven.com/asset_img/thumbs/rusty_metal_02.png?width=960&height=960&format=webp" },
     "polyhavenType": "texture",
     "polyhavenId": "rusty_metal_02",
     "polyhavenPage": "https://polyhaven.com/a/rusty_metal_02",
@@ -13242,6 +13242,10 @@ const ASSETS = [
       "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg",
       "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_diff_2k.jpg"
     },
+    "resolutions": [
+      { "label": "1K", "size": "1024 × 1024", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg" },
+      { "label": "2K", "size": "2048 × 2048", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_diff_2k.jpg" }
+    ],
     "description": "Weathered orange-brown painted metal with rust blooms and worn surface detail.",
     "format": "PBR surface texture · 1K / 2K JPG diffuse map",
     "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
@@ -13263,14 +13267,14 @@ const ASSETS = [
   {
     "id": "art-polyhaven-texture-aerial_beach_01",
     "name": "Aerial Beach 01",
-    "category": "Art",
-    "type": "art",
+    "category": "Textures & Materials",
+    "type": "3d",
     "price": "Free",
     "subcategories": [
       "Textures"
     ],
-    "artViewerMode": "image",
     "image": "https://cdn.polyhaven.com/asset_img/thumbs/aerial_beach_01.png?width=960&height=960&format=webp",
+    "materialMaps": { "base": "https://cdn.polyhaven.com/asset_img/thumbs/aerial_beach_01.png?width=960&height=960&format=webp" },
     "polyhavenType": "texture",
     "polyhavenId": "aerial_beach_01",
     "polyhavenPage": "https://polyhaven.com/a/aerial_beach_01",
@@ -13278,6 +13282,10 @@ const ASSETS = [
       "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_beach_01/aerial_beach_01_diff_1k.jpg",
       "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_beach_01/aerial_beach_01_diff_2k.jpg"
     },
+    "resolutions": [
+      { "label": "1K", "size": "1024 × 1024", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_beach_01/aerial_beach_01_diff_1k.jpg" },
+      { "label": "2K", "size": "2048 × 2048", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_beach_01/aerial_beach_01_diff_2k.jpg" }
+    ],
     "description": "Aerial sand and shallow coastal water with natural ripples and shoreline variation.",
     "format": "PBR surface texture · 1K / 2K JPG diffuse map",
     "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
@@ -13299,14 +13307,14 @@ const ASSETS = [
   {
     "id": "art-polyhaven-texture-marble_01",
     "name": "Marble 01",
-    "category": "Art",
-    "type": "art",
+    "category": "Textures & Materials",
+    "type": "3d",
     "price": "Free",
     "subcategories": [
       "Textures"
     ],
-    "artViewerMode": "image",
     "image": "https://cdn.polyhaven.com/asset_img/thumbs/marble_01.png?width=960&height=960&format=webp",
+    "materialMaps": { "base": "https://cdn.polyhaven.com/asset_img/thumbs/marble_01.png?width=960&height=960&format=webp" },
     "polyhavenType": "texture",
     "polyhavenId": "marble_01",
     "polyhavenPage": "https://polyhaven.com/a/marble_01",
@@ -13314,6 +13322,10 @@ const ASSETS = [
       "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_diff_1k.jpg",
       "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg"
     },
+    "resolutions": [
+      { "label": "1K", "size": "1024 × 1024", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_diff_1k.jpg" },
+      { "label": "2K", "size": "2048 × 2048", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg" }
+    ],
     "description": "Polished natural marble with fine veining and subtle mineral variation.",
     "format": "PBR surface texture · 1K / 2K JPG diffuse map",
     "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
@@ -13335,14 +13347,14 @@ const ASSETS = [
   {
     "id": "art-polyhaven-texture-snow_02",
     "name": "Snow 02",
-    "category": "Art",
-    "type": "art",
+    "category": "Textures & Materials",
+    "type": "3d",
     "price": "Free",
     "subcategories": [
       "Textures"
     ],
-    "artViewerMode": "image",
     "image": "https://cdn.polyhaven.com/asset_img/thumbs/snow_02.png?width=960&height=960&format=webp",
+    "materialMaps": { "base": "https://cdn.polyhaven.com/asset_img/thumbs/snow_02.png?width=960&height=960&format=webp" },
     "polyhavenType": "texture",
     "polyhavenId": "snow_02",
     "polyhavenPage": "https://polyhaven.com/a/snow_02",
@@ -13350,6 +13362,10 @@ const ASSETS = [
       "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg",
       "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_diff_2k.jpg"
     },
+    "resolutions": [
+      { "label": "1K", "size": "1024 × 1024", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg" },
+      { "label": "2K", "size": "2048 × 2048", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_diff_2k.jpg" }
+    ],
     "description": "Photogrammetry-based snow surface with soft granular detail and natural undulation.",
     "format": "PBR surface texture · 1K / 2K JPG diffuse map",
     "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
@@ -13371,14 +13387,14 @@ const ASSETS = [
   {
     "id": "art-polyhaven-texture-concrete_floor_01",
     "name": "Concrete Floor 01",
-    "category": "Art",
-    "type": "art",
+    "category": "Textures & Materials",
+    "type": "3d",
     "price": "Free",
     "subcategories": [
       "Textures"
     ],
-    "artViewerMode": "image",
     "image": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_01.png?width=960&height=960&format=webp",
+    "materialMaps": { "base": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_01.png?width=960&height=960&format=webp" },
     "polyhavenType": "texture",
     "polyhavenId": "concrete_floor_01",
     "polyhavenPage": "https://polyhaven.com/a/concrete_floor_01",
@@ -13386,6 +13402,10 @@ const ASSETS = [
       "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_01/concrete_floor_01_diff_1k.jpg",
       "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_01/concrete_floor_01_diff_2k.jpg"
     },
+    "resolutions": [
+      { "label": "1K", "size": "1024 × 1024", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_01/concrete_floor_01_diff_1k.jpg" },
+      { "label": "2K", "size": "2048 × 2048", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_01/concrete_floor_01_diff_2k.jpg" }
+    ],
     "description": "Scanned concrete floor with subtle aggregate, wear and surface roughness.",
     "format": "PBR surface texture · 1K / 2K JPG diffuse map",
     "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
@@ -13407,14 +13427,14 @@ const ASSETS = [
   {
     "id": "art-polyhaven-texture-metal_plate",
     "name": "Metal Plate",
-    "category": "Art",
-    "type": "art",
+    "category": "Textures & Materials",
+    "type": "3d",
     "price": "Free",
     "subcategories": [
       "Textures"
     ],
-    "artViewerMode": "image",
     "image": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate.png?width=960&height=960&format=webp",
+    "materialMaps": { "base": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate.png?width=960&height=960&format=webp" },
     "polyhavenType": "texture",
     "polyhavenId": "metal_plate",
     "polyhavenPage": "https://polyhaven.com/a/metal_plate",
@@ -13422,6 +13442,10 @@ const ASSETS = [
       "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
       "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate/metal_plate_diff_2k.jpg"
     },
+    "resolutions": [
+      { "label": "1K", "size": "1024 × 1024", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg" },
+      { "label": "2K", "size": "2048 × 2048", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate/metal_plate_diff_2k.jpg" }
+    ],
     "description": "Industrial metal plate with fine surface marks and realistic reflectance.",
     "format": "PBR surface texture · 1K / 2K JPG diffuse map",
     "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
@@ -13443,14 +13467,14 @@ const ASSETS = [
   {
     "id": "art-polyhaven-texture-rocky_terrain_02",
     "name": "Rocky Terrain 02",
-    "category": "Art",
-    "type": "art",
+    "category": "Textures & Materials",
+    "type": "3d",
     "price": "Free",
     "subcategories": [
       "Textures"
     ],
-    "artViewerMode": "image",
     "image": "https://cdn.polyhaven.com/asset_img/thumbs/rocky_terrain_02.png?width=960&height=960&format=webp",
+    "materialMaps": { "base": "https://cdn.polyhaven.com/asset_img/thumbs/rocky_terrain_02.png?width=960&height=960&format=webp" },
     "polyhavenType": "texture",
     "polyhavenId": "rocky_terrain_02",
     "polyhavenPage": "https://polyhaven.com/a/rocky_terrain_02",
@@ -13458,6 +13482,10 @@ const ASSETS = [
       "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_terrain_02/rocky_terrain_02_diff_1k.jpg",
       "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_diff_2k.jpg"
     },
+    "resolutions": [
+      { "label": "1K", "size": "1024 × 1024", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_terrain_02/rocky_terrain_02_diff_1k.jpg" },
+      { "label": "2K", "size": "2048 × 2048", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_diff_2k.jpg" }
+    ],
     "description": "Natural rocky ground material with varied stone fragments and fine relief.",
     "format": "PBR surface texture · 1K / 2K JPG diffuse map",
     "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
@@ -13479,14 +13507,14 @@ const ASSETS = [
   {
     "id": "art-polyhaven-texture-forrest_ground_01",
     "name": "Forest Ground 01",
-    "category": "Art",
-    "type": "art",
+    "category": "Textures & Materials",
+    "type": "3d",
     "price": "Free",
     "subcategories": [
       "Textures"
     ],
-    "artViewerMode": "image",
     "image": "https://cdn.polyhaven.com/asset_img/thumbs/forrest_ground_01.png?width=960&height=960&format=webp",
+    "materialMaps": { "base": "https://cdn.polyhaven.com/asset_img/thumbs/forrest_ground_01.png?width=960&height=960&format=webp" },
     "polyhavenType": "texture",
     "polyhavenId": "forrest_ground_01",
     "polyhavenPage": "https://polyhaven.com/a/forrest_ground_01",
@@ -13494,6 +13522,10 @@ const ASSETS = [
       "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg",
       "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_ground_01/forrest_ground_01_diff_2k.jpg"
     },
+    "resolutions": [
+      { "label": "1K", "size": "1024 × 1024", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg" },
+      { "label": "2K", "size": "2048 × 2048", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_ground_01/forrest_ground_01_diff_2k.jpg" }
+    ],
     "description": "Forest floor with soil, small stones, leaf litter and organic detail.",
     "format": "PBR surface texture · 1K / 2K JPG diffuse map",
     "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
@@ -13515,14 +13547,14 @@ const ASSETS = [
   {
     "id": "art-polyhaven-texture-metal_plate_02",
     "name": "Metal Plate 02",
-    "category": "Art",
-    "type": "art",
+    "category": "Textures & Materials",
+    "type": "3d",
     "price": "Free",
     "subcategories": [
       "Textures"
     ],
-    "artViewerMode": "image",
     "image": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate_02.png?width=960&height=960&format=webp",
+    "materialMaps": { "base": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate_02.png?width=960&height=960&format=webp" },
     "polyhavenType": "texture",
     "polyhavenId": "metal_plate_02",
     "polyhavenPage": "https://polyhaven.com/a/metal_plate_02",
@@ -13530,6 +13562,10 @@ const ASSETS = [
       "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_diff_1k.jpg",
       "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_diff_2k.jpg"
     },
+    "resolutions": [
+      { "label": "1K", "size": "1024 × 1024", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_diff_1k.jpg" },
+      { "label": "2K", "size": "2048 × 2048", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_diff_2k.jpg" }
+    ],
     "description": "A second industrial sheet-metal surface with realistic wear and material response.",
     "format": "PBR surface texture · 1K / 2K JPG diffuse map",
     "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
@@ -13551,14 +13587,14 @@ const ASSETS = [
   {
     "id": "art-polyhaven-texture-concrete_floor_02",
     "name": "Concrete Floor 02",
-    "category": "Art",
-    "type": "art",
+    "category": "Textures & Materials",
+    "type": "3d",
     "price": "Free",
     "subcategories": [
       "Textures"
     ],
-    "artViewerMode": "image",
     "image": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_02.png?width=960&height=960&format=webp",
+    "materialMaps": { "base": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_02.png?width=960&height=960&format=webp" },
     "polyhavenType": "texture",
     "polyhavenId": "concrete_floor_02",
     "polyhavenPage": "https://polyhaven.com/a/concrete_floor_02",
@@ -13566,6 +13602,10 @@ const ASSETS = [
       "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg",
       "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_diff_2k.jpg"
     },
+    "resolutions": [
+      { "label": "1K", "size": "1024 × 1024", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg" },
+      { "label": "2K", "size": "2048 × 2048", "kind": "file", "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_diff_2k.jpg" }
+    ],
     "description": "A scanned concrete floor surface for architectural and game environments.",
     "format": "PBR surface texture · 1K / 2K JPG diffuse map",
     "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
@@ -15109,33 +15149,6 @@ const ASSETS = [
     ]
   }
 ];
-
-// Poly Haven texture listings belong to Textures & Materials, not the Art gallery.
-// Normalize them once in the shared catalogue so filters, cards, previews and
-// downloads all route through GeneArt Material Lab.
-const geneArtPolyHavenTextureAssets = ASSETS.filter(asset => asset && asset.polyhavenType === 'texture');
-geneArtPolyHavenTextureAssets.forEach(asset => {
-  asset.category = 'Textures & Materials';
-  asset.type = '3d';
-  asset.subcategories = Array.from(new Set([
-    ...(Array.isArray(asset.subcategories) ? asset.subcategories : []),
-    'Textures'
-  ]));
-  delete asset.artViewerMode;
-
-  // The Poly Haven CDN preview is also the real base-colour map. Full map
-  // sets remain available from the linked Poly Haven source page.
-  asset.materialMaps = { ...(asset.materialMaps || {}), base: asset.image };
-  const maps = asset.polyhavenDownloads || {};
-  asset.resolutions = ['1k', '2k']
-    .filter(resolution => typeof maps[resolution] === 'string' && maps[resolution])
-    .map(resolution => ({
-      label: resolution.toUpperCase(),
-      size: resolution === '1k' ? '1024 × 1024' : '2048 × 2048',
-      kind: 'file',
-      url: maps[resolution]
-    }));
-});
 
 // Publish the generated UI collections in the same live catalogue used by
 // homepage picks, category selection, search and saved-asset controls.
