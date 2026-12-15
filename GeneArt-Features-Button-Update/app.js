@@ -4329,6 +4329,7 @@ const ASSETS = [
     "price": "Free",
     "image": "assets/tools/bool-tool/cover.svg",
     "subcategories": [
+      "Plugins & Add-ons",
       "Blender Add-ons",
       "Hard Surface Modeling",
       "Boolean Modeling"
@@ -4405,10 +4406,11 @@ const ASSETS = [
   "price": "Free",
   "image": "https://blenderartists.org/uploads/default/original/4X/e/6/d/e6dca59e8fb280f474130c12d9d35ea8387fc9cd.jpeg",
   "subcategories": [
-    "Blender Add-ons",
-    "Mesh Modeling",
-    "Edit Mode"
-  ],
+      "Plugins & Add-ons",
+      "Blender Add-ons",
+      "Mesh Modeling",
+      "Edit Mode"
+    ],
   "shortDescription": "A free mesh-modeling toolkit for bridging, relaxing, flattening and spacing selected loops.",
   "description": "LoopTools adds a collection of mesh-editing utilities to Blender's Edit Mode. Its familiar tools include Bridge, Circle, Curve, Flatten, Loft, Relax and Space, helping artists refine edge loops and selected mesh regions. The official listing states Blender 4.2 LTS and newer, a GPL-2.0-or-later license, and no special permissions. The Blender Extensions page notes that this was previously bundled with Blender 4.1 and is now provided as-is with limited support. GeneArt links to the official package listing rather than repackaging the extension.",
   "previewNote": "Authentic Blender Edit Mode screenshot showing the LoopTools context menu and Circle, Curve, Loft, Relax and Space operators. Screenshot source: Blender Artists community discussion.",
@@ -4483,6 +4485,7 @@ const ASSETS = [
     "price": "Free",
     "image": "assets/tools/f2/cover.svg",
     "subcategories": [
+      "Plugins & Add-ons",
       "Blender Add-ons",
       "Mesh Modeling",
       "Retopology"
@@ -4558,10 +4561,11 @@ const ASSETS = [
   "price": "Free",
   "image": "https://assets-global.website-files.com/5e9033e54576bc13f0b47167/641b7da79965f4aa5288b78e_image18-min.jpg",
   "subcategories": [
-    "Blender Add-ons",
-    "UV Tools",
-    "Texture Workflow"
-  ],
+      "Plugins & Add-ons",
+      "Blender Add-ons",
+      "UV & Texture Workflow",
+      "Texel Density"
+    ],
   "shortDescription": "Measure, match and visualize texel density across Blender meshes and UV layouts.",
   "description": "Texel Density Checker helps artists keep texture resolution consistent across a 3D asset. It can calculate texel density for square and non-square texture sizes, rescale UVs to a target density, copy density from one object to another, select faces by matching density or UV-space size, and visualize density with checker materials and vertex colors. The official Blender Extensions package is version 2026.1.1, supports Blender 4.2 LTS and newer, and is licensed GPL-3.0-or-later. Important package note: the official Extensions build does not include the project's optional C++ backend. GeneArt links to the official package page.",
   "previewNote": "Real Blender screenshot showing the Texel Density Checker panel beside a checker-textured UV layout. Screenshot source: GarageFarm tutorial; the official Extensions build does not include the optional C++ backend.",
@@ -4637,10 +4641,11 @@ const ASSETS = [
   "price": "Free",
   "image": "https://extensions.blender.org/media/thumbnails/ab/abcf1cdb03867f3ca3eb80700b2855b3b315fce4df195457d75aef220880c2c9_1920x1080.webp",
   "subcategories": [
-    "Blender Add-ons",
-    "Materials & Texturing",
-    "Texture Painting"
-  ],
+      "Plugins & Add-ons",
+      "Blender Add-ons",
+      "Materials & Texturing",
+      "Texture Painting"
+    ],
   "shortDescription": "Free layer-based painting and material workflow tools for Blender Eevee and Cycles.",
   "description": "Ucupaint is a layer-based painting extension for Blender materials in Eevee and Cycles. It lets artists build editable texture stacks with channels, layers, masks and baking tools, helping manage complex material painting workflows without flattening the source layer setup. The official Blender Extensions listing shows version 2.4.9, Blender 4.2 LTS and newer, and a GPL-3.0-or-later license. The current listing declares filesystem access for loading and saving images. GeneArt links to the original project's official extension page, documentation and source code; no modified package is distributed here.",
   "previewNote": "Authentic Ucupaint interface screenshot from the official Blender Extensions listing, showing material channels, layers and mask controls on a textured character.",
@@ -12103,6 +12108,7 @@ const ASSETS = [
     "price": "Free",
     "image": "https://extensions.blender.org/media/thumbnails/dd/dd133623fd8fa254a5e4c77a09256e61ccab66a66d44b16aa69c3394167ecccf_1920x1080.webp",
     "subcategories": [
+      "Plugins & Add-ons",
       "Blender Add-ons",
       "BIM & Architecture",
       "CAD & Modeling"
@@ -12192,9 +12198,10 @@ const ASSETS = [
     "price": "Free",
     "image": "https://docs.blender.org/manual/ja/4.1/_images/addons_node_node_wrangler_menu.png",
     "subcategories": [
+      "Plugins & Add-ons",
       "Blender Add-ons",
       "Materials & Shading",
-      "Node Workflow"
+      "Shader Nodes"
     ],
     "shortDescription": "A keyboard-driven toolkit for speeding up Blender shader, compositor and node-based workflows.",
     "description": "Node Wrangler adds shortcuts and context-menu actions for common node-editor tasks. It can quickly connect and arrange nodes, add Principled shader setups, create texture connections, reroute links, detach outputs, frame selections and reload images. The Blender Extensions version history lists version 3.54.0 for Blender 4.2 LTS and newer under GPL-2.0-or-later. Important availability note: the extension page currently marks it as unlisted by the author and not yet reviewed; use the official page/version history, inspect the source and install only if it suits your setup.",
@@ -12268,7 +12275,7 @@ const ASSETS = [
     "price": "Free",
     "image": "https://raw.githubusercontent.com/RodZill4/material-maker/master/material_maker/doc/images/screenshot.png",
     "subcategories": [
-      "Design & Workflow Tools",
+      "Asset Creation Tools",
       "Materials & Texturing",
       "Procedural Textures"
     ],
@@ -12361,9 +12368,9 @@ const ASSETS = [
     "price": "Free",
     "image": "https://docs.godotengine.org/en/4.5/_images/editor_intro_editor_empty.webp",
     "subcategories": [
-      "Game Engine Tools",
-      "SDKs & APIs",
-      "Developer Tools"
+      "Game Engines",
+      "Open-source Engines",
+      "Game Development Tools"
     ],
     "shortDescription": "A free, open-source 2D and 3D game engine with visual scene editing, scripting and cross-platform export.",
     "description": "Godot is a general-purpose game engine for creating 2D and 3D games and interactive applications. It includes a scene system, visual editor, animation tools, physics, UI controls, GDScript, C# support in the .NET build, and export pipelines for supported platforms. Godot 4.8 is the stable release published on December 10, 2026. The engine is MIT-licensed; third-party components may carry their own notices.",
@@ -12448,8 +12455,8 @@ const ASSETS = [
     "image": "https://vulkan.lunarg.com/doc/view/1.4.335.0/windows/images/1-layers.png",
     "subcategories": [
       "SDKs & APIs",
-      "Developer Tools",
-      "Game Engine Tools"
+      "Graphics & Rendering",
+      "Developer Tools"
     ],
     "shortDescription": "A cross-platform Vulkan development kit with validation layers, shader tools, loaders and graphics debugging utilities.",
     "description": "The LunarG Vulkan SDK is a curated developer toolkit for applications using the Vulkan graphics and compute API. It bundles Vulkan headers and loader components, validation layers, shader compilers and tools such as Vulkan Configurator, GFXReconstruct and the Vulkan Profiles toolset. The newest version found in LunarG's official download portal is 1.4.363.1, released November 3, 2026. It is free to download, but the SDK contains multiple components with their own open-source or third-party license notices; do not treat the whole SDK as having one blanket license.",
@@ -12533,7 +12540,7 @@ const ASSETS = [
     "image": "https://developer-docs.magicleap.cloud/assets/ideal-img/hello_xr_virtual.bf23c3c.640.jpg",
     "subcategories": [
       "SDKs & APIs",
-      "Game Engine Tools",
+      "XR & Spatial Computing",
       "Developer Tools"
     ],
     "shortDescription": "The Khronos open-source SDK for developing applications against the OpenXR cross-platform XR API.",
@@ -12624,8 +12631,8 @@ const ASSETS = [
     "image": "https://community.acescentral.com/uploads/default/original/2X/6/61de7ecebea223e81a049aaa5102324f5b0503be.jpeg",
     "subcategories": [
       "SDKs & APIs",
-      "Pipeline Tools",
-      "Design & Workflow Tools"
+      "Color Management",
+      "Pipeline & Interchange"
     ],
     "shortDescription": "An open-source color-management library for consistent color spaces and display transforms across creative pipelines.",
     "description": "OpenColorIO (OCIO) is a color-management library and configuration system used in visual effects, animation, games and post-production. It provides color-space and display/view transforms, supports ACES workflows, and integrates into applications through its C++ and Python APIs. Version 2.6.0 is the current official release and was published October 1, 2026. OpenColorIO is licensed under BSD 3-Clause. This is a developer library and pipeline component, not a standalone image editor.",
@@ -13840,7 +13847,1123 @@ const ASSETS = [
       { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/texture-memory-estimator.html', downloadName: 'GeneArt-Texture-Memory-Estimator.html', local: true }
     ]
   }
-
+,
+[
+  {
+    "id": "unity-engine",
+    "name": "Unity Engine",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Game Engine · Cross-platform Development",
+    "price": "Free",
+    "image": "https://europe1.discourse-cdn.com/unity/original/4X/0/d/5/0d5f51792f3171be60ff3669dbc0e6db7ac6c30a.jpeg",
+    "subcategories": [
+      "Game Engines",
+      "Game Development Platforms",
+      "Real-time 3D"
+    ],
+    "shortDescription": "A widely used real-time 2D and 3D engine for games, simulations, interactive applications and XR experiences.",
+    "description": "Unity is a real-time development platform for building 2D and 3D games, simulations and interactive applications. Unity Hub manages Editor versions, projects, templates and install modules. Unity supports a broad range of deployment targets; each target can require additional build modules, platform SDKs or approval from the platform holder.",
+    "previewNote": "Unity Editor workspace reference screenshot from the Unity community. The layout and appearance can vary between Unity Editor releases.",
+    "previewHeading": "EDITOR WORKSPACE PREVIEW",
+    "previewModeLabel": "UNITY · SCENE / PROJECT WORKSPACE",
+    "appVersion": "Unity 6.3 · install the current supported Editor through Unity Hub",
+    "version": "Unity 6.3",
+    "updatedDate": "December 2026 · current release managed through Unity Hub",
+    "format": "Unity Hub installer · modular Unity Editor installations",
+    "fileSize": "Hub installer and Editor modules · size depends on selected components",
+    "compatibility": "Editor: Windows, macOS and supported Linux distributions. Build targets include desktop, web, Android, iOS and XR; platform-specific SDKs and licensing may apply.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      },
+      {
+        "name": "Android",
+        "icon": "A"
+      },
+      {
+        "name": "iOS",
+        "icon": "iOS"
+      },
+      {
+        "name": "Web",
+        "icon": "W"
+      },
+      {
+        "name": "XR",
+        "icon": "XR"
+      }
+    ],
+    "license": "Unity Personal is free for eligible individuals and organizations below the USD $200,000 revenue/funding threshold in the previous 12 months. Closed-console development requires Unity Pro or a platform-holder license key and approval. Check current terms.",
+    "licenseUrl": "https://unity.com/products/unity-personal",
+    "developer": "Unity Technologies",
+    "creatorName": "Unity Technologies",
+    "creatorUrl": "https://unity.com/",
+    "documentationUrl": "https://docs.unity.com/",
+    "sourceUrl": "https://unity.com/products/unity-engine",
+    "systemRequirements": [
+      "64-bit Windows 10/11, macOS 13 or newer, or a supported Ubuntu Linux distribution; exact support depends on Unity Editor release.",
+      "A modern x64 or Apple silicon system with a supported graphics API and vendor graphics drivers.",
+      "At least 8 GB RAM is recommended for the Editor; larger projects need more memory and fast storage.",
+      "Android and iOS builds require the corresponding platform SDK/toolchain; Apple builds require macOS and Xcode."
+    ],
+    "features": [
+      "2D and 3D scene authoring with a component-based GameObject workflow.",
+      "C# scripting, visual tooling, animation, physics, UI and audio workflows.",
+      "Asset import, Package Manager, editor extensions and a large ecosystem of plugins.",
+      "Build and profile workflows for desktop, web, mobile and XR targets."
+    ],
+    "installationSteps": [
+      "Open the official Unity download page and install Unity Hub for your operating system.",
+      "Sign in or create a Unity account, then choose an Editor release in the Installs section.",
+      "Select the build modules and platform support you need, then create or open a project.",
+      "Review Unity Personal eligibility and each target platform's SDK and publishing requirements."
+    ],
+    "tags": [
+      "Unity",
+      "Unity Hub",
+      "Unity Editor",
+      "Game Engine",
+      "2D",
+      "3D",
+      "C#",
+      "Mobile Games",
+      "PC Games",
+      "WebGL",
+      "XR",
+      "Plugins",
+      "Package Manager"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD UNITY HUB",
+    "downloads": [
+      {
+        "label": "Official Unity Hub download",
+        "platform": "Windows · macOS · Linux · choose Editor and build modules in Hub",
+        "url": "https://unity.com/download"
+      }
+    ]
+  },
+  {
+    "id": "unreal-engine",
+    "name": "Unreal Engine",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Game Engine · Real-time 3D · Virtual Production",
+    "price": "Free to download",
+    "image": "https://img.edc-cdn.net/imgproxy/5bmtOLw5KDHAs3cvjZi3_VyshjQPIg2UTqVctnJu4xw/filename%3Aimage.png/resizing_type%3Afit/width%3A0/height%3A0/aHR0cHM6Ly9kMWl2N2RiNDR5aGd4bi5jbG91ZGZyb250Lm5ldC9kb2N1bWVudGF0aW9uL2ltYWdlcy8wNDU4ZDBkNS1lYmVmLTQ5ODUtYWUwNy0xZmMyZjRjNDc5OWIvaW1hZ2UucG5n",
+    "subcategories": [
+      "Game Engines",
+      "Game Development Platforms",
+      "Real-time 3D"
+    ],
+    "shortDescription": "Epic Games' real-time 3D engine for high-end games, architectural visualization, simulation and virtual production.",
+    "description": "Unreal Engine is Epic Games' real-time 3D creation platform. Developers use Unreal Editor, Blueprints visual scripting, C++, physically based rendering, animation systems, world-building tools and profiling utilities to create games and interactive experiences. The Epic Games Launcher installs and manages engine versions; source builds are also available through Epic's developer workflow.",
+    "previewNote": "Editor workspace screenshot from Epic Developer Community documentation (Unreal Engine 5 series).",
+    "previewHeading": "EDITOR WORKSPACE PREVIEW",
+    "previewModeLabel": "UNREAL ENGINE · LEVEL EDITOR",
+    "appVersion": "Unreal Engine 5 · install the current release through Epic Games Launcher",
+    "version": "Unreal Engine 5.x",
+    "updatedDate": "December 2026 · current release available through Epic Games Launcher",
+    "format": "Epic Games Launcher installation · optional source build",
+    "fileSize": "Multi-gigabyte installation; project, platform and optional components affect disk use",
+    "compatibility": "Editor: Windows, macOS and Linux configurations supported by the selected Unreal release. Build targets include desktop, mobile and XR; console access requires approval and platform-holder SDKs.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      },
+      {
+        "name": "Android",
+        "icon": "A"
+      },
+      {
+        "name": "iOS",
+        "icon": "iOS"
+      },
+      {
+        "name": "XR",
+        "icon": "XR"
+      }
+    ],
+    "license": "Free to download and use for eligible projects, but Unreal's license and royalty obligations depend on the product and use case. Console development is subject to platform-holder approval. Read the current Epic license before release.",
+    "licenseUrl": "https://www.unrealengine.com/en-US/license",
+    "developer": "Epic Games",
+    "creatorName": "Epic Games",
+    "creatorUrl": "https://www.unrealengine.com/",
+    "documentationUrl": "https://dev.epicgames.com/documentation/en-us/unreal-engine",
+    "sourceUrl": "https://github.com/EpicGames/UnrealEngine",
+    "systemRequirements": [
+      "64-bit Windows, macOS or supported Linux distribution; requirements vary by engine release.",
+      "A modern multi-core CPU, dedicated GPU and current graphics drivers are recommended.",
+      "Large projects require substantial RAM and SSD space; Epic publishes separate minimum and recommended requirements.",
+      "Mobile and XR builds require the appropriate Android, Apple or headset SDKs and toolchains."
+    ],
+    "features": [
+      "Blueprints visual scripting and native C++ gameplay programming.",
+      "Nanite, Lumen and advanced real-time rendering workflows where supported.",
+      "World Partition, animation, physics, sequencer and cinematic tools.",
+      "Profiling, debugging, source access and a broad plugin ecosystem."
+    ],
+    "installationSteps": [
+      "Download and install the Epic Games Launcher from Epic's official page.",
+      "Sign in to an Epic Games account and open the Unreal Engine section.",
+      "Choose the engine version and install location, then install the Editor.",
+      "Install any platform-specific SDKs and review the current Unreal Engine license before shipping."
+    ],
+    "tags": [
+      "Unreal Engine",
+      "UE5",
+      "Epic Games",
+      "Game Engine",
+      "C++",
+      "Blueprints",
+      "Nanite",
+      "Lumen",
+      "Virtual Production",
+      "Real-time 3D",
+      "VR",
+      "Plugins"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD EPIC GAMES LAUNCHER",
+    "downloads": [
+      {
+        "label": "Official Unreal Engine download",
+        "platform": "Epic Games Launcher · install current Unreal Engine release",
+        "url": "https://www.unrealengine.com/download"
+      }
+    ]
+  },
+  {
+    "id": "o3de-engine",
+    "name": "Open 3D Engine (O3DE)",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Open-source Game Engine · Real-time 3D",
+    "price": "Free",
+    "image": "https://habrastorage.org/r/w1560/getpro/habr/upload_files/5cb/480/d3d/5cb480d3d25294133541f682ba7af767.png",
+    "subcategories": [
+      "Game Engines",
+      "Open-source Engines",
+      "Real-time 3D",
+      "Developer Tools"
+    ],
+    "shortDescription": "An open-source modular 3D engine for games, simulation, robotics and interactive applications.",
+    "description": "Open 3D Engine (O3DE) is a modular, open-source 3D engine with a component-based editor, Atom renderer, scripting and extensible Gems. It is designed for games and demanding interactive simulations, with source-level customization for development teams. Official downloads currently provide Windows packages and a Linux preview; verify the platform status for the release you choose.",
+    "previewNote": "Community-captured O3DE Editor screenshot. The Editor interface and available features depend on the selected O3DE release.",
+    "previewHeading": "EDITOR WORKSPACE PREVIEW",
+    "previewModeLabel": "O3DE · ENTITY / SCENE EDITOR",
+    "appVersion": "26.10.0",
+    "version": "26.10.0",
+    "updatedDate": "October 2026 · official 26.10 release",
+    "format": "Prebuilt installer · Linux package preview · source build",
+    "fileSize": "Approximately 40 GB or more of free disk space recommended for engine and project workflows",
+    "compatibility": "Windows 10/11 and Linux; Linux package availability is marked preview in the official download documentation. Apple Silicon support is experimental.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘ · experimental"
+      }
+    ],
+    "license": "Apache License 2.0. Third-party components and asset packs may have separate licenses.",
+    "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+    "developer": "Open 3D Foundation · Linux Foundation",
+    "creatorName": "Open 3D Engine",
+    "creatorUrl": "https://o3de.org/",
+    "documentationUrl": "https://docs.o3de.org/",
+    "sourceUrl": "https://github.com/o3de/o3de",
+    "systemRequirements": [
+      "64-bit Windows 10/11 or a supported Linux distribution; check the current Linux release notes.",
+      "A 4-core or better CPU and at least 8 GB RAM; 16 GB RAM is recommended for a more comfortable workflow.",
+      "A DirectX 12 or Vulkan-compatible GPU with at least 2 GB VRAM; more VRAM is recommended.",
+      "Allow roughly 40–100 GB or more of free disk space depending on installation and project configuration."
+    ],
+    "features": [
+      "Modular Gems system for extending engine capabilities.",
+      "Atom physically based rendering engine and editor viewport.",
+      "Entity/component architecture, scripting and Python editor automation.",
+      "Source access for teams building custom engine workflows."
+    ],
+    "installationSteps": [
+      "Open the official O3DE download page and read the release notes for the current version.",
+      "Choose the Windows installer or the Linux package marked for your platform.",
+      "Check system requirements and install the required dependencies.",
+      "Launch Project Manager, create a project and consult the official editor tour."
+    ],
+    "tags": [
+      "O3DE",
+      "Open 3D Engine",
+      "Open Source",
+      "Apache 2.0",
+      "Game Engine",
+      "Simulation",
+      "Robotics",
+      "Atom Renderer",
+      "Gems",
+      "C++"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD O3DE",
+    "downloads": [
+      {
+        "label": "Official O3DE downloads",
+        "platform": "Windows installer · Linux preview package · source build",
+        "url": "https://o3de.org/download/"
+      }
+    ]
+  },
+  {
+    "id": "defold-engine",
+    "name": "Defold",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Game Engine · 2D / 3D · Cross-platform",
+    "price": "Free",
+    "image": "https://defold.com/images/editor/nosetup-editor.png",
+    "subcategories": [
+      "Game Engines",
+      "Open-source Engines",
+      "Mobile & Web Games"
+    ],
+    "shortDescription": "A lightweight, completely free engine for desktop, mobile, web and console game development.",
+    "description": "Defold is a lightweight game engine with an integrated editor, Lua scripting, visual scene and GUI editors, animation, physics and a built-in build pipeline. The editor is available for Windows, macOS and Linux. Defold states that the engine is free to use and does not charge royalties or subscription fees; console development is arranged through the relevant platform-holder process.",
+    "previewNote": "Editor screenshot from the official Defold download page.",
+    "previewHeading": "EDITOR WORKSPACE PREVIEW",
+    "previewModeLabel": "DEFOLD · EDITOR AND SCENE",
+    "appVersion": "Current stable release via official download portal",
+    "version": "Current stable",
+    "updatedDate": "Current release · use the official release channel",
+    "format": "Standalone desktop editor · ZIP / TAR.GZ packages",
+    "fileSize": "Platform package size varies",
+    "compatibility": "Editor: Windows, macOS and Linux. Export targets include desktop, mobile, web and supported consoles; console access requires platform approval.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      },
+      {
+        "name": "Android",
+        "icon": "A"
+      },
+      {
+        "name": "iOS",
+        "icon": "iOS"
+      },
+      {
+        "name": "Web",
+        "icon": "W"
+      },
+      {
+        "name": "Console",
+        "icon": "C"
+      }
+    ],
+    "license": "Defold is free to use, with no subscription or royalty payments according to the Defold Foundation. Check console platform terms separately.",
+    "developer": "Defold Foundation",
+    "creatorName": "Defold Foundation",
+    "creatorUrl": "https://defold.com/",
+    "documentationUrl": "https://defold.com/learn/",
+    "sourceUrl": "https://github.com/defold/defold",
+    "systemRequirements": [
+      "64-bit Windows, macOS 11 Big Sur or newer, or Ubuntu 18.04 64-bit or newer as stated on the official download page.",
+      "A modern desktop or laptop; project requirements vary with content and target device.",
+      "Install the platform's additional SDKs when building for mobile or console targets."
+    ],
+    "features": [
+      "Lua scripting and a compact, editor-first development workflow.",
+      "Built-in scene, collection, GUI, animation and particle editing.",
+      "Integrated asset pipeline and project build tools.",
+      "Native builds for desktop, mobile and web plus supported console workflows."
+    ],
+    "installationSteps": [
+      "Choose Windows, macOS or Linux on the official download page.",
+      "Download and unzip the editor package for your operating system.",
+      "Launch Defold and create a project from a template or tutorial.",
+      "Use the official release archive when an older editor or command-line tool is required."
+    ],
+    "tags": [
+      "Defold",
+      "Lua",
+      "Game Engine",
+      "2D Games",
+      "3D Games",
+      "Mobile",
+      "Web Games",
+      "Console",
+      "Free Engine"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD DEFOLD",
+    "downloads": [
+      {
+        "label": "Official Defold downloads",
+        "platform": "Windows · macOS · Linux",
+        "url": "https://defold.com/download/"
+      }
+    ]
+  },
+  {
+    "id": "stride-engine",
+    "name": "Stride Game Engine",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Open-source Game Engine · .NET / C#",
+    "price": "Free",
+    "image": "https://doc.stride3d.net/latest/en/manual/get-started/media/game-editor-scene.jpg",
+    "subcategories": [
+      "Game Engines",
+      "Open-source Engines",
+      ".NET & C# Development"
+    ],
+    "shortDescription": "An open-source C# engine for 2D and 3D games, PC/VR projects and real-time visualization.",
+    "description": "Stride is an open-source 2D and 3D engine built around C# and .NET. Its Game Studio provides scene editing, asset management, materials, animation and rendering workflows. Important platform note: the stable 4.4 Game Studio editor runs on Windows; macOS and Linux can be used for code-only projects, while newer macOS editor support is available in nightly builds.",
+    "previewNote": "Editor screenshot from the official Stride manual.",
+    "previewHeading": "EDITOR WORKSPACE PREVIEW",
+    "previewModeLabel": "STRIDE · GAME STUDIO",
+    "appVersion": "4.4 stable · Game Studio editor",
+    "version": "4.4 stable",
+    "updatedDate": "Current stable editor release listed on official download page",
+    "format": "Stride Launcher · .NET tool installation",
+    "fileSize": "Launcher installer approximately 9 MB; .NET SDK and engine packages are installed separately",
+    "compatibility": "Stable Game Studio editor: Windows. Code-only workflows are possible on macOS and Linux; the newer macOS Game Studio is an early nightly preview.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘ · code-only / preview editor"
+      },
+      {
+        "name": "Linux",
+        "icon": "L · code-only"
+      }
+    ],
+    "license": "MIT License. Free to use, modify and distribute under the license terms.",
+    "licenseUrl": "https://github.com/stride3d/stride/blob/master/LICENSE.md",
+    "developer": "Stride Community",
+    "creatorName": "Stride",
+    "creatorUrl": "https://www.stride3d.net/",
+    "documentationUrl": "https://doc.stride3d.net/latest/manual/",
+    "sourceUrl": "https://github.com/stride3d/stride",
+    "systemRequirements": [
+      "Windows x64 for the stable Game Studio editor; verify supported Windows version on the current release page.",
+      "Install .NET 10 SDK or newer for the current launcher workflow.",
+      "A modern GPU and adequate RAM/storage for 3D projects.",
+      "Linux and macOS code-only workflows use the .NET SDK and community tooling; editor feature parity differs."
+    ],
+    "features": [
+      "C# and .NET development with a modern engine architecture.",
+      "Scene editor, asset browser, animation and material authoring.",
+      "2D and 3D projects, including VR and visualization workflows.",
+      "Open-source engine and launcher with command-line installation options."
+    ],
+    "installationSteps": [
+      "Install the .NET 10 SDK or newer if using the command-line setup.",
+      "Download the Stride Launcher for Windows or install it as a .NET tool.",
+      "Launch the installer to download the engine and Game Studio.",
+      "For macOS/Linux, review the code-only and nightly-editor notes before choosing a workflow."
+    ],
+    "tags": [
+      "Stride",
+      "C#",
+      "dotnet",
+      "Game Engine",
+      "Open Source",
+      "MIT",
+      "3D",
+      "2D",
+      "VR",
+      "Windows Editor"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD STRIDE",
+    "downloads": [
+      {
+        "label": "Official Stride Launcher",
+        "platform": "Windows x64 MSI · .NET tool option",
+        "url": "https://www.stride3d.net/download/"
+      }
+    ]
+  },
+  {
+    "id": "cocos-creator",
+    "name": "Cocos Creator",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Game Engine · Mobile / Web · 2D / 3D",
+    "price": "Free download",
+    "image": "https://docs.cocos.com/creator/3.7/manual/assets/toolbarEdit.D4tbjUt0.png",
+    "subcategories": [
+      "Game Engines",
+      "Mobile & Web Games",
+      "Cross-platform Development"
+    ],
+    "shortDescription": "A lightweight 2D and 3D engine with a visual editor and TypeScript workflows for mobile, web and mini-game targets.",
+    "description": "Cocos Creator combines a 2D/3D scene editor, asset manager, animation tools, TypeScript scripting, extension system and platform build pipeline. It is well suited to mobile, web and mini-game distribution workflows. Supported targets and native SDK requirements vary by Creator version and platform integration, so use the official download portal and version-matched documentation.",
+    "previewNote": "Editor screenshot from Cocos Creator documentation. The image illustrates the editor workflow; current panels and appearance may differ by version.",
+    "previewHeading": "EDITOR WORKSPACE PREVIEW",
+    "previewModeLabel": "COCOS CREATOR · SCENE EDITOR",
+    "appVersion": "Current release shown by official download portal",
+    "version": "Current available release",
+    "updatedDate": "Current release · check the official version archive",
+    "format": "Desktop editor · platform build modules and SDK integrations",
+    "fileSize": "Installer size varies by operating system and selected components",
+    "compatibility": "Editor: Windows and macOS. Build targets include Android, iOS, Web and selected mini-game ecosystems; verify the supported matrix for the chosen release.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      },
+      {
+        "name": "Android",
+        "icon": "A"
+      },
+      {
+        "name": "iOS",
+        "icon": "iOS"
+      },
+      {
+        "name": "Web",
+        "icon": "W"
+      },
+      {
+        "name": "Mini-game platforms",
+        "icon": "M"
+      }
+    ],
+    "license": "Free to download. Review the current Cocos Creator and engine terms, including any third-party modules and platform-specific requirements.",
+    "developer": "Cocos",
+    "creatorName": "Cocos",
+    "creatorUrl": "https://www.cocos.com/en/creator",
+    "documentationUrl": "https://docs.cocos.com/creator/3.8/manual/en/",
+    "sourceUrl": "https://github.com/cocos/cocos-engine",
+    "systemRequirements": [
+      "Use a supported Windows or macOS desktop system for the editor; check the exact requirements for the selected release.",
+      "A modern multi-core CPU, 8 GB or more RAM and SSD storage are recommended for larger projects.",
+      "Android and iOS builds require the appropriate platform SDKs, NDKs, signing configuration and toolchains.",
+      "Web and mini-game targets require platform-specific build configuration and developer accounts where applicable."
+    ],
+    "features": [
+      "2D and 3D scene and component authoring.",
+      "TypeScript scripting, animation, UI and asset management.",
+      "Extension and plugin system for customized editor workflows.",
+      "Build pipelines for mobile, web and supported mini-game platforms."
+    ],
+    "installationSteps": [
+      "Open the official Cocos Creator download page.",
+      "Choose the current supported editor package and operating system.",
+      "Install the editor and create a project from a starter template.",
+      "Configure the SDKs, signing and platform modules for the target you want to publish."
+    ],
+    "tags": [
+      "Cocos Creator",
+      "Cocos",
+      "TypeScript",
+      "2D",
+      "3D",
+      "Game Engine",
+      "Mobile Games",
+      "HTML5",
+      "Web Games",
+      "Mini Games",
+      "Plugins",
+      "Extensions"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD COCOS CREATOR",
+    "downloads": [
+      {
+        "label": "Official Cocos Creator download",
+        "platform": "Current editor package · release archive and notes",
+        "url": "https://www.cocos.com/en/creator-download"
+      }
+    ]
+  },
+  {
+    "id": "roblox-studio",
+    "name": "Roblox Studio",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Game Development Platform · Creator IDE",
+    "price": "Free",
+    "image": "https://cms-media.roblox.com/assets/56999d4a-a02d-44dd-bcb0-a59af40f0109.png",
+    "subcategories": [
+      "Game Development Platforms",
+      "Creator Platforms",
+      "IDEs & Code Editors"
+    ],
+    "shortDescription": "Roblox's free integrated environment for building, scripting, testing and publishing experiences on the Roblox platform.",
+    "description": "Roblox Studio is the official creation environment for the Roblox platform. It combines a 3D workspace, Luau scripting, asset and plugin tools, device emulation, playtesting, collaboration and publishing. Studio is available for Windows and macOS; the games you publish run for Roblox users across supported desktop, mobile and console devices.",
+    "previewNote": "Official Roblox newsroom screenshot showing the Studio workspace and creator tools.",
+    "previewHeading": "CREATOR WORKSPACE PREVIEW",
+    "previewModeLabel": "ROBLOX STUDIO · 3D WORKSPACE",
+    "appVersion": "Current Roblox Studio release via the installer",
+    "version": "Auto-updated current release",
+    "updatedDate": "December 2026 · updated through official Studio installer",
+    "format": "Desktop creator application · automatic updates",
+    "fileSize": "Installer size varies; project assets are downloaded as needed",
+    "compatibility": "Studio editor: Windows 10+ and macOS. Published experiences are distributed through Roblox to supported desktop, mobile and console clients.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      },
+      {
+        "name": "Roblox",
+        "icon": "R"
+      },
+      {
+        "name": "Mobile players",
+        "icon": "M"
+      },
+      {
+        "name": "Console players",
+        "icon": "C"
+      }
+    ],
+    "license": "Free to use with a Roblox account. Published experiences, assets and monetization are governed by Roblox Creator Terms, community standards and platform policies.",
+    "licenseUrl": "https://create.roblox.com/docs",
+    "developer": "Roblox Corporation",
+    "creatorName": "Roblox",
+    "creatorUrl": "https://create.roblox.com/",
+    "documentationUrl": "https://create.roblox.com/docs/studio",
+    "sourceUrl": "https://create.roblox.com/docs/studio/setup",
+    "systemRequirements": [
+      "Windows 10 or newer, or macOS 10.14 or newer as listed in the setup documentation; current recommended OS versions are newer.",
+      "Minimum 3 GB RAM; 8 GB recommended in Roblox's Studio setup guide.",
+      "A stable broadband connection and a Roblox account are required for core creation and publishing workflows.",
+      "Higher-resolution displays and stronger hardware improve complex scene editing and playtesting."
+    ],
+    "features": [
+      "3D world building with terrain, models, materials and Creator Store assets.",
+      "Integrated Luau script editor with syntax highlighting and code completion.",
+      "Device emulation, multi-client playtesting and developer console.",
+      "Plugins, collaboration, permissions and direct publishing to Roblox."
+    ],
+    "installationSteps": [
+      "Open the official Roblox Creator Hub Studio setup page.",
+      "Choose Download Studio and run the Windows or macOS installer.",
+      "Sign in to Roblox Studio with your creator account.",
+      "Create or open an experience, test it and publish using the Creator Hub workflow."
+    ],
+    "tags": [
+      "Roblox Studio",
+      "Roblox",
+      "Luau",
+      "Game Development",
+      "Creator Platform",
+      "Plugins",
+      "3D Editor",
+      "Mobile",
+      "Console",
+      "Publishing"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "GET ROBLOX STUDIO",
+    "downloads": [
+      {
+        "label": "Official Roblox Studio setup",
+        "platform": "Windows · macOS · setup and installation steps",
+        "url": "https://create.roblox.com/docs/studio/setup"
+      }
+    ]
+  },
+  {
+    "id": "visual-studio-code",
+    "name": "Visual Studio Code",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "IDE · Source Code Editor",
+    "price": "Free",
+    "image": "https://codelabs.developers.google.com/static/codelabs/dart-patterns-records/img/3d4047f5db74ac8c.png?hl=ja",
+    "subcategories": [
+      "IDEs & Code Editors",
+      "Developer Utilities",
+      "Extensions & Plugins"
+    ],
+    "shortDescription": "A lightweight, extensible code editor for web, game, cloud, scripting and cross-platform development.",
+    "description": "Visual Studio Code is a free source-code editor for Windows, macOS and Linux. It provides code navigation, debugging, integrated terminal, source control, workspace configuration and an extension marketplace. Extensions add language support and workflows for Unity, Unreal, Godot, web development, Python, C++, C# and many other toolchains.",
+    "previewNote": "Visual Studio Code workspace screenshot from a Google Developers Codelab. Extensions and themes can change the editor layout.",
+    "previewHeading": "CODE EDITOR PREVIEW",
+    "previewModeLabel": "VISUAL STUDIO CODE · PROJECT WORKSPACE",
+    "appVersion": "Current stable release via official download page",
+    "version": "Current stable",
+    "updatedDate": "Current stable channel · updates published by Microsoft",
+    "format": "Desktop code editor · user/system installers · ZIP / DEB / RPM",
+    "fileSize": "Package size depends on operating system and architecture",
+    "compatibility": "Windows 10/11 64-bit · macOS 12 or later · Linux x64 and ARM packages; check the current Linux requirements.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      }
+    ],
+    "license": "Free to use. The VS Code distribution is governed by Microsoft's product license; the Code - OSS source is open source. Extensions may have separate licenses.",
+    "licenseUrl": "https://code.visualstudio.com/license",
+    "developer": "Microsoft",
+    "creatorName": "Microsoft",
+    "creatorUrl": "https://code.visualstudio.com/",
+    "documentationUrl": "https://code.visualstudio.com/docs",
+    "sourceUrl": "https://github.com/microsoft/vscode",
+    "systemRequirements": [
+      "Windows 10 or 11 64-bit, macOS 12 or later, or a supported Linux distribution.",
+      "x64 or ARM64 packages are available for supported platforms.",
+      "A modern CPU, 4 GB or more RAM and SSD storage are recommended for multi-project workflows.",
+      "Language runtimes, SDKs and build tools are installed separately as required by each project."
+    ],
+    "features": [
+      "IntelliSense, syntax highlighting, code navigation and integrated terminal.",
+      "Debugger and extension ecosystem for languages and game engines.",
+      "Git source control, diff tools and workspace support.",
+      "Cross-platform editor with settings sync and remote development options."
+    ],
+    "installationSteps": [
+      "Open the official VS Code download page.",
+      "Choose the installer or package matching your operating system and CPU architecture.",
+      "Install and launch VS Code, then add language or engine extensions as needed.",
+      "Install project-specific SDKs and runtimes separately and open your source folder."
+    ],
+    "tags": [
+      "Visual Studio Code",
+      "VS Code",
+      "Code Editor",
+      "IDE",
+      "Extensions",
+      "Git",
+      "C++",
+      "C#",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Game Development"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD VS CODE",
+    "downloads": [
+      {
+        "label": "Official VS Code download",
+        "platform": "Windows · macOS · Linux · x64 / ARM builds",
+        "url": "https://code.visualstudio.com/Download"
+      }
+    ]
+  },
+  {
+    "id": "visual-studio-community",
+    "name": "Visual Studio Community",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "IDE · C++ / C# / .NET Development",
+    "price": "Free for eligible users",
+    "image": "https://visualstudio.microsoft.com/wp-content/uploads/2026/03/visual-studio-26-icon.webp",
+    "subcategories": [
+      "IDEs & Code Editors",
+      "C++ & .NET Development",
+      "Developer Utilities"
+    ],
+    "shortDescription": "Microsoft's full-featured Windows IDE for C++, C#, .NET, desktop, cloud and game development.",
+    "description": "Visual Studio Community is a full integrated development environment for Windows developers. It includes code editing, IntelliSense, debugging, profiling, testing, Git integration and workload-based toolchains for C++, .NET, desktop and cloud applications. Workloads can also support Unreal Engine and native C++ game development. Community licensing has eligibility and organization-size restrictions; review Microsoft's current terms.",
+    "previewNote": "Official Visual Studio 2026 Community product icon. Visual Studio is a Windows IDE; do not confuse it with the cross-platform Visual Studio Code editor.",
+    "previewHeading": "DEVELOPER IDE",
+    "previewModeLabel": "VISUAL STUDIO · COMMUNITY",
+    "appVersion": "Visual Studio 2026 Community",
+    "version": "2026",
+    "updatedDate": "2026 release channel · current installer on Microsoft download page",
+    "format": "Windows IDE installer · selectable development workloads",
+    "fileSize": "Large installation; installed size depends on selected workloads and components",
+    "compatibility": "Windows 10/11 64-bit. Visual Studio Community IDE is not the same product as cross-platform Visual Studio Code.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      }
+    ],
+    "license": "Free for individuals, students, open-source contributors and qualifying non-enterprise teams. Larger organizations and some usage scenarios require another Visual Studio edition. Read the current license.",
+    "licenseUrl": "https://visualstudio.microsoft.com/license-terms/",
+    "developer": "Microsoft",
+    "creatorName": "Microsoft",
+    "creatorUrl": "https://visualstudio.microsoft.com/",
+    "documentationUrl": "https://learn.microsoft.com/en-us/visualstudio/",
+    "sourceUrl": "https://github.com/microsoft",
+    "systemRequirements": [
+      "64-bit Windows 10 or Windows 11; exact OS and hardware requirements depend on the selected release.",
+      "A modern multi-core CPU and at least 8 GB RAM; 16 GB or more is recommended for large C++ workloads.",
+      "SSD storage is strongly recommended; the IDE and selected workloads can require many gigabytes.",
+      "Install only the workloads you need, such as Desktop development with C++, .NET desktop or game development."
+    ],
+    "features": [
+      "Full IDE with IntelliSense, refactoring, code navigation and debugging.",
+      "C++, C#, .NET, desktop, cloud and web development workloads.",
+      "Integrated profiling, unit testing, Git and build tools.",
+      "C++ tooling for Unreal Engine and other native game-development workflows."
+    ],
+    "installationSteps": [
+      "Open Microsoft's official Visual Studio downloads page.",
+      "Download Visual Studio Community and run the Visual Studio Installer.",
+      "Select only the workloads and components needed for your development work.",
+      "Sign in if prompted and review Community license eligibility for your organization."
+    ],
+    "tags": [
+      "Visual Studio",
+      "Community",
+      "Microsoft",
+      "IDE",
+      "C++",
+      "C#",
+      ".NET",
+      "Unreal Engine",
+      "Windows Development",
+      "Debugging",
+      "Profiling"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD VISUAL STUDIO COMMUNITY",
+    "downloads": [
+      {
+        "label": "Official Visual Studio Community download",
+        "platform": "Windows 10/11 · choose workloads during setup",
+        "url": "https://visualstudio.microsoft.com/downloads/"
+      }
+    ]
+  },
+  {
+    "id": "android-studio",
+    "name": "Android Studio",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "IDE · Android SDK · Mobile Development",
+    "price": "Free",
+    "image": "https://developer.android.com/static/images/studio/studio-hero-image.png",
+    "subcategories": [
+      "IDEs & Code Editors",
+      "Mobile Development",
+      "Android SDK & Tools",
+      "SDKs & APIs"
+    ],
+    "shortDescription": "Google's official IDE for Android apps, with Kotlin/Java tooling, emulator, profilers and Android SDK management.",
+    "description": "Android Studio is the official integrated development environment for Android application development. It includes a code editor, Gradle build system, Android SDK Manager, emulator, layout and Compose tooling, debugger, profilers and device testing. It can also be used to install and manage Android command-line tools and platform packages.",
+    "previewNote": "Official Android Developers screenshot of the Android Studio interface and emulator workflow.",
+    "previewHeading": "MOBILE IDE PREVIEW",
+    "previewModeLabel": "ANDROID STUDIO · CODE / EMULATOR",
+    "appVersion": "Current stable release via official download page",
+    "version": "Current stable",
+    "updatedDate": "Current stable channel · version and patch are published on Android Developers",
+    "format": "Desktop IDE installer · Android SDK and emulator components",
+    "fileSize": "Approximately 1.5–1.6 GB download for common desktop packages; SDKs and emulator images add storage use",
+    "compatibility": "Windows, macOS, Linux and ChromeOS packages are listed by Android Developers. Emulator requirements vary by host system.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      },
+      {
+        "name": "ChromeOS",
+        "icon": "C"
+      },
+      {
+        "name": "Android",
+        "icon": "A"
+      }
+    ],
+    "license": "Free to download and use. Android SDK components and third-party dependencies may have their own license terms.",
+    "licenseUrl": "https://developer.android.com/studio/terms",
+    "developer": "Google",
+    "creatorName": "Android Developers",
+    "creatorUrl": "https://developer.android.com/",
+    "documentationUrl": "https://developer.android.com/studio/intro",
+    "sourceUrl": "https://android.googlesource.com/platform/tools/adt/idea/",
+    "systemRequirements": [
+      "64-bit Windows, macOS or Linux; ChromeOS packages are also listed on the official download page.",
+      "For Windows, at least 8 GB RAM for Studio and 16 GB or more for Studio plus Emulator; 32 GB is recommended for demanding use.",
+      "Virtualization support must be enabled for the Android Emulator; storage requirements increase with SDKs and system images.",
+      "Android SDK, build tools and emulator images can be installed from SDK Manager after the IDE is installed."
+    ],
+    "features": [
+      "Kotlin and Java code editing, refactoring and debugging.",
+      "Jetpack Compose and visual layout tools for Android UI.",
+      "Android Emulator, device streaming, profiler and test tooling.",
+      "Gradle build system and SDK Manager for platform tools and system images."
+    ],
+    "installationSteps": [
+      "Open the official Android Studio download page.",
+      "Choose the package for Windows, macOS, Linux or ChromeOS and install it.",
+      "Run the Setup Wizard to install Android SDK, platform tools and emulator components.",
+      "Create or open a project, then select an emulator or physical Android device."
+    ],
+    "tags": [
+      "Android Studio",
+      "Android",
+      "Google",
+      "Kotlin",
+      "Java",
+      "Mobile Development",
+      "SDK",
+      "Emulator",
+      "Gradle",
+      "Jetpack Compose"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD ANDROID STUDIO",
+    "downloads": [
+      {
+        "label": "Official Android Studio download",
+        "platform": "Windows · macOS · Linux · ChromeOS",
+        "url": "https://developer.android.com/studio"
+      }
+    ]
+  },
+  {
+    "id": "github-desktop",
+    "name": "GitHub Desktop",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Developer Tool · Git Version Control",
+    "price": "Free",
+    "image": "https://cybearscodingcamp.github.io/assets/commit-push/slide16_img01.png",
+    "subcategories": [
+      "Version Control",
+      "Git Tools",
+      "Developer Utilities"
+    ],
+    "shortDescription": "A desktop Git client that makes committing, branching, reviewing changes and syncing GitHub repositories easier.",
+    "description": "GitHub Desktop is a graphical Git client for Windows and macOS. It helps developers clone repositories, inspect diffs, create branches, commit changes, resolve conflicts and synchronize with GitHub or supported Git servers. Git remains the underlying version-control system; GitHub Desktop provides a visual workflow for common repository operations.",
+    "previewNote": "Community screenshot of GitHub Desktop showing repository status and synchronization controls. The app's appearance varies by release and operating system.",
+    "previewHeading": "VERSION CONTROL PREVIEW",
+    "previewModeLabel": "GITHUB DESKTOP · REPOSITORY VIEW",
+    "appVersion": "Current stable release via official download page",
+    "version": "Current stable",
+    "updatedDate": "Current stable channel · release notes published by GitHub",
+    "format": "Desktop Git client · Windows installer · macOS ZIP",
+    "fileSize": "Package size varies by operating system",
+    "compatibility": "Windows 10 64-bit or newer and macOS 12 or newer. GitHub's official documentation currently does not list a native Linux build.",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      }
+    ],
+    "license": "Free to use. GitHub Desktop is open-source software; repository hosting and private-repository features may depend on the GitHub plan.",
+    "licenseUrl": "https://github.com/desktop/desktop/blob/development/LICENSE",
+    "developer": "GitHub",
+    "creatorName": "GitHub",
+    "creatorUrl": "https://github.com/",
+    "documentationUrl": "https://docs.github.com/en/desktop",
+    "sourceUrl": "https://github.com/desktop/desktop",
+    "systemRequirements": [
+      "Windows 10 64-bit or newer, or macOS 12.0 or newer.",
+      "A GitHub or GitHub Enterprise account is needed to authenticate to those hosting services.",
+      "A local Git repository or remote repository URL is required for version-control workflows.",
+      "Linux is not listed as a supported native platform in GitHub's official installation guide."
+    ],
+    "features": [
+      "Visual commit history, diff review and repository status.",
+      "Create, switch and merge branches with a graphical workflow.",
+      "Clone repositories and sync commits with GitHub remotes.",
+      "Conflict resolution and integration with external code editors."
+    ],
+    "installationSteps": [
+      "Open the official GitHub Desktop download page.",
+      "Download the Windows or macOS package and install the app.",
+      "Sign in to GitHub or GitHub Enterprise, or add a local repository.",
+      "Clone a repository, create a branch and commit changes through the interface."
+    ],
+    "tags": [
+      "GitHub Desktop",
+      "Git",
+      "Version Control",
+      "GitHub",
+      "Repository",
+      "Branches",
+      "Commit",
+      "Developer Workflow",
+      "Source Control"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD GITHUB DESKTOP",
+    "downloads": [
+      {
+        "label": "Official GitHub Desktop download",
+        "platform": "Windows · macOS",
+        "url": "https://desktop.github.com/"
+      }
+    ]
+  },
+  {
+    "id": "xcode-ide",
+    "name": "Xcode",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "IDE · Apple Platform Development",
+    "price": "Free",
+    "image": "https://docs-assets.developer.apple.com/published/9b171f99285cc30c5df4e42284a5c016/creating-an-xcode-project-for-an-app-3%402x.png",
+    "subcategories": [
+      "IDEs & Code Editors",
+      "Apple Platform Development",
+      "Mobile Development",
+      "SDKs & APIs"
+    ],
+    "shortDescription": "Apple's integrated development environment for building, testing, profiling and shipping apps across Apple platforms.",
+    "description": "Xcode is Apple's IDE for developing software across iPhone, iPad, Mac, Apple Watch, Apple TV and Apple Vision Pro. It includes the Swift and Objective-C source editor, build system, debugger, Instruments profiling tools, simulators, interface previews, asset management and signing/distribution workflows. Xcode runs on macOS and is required for many Apple-platform build and signing workflows.",
+    "previewNote": "Official Apple Developer screenshot showing Xcode's project navigator, source editor, iOS simulator and debug area.",
+    "previewHeading": "APPLE IDE PREVIEW",
+    "previewModeLabel": "XCODE · SWIFT / DEVICE SIMULATOR",
+    "appVersion": "Current stable release via Mac App Store and Apple Developer downloads",
+    "version": "Current stable",
+    "updatedDate": "Current release channel · see Apple's Xcode release notes and system requirements",
+    "format": "macOS application · Mac App Store · developer downloads",
+    "fileSize": "Multi-gigabyte application; simulator runtimes and platform components require additional storage",
+    "compatibility": "macOS only. Develops for iOS, iPadOS, macOS, watchOS, tvOS, visionOS and DriverKit according to the selected Xcode/SDK versions.",
+    "platforms": [
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      },
+      {
+        "name": "iOS",
+        "icon": "iOS"
+      },
+      {
+        "name": "iPadOS",
+        "icon": "iPad"
+      },
+      {
+        "name": "watchOS",
+        "icon": "⌚"
+      },
+      {
+        "name": "tvOS",
+        "icon": "TV"
+      },
+      {
+        "name": "visionOS",
+        "icon": "XR"
+      }
+    ],
+    "license": "Free from the Mac App Store and Apple Developer downloads. App distribution and certain services are subject to Apple's developer agreements and program requirements.",
+    "licenseUrl": "https://developer.apple.com/support/terms/",
+    "developer": "Apple",
+    "creatorName": "Apple Developer",
+    "creatorUrl": "https://developer.apple.com/",
+    "documentationUrl": "https://developer.apple.com/documentation/xcode",
+    "sourceUrl": "https://developer.apple.com/xcode/",
+    "systemRequirements": [
+      "A compatible Mac running the macOS version required by the selected Xcode release.",
+      "Apple Silicon or supported Intel hardware, depending on the Xcode version.",
+      "Several gigabytes of free space for Xcode itself, plus additional space for simulators and SDK components.",
+      "Developing for visionOS requires a Mac with Apple silicon; signing and distribution require the applicable Apple account and agreements."
+    ],
+    "features": [
+      "Swift and Objective-C editor with code completion and source control.",
+      "iOS, iPadOS, macOS, watchOS, tvOS and visionOS simulators.",
+      "Debugger, Instruments performance profiling and testing tools.",
+      "SwiftUI previews, asset management, signing and App Store distribution workflow."
+    ],
+    "installationSteps": [
+      "Open Apple's Xcode page or the Mac App Store listing.",
+      "Download and install the Xcode version compatible with your macOS release.",
+      "Launch Xcode and install any additional platform and simulator components from Settings.",
+      "Create a project, choose a simulator or connected device, then build and test."
+    ],
+    "tags": [
+      "Xcode",
+      "Apple",
+      "Swift",
+      "Objective-C",
+      "iOS Development",
+      "iPadOS",
+      "macOS",
+      "watchOS",
+      "tvOS",
+      "visionOS",
+      "Simulator",
+      "IDE"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "GET XCODE",
+    "downloads": [
+      {
+        "label": "Official Xcode download",
+        "platform": "Mac App Store · Apple Developer downloads and betas",
+        "url": "https://developer.apple.com/xcode/"
+      }
+    ]
+  }
+]
 ];
  
 // Real UI Audio files uploaded individually to assets/sound-1.
@@ -15844,11 +16967,12 @@ function filteredAssets() {
     if (!asset) return false;
     const tagText = Array.isArray(asset.tags) ? asset.tags.join(' ') : '';
     const platformText = Array.isArray(asset.platforms) ? asset.platforms.map(platform => platform && platform.name || '').join(' ') : '';
-    const searchable = String(asset.name || '') + ' ' + String(asset.category || '') + ' ' + String(asset.description || '') + ' ' + tagText + ' ' + platformText;
+    const subcategoryText = Array.isArray(asset.subcategories) ? asset.subcategories.join(' ') : '';
+    const searchable = String(asset.name || '') + ' ' + String(asset.category || '') + ' ' + String(asset.description || '') + ' ' + tagText + ' ' + platformText + ' ' + subcategoryText;
     const matchesSearch = !state.search || searchable.toLowerCase().includes(state.search.toLowerCase());
     const matchesCategory = state.category === 'all' || asset.category === state.category;
     // UI Audio subcategories are intentionally combined in one shared sound-pack detail page.
-    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Art' || state.category === 'VFX';
+    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Art' || state.category === 'VFX' || state.category === 'Tools';
     const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
     const matchesType = state.type === 'all' || asset.type === state.type;
     const matchesQuick = state.quickFilter === 'all' ||
@@ -15935,7 +17059,7 @@ function renderMaterialSubcategoryFilters() {
       title: 'Browse tools by type',
       allLabel: 'All Tools',
       groupLabel: 'Filter tools by subcategory',
-      subcategories: ['Blender Add-ons', 'Web Tools', 'Plugins', 'SDKs & APIs', 'Scripts & Utilities', 'Developer Tools', 'Pipeline Tools', 'Game Engine Tools', 'Design & Workflow Tools']
+
     },
     'Art': {
       eyebrow: 'GENEART ART LIBRARY',
