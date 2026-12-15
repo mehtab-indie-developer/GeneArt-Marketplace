@@ -17,6 +17,7 @@ const CATEGORIES = [
   { name: 'Art', image: 'assets/categories/art.webp', mark: 'AR' },
   { name: 'VFX', image: 'assets/categories/vfx.webp', mark: 'FX' },
   { name: 'Animation', image: 'assets/categories/animation.webp', mark: 'AM' },
+  { name: 'UI', image: 'assets/categories/ui.webp', mark: 'UI' },
 ];
 
 const FEATURE_ITEMS = [
@@ -4250,7 +4251,6 @@ const ASSETS = [
     featured: false, date: '2026-12-14', downloads: []
   },
   {
-    {
     id: 'vfx-oga-particle-lights',
     name: 'OpenGameArt · Simple Colored Particle Lights',
     category: 'VFX', type: 'vfx', price: 'Free',
@@ -4398,7 +4398,8 @@ const ASSETS = [
     tags: ['VFX', 'CC0', 'Explosion', 'Impact', 'PNG', 'JPEG', 'Alpha'],
     featured: false, date: '2026-12-15', downloads: []
   },
-      id: 'cad-sketcher-blender',
+  {
+    id: 'cad-sketcher-blender',
     name: 'CAD Sketcher',
     category: 'Tools',
     type: 'tool',
