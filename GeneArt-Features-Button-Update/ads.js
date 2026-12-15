@@ -50,6 +50,9 @@
     if (width >= 488) return AD.iframe.tablet;
     return AD.iframe.mobile;
   }
+  function responsiveCategoryBanner(width) {
+    return width >= 488 ? AD.iframe.tablet : AD.iframe.mobile;
+  }
   function responsiveSidebar(width, height) {
     if (width >= 1350 && height >= 760) return AD.iframe.verticalTall;
     if (width >= 1000) return AD.iframe.verticalCompact;
@@ -154,6 +157,19 @@
     });
   }
 
+  function mountCategoryAd() {
+    const section = document.getElementById('categoryInlineAd');
+    const label = document.getElementById('resultsLabel');
+    if (!section || !label) return;
+    const labelText = String(label.textContent || '');
+    const isCategoryView = !!labelText.trim() && !/all categories/i.test(labelText);
+    section.hidden = !isCategoryView;
+    if (!isCategoryView) return;
+    const slot = section.querySelector('[data-ga-ad-slot="category-inline"]');
+    const width = slotWidth(slot) || window.innerWidth || document.documentElement.clientWidth;
+    createSlotAd(slot, responsiveCategoryBanner(width));
+  }
+
   function mountSocialBar() {
     if (document.documentElement.dataset.gaSocialBarLoaded === 'true') return;
     document.documentElement.dataset.gaSocialBarLoaded = 'true';
@@ -173,6 +189,11 @@
     const aboutOverlay = document.getElementById('aboutOverlay');
 
     if ('MutationObserver' in window) {
+      const assetGrid = document.getElementById('assetGrid');
+      if (assetGrid) {
+        const categoryAdObserver = new MutationObserver(mountCategoryAd);
+        categoryAdObserver.observe(assetGrid, { childList: true });
+      }
       if (modalHost) {
         const modalObserver = new MutationObserver(mountModalAds);
         modalObserver.observe(modalHost, { childList: true, subtree: true });
@@ -195,6 +216,7 @@
 
     if (modalHost && modalHost.children.length) mountModalAds();
     if (aboutOverlay && !aboutOverlay.hidden) mountAboutAds();
+    mountCategoryAd();
     syncNativePlacement();
     mountSocialBar();
   }
