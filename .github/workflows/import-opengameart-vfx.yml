@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "GeneArt-Features-Button-Update/app.js"
+      - ".github/workflows/import-opengameart-vfx.yml"
 
 permissions:
   contents: write
