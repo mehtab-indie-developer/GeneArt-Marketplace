@@ -1,0 +1,6 @@
+Weathered Pvc Tank
+Source: https://polyhaven.com/a/weathered_pvc_tank
+License: CC0 1.0 Universal (public domain dedication)
+Creator(s): Amal Kumar
+Powered by Poly Haven. Original PBR maps locally hosted by GeneArt Marketplace.
+Includes 1K and 2K PBR ZIP bundles with available diffuse, OpenGL normal, roughness / ORM, metallic, AO and height maps.

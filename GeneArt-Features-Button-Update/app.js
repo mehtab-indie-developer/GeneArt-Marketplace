@@ -11636,6 +11636,1491 @@ const ASSETS = [
       { label: 'Official download · HandBrake 1.11.2', format: 'Official installer / package', platform: 'Windows · macOS · Linux', url: 'https://handbrake.fr/downloads.php' }
     ]
   }
+,
+  {
+  "id": "polyhaven-extra-stadium-limestone-gravel-floor",
+  "name": "Stadium Limestone Gravel Floor",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/stadium-limestone-gravel-floor/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/stadium-limestone-gravel-floor/stadium_limestone_gravel_floor_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/stadium-limestone-gravel-floor/stadium_limestone_gravel_floor_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/stadium-limestone-gravel-floor/stadium_limestone_gravel_floor_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/stadium-limestone-gravel-floor/stadium_limestone_gravel_floor_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/stadium-limestone-gravel-floor/stadium_limestone_gravel_floor_height_1k.jpg"
+  },
+  "description": "Free 8K texture of a compacted beige limestone gravel floor with fine dust, scattered stones, and a rough, uneven surface. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 4.80 MB · 2K ZIP · 17.92 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/stadium_limestone_gravel_floor",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/stadium-limestone-gravel-floor/stadium_limestone_gravel_floor_1k.zip",
+      "downloadName": "stadium_limestone_gravel_floor_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/stadium-limestone-gravel-floor/stadium_limestone_gravel_floor_2k.zip",
+      "downloadName": "stadium_limestone_gravel_floor_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Ground & Terrain/Gravel & Pebbles/Crushed Aggregate"
+  ],
+  "tags": [
+    "gravel",
+    "stones",
+    "rough",
+    "gravelly",
+    "uneven",
+    "stony",
+    "limestone",
+    "crushed stone",
+    "rocks",
+    "dirt",
+    "rock",
+    "gravelly ground",
+    "scattered rocks",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-red-brick-floor",
+  "name": "Red Brick Floor",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/red-brick-floor/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/red-brick-floor/red_brick_floor_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/red-brick-floor/red_brick_floor_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/red-brick-floor/red_brick_floor_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/red-brick-floor/red_brick_floor_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/red-brick-floor/red_brick_floor_height_1k.jpg"
+  },
+  "description": "Free 8K texture of a red brick floor in a running bond pattern, with recessed gray mortar, subtle wear, and chipped edges. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 3.03 MB · 2K ZIP · 11.84 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/red_brick_floor",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/red-brick-floor/red_brick_floor_1k.zip",
+      "downloadName": "red_brick_floor_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/red-brick-floor/red_brick_floor_2k.zip",
+      "downloadName": "red_brick_floor_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Brick & Block/Clay Brick/Running-Bond"
+  ],
+  "tags": [
+    "bricks",
+    "brick",
+    "red brick",
+    "floor",
+    "exterior",
+    "mortar lines",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-diamond-concrete-pavers",
+  "name": "Diamond Concrete Pavers",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/diamond-concrete-pavers/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/diamond-concrete-pavers/diamond_concrete_pavers_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/diamond-concrete-pavers/diamond_concrete_pavers_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/diamond-concrete-pavers/diamond_concrete_pavers_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/diamond-concrete-pavers/diamond_concrete_pavers_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/diamond-concrete-pavers/diamond_concrete_pavers_height_1k.jpg"
+  },
+  "description": "Free 8K texture of dark concrete pavers in a raised diamond pattern, with deep seams, subtle grain, worn edges, and light surface scuffs. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 3.49 MB · 2K ZIP · 13.80 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/diamond_concrete_pavers",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/diamond-concrete-pavers/diamond_concrete_pavers_1k.zip",
+      "downloadName": "diamond_concrete_pavers_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/diamond-concrete-pavers/diamond_concrete_pavers_2k.zip",
+      "downloadName": "diamond_concrete_pavers_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Brick & Block/Concrete Block & Paver"
+  ],
+  "tags": [
+    "concrete",
+    "pavers",
+    "urban",
+    "exterior",
+    "patterned",
+    "diamond pattern",
+    "outdoor",
+    "paving",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-dashed-anti-skid-tiles",
+  "name": "Dashed Anti Skid Tiles",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/dashed-anti-skid-tiles/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/dashed-anti-skid-tiles/dashed_anti_skid_tiles_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/dashed-anti-skid-tiles/dashed_anti_skid_tiles_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/dashed-anti-skid-tiles/dashed_anti_skid_tiles_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/dashed-anti-skid-tiles/dashed_anti_skid_tiles_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/dashed-anti-skid-tiles/dashed_anti_skid_tiles_height_1k.jpg"
+  },
+  "description": "Free 8K texture of beige anti-skid tiles with raised diagonal dashes, subtle wear, and dark recessed grout lines. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 4.14 MB · 2K ZIP · 14.47 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/dashed_anti_skid_tiles",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/dashed-anti-skid-tiles/dashed_anti_skid_tiles_1k.zip",
+      "downloadName": "dashed_anti_skid_tiles_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/dashed-anti-skid-tiles/dashed_anti_skid_tiles_2k.zip",
+      "downloadName": "dashed_anti_skid_tiles_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Plastic & Rubber/Rubber/Rubber Flooring"
+  ],
+  "tags": [
+    "square",
+    "floor",
+    "antislip",
+    "rubber",
+    "slipresistant",
+    "antiskid",
+    "durable",
+    "gym floor",
+    "gym",
+    "dashed pattern",
+    "raised dashes",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-tatami-mat-borderless",
+  "name": "Tatami Mat Borderless",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/tatami-mat-borderless/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/tatami-mat-borderless/tatami_mat_borderless_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/tatami-mat-borderless/tatami_mat_borderless_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/tatami-mat-borderless/tatami_mat_borderless_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/tatami-mat-borderless/tatami_mat_borderless_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/tatami-mat-borderless/tatami_mat_borderless_height_1k.jpg"
+  },
+  "description": "Free 8K texture of a tatami mat with tightly woven beige straw fibers, a fine linear pattern, and subtle natural color variation. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 2.71 MB · 2K ZIP · 11.28 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/tatami_mat_borderless",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/tatami-mat-borderless/tatami_mat_borderless_1k.zip",
+      "downloadName": "tatami_mat_borderless_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/tatami-mat-borderless/tatami_mat_borderless_2k.zip",
+      "downloadName": "tatami_mat_borderless_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Textiles & Leather/Carpet & Matting/Woven Mats & Tatami"
+  ],
+  "tags": [
+    "cultural",
+    "floor",
+    "japanese",
+    "mat",
+    "padding",
+    "tatami",
+    "traditional",
+    "woven",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-weathered-pvc-tank",
+  "name": "Weathered Pvc Tank",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/weathered-pvc-tank/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/weathered-pvc-tank/weathered_pvc_tank_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/weathered-pvc-tank/weathered_pvc_tank_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/weathered-pvc-tank/weathered_pvc_tank_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/weathered-pvc-tank/weathered_pvc_tank_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/weathered-pvc-tank/weathered_pvc_tank_height_1k.jpg"
+  },
+  "description": "Free 8K texture of weathered off-white PVC with a rough molded surface, raised horizontal bands, discoloration, and vertical runoff stains. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 2.18 MB · 2K ZIP · 9.47 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/weathered_pvc_tank",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/weathered-pvc-tank/weathered_pvc_tank_1k.zip",
+      "downloadName": "weathered_pvc_tank_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/weathered-pvc-tank/weathered_pvc_tank_2k.zip",
+      "downloadName": "weathered_pvc_tank_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Plastic & Rubber/Plastic/Textured Plastic"
+  ],
+  "tags": [
+    "weathered",
+    "rough",
+    "old",
+    "discolored",
+    "plastic",
+    "pvc",
+    "water tank",
+    "industrial",
+    "molded",
+    "stained",
+    "runoff marks",
+    "drip stains",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-ribbed-block-wall",
+  "name": "Ribbed Block Wall",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/ribbed-block-wall/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/ribbed-block-wall/ribbed_block_wall_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/ribbed-block-wall/ribbed_block_wall_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/ribbed-block-wall/ribbed_block_wall_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/ribbed-block-wall/ribbed_block_wall_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/ribbed-block-wall/ribbed_block_wall_height_1k.jpg"
+  },
+  "description": "Free 8K texture of a weathered tan block wall with horizontal ribbing, uneven mortar joints, rough edges, and subtle stains. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 3.00 MB · 2K ZIP · 11.97 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/ribbed_block_wall",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/ribbed-block-wall/ribbed_block_wall_1k.zip",
+      "downloadName": "ribbed_block_wall_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/ribbed-block-wall/ribbed_block_wall_2k.zip",
+      "downloadName": "ribbed_block_wall_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Brick & Block/Concrete Block & Paver/Concrete Block (CMU)"
+  ],
+  "tags": [
+    "wall",
+    "weathered",
+    "rough",
+    "concrete",
+    "uneven",
+    "exterior",
+    "discolored",
+    "cement",
+    "ribbed",
+    "blocks",
+    "mortar",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-raw-wooden-floor-01",
+  "name": "Raw Wooden Floor 01",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/raw-wooden-floor-01/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/raw-wooden-floor-01/raw_wooden_floor_01_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/raw-wooden-floor-01/raw_wooden_floor_01_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/raw-wooden-floor-01/raw_wooden_floor_01_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/raw-wooden-floor-01/raw_wooden_floor_01_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/raw-wooden-floor-01/raw_wooden_floor_01_height_1k.jpg"
+  },
+  "description": "Free 16K raw wooden floor texture with weathered planks, visible grain, dark knots, nail holes, scratches, and scattered pale stains. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 2.96 MB · 2K ZIP · 12.61 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/raw_wooden_floor_01",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/raw-wooden-floor-01/raw_wooden_floor_01_1k.zip",
+      "downloadName": "raw_wooden_floor_01_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/raw-wooden-floor-01/raw_wooden_floor_01_2k.zip",
+      "downloadName": "raw_wooden_floor_01_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Wood/Boards & Planks/Raw Sawn Timber"
+  ],
+  "tags": [
+    "wood",
+    "planks",
+    "weathered",
+    "rough-sawn",
+    "unfinished",
+    "knotty",
+    "nail holes",
+    "worn",
+    "old",
+    "timber",
+    "hardwood",
+    "rustic flooring",
+    "farmhouse style",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-gravel-embedded-concrete-02",
+  "name": "Gravel Embedded Concrete 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/gravel-embedded-concrete-02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/gravel-embedded-concrete-02/gravel_embedded_concrete_02_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/gravel-embedded-concrete-02/gravel_embedded_concrete_02_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/gravel-embedded-concrete-02/gravel_embedded_concrete_02_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/gravel-embedded-concrete-02/gravel_embedded_concrete_02_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/gravel-embedded-concrete-02/gravel_embedded_concrete_02_height_1k.jpg"
+  },
+  "description": "Free 16K concrete texture with a rough gray surface, dense embedded gravel, fine pits, and scattered brown and charcoal aggregate. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 4.73 MB · 2K ZIP · 16.94 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/gravel_embedded_concrete_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/gravel-embedded-concrete-02/gravel_embedded_concrete_02_1k.zip",
+      "downloadName": "gravel_embedded_concrete_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/gravel-embedded-concrete-02/gravel_embedded_concrete_02_2k.zip",
+      "downloadName": "gravel_embedded_concrete_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Concrete/Cast Walls & Floors/Exposed Aggregate"
+  ],
+  "tags": [
+    "rough",
+    "concrete",
+    "pavement",
+    "coarse",
+    "cement",
+    "sidewalk",
+    "urban",
+    "stone embedded",
+    "gritty",
+    "granular",
+    "rough surface",
+    "pitted",
+    "embedded pebble",
+    "embedded rock",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-square-pavers",
+  "name": "Square Pavers",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/square-pavers/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/square-pavers/square_pavers_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/square-pavers/square_pavers_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/square-pavers/square_pavers_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/square-pavers/square_pavers_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/square-pavers/square_pavers_height_1k.jpg"
+  },
+  "description": "Free 8K texture of reddish-brown square pavers with rough, worn surfaces, uneven edges, and dark recessed joints. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 4.42 MB · 2K ZIP · 17.74 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dario Barresi · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/square_pavers",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/square-pavers/square_pavers_1k.zip",
+      "downloadName": "square_pavers_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/square-pavers/square_pavers_2k.zip",
+      "downloadName": "square_pavers_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Brick & Block/Clay Brick"
+  ],
+  "tags": [
+    "brick",
+    "bricks",
+    "pavement",
+    "weathered",
+    "floor",
+    "paving",
+    "paving stones",
+    "recessed seams",
+    "rounded corners",
+    "walkway",
+    "exterior",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-herringbone-concrete-tile-03",
+  "name": "Herringbone Concrete Tile 03",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/herringbone-concrete-tile-03/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/herringbone-concrete-tile-03/herringbone_concrete_tile_03_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/herringbone-concrete-tile-03/herringbone_concrete_tile_03_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/herringbone-concrete-tile-03/herringbone_concrete_tile_03_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/herringbone-concrete-tile-03/herringbone_concrete_tile_03_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/herringbone-concrete-tile-03/herringbone_concrete_tile_03_height_1k.jpg"
+  },
+  "description": "Free 8K texture of dark gray concrete tiles in a herringbone pattern, with worn mottling, rough edges, and deep recessed grout lines. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 2.57 MB · 2K ZIP · 10.27 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/herringbone_concrete_tile_03",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/herringbone-concrete-tile-03/herringbone_concrete_tile_03_1k.zip",
+      "downloadName": "herringbone_concrete_tile_03_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/herringbone-concrete-tile-03/herringbone_concrete_tile_03_2k.zip",
+      "downloadName": "herringbone_concrete_tile_03_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Brick & Block/Concrete Block & Paver/Herringbone Pavers"
+  ],
+  "tags": [
+    "herringbone",
+    "weathered",
+    "wet patches",
+    "herringbone pattern",
+    "exterior",
+    "urban",
+    "concrete pavers",
+    "concrete blocks",
+    "mottled",
+    "discolored",
+    "retaining wall",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-white-stucco-02",
+  "name": "White Stucco 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/white-stucco-02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/white-stucco-02/white_stucco_02_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/white-stucco-02/white_stucco_02_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/white-stucco-02/white_stucco_02_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/white-stucco-02/white_stucco_02_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/white-stucco-02/white_stucco_02_height_1k.jpg"
+  },
+  "description": "Free 8K texture: white stucco material with rough, pitted grain, soft matte sheen and subtle gray variation, crisp normal detail and natural plaster relief. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 4.52 MB · 2K ZIP · 17.04 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/white_stucco_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/white-stucco-02/white_stucco_02_1k.zip",
+      "downloadName": "white_stucco_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/white-stucco-02/white_stucco_02_2k.zip",
+      "downloadName": "white_stucco_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Concrete/Plaster & Stucco/Bare Plaster"
+  ],
+  "tags": [
+    "stucco",
+    "rough",
+    "coarse",
+    "exterior",
+    "architectural",
+    "rendered",
+    "skim-coat",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-multicolored-pebble-floor",
+  "name": "Multicolored Pebble Floor",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/multicolored-pebble-floor/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/multicolored-pebble-floor/multicolored_pebble_floor_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/multicolored-pebble-floor/multicolored_pebble_floor_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/multicolored-pebble-floor/multicolored_pebble_floor_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/multicolored-pebble-floor/multicolored_pebble_floor_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/multicolored-pebble-floor/multicolored_pebble_floor_height_1k.jpg"
+  },
+  "description": "Free 8K pebble floor texture of multicolored rounded stones in cement, subtle gloss on stones, rough grout, natural gray/brown tones, strong relief. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 3.87 MB · 2K ZIP · 14.08 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/multicolored_pebble_floor",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/multicolored-pebble-floor/multicolored_pebble_floor_1k.zip",
+      "downloadName": "multicolored_pebble_floor_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/multicolored-pebble-floor/multicolored_pebble_floor_2k.zip",
+      "downloadName": "multicolored_pebble_floor_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Stone/Cobblestone & Paving/Rounded Cobbles & Pebbles"
+  ],
+  "tags": [
+    "pebble mosaic",
+    "rounded stones",
+    "stone paving",
+    "street",
+    "embedded stones",
+    "natural stone",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-eucalyptus-bark",
+  "name": "Eucalyptus Bark",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/eucalyptus-bark/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/eucalyptus-bark/eucalyptus_bark_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/eucalyptus-bark/eucalyptus_bark_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/eucalyptus-bark/eucalyptus_bark_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/eucalyptus-bark/eucalyptus_bark_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/eucalyptus-bark/eucalyptus_bark_height_1k.jpg"
+  },
+  "description": "Free 8K eucalyptus bark texture with rough, peeling strips, deep vertical ridges and mossy green patches. Warm brown tones, matte, high-detail normals. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 4.24 MB · 2K ZIP · 15.79 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/eucalyptus_bark",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/eucalyptus-bark/eucalyptus_bark_1k.zip",
+      "downloadName": "eucalyptus_bark_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/eucalyptus-bark/eucalyptus_bark_2k.zip",
+      "downloadName": "eucalyptus_bark_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Wood/Bark/Smooth & Peeling Bark"
+  ],
+  "tags": [
+    "rough",
+    "weathered",
+    "uneven",
+    "moss",
+    "lichen",
+    "bark",
+    "tree",
+    "tree bark",
+    "eucalyptus",
+    "trunk",
+    "mossy",
+    "flaky",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-brick-pavement-04",
+  "name": "Brick Pavement 04",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/brick-pavement-04/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/brick-pavement-04/brick_pavement_04_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/brick-pavement-04/brick_pavement_04_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/brick-pavement-04/brick_pavement_04_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/brick-pavement-04/brick_pavement_04_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/brick-pavement-04/brick_pavement_04_height_1k.jpg"
+  },
+  "description": "Free, 16K dark brick pavement texture with narrow recessed joints, matte rough grain, subtle red-brown color variation and clean rectangular blocks. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 4.11 MB · 2K ZIP · 17.55 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/brick_pavement_04",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/brick-pavement-04/brick_pavement_04_1k.zip",
+      "downloadName": "brick_pavement_04_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/brick-pavement-04/brick_pavement_04_2k.zip",
+      "downloadName": "brick_pavement_04_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Brick & Block/Clay Brick/Running-Bond"
+  ],
+  "tags": [
+    "rough",
+    "brick",
+    "bricks",
+    "pavement",
+    "exterior",
+    "rough  ",
+    "outdoor walkway",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-stacked-brick-wall",
+  "name": "Stacked Brick Wall",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/stacked-brick-wall/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/stacked-brick-wall/stacked_brick_wall_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/stacked-brick-wall/stacked_brick_wall_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/stacked-brick-wall/stacked_brick_wall_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/stacked-brick-wall/stacked_brick_wall_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/stacked-brick-wall/stacked_brick_wall_height_1k.jpg"
+  },
+  "description": "Free 8K texture of a stacked brick wall with rough, weathered blocks, chipped edges, deep joints, rich red-brown color variation and dirt stains. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 3.47 MB · 2K ZIP · 12.49 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/stacked_brick_wall",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/stacked-brick-wall/stacked_brick_wall_1k.zip",
+      "downloadName": "stacked_brick_wall_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/stacked-brick-wall/stacked_brick_wall_2k.zip",
+      "downloadName": "stacked_brick_wall_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Brick & Block/Clay Brick"
+  ],
+  "tags": [
+    "rough",
+    "weathered",
+    "uneven",
+    "old",
+    "coarse",
+    "brick",
+    "bricks",
+    "stacked bricks",
+    "aged",
+    "irregular pattern",
+    "stacked",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-farm-soil",
+  "name": "Farm Soil",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/farm-soil/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/farm-soil/farm_soil_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/farm-soil/farm_soil_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/farm-soil/farm_soil_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/farm-soil/farm_soil_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/farm-soil/farm_soil_height_1k.jpg"
+  },
+  "description": "Free 8K farm soil texture with dark brown, slightly damp earth, crumbly clods, fine grit and stray roots; rough, matte surface with rich micro detail. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 4.86 MB · 2K ZIP · 18.09 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Amal Kumar · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/farm_soil",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/farm-soil/farm_soil_1k.zip",
+      "downloadName": "farm_soil_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/farm-soil/farm_soil_2k.zip",
+      "downloadName": "farm_soil_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Ground & Terrain/Soil & Mud/Bare Dirt & Soil"
+  ],
+  "tags": [
+    "uneven",
+    "sand",
+    "sandy",
+    "dusty",
+    "ploughed",
+    "soil",
+    "earth",
+    "ground",
+    "granulated",
+    "cloddy",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-dark-paneled-wood",
+  "name": "Dark Paneled Wood",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/dark-paneled-wood/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/dark-paneled-wood/dark_paneled_wood_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/dark-paneled-wood/dark_paneled_wood_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/dark-paneled-wood/dark_paneled_wood_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/dark-paneled-wood/dark_paneled_wood_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/dark-paneled-wood/dark_paneled_wood_height_1k.jpg"
+  },
+  "description": "Free 8K texture of dark paneled wood: deep brown with red undertones, recessed square panels with crisp bevels, fine grain and subtle sheen. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 3.65 MB · 2K ZIP · 14.67 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/dark_paneled_wood",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/dark-paneled-wood/dark_paneled_wood_1k.zip",
+      "downloadName": "dark_paneled_wood_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/dark-paneled-wood/dark_paneled_wood_2k.zip",
+      "downloadName": "dark_paneled_wood_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Wood/Boards & Planks/Finished & Varnished"
+  ],
+  "tags": [
+    "rough",
+    "wood",
+    "painted wood",
+    "lacquered",
+    "paneling",
+    "wood panel ",
+    "inlaid",
+    "door",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-hinoki-planks",
+  "name": "Hinoki Planks",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/hinoki-planks/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/hinoki-planks/hinoki_planks_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/hinoki-planks/hinoki_planks_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/hinoki-planks/hinoki_planks_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/hinoki-planks/hinoki_planks_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/hinoki-planks/hinoki_planks_height_1k.jpg"
+  },
+  "description": "Free 16K hinoki wood plank texture with warm honey tone, straight grain, scattered knots and fine seams, smooth satin sheen and subtle surface variation. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 2.20 MB · 2K ZIP · 9.39 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Charlotte Baglioni · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/hinoki_planks",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/hinoki-planks/hinoki_planks_1k.zip",
+      "downloadName": "hinoki_planks_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/hinoki-planks/hinoki_planks_2k.zip",
+      "downloadName": "hinoki_planks_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Wood/Boards & Planks/Finished & Varnished"
+  ],
+  "tags": [
+    "grain",
+    "wood",
+    "wooden planks",
+    "wooden plank",
+    "hinoki",
+    "knotty wood",
+    "knots",
+    "wooden",
+    "wooden knots",
+    "timber",
+    "plank",
+    "lumber",
+    "wood siding",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
+  {
+  "id": "polyhaven-extra-damp-beach-sand-02",
+  "name": "Damp Beach Sand 02",
+  "category": "Textures & Materials",
+  "type": "3d",
+  "price": "Free",
+  "image": "assets/materials/polyhaven-extra-20261215/damp-beach-sand-02/preview.webp",
+  "materialMaps": {
+    "base": "assets/materials/polyhaven-extra-20261215/damp-beach-sand-02/damp_beach_sand_02_base_1k.jpg",
+    "normal": "assets/materials/polyhaven-extra-20261215/damp-beach-sand-02/damp_beach_sand_02_normal_1k.jpg",
+    "roughness": "assets/materials/polyhaven-extra-20261215/damp-beach-sand-02/damp_beach_sand_02_roughness_1k.jpg",
+    "ao": "assets/materials/polyhaven-extra-20261215/damp-beach-sand-02/damp_beach_sand_02_ao_1k.jpg",
+    "height": "assets/materials/polyhaven-extra-20261215/damp-beach-sand-02/damp_beach_sand_02_height_1k.jpg"
+  },
+  "description": "Free 8K damp beach sand texture with compacted, slightly glossy wet grit, subtle striations, small pits and dark speckling in a muted brown tone. CC0 1.0 Universal from Poly Haven. Powered by Poly Haven; original maps hosted locally by GeneArt.",
+  "format": "WebP preview · local 1K / 2K PBR ZIP",
+  "fileSize": "1K ZIP · 3.64 MB · 2K ZIP · 16.16 MB",
+  "compatibility": "Blender · Unreal Engine · Unity · Three.js",
+  "platforms": [
+    {
+      "name": "Blender",
+      "icon": "B"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "U"
+    },
+    {
+      "name": "Unity",
+      "icon": "◈"
+    }
+  ],
+  "license": "CC0 1.0 Universal · Poly Haven",
+  "creatorName": "Dimitrios Savva · Poly Haven",
+  "creatorUrl": "https://polyhaven.com/a/damp_beach_sand_02",
+  "resolutions": [
+    {
+      "label": "1K PBR ZIP",
+      "size": "1024 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/damp-beach-sand-02/damp_beach_sand_02_1k.zip",
+      "downloadName": "damp_beach_sand_02_1k.zip"
+    },
+    {
+      "label": "2K PBR ZIP",
+      "size": "2048 px maps",
+      "kind": "file",
+      "url": "assets/materials/polyhaven-extra-20261215/damp-beach-sand-02/damp_beach_sand_02_2k.zip",
+      "downloadName": "damp_beach_sand_02_2k.zip"
+    }
+  ],
+  "subcategories": [
+    "Poly Haven",
+    "Ground & Terrain/Sand/Beach & Coastal Sand"
+  ],
+  "tags": [
+    "sand",
+    "sandy",
+    "beach",
+    "sandy beach",
+    "damp",
+    "tidal",
+    "striated",
+    "pitted",
+    "impressions",
+    "imprinted",
+    "compact",
+    "shore",
+    "PBR",
+    "CC0",
+    "Poly Haven"
+  ],
+  "featured": false,
+  "date": "2026-12-15",
+  "downloads": []
+},
 
 ];
  
