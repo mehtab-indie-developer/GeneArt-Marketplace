@@ -8,6 +8,7 @@ on:
       - 'GeneArt-Features-Button-Update/index.html'
       - 'GeneArt-Features-Button-Update/assets/wallpapers/**'
       - 'GeneArt-Features-Button-Update/assets/art-library/**'
+      - 'GeneArt-Features-Button-Update/assets/paintings/**'
       - 'tests/art-preview-smoke.cjs'
       - '.github/workflows/art-preview-smoke.yml'
   workflow_dispatch:

@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'GeneArt-Features-Button-Update/**'
+      - 'GeneArt-Features-Button-Update/assets/paintings/**'
       - '!GeneArt-Features-Button-Update/assets/marketplace-previews/**'
       - 'wrangler.jsonc'
       - '.github/workflows/deploy-geneart.yml'
