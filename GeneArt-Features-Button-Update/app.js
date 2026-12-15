@@ -19230,6 +19230,28 @@ function initEvents() {
     event.preventDefault();
     downloadGeneArtUIAudioZip(zipButton);
   }, true);
+  // Open catalogue cards in the capture phase at document level. The grid's
+  // innerHTML is rebuilt after filters, so this persistent handler guarantees
+  // Art and other marketplace cards continue opening their dedicated previews.
+  document.addEventListener('click', event => {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const opener = target?.closest('#assetGrid [data-open-asset]');
+    if (!opener) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const id = opener.dataset.openAsset;
+    const asset = id ? ASSETS.find(item => item && item.id === id) : null;
+    if (!asset) {
+      showToast('This asset could not be found. Please refresh the page.');
+      return;
+    }
+    try {
+      showAsset(id);
+    } catch (error) {
+      console.error('GeneArt could not open the catalogue preview:', error);
+      showToast('This preview could not open. Please refresh the page and try again.');
+    }
+  }, true);
 
   const pageRefreshButton = document.getElementById('pageRefreshButton');
   if (pageRefreshButton) {
