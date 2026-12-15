@@ -85,3 +85,52 @@
  .ga-music-track-card .asset-body{padding:11px}
  .asset-grid.ga-music-home-size-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
 }
+
+
+/* LET THEM RISE — dedicated animated sunrise / mountain scene */
+.ga-rise-hero{background:#080f1b;border-color:rgba(255,204,126,.3)}
+.ga-rise-sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#081323 0%,#1b2c43 31%,#536078 56%,#d08a5c 78%,#1a2a36 100%)}
+.ga-rise-sky:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 59%,rgba(255,221,157,.76),rgba(246,158,91,.25) 18%,transparent 44%),linear-gradient(90deg,rgba(4,12,23,.28),transparent 38%,transparent 62%,rgba(4,12,23,.25));z-index:1}
+.ga-rise-sun-halo{position:absolute;z-index:1;left:50%;top:43%;width:min(55vw,620px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,232,183,.34) 0 17%,rgba(255,185,113,.17) 36%,transparent 69%);filter:blur(12px);animation:gaRiseHalo 7s ease-in-out infinite alternate}
+.ga-rise-sun{position:absolute;z-index:1;left:50%;top:57%;width:clamp(76px,11vw,150px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 32%,#fff4d4,#ffda9e 42%,#ef9e63 77%,rgba(235,141,88,.08));box-shadow:0 0 45px 16px rgba(255,190,118,.32),0 0 140px 65px rgba(255,165,91,.2);animation:gaRiseSun 8s ease-in-out infinite alternate}
+.ga-rise-ray-layer{position:absolute;z-index:1;left:50%;top:58%;width:110%;height:75%;transform:translate(-50%,-50%);pointer-events:none}
+.ga-rise-ray-layer i{position:absolute;left:50%;top:0;width:13%;height:100%;transform:translateX(-50%) rotate(var(--ray-rotation));transform-origin:top center;background:linear-gradient(180deg,rgba(255,225,164,.13),rgba(255,209,149,.025) 65%,transparent);filter:blur(9px);animation:gaRiseRay 8s ease-in-out var(--ray-delay) infinite alternate}
+.ga-rise-cloud-layer{position:absolute;z-index:2;inset:0;overflow:hidden}
+.ga-rise-cloud{position:absolute;display:block;width:38%;height:12%;border-radius:50%;background:linear-gradient(180deg,rgba(255,221,184,.22),rgba(47,61,79,.28));filter:blur(16px);animation:gaRiseCloud 48s linear infinite}
+.ga-rise-cloud-a{top:32%;left:-8%;width:42%;animation-duration:54s}
+.ga-rise-cloud-b{top:47%;right:-10%;width:48%;height:14%;animation-duration:68s;animation-direction:reverse;opacity:.7}
+.ga-rise-cloud-c{top:23%;left:38%;width:30%;height:9%;animation-duration:74s;opacity:.55}
+.ga-rise-mountains{position:absolute;left:-7%;right:-7%;bottom:12%;height:51%;clip-path:polygon(0 80%,8% 56%,16% 73%,25% 20%,33% 65%,43% 32%,51% 72%,61% 17%,71% 65%,82% 27%,92% 70%,100% 48%,100% 100%,0 100%);transform:scaleX(1.02)}
+.ga-rise-mountains-back{z-index:2;bottom:22%;height:55%;opacity:.83;background:linear-gradient(180deg,#718093,#27394c 76%)}
+.ga-rise-mountains-mid{z-index:3;bottom:13%;height:44%;transform:scaleX(-1);background:linear-gradient(180deg,#364a5c,#142637 82%);clip-path:polygon(0 67%,11% 28%,22% 66%,34% 15%,48% 68%,62% 30%,75% 70%,88% 19%,100% 63%,100% 100%,0 100%)}
+.ga-rise-mountains-front{z-index:4;bottom:-2%;height:40%;background:linear-gradient(180deg,#182a39,#08131f 86%);clip-path:polygon(0 58%,12% 26%,24% 67%,38% 15%,53% 69%,66% 33%,80% 63%,91% 22%,100% 51%,100% 100%,0 100%)}
+.ga-rise-summit-glow{position:absolute;z-index:5;left:0;right:0;bottom:12%;height:20%;background:radial-gradient(ellipse at 50% 0%,rgba(255,211,149,.3),transparent 65%);filter:blur(12px);animation:gaRiseSummit 5s ease-in-out infinite alternate}
+.ga-rise-bird-layer{position:absolute;z-index:5;inset:0;pointer-events:none}
+.ga-rise-bird-layer i{position:absolute;width:22px;height:12px;animation:gaRiseBird 17s ease-in-out var(--bird-delay) infinite alternate}
+.ga-rise-bird-layer i:before,.ga-rise-bird-layer i:after{content:"";position:absolute;top:3px;width:12px;height:7px;border-top:2px solid rgba(15,25,37,.8);border-radius:100% 100% 0 0}
+.ga-rise-bird-layer i:before{left:0;transform:rotate(20deg)}
+.ga-rise-bird-layer i:after{right:0;transform:rotate(-20deg)}
+.ga-rise-particle-layer{position:absolute;z-index:7;inset:0;overflow:hidden;pointer-events:none}
+.ga-rise-particle-layer i{position:absolute;bottom:-8%;width:var(--rise-size);height:var(--rise-size);border-radius:50%;background:#ffe2ad;box-shadow:0 0 11px 3px rgba(255,195,119,.55);opacity:0;animation:gaRiseParticle var(--rise-duration) linear var(--rise-delay) infinite}
+.ga-rise-hero .ga-music-scene-vignette{z-index:8}
+.ga-rise-hero .ga-music-scene-topline{z-index:9}
+.ga-rise-hero .ga-music-hero-copy{z-index:9}
+.ga-rise-hero .ga-music-hero-copy h1{color:#fff2d8;text-shadow:0 4px 35px rgba(255,181,98,.5)}
+.ga-rise-hero .ga-music-scene-state{z-index:9}
+.ga-rise-hero .ga-music-player-overlay{z-index:10}
+.ga-rise-hero.is-playing .ga-rise-sun{box-shadow:0 0 65px 25px rgba(255,205,135,.45),0 0 170px 80px rgba(255,165,91,.28)}
+.ga-rise-card-art{background:linear-gradient(180deg,#102039 0%,#60738c 48%,#df9a64 73%,#14293a 100%)!important;isolation:isolate}
+.ga-rise-card-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 32%,rgba(4,12,22,.22) 65%,rgba(4,12,22,.8));z-index:1}
+.ga-rise-card-sun{position:absolute;z-index:0;left:50%;top:45%;width:58px;height:58px;border-radius:50%;transform:translate(-50%,-50%);background:#ffe2ad;box-shadow:0 0 38px 15px rgba(255,194,119,.45)}
+.ga-rise-card-ray{position:absolute;z-index:0;left:50%;top:44%;width:70%;height:65%;transform:translateX(-50%);background:repeating-conic-gradient(from -28deg at 50% 0%,rgba(255,225,167,.13) 0deg 3deg,transparent 3deg 13deg);filter:blur(4px)}
+.ga-rise-card-ridge{position:absolute;z-index:0;left:-8%;right:-8%;bottom:0;height:54%;background:linear-gradient(180deg,#344b62,#0a1928);clip-path:polygon(0 77%,15% 39%,28% 65%,42% 12%,56% 72%,70% 30%,84% 73%,100% 35%,100% 100%,0 100%)}
+.ga-rise-card-art .ga-music-card-title,.ga-rise-card-art .ga-music-card-studio{z-index:2}
+@keyframes gaRiseHalo{from{opacity:.65;transform:translate(-50%,-50%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes gaRiseSun{from{filter:brightness(.94);transform:translate(-50%,-50%) scale(.97)}to{filter:brightness(1.13);transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes gaRiseRay{from{opacity:.45}to{opacity:1}}
+@keyframes gaRiseCloud{from{transform:translateX(-12%)}to{transform:translateX(30%)}}
+@keyframes gaRiseSummit{from{opacity:.38}to{opacity:.85}}
+@keyframes gaRiseBird{from{transform:translate3d(-12px,0,0) scale(.8)}to{transform:translate3d(24px,-18px,0) scale(1.06)}}
+@keyframes gaRiseParticle{0%{transform:translate3d(0,0,0) scale(.35);opacity:0}12%{opacity:.95}78%{opacity:.7}100%{transform:translate3d(45px,-115vh,0) scale(1.35);opacity:0}}
+@media(max-width:700px){.ga-rise-mountains-back{bottom:24%;height:44%}.ga-rise-mountains-mid{bottom:14%;height:35%}.ga-rise-mountains-front{height:30%}.ga-rise-hero .ga-music-hero-copy{top:21%}.ga-rise-hero .ga-music-hero-copy h1{font-size:clamp(34px,9vw,62px)}.ga-rise-cloud{filter:blur(10px)}}
+@media(prefers-reduced-motion:reduce){.ga-rise-hero *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}

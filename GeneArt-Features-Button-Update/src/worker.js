@@ -242,14 +242,28 @@ const GENEART_MUSIC_MASTER_PATH = "GeneArt-Features-Button-Update/assets/Lost in
 const GENEART_MUSIC_MASTER_RAW_URL = "https://raw.githubusercontent.com/mehtab-indie-developer/GeneArt-Marketplace/main/GeneArt-Features-Button-Update/assets/Lost%20in%20the%20Shadows.mp3";
 const GENEART_MUSIC_MASTER_SHA256 = "89f1c680c0aeca7a04f58e659921e092a81fe0fe8890f8467398fa16f8cfdc04";
 const GENEART_MUSIC_MASTER_SIZE = 5334045;
+const GENEART_LET_THEM_RISE_SIZE = 5544837;
+const GENEART_MUSIC_TRACKS = {
+  "lost-in-the-shadows": {
+    rawUrl: GENEART_MUSIC_MASTER_RAW_URL,
+    filename: "Lost in the Shadows.mp3",
+    size: GENEART_MUSIC_MASTER_SIZE
+  },
+  "let-them-rise": {
+    rawUrl: "https://raw.githubusercontent.com/mehtab-indie-developer/GeneArt-Marketplace/main/GeneArt-Features-Button-Update/assets/__Let%20Them%20Rise___.mp3",
+    filename: "Let Them Rise.mp3",
+    size: GENEART_LET_THEM_RISE_SIZE
+  }
+};
 
-function musicMasterJson(available, size, storageConfigured) {
+function musicMasterJson(available, size, storageConfigured, trackKey) {
+  const suffix = trackKey && trackKey !== "lost-in-the-shadows" ? "&track=" + encodeURIComponent(trackKey) : "";
   return {
     ok: true,
     available,
     storageConfigured,
-    url: available ? "/api/audio-master?stream=1" : null,
-    downloadUrl: available ? "/api/audio-master?download=1" : null,
+    url: available ? "/api/audio-master?stream=1" + suffix : null,
+    downloadUrl: available ? "/api/audio-master?download=1" + suffix : null,
     size: available ? size : null
   };
 }
@@ -264,6 +278,12 @@ async function handleGeneArtMusicMaster(request, env, url) {
     return jsonResponse({ ok: false, code: "method-not-allowed", error: "Use GET, HEAD or POST for the original music master." }, 405, origin);
   }
 
+  const trackKey = url.searchParams.get("track") || "lost-in-the-shadows";
+  const selectedTrack = GENEART_MUSIC_TRACKS[trackKey];
+  if (!selectedTrack) {
+    return jsonResponse({ ok: false, code: "unknown-music-track", error: "This music track is not registered for web playback." }, 404, origin);
+  }
+
   try {
     const download = url.searchParams.get("download") === "1";
     const stream = url.searchParams.get("stream") === "1";
@@ -271,7 +291,7 @@ async function handleGeneArtMusicMaster(request, env, url) {
       const upstreamHeaders = new Headers();
       const range = request.headers.get("Range");
       if (range) upstreamHeaders.set("Range", range);
-      const upstream = await fetch(GENEART_MUSIC_MASTER_RAW_URL, {
+      const upstream = await fetch(selectedTrack.rawUrl, {
         method: request.method,
         headers: upstreamHeaders
       });
@@ -282,7 +302,7 @@ async function handleGeneArtMusicMaster(request, env, url) {
       headers.set("Content-Type", "audio/mpeg");
       headers.set("Cache-Control", "public, max-age=86400");
       headers.set("Accept-Ranges", "bytes");
-      headers.set("Content-Disposition", (download ? "attachment" : "inline") + '; filename="Lost in the Shadows.mp3"');
+      headers.set("Content-Disposition", (download ? "attachment" : "inline") + '; filename="' + selectedTrack.filename + '"');
       const length = upstream.headers.get("Content-Length");
       if (length) headers.set("Content-Length", length);
       const contentRange = upstream.headers.get("Content-Range");
@@ -294,13 +314,17 @@ async function handleGeneArtMusicMaster(request, env, url) {
     }
 
     if (request.method === "GET" || request.method === "HEAD") {
-      const check = await fetch(GENEART_MUSIC_MASTER_RAW_URL, {
+      const check = await fetch(selectedTrack.rawUrl, {
         method: "HEAD",
         headers: { "Cache-Control": "no-cache" }
       });
       const available = check.ok;
       const size = Number(check.headers.get("Content-Length") || 0) || GENEART_MUSIC_MASTER_SIZE;
-      return jsonResponse(musicMasterJson(available, size, !!env.GENEART_GITHUB_TOKEN), 200, origin);
+      return jsonResponse(musicMasterJson(available, size, !!env.GENEART_GITHUB_TOKEN, trackKey), 200, origin);
+    }
+
+    if (trackKey !== "lost-in-the-shadows") {
+      return jsonResponse({ ok: false, code: "music-upload-track-not-supported", error: "This endpoint only accepts the verified Lost in the Shadows master for uploads." }, 400, origin);
     }
 
     if (!env.GENEART_GITHUB_TOKEN) {
