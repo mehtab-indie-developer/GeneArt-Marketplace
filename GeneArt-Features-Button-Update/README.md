@@ -134,3 +134,18 @@ The repository keeps the deployable website inside `GeneArt-Features-Button-Upda
 - Video playback depends on each external platform's embed and privacy rules. Some links may require opening on the original platform.
 - This beta is offered for free to try on the web. Browser-local data can be lost when site storage is cleared; do not use it as a permanent archive.
 
+## Additional VFX Library — OpenGameArt CC0 Assets
+
+The VFX category now includes four additional original asset packs sourced from OpenGameArt. These are separate from the four existing Kenney packs. Each folder in `assets/vfx/` contains a downloadable ZIP, a preview image, and a `source-info.json` file. The ZIP also includes the original source notes and a README describing the included files and CC0 licence.
+
+| Asset | Original creator | Included source images | Source |
+|---|---|---:|---|
+| Simple Colored Particle Lights | pauliuw | 9 PNG light textures | https://opengameart.org/content/simple-colored-particle-lights |
+| Thick Fog | LFA | 1 PNG fog texture (1024 × 512) | https://opengameart.org/content/thick-fog |
+| Flare Effect | leeor_net | 2 PNG flare textures | https://opengameart.org/content/flare-effect |
+| Explosion | Cuzco | 2 selected source images (PNG/JPEG) | https://opengameart.org/content/explosion |
+
+**Usage notes:** These downloads contain image textures, not complete native engine projects. For Unreal Engine, import the images as textures and create Niagara sprite materials, flipbook/material effects, or scrolling translucent fog materials as appropriate. Unity users can use them as sprites, Particle System textures, or Shader Graph inputs. Godot users can use them in Sprite2D / GPUParticles2D workflows. Blender users can apply them to planes or particle instances. No prebuilt Niagara systems, Unity VFX Graph projects, Godot scenes, or Blender project files are included.
+
+The original listings identify the selected assets as CC0. The source links and original source notes are preserved in each ZIP. Credit is not required for CC0 assets, but the creator names are displayed in GeneArt for clear provenance.
+
