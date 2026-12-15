@@ -1,0 +1,182 @@
+name: Import additional OpenGameArt CC0 VFX packs
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "GeneArt-Features-Button-Update/app.js"
+
+permissions:
+  contents: write
+
+jobs:
+  import-vfx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout GeneArt
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Checkout selected OpenGameArt CC0 source packs
+        uses: actions/checkout@v4
+        with:
+          repository: Tiddybub/2d-assets
+          ref: main
+          path: vfx-source
+          sparse-checkout: |
+            effects/oga-simple-colored-particle-lights
+            effects/oga-thick-fog
+            effects/oga-flare-effect
+            effects/oga-explosion
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+
+      - name: Package source images, previews and source notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import shutil
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+
+          source_root = Path("vfx-source")
+          dest = Path("GeneArt-Features-Button-Update/assets/vfx")
+          packs = [
+              {
+                  "folder": "opengameart-particle-lights",
+                  "title": "Simple Colored Particle Lights",
+                  "creator": "pauliuw",
+                  "source": "https://opengameart.org/content/simple-colored-particle-lights",
+                  "source_path": Path("effects/oga-simple-colored-particle-lights"),
+                  "asset_paths": None,
+                  "asset_glob": "particle_lights_unpacked/Particle lights/*.png",
+                  "exclude_names": ["preview.png"],
+                  "preview_path": Path("particle_lights_unpacked/Particle lights/Preview.png"),
+                  "zip": "opengameart_particle-lights_cc0.zip",
+              },
+              {
+                  "folder": "opengameart-thick-fog",
+                  "title": "Thick Fog",
+                  "creator": "LFA",
+                  "source": "https://opengameart.org/content/thick-fog",
+                  "source_path": Path("effects/oga-thick-fog"),
+                  "asset_paths": [Path("fog01.png")],
+                  "preview_path": Path("fog_preview.jpg"),
+                  "zip": "opengameart_thick-fog_cc0.zip",
+              },
+              {
+                  "folder": "opengameart-flare-effect",
+                  "title": "Flare Effect",
+                  "creator": "leeor_net",
+                  "source": "https://opengameart.org/content/flare-effect",
+                  "source_path": Path("effects/oga-flare-effect"),
+                  "asset_paths": [Path("flare_01.png"), Path("flare_01_0.png")],
+                  "preview_path": Path("flare_01_0.png"),
+                  "zip": "opengameart_flare-effect_cc0.zip",
+              },
+              {
+                  "folder": "opengameart-explosion",
+                  "title": "Explosion",
+                  "creator": "Cuzco",
+                  "source": "https://opengameart.org/content/explosion",
+                  "source_path": Path("effects/oga-explosion"),
+                  "asset_paths": [Path("exp2.png"), Path("exp3_0.jpg")],
+                  "preview_path": Path("exp2.png"),
+                  "zip": "opengameart_explosion_cc0.zip",
+              },
+          ]
+
+          for pack in packs:
+              source_dir = source_root / pack["source_path"]
+              out = dest / pack["folder"]
+              archive = out / pack["zip"]
+              if out.exists():
+                  info = out / "source-info.json"
+                  if info.exists() and json.loads(info.read_text(encoding="utf-8")).get("official_source") == pack["source"]:
+                      print(f"ALREADY PRESENT: {pack['title']}")
+                      continue
+                  raise SystemExit(f"Refusing to overwrite an unverified existing folder: {out}")
+
+              if pack.get("asset_paths") is not None:
+                  assets = [source_dir / item for item in pack["asset_paths"]]
+              else:
+                  assets = sorted(source_dir.glob(pack["asset_glob"]))
+                  excluded = {name.lower() for name in pack.get("exclude_names", [])}
+                  assets = [item for item in assets if item.name.lower() not in excluded]
+
+              assets = [item for item in assets if item.is_file()]
+              if not assets:
+                  raise SystemExit(f"No original image files found for {pack['title']}")
+              for item in assets:
+                  if not item.exists():
+                      raise SystemExit(f"Missing source file: {item}")
+
+              source_note = source_dir / "SOURCE.md"
+              if not source_note.exists():
+                  raise SystemExit(f"Missing source/license notes: {source_note}")
+
+              preview_src = source_dir / pack["preview_path"]
+              if not preview_src.exists():
+                  raise SystemExit(f"Missing preview source: {preview_src}")
+
+              out.mkdir(parents=True, exist_ok=True)
+              with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=8) as z:
+                  for item in assets:
+                      z.write(item, f"Original VFX/{item.name}")
+                  z.write(source_note, "SOURCE.md")
+                  readme = (
+                      f"{pack['title']}\n"
+                      f"Original creator: {pack['creator']}\n"
+                      "License: CC0 1.0 (public-domain dedication)\n"
+                      f"Official OpenGameArt source: {pack['source']}\n"
+                      "The original source notes are included as SOURCE.md.\n"
+                      "This archive contains original image assets only; it does not include a native game-engine project.\n"
+                  )
+                  z.writestr("README.txt", readme)
+
+              with ZipFile(archive) as z:
+                  bad = z.testzip()
+                  if bad:
+                      raise SystemExit(f"Archive verification failed for {archive.name}: {bad}")
+
+              preview_name = "preview" + preview_src.suffix.lower()
+              shutil.copy2(preview_src, out / preview_name)
+              png_count = sum(1 for item in assets if item.suffix.lower() == ".png")
+              metadata = {
+                  "name": pack["title"],
+                  "creator": pack["creator"],
+                  "license": "CC0-1.0",
+                  "official_source": pack["source"],
+                  "archive": pack["zip"],
+                  "archive_bytes": archive.stat().st_size,
+                  "file_count": len(assets),
+                  "png_count": png_count,
+                  "preview": preview_name,
+                  "origin": "Original OpenGameArt source images repackaged with source and license notes."
+              }
+              (out / "source-info.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+              print(f"PACK READY: {pack['title']} | IMAGES={len(assets)} | ZIP_BYTES={archive.stat().st_size}")
+
+          PY
+
+      - name: Commit only the four new VFX packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            GeneArt-Features-Button-Update/assets/vfx/opengameart-particle-lights \
+            GeneArt-Features-Button-Update/assets/vfx/opengameart-thick-fog \
+            GeneArt-Features-Button-Update/assets/vfx/opengameart-flare-effect \
+            GeneArt-Features-Button-Update/assets/vfx/opengameart-explosion
+          if git diff --cached --quiet; then
+            echo "The selected OpenGameArt packs are already current."
+            exit 0
+          fi
+          git commit -m "Add four new OpenGameArt CC0 VFX packs"
+          git push origin HEAD:main
