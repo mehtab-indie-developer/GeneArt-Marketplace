@@ -15112,7 +15112,6 @@ const ASSETS = [
       }
     ]
   }
-]
 ];
  
 // Real UI Audio files uploaded individually to assets/sound-1.
