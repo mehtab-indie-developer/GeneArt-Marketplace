@@ -12709,6 +12709,726 @@ const ASSETS = [
         "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO/releases"
       }
     ]
+  },
+  {
+    "id": "art-polyhaven-hdri-kloofendal_overcast",
+    "name": "Kloofendal Overcast",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Environment Images"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_overcast.png?width=1280&height=720&format=webp",
+    "polyhavenType": "hdri",
+    "polyhavenId": "kloofendal_overcast",
+    "polyhavenPage": "https://polyhaven.com/a/kloofendal_overcast",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_overcast_1k.hdr",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_overcast_2k.hdr"
+    },
+    "description": "Soft overcast daylight over a rocky grassland hilltop, with broad diffused natural illumination.",
+    "format": "Equirectangular 32-bit Radiance HDR · 1K / 2K",
+    "fileSize": "Original 1K and 2K HDR files",
+    "wallpaperUse": "Environment lighting · reflections · sky backgrounds",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/kloofendal_overcast",
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "environment",
+      "lighting",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-hdri-kloofendal_misty_morning",
+    "name": "Kloofendal Misty Morning",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Environment Images"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_misty_morning.png?width=1280&height=720&format=webp",
+    "polyhavenType": "hdri",
+    "polyhavenId": "kloofendal_misty_morning",
+    "polyhavenPage": "https://polyhaven.com/a/kloofendal_misty_morning",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_misty_morning_1k.hdr",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_misty_morning_2k.hdr"
+    },
+    "description": "A misty early-morning outdoor environment with subdued sky light and atmospheric depth.",
+    "format": "Equirectangular 32-bit Radiance HDR · 1K / 2K",
+    "fileSize": "Original 1K and 2K HDR files",
+    "wallpaperUse": "Environment lighting · reflections · sky backgrounds",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/kloofendal_misty_morning",
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "environment",
+      "lighting",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-hdri-kloofendal_43d_clear",
+    "name": "Kloofendal 43D Clear",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Environment Images"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_43d_clear.png?width=1280&height=720&format=webp",
+    "polyhavenType": "hdri",
+    "polyhavenId": "kloofendal_43d_clear",
+    "polyhavenPage": "https://polyhaven.com/a/kloofendal_43d_clear",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_43d_clear_1k.hdr",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_43d_clear_2k.hdr"
+    },
+    "description": "Clear natural daylight with a bright open sky for outdoor lighting and reflections.",
+    "format": "Equirectangular 32-bit Radiance HDR · 1K / 2K",
+    "fileSize": "Original 1K and 2K HDR files",
+    "wallpaperUse": "Environment lighting · reflections · sky backgrounds",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/kloofendal_43d_clear",
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "environment",
+      "lighting",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-hdri-kloofendal_38d_partly_cloudy",
+    "name": "Kloofendal 38D Partly Cloudy",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Environment Images"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_38d_partly_cloudy.png?width=1280&height=720&format=webp",
+    "polyhavenType": "hdri",
+    "polyhavenId": "kloofendal_38d_partly_cloudy",
+    "polyhavenPage": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_38d_partly_cloudy_1k.hdr",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_38d_partly_cloudy_2k.hdr"
+    },
+    "description": "Open outdoor landscape under broken cloud cover with natural directional daylight.",
+    "format": "Equirectangular 32-bit Radiance HDR · 1K / 2K",
+    "fileSize": "Original 1K and 2K HDR files",
+    "wallpaperUse": "Environment lighting · reflections · sky backgrounds",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy",
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "environment",
+      "lighting",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-hdri-brown_photostudio_02",
+    "name": "Brown Photostudio 02",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Environment Images"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/brown_photostudio_02.png?width=1280&height=720&format=webp",
+    "polyhavenType": "hdri",
+    "polyhavenId": "brown_photostudio_02",
+    "polyhavenPage": "https://polyhaven.com/a/brown_photostudio_02",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/brown_photostudio_02_1k.hdr",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/brown_photostudio_02_2k.hdr"
+    },
+    "description": "A warm brown studio environment for product rendering, portraits and controlled reflections.",
+    "format": "Equirectangular 32-bit Radiance HDR · 1K / 2K",
+    "fileSize": "Original 1K and 2K HDR files",
+    "wallpaperUse": "Environment lighting · reflections · sky backgrounds",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/brown_photostudio_02",
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "environment",
+      "lighting",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-hdri-studio_small_03",
+    "name": "Studio Small 03",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Environment Images"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/studio_small_03.png?width=1280&height=720&format=webp",
+    "polyhavenType": "hdri",
+    "polyhavenId": "studio_small_03",
+    "polyhavenPage": "https://polyhaven.com/a/studio_small_03",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_03_1k.hdr",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_03_2k.hdr"
+    },
+    "description": "A compact photographic studio environment with soft, balanced studio lighting.",
+    "format": "Equirectangular 32-bit Radiance HDR · 1K / 2K",
+    "fileSize": "Original 1K and 2K HDR files",
+    "wallpaperUse": "Environment lighting · reflections · sky backgrounds",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/studio_small_03",
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "environment",
+      "lighting",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-hdri-qwantani_dusk_2",
+    "name": "Qwantani Dusk 2",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Environment Images"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_dusk_2.png?width=1280&height=720&format=webp",
+    "polyhavenType": "hdri",
+    "polyhavenId": "qwantani_dusk_2",
+    "polyhavenPage": "https://polyhaven.com/a/qwantani_dusk_2",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/qwantani_dusk_2_1k.hdr",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_dusk_2_2k.hdr"
+    },
+    "description": "A dusk environment with warm low-angle sunlight and a dramatic outdoor sky.",
+    "format": "Equirectangular 32-bit Radiance HDR · 1K / 2K",
+    "fileSize": "Original 1K and 2K HDR files",
+    "wallpaperUse": "Environment lighting · reflections · sky backgrounds",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/qwantani_dusk_2",
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "environment",
+      "lighting",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-hdri-autumn_meadow",
+    "name": "Autumn Meadow",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Environment Images"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/autumn_meadow.png?width=1280&height=720&format=webp",
+    "polyhavenType": "hdri",
+    "polyhavenId": "autumn_meadow",
+    "polyhavenPage": "https://polyhaven.com/a/autumn_meadow",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/autumn_meadow_1k.hdr",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/autumn_meadow_2k.hdr"
+    },
+    "description": "A calm autumn meadow environment with warm seasonal light and natural landscape detail.",
+    "format": "Equirectangular 32-bit Radiance HDR · 1K / 2K",
+    "fileSize": "Original 1K and 2K HDR files",
+    "wallpaperUse": "Environment lighting · reflections · sky backgrounds",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/autumn_meadow",
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "environment",
+      "lighting",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-hdri-autumn_hill_view",
+    "name": "Autumn Hill View",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Environment Images"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/autumn_hill_view.png?width=1280&height=720&format=webp",
+    "polyhavenType": "hdri",
+    "polyhavenId": "autumn_hill_view",
+    "polyhavenPage": "https://polyhaven.com/a/autumn_hill_view",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/autumn_hill_view_1k.hdr",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/autumn_hill_view_2k.hdr"
+    },
+    "description": "A broad autumn hillside and valley environment under warm natural sunlight.",
+    "format": "Equirectangular 32-bit Radiance HDR · 1K / 2K",
+    "fileSize": "Original 1K and 2K HDR files",
+    "wallpaperUse": "Environment lighting · reflections · sky backgrounds",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/autumn_hill_view",
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "environment",
+      "lighting",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-hdri-sunset_jhbcentral",
+    "name": "Sunset Johannesburg Central",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Environment Images"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/sunset_jhbcentral.png?width=1280&height=720&format=webp",
+    "polyhavenType": "hdri",
+    "polyhavenId": "sunset_jhbcentral",
+    "polyhavenPage": "https://polyhaven.com/a/sunset_jhbcentral",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/sunset_jhbcentral_1k.hdr",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/sunset_jhbcentral_2k.hdr"
+    },
+    "description": "An urban sunset environment with warm late-day sky and city reflections.",
+    "format": "Equirectangular 32-bit Radiance HDR · 1K / 2K",
+    "fileSize": "Original 1K and 2K HDR files",
+    "wallpaperUse": "Environment lighting · reflections · sky backgrounds",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/sunset_jhbcentral",
+    "tags": [
+      "Poly Haven",
+      "HDRI",
+      "environment",
+      "lighting",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-texture-rusty_metal_02",
+    "name": "Rusty Metal 02",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Textures"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/rusty_metal_02.png?width=960&height=960&format=webp",
+    "polyhavenType": "texture",
+    "polyhavenId": "rusty_metal_02",
+    "polyhavenPage": "https://polyhaven.com/a/rusty_metal_02",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_diff_2k.jpg"
+    },
+    "description": "Weathered orange-brown painted metal with rust blooms and worn surface detail.",
+    "format": "PBR surface texture · 1K / 2K JPG diffuse map",
+    "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
+    "wallpaperUse": "3D materials · Blender · Unreal Engine · Unity",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/rusty_metal_02",
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "texture",
+      "material",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-texture-aerial_beach_01",
+    "name": "Aerial Beach 01",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Textures"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/aerial_beach_01.png?width=960&height=960&format=webp",
+    "polyhavenType": "texture",
+    "polyhavenId": "aerial_beach_01",
+    "polyhavenPage": "https://polyhaven.com/a/aerial_beach_01",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_beach_01/aerial_beach_01_diff_1k.jpg",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_beach_01/aerial_beach_01_diff_2k.jpg"
+    },
+    "description": "Aerial sand and shallow coastal water with natural ripples and shoreline variation.",
+    "format": "PBR surface texture · 1K / 2K JPG diffuse map",
+    "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
+    "wallpaperUse": "3D materials · Blender · Unreal Engine · Unity",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/aerial_beach_01",
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "texture",
+      "material",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-texture-marble_01",
+    "name": "Marble 01",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Textures"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/marble_01.png?width=960&height=960&format=webp",
+    "polyhavenType": "texture",
+    "polyhavenId": "marble_01",
+    "polyhavenPage": "https://polyhaven.com/a/marble_01",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_diff_1k.jpg",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg"
+    },
+    "description": "Polished natural marble with fine veining and subtle mineral variation.",
+    "format": "PBR surface texture · 1K / 2K JPG diffuse map",
+    "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
+    "wallpaperUse": "3D materials · Blender · Unreal Engine · Unity",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/marble_01",
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "texture",
+      "material",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-texture-snow_02",
+    "name": "Snow 02",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Textures"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/snow_02.png?width=960&height=960&format=webp",
+    "polyhavenType": "texture",
+    "polyhavenId": "snow_02",
+    "polyhavenPage": "https://polyhaven.com/a/snow_02",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_diff_2k.jpg"
+    },
+    "description": "Photogrammetry-based snow surface with soft granular detail and natural undulation.",
+    "format": "PBR surface texture · 1K / 2K JPG diffuse map",
+    "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
+    "wallpaperUse": "3D materials · Blender · Unreal Engine · Unity",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/snow_02",
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "texture",
+      "material",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-texture-concrete_floor_01",
+    "name": "Concrete Floor 01",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Textures"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_01.png?width=960&height=960&format=webp",
+    "polyhavenType": "texture",
+    "polyhavenId": "concrete_floor_01",
+    "polyhavenPage": "https://polyhaven.com/a/concrete_floor_01",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_01/concrete_floor_01_diff_1k.jpg",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_01/concrete_floor_01_diff_2k.jpg"
+    },
+    "description": "Scanned concrete floor with subtle aggregate, wear and surface roughness.",
+    "format": "PBR surface texture · 1K / 2K JPG diffuse map",
+    "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
+    "wallpaperUse": "3D materials · Blender · Unreal Engine · Unity",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/concrete_floor_01",
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "texture",
+      "material",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-texture-metal_plate",
+    "name": "Metal Plate",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Textures"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate.png?width=960&height=960&format=webp",
+    "polyhavenType": "texture",
+    "polyhavenId": "metal_plate",
+    "polyhavenPage": "https://polyhaven.com/a/metal_plate",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate/metal_plate_diff_2k.jpg"
+    },
+    "description": "Industrial metal plate with fine surface marks and realistic reflectance.",
+    "format": "PBR surface texture · 1K / 2K JPG diffuse map",
+    "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
+    "wallpaperUse": "3D materials · Blender · Unreal Engine · Unity",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/metal_plate",
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "texture",
+      "material",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-texture-rocky_terrain_02",
+    "name": "Rocky Terrain 02",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Textures"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/rocky_terrain_02.png?width=960&height=960&format=webp",
+    "polyhavenType": "texture",
+    "polyhavenId": "rocky_terrain_02",
+    "polyhavenPage": "https://polyhaven.com/a/rocky_terrain_02",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_terrain_02/rocky_terrain_02_diff_1k.jpg",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_diff_2k.jpg"
+    },
+    "description": "Natural rocky ground material with varied stone fragments and fine relief.",
+    "format": "PBR surface texture · 1K / 2K JPG diffuse map",
+    "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
+    "wallpaperUse": "3D materials · Blender · Unreal Engine · Unity",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/rocky_terrain_02",
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "texture",
+      "material",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-texture-forrest_ground_01",
+    "name": "Forest Ground 01",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Textures"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/forrest_ground_01.png?width=960&height=960&format=webp",
+    "polyhavenType": "texture",
+    "polyhavenId": "forrest_ground_01",
+    "polyhavenPage": "https://polyhaven.com/a/forrest_ground_01",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_ground_01/forrest_ground_01_diff_2k.jpg"
+    },
+    "description": "Forest floor with soil, small stones, leaf litter and organic detail.",
+    "format": "PBR surface texture · 1K / 2K JPG diffuse map",
+    "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
+    "wallpaperUse": "3D materials · Blender · Unreal Engine · Unity",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/forrest_ground_01",
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "texture",
+      "material",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-texture-metal_plate_02",
+    "name": "Metal Plate 02",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Textures"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate_02.png?width=960&height=960&format=webp",
+    "polyhavenType": "texture",
+    "polyhavenId": "metal_plate_02",
+    "polyhavenPage": "https://polyhaven.com/a/metal_plate_02",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_diff_1k.jpg",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_diff_2k.jpg"
+    },
+    "description": "A second industrial sheet-metal surface with realistic wear and material response.",
+    "format": "PBR surface texture · 1K / 2K JPG diffuse map",
+    "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
+    "wallpaperUse": "3D materials · Blender · Unreal Engine · Unity",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/metal_plate_02",
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "texture",
+      "material",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
+  },
+  {
+    "id": "art-polyhaven-texture-concrete_floor_02",
+    "name": "Concrete Floor 02",
+    "category": "Art",
+    "type": "art",
+    "price": "Free",
+    "subcategories": [
+      "Textures"
+    ],
+    "artViewerMode": "image",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_02.png?width=960&height=960&format=webp",
+    "polyhavenType": "texture",
+    "polyhavenId": "concrete_floor_02",
+    "polyhavenPage": "https://polyhaven.com/a/concrete_floor_02",
+    "polyhavenDownloads": {
+      "1k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg",
+      "2k": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_diff_2k.jpg"
+    },
+    "description": "A scanned concrete floor surface for architectural and game environments.",
+    "format": "PBR surface texture · 1K / 2K JPG diffuse map",
+    "fileSize": "1K and 2K diffuse maps · full PBR map sets on source page",
+    "wallpaperUse": "3D materials · Blender · Unreal Engine · Unity",
+    "license": "CC0 1.0 · Poly Haven",
+    "creatorName": "Poly Haven contributors",
+    "creatorUrl": "https://polyhaven.com/a/concrete_floor_02",
+    "tags": [
+      "Poly Haven",
+      "PBR",
+      "texture",
+      "material",
+      "CC0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloads": []
   }
 ];
  
@@ -17364,7 +18084,7 @@ function showGeneArtArtAsset(asset) {
   ).join('');
   const markup =
     '<div class="ga-art-detail">'+
-      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-original-tag">'+(subcategory==='HDR Images'?'ZGENE NETWORK STUDIO / HDR ENVIRONMENT':'ZGENE NETWORK STUDIO / LIBRARY ART')+'</span></header>'+
+      '<header class="ga-art-detail-head"><div><span>GENEART / ART LIBRARY</span><strong>'+escapeHTML(subcategory.toUpperCase())+'</strong></div><span class="ga-art-original-tag" data-art-source-tag>'+(subcategory==='HDR Images'?'ZGENE NETWORK STUDIO / HDR ENVIRONMENT':'ZGENE NETWORK STUDIO / LIBRARY ART')+'</span></header>'+
       '<div class="ga-art-detail-grid">'+
         '<section class="ga-art-visual-column">'+
           '<div class="ga-art-main-stage" data-art-stage>'+
@@ -17388,7 +18108,7 @@ function showGeneArtArtAsset(asset) {
             '<div><small>PREVIEW FORMAT</small><strong data-art-format>'+escapeHTML(asset.format||'PNG · JPG · WebP')+'</strong></div>'+
             '<div><small>IMAGE SIZE</small><strong data-art-resolution>'+escapeHTML(asset.panoramaWidth?asset.panoramaWidth+' × '+asset.panoramaHeight:'2048 × 1152 preview')+'</strong></div>'+
             '<div><small>FILE SIZE</small><strong data-art-file-size>'+escapeHTML(asset.fileSize||'Not supplied')+'</strong></div><div><small>USAGE</small><strong data-art-wallpaper-use>'+escapeHTML(asset.wallpaperUse||'Artwork preview')+'</strong></div><div><small>LICENSE</small><strong data-art-license>'+escapeHTML(asset.license||'GeneArt Network Studio')+'</strong></div></div>'+
-          (subcategory==='HDR Images'?'<div class="ga-art-download-title">DOWNLOAD ORIGINAL HDR ENVIRONMENT</div><div class="ga-art-hdr-downloads"><a data-art-hdr-download="1k">↓ DOWNLOAD 1K HDR · ZIP</a><a data-art-hdr-download="2k">↓ DOWNLOAD 2K HDR · ZIP</a></div><p class="ga-art-download-note">Each ZIP contains the original 32-bit Radiance HDR file. The interactive preview uses optimized WebP.</p>':(asset.wallpaperSource?'<div class="ga-art-download-title">DOWNLOAD FULL-RES WALLPAPER</div><div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ PNG</button><button type="button" class="ga-art-download-png" data-art-download="jpg">↓ JPG</button><button type="button" class="ga-art-download-png" data-art-download="webp">↓ WEBP</button></div><p class="ga-art-download-note">Full-resolution wallpaper. PNG for lossless quality, JPG for broad compatibility, or WebP for a smaller file. Suitable for desktop, tablet and mobile backgrounds.</p>':'<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div><div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div><p class="ga-art-download-note">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>'))+
+          (asset.polyhavenType?'<div class="ga-art-download-title" data-art-polyhaven-title>DOWNLOAD 1K / 2K FILES</div><div class="ga-art-download-grid"><a class="ga-art-download-png" data-art-polyhaven-download="1k" target="_blank" rel="noopener noreferrer">↓ DOWNLOAD 1K</a><a class="ga-art-download-png" data-art-polyhaven-download="2k" target="_blank" rel="noopener noreferrer">↓ DOWNLOAD 2K</a><a class="ga-art-convert-button" data-art-polyhaven-source target="_blank" rel="noopener noreferrer">FULL MAPS &amp; SOURCE ↗</a></div><p class="ga-art-download-note" data-art-polyhaven-note>Original CC0 asset from Poly Haven. Choose 1K or 2K; the source page provides the complete map set.</p>':(subcategory==='HDR Images'?'<div class="ga-art-download-title">DOWNLOAD ORIGINAL HDR ENVIRONMENT</div><div class="ga-art-hdr-downloads"><a data-art-hdr-download="1k">↓ DOWNLOAD 1K HDR · ZIP</a><a data-art-hdr-download="2k">↓ DOWNLOAD 2K HDR · ZIP</a></div><p class="ga-art-download-note">Each ZIP contains the original 32-bit Radiance HDR file. The interactive preview uses optimized WebP.</p>':(asset.wallpaperSource?'<div class="ga-art-download-title">DOWNLOAD FULL-RES WALLPAPER</div><div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ PNG</button><button type="button" class="ga-art-download-png" data-art-download="jpg">↓ JPG</button><button type="button" class="ga-art-download-png" data-art-download="webp">↓ WEBP</button></div><p class="ga-art-download-note">Full-resolution wallpaper. PNG for lossless quality, JPG for broad compatibility, or WebP for a smaller file. Suitable for desktop, tablet and mobile backgrounds.</p>':'<div class="ga-art-download-title">DOWNLOAD THIS ARTWORK</div><div class="ga-art-download-grid"><button type="button" class="ga-art-download-png" data-art-download="png">↓ DOWNLOAD PNG</button><button type="button" class="ga-art-convert-button" data-art-convert>CONVERT OTHER FORMATS ↗</button></div><p class="ga-art-download-note">Download a PNG directly, or open this artwork in ConvertHub with the file already loaded to choose JPG, WebP and other supported formats.</p>')))+
           '<div class="ga-art-creator"><span>GENEART / CREATOR</span><strong data-art-creator>'+escapeHTML(asset.creatorName||'Creator details pending')+'</strong><a data-art-creator-link target="_blank" rel="noopener noreferrer" hidden>VIEW ORIGINAL SOURCE ↗</a></div>'+
           '<div class="ga-art-tag-list" data-art-tags>'+ (asset.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('') +'</div>'+
         '</aside>'+
@@ -17426,6 +18146,11 @@ function showGeneArtArtAsset(asset) {
   const tags=root.querySelector('[data-art-tags]');
   const license=root.querySelector('[data-art-license]');
   const hdrDownloads=root.querySelector('.ga-art-hdr-downloads');
+  const polyDownloads=root.querySelectorAll('[data-art-polyhaven-download]');
+  const polySource=root.querySelector('[data-art-polyhaven-source]');
+  const polyTitle=root.querySelector('[data-art-polyhaven-title]');
+  const polyNote=root.querySelector('[data-art-polyhaven-note]');
+  const sourceTag=root.querySelector('[data-art-source-tag]');
   const stageLabel=root.querySelector('[data-art-stage-label]');
   const renderSlide=()=>{
     const current=runtime.items[runtime.index];
@@ -17446,12 +18171,23 @@ function showGeneArtArtAsset(asset) {
     }
     title.textContent=current.name;
     description.textContent=current.description||'';
-    format.textContent=current.hdrDownloads?'WebP 360° panorama · original 1K / 2K HDR ZIP':(current.wallpaperSource?'Full-resolution wallpaper · PNG / JPG / WebP':'WebP · PNG export · ConvertHub');
+    format.textContent=current.polyhavenType==='hdri'?'Environment image · 32-bit HDR · 1K / 2K':current.polyhavenType==='texture'?'PBR texture · 1K / 2K diffuse maps':current.hdrDownloads?'WebP 360° panorama · original 1K / 2K HDR ZIP':(current.wallpaperSource?'Full-resolution wallpaper · PNG / JPG / WebP':'WebP · PNG export · ConvertHub');
     resolution.textContent=(current.panoramaWidth||current.imageWidth)?(current.panoramaWidth||current.imageWidth)+' × '+(current.panoramaHeight||current.imageHeight):'Image dimensions unavailable';
     creator.textContent=current.creatorName||'ZGene Network Studio';
     if(creatorLink){creatorLink.hidden=!current.creatorUrl;if(current.creatorUrl)creatorLink.href=current.creatorUrl;}
     tags.innerHTML=(current.tags||[]).slice(0,8).map(tag=>'<span>#'+escapeHTML(tag)+'</span>').join('');
     if(license)license.textContent=current.license||'GeneArt Network Studio';const fileSize=root.querySelector('[data-art-file-size]');if(fileSize)fileSize.textContent=current.fileSize||'Not supplied';const wallpaperUse=root.querySelector('[data-art-wallpaper-use]');if(wallpaperUse)wallpaperUse.textContent=current.wallpaperUse||'Artwork preview';
+    if(sourceTag)sourceTag.textContent=current.polyhavenType?'POLY HAVEN / CC0 LIBRARY':(current.subcategories&&current.subcategories[0]==='HDR Images'?'ZGENE NETWORK STUDIO / HDR ENVIRONMENT':'ZGENE NETWORK STUDIO / LIBRARY ART');
+    polyDownloads.forEach(link=>{
+      const resolution=link.dataset.artPolyhavenDownload;
+      const url=current.polyhavenDownloads&&current.polyhavenDownloads[resolution];
+      link.hidden=!url;
+      if(url){link.href=url;link.download=current.polyhavenId+'_'+resolution+(current.polyhavenType==='hdri'?'.hdr':'_diff_'+resolution+'.jpg');}
+      else link.removeAttribute('href');
+    });
+    if(polySource){polySource.hidden=!current.polyhavenPage;if(current.polyhavenPage)polySource.href=current.polyhavenPage;}
+    if(polyTitle)polyTitle.textContent=current.polyhavenType==='texture'?'DOWNLOAD PBR TEXTURE MAPS':'DOWNLOAD ENVIRONMENT IMAGE';
+    if(polyNote)polyNote.textContent=current.polyhavenType==='texture'?'The 1K and 2K buttons download the diffuse map directly. Open the source page for normal, roughness, ambient-occlusion and displacement maps.':'Download the original 32-bit Radiance HDR environment at 1K or 2K. Source and CC0 details are available on Poly Haven.';
     if(hdrDownloads){
       const options=current.hdrDownloads||[];
       ['1k','2k'].forEach(resolution=>{
@@ -17463,7 +18199,7 @@ function showGeneArtArtAsset(asset) {
     }
     const stage=root.querySelector('[data-art-stage]');
     if(stage)stage.classList.toggle('is-painting-frame',current.artViewerMode==='slideshow');
-    stageLabel.textContent=hdr?(runtime.panoramaViewMode==='inside'?'360° ENVIRONMENT / INSIDE SPHERE':'360° ENVIRONMENT / OUTSIDE SPHERE'):current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
+    stageLabel.textContent=hdr?(runtime.panoramaViewMode==='inside'?'360° ENVIRONMENT / INSIDE SPHERE':'360° ENVIRONMENT / OUTSIDE SPHERE'):current.polyhavenType==='hdri'?'REAL ENVIRONMENT IMAGE / POLY HAVEN':current.polyhavenType==='texture'?'SCANNED PBR MATERIAL / POLY HAVEN':current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
     root.querySelectorAll('[data-art-select]').forEach((button,index)=>{
       const active=index===runtime.index;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));
     });
