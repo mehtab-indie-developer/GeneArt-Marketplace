@@ -36,7 +36,7 @@ function sceneMarkup(asset){
  '<div class="ga-music-scene-topline"><span>ZGNS / ORIGINAL SOUNDTRACK</span><span>THE LAST TRAIN THROUGH AUTUMN</span></div>'+
  '<div class="ga-music-hero-copy"><small>AN ATMOSPHERIC JOURNEY BY ZGENE NETWORK STUDIO</small><h1>'+escapeHTML(asset.name)+'</h1><p>Somewhere between the last light and the long way home.</p></div>'+
  '<div class="ga-music-scene-state" data-ga-music-status><i></i><span>SELECT THE ORIGINAL MP3 TO START PLAYBACK</span></div>'+
- '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play><span>▶</span><b>SELECT MP3 TO PLAY</b></button><button class="ga-music-load-button" type="button" data-ga-music-load>CHOOSE MP3 FILE</button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
+ '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play disabled><span>▶</span><b>SELECT MP3 TO PLAY</b></button><button class="ga-music-load-button" type="button" data-ga-music-load>CHOOSE MP3 FILE</button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
  '<div class="ga-music-timeline"><span data-ga-music-current>0:00</span><input type="range" min="0" max="1000" value="0" step="1" data-ga-music-seek disabled aria-label="Seek through music"><span data-ga-music-duration>'+escapeHTML(asset.duration)+'</span></div>'+
  '<div class="ga-music-bottom-row"><span data-ga-music-file-state>CHOOSE AN MP3 TO PLAY IT HERE</span><label>VOLUME <input type="range" min="0" max="1" step=".01" value=".82" data-ga-music-volume aria-label="Music volume"></label></div><div class="ga-music-waveform" aria-hidden="true">'+waves+'</div></div>'+
  '<input type="file" accept=".mp3,audio/mpeg" data-ga-music-local-input hidden><audio data-ga-music-audio preload="none" playsinline aria-label="Lost in the Shadows by ZGene Network Studio"></audio></section>';
@@ -131,10 +131,12 @@ function showMusic(asset){
  fetch('/api/audio-master',{cache:'no-store'}).then(async response=>{
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok){publishAvailable=false;load.textContent='CHOOSE MP3 FILE';setStatus('LOCAL AUDIO PREVIEW AVAILABLE','CHOOSE AN MP3 FILE TO PLAY IT HERE');return;}
-  publishAvailable=true;
+  publishAvailable=result.storageConfigured!==false;
   if(result.available&&result.url){
    ready(result.url,'Lost in the Shadows.mp3',false,result.downloadUrl);
    setStatus('MASTER ONLINE · READY TO PLAY','ORIGINAL MP3 HOSTED · AVAILABLE TO EVERY VISITOR');
+  }else if(!publishAvailable){
+   setStatus('LOCAL AUDIO PREVIEW AVAILABLE','ONLINE PUBLISHING IS NOT CONFIGURED · THIS DEVICE ONLY');
   }else{
    setStatus('CHOOSE MP3 FILE TO START','THE VERIFIED STUDIO MASTER CAN BE PUBLISHED AFTER SELECTION');
   }
