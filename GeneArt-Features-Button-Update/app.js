@@ -12048,7 +12048,7 @@ const ASSETS = [
   },
   {
     id: "art-geneart-sakura-pagoda-night",
-    name: "Moonlit Sakura Pagoda",
+    name: "Cherry Blossoms over Lake Fuji",
     category: 'Art', type: 'art', price: 'Free',
     subcategories: ["Wallpapers"], artViewerMode: "image",
     image: "https://images.unsplash.com/photo-1741015012270-4f96ab06583a?auto=format&fit=crop&crop=entropy&fm=jpg&ixlib=rb-4.1.0&q=90&w=3840&h=2160",
@@ -12060,7 +12060,7 @@ const ASSETS = [
     imageHeight: 2160,
     imageWidth: 3840,
     wallpaperSource: "https://images.unsplash.com/photo-1741015012270-4f96ab06583a?auto=format&fit=crop&crop=entropy&fm=jpg&ixlib=rb-4.1.0&q=90&w=3840&h=2160",
-    description: "A scenic cherry-blossom view of Mount Fuji and a traditional Japanese lakeside setting, captured in soft blue spring light.",
+    description: "A high-resolution spring landscape with cherry blossoms framing Mount Fuji and a calm lake.",
     format: "Wallpaper · high-resolution JPG · PNG / JPG / WebP downloads",
     fileSize: "Up to 3840 × 2160 · Unsplash CDN",
     compatibility: 'Windows · macOS · Web', platforms: [],
