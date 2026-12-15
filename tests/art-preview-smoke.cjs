@@ -50,6 +50,7 @@ const BASE = 'http://127.0.0.1:8787';
     }));
 
     page.on('pageerror', error => pageErrors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
     const home = await page.goto(BASE + '/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     assert(home && home.ok(), 'GeneArt homepage did not load');
     await page.locator('#categoryGrid [data-category="Art"]').waitFor({ state: 'visible', timeout: 20000 });
@@ -62,7 +63,19 @@ const BASE = 'http://127.0.0.1:8787';
     const imageCard = page.locator('#assetGrid [data-open-asset="art-met-great-wave"]');
     await imageCard.waitFor({ state: 'visible' });
     await imageCard.click();
-    await page.locator('#modalBackdrop:not([hidden]) .ga-art-detail').waitFor({ state: 'visible' });
+    try {
+      await page.locator('#modalBackdrop:not([hidden]) .ga-art-detail').waitFor({ state: 'visible', timeout: 8000 });
+    } catch (error) {
+      const domState = await page.evaluate(() => ({
+        url: location.href,
+        backdropHidden: document.querySelector('#modalBackdrop')?.hidden,
+        backdropClasses: document.querySelector('#modalBackdrop')?.className,
+        modalContent: document.querySelector('#modalContent')?.innerHTML?.slice(0, 1800),
+        toast: document.querySelector('#toast')?.textContent,
+        selectedCard: document.querySelector('#assetGrid [data-open-asset="art-met-great-wave"]')?.outerHTML?.slice(0, 800)
+      }));
+      throw new Error('Art image preview failed to open. ' + JSON.stringify({ cause: error.message, domState, consoleErrors, pageErrors }));
+    }
     const imageInfo = await page.locator('.ga-art-main-stage img[data-art-main-preview]').evaluate(async img => {
       await img.decode();
       return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight };
