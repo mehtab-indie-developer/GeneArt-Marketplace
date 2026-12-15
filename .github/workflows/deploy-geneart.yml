@@ -28,14 +28,21 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Ensure GeneArt audio storage bucket exists
+        id: audio-storage
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if npx wrangler r2 bucket info geneart-audio --config wrangler.jsonc >/dev/null 2>&1; then
+            echo "config=wrangler.jsonc" >> "$GITHUB_OUTPUT"
             echo "GeneArt audio R2 bucket already exists."
+          elif npx wrangler r2 bucket create geneart-audio --location apac --config wrangler.jsonc; then
+            echo "config=wrangler.jsonc" >> "$GITHUB_OUTPUT"
+            echo "GeneArt audio R2 bucket created."
           else
-            npx wrangler r2 bucket create geneart-audio --location apac --config wrangler.jsonc
+            node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("wrangler.jsonc","utf8"));delete c.r2_buckets;fs.writeFileSync("wrangler.audio-disabled.jsonc",JSON.stringify(c,null,2)+"\\n");'
+            echo "config=wrangler.audio-disabled.jsonc" >> "$GITHUB_OUTPUT"
+            echo "::warning::Cloudflare R2 is not enabled. GeneArt will deploy without shared music storage; enable R2 in the Cloudflare Dashboard to activate public MP3 playback and downloads."
           fi
 
       - name: Deploy Worker and static site
@@ -43,7 +50,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --config wrangler.jsonc
+          command: deploy --config ${{ steps.audio-storage.outputs.config }}
 
       - name: Configure GitHub preview storage token (when provided)
         env:
