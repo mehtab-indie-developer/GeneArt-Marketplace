@@ -15805,12 +15805,17 @@ function showVRMAsset(asset) {
 
   const conditionsOfUse = asset.conditionsOfUse || {};
   const conditionRows = [
+    ['Commercial use', 'commercialUse'],
+    ['Modification', 'modification'],
+    ['Redistribution', 'redistribution'],
+    ['Eye tracking', 'eyeTracking'],
+    ['Lip sync', 'lipSync'],
+    ['Spring bones / physics', 'springBones'],
     ['Avatar Use', 'avatarUse'],
     ['Violent acts', 'violentActs'],
     ['Sexual acts', 'sexualActs'],
     ['Corporate use', 'corporateUse'],
     ['Individual commercial use', 'individualCommercialUse'],
-    ['Redistribution', 'redistribution'],
     ['Alterations', 'alterations'],
     ['Attribution', 'attribution']
   ];
@@ -15825,7 +15830,7 @@ function showVRMAsset(asset) {
     return '<div class="ga-vrm-condition-item"><span>' + escapeHTML(label) + '</span><strong class="ga-vrm-condition-value ' + stateClass + '">' + escapeHTML(value) + '</strong></div>';
   }).join('');
 
-  const previewImages = (Array.isArray(asset.vrmPreviewImages) ? asset.vrmPreviewImages : []).filter(Boolean).slice(0, 3);
+  const previewImages = (Array.isArray(asset.vrmPreviewImages) ? asset.vrmPreviewImages : []).filter(Boolean).slice(0, 5);
   const downloadUrl = String(asset.vrmDownloadUrl || '').trim();
   const firstImage = previewImages[0] || asset.image || '';
   const slideMarkup = previewImages.map((src, index) =>
@@ -15866,7 +15871,7 @@ function showVRMAsset(asset) {
             (getAssetAttribution(asset) ? '<button type="button" class="ga-vrm-copy" data-copy-license="' + escapeHTML(getAssetAttribution(asset)) + '">COPY ATTRIBUTION</button>' : '') +
           '</div></section>' +
           '<section class="ga-vrm-panel"><div class="ga-vrm-section-head"><span>02 / CONDITIONS OF USE</span><small>THIS MODEL ONLY</small></div><div class="ga-vrm-conditions-grid">' + conditionsMarkup + '</div><p class="ga-vrm-conditions-note">These values are shown as provided for this model.</p></section>' +
-          '<section class="ga-vrm-panel ga-vrm-download-panel"><div class="ga-vrm-section-head"><span>03 / GET THIS AVATAR</span><small>VRM FILE</small></div><p>Download the original VRM 0.0 file.</p><button class="ga-vrm-download" type="button" data-vrm-download ' + (downloadUrl ? '' : 'disabled') + ' >↓ DOWNLOAD VRM</button><small class="ga-vrm-download-note">' + (downloadUrl ? 'Direct VRM file download' : 'Download file not supplied.') + '</small></section>' +
+          '<section class="ga-vrm-panel ga-vrm-download-panel"><div class="ga-vrm-section-head"><span>03 / GET THIS AVATAR</span><small>VRM FILE</small></div><p>Download the original ' + escapeHTML(asset.vrmVersion || 'VRM') + ' avatar file.</p><button class="ga-vrm-download" type="button" data-vrm-download ' + (downloadUrl ? '' : 'disabled') + ' >↓ DOWNLOAD VRM</button><small class="ga-vrm-download-note">' + (downloadUrl ? 'Direct VRM file download' : 'Download file not supplied.') + '</small></section>' +
         '</aside>' +
       '</div>' +
       relatedItemsMarkup(asset) +
@@ -18752,6 +18757,70 @@ window.addEventListener('pageshow', event => {
   window.requestAnimationFrame(() => window.scrollTo(0, 0));
 });
 
+
+async function loadCommunityVrmListings() {
+  try {
+    const response = await fetch('/api/vrm-listings', {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store'
+    });
+    if (!response.ok) throw new Error('VRM listings endpoint returned HTTP ' + response.status);
+    const payload = await response.json();
+    const listings = Array.isArray(payload.listings) ? payload.listings : [];
+    let changed = false;
+    listings.forEach(listing => {
+      if (!listing || listing.category !== 'VRoid / VRM' || !listing.id || !listing.name) return;
+      const fields = listing.fields && typeof listing.fields === 'object' ? listing.fields : {};
+      const images = (Array.isArray(listing.previewImages) ? listing.previewImages : [])
+        .filter(url => typeof url === 'string' && /^https:\/\/raw\.githubusercontent\.com\//i.test(url))
+        .slice(0, 5);
+      const image = images[0] || '';
+      if (!image) return;
+      const expressions = Array.isArray(fields.expressions) ? fields.expressions.join(', ') : String(fields.expressions || '');
+      const downloadLinks = Array.isArray(listing.downloadLinks) ? listing.downloadLinks : [];
+      const primaryDownload = String(listing.vrmDownloadUrl || (downloadLinks[0] && downloadLinks[0].downloadUrl) || '').trim();
+      const item = {
+        id: String(listing.id), name: String(listing.name), category: 'VRoid / VRM',
+        type: 'vrm', price: 'Free', image, vrmPreviewImages: images, vrmDownloadUrl: primaryDownload,
+        vrmVersion: String(fields.vrmVersion || 'VRM'), assetVersion: String(fields.modelVersion || ''),
+        format: 'VRM (.vrm)', modelType: String(fields.avatarType || 'VRM avatar'),
+        modelUsage: 'VRoid / VRM avatar', sourceTool: String(fields.sourceTool || ''),
+        rigType: String(fields.humanoidRig || ''), expressions, physics: String(fields.springBones || ''),
+        fileSize: String(fields.fileSize || ''), compatibility: String(fields.testedApps || ''),
+        description: String(listing.description || fields.fullDescription || fields.shortDescription || 'VRoid / VRM character asset.'),
+        creatorName: String(listing.creatorName || fields.creatorName || ''),
+        creatorUrl: String(listing.creatorUrl || fields.creatorLink || ''),
+        license: String(listing.license || fields.license || ''),
+        attributionText: String(listing.attributionText || ''),
+        tags: Array.isArray(listing.tags) ? listing.tags : String(fields.tags || '').split(',').map(tag => tag.trim()).filter(Boolean),
+        conditionsOfUse: {
+          commercialUse: String(fields.commercialUse || ''), modification: String(fields.modification || ''),
+          redistribution: String(fields.redistribution || ''), eyeTracking: String(fields.eyeTracking || ''),
+          lipSync: String(fields.lipSync || ''), springBones: String(fields.springBones || '')
+        },
+        featured: false, date: String(listing.createdAt || new Date().toISOString()).slice(0, 10), downloads: []
+      };
+      const existingIndex = ASSETS.findIndex(asset => asset && asset.id === item.id);
+      if (existingIndex >= 0) ASSETS[existingIndex] = item;
+      else ASSETS.push(item);
+      changed = true;
+    });
+    if (changed) {
+      renderAssets();
+      const deepAssetHash = window.location.hash.match(/^#asset-(.+)$/);
+      if (deepAssetHash) {
+        let id = deepAssetHash[1];
+        try { id = decodeURIComponent(id); } catch (_) {}
+        const item = ASSETS.find(asset => asset && asset.id === id);
+        if (item && item.category === 'VRoid / VRM') showAsset(item.id);
+      }
+    }
+  } catch (error) {
+    console.warn('GeneArt could not load community VRM listings:', error);
+  }
+}
+
 function initGeneArt() {
   resetHomeAfterReturn();
   // Release the loader first so a later runtime issue cannot trap the visitor behind it.
@@ -18764,6 +18833,7 @@ function initGeneArt() {
   initHeroShowcase();
   renderCategories();
   renderAssets();
+  loadCommunityVrmListings();
   const deepAssetHash = window.location.hash.match(/^#asset-(.+)$/);
   if (deepAssetHash) {
     let deepAssetId = deepAssetHash[1];

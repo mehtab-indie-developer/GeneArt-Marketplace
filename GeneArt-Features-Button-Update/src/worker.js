@@ -63,6 +63,164 @@ function hasImageSignature(bytes,mime) {
   return false;
 }
 
+
+const COMMUNITY_VRM_LISTINGS_PATH = "GeneArt-Features-Button-Update/assets/community-listings/vrm.json";
+
+function githubApiHeaders(token) {
+  return {
+    "Authorization": "Bearer " + token,
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "GeneArt-Marketplace-VRM-Publisher"
+  };
+}
+function utf8ToBase64(value) {
+  return bytesToBase64(new TextEncoder().encode(String(value)));
+}
+function base64ToUtf8(value) {
+  const binary = atob(String(value || "").replace(/\s/g, ""));
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+  return new TextDecoder().decode(bytes);
+}
+function cleanListingText(value, maxLength) {
+  return String(value == null ? "" : value).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, maxLength);
+}
+function isAllowedPreviewUrl(value) {
+  try {
+    const parsed = new URL(String(value || ""));
+    return parsed.protocol === "https:" &&
+      parsed.hostname === "raw.githubusercontent.com" &&
+      parsed.pathname.startsWith("/mehtab-indie-developer/GeneArt-Marketplace/main/GeneArt-Features-Button-Update/assets/marketplace-previews/");
+  } catch (_) { return false; }
+}
+async function readVrmListingFile(token) {
+  const endpoint = "https://api.github.com/repos/" + PREVIEW_UPLOAD_REPO + "/contents/" +
+    COMMUNITY_VRM_LISTINGS_PATH.split("/").map(encodeURIComponent).join("/") +
+    "?ref=" + encodeURIComponent(PREVIEW_UPLOAD_BRANCH);
+  const response = await fetch(endpoint, { headers: githubApiHeaders(token) });
+  if (response.status === 404) return { listings: [], sha: null };
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error("Could not read the VRM catalogue from GitHub (HTTP " + response.status + ").");
+  const decoded = base64ToUtf8(result.content || "");
+  let listings = [];
+  try { listings = JSON.parse(decoded); } catch (_) { listings = []; }
+  if (!Array.isArray(listings)) listings = [];
+  return { listings, sha: result.sha || null };
+}
+async function handleVrmListings(request, env, url) {
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== url.origin) {
+    return jsonResponse({ ok: false, code: "origin-not-allowed", error: "VRM listings must be requested from the GeneArt website." }, 403, origin);
+  }
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
+  if (request.method !== "GET" && request.method !== "POST") {
+    return jsonResponse({ ok: false, code: "method-not-allowed", error: "Use GET or POST for VRM listings." }, 405, origin);
+  }
+  if (!env.GENEART_GITHUB_TOKEN) {
+    return jsonResponse({ ok: false, code: "vrm-storage-not-configured", error: "VRM catalogue storage is not configured on the GeneArt Worker." }, 503, origin);
+  }
+
+  try {
+    if (request.method === "GET") {
+      const stored = await readVrmListingFile(env.GENEART_GITHUB_TOKEN);
+      return jsonResponse({ ok: true, listings: stored.listings }, 200, origin);
+    }
+
+    const contentLength = Number(request.headers.get("Content-Length") || 0);
+    if (contentLength > 96 * 1024) {
+      return jsonResponse({ ok: false, code: "listing-too-large", error: "VRM listing details exceed the allowed size." }, 413, origin);
+    }
+    const body = await request.json();
+    if (!body || body.category !== "VRoid / VRM") {
+      return jsonResponse({ ok: false, code: "invalid-category", error: "Only VRoid / VRM listings are accepted by this endpoint." }, 400, origin);
+    }
+    const name = cleanListingText(body.name, 120);
+    const previewImages = Array.isArray(body.previewImages)
+      ? body.previewImages.filter(isAllowedPreviewUrl).slice(0, PREVIEW_UPLOAD_MAX_FILES)
+      : [];
+    const downloadLinks = Array.isArray(body.downloadLinks) ? body.downloadLinks.slice(0, 5).map(item => {
+      let urlValue = "";
+      try {
+        const parsed = new URL(String(item && item.downloadUrl || ""));
+        if (parsed.protocol === "https:") urlValue = parsed.toString();
+      } catch (_) {}
+      return urlValue ? {
+        name: cleanListingText(item.name || "Download", 60),
+        downloadUrl: urlValue,
+        method: cleanListingText(item.method || "Secure download link", 100)
+      } : null;
+    }).filter(Boolean) : [];
+    if (!name || !previewImages.length || !downloadLinks.length) {
+      return jsonResponse({ ok: false, code: "incomplete-vrm-listing", error: "A model name, uploaded preview image and HTTPS download link are required." }, 400, origin);
+    }
+    const fieldsInput = body.fields && typeof body.fields === "object" ? body.fields : {};
+    const allowedFieldNames = [
+      "creatorName", "creatorLink", "shortDescription", "fullDescription", "license", "tags",
+      "avatarType", "vrmVersion", "modelVersion", "polygonCount", "textureResolution",
+      "humanoidRig", "expressions", "eyeTracking", "lipSync", "springBones",
+      "commercialUse", "modification", "redistribution", "testedApps", "sourceTool", "fileSize"
+    ];
+    const fields = {};
+    allowedFieldNames.forEach(key => {
+      const value = fieldsInput[key];
+      if (Array.isArray(value)) {
+        fields[key] = value.map(item => cleanListingText(item, 100)).slice(0, 20);
+      } else if (value != null) {
+        fields[key] = cleanListingText(value, key === "fullDescription" ? 2000 : key === "license" ? 500 : 300);
+      }
+    });
+    let creatorUrl = "";
+    try {
+      const parsedCreator = new URL(String(fields.creatorLink || ""));
+      if (parsedCreator.protocol === "https:") creatorUrl = parsedCreator.toString();
+    } catch (_) {}
+    const listing = {
+      id: "community-vrm-" + crypto.randomUUID(),
+      category: "VRoid / VRM",
+      name,
+      description: cleanListingText(body.description || fields.fullDescription || fields.shortDescription, 2000),
+      creatorName: cleanListingText(fields.creatorName, 120),
+      creatorUrl,
+      license: cleanListingText(fields.license, 500),
+      tags: Array.isArray(fields.tags) ? fields.tags : cleanListingText(fields.tags, 500).split(",").map(item => item.trim()).filter(Boolean).slice(0, 20),
+      previewImages,
+      vrmDownloadUrl: downloadLinks[0].downloadUrl,
+      downloadLinks,
+      fields,
+      createdAt: new Date().toISOString(),
+      status: "published"
+    };
+
+    const stored = await readVrmListingFile(env.GENEART_GITHUB_TOKEN);
+    const nextListings = stored.listings.filter(item => item && item.id !== listing.id);
+    nextListings.push(listing);
+    if (nextListings.length > 500) {
+      return jsonResponse({ ok: false, code: "vrm-catalogue-limit", error: "The VRM catalogue has reached its current listing limit." }, 409, origin);
+    }
+    const apiUrl = "https://api.github.com/repos/" + PREVIEW_UPLOAD_REPO + "/contents/" +
+      COMMUNITY_VRM_LISTINGS_PATH.split("/").map(encodeURIComponent).join("/");
+    const writeBody = {
+      message: "Publish VRM marketplace listing: " + name,
+      content: utf8ToBase64(JSON.stringify(nextListings, null, 2) + "\n"),
+      branch: PREVIEW_UPLOAD_BRANCH
+    };
+    if (stored.sha) writeBody.sha = stored.sha;
+    const response = await fetch(apiUrl, {
+      method: "PUT",
+      headers: { ...githubApiHeaders(env.GENEART_GITHUB_TOKEN), "Content-Type": "application/json" },
+      body: JSON.stringify(writeBody)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.content) {
+      return jsonResponse({ ok: false, code: "vrm-publish-failed", error: "GitHub could not publish this VRM listing." + (result.message ? " " + String(result.message).slice(0, 160) : "") }, 502, origin);
+    }
+    return jsonResponse({ ok: true, listing, publishedCount: nextListings.length }, 201, origin);
+  } catch (error) {
+    return jsonResponse({ ok: false, code: "vrm-listing-error", error: String(error && error.message || "VRM listing operation failed.").slice(0, 240) }, 502, origin);
+  }
+}
+
 function textResponse(message, status) {
   return new Response(message, {
     status,
@@ -139,6 +297,10 @@ export default {
       } catch (error) {
         return jsonResponse({ok:false,code:"preview-upload-error",error:"Preview upload failed: " + String(error && error.message || error).slice(0,220)},400,origin);
       }
+    }
+
+    if (url.pathname === "/api/vrm-listings") {
+      return handleVrmListings(request, env, url);
     }
 
     if (url.pathname.startsWith("/model-proxy/")) {

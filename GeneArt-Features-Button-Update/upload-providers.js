@@ -340,7 +340,52 @@
     return Array.isArray(result.files) ? result.files : [];
   }
 
-  function downloadDetails(data,previews) {
+
+  function fieldValue(data,name) {
+    const values = data.getAll(name).map(value => String(value).trim()).filter(Boolean);
+    return values.length > 1 ? values : (values[0] || '');
+  }
+
+  async function publishVrmListing(data,previews) {
+    const fields = {};
+    const publicFieldNames = [
+      'creatorName','creatorLink','shortDescription','fullDescription','license','tags',
+      'avatarType','vrmVersion','modelVersion','polygonCount','textureResolution',
+      'humanoidRig','expressions','eyeTracking','lipSync','springBones',
+      'commercialUse','modification','redistribution','testedApps'
+    ];
+    publicFieldNames.forEach(name => {
+      const value = fieldValue(data,name);
+      if (value !== '') fields[name] = value;
+    });
+    const payload = {
+      category: 'VRoid / VRM',
+      name: String(data.get('assetName') || 'VRM Avatar').trim(),
+      description: String(data.get('fullDescription') || data.get('shortDescription') || '').trim(),
+      fields,
+      previewImages: previews.map(item => item.url).filter(Boolean),
+      downloadLinks: downloadLinks.map(item => ({
+        name: item.name,
+        downloadUrl: item.downloadUrl,
+        method: item.method
+      }))
+    };
+    const response = await fetch('/api/vrm-listings',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      credentials:'same-origin',
+      body:JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) {
+      const error = new Error(result.error || 'GeneArt could not publish the VRM listing.');
+      error.code = result.code;
+      throw error;
+    }
+    return result;
+  }
+
+  function downloadDetails(data,previews,published = false) {
     const rows = [];
     for (const [key,value] of data.entries()) {
       if (value instanceof File || ['files','rightsConfirmed','safetyConfirmed','reviewConfirmed'].includes(key)) continue;
@@ -348,8 +393,8 @@
     }
     const lines = [
       'GENEART CREATOR ASSET SUBMISSION',
-      'Review status: Pending manual GeneArt review',
-      'Publication is not automatic.',
+      published ? 'Review status: Published to the GeneArt VRM library' : 'Review status: Pending manual GeneArt review',
+      published ? 'The VRM listing is live in the GeneArt catalogue.' : 'Publication is not automatic.',
       '',
       'CREATOR / LISTING / CATEGORY DETAILS',
       ...rows,
@@ -407,8 +452,18 @@
       setStatus('Uploading previews to GeneArt','The main cover and gallery images are being saved into the GeneArt GitHub assets folder. Keep this page open.',false);
       const uploaded = await uploadPreviewImages(data);
       if (uploaded.length !== images.length) throw new Error('GitHub did not confirm every preview image.');
-      downloadDetails(data,uploaded);
-      setStatus('Preview images uploaded — details prepared','Your preview images are stored in GeneArt. A submission details TXT has been downloaded; send it to the GeneArt review team. Downloadable files remain on the chosen provider.',true);
+      let published = false;
+      if (category === 'VRoid / VRM') {
+        setStatus('Publishing your VRM listing','Your preview images and Google Drive download link are being connected to the VRM catalogue.',false);
+        await publishVrmListing(data,uploaded);
+        published = true;
+      }
+      downloadDetails(data,uploaded,published);
+      if (published) {
+        setStatus('VRM listing published successfully','Your preview card and image detail page are now available in Explore → VRoid / VRM. The submission details TXT has also been downloaded.',true);
+      } else {
+        setStatus('Preview images uploaded — details prepared','Your preview images are stored in GeneArt. A submission details TXT has been downloaded; send it to the GeneArt review team. Downloadable files remain on the chosen provider.',true);
+      }
     } catch (error) {
       const message = error.code === 'preview-upload-not-configured'
         ? 'Secure preview storage is not configured yet. Add a GitHub fine-grained token as the GENEART_GITHUB_TOKEN Worker secret before creators can upload previews.'
