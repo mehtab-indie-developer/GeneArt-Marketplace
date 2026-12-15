@@ -11551,3 +11551,9 @@ body.ga-app-preview-open{overflow:hidden}
     justify-content:flex-start;
   }
 }
+
+/* App catalogue: show a real interface screenshot as the card preview, with the app logo retained as a compact identifier. */
+.ga-app-card-art.has-screenshot{background:#101b2a}
+.ga-app-card-art.has-screenshot .ga-app-card-screenshot{position:absolute;inset:0;z-index:1;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;filter:none;opacity:.94}
+.ga-app-card-art.has-screenshot .ga-app-card-screenshot.is-unavailable{display:none}
+.ga-app-card-art.has-screenshot .ga-app-card-logo{position:absolute;right:13px;bottom:13px;z-index:2;width:54px;height:54px;padding:8px;object-fit:contain;border:1px solid rgba(255,255,255,.24);border-radius:13px;background:rgba(8,15,25,.88);box-shadow:0 5px 18px rgba(0,0,0,.35)}
