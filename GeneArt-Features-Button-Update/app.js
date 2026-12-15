@@ -16693,10 +16693,15 @@ function showGeneArtArtAsset(asset) {
   const imageFallback=root.querySelector('[data-art-image-fallback]');
   const panorama=root.querySelector('[data-art-panorama]');
   image?.addEventListener('error',()=>{
+    if(runtime.items[runtime.index]?.artViewerMode==='panorama')return;
     image.hidden=true;
     if(imageFallback)imageFallback.hidden=false;
   });
   image?.addEventListener('load',()=>{
+    if(runtime.items[runtime.index]?.artViewerMode==='panorama'){
+      image.hidden=true;
+      return;
+    }
     if(imageFallback)imageFallback.hidden=true;
     image.hidden=false;
   });
