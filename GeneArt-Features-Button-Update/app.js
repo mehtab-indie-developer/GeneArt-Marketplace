@@ -16919,11 +16919,12 @@ function assetCard(asset) {
   const isUiAsset = asset.category === 'UI' && Array.isArray(asset.uiComponents);
   const isArtPainting = isArtAsset && asset.artViewerMode === 'slideshow';
   if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
-  const previewSrc = (isArtAsset || isAppListing) ? geneArtResolveAssetUrl(asset.image || '') : (asset.image || '');
+  const appScreenshotPreview = isAppListing && Array.isArray(asset.screenshots) && asset.screenshots.length ? String(asset.screenshots[0]) : '';
+  const previewSrc = isAppListing ? geneArtResolveAssetUrl(asset.image || '') : (isArtAsset ? geneArtResolveAssetUrl(asset.image || '') : (asset.image || ''));
   const previewContent = asset.category === 'VFX'
     ? vfxCardPreviewMarkup(asset)
     : isAppListing
-      ? '<div class="ga-app-card-art"><img src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(asset.name) + ' app artwork" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>' + escapeHTML(geneArtAppMark(asset)) + '</span></div>'
+      ? '<div class="ga-app-card-art' + (appScreenshotPreview ? ' has-screenshot' : '') + '">' + (appScreenshotPreview ? '<img class="ga-app-card-screenshot" src="' + escapeHTML(appScreenshotPreview) + '" alt="' + escapeHTML(asset.name) + ' interface preview" loading="lazy" decoding="async" onerror="this.onerror=null;this.classList.add(&quot;is-unavailable&quot;);this.src=\'' + escapeHTML(previewSrc) + '\'">' : '') + '<img class="ga-app-card-logo" src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(asset.name) + ' app logo" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>' + escapeHTML(geneArtAppMark(asset)) + '</span></div>'
       : isAnimationAsset
       ? animationCardPreview
       : asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
