@@ -191,9 +191,30 @@ jobs:
           git commit -m "Add 20 additional Poly Haven CC0 PBR textures"
           for attempt in $(seq 1 8); do
             git fetch origin main
-            git rebase origin/main
+            if ! git rebase origin/main; then
+              unresolved="$(git diff --name-only --diff-filter=U)"
+              if [ "$unresolved" = "GeneArt-Features-Button-Update/index.html" ]; then
+                git checkout --ours -- GeneArt-Features-Button-Update/index.html
+                node <<'NODE'
+          const fs = require('node:fs');
+          const file = 'GeneArt-Features-Button-Update/index.html';
+          let html = fs.readFileSync(file, 'utf8');
+          html = html.replace(/(src=["'](?:\.\/)?app\.js)\?[^"']+/, '$1?geneart-20-additional-pbr-20261215-02');
+          if (!html.includes('geneart-20-additional-pbr-20261215-02')) {
+            throw new Error('Could not refresh app.js cache key after rebasing the PBR import.');
+          }
+          fs.writeFileSync(file, html);
+          NODE
+                git add GeneArt-Features-Button-Update/index.html
+                GIT_EDITOR=true git rebase --continue
+              else
+                echo "Unexpected rebase conflict:"
+                printf '%s\n' "$unresolved"
+                exit 1
+              fi
+            fi
             if git push origin HEAD:main; then exit 0; fi
-            echo "Retrying push attempt $attempt"
+            echo "main moved during import; retrying attempt $attempt"
             sleep $((attempt * 2))
           done
           exit 1
