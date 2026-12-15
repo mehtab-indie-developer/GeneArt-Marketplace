@@ -17299,7 +17299,7 @@ function renderAssets() {
   }
   const count = $('#savedCount');
   if (count) { count.textContent = state.saved.length; count.hidden = state.saved.length === 0; }
-  $$('.filter-chip').forEach(button => button.classList.toggle('active', button.dataset.filter === state.quickFilter));
+  $$$('.filter-chip').forEach(button => button.classList.toggle('active', button.dataset.filter === state.quickFilter));
 }
 function syncControls() {
   const pairs = [['#assetSearch', state.search], ['#typeFilter', state.type], ['#sortSelect', state.sort]];
@@ -17457,7 +17457,7 @@ function closeModal() {
   backdrop.classList.remove('ga-fullscreen-detail-open');
   backdrop.hidden = true;
   backdrop.setAttribute('aria-hidden', 'true');
-  $('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item => {
+  $$('.asset-card-link.is-loading, .mat-related-card.is-loading').forEach(item => {
     item.classList.remove('is-loading');
     item.removeAttribute('aria-busy');
   });
@@ -17857,7 +17857,7 @@ function initMaterialViewer(asset) {
     material.needsUpdate=true;
     const info=descriptions[kind],name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
     if(name)name.textContent=info[0];if(desc)desc.textContent=info[1];
-    $$('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{
+    $$$('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{
       const on=btn.dataset.materialMap===kind;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
     });
   };
@@ -17865,7 +17865,7 @@ function initMaterialViewer(asset) {
     if(realMaps){clearMaterialMaps();material.map=await loadRealMap('base');material.roughnessMap=realMaps.roughness?await loadRealMap('roughness'):null;material.metalnessMap=realMaps.metallic?await loadRealMap('metallic'):null;material.aoMap=realMaps.ao?await loadRealMap('ao'):null;material.bumpMap=realMaps.height?await loadRealMap('height'):null;material.bumpScale=.065;material.aoMapIntensity=1.15;material.roughness=.82;material.metalness=.35;}
     else{const base=paint('base'),normal=paint('normal'),rough=paint('roughness'),metal=paint('metallic'),height=paint('height');clearMaterialMaps();material.map=base;material.normalMap=normal;material.roughnessMap=rough;material.metalnessMap=metal;material.bumpMap=height;material.bumpScale=.075;material.roughness=.42;material.metalness=.45;}
     material.color.set('#ffffff');material.needsUpdate=true;activeMap='all';
-    $$('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{btn.classList.remove('is-active');btn.setAttribute('aria-pressed','false');});
+    $$$('[data-material-map]',stage.closest('.material-detail-page')).forEach(btn=>{btn.classList.remove('is-active');btn.setAttribute('aria-pressed','false');});
     const name=$('[data-material-channel-name]'),desc=$('[data-material-channel-description]');
     if(name)name.textContent='All texture maps';if(desc)desc.textContent='Base color, normal, roughness, metallic and height applied together';
     showToast('All available texture maps applied');
@@ -17899,7 +17899,7 @@ function initMaterialViewer(asset) {
     if(mesh){mesh.geometry.dispose();scene.remove(mesh);}
     mesh=new THREE.Mesh(geometry,material);scene.add(mesh);
     const label=$('[data-material-shape-label]');if(label)label.textContent=next.toUpperCase()+' / PBR';
-    $$('[data-material-shape]',stage.closest('.material-detail-page')).forEach(btn=>{
+    $$$('[data-material-shape]',stage.closest('.material-detail-page')).forEach(btn=>{
       const on=btn.dataset.materialShape===next;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));
     });
   };
@@ -17977,11 +17977,11 @@ function initMaterialViewer(asset) {
     if(environment){
       const mode=environment.dataset.materialEnvironmentChoice;
       stage.dataset.materialEnvironment=mode;
-      $$('[data-material-environment-choice]',root).forEach(btn=>{const on=btn===environment;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});
+      $$$('[data-material-environment-choice]',root).forEach(btn=>{const on=btn===environment;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});
       return;
     }
     const light=e.target.closest('[data-material-light]');
-    if(light){lightMode=light.dataset.materialLight;$$('[data-material-light]',root).forEach(btn=>{const on=btn===light;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});const slider=$('[data-material-brightness]',root);setBrightness(slider?slider.value:100);}
+    if(light){lightMode=light.dataset.materialLight;$$$('[data-material-light]',root).forEach(btn=>{const on=btn===light;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));});const slider=$('[data-material-brightness]',root);setBrightness(slider?slider.value:100);}
     if(e.target.closest('[data-material-zoom-in]'))setZoom(zoom-.55);
     if(e.target.closest('[data-material-zoom-out]'))setZoom(zoom+.55);
     if(e.target.closest('[data-material-reset]')){rotX=-.2;rotY=.4;setZoom(6.3);setShape('sphere');}
@@ -20974,7 +20974,7 @@ function initEvents() {
       menuButton.setAttribute('aria-expanded', String(!isOpen));
       mobileNav.hidden = isOpen;
     });
-    $$('a', mobileNav).forEach(link => link.addEventListener('click', () => {
+    $$$('a', mobileNav).forEach(link => link.addEventListener('click', () => {
       menuButton.setAttribute('aria-expanded', 'false');
       mobileNav.hidden = true;
     }));
