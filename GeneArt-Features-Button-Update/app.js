@@ -21325,8 +21325,10 @@ function initGeneArt() {
   // Keep catalogue rendering independent from optional UI initializers. A fault in
   // sounds, themes or the animated hero must not disable category and asset browsing.
   runGeneArtStartupStep('event bindings', initEvents);
-  runGeneArtStartupStep('category cards', renderCategories);
-  runGeneArtStartupStep('asset catalogue', renderAssets);
+  const categoryCardsReady = runGeneArtStartupStep('category cards', renderCategories);
+  const assetCatalogueReady = runGeneArtStartupStep('asset catalogue', renderAssets);
+  window.__GENEART_CATALOGUE_READY__ = categoryCardsReady && assetCatalogueReady;
+  document.documentElement.dataset.geneArtCatalogueReady = window.__GENEART_CATALOGUE_READY__ ? 'true' : 'false';
   runGeneArtStartupStep('feature button fallback', bindGeneArtFeatureButtonFallback);
   runGeneArtStartupStep('interface sounds', initSound);
   runGeneArtStartupStep('site theme', initSiteTheme);
