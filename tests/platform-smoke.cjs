@@ -71,8 +71,10 @@ const BASE = 'http://127.0.0.1:8787';
     });
     page.on('requestfailed', request => failedRequests.push(request.url() + ' :: ' + (request.failure()?.errorText || 'failed')));
 
-    const homeResponse = await page.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 60000 });
+    const homeResponse = await page.goto(BASE + '/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     assert(homeResponse && homeResponse.ok(), 'Homepage did not load successfully');
+    await page.locator('#categoryGrid [data-category]').first().waitFor({ state: 'visible' });
+    await page.locator('#assetGrid .asset-card').first().waitFor({ state: 'visible' });
     await page.locator('#featuresButton').waitFor({ state: 'visible' });
 
     // Homepage overlay, category browsing and live search must respond.
