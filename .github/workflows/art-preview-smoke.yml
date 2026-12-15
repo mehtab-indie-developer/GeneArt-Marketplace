@@ -1,0 +1,55 @@
+name: GeneArt Art preview smoke tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'GeneArt-Features-Button-Update/app.js'
+      - 'GeneArt-Features-Button-Update/index.html'
+      - 'GeneArt-Features-Button-Update/assets/wallpapers/**'
+      - 'GeneArt-Features-Button-Update/assets/art-library/**'
+      - 'tests/art-preview-smoke.cjs'
+      - '.github/workflows/art-preview-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geneart-art-preview-smoke
+  cancel-in-progress: true
+
+jobs:
+  art-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test tools
+        run: |
+          npm install --no-save wrangler playwright
+          npx playwright install --with-deps chromium
+      - name: Start the real Cloudflare Worker locally
+        run: |
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/geneart-art-worker.log 2>&1 &
+          echo $! > /tmp/geneart-art-worker.pid
+          for i in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:8787/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/geneart-art-worker.log
+          exit 1
+      - name: Test every Art preview type in Chromium
+        run: node tests/art-preview-smoke.cjs
+      - name: Upload Art preview screenshot on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geneart-art-preview-failure
+          path: test-results/*.png
+          if-no-files-found: ignore
