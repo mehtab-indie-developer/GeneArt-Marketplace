@@ -17,9 +17,9 @@ const BASE = 'http://127.0.0.1:8788';
 
     await page.locator('#categoryGrid [data-category="VFX"]').click();
     const cards = page.locator('#assetGrid .asset-card');
-    await page.waitForFunction(() => document.querySelectorAll('#assetGrid .asset-card').length === 4, null, { timeout: 10000 });
-    assert.equal(await cards.count(), 4, 'VFX must contain four original source packs.');
-    const expectedIds = ['vfx-kenney-particle-pack','vfx-kenney-smoke-particles','vfx-kenney-light-masks','vfx-kenney-splat-pack'];
+    await page.waitForFunction(() => document.querySelectorAll('#assetGrid .asset-card').length === 8, null, { timeout: 10000 });
+    assert.equal(await cards.count(), 8, 'VFX must show all eight published source packs.');
+    const expectedIds = ['vfx-kenney-particle-pack','vfx-kenney-smoke-particles','vfx-kenney-light-masks','vfx-kenney-splat-pack','vfx-oga-particle-lights','vfx-oga-thick-fog','vfx-oga-flare-effect','vfx-oga-explosion'];
     for (const id of expectedIds) {
       assert.equal(await page.locator('#assetGrid [data-open-asset="' + id + '"]').count(), 1, 'Missing VFX source pack: ' + id);
     }
