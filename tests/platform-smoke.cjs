@@ -84,6 +84,22 @@ const BASE = 'http://127.0.0.1:8787';
     const initialAssetCards = await page.locator('#assetGrid .asset-card').count();
     assert(initialAssetCards > 0, 'Category browsing did not show any asset cards');
 
+    // ZGene original music uses a dedicated animated player, separate from short UI sounds.
+    await page.locator('#categoryGrid [data-category="Audio"]').click();
+    await page.locator('#assetGrid [data-open-asset="zgn-lost-in-the-shadows"]').waitFor({ state: 'visible' });
+    await page.locator('#assetGrid [data-open-asset="zgn-lost-in-the-shadows"]').click();
+    await page.locator('.ga-music-detail-page').waitFor({ state: 'visible' });
+    assert((await page.locator('.ga-music-hero-copy').innerText()).includes('Lost in the Shadows'),
+      'Music detail did not show its scene title');
+    assert.equal(await page.locator('[data-ga-music-play]').isDisabled(), true,
+      'Hosted playback must not claim readiness while the master MP3 is unpublished');
+    assert.equal(await page.locator('[data-ga-music-download]').getAttribute('aria-disabled'), 'true',
+      'Download must remain pending until the MP3 is available');
+    assert((await page.locator('.ga-music-related').innerText()).includes('Related music'),
+      'The related music section is missing');
+    await page.keyboard.press('Escape');
+    await page.locator('#modalBackdrop').waitFor({ state: 'hidden' });
+
     // Art category regression: changing category must clear stale type/search filters.
     await page.locator('#typeFilter').selectOption('3d');
     await page.locator('#assetSearch').fill('this-search-must-not-carry-into-art');
