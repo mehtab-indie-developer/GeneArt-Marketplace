@@ -28,6 +28,11 @@ jobs:
       - name: Check out main
         uses: actions/checkout@v6
 
+      - name: Verify the 97 WebP painting previews are included
+        run: |
+          test "$(find GeneArt-Features-Button-Update/assets/paintings/preview -maxdepth 1 -name '*.webp' | wc -l)" -eq 97
+          grep -q "geneart-uploaded-painting-097" GeneArt-Features-Button-Update/app.js
+
       - name: Deploy Worker and static site
         uses: cloudflare/wrangler-action@v4
         with:
