@@ -13429,7 +13429,418 @@ const ASSETS = [
     "featured": true,
     "date": "2026-12-15",
     "downloads": []
+  },
+  {
+    id: 'geneart-sprite-sheet-slicer',
+    name: 'Sprite Sheet Slicer',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Offline HTML Utility',
+    origin: 'GeneArt Original',
+    price: 'Free',
+    image: 'assets/tools/geneart-covers/sprite-sheet-slicer.svg',
+    subcategories: ["Animation & Sprites","Offline Utilities","spritesheet"],
+    shortDescription: 'Split a game sprite sheet into individual transparent PNG frames. Set rows, columns and export scale, preview each frame, then download frames separately or in a batch.',
+    description: 'A practical sprite-sheet utility for 2D game development. Load a local image, divide it into a row-and-column grid, inspect every extracted frame and export transparent PNG files. The tool uses browser image decoding and Canvas; files are processed locally and are not uploaded.',
+    previewNote: 'GeneArt-created interface illustration for identification. The downloaded single-file HTML is the actual offline utility; this cover is not a live screenshot.',
+    previewHeading: 'GENEART TOOL COVER ART',
+    previewModeLabel: 'ORIGINAL COVER ART · NOT A SCREENSHOT',
+    appVersion: '1.0.0',
+    version: '1.0.0',
+    updatedDate: 'December 15, 2026 · GeneArt original release',
+    format: 'Single HTML file · offline browser utility',
+    fileSize: 'Single HTML file · size varies with this version',
+    compatibility: 'Modern Chrome · Edge · Firefox · Safari',
+    platforms: [{name:'Windows',icon:'⊞'},{name:'macOS',icon:'◉'},{name:'Linux',icon:'◆'}],
+    license: 'MIT License · GeneArt original',
+    licenseUrl: 'assets/tools/geneart-downloads/LICENSE.txt',
+    creatorName: 'ZGene Network Studio',
+    developer: 'ZGene Network Studio',
+    systemRequirements: ["Modern desktop or mobile browser with Canvas support.","Large source sheets require sufficient device memory."],
+    features: ["Load PNG, JPG, WebP and other browser-supported image formats.","Set the sprite grid with row and column counts.","Preview every extracted frame before saving.","Export individual PNG frames or trigger a batch of frame downloads.","Optional 2× or ½× frame output scale."],
+    installationSteps: [
+      'Download the single HTML file from GeneArt. No installer or ZIP extraction is required.',
+      'Open the downloaded HTML file in a modern web browser such as Chrome, Edge, Firefox or Safari.',
+      'Choose your local files in the tool and use its on-screen controls.',
+      'Save the generated output files to your device using the provided download buttons.'
+    ],
+    tags: ["GeneArt","Offline Tool","No Uploads","Sprite Sheets","2D Animation","Game Art"],
+    featured: true,
+    date: '2026-12-15',
+    downloads: [
+      { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/sprite-sheet-slicer.html', downloadName: 'GeneArt-Sprite-Sheet-Slicer.html', local: true }
+    ]
+  },
+  {
+    id: 'geneart-sprite-animation-preview',
+    name: 'Sprite Animation Previewer',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Offline HTML Utility',
+    origin: 'GeneArt Original',
+    price: 'Free',
+    image: 'assets/tools/geneart-covers/sprite-animation-preview.svg',
+    subcategories: ["Animation & Sprites","Offline Utilities","animation"],
+    shortDescription: 'Play a row-major sprite sheet, set its frame rate, step through frames and export the current frame as PNG.',
+    description: 'A lightweight animation previewer for game artists. Import a sprite sheet, set the row and column grid, choose playback speed from 1 to 60 FPS, loop the sequence, step frame-by-frame and save the current frame. The utility previews the sheet in your browser without uploading the image.',
+    previewNote: 'GeneArt-created interface illustration for identification. The downloaded single-file HTML is the actual offline utility; this cover is not a live screenshot.',
+    previewHeading: 'GENEART TOOL COVER ART',
+    previewModeLabel: 'ORIGINAL COVER ART · NOT A SCREENSHOT',
+    appVersion: '1.0.0',
+    version: '1.0.0',
+    updatedDate: 'December 15, 2026 · GeneArt original release',
+    format: 'Single HTML file · offline browser utility',
+    fileSize: 'Single HTML file · size varies with this version',
+    compatibility: 'Modern Chrome · Edge · Firefox · Safari',
+    platforms: [{name:'Windows',icon:'⊞'},{name:'macOS',icon:'◉'},{name:'Linux',icon:'◆'}],
+    license: 'MIT License · GeneArt original',
+    licenseUrl: 'assets/tools/geneart-downloads/LICENSE.txt',
+    creatorName: 'ZGene Network Studio',
+    developer: 'ZGene Network Studio',
+    systemRequirements: ["Modern browser with JavaScript and Canvas support.","Use a grid that matches the source sheet layout."],
+    features: ["Loop a sprite sheet in row-major order.","Set rows, columns and playback FPS.","Pause playback or step forward one frame.","Export the currently displayed frame as PNG.","Runs locally without external libraries."],
+    installationSteps: [
+      'Download the single HTML file from GeneArt. No installer or ZIP extraction is required.',
+      'Open the downloaded HTML file in a modern web browser such as Chrome, Edge, Firefox or Safari.',
+      'Choose your local files in the tool and use its on-screen controls.',
+      'Save the generated output files to your device using the provided download buttons.'
+    ],
+    tags: ["GeneArt","Offline Tool","No Uploads","Sprite Sheets","Animation","Frame Timing"],
+    featured: true,
+    date: '2026-12-15',
+    downloads: [
+      { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/sprite-animation-preview.html', downloadName: 'GeneArt-Sprite-Animation-Previewer.html', local: true }
+    ]
+  },
+  {
+    id: 'geneart-texture-tile-preview',
+    name: 'Texture Tile Previewer',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Offline HTML Utility',
+    origin: 'GeneArt Original',
+    price: 'Free',
+    image: 'assets/tools/geneart-covers/texture-tile-preview.svg',
+    subcategories: ["Materials & Textures","Offline Utilities","texture"],
+    shortDescription: 'Inspect a texture as a repeating tile grid, adjust horizontal and vertical repetition, export a tiled PNG and copy a CSS background snippet.',
+    description: 'A texture review utility for environment artists. Load a local image and inspect repetition at configurable horizontal and vertical tile counts. Export a larger repeated PNG to study seams and copy a CSS background snippet for web-based material previews. It does not automatically repair texture seams; it helps reveal visible repetition and edge mismatches.',
+    previewNote: 'GeneArt-created interface illustration for identification. The downloaded single-file HTML is the actual offline utility; this cover is not a live screenshot.',
+    previewHeading: 'GENEART TOOL COVER ART',
+    previewModeLabel: 'ORIGINAL COVER ART · NOT A SCREENSHOT',
+    appVersion: '1.0.0',
+    version: '1.0.0',
+    updatedDate: 'December 15, 2026 · GeneArt original release',
+    format: 'Single HTML file · offline browser utility',
+    fileSize: 'Single HTML file · size varies with this version',
+    compatibility: 'Modern Chrome · Edge · Firefox · Safari',
+    platforms: [{name:'Windows',icon:'⊞'},{name:'macOS',icon:'◉'},{name:'Linux',icon:'◆'}],
+    license: 'MIT License · GeneArt original',
+    licenseUrl: 'assets/tools/geneart-downloads/LICENSE.txt',
+    creatorName: 'ZGene Network Studio',
+    developer: 'ZGene Network Studio',
+    systemRequirements: ["Modern browser with Canvas and local file support.","High repeat counts create larger exported images."],
+    features: ["Preview repeated texture patterns from 1×1 to 12×12.","Change the preview background.","Export a tiled PNG reference image.","Copy CSS background properties for a local texture.","No file upload or remote service."],
+    installationSteps: [
+      'Download the single HTML file from GeneArt. No installer or ZIP extraction is required.',
+      'Open the downloaded HTML file in a modern web browser such as Chrome, Edge, Firefox or Safari.',
+      'Choose your local files in the tool and use its on-screen controls.',
+      'Save the generated output files to your device using the provided download buttons.'
+    ],
+    tags: ["GeneArt","Offline Tool","No Uploads","Textures","Materials","Seam Preview"],
+    featured: true,
+    date: '2026-12-15',
+    downloads: [
+      { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/texture-tile-preview.html', downloadName: 'GeneArt-Texture-Tile-Previewer.html', local: true }
+    ]
+  },
+  {
+    id: 'geneart-pbr-map-inspector',
+    name: 'PBR Map Inspector',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Offline HTML Utility',
+    origin: 'GeneArt Original',
+    price: 'Free',
+    image: 'assets/tools/geneart-covers/pbr-map-inspector.svg',
+    subcategories: ["Materials & Textures","Offline Utilities","pbr"],
+    shortDescription: 'Load Base Color, Normal, Roughness, Metallic, Ambient Occlusion and Height maps, switch between them and download the selected source map.',
+    description: 'A simple PBR texture-set inspector for game environment and material workflows. Load the maps for one material and switch between them in a single viewer. Check that files are present, inspect their dimensions visually and re-download the selected map. This is a 2D map inspector, not a physically based 3D shader renderer.',
+    previewNote: 'GeneArt-created interface illustration for identification. The downloaded single-file HTML is the actual offline utility; this cover is not a live screenshot.',
+    previewHeading: 'GENEART TOOL COVER ART',
+    previewModeLabel: 'ORIGINAL COVER ART · NOT A SCREENSHOT',
+    appVersion: '1.0.0',
+    version: '1.0.0',
+    updatedDate: 'December 15, 2026 · GeneArt original release',
+    format: 'Single HTML file · offline browser utility',
+    fileSize: 'Single HTML file · size varies with this version',
+    compatibility: 'Modern Chrome · Edge · Firefox · Safari',
+    platforms: [{name:'Windows',icon:'⊞'},{name:'macOS',icon:'◉'},{name:'Linux',icon:'◆'}],
+    license: 'MIT License · GeneArt original',
+    licenseUrl: 'assets/tools/geneart-downloads/LICENSE.txt',
+    creatorName: 'ZGene Network Studio',
+    developer: 'ZGene Network Studio',
+    systemRequirements: ["Modern browser with local image decoding support.","Use matching map dimensions for a consistent material set."],
+    features: ["Load six common PBR map types.","Switch between loaded maps in one preview stage.","See source filename and approximate file size.","Download the currently selected original map.","Process files locally in the browser."],
+    installationSteps: [
+      'Download the single HTML file from GeneArt. No installer or ZIP extraction is required.',
+      'Open the downloaded HTML file in a modern web browser such as Chrome, Edge, Firefox or Safari.',
+      'Choose your local files in the tool and use its on-screen controls.',
+      'Save the generated output files to your device using the provided download buttons.'
+    ],
+    tags: ["GeneArt","Offline Tool","No Uploads","PBR","Base Color","Normal Map","Roughness","Metallic","AO","Height"],
+    featured: true,
+    date: '2026-12-15',
+    downloads: [
+      { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/pbr-map-inspector.html', downloadName: 'GeneArt-PBR-Map-Inspector.html', local: true }
+    ]
+  },
+  {
+    id: 'geneart-batch-image-converter',
+    name: 'Batch Image Converter',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Offline HTML Utility',
+    origin: 'GeneArt Original',
+    price: 'Free',
+    image: 'assets/tools/geneart-covers/batch-image-converter.svg',
+    subcategories: ["Image Utilities","Offline Utilities","image-converter"],
+    shortDescription: 'Convert multiple images to WebP, JPEG or PNG, set a maximum output width and choose quality for lossy formats.',
+    description: 'A browser-based batch image converter for game UI, thumbnails and artwork workflows. Select multiple local images, choose WebP, JPEG or PNG, set a maximum width and adjust lossy output quality. Each converted image gets its own download button. No image is uploaded to GeneArt or a third-party server.',
+    previewNote: 'GeneArt-created interface illustration for identification. The downloaded single-file HTML is the actual offline utility; this cover is not a live screenshot.',
+    previewHeading: 'GENEART TOOL COVER ART',
+    previewModeLabel: 'ORIGINAL COVER ART · NOT A SCREENSHOT',
+    appVersion: '1.0.0',
+    version: '1.0.0',
+    updatedDate: 'December 15, 2026 · GeneArt original release',
+    format: 'Single HTML file · offline browser utility',
+    fileSize: 'Single HTML file · size varies with this version',
+    compatibility: 'Modern Chrome · Edge · Firefox · Safari',
+    platforms: [{name:'Windows',icon:'⊞'},{name:'macOS',icon:'◉'},{name:'Linux',icon:'◆'}],
+    license: 'MIT License · GeneArt original',
+    licenseUrl: 'assets/tools/geneart-downloads/LICENSE.txt',
+    creatorName: 'ZGene Network Studio',
+    developer: 'ZGene Network Studio',
+    systemRequirements: ["Modern browser with Canvas and createImageBitmap support.","Large image batches can use significant RAM."],
+    features: ["Select multiple input images at once.","Convert to WebP, JPEG or PNG.","Resize proportionally to a maximum width.","Adjust WebP/JPEG quality.","Download each converted file separately."],
+    installationSteps: [
+      'Download the single HTML file from GeneArt. No installer or ZIP extraction is required.',
+      'Open the downloaded HTML file in a modern web browser such as Chrome, Edge, Firefox or Safari.',
+      'Choose your local files in the tool and use its on-screen controls.',
+      'Save the generated output files to your device using the provided download buttons.'
+    ],
+    tags: ["GeneArt","Offline Tool","No Uploads","Image Conversion","WebP","JPEG","PNG","Batch Resize"],
+    featured: true,
+    date: '2026-12-15',
+    downloads: [
+      { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/batch-image-converter.html', downloadName: 'GeneArt-Batch-Image-Converter.html', local: true }
+    ]
+  },
+  {
+    id: 'geneart-image-palette-extractor',
+    name: 'Image Palette Extractor',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Offline HTML Utility',
+    origin: 'GeneArt Original',
+    price: 'Free',
+    image: 'assets/tools/geneart-covers/image-palette-extractor.svg',
+    subcategories: ["Image Utilities","Offline Utilities","palette"],
+    shortDescription: 'Sample an image to create a compact color palette. Copy HEX values or download them as a text palette.',
+    description: 'A quick color-reference tool for concept art, game UI and material design. Load a local image, sample its colors, choose a palette size and copy the resulting HEX values. The extracted palette is a lightweight sampled approximation, not a perceptual color-science analysis.',
+    previewNote: 'GeneArt-created interface illustration for identification. The downloaded single-file HTML is the actual offline utility; this cover is not a live screenshot.',
+    previewHeading: 'GENEART TOOL COVER ART',
+    previewModeLabel: 'ORIGINAL COVER ART · NOT A SCREENSHOT',
+    appVersion: '1.0.0',
+    version: '1.0.0',
+    updatedDate: 'December 15, 2026 · GeneArt original release',
+    format: 'Single HTML file · offline browser utility',
+    fileSize: 'Single HTML file · size varies with this version',
+    compatibility: 'Modern Chrome · Edge · Firefox · Safari',
+    platforms: [{name:'Windows',icon:'⊞'},{name:'macOS',icon:'◉'},{name:'Linux',icon:'◆'}],
+    license: 'MIT License · GeneArt original',
+    licenseUrl: 'assets/tools/geneart-downloads/LICENSE.txt',
+    creatorName: 'ZGene Network Studio',
+    developer: 'ZGene Network Studio',
+    systemRequirements: ["Modern browser with Canvas and Clipboard API support.","Clipboard copy may require a secure context or browser permission."],
+    features: ["Sample local images to find common colors.","Choose 5, 8, 12 or 16 palette swatches.","Copy individual HEX values or the whole palette.","Download a plain-text HEX palette.","Everything runs locally."],
+    installationSteps: [
+      'Download the single HTML file from GeneArt. No installer or ZIP extraction is required.',
+      'Open the downloaded HTML file in a modern web browser such as Chrome, Edge, Firefox or Safari.',
+      'Choose your local files in the tool and use its on-screen controls.',
+      'Save the generated output files to your device using the provided download buttons.'
+    ],
+    tags: ["GeneArt","Offline Tool","No Uploads","Color Palette","HEX","Concept Art","Game UI"],
+    featured: true,
+    date: '2026-12-15',
+    downloads: [
+      { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/palette-extractor.html', downloadName: 'GeneArt-Image-Palette-Extractor.html', local: true }
+    ]
+  },
+  {
+    id: 'geneart-svg-cleaner',
+    name: 'SVG Cleaner & Preview',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Offline HTML Utility',
+    origin: 'GeneArt Original',
+    price: 'Free',
+    image: 'assets/tools/geneart-covers/svg-cleaner.svg',
+    subcategories: ["Image Utilities","Offline Utilities","svg"],
+    shortDescription: 'Validate an SVG, remove XML comments and common editor metadata, strip scripts and event-handler attributes, preview the result and save a cleaned SVG.',
+    description: 'A small SVG maintenance utility for icons, UI assets and vector artwork. Paste SVG markup or load a local SVG file, parse and validate the XML, remove comments and common editor-only metadata, strip script and event-handler content, preview the cleaned vector and save the result. It is a basic cleaner, not a full SVG optimizer.',
+    previewNote: 'GeneArt-created interface illustration for identification. The downloaded single-file HTML is the actual offline utility; this cover is not a live screenshot.',
+    previewHeading: 'GENEART TOOL COVER ART',
+    previewModeLabel: 'ORIGINAL COVER ART · NOT A SCREENSHOT',
+    appVersion: '1.0.0',
+    version: '1.0.0',
+    updatedDate: 'December 15, 2026 · GeneArt original release',
+    format: 'Single HTML file · offline browser utility',
+    fileSize: 'Single HTML file · size varies with this version',
+    compatibility: 'Modern Chrome · Edge · Firefox · Safari',
+    platforms: [{name:'Windows',icon:'⊞'},{name:'macOS',icon:'◉'},{name:'Linux',icon:'◆'}],
+    license: 'MIT License · GeneArt original',
+    licenseUrl: 'assets/tools/geneart-downloads/LICENSE.txt',
+    creatorName: 'ZGene Network Studio',
+    developer: 'ZGene Network Studio',
+    systemRequirements: ["Modern browser with DOMParser and SVG image support.","Some editor-specific metadata or formatting may be removed."],
+    features: ["Load an SVG file or paste its markup.","Validate XML parsing and the root SVG element.","Remove comments, metadata, script and foreignObject elements.","Strip event-handler attributes and javascript: attribute values.","Preview and download the cleaned SVG."],
+    installationSteps: [
+      'Download the single HTML file from GeneArt. No installer or ZIP extraction is required.',
+      'Open the downloaded HTML file in a modern web browser such as Chrome, Edge, Firefox or Safari.',
+      'Choose your local files in the tool and use its on-screen controls.',
+      'Save the generated output files to your device using the provided download buttons.'
+    ],
+    tags: ["GeneArt","Offline Tool","No Uploads","SVG","Vector","Icons","UI Assets"],
+    featured: true,
+    date: '2026-12-15',
+    downloads: [
+      { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/svg-cleaner.html', downloadName: 'GeneArt-SVG-Cleaner.html', local: true }
+    ]
+  },
+  {
+    id: 'geneart-json-formatter',
+    name: 'JSON Formatter & Validator',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Offline HTML Utility',
+    origin: 'GeneArt Original',
+    price: 'Free',
+    image: 'assets/tools/geneart-covers/json-formatter.svg',
+    subcategories: ["Developer Utilities","Offline Utilities","json"],
+    shortDescription: 'Validate JSON syntax, format with readable indentation, minify for production, copy output and download a JSON file.',
+    description: 'A convenient offline JSON editor for game configuration, save data, localization and API payloads. Paste JSON, validate its syntax, format it with two-space indentation or minify it, then copy or download the output. The tool does not upload or store your data.',
+    previewNote: 'GeneArt-created interface illustration for identification. The downloaded single-file HTML is the actual offline utility; this cover is not a live screenshot.',
+    previewHeading: 'GENEART TOOL COVER ART',
+    previewModeLabel: 'ORIGINAL COVER ART · NOT A SCREENSHOT',
+    appVersion: '1.0.0',
+    version: '1.0.0',
+    updatedDate: 'December 15, 2026 · GeneArt original release',
+    format: 'Single HTML file · offline browser utility',
+    fileSize: 'Single HTML file · size varies with this version',
+    compatibility: 'Modern Chrome · Edge · Firefox · Safari',
+    platforms: [{name:'Windows',icon:'⊞'},{name:'macOS',icon:'◉'},{name:'Linux',icon:'◆'}],
+    license: 'MIT License · GeneArt original',
+    licenseUrl: 'assets/tools/geneart-downloads/LICENSE.txt',
+    creatorName: 'ZGene Network Studio',
+    developer: 'ZGene Network Studio',
+    systemRequirements: ["Modern browser with JavaScript enabled.","Clipboard copy may require browser permission."],
+    features: ["Validate JSON syntax and show parse errors.","Format JSON with two-space indentation.","Minify JSON into compact output.","Copy output or download a .json file.","No external JavaScript libraries."],
+    installationSteps: [
+      'Download the single HTML file from GeneArt. No installer or ZIP extraction is required.',
+      'Open the downloaded HTML file in a modern web browser such as Chrome, Edge, Firefox or Safari.',
+      'Choose your local files in the tool and use its on-screen controls.',
+      'Save the generated output files to your device using the provided download buttons.'
+    ],
+    tags: ["GeneArt","Offline Tool","No Uploads","JSON","Game Configuration","Save Data","Developer Tools"],
+    featured: true,
+    date: '2026-12-15',
+    downloads: [
+      { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/json-formatter-validator.html', downloadName: 'GeneArt-JSON-Formatter-Validator.html', local: true }
+    ]
+  },
+  {
+    id: 'geneart-game-resolution-calculator',
+    name: 'Game Resolution Calculator',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Offline HTML Utility',
+    origin: 'GeneArt Original',
+    price: 'Free',
+    image: 'assets/tools/geneart-covers/game-resolution-calculator.svg',
+    subcategories: ["Developer Utilities","Offline Utilities","resolution"],
+    shortDescription: 'Calculate output resolutions for common aspect ratios and inspect the largest matching viewport that fits inside a base display.',
+    description: 'A small resolution planning tool for desktop, ultrawide and mobile game layouts. Enter a base width and height, choose a target aspect ratio and scale multiplier, then see the calculated output dimensions and the largest matching viewport that fits inside the base display.',
+    previewNote: 'GeneArt-created interface illustration for identification. The downloaded single-file HTML is the actual offline utility; this cover is not a live screenshot.',
+    previewHeading: 'GENEART TOOL COVER ART',
+    previewModeLabel: 'ORIGINAL COVER ART · NOT A SCREENSHOT',
+    appVersion: '1.0.0',
+    version: '1.0.0',
+    updatedDate: 'December 15, 2026 · GeneArt original release',
+    format: 'Single HTML file · offline browser utility',
+    fileSize: 'Single HTML file · size varies with this version',
+    compatibility: 'Modern Chrome · Edge · Firefox · Safari',
+    platforms: [{name:'Windows',icon:'⊞'},{name:'macOS',icon:'◉'},{name:'Linux',icon:'◆'}],
+    license: 'MIT License · GeneArt original',
+    licenseUrl: 'assets/tools/geneart-downloads/LICENSE.txt',
+    creatorName: 'ZGene Network Studio',
+    developer: 'ZGene Network Studio',
+    systemRequirements: ["Modern browser with JavaScript enabled.","Calculations are geometric estimates and do not account for engine-specific dynamic resolution."],
+    features: ["Calculate common 16:9, 16:10, 21:9, 32:9, 9:16, 1:1 and 4:3 formats.","Apply 1×, 1.5×, 2×, 3× or 4× width scaling.","Calculate a contained viewport and unused space.","Useful for game viewport, HUD and UI mock-up planning."],
+    installationSteps: [
+      'Download the single HTML file from GeneArt. No installer or ZIP extraction is required.',
+      'Open the downloaded HTML file in a modern web browser such as Chrome, Edge, Firefox or Safari.',
+      'Choose your local files in the tool and use its on-screen controls.',
+      'Save the generated output files to your device using the provided download buttons.'
+    ],
+    tags: ["GeneArt","Offline Tool","No Uploads","Resolution","Aspect Ratio","Mobile Games","UI Layout"],
+    featured: true,
+    date: '2026-12-15',
+    downloads: [
+      { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/game-resolution-calculator.html', downloadName: 'GeneArt-Game-Resolution-Calculator.html', local: true }
+    ]
+  },
+  {
+    id: 'geneart-texture-memory-estimator',
+    name: 'Texture Memory Estimator',
+    category: 'Tools',
+    type: 'tool',
+    toolType: 'Offline HTML Utility',
+    origin: 'GeneArt Original',
+    price: 'Free',
+    image: 'assets/tools/geneart-covers/texture-memory-estimator.svg',
+    subcategories: ["Developer Utilities","Offline Utilities","memory"],
+    shortDescription: 'Estimate memory for a set of game textures using common pixel formats, optional mipmaps and extra allocation overhead.',
+    description: 'A planning calculator for texture memory in game projects. Enter texture dimensions and count, choose an approximate pixel format, include a full mip chain and optional overhead, then estimate total and per-texture memory. The tool is an estimate; actual GPU allocation varies by engine, hardware, compression block rounding and platform.',
+    previewNote: 'GeneArt-created interface illustration for identification. The downloaded single-file HTML is the actual offline utility; this cover is not a live screenshot.',
+    previewHeading: 'GENEART TOOL COVER ART',
+    previewModeLabel: 'ORIGINAL COVER ART · NOT A SCREENSHOT',
+    appVersion: '1.0.0',
+    version: '1.0.0',
+    updatedDate: 'December 15, 2026 · GeneArt original release',
+    format: 'Single HTML file · offline browser utility',
+    fileSize: 'Single HTML file · size varies with this version',
+    compatibility: 'Modern Chrome · Edge · Firefox · Safari',
+    platforms: [{name:'Windows',icon:'⊞'},{name:'macOS',icon:'◉'},{name:'Linux',icon:'◆'}],
+    license: 'MIT License · GeneArt original',
+    licenseUrl: 'assets/tools/geneart-downloads/LICENSE.txt',
+    creatorName: 'ZGene Network Studio',
+    developer: 'ZGene Network Studio',
+    systemRequirements: ["Modern browser with JavaScript enabled.","Compression formats and actual allocations vary by GPU and game engine."],
+    features: ["Estimate RGBA8, BC1/BC4, BC3/BC7, ASTC and RGBA16F memory.","Include or exclude a mip chain.","Add optional allocation overhead.","See total and per-texture MiB/GiB estimates.","Useful for mobile and desktop texture budgets."],
+    installationSteps: [
+      'Download the single HTML file from GeneArt. No installer or ZIP extraction is required.',
+      'Open the downloaded HTML file in a modern web browser such as Chrome, Edge, Firefox or Safari.',
+      'Choose your local files in the tool and use its on-screen controls.',
+      'Save the generated output files to your device using the provided download buttons.'
+    ],
+    tags: ["GeneArt","Offline Tool","No Uploads","Texture Memory","GPU Budget","Compression","Mipmaps"],
+    featured: true,
+    date: '2026-12-15',
+    downloads: [
+      { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/texture-memory-estimator.html', downloadName: 'GeneArt-Texture-Memory-Estimator.html', local: true }
+    ]
   }
+
 ];
  
 // Real UI Audio files uploaded individually to assets/sound-1.
@@ -17575,14 +17986,18 @@ function showToolAsset(asset) {
     .filter(item => item.safeUrl);
   const downloadMarkup = downloads.length
     ? '<div class="ga-tool-download-list">' + downloads.map(item =>
-        '<a class="ga-tool-download-row" href="' + escapeHTML(item.safeUrl) + '" rel="noopener"><span><strong>' +
+        '<a class="ga-tool-download-row" href="' + escapeHTML(item.safeUrl) + '"' +
+        (item.local ? ' download="' + escapeHTML(item.downloadName || 'GeneArt-tool.html') + '"' : ' target="_blank"') +
+        ' rel="noopener noreferrer"><span><strong>' +
         escapeHTML(item.label || item.format || 'Download') + '</strong><small>' +
         escapeHTML(item.platform || item.format || 'Tool package') +
         '</small></span><b>↓</b></a>'
       ).join('') + '</div>'
     : '<div class="ga-tool-download-empty"><span class="ga-tool-download-icon">↓</span><span><strong>Official download not linked</strong><small>The publisher has not supplied a verified package link for this listing.</small></span></div>';
   const primaryDownload = downloads.length
-    ? '<a class="ga-tool-download-button" href="' + escapeHTML(downloads[0].safeUrl) + '" target="_blank" rel="noopener noreferrer">↓ &nbsp; ' + escapeHTML(asset.downloadButtonLabel || 'DOWNLOAD TOOL') + '</a>'
+    ? '<a class="ga-tool-download-button" href="' + escapeHTML(downloads[0].safeUrl) + '"' +
+      (downloads[0].local ? ' download="' + escapeHTML(downloads[0].downloadName || 'GeneArt-tool.html') + '"' : ' target="_blank"') +
+      ' rel="noopener noreferrer">↓ &nbsp; ' + escapeHTML(asset.downloadButtonLabel || 'DOWNLOAD TOOL') + '</a>'
     : '<button class="ga-tool-download-button is-disabled" type="button" disabled>↓ &nbsp; DOWNLOAD NOT ADDED</button>';
   const videoMarkup = videoUrl
     ? '<video class="ga-tool-video" controls autoplay muted loop playsinline poster="' + escapeHTML(firstImage) + '"><source src="' + escapeHTML(videoUrl) + '">Your browser does not support embedded video.</video><span class="ga-tool-preview-mode">HOW IT WORKS · VIDEO</span>'
@@ -17670,7 +18085,7 @@ function showToolAsset(asset) {
               '<div class="ga-tools-product-icon"><img src="' + escapeHTML(asset.image || '') + '" alt="' + escapeHTML(asset.name) + ' icon" decoding="async"></div>' +
               '<div class="ga-tools-product-title"><span>GENEART TOOL LISTING</span><h1 id="modalTitle">' + escapeHTML(asset.name) + '</h1><p>' + escapeHTML(type) + '</p></div>' +
             '</div>' +
-            '<div class="ga-tools-demo-label">' + (asset.sourceUrl ? 'OFFICIAL THIRD-PARTY TOOL' : 'SOURCE DETAILS NOT PROVIDED') + '</div>' +
+            '<div class="ga-tools-demo-label">' + (asset.origin === 'GeneArt Original' ? 'GENEART ORIGINAL · OFFLINE UTILITY' : (asset.sourceUrl ? 'OFFICIAL THIRD-PARTY TOOL' : 'SOURCE DETAILS NOT PROVIDED')) + '</div>' +
             '<p class="ga-tools-short-description">' + escapeHTML(asset.shortDescription || asset.description || 'Tool information will be added by the creator.') + '</p>' +
             '<div class="ga-tools-meta-grid">' +
               '<div><small>VERSION</small><strong>' + escapeHTML(clean(asset.appVersion || asset.version) || '—') + '</strong></div>' +
