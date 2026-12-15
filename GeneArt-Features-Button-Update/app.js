@@ -19473,6 +19473,7 @@ function showAnimationAsset(asset) {
     );
   }
 }
+let geneArtArtRuntime = null;
 function geneArtResolveAssetUrl(path) {
   if (!path) return '';
   try {
