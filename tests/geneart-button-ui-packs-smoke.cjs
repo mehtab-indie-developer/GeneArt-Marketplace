@@ -26,7 +26,10 @@ const PACK_IDS = [
     });
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 60000 });
+    const homeResponse = await page.goto(BASE + '/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    assert(homeResponse && homeResponse.ok(), 'Homepage did not load successfully');
+    await page.locator('#categoryGrid [data-category]').first().waitFor({ state: 'visible' });
+    await page.locator('#assetGrid .asset-card').first().waitFor({ state: 'visible' });
 
     const uiCategory = page.locator('#categoryGrid [data-category="UI"]');
     await uiCategory.waitFor({ state: 'visible' });
