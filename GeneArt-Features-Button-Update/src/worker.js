@@ -248,8 +248,8 @@ function musicMasterJson(available, size, storageConfigured) {
     ok: true,
     available,
     storageConfigured,
-    url: available ? GENEART_MUSIC_MASTER_RAW_URL : null,
-    downloadUrl: available ? GENEART_MUSIC_MASTER_RAW_URL : null,
+    url: available ? "/api/audio-master?stream=1" : null,
+    downloadUrl: available ? "/api/audio-master?download=1" : null,
     size: available ? size : null
   };
 }
@@ -265,6 +265,34 @@ async function handleGeneArtMusicMaster(request, env, url) {
   }
 
   try {
+    const download = url.searchParams.get("download") === "1";
+    const stream = url.searchParams.get("stream") === "1";
+    if ((request.method === "GET" || request.method === "HEAD") && (download || stream)) {
+      const upstreamHeaders = new Headers();
+      const range = request.headers.get("Range");
+      if (range) upstreamHeaders.set("Range", range);
+      const upstream = await fetch(GENEART_MUSIC_MASTER_RAW_URL, {
+        method: request.method,
+        headers: upstreamHeaders
+      });
+      if (!upstream.ok) {
+        return jsonResponse({ ok: false, code: "music-file-not-found", error: "The original MP3 is not available in the GitHub repository yet." }, 404, origin);
+      }
+      const headers = new Headers(corsHeaders);
+      headers.set("Content-Type", "audio/mpeg");
+      headers.set("Cache-Control", "public, max-age=86400");
+      headers.set("Accept-Ranges", "bytes");
+      headers.set("Content-Disposition", (download ? "attachment" : "inline") + '; filename="Lost in the Shadows.mp3"');
+      const length = upstream.headers.get("Content-Length");
+      if (length) headers.set("Content-Length", length);
+      const contentRange = upstream.headers.get("Content-Range");
+      if (contentRange) headers.set("Content-Range", contentRange);
+      return new Response(request.method === "HEAD" ? null : upstream.body, {
+        status: upstream.status,
+        headers
+      });
+    }
+
     if (request.method === "GET" || request.method === "HEAD") {
       const check = await fetch(GENEART_MUSIC_MASTER_RAW_URL, {
         method: "HEAD",
