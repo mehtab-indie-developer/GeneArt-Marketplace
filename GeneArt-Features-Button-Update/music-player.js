@@ -12,9 +12,16 @@ platforms:[{name:'Web',icon:'◎'}],tags:['original music','cinematic','atmosphe
 featured:true,date:'2026-12-15',downloads:[],musicPlayer:true,musicScene:'autumn-railway',audioPublished:false};
 if(!ASSETS.some(item=>item&&item.id===track.id))ASSETS.push(track);
 function musicCard(asset){
- return '<article class="asset-card ga-music-track-card" data-audio-asset="'+escapeHTML(asset.id)+'"><button class="ga-music-track-open" type="button" data-open-asset="'+escapeHTML(asset.id)+'" aria-label="Open '+escapeHTML(asset.name)+' music player">'+
- '<span class="ga-music-card-art"><span class="ga-music-card-moon"></span><span class="ga-music-card-tree ga-music-card-tree-a"></span><span class="ga-music-card-tree ga-music-card-tree-b"></span><span class="ga-music-card-track"></span><span class="ga-music-card-train"></span><span class="ga-music-card-title">LOST IN THE SHADOWS</span><span class="ga-music-card-studio">ZGENE NETWORK STUDIO</span></span>'+
- '<span class="ga-music-card-copy"><small>ORIGINAL MUSIC · ZGENE NETWORK STUDIO</small><strong>'+escapeHTML(asset.name)+'</strong><span>3:49 · MP3 · 48 kHz Stereo</span><em>OPEN FULL MUSIC EXPERIENCE ↗</em></span></button></article>';
+ const saved=Array.isArray(state.saved)&&state.saved.includes(asset.id);
+ const origin=typeof creatorOriginBadgeMarkup==='function'?creatorOriginBadgeMarkup(asset):'<span>ZGENE NETWORK STUDIO</span>';
+ return '<article class="asset-card asset-card-audio ga-music-track-card" data-audio-asset="'+escapeHTML(asset.id)+'">'+
+ '<a class="asset-card-link" href="#asset-'+escapeHTML(asset.id)+'" data-open-asset="'+escapeHTML(asset.id)+'" aria-label="Open '+escapeHTML(asset.name)+' details">'+
+ '<div class="asset-preview asset-preview-audio ga-music-card-art">'+
+ '<span class="ga-music-card-moon"></span><span class="ga-music-card-tree ga-music-card-tree-a"></span><span class="ga-music-card-tree ga-music-card-tree-b"></span><span class="ga-music-card-track"></span><span class="ga-music-card-train"></span><span class="ga-music-card-title">LOST IN THE SHADOWS</span><span class="ga-music-card-studio">ZGENE NETWORK STUDIO</span>'+
+ '<span class="asset-kind">Audio</span><span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span></div>'+
+ '<div class="asset-body"><span class="asset-category">Audio</span><div class="asset-origin-line">'+origin+'</div>'+
+ '<h3 title="'+escapeHTML(asset.name)+'">'+escapeHTML(asset.name)+'</h3><div class="asset-foot"><span class="asset-price free">FREE RESOURCE</span><span class="asset-card-arrow" aria-hidden="true">↗</span></div></div></a>'+
+ '<button class="asset-save '+(saved?'is-saved':'')+'" type="button" data-save="'+escapeHTML(asset.id)+'" aria-label="'+(saved?'Remove from':'Save to')+' saved assets" aria-pressed="'+saved+'">'+(saved?'♥':'♡')+'</button></article>';
 }
 const originalAssetCard=assetCard;
 assetCard=function(asset){return asset&&asset.musicPlayer?musicCard(asset):originalAssetCard.apply(this,arguments);};
@@ -29,10 +36,10 @@ function sceneMarkup(asset){
  '<div class="ga-music-leaf-layer" aria-hidden="true">'+leaves+'</div><div class="ga-music-firefly-layer" aria-hidden="true">'+fireflies+'</div><div class="ga-music-scene-vignette"></div>'+
  '<div class="ga-music-scene-topline"><span>ZGNS / ORIGINAL SOUNDTRACK</span><span>THE LAST TRAIN THROUGH AUTUMN</span></div>'+
  '<div class="ga-music-hero-copy"><small>AN ATMOSPHERIC JOURNEY BY ZGENE NETWORK STUDIO</small><h1>'+escapeHTML(asset.name)+'</h1><p>Somewhere between the last light and the long way home.</p></div>'+
- '<div class="ga-music-scene-state" data-ga-music-status><i></i><span>MASTER FILE NOT PUBLISHED · LOAD YOUR MP3 TO LISTEN</span></div>'+
- '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play disabled><span>▶</span><b>MASTER FILE PENDING</b></button><button class="ga-music-load-button" type="button" data-ga-music-load>LOAD MP3 FROM DEVICE</button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
+ '<div class="ga-music-scene-state" data-ga-music-status><i></i><span>MASTER FILE NOT PUBLISHED · PUBLISH THE STUDIO MP3 TO PLAY</span></div>'+
+ '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play disabled><span>▶</span><b>MASTER FILE PENDING</b></button><button class="ga-music-load-button" type="button" data-ga-music-load>PUBLISH MASTER MP3</button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
  '<div class="ga-music-timeline"><span data-ga-music-current>0:00</span><input type="range" min="0" max="1000" value="0" step="1" data-ga-music-seek disabled aria-label="Seek through music"><span data-ga-music-duration>'+escapeHTML(asset.duration)+'</span></div>'+
- '<div class="ga-music-bottom-row"><span data-ga-music-file-state>LOCAL PLAYBACK READY WHEN MP3 IS LOADED</span><label>VOLUME <input type="range" min="0" max="1" step=".01" value=".82" data-ga-music-volume aria-label="Music volume"></label></div><div class="ga-music-waveform" aria-hidden="true">'+waves+'</div></div>'+
+ '<div class="ga-music-bottom-row"><span data-ga-music-file-state>PUBLISH THE STUDIO MASTER ONCE FOR ALL VISITORS</span><label>VOLUME <input type="range" min="0" max="1" step=".01" value=".82" data-ga-music-volume aria-label="Music volume"></label></div><div class="ga-music-waveform" aria-hidden="true">'+waves+'</div></div>'+
  '<input type="file" accept=".mp3,audio/mpeg" data-ga-music-local-input hidden><audio data-ga-music-audio preload="none" playsinline aria-label="Lost in the Shadows by ZGene Network Studio"></audio></section>';
 }
 function showMusic(asset){
@@ -64,7 +71,32 @@ function showMusic(asset){
  audio.addEventListener('ended',()=>{page.classList.remove('is-playing');play.innerHTML='<span>↻</span><b>PLAY AGAIN</b>';setStatus('TRACK COMPLETE','PLAYBACK COMPLETE · PLAY AGAIN');});
  audio.addEventListener('error',()=>{page.classList.remove('is-playing');setStatus('AUDIO FILE COULD NOT LOAD','CHECK THE MP3 FILE AND TRY AGAIN');showToast('The studio MP3 could not be loaded. Check the audio file path.');});
  load.addEventListener('click',()=>fileInput.click());
- fileInput.addEventListener('change',()=>{const file=fileInput.files&&fileInput.files[0];if(!file)return;if(!/\.mp3$/i.test(file.name)&&file.type!=='audio/mpeg'){showToast('Please choose an MP3 file.');fileInput.value='';return;}if(file.size>50*1024*1024){showToast('This MP3 is larger than the 50 MB player limit.');fileInput.value='';return;}if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);ready(objectUrl,file.name,true);});
+ fileInput.addEventListener('change',async()=>{
+  const file=fileInput.files&&fileInput.files[0];if(!file)return;
+  if(!/\.mp3$/i.test(file.name)&&file.type!=='audio/mpeg'){showToast('Please choose the original MP3 file.');fileInput.value='';return;}
+  if(file.size!==5334045){showToast('Please select the verified Lost in the Shadows MP3 (5,334,045 bytes).');fileInput.value='';return;}
+  load.disabled=true;load.textContent='PUBLISHING MASTER...';setStatus('PUBLISHING STUDIO MASTER','UPLOADING THE ORIGINAL MP3 FOR ALL VISITORS');
+  const form=new FormData();form.append('file',file,'Lost in the Shadows.mp3');
+  try{
+   const response=await fetch('/api/audio-master',{method:'POST',body:form,cache:'no-store'});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok||!result.ok||!result.available||!result.url)throw new Error(result.error||'The website could not publish the master MP3.');
+   ready(result.url,'Lost in the Shadows.mp3',false);setStatus('MASTER PUBLISHED · READY TO PLAY','ORIGINAL MP3 ONLINE · AVAILABLE TO EVERY VISITOR');
+   showToast('Lost in the Shadows is now published for all visitors.');
+  }catch(error){
+   if(objectUrl)URL.revokeObjectURL(objectUrl);
+   objectUrl=URL.createObjectURL(file);ready(objectUrl,file.name,true);
+   setStatus('LOCAL PLAYBACK READY · PUBLISH FAILED',String(error&&error.message||error).slice(0,120));
+   showToast('Local playback is ready, but online publishing failed: '+String(error&&error.message||error).slice(0,130));
+  }finally{load.disabled=false;load.textContent='PUBLISH MASTER MP3';}
+ });
+ fetch('/api/audio-master',{cache:'no-store'}).then(async response=>{
+  const result=await response.json().catch(()=>({}));
+  if(response.ok&&result.ok&&result.available&&result.url){
+   ready(result.url,'Lost in the Shadows.mp3',false);
+   setStatus('MASTER ONLINE · READY TO PLAY','ORIGINAL MP3 HOSTED · AVAILABLE TO EVERY VISITOR');
+  }
+ }).catch(error=>console.warn('GeneArt audio master status could not be checked:',error));
  play.addEventListener('click',async()=>{if(!audio.src){showToast('Load the original MP3 from your device first.');return;}if(!audio.paused){audio.pause();return;}try{await audio.play();}catch(e){setStatus('PLAYBACK COULD NOT START','BROWSER PLAYBACK ERROR · TRY AGAIN');console.warn('GeneArt music playback failed:',e);}});
  seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration)){audio.currentTime=Number(seek.value);update();}});
  volume.addEventListener('input',()=>{audio.volume=Number(volume.value);});

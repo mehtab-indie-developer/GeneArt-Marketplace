@@ -232,9 +232,99 @@ function textResponse(message, status) {
   });
 }
 
+
+const GENEART_MUSIC_MASTER_PATH = "GeneArt-Features-Button-Update/assets/audio/music/lost-in-the-shadows.mp3";
+const GENEART_MUSIC_MASTER_SHA256 = "89f1c680c0aeca7a04f58e659921e092a81fe0fe8890f8467398fa16f8cfdc04";
+const GENEART_MUSIC_MASTER_SIZE = 5334045;
+
+async function getGeneArtMusicMaster(token) {
+  const endpoint = "https://api.github.com/repos/" + PREVIEW_UPLOAD_REPO + "/contents/" +
+    GENEART_MUSIC_MASTER_PATH.split("/").map(encodeURIComponent).join("/") +
+    "?ref=" + encodeURIComponent(PREVIEW_UPLOAD_BRANCH);
+  const response = await fetch(endpoint, { headers: githubApiHeaders(token) });
+  const result = await response.json().catch(() => ({}));
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Could not check the music master in GitHub (HTTP " + response.status + ").");
+  return {
+    url: result.download_url || ("https://raw.githubusercontent.com/" + PREVIEW_UPLOAD_REPO + "/" +
+      PREVIEW_UPLOAD_BRANCH + "/" + GENEART_MUSIC_MASTER_PATH),
+    sha: result.sha || null,
+    size: result.size || null
+  };
+}
+
+async function handleGeneArtMusicMaster(request, env, url) {
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== url.origin) {
+    return jsonResponse({ ok: false, code: "origin-not-allowed", error: "Music uploads must come from the GeneArt website." }, 403, origin);
+  }
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
+  if (request.method !== "GET" && request.method !== "POST") {
+    return jsonResponse({ ok: false, code: "method-not-allowed", error: "Use GET or POST for the original music master." }, 405, origin);
+  }
+  if (!env.GENEART_GITHUB_TOKEN) {
+    return jsonResponse({ ok: false, code: "music-storage-not-configured", error: "Secure music storage is not configured on the GeneArt Worker." }, 503, origin);
+  }
+  try {
+    const published = await getGeneArtMusicMaster(env.GENEART_GITHUB_TOKEN);
+    if (request.method === "GET") {
+      return jsonResponse({ ok: true, available: !!published, url: published && published.url, size: published && published.size }, 200, origin);
+    }
+    if (published) {
+      return jsonResponse({ ok: true, available: true, alreadyPublished: true, url: published.url, size: published.size }, 200, origin);
+    }
+    const contentLength = Number(request.headers.get("Content-Length") || 0);
+    if (contentLength > GENEART_MUSIC_MASTER_SIZE + 1024 * 1024) {
+      return jsonResponse({ ok: false, code: "music-file-too-large", error: "The original MP3 exceeds the approved master file size." }, 413, origin);
+    }
+    const form = await request.formData();
+    const file = form.get("file");
+    if (!file || typeof file.arrayBuffer !== "function" || !/\.mp3$/i.test(String(file.name || "")) ||
+        file.size !== GENEART_MUSIC_MASTER_SIZE || (file.type && file.type !== "audio/mpeg")) {
+      return jsonResponse({ ok: false, code: "invalid-music-master", error: "Select the verified Lost in the Shadows MP3 master file." }, 400, origin);
+    }
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    const hash = Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, "0")).join("");
+    if (hash !== GENEART_MUSIC_MASTER_SHA256) {
+      return jsonResponse({ ok: false, code: "music-master-checksum-mismatch", error: "This file does not match the verified ZGene Network Studio master." }, 422, origin);
+    }
+    const apiUrl = "https://api.github.com/repos/" + PREVIEW_UPLOAD_REPO + "/contents/" +
+      GENEART_MUSIC_MASTER_PATH.split("/").map(encodeURIComponent).join("/");
+    const response = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        "Authorization": "Bearer " + env.GENEART_GITHUB_TOKEN,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "GeneArt-Marketplace-Music-Publisher",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: "Publish ZGene Network Studio original music: Lost in the Shadows",
+        content: bytesToBase64(bytes),
+        branch: PREVIEW_UPLOAD_BRANCH
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.content || !result.content.download_url) {
+      const detail = result.message ? " " + String(result.message).slice(0, 180) : "";
+      return jsonResponse({ ok: false, code: "github-music-upload-failed", error: "GitHub could not store the original music master." + detail }, 502, origin);
+    }
+    return jsonResponse({ ok: true, available: true, alreadyPublished: false, url: result.content.download_url, size: result.content.size }, 201, origin);
+  } catch (error) {
+    return jsonResponse({ ok: false, code: "music-master-upload-error", error: "Music master upload failed: " + String(error && error.message || error).slice(0, 200) }, 502, origin);
+  }
+}
+
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/api/audio-master") {
+      return handleGeneArtMusicMaster(request, env, url);
+    }
 
     if (url.pathname === "/api/preview-upload") {
       if (request.method === "OPTIONS") return new Response(null,{status:204,headers:corsHeaders});
