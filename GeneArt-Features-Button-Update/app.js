@@ -17133,7 +17133,7 @@ function geneArtToolCardImageFallback(image) {
     return;
   }
 
-  const initials = title.split(/\\s+/).filter(Boolean).slice(0, 2).map(word => word.charAt(0)).join('').toUpperCase() || 'TL';
+  const initials = title.trim().split(' ').filter(Boolean).slice(0, 2).map(word => word.charAt(0)).join('').toUpperCase() || 'TL';
   const hash = Array.from(String(assetId || title)).reduce((sum, char) => sum + char.charCodeAt(0), 0);
   const palettes = [
     ['#4ad6b0', '#4c86ee'], ['#ffb45b', '#f06b83'], ['#8b9cff', '#58d6e6'],
