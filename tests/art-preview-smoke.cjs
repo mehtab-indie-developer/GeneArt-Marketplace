@@ -49,7 +49,7 @@ const BASE = 'http://127.0.0.1:8787';
       `
     }));
 
-    page.on('pageerror', error => pageErrors.push(error.message));
+    page.on('pageerror', error => pageErrors.push(error.stack || error.message));
     page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
     const home = await page.goto(BASE + '/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     assert(home && home.ok(), 'GeneArt homepage did not load');
