@@ -15110,6 +15110,33 @@ const ASSETS = [
   }
 ];
 
+// Poly Haven texture listings belong to Textures & Materials, not the Art gallery.
+// Normalize them once in the shared catalogue so filters, cards, previews and
+// downloads all route through GeneArt Material Lab.
+const geneArtPolyHavenTextureAssets = ASSETS.filter(asset => asset && asset.polyhavenType === 'texture');
+geneArtPolyHavenTextureAssets.forEach(asset => {
+  asset.category = 'Textures & Materials';
+  asset.type = '3d';
+  asset.subcategories = Array.from(new Set([
+    ...(Array.isArray(asset.subcategories) ? asset.subcategories : []),
+    'Textures'
+  ]));
+  delete asset.artViewerMode;
+
+  // The Poly Haven CDN preview is also the real base-colour map. Full map
+  // sets remain available from the linked Poly Haven source page.
+  asset.materialMaps = { ...(asset.materialMaps || {}), base: asset.image };
+  const maps = asset.polyhavenDownloads || {};
+  asset.resolutions = ['1k', '2k']
+    .filter(resolution => typeof maps[resolution] === 'string' && maps[resolution])
+    .map(resolution => ({
+      label: resolution.toUpperCase(),
+      size: resolution === '1k' ? '1024 × 1024' : '2048 × 2048',
+      kind: 'file',
+      url: maps[resolution]
+    }));
+});
+
 // Publish the generated UI collections in the same live catalogue used by
 // homepage picks, category selection, search and saved-asset controls.
 // Add the generated UI libraries to the shared catalogue before rendering categories.
@@ -17235,7 +17262,7 @@ function renderMaterialSubcategoryFilters() {
       title: 'Explore art by type',
       allLabel: 'All Art',
       groupLabel: 'Filter art by subcategory',
-      subcategories: ['Images', 'Paintings', 'Wallpapers', 'HDR Images', 'Environment Images', 'Textures']
+      subcategories: ['Images', 'Paintings', 'Wallpapers', 'HDR Images', 'Environment Images']
     },
     'VFX': {
       eyebrow: 'GENEART VFX LIBRARY',
@@ -17954,7 +17981,7 @@ function showMaterialAsset(asset) {
           <div><small>LICENCE</small><div class="mat-license-copy-row"><strong>${escapeHTML(asset.license||'—')}</strong><button type="button" data-copy-license="${escapeHTML(getAssetAttribution(asset))}" aria-label="Copy license" title="Copy license">COPY</button></div></div>
         </div></div>
       </section>
-      <section class="mat-download-row"><div><span class="mat-section-label">GET THIS ASSET</span><strong>Download this material</strong><small>${asset.mapDownloads2k&&asset.mapDownloads2k.length?'Choose the 1K package or download individual 2K maps. Preview images are optimized WebP.':'Choose an available resolution and download the original package.'}</small></div><div class="mat-download-actions mat-download-column"><div class="mat-download-inline mat-download-primary-row"><select data-material-resolution aria-label="Select texture resolution"><option value="">Select resolution</option>${(asset.resolutions||[]).map(item=>`<option value="${escapeHTML(item.label)}" ${item.url?'':'disabled'}>${escapeHTML(item.label)} · ${item.url?(item.kind==='folder'?'Drive folder':'ZIP ready'):'ZIP not uploaded yet'}</option>`).join('')}</select><button class="mat-open-download" type="button" data-download-material>${(asset.resolutions||[]).some(item=>item.kind==='folder')?'↗ OPEN DRIVE FOLDER':'↓ DOWNLOAD 1K ZIP'}</button></div>${asset.mapDownloads2k&&asset.mapDownloads2k.length?`<div class="mat-download-2k-label">2K TEXTURE MAPS · DOWNLOAD INDIVIDUALLY</div><div class="mat-download-2k-grid">${asset.mapDownloads2k.map(item=>`<a class="mat-open-download mat-download-map-link" href="${escapeHTML(safeDownloadURL(item.url))}" download="${escapeHTML(item.filename)}">${escapeHTML(item.label)}</a>`).join('')}</div>`:''}</div></section>
+      <section class="mat-download-row"><div><span class="mat-section-label">GET THIS ASSET</span><strong>Download this material</strong><small>${asset.polyhavenType==='texture'?'Download the 1K or 2K diffuse map. Open the Poly Haven source for the complete PBR map set.':asset.mapDownloads2k&&asset.mapDownloads2k.length?'Choose the 1K package or download individual 2K maps. Preview images are optimized WebP.':'Choose an available resolution and download the original package.'}</small></div><div class="mat-download-actions mat-download-column"><div class="mat-download-inline mat-download-primary-row"><select data-material-resolution aria-label="Select texture resolution"><option value="">Select resolution</option>${(asset.resolutions||[]).map(item=>`<option value="${escapeHTML(item.label)}" ${item.url?'':'disabled'}>${escapeHTML(item.label)} · ${item.url?(item.kind==='folder'?'Drive folder':item.kind==='file'?'JPG map':'ZIP ready'):'Not uploaded yet'}</option>`).join('')}</select><button class="mat-open-download" type="button" data-download-material>${(asset.resolutions||[]).some(item=>item.kind==='folder')?'↗ OPEN DRIVE FOLDER':asset.polyhavenType==='texture'?'↓ DOWNLOAD 1K JPG MAP':'↓ DOWNLOAD 1K ZIP'}</button></div>${asset.mapDownloads2k&&asset.mapDownloads2k.length?`<div class="mat-download-2k-label">2K TEXTURE MAPS · DOWNLOAD INDIVIDUALLY</div><div class="mat-download-2k-grid">${asset.mapDownloads2k.map(item=>`<a class="mat-open-download mat-download-map-link" href="${escapeHTML(safeDownloadURL(item.url))}" download="${escapeHTML(item.filename)}">${escapeHTML(item.label)}</a>`).join('')}</div>`:''}</div></section>
       <section class="mat-related-section"><div class="mat-related-heading"><div><span class="mat-section-label">KEEP EXPLORING</span><h3>More textures & materials</h3></div><span>RELATED MATERIALS</span></div><div class="mat-related-grid">${relatedMarkup}</div></section>
       <div class="mat-footer-line"><span>GENEART MATERIAL LAB</span><span>PBR MATERIAL INSPECTION · ORIGINAL TEXTURE MAPS</span></div>
     </div>`);
