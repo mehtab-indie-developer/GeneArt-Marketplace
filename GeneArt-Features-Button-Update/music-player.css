@@ -68,3 +68,6 @@
 @media(max-width:760px){.ga-music-hero{height:76vh;min-height:610px}.ga-music-details{grid-template-columns:1fr}.ga-music-hero-copy{top:110px;max-width:88%}.ga-music-fullscreen-button{margin-left:0}}
 @media(max-width:480px){.ga-music-detail-page{padding:12px 10px}.ga-music-detail-header{gap:7px}.ga-music-hero{min-height:650px;height:78vh}.ga-music-hero-copy{top:125px;left:18px;max-width:91%}.ga-music-hero-copy h1{font-size:44px}.ga-music-player-overlay{left:9px;right:9px;bottom:9px;padding:11px}.ga-music-control-row{gap:7px}.ga-music-play-button{width:100%}.ga-music-load-button,.ga-music-fullscreen-button{flex:1}.ga-music-bottom-row input{width:72px}}
 @media(prefers-reduced-motion:reduce){.ga-music-leaf,.ga-music-firefly,.ga-music-train,.ga-music-fog,.ga-music-detail-page.is-playing .ga-music-waveform i,.ga-music-detail-page.is-playing .ga-music-scene-state i{animation:none!important}}
+
+/* Match the title metrics and overall height of the shared homepage asset cards. */
+.ga-music-track-card .asset-body h3{font-size:14px;letter-spacing:-.025em}

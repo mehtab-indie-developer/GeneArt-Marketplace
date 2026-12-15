@@ -13,13 +13,12 @@ featured:true,date:'2026-12-15',downloads:[],musicPlayer:true,musicScene:'autumn
 if(!ASSETS.some(item=>item&&item.id===track.id))ASSETS.push(track);
 function musicCard(asset){
  const saved=Array.isArray(state.saved)&&state.saved.includes(asset.id);
- const origin=typeof creatorOriginBadgeMarkup==='function'?creatorOriginBadgeMarkup(asset):'<span>ZGENE NETWORK STUDIO</span>';
  return '<article class="asset-card asset-card-audio ga-music-track-card" data-audio-asset="'+escapeHTML(asset.id)+'">'+
  '<a class="asset-card-link" href="#asset-'+escapeHTML(asset.id)+'" data-open-asset="'+escapeHTML(asset.id)+'" aria-label="Open '+escapeHTML(asset.name)+' details">'+
  '<div class="asset-preview asset-preview-audio ga-music-card-art">'+
  '<span class="ga-music-card-moon"></span><span class="ga-music-card-tree ga-music-card-tree-a"></span><span class="ga-music-card-tree ga-music-card-tree-b"></span><span class="ga-music-card-track"></span><span class="ga-music-card-train"></span><span class="ga-music-card-title">LOST IN THE SHADOWS</span><span class="ga-music-card-studio">ZGENE NETWORK STUDIO</span>'+
  '<span class="asset-kind">Audio</span><span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span></div>'+
- '<div class="asset-body"><span class="asset-category">Audio</span><div class="asset-origin-line">'+origin+'</div>'+
+ '<div class="asset-body"><span class="asset-category">Audio</span>'+
  '<h3 title="'+escapeHTML(asset.name)+'">'+escapeHTML(asset.name)+'</h3><div class="asset-foot"><span class="asset-price free">FREE RESOURCE</span><span class="asset-card-arrow" aria-hidden="true">↗</span></div></div></a>'+
  '<button class="asset-save '+(saved?'is-saved':'')+'" type="button" data-save="'+escapeHTML(asset.id)+'" aria-label="'+(saved?'Remove from':'Save to')+' saved assets" aria-pressed="'+saved+'">'+(saved?'♥':'♡')+'</button></article>';
 }
