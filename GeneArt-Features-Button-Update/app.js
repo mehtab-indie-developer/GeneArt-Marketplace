@@ -4397,82 +4397,83 @@ const ASSETS = [
     ]
   },
   {
-    "id": "looptools-blender",
-    "name": "LoopTools",
-    "category": "Tools",
-    "type": "tool",
-    "toolType": "Blender Extension · Mesh Modeling",
-    "price": "Free",
-    "image": "assets/tools/looptools/cover.svg",
-    "subcategories": [
-      "Blender Add-ons",
-      "Mesh Modeling",
-      "Edit Mode"
-    ],
-    "shortDescription": "A free mesh-modeling toolkit for bridging, relaxing, flattening and spacing selected loops.",
-    "description": "LoopTools adds a collection of mesh-editing utilities to Blender's Edit Mode. Its familiar tools include Bridge, Circle, Curve, Flatten, Loft, Relax and Space, helping artists refine edge loops and selected mesh regions. The official listing states Blender 4.2 LTS and newer, a GPL-2.0-or-later license, and no special permissions. The Blender Extensions page notes that this was previously bundled with Blender 4.1 and is now provided as-is with limited support. GeneArt links to the official package listing rather than repackaging the extension.",
-    "previewNote": "GeneArt-created cover artwork for identification only; this is not an official screenshot or a modified copy of LoopTools. Open the official Blender Extensions page for the source project and installation.",
-    "previewHeading": "GENEART COVER ART",
-    "previewModeLabel": "PRODUCT IDENTIFIER · NOT A UI SCREENSHOT",
-    "previewVideoUrl": "",
-    "appVersion": "4.7.7",
-    "version": "4.7.7",
-    "updatedDate": "May 14, 2024 · Official 4.7.7 release",
-    "format": "Official Blender Extension ZIP",
-    "fileSize": "29.8 KB",
-    "compatibility": "Blender 4.2 LTS and newer",
-    "platforms": [
-      {
-        "name": "Blender 4.2 LTS+",
-        "icon": "B"
-      }
-    ],
-    "license": "GNU General Public License v2.0 or later (GPL-2.0-or-later)",
-    "licenseUrl": "https://extensions.blender.org/add-ons/looptools/",
-    "creatorName": "Blender Extensions Community",
-    "developer": "Blender Extensions Community · original authors Bart Crouch and Vladimir Spivak",
-    "creatorUrl": "https://extensions.blender.org/team/community/",
-    "sourceUrl": "https://projects.blender.org/extensions/mesh_looptools",
-    "documentationUrl": "https://docs.blender.org/manual/en/4.1/addons/mesh/looptools.html",
-    "officialExtensionUrl": "https://extensions.blender.org/add-ons/looptools/",
-    "systemRequirements": [
-      "Blender 4.2 LTS or newer.",
-      "A mesh object selected in the 3D Viewport; tools are used in Edit Mode.",
-      "The official listing declares no special permissions.",
-      "Support note: the official listing describes the extension as provided as-is with limited support."
-    ],
-    "features": [
-      "Bridge selected edge loops or face regions.",
-      "Create circular and curved loop arrangements.",
-      "Flatten selected vertices or edge loops.",
-      "Loft between multiple selected loops.",
-      "Relax and space vertices along selected loops."
-    ],
-    "installationSteps": [
-      "Open Blender 4.2 LTS or newer.",
-      "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
-      "Search for LoopTools and choose Install; or open the official listing and select Get Add-on.",
-      "Select a mesh, enter Edit Mode, then find LoopTools in the 3D Viewport Sidebar Edit tab or the Edit Mode context menu."
-    ],
-    "tags": [
-      "Blender",
-      "Mesh Modeling",
-      "Edit Mode",
-      "Loops",
-      "Open Source",
-      "GPL-2.0-or-later"
-    ],
-    "featured": true,
-    "date": "2026-12-14",
-    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
-    "downloads": [
-      {
-        "label": "Official Blender Extensions page · Get Add-on",
-        "platform": "Blender 4.2+ · 29.8 KB · click Get Add-on to download",
-        "url": "https://extensions.blender.org/add-ons/looptools/"
-      }
-    ]
-  },
+  "id": "looptools-blender",
+  "name": "LoopTools",
+  "category": "Tools",
+  "type": "tool",
+  "toolType": "Blender Extension · Mesh Modeling",
+  "price": "Free",
+  "image": "https://blenderartists.org/uploads/default/original/4X/e/6/d/e6dca59e8fb280f474130c12d9d35ea8387fc9cd.jpeg",
+  "subcategories": [
+    "Blender Add-ons",
+    "Mesh Modeling",
+    "Edit Mode"
+  ],
+  "shortDescription": "A free mesh-modeling toolkit for bridging, relaxing, flattening and spacing selected loops.",
+  "description": "LoopTools adds a collection of mesh-editing utilities to Blender's Edit Mode. Its familiar tools include Bridge, Circle, Curve, Flatten, Loft, Relax and Space, helping artists refine edge loops and selected mesh regions. The official listing states Blender 4.2 LTS and newer, a GPL-2.0-or-later license, and no special permissions. The Blender Extensions page notes that this was previously bundled with Blender 4.1 and is now provided as-is with limited support. GeneArt links to the official package listing rather than repackaging the extension.",
+  "previewNote": "Authentic Blender Edit Mode screenshot showing the LoopTools context menu and Circle, Curve, Loft, Relax and Space operators. Screenshot source: Blender Artists community discussion.",
+  "previewHeading": "REAL BLENDER WORKFLOW SCREENSHOT",
+  "previewModeLabel": "LOOPTOOLS · EDIT MODE",
+  "previewVideoUrl": "",
+  "appVersion": "4.7.7",
+  "version": "4.7.7",
+  "updatedDate": "May 14, 2024 · Official 4.7.7 release",
+  "format": "Official Blender Extension ZIP",
+  "fileSize": "29.8 KB",
+  "compatibility": "Blender 4.2 LTS and newer",
+  "platforms": [
+    {
+      "name": "Blender 4.2 LTS+",
+      "icon": "B"
+    }
+  ],
+  "license": "GNU General Public License v2.0 or later (GPL-2.0-or-later)",
+  "licenseUrl": "https://extensions.blender.org/add-ons/looptools/",
+  "creatorName": "Blender Extensions Community",
+  "developer": "Blender Extensions Community · original authors Bart Crouch and Vladimir Spivak",
+  "creatorUrl": "https://extensions.blender.org/team/community/",
+  "sourceUrl": "https://projects.blender.org/extensions/mesh_looptools",
+  "documentationUrl": "https://docs.blender.org/manual/en/4.1/addons/mesh/looptools.html",
+  "officialExtensionUrl": "https://extensions.blender.org/add-ons/looptools/",
+  "systemRequirements": [
+    "Blender 4.2 LTS or newer.",
+    "A mesh object selected in the 3D Viewport; tools are used in Edit Mode.",
+    "The official listing declares no special permissions.",
+    "Support note: the official listing describes the extension as provided as-is with limited support."
+  ],
+  "features": [
+    "Bridge selected edge loops or face regions.",
+    "Create circular and curved loop arrangements.",
+    "Flatten selected vertices or edge loops.",
+    "Loft between multiple selected loops.",
+    "Relax and space vertices along selected loops."
+  ],
+  "installationSteps": [
+    "Open Blender 4.2 LTS or newer.",
+    "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
+    "Search for LoopTools and choose Install; or open the official listing and select Get Add-on.",
+    "Select a mesh, enter Edit Mode, then find LoopTools in the 3D Viewport Sidebar Edit tab or the Edit Mode context menu."
+  ],
+  "tags": [
+    "Blender",
+    "Mesh Modeling",
+    "Edit Mode",
+    "Loops",
+    "Open Source",
+    "GPL-2.0-or-later"
+  ],
+  "featured": true,
+  "date": "2026-12-14",
+  "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+  "downloads": [
+    {
+      "label": "Official Blender Extensions page · Get Add-on",
+      "platform": "Blender 4.2+ · 29.8 KB · click Get Add-on to download",
+      "url": "https://extensions.blender.org/add-ons/looptools/"
+    }
+  ],
+  "previewSourceUrl": "https://blenderartists.org/t/how-do-i-improve-my-topology-and-techniques/1476535"
+},
   {
     "id": "f2-blender",
     "name": "F2",
@@ -4549,161 +4550,163 @@ const ASSETS = [
     ]
   },
   {
-    "id": "texel-density-checker-blender",
-    "name": "Texel Density Checker",
-    "category": "Tools",
-    "type": "tool",
-    "toolType": "Blender Extension · UV & Texture Workflow",
-    "price": "Free",
-    "image": "assets/tools/texel-density-checker/cover.svg",
-    "subcategories": [
-      "Blender Add-ons",
-      "UV Tools",
-      "Texture Workflow"
-    ],
-    "shortDescription": "Measure, match and visualize texel density across Blender meshes and UV layouts.",
-    "description": "Texel Density Checker helps artists keep texture resolution consistent across a 3D asset. It can calculate texel density for square and non-square texture sizes, rescale UVs to a target density, copy density from one object to another, select faces by matching density or UV-space size, and visualize density with checker materials and vertex colors. The official Blender Extensions package is version 2026.1.1, supports Blender 4.2 LTS and newer, and is licensed GPL-3.0-or-later. Important package note: the official Extensions build does not include the project's optional C++ backend. GeneArt links to the official package page.",
-    "previewNote": "GeneArt-created cover artwork for identification only; this is not an official screenshot or a modified copy of Texel Density Checker. Open the official listing for the original project screenshots and package details.",
-    "previewHeading": "GENEART COVER ART",
-    "previewModeLabel": "PRODUCT IDENTIFIER · NOT A UI SCREENSHOT",
-    "previewVideoUrl": "",
-    "appVersion": "2026.1.1",
-    "version": "2026.1.1",
-    "updatedDate": "July 6, 2026 · Official 2026.1.1 release",
-    "format": "Official Blender Extension ZIP",
-    "fileSize": "25.6 KB",
-    "compatibility": "Blender 4.2 LTS and newer",
-    "platforms": [
-      {
-        "name": "Blender 4.2 LTS+",
-        "icon": "B"
-      }
-    ],
-    "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
-    "licenseUrl": "https://github.com/mrven/Blender-Texel-Density-Checker/blob/master/LICENSE",
-    "creatorName": "Ivan Vostrikov",
-    "developer": "Ivan Vostrikov",
-    "creatorUrl": "https://github.com/mrven",
-    "sourceUrl": "https://github.com/mrven/Blender-Texel-Density-Checker",
-    "documentationUrl": "https://github.com/mrven/Blender-Texel-Density-Checker#readme",
-    "officialExtensionUrl": "https://extensions.blender.org/add-ons/texel-density-checker/",
-    "systemRequirements": [
-      "Blender 4.2 LTS or newer.",
-      "A mesh with UV coordinates to inspect or adjust.",
-      "The Blender Extensions edition does not include the optional C++ backend.",
-      "The official listing declares no special permissions."
-    ],
-    "features": [
-      "Calculate texel density for square, non-square and custom texture sizes.",
-      "Rescale UVs to a target texel density.",
-      "Copy texel density between objects.",
-      "Select faces with matching density or UV-space usage.",
-      "Visualize density, UVs and islands using checker materials and vertex colors."
-    ],
-    "installationSteps": [
-      "Open Blender 4.2 LTS or newer.",
-      "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
-      "Search for Texel Density Checker and choose Install; or open the official listing and select Get Add-on.",
-      "Select a mesh or mesh faces, set the target texture dimensions and run the required density operation."
-    ],
-    "tags": [
-      "Blender",
-      "Texel Density",
-      "UV",
-      "Game Art",
-      "Texture Resolution",
-      "Open Source",
-      "GPL-3.0-or-later"
-    ],
-    "featured": true,
-    "date": "2026-12-14",
-    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
-    "downloads": [
-      {
-        "label": "Official Blender Extensions page · Get Add-on",
-        "platform": "Blender 4.2+ · 25.6 KB · click Get Add-on to download",
-        "url": "https://extensions.blender.org/add-ons/texel-density-checker/"
-      }
-    ]
-  },
+  "id": "texel-density-checker-blender",
+  "name": "Texel Density Checker",
+  "category": "Tools",
+  "type": "tool",
+  "toolType": "Blender Extension · UV & Texture Workflow",
+  "price": "Free",
+  "image": "https://assets-global.website-files.com/5e9033e54576bc13f0b47167/641b7da79965f4aa5288b78e_image18-min.jpg",
+  "subcategories": [
+    "Blender Add-ons",
+    "UV Tools",
+    "Texture Workflow"
+  ],
+  "shortDescription": "Measure, match and visualize texel density across Blender meshes and UV layouts.",
+  "description": "Texel Density Checker helps artists keep texture resolution consistent across a 3D asset. It can calculate texel density for square and non-square texture sizes, rescale UVs to a target density, copy density from one object to another, select faces by matching density or UV-space size, and visualize density with checker materials and vertex colors. The official Blender Extensions package is version 2026.1.1, supports Blender 4.2 LTS and newer, and is licensed GPL-3.0-or-later. Important package note: the official Extensions build does not include the project's optional C++ backend. GeneArt links to the official package page.",
+  "previewNote": "Real Blender screenshot showing the Texel Density Checker panel beside a checker-textured UV layout. Screenshot source: GarageFarm tutorial; the official Extensions build does not include the optional C++ backend.",
+  "previewHeading": "REAL BLENDER WORKFLOW SCREENSHOT",
+  "previewModeLabel": "TEXEL DENSITY · UV WORKFLOW",
+  "previewVideoUrl": "",
+  "appVersion": "2026.1.1",
+  "version": "2026.1.1",
+  "updatedDate": "July 6, 2026 · Official 2026.1.1 release",
+  "format": "Official Blender Extension ZIP",
+  "fileSize": "25.6 KB",
+  "compatibility": "Blender 4.2 LTS and newer",
+  "platforms": [
+    {
+      "name": "Blender 4.2 LTS+",
+      "icon": "B"
+    }
+  ],
+  "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
+  "licenseUrl": "https://github.com/mrven/Blender-Texel-Density-Checker/blob/master/LICENSE",
+  "creatorName": "Ivan Vostrikov",
+  "developer": "Ivan Vostrikov",
+  "creatorUrl": "https://github.com/mrven",
+  "sourceUrl": "https://github.com/mrven/Blender-Texel-Density-Checker",
+  "documentationUrl": "https://github.com/mrven/Blender-Texel-Density-Checker#readme",
+  "officialExtensionUrl": "https://extensions.blender.org/add-ons/texel-density-checker/",
+  "systemRequirements": [
+    "Blender 4.2 LTS or newer.",
+    "A mesh with UV coordinates to inspect or adjust.",
+    "The Blender Extensions edition does not include the optional C++ backend.",
+    "The official listing declares no special permissions."
+  ],
+  "features": [
+    "Calculate texel density for square, non-square and custom texture sizes.",
+    "Rescale UVs to a target texel density.",
+    "Copy texel density between objects.",
+    "Select faces with matching density or UV-space usage.",
+    "Visualize density, UVs and islands using checker materials and vertex colors."
+  ],
+  "installationSteps": [
+    "Open Blender 4.2 LTS or newer.",
+    "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
+    "Search for Texel Density Checker and choose Install; or open the official listing and select Get Add-on.",
+    "Select a mesh or mesh faces, set the target texture dimensions and run the required density operation."
+  ],
+  "tags": [
+    "Blender",
+    "Texel Density",
+    "UV",
+    "Game Art",
+    "Texture Resolution",
+    "Open Source",
+    "GPL-3.0-or-later"
+  ],
+  "featured": true,
+  "date": "2026-12-14",
+  "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+  "downloads": [
+    {
+      "label": "Official Blender Extensions page · Get Add-on",
+      "platform": "Blender 4.2+ · 25.6 KB · click Get Add-on to download",
+      "url": "https://extensions.blender.org/add-ons/texel-density-checker/"
+    }
+  ],
+  "previewSourceUrl": "https://garagefarm.net/blog/a-texel-density-walkthrough-for-blender-artists"
+},
   {
-    "id": "ucupaint-blender",
-    "name": "Ucupaint",
-    "category": "Tools",
-    "type": "tool",
-    "toolType": "Blender Extension · Layer-based Texture Painting",
-    "price": "Free",
-    "image": "assets/tools/ucupaint/cover.svg",
-    "subcategories": [
-      "Blender Add-ons",
-      "Materials & Texturing",
-      "Texture Painting"
-    ],
-    "shortDescription": "Free layer-based painting and material workflow tools for Blender Eevee and Cycles.",
-    "description": "Ucupaint is a layer-based painting extension for Blender materials in Eevee and Cycles. It lets artists build editable texture stacks with channels, layers, masks and baking tools, helping manage complex material painting workflows without flattening the source layer setup. The official Blender Extensions listing shows version 2.4.9, Blender 4.2 LTS and newer, and a GPL-3.0-or-later license. The current listing declares filesystem access for loading and saving images. GeneArt links to the original project's official extension page, documentation and source code; no modified package is distributed here.",
-    "previewNote": "GeneArt-created cover artwork for identification only; this is not an official screenshot or a modified copy of Ucupaint. Open the official listing or documentation for real interface examples and the current package.",
-    "previewHeading": "GENEART COVER ART",
-    "previewModeLabel": "PRODUCT IDENTIFIER · NOT A UI SCREENSHOT",
-    "previewVideoUrl": "",
-    "appVersion": "2.4.9",
-    "version": "2.4.9",
-    "updatedDate": "Version 2.4.9 · Official Blender Extensions release",
-    "format": "Official Blender Extension ZIP",
-    "fileSize": "1.9 MB",
-    "compatibility": "Blender 4.2 LTS and newer",
-    "platforms": [
-      {
-        "name": "Blender 4.2 LTS+",
-        "icon": "B"
-      }
-    ],
-    "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
-    "licenseUrl": "https://github.com/ucupumar/ucupaint/blob/master/COPYING",
-    "creatorName": "ucupumar",
-    "developer": "ucupumar",
-    "creatorUrl": "https://github.com/ucupumar",
-    "sourceUrl": "https://github.com/ucupumar/ucupaint",
-    "documentationUrl": "https://ucupumar.github.io/ucupaint-wiki/",
-    "officialExtensionUrl": "https://extensions.blender.org/add-ons/ucupaint/",
-    "systemRequirements": [
-      "Blender 4.2 LTS or newer.",
-      "Filesystem permission is used to load and save image files.",
-      "Use a Blender build compatible with the extension's published Blender 4.2+ support."
-    ],
-    "features": [
-      "Layer-based texture painting for Eevee and Cycles materials.",
-      "Organize material channels into editable layers and groups.",
-      "Use masks and painting tools to control layer contributions.",
-      "Bake material channels and texture results.",
-      "Manage complex material painting workflows while keeping layer structure editable."
-    ],
-    "installationSteps": [
-      "Open Blender 4.2 LTS or newer.",
-      "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
-      "Search for Ucupaint and choose Install; or open the official listing and select Get Add-on.",
-      "Enable the extension and use its layer-based painting tools in the Shader Editor and related panels."
-    ],
-    "tags": [
-      "Blender",
-      "Texture Painting",
-      "Eevee",
-      "Cycles",
-      "PBR Materials",
-      "Layered Materials",
-      "Open Source",
-      "GPL-3.0-or-later"
-    ],
-    "featured": true,
-    "date": "2026-12-14",
-    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
-    "downloads": [
-      {
-        "label": "Official Blender Extensions page · Get Add-on",
-        "platform": "Blender 4.2+ · 1.9 MB · click Get Add-on to download",
-        "url": "https://extensions.blender.org/add-ons/ucupaint/"
-      }
-    ]
-  },
+  "id": "ucupaint-blender",
+  "name": "Ucupaint",
+  "category": "Tools",
+  "type": "tool",
+  "toolType": "Blender Extension · Layer-based Texture Painting",
+  "price": "Free",
+  "image": "https://extensions.blender.org/media/thumbnails/ab/abcf1cdb03867f3ca3eb80700b2855b3b315fce4df195457d75aef220880c2c9_1920x1080.webp",
+  "subcategories": [
+    "Blender Add-ons",
+    "Materials & Texturing",
+    "Texture Painting"
+  ],
+  "shortDescription": "Free layer-based painting and material workflow tools for Blender Eevee and Cycles.",
+  "description": "Ucupaint is a layer-based painting extension for Blender materials in Eevee and Cycles. It lets artists build editable texture stacks with channels, layers, masks and baking tools, helping manage complex material painting workflows without flattening the source layer setup. The official Blender Extensions listing shows version 2.4.9, Blender 4.2 LTS and newer, and a GPL-3.0-or-later license. The current listing declares filesystem access for loading and saving images. GeneArt links to the original project's official extension page, documentation and source code; no modified package is distributed here.",
+  "previewNote": "Authentic Ucupaint interface screenshot from the official Blender Extensions listing, showing material channels, layers and mask controls on a textured character.",
+  "previewHeading": "OFFICIAL EXTENSION SCREENSHOT",
+  "previewModeLabel": "UCUPAINT · LAYERED MATERIALS",
+  "previewVideoUrl": "",
+  "appVersion": "2.4.9",
+  "version": "2.4.9",
+  "updatedDate": "Version 2.4.9 · Official Blender Extensions release",
+  "format": "Official Blender Extension ZIP",
+  "fileSize": "1.9 MB",
+  "compatibility": "Blender 4.2 LTS and newer",
+  "platforms": [
+    {
+      "name": "Blender 4.2 LTS+",
+      "icon": "B"
+    }
+  ],
+  "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
+  "licenseUrl": "https://github.com/ucupumar/ucupaint/blob/master/COPYING",
+  "creatorName": "ucupumar",
+  "developer": "ucupumar",
+  "creatorUrl": "https://github.com/ucupumar",
+  "sourceUrl": "https://github.com/ucupumar/ucupaint",
+  "documentationUrl": "https://ucupumar.github.io/ucupaint-wiki/",
+  "officialExtensionUrl": "https://extensions.blender.org/add-ons/ucupaint/",
+  "systemRequirements": [
+    "Blender 4.2 LTS or newer.",
+    "Filesystem permission is used to load and save image files.",
+    "Use a Blender build compatible with the extension's published Blender 4.2+ support."
+  ],
+  "features": [
+    "Layer-based texture painting for Eevee and Cycles materials.",
+    "Organize material channels into editable layers and groups.",
+    "Use masks and painting tools to control layer contributions.",
+    "Bake material channels and texture results.",
+    "Manage complex material painting workflows while keeping layer structure editable."
+  ],
+  "installationSteps": [
+    "Open Blender 4.2 LTS or newer.",
+    "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
+    "Search for Ucupaint and choose Install; or open the official listing and select Get Add-on.",
+    "Enable the extension and use its layer-based painting tools in the Shader Editor and related panels."
+  ],
+  "tags": [
+    "Blender",
+    "Texture Painting",
+    "Eevee",
+    "Cycles",
+    "PBR Materials",
+    "Layered Materials",
+    "Open Source",
+    "GPL-3.0-or-later"
+  ],
+  "featured": true,
+  "date": "2026-12-14",
+  "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+  "downloads": [
+    {
+      "label": "Official Blender Extensions page · Get Add-on",
+      "platform": "Blender 4.2+ · 1.9 MB · click Get Add-on to download",
+      "url": "https://extensions.blender.org/add-ons/ucupaint/"
+    }
+  ],
+  "previewSourceUrl": "https://extensions.blender.org/add-ons/ucupaint/"
+},
   {
     id: 'unciv-5-0-7',
     name: 'Unciv',
@@ -12071,7 +12074,622 @@ const ASSETS = [
     tags: ["sakura","mount fuji","lake","japan","blossom","spring","wallpaper"],
     featured: true, date: '2026-12-15', downloads: []
   },
-
+  {
+    "id": "bonsai-bim-blender",
+    "name": "Bonsai BIM",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Add-on · BIM / IFC Authoring",
+    "price": "Free",
+    "image": "https://extensions.blender.org/media/thumbnails/dd/dd133623fd8fa254a5e4c77a09256e61ccab66a66d44b16aa69c3394167ecccf_1920x1080.webp",
+    "subcategories": [
+      "Blender Add-ons",
+      "BIM & Architecture",
+      "CAD & Modeling"
+    ],
+    "shortDescription": "A native open-source Building Information Modeling workflow inside Blender, built around the open IFC standard.",
+    "description": "Bonsai (formerly BlenderBIM) turns Blender into an IFC-native BIM authoring environment. Create, inspect and edit building elements while preserving IFC properties and relationships; produce drawings, schedules and quantities; coordinate architecture, structure and MEP; and manage project information in an open BIM workflow. The Blender Extensions catalogue lists release 0.9.0 for Blender 5.1 and newer. The older 0.9.0-post1-py311 package is for Blender 4.2 LTS and is explicitly unsupported on Blender 5.1+, so choose the package that matches your Blender version.",
+    "previewNote": "Authentic Bonsai interface screenshot from the official Blender Extensions listing, showing an architectural IFC model and Blender workspace.",
+    "previewHeading": "OFFICIAL EXTENSION SCREENSHOT",
+    "previewModeLabel": "BONSAI · BIM WORKSPACE",
+    "appVersion": "0.9.0",
+    "version": "0.9.0",
+    "updatedDate": "September 29, 2026 · Official Blender Extensions release",
+    "format": "Platform-specific Blender Extension packages",
+    "fileSize": "Windows 143.9 MB · macOS Apple Silicon 140.0 MB · Linux 170.9 MB",
+    "compatibility": "Blender 5.1 and newer for v0.9.0 · Windows · macOS Apple Silicon · Linux",
+    "platforms": [
+      {
+        "name": "Blender 5.1+",
+        "icon": "B"
+      },
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS Apple Silicon",
+        "icon": "⌘"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      }
+    ],
+    "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
+    "licenseUrl": "https://extensions.blender.org/add-ons/bonsai/",
+    "creatorName": "IfcOpenShell Team",
+    "developer": "IfcOpenShell",
+    "creatorUrl": "https://bonsaibim.org/",
+    "sourceUrl": "https://github.com/IfcOpenShell/IfcOpenShell",
+    "documentationUrl": "https://docs.bonsaibim.org/",
+    "officialExtensionUrl": "https://extensions.blender.org/add-ons/bonsai/",
+    "systemRequirements": [
+      "Blender 5.1 or newer for the v0.9.0 package.",
+      "Windows, macOS Apple Silicon or Linux; choose the matching package.",
+      "IFC, IDS and BCF files are read from and saved to disk.",
+      "Bonsai is a substantial BIM extension and may conflict with add-ons that override the same hotkeys or dependencies."
+    ],
+    "features": [
+      "Author and edit native IFC building elements and properties.",
+      "Create architectural, structural and MEP model components.",
+      "Generate coordinated 2D drawings, schedules and quantity take-offs.",
+      "Manage classifications, documents, costs, tasks and construction sequencing.",
+      "Coordinate project models and issues using open BIM data."
+    ],
+    "installationSteps": [
+      "Confirm Blender 5.1 or newer before choosing the v0.9.0 release.",
+      "Open Edit → Preferences → Get Extensions and allow online access if requested.",
+      "Search for Bonsai and choose Install, or open the official extension page to select the matching platform package.",
+      "Enable Bonsai, then open or create an IFC project from Blender's File menu."
+    ],
+    "tags": [
+      "Blender",
+      "BIM",
+      "IFC",
+      "Architecture",
+      "MEP",
+      "Open BIM",
+      "GPL-3.0-or-later"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+    "downloads": [
+      {
+        "label": "Official Blender Extensions · v0.9.0",
+        "platform": "Choose Windows, macOS Apple Silicon or Linux · Blender 5.1+",
+        "url": "https://extensions.blender.org/add-ons/bonsai/"
+      }
+    ]
+  },
+  {
+    "id": "node-wrangler-blender",
+    "name": "Node Wrangler",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Add-on · Node Editor Productivity",
+    "price": "Free",
+    "image": "https://docs.blender.org/manual/ja/4.1/_images/addons_node_node_wrangler_menu.png",
+    "subcategories": [
+      "Blender Add-ons",
+      "Materials & Shading",
+      "Node Workflow"
+    ],
+    "shortDescription": "A keyboard-driven toolkit for speeding up Blender shader, compositor and node-based workflows.",
+    "description": "Node Wrangler adds shortcuts and context-menu actions for common node-editor tasks. It can quickly connect and arrange nodes, add Principled shader setups, create texture connections, reroute links, detach outputs, frame selections and reload images. The Blender Extensions version history lists version 3.54.0 for Blender 4.2 LTS and newer under GPL-2.0-or-later. Important availability note: the extension page currently marks it as unlisted by the author and not yet reviewed; use the official page/version history, inspect the source and install only if it suits your setup.",
+    "previewNote": "Screenshot from the Blender 4.1 Manual showing the real Node Wrangler menu and node-editor commands. The current listed package is v3.54.0; the manual screenshot is an earlier UI reference.",
+    "previewHeading": "BLENDER MANUAL SCREENSHOT",
+    "previewModeLabel": "NODE WRANGLER · NODE EDITOR",
+    "appVersion": "3.54.0",
+    "version": "3.54.0",
+    "updatedDate": "May 31, 2024 · Official Blender Extensions version history",
+    "format": "Blender Extension package · historical version listing",
+    "fileSize": "36.5 KB",
+    "compatibility": "Blender 4.2 LTS and newer · author currently marks extension unlisted",
+    "platforms": [
+      {
+        "name": "Blender 4.2 LTS+",
+        "icon": "B"
+      }
+    ],
+    "license": "GNU General Public License v2.0 or later (GPL-2.0-or-later)",
+    "licenseUrl": "https://extensions.blender.org/add-ons/node-wrangler/versions/",
+    "creatorName": "Blender Extensions Community",
+    "developer": "Blender Extensions Community",
+    "creatorUrl": "https://extensions.blender.org/add-ons/node-wrangler/",
+    "sourceUrl": "https://projects.blender.org/blender/blender-addons",
+    "documentationUrl": "https://docs.blender.org/manual/en/4.1/addons/node/node_wrangler.html",
+    "officialExtensionUrl": "https://extensions.blender.org/add-ons/node-wrangler/versions/",
+    "systemRequirements": [
+      "Blender 4.2 LTS or newer according to the published extension metadata.",
+      "Use the Shader Editor, Geometry Node Editor or Compositor with nodes enabled.",
+      "Availability caution: currently unlisted by the author and marked not yet reviewed by Blender Extensions."
+    ],
+    "features": [
+      "Quickly connect texture and shader nodes.",
+      "Create common Principled BSDF and texture setups.",
+      "Merge, detach, reroute and reconnect selected nodes.",
+      "Frame selections, align nodes and clean up node trees.",
+      "Reload linked images and use context-menu workflow shortcuts."
+    ],
+    "installationSteps": [
+      "Open the official Node Wrangler version-history page and check whether the v3.54.0 package is still available.",
+      "Review the unlisted/unreviewed status and the source code before installing.",
+      "If the package is available, install it through Blender Preferences → Get Extensions or Install from Disk.",
+      "Enable Node Wrangler and open a node editor to access its commands and shortcuts."
+    ],
+    "tags": [
+      "Blender",
+      "Node Wrangler",
+      "Shader Editor",
+      "Compositor",
+      "Geometry Nodes",
+      "Productivity",
+      "GPL-2.0-or-later"
+    ],
+    "featured": false,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "OPEN VERSION HISTORY",
+    "downloads": [
+      {
+        "label": "Official version history · v3.54.0",
+        "platform": "Unlisted by author · not yet reviewed · Blender 4.2+",
+        "url": "https://extensions.blender.org/add-ons/node-wrangler/versions/"
+      }
+    ]
+  },
+  {
+    "id": "material-maker",
+    "name": "Material Maker",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Standalone Application · Procedural Materials",
+    "price": "Free",
+    "image": "https://raw.githubusercontent.com/RodZill4/material-maker/master/material_maker/doc/images/screenshot.png",
+    "subcategories": [
+      "Design & Workflow Tools",
+      "Materials & Texturing",
+      "Procedural Textures"
+    ],
+    "shortDescription": "A node-based procedural material authoring tool for generating PBR textures and reusable material graphs.",
+    "description": "Material Maker is a free, open-source procedural material authoring application. Build materials from a node graph, preview the result on 3D meshes, edit pixels, use sub-nodes and modifiers, and export texture maps for game and rendering workflows. Version 1.8 was published on October 25, 2026. Official release packages are provided for Windows, Linux and macOS. The project is licensed under the MIT License.",
+    "previewNote": "Real Material Maker node-graph screenshot from the official project's documentation repository.",
+    "previewHeading": "OFFICIAL PROJECT SCREENSHOT",
+    "previewModeLabel": "MATERIAL MAKER · NODE GRAPH",
+    "appVersion": "1.8",
+    "version": "1.8",
+    "updatedDate": "October 25, 2026 · Official release",
+    "format": "Standalone desktop application · Windows ZIP · Linux TAR.GZ · macOS DMG",
+    "fileSize": "Windows 109.6 MB · Linux 98.9 MB · macOS 137.7 MB",
+    "compatibility": "Windows · Linux · macOS",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      }
+    ],
+    "license": "MIT License",
+    "licenseUrl": "https://github.com/RodZill4/material-maker/blob/master/LICENSE.md",
+    "creatorName": "Rodolphe Suescun and contributors",
+    "developer": "Rodolphe Suescun and contributors",
+    "creatorUrl": "https://github.com/RodZill4/material-maker",
+    "sourceUrl": "https://github.com/RodZill4/material-maker",
+    "documentationUrl": "https://rodzilla.itch.io/material-maker",
+    "officialExtensionUrl": "https://github.com/RodZill4/material-maker",
+    "systemRequirements": [
+      "Windows, Linux or macOS; choose the matching release package.",
+      "Desktop graphics hardware suitable for 3D material previews.",
+      "Downloaded release archives should be extracted or installed according to the included platform instructions."
+    ],
+    "features": [
+      "Create procedural materials using a visual node graph.",
+      "Preview materials on 3D meshes and inspect generated textures.",
+      "Build reusable graphs with sub-nodes and modifiers.",
+      "Export generated texture maps for downstream workflows.",
+      "Use the pixel editor and customizable interface themes."
+    ],
+    "installationSteps": [
+      "Open the official Material Maker 1.8 release page.",
+      "Download the Windows ZIP, Linux TAR.GZ or macOS DMG matching your system.",
+      "Extract the archive or open the DMG and follow the packaged instructions.",
+      "Launch Material Maker and create a material graph or open an example."
+    ],
+    "tags": [
+      "Procedural Materials",
+      "PBR",
+      "Node Graph",
+      "Texture Generation",
+      "Material Authoring",
+      "MIT"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD MATERIAL MAKER",
+    "downloads": [
+      {
+        "label": "Windows · ZIP",
+        "platform": "109.6 MB · v1.8",
+        "url": "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_windows.zip"
+      },
+      {
+        "label": "Linux · TAR.GZ",
+        "platform": "98.9 MB · v1.8",
+        "url": "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_linux.tar.gz"
+      },
+      {
+        "label": "macOS · DMG",
+        "platform": "137.7 MB · v1.8",
+        "url": "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8.dmg"
+      }
+    ]
+  },
+  {
+    "id": "godot-engine",
+    "name": "Godot Engine",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Game Engine · Development SDK",
+    "price": "Free",
+    "image": "https://docs.godotengine.org/en/4.5/_images/editor_intro_editor_empty.webp",
+    "subcategories": [
+      "Game Engine Tools",
+      "SDKs & APIs",
+      "Developer Tools"
+    ],
+    "shortDescription": "A free, open-source 2D and 3D game engine with visual scene editing, scripting and cross-platform export.",
+    "description": "Godot is a general-purpose game engine for creating 2D and 3D games and interactive applications. It includes a scene system, visual editor, animation tools, physics, UI controls, GDScript, C# support in the .NET build, and export pipelines for supported platforms. Godot 4.8 is the stable release published on December 10, 2026. The engine is MIT-licensed; third-party components may carry their own notices.",
+    "previewNote": "Screenshot from the official Godot documentation showing the editor workspace. This reference image is from the Godot 4.5 manual; the listed current stable release is Godot 4.8.",
+    "previewHeading": "OFFICIAL DOCUMENTATION SCREENSHOT",
+    "previewModeLabel": "GODOT · EDITOR WORKSPACE",
+    "appVersion": "4.8-stable",
+    "version": "4.8-stable",
+    "updatedDate": "December 10, 2026 · Stable release",
+    "format": "Standalone desktop application · Standard and .NET builds",
+    "fileSize": "Platform and build dependent · Windows x64 about 68 MB",
+    "compatibility": "Windows · macOS · Linux · export targets depend on templates and SDKs",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      }
+    ],
+    "license": "MIT License · third-party notices apply",
+    "licenseUrl": "https://godotengine.org/license/",
+    "creatorName": "Godot Engine contributors",
+    "developer": "Godot Engine contributors",
+    "creatorUrl": "https://godotengine.org/",
+    "sourceUrl": "https://github.com/godotengine/godot",
+    "documentationUrl": "https://docs.godotengine.org/en/stable/",
+    "officialExtensionUrl": "https://godotengine.org/download/archive/",
+    "systemRequirements": [
+      "64-bit Windows, macOS or Linux build; choose the correct architecture.",
+      "Godot 4.8 recommends Vulkan 1.0-compatible hardware; OpenGL 3.3 / OpenGL ES 3.0 is the stated minimum.",
+      "The .NET build requires a compatible .NET SDK for C# projects.",
+      "Exporting to some platforms requires their respective export templates and platform SDKs."
+    ],
+    "features": [
+      "Build 2D and 3D games with a scene-based editor.",
+      "Write gameplay in GDScript or use C# with the .NET build.",
+      "Use built-in animation, physics, UI, audio and rendering tools.",
+      "Create reusable nodes, scenes and custom editor tools.",
+      "Export projects to multiple desktop, mobile and web targets."
+    ],
+    "installationSteps": [
+      "Open the official Godot 4.8 download archive.",
+      "Choose the standard or .NET build for your OS and architecture.",
+      "Extract the downloaded archive; the standard desktop build is self-contained.",
+      "Launch Godot, create a project and install export templates when you need to publish."
+    ],
+    "tags": [
+      "Godot",
+      "Game Engine",
+      "2D",
+      "3D",
+      "GDScript",
+      "C#",
+      "Open Source",
+      "MIT"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD GODOT 4.8",
+    "downloads": [
+      {
+        "label": "Official Godot 4.8 downloads",
+        "platform": "Windows · macOS · Linux · standard and .NET builds",
+        "url": "https://godotengine.org/download/archive/"
+      }
+    ]
+  },
+  {
+    "id": "vulkan-sdk-lunarg",
+    "name": "Vulkan SDK",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Graphics SDK · Developer Tools",
+    "price": "Free",
+    "image": "https://vulkan.lunarg.com/doc/view/1.4.335.0/windows/images/1-layers.png",
+    "subcategories": [
+      "SDKs & APIs",
+      "Developer Tools",
+      "Game Engine Tools"
+    ],
+    "shortDescription": "A cross-platform Vulkan development kit with validation layers, shader tools, loaders and graphics debugging utilities.",
+    "description": "The LunarG Vulkan SDK is a curated developer toolkit for applications using the Vulkan graphics and compute API. It bundles Vulkan headers and loader components, validation layers, shader compilers and tools such as Vulkan Configurator, GFXReconstruct and the Vulkan Profiles toolset. The newest version found in LunarG's official download portal is 1.4.363.1, released November 3, 2026. It is free to download, but the SDK contains multiple components with their own open-source or third-party license notices; do not treat the whole SDK as having one blanket license.",
+    "previewNote": "Real Vulkan Configurator screenshot from LunarG documentation. This screenshot is from SDK 1.4.335.0 and shows the validation-layer configuration interface; the listing points to the newer 1.4.363.1 SDK.",
+    "previewHeading": "LUNARG DOCUMENTATION SCREENSHOT",
+    "previewModeLabel": "VULKAN CONFIGURATOR · VALIDATION LAYERS",
+    "appVersion": "1.4.363.1",
+    "version": "1.4.363.1",
+    "updatedDate": "November 3, 2026 · Official SDK portal release",
+    "format": "Platform SDK installer / archive",
+    "fileSize": "Windows x64 about 289 MB · Linux x86_64 about 349 MB · varies by platform",
+    "compatibility": "Windows · Linux · macOS via LunarG's KosmicKrisp support; GPU/driver support is hardware-dependent",
+    "platforms": [
+      {
+        "name": "Windows x64",
+        "icon": "⊞"
+      },
+      {
+        "name": "Linux x86_64",
+        "icon": "L"
+      },
+      {
+        "name": "macOS / Apple Silicon",
+        "icon": "⌘"
+      }
+    ],
+    "license": "Free SDK · individual components have separate licenses; consult the installed third-party notices",
+    "licenseUrl": "https://www.lunarg.com/products/vulkan-sdk/",
+    "creatorName": "LunarG · Vulkan / Khronos ecosystem",
+    "developer": "LunarG",
+    "creatorUrl": "https://www.lunarg.com/",
+    "sourceUrl": "https://github.com/KhronosGroup/Vulkan-Samples",
+    "documentationUrl": "https://vulkan.lunarg.com/doc/sdk/latest/windows/getting_started.html",
+    "officialExtensionUrl": "https://vulkan.lunarg.com/sdk/home/",
+    "systemRequirements": [
+      "A supported Windows, Linux or macOS development environment.",
+      "A Vulkan-capable graphics driver and GPU for running Vulkan applications.",
+      "Platform compiler and build tools for the selected SDK workflow.",
+      "The macOS path uses the SDK's KosmicKrisp Vulkan-over-Metal implementation; check its support status for your hardware."
+    ],
+    "features": [
+      "Vulkan headers, loader and API support for native graphics and compute development.",
+      "Validation layers for detecting API misuse and debugging.",
+      "Vulkan Configurator for enabling and ordering layers.",
+      "Shader compilers and SPIR-V tools for shader development.",
+      "GFXReconstruct and additional capture, replay and diagnostics tools."
+    ],
+    "installationSteps": [
+      "Open LunarG's official Vulkan SDK download portal.",
+      "Choose your operating system and architecture; verify the listed release is 1.4.363.1 or newer.",
+      "Download and run the installer or extract the platform archive.",
+      "Follow the Getting Started Guide to configure environment variables, validation layers and build tools."
+    ],
+    "tags": [
+      "Vulkan",
+      "Graphics API",
+      "GPU",
+      "Shader Tools",
+      "Validation Layers",
+      "Debugging",
+      "SDK"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "OPEN VULKAN SDK DOWNLOADS",
+    "downloads": [
+      {
+        "label": "Official LunarG SDK portal",
+        "platform": "Current installers for Windows, Linux and macOS",
+        "url": "https://vulkan.lunarg.com/sdk/home/"
+      }
+    ]
+  },
+  {
+    "id": "openxr-sdk",
+    "name": "OpenXR SDK",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "XR SDK · Cross-platform API",
+    "price": "Free",
+    "image": "https://developer-docs.magicleap.cloud/assets/ideal-img/hello_xr_virtual.bf23c3c.640.jpg",
+    "subcategories": [
+      "SDKs & APIs",
+      "Game Engine Tools",
+      "Developer Tools"
+    ],
+    "shortDescription": "The Khronos open-source SDK for developing applications against the OpenXR cross-platform XR API.",
+    "description": "The OpenXR SDK provides headers, loader components, API layers, generated bindings and sample code for applications using the OpenXR standard. The current official GitHub release is 1.1.65, published October 16, 2026. It helps developers target compatible VR and AR runtimes through one API. Important: the SDK is not an XR runtime and does not by itself make a headset work; the target device or platform must provide a compatible OpenXR runtime.",
+    "previewNote": "Hello XR sample screenshot from Magic Leap developer documentation. It shows the simple colored-cube scene used to demonstrate OpenXR rendering and controller/head-pose tracking.",
+    "previewHeading": "OPENXR SAMPLE APPLICATION",
+    "previewModeLabel": "HELLO XR · SAMPLE SCENE",
+    "appVersion": "1.1.65",
+    "version": "1.1.65",
+    "updatedDate": "October 16, 2026 · Official Khronos release",
+    "format": "Source SDK · C/C++ headers and loader · .NET loader NuGet package",
+    "fileSize": "Source build size varies · NuGet loader package about 1.9 MB",
+    "compatibility": "Windows · Linux · Android and other platforms supported by the chosen runtime and build configuration",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      },
+      {
+        "name": "Android / XR devices",
+        "icon": "▣"
+      }
+    ],
+    "license": "Apache License 2.0",
+    "licenseUrl": "https://github.com/KhronosGroup/OpenXR-SDK/blob/main/LICENSE",
+    "creatorName": "Khronos Group",
+    "developer": "Khronos Group",
+    "creatorUrl": "https://www.khronos.org/openxr/",
+    "sourceUrl": "https://github.com/KhronosGroup/OpenXR-SDK",
+    "documentationUrl": "https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html",
+    "officialExtensionUrl": "https://github.com/KhronosGroup/OpenXR-SDK/releases",
+    "systemRequirements": [
+      "C/C++ toolchain and CMake for building the SDK from source.",
+      "A compatible OpenXR runtime supplied by the target headset, OS or platform.",
+      "Hardware and graphics drivers supported by the selected runtime.",
+      "The SDK package does not include the device runtime."
+    ],
+    "features": [
+      "OpenXR headers and loader for the cross-platform XR API.",
+      "API layers and generated extension support.",
+      "Hello XR sample application for testing a runtime.",
+      "Support for core and extension API workflows across XR vendors.",
+      "Loader package and source code for application developers."
+    ],
+    "installationSteps": [
+      "Open the official Khronos OpenXR SDK release page and select v1.1.65.",
+      "Download the source release or the loader package appropriate to your build system.",
+      "Build the SDK using the project's CMake instructions if using the source distribution.",
+      "Install or enable a compatible OpenXR runtime from your headset or platform vendor.",
+      "Build and run the Hello XR sample to test your runtime."
+    ],
+    "tags": [
+      "OpenXR",
+      "VR",
+      "AR",
+      "XR",
+      "Khronos",
+      "SDK",
+      "Apache-2.0"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "OPEN OPENXR SDK RELEASES",
+    "downloads": [
+      {
+        "label": "OpenXR SDK · Official releases",
+        "platform": "Source SDK, release notes and loader package",
+        "url": "https://github.com/KhronosGroup/OpenXR-SDK/releases"
+      },
+      {
+        "label": "OpenXR Loader · NuGet",
+        "platform": "v1.1.65 · .NET loader package",
+        "url": "https://github.com/KhronosGroup/OpenXR-SDK/releases/download/release-1.1.65/OpenXR.Loader.1.1.65.nupkg"
+      }
+    ]
+  },
+  {
+    "id": "opencolorio-sdk",
+    "name": "OpenColorIO",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Color Management SDK · Pipeline API",
+    "price": "Free",
+    "image": "https://community.acescentral.com/uploads/default/original/2X/6/61de7ecebea223e81a049aaa5102324f5b0503be.jpeg",
+    "subcategories": [
+      "SDKs & APIs",
+      "Pipeline Tools",
+      "Design & Workflow Tools"
+    ],
+    "shortDescription": "An open-source color-management library for consistent color spaces and display transforms across creative pipelines.",
+    "description": "OpenColorIO (OCIO) is a color-management library and configuration system used in visual effects, animation, games and post-production. It provides color-space and display/view transforms, supports ACES workflows, and integrates into applications through its C++ and Python APIs. Version 2.6.0 is the current official release and was published October 1, 2026. OpenColorIO is licensed under BSD 3-Clause. This is a developer library and pipeline component, not a standalone image editor.",
+    "previewNote": "Screenshot from the ACES community showing OpenColorIO controls inside an application. It illustrates an OCIO integration and color-management workflow; OpenColorIO itself is a library/API rather than a standalone desktop GUI.",
+    "previewHeading": "OPENCOLORIO IN-APPLICATION SCREENSHOT",
+    "previewModeLabel": "OCIO · COLOR MANAGEMENT PANEL",
+    "appVersion": "2.6.0",
+    "version": "2.6.0",
+    "updatedDate": "October 1, 2026 · Official release",
+    "format": "Source archive · C++ library · Python bindings",
+    "fileSize": "Source archive 13.6 MB · compiled package size depends on platform and build",
+    "compatibility": "Cross-platform C++ build · Windows · Linux · macOS; application integrations depend on their own builds",
+    "platforms": [
+      {
+        "name": "Windows",
+        "icon": "⊞"
+      },
+      {
+        "name": "Linux",
+        "icon": "L"
+      },
+      {
+        "name": "macOS",
+        "icon": "⌘"
+      },
+      {
+        "name": "C++ / Python",
+        "icon": "{}"
+      }
+    ],
+    "license": "BSD 3-Clause License",
+    "licenseUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/main/LICENSE",
+    "creatorName": "Academy Software Foundation · OpenColorIO contributors",
+    "developer": "Academy Software Foundation",
+    "creatorUrl": "https://opencolorio.org/",
+    "sourceUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+    "documentationUrl": "https://opencolorio.readthedocs.io/en/latest/",
+    "officialExtensionUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO/releases",
+    "systemRequirements": [
+      "C++ development environment and CMake for building from source.",
+      "Python support is available through the project's bindings and build configuration.",
+      "Applications must be built with or otherwise integrate a compatible OCIO version.",
+      "The library does not provide a general-purpose standalone image-editing interface."
+    ],
+    "features": [
+      "Consistent color-space conversions across DCC, VFX and post-production applications.",
+      "Display and view transforms for monitor and output workflows.",
+      "ACES-based CG and Studio configuration support.",
+      "C++ API and Python bindings for pipeline integration.",
+      "Configuration compatibility validation and improved color interoperability."
+    ],
+    "installationSteps": [
+      "Open the official OpenColorIO v2.6.0 release page.",
+      "Download the source archive or use the package manager supported by your development environment.",
+      "Build with the project's CMake instructions and required dependencies.",
+      "Configure your application or pipeline to use the desired OCIO config; the documentation describes built-in ACES configurations and config paths."
+    ],
+    "tags": [
+      "OpenColorIO",
+      "OCIO",
+      "ACES",
+      "Color Management",
+      "VFX",
+      "Pipeline",
+      "C++",
+      "Python",
+      "BSD-3-Clause"
+    ],
+    "featured": true,
+    "date": "2026-12-15",
+    "downloadButtonLabel": "DOWNLOAD OPENCOLORIO SOURCE",
+    "downloads": [
+      {
+        "label": "OpenColorIO 2.6.0 · Source TAR.GZ",
+        "platform": "14.2 MB · official source archive",
+        "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO/releases/download/v2.6.0/OpenColorIO-2.6.0.tar.gz"
+      },
+      {
+        "label": "Official GitHub releases",
+        "platform": "Source archives and release notes",
+        "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO/releases"
+      }
+    ]
+  }
 ];
  
 // Real UI Audio files uploaded individually to assets/sound-1.
