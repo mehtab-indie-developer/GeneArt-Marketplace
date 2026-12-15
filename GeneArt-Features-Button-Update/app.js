@@ -17065,7 +17065,7 @@ function assetCard(asset) {
   const isArtAsset = asset.category === 'Art';
   const isAppListing = asset.category === 'Apps & Games' && asset.type === 'app';
   const isUiAsset = asset.category === 'UI' && Array.isArray(asset.uiComponents);
-  const isArtPainting = isArtAsset && (asset.artViewerMode === 'slideshow' || (Array.isArray(asset.subcategories) && asset.subcategories.includes('Paintings')));
+  const isArtPainting = isArtAsset && asset.artViewerMode === 'slideshow';
   if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
   const appScreenshotPreview = isAppListing && Array.isArray(asset.screenshots) && asset.screenshots.length ? String(asset.screenshots[0]) : '';
   const previewSrc = isAppListing ? geneArtResolveAssetUrl(asset.image || '') : (isArtAsset ? geneArtResolveAssetUrl(asset.image || '') : (asset.image || ''));
@@ -19765,7 +19765,7 @@ function showGeneArtArtAsset(asset) {
   const collection=items.length?items:[asset];
   const initialIndex=Math.max(0,collection.findIndex(item=>item.id===asset.id));
   const subcategory=(asset.subcategories&&asset.subcategories[0])||'Images';
-  const isPainting=subcategory==='Paintings'||asset.artViewerMode==='slideshow';
+  const isPainting=subcategory==='Paintings';
   const runtime={items:collection,index:initialIndex,slideshowTimer:null,renderer:null,texture:null,geometry:null,material:null,raf:0,resizeHandler:null,cleanupControls:null,keyHandler:null,panoramaAsset:null,panoramaViewMode:'outside',setPanoramaView:null};
   geneArtArtRuntime=runtime;
   const thumbMarkup=collection.map((item,index)=>
@@ -19850,7 +19850,7 @@ function showGeneArtArtAsset(asset) {
   const renderSlide=()=>{
     const current=runtime.items[runtime.index];
     const hdr=current.artViewerMode==='panorama';
-    const painting=!hdr&&(current.artViewerMode==='slideshow'||(Array.isArray(current.subcategories)&&current.subcategories.includes('Paintings')));
+    
     if(hdr){
       image.hidden=true;panorama.hidden=false;
       if(!runtime.panoramaAsset||runtime.panoramaAsset.id!==current.id){
@@ -19894,8 +19894,8 @@ function showGeneArtArtAsset(asset) {
       hdrDownloads.hidden=options.length!==2;
     }
     const stage=root.querySelector('[data-art-stage]');
-    if(stage)stage.classList.toggle('is-painting-frame',painting);
-    stageLabel.textContent=hdr?(runtime.panoramaViewMode==='inside'?'360° ENVIRONMENT / INSIDE SPHERE':'360° ENVIRONMENT / OUTSIDE SPHERE'):current.polyhavenType==='hdri'?'REAL ENVIRONMENT IMAGE / POLY HAVEN':current.polyhavenType==='texture'?'SCANNED PBR MATERIAL / POLY HAVEN':painting?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
+    if(stage)stage.classList.toggle('is-painting-frame',current.artViewerMode==='slideshow');
+    stageLabel.textContent=hdr?(runtime.panoramaViewMode==='inside'?'360° ENVIRONMENT / INSIDE SPHERE':'360° ENVIRONMENT / OUTSIDE SPHERE'):current.polyhavenType==='hdri'?'REAL ENVIRONMENT IMAGE / POLY HAVEN':current.polyhavenType==='texture'?'SCANNED PBR MATERIAL / POLY HAVEN':current.artViewerMode==='slideshow'?'FRAMED PAINTING / GALLERY VIEW':'DIGITAL IMAGE / FULL PREVIEW';
     root.querySelectorAll('[data-art-select]').forEach((button,index)=>{
       const active=index===runtime.index;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));
     });
