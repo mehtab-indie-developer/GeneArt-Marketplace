@@ -17114,6 +17114,55 @@ function vfxCardPreviewMarkup(asset) {
     '<span class="ga-vfx-card-sparks"></span><span class="ga-vfx-card-orbit"></span></div>';
 }
 
+function geneArtToolCardImageFallback(image) {
+  if (!image || image.dataset.geneArtToolFallback === 'true') return;
+  image.dataset.geneArtToolFallback = 'true';
+
+  const assetId = image.dataset.toolId || '';
+  const asset = ASSETS.find(item => item && item.id === assetId);
+  const title = String(asset && asset.name || image.alt || 'Creative Tool');
+  const localCovers = {
+    'looptools-blender': 'assets/tools/looptools/cover.svg',
+    'texel-density-checker-blender': 'assets/tools/texel-density-checker/cover.svg',
+    'ucupaint-blender': 'assets/tools/ucupaint/cover.svg'
+  };
+  if (localCovers[assetId]) {
+    image.onerror = null;
+    image.src = geneArtResolveAssetUrl(localCovers[assetId]);
+    image.alt = title + ' local preview';
+    return;
+  }
+
+  const initials = title.split(/\\s+/).filter(Boolean).slice(0, 2).map(word => word.charAt(0)).join('').toUpperCase() || 'TL';
+  const hash = Array.from(String(assetId || title)).reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const palettes = [
+    ['#4ad6b0', '#4c86ee'], ['#ffb45b', '#f06b83'], ['#8b9cff', '#58d6e6'],
+    ['#bd8bff', '#ec81bc'], ['#72d68d', '#d2c65f'], ['#59bce9', '#8378e8']
+  ];
+  const colors = palettes[hash % palettes.length];
+  const titleSize = title.length > 26 ? 32 : 42;
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">' +
+    '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121c2b"/><stop offset="1" stop-color="#080d17"/></linearGradient>' +
+    '<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + colors[0] + '"/><stop offset="1" stop-color="' + colors[1] + '"/></linearGradient>' +
+    '<filter id="glow"><feGaussianBlur stdDeviation="24"/></filter></defs>' +
+    '<rect width="900" height="520" fill="url(#bg)"/>' +
+    '<circle cx="748" cy="142" r="190" fill="' + colors[0] + '" opacity=".13" filter="url(#glow)"/>' +
+    '<circle cx="748" cy="142" r="116" fill="none" stroke="url(#accent)" stroke-width="2" opacity=".55"/>' +
+    '<circle cx="748" cy="142" r="78" fill="none" stroke="url(#accent)" stroke-width="2" opacity=".35"/>' +
+    '<path d="M620 142h256M748 14v256" stroke="url(#accent)" opacity=".2"/>' +
+    '<rect x="58" y="54" width="92" height="8" rx="4" fill="url(#accent)"/>' +
+    '<text x="58" y="96" fill="#9fb5cb" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">GENEART / TOOL LIBRARY</text>' +
+    '<rect x="58" y="142" width="188" height="188" rx="34" fill="#101b2b" stroke="url(#accent)" stroke-width="3"/>' +
+    '<text x="152" y="263" fill="url(#accent)" font-family="Arial,sans-serif" font-size="86" font-weight="800" text-anchor="middle">' + escapeHTML(initials) + '</text>' +
+    '<text x="58" y="402" fill="#f2f6fb" font-family="Arial,sans-serif" font-size="' + titleSize + '" font-weight="700" textLength="780" lengthAdjust="spacingAndGlyphs">' + escapeHTML(title) + '</text>' +
+    '<text x="60" y="452" fill="#87a0b8" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">TOOL PREVIEW</text>' +
+    '<path d="M58 480h784" stroke="url(#accent)" stroke-width="2" opacity=".6"/></svg>';
+
+  image.onerror = null;
+  image.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  image.alt = title + ' local GeneArt cover';
+}
+
 function assetCard(asset) {
   const saved = state.saved.includes(asset.id);
   const isAudioAsset = asset.category === 'Audio';
@@ -17124,11 +17173,12 @@ function assetCard(asset) {
   const animationCardPreview = isAnimationAsset ? '<div class="ga-animation-card-static" role="img" aria-label="'+escapeHTML(asset.name)+' still image preview" style="background-image:url(&quot;'+escapeHTML(geneArtResolveAssetUrl(asset.animationPreviewSheet))+'&quot;);background-size:600% 400%;background-position:'+String(animationCardColumn*20)+'% 0%;"></div>' : '';
   const isArtAsset = asset.category === 'Art';
   const isAppListing = asset.category === 'Apps & Games' && asset.type === 'app';
+  const isToolListing = asset.category === 'Tools' && asset.type === 'tool';
   const isUiAsset = asset.category === 'UI' && Array.isArray(asset.uiComponents);
   const isArtPainting = isArtAsset && asset.artViewerMode === 'slideshow';
   if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
   const appScreenshotPreview = isAppListing && Array.isArray(asset.screenshots) && asset.screenshots.length ? String(asset.screenshots[0]) : '';
-  const previewSrc = isAppListing ? geneArtResolveAssetUrl(asset.image || '') : (isArtAsset ? geneArtResolveAssetUrl(asset.image || '') : (asset.image || ''));
+  const previewSrc = isAppListing || isArtAsset || isToolListing ? geneArtResolveAssetUrl(asset.image || '') : (asset.image || '');
   const previewContent = asset.category === 'VFX'
     ? vfxCardPreviewMarkup(asset)
     : isAppListing
@@ -17137,7 +17187,8 @@ function assetCard(asset) {
       ? animationCardPreview
       : asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
         ? modelCardPreviewMarkup(asset)
-        : '<img src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" decoding="async" fetchpriority="low">';
+        : '<img src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" decoding="async" fetchpriority="low"' +
+        (isToolListing ? ' data-tool-id="' + escapeHTML(asset.id) + '" onerror="geneArtToolCardImageFallback(this)"' : '') + '>';
 
   // 3D catalogue cards are intentionally minimal. The complete information,
   // save action and download controls remain inside the Object Chamber page.
