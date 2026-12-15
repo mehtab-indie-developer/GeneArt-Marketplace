@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="THUNDERBIRD catalogue artwork">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174fbd"/><stop offset="1" stop-color="#101827"/></linearGradient>
+ <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#49a5ff"/><stop offset="1" stop-color="#174fbd"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#49a5ff" stop-opacity=".55"/><stop offset="1" stop-color="#49a5ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="82" fill="url(#bg)"/>
+<circle cx="390" cy="100" r="175" fill="url(#glow)"/>
+<circle cx="83" cy="414" r="145" fill="url(#glow)" opacity=".5"/>
+<path d="M0 350 170 512H0Z" fill="#fff" opacity=".035"/><path d="M512 0 342 0 512 170Z" fill="#fff" opacity=".06"/>
+<rect x="82" y="72" width="348" height="348" rx="82" fill="#0a1422" fill-opacity=".78" stroke="#fff" stroke-opacity=".19" stroke-width="3"/>
+<rect x="103" y="93" width="306" height="306" rx="67" fill="url(#tile)" opacity=".98"/>
+<path d="M143 143h226v20H143z" fill="#fff" opacity=".14"/><path d="M143 349h226v8H143z" fill="#fff" opacity=".18"/>
+<text x="256" y="282" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="132" letter-spacing="-7" fill="#fff">TB</text>
+<text x="256" y="463" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#fff" fill-opacity=".8">THUNDERBIRD</text>
+</svg>
