@@ -36,7 +36,7 @@ function sceneMarkup(asset){
  '<div class="ga-music-scene-topline"><span>ZGNS / ORIGINAL SOUNDTRACK</span><span>THE LAST TRAIN THROUGH AUTUMN</span></div>'+
  '<div class="ga-music-hero-copy"><small>AN ATMOSPHERIC JOURNEY BY ZGENE NETWORK STUDIO</small><h1>'+escapeHTML(asset.name)+'</h1><p>Somewhere between the last light and the long way home.</p></div>'+
  '<div class="ga-music-scene-state" data-ga-music-status><i></i><span>SELECT THE ORIGINAL MP3 TO START PLAYBACK</span></div>'+
- '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play disabled><span>▶</span><b>SELECT MP3 TO PLAY</b></button><button class="ga-music-load-button" type="button" data-ga-music-load>CHOOSE MP3 FILE</button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
+ '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play><span>▶</span><b>LOAD &amp; PLAY MP3</b></button><button class="ga-music-load-button" type="button" data-ga-music-load>CHOOSE MP3 FILE</button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
  '<div class="ga-music-timeline"><span data-ga-music-current>0:00</span><input type="range" min="0" max="1000" value="0" step="1" data-ga-music-seek disabled aria-label="Seek through music"><span data-ga-music-duration>'+escapeHTML(asset.duration)+'</span></div>'+
  '<div class="ga-music-bottom-row"><span data-ga-music-file-state>CHOOSE AN MP3 TO PLAY IT HERE</span><label>VOLUME <input type="range" min="0" max="1" step=".01" value=".82" data-ga-music-volume aria-label="Music volume"></label></div><div class="ga-music-waveform" aria-hidden="true">'+waves+'</div></div>'+
  '<input type="file" accept=".mp3,audio/mpeg" data-ga-music-local-input hidden><audio data-ga-music-audio preload="none" playsinline aria-label="Lost in the Shadows by ZGene Network Studio"></audio></section>';
@@ -74,7 +74,7 @@ function showMusic(asset){
  fileInput.addEventListener('change',async()=>{
   const file=fileInput.files&&fileInput.files[0];if(!file)return;
   const validMime=!file.type||['audio/mpeg','audio/mp3','audio/x-mpeg'].includes(file.type);
-  if(!/\\.mp3$/i.test(file.name)||!validMime){showToast('Please choose an MP3 audio file.');fileInput.value='';return;}
+  if(!/\.mp3$/i.test(file.name)||!validMime){showToast('Please choose an MP3 audio file.');fileInput.value='';return;}
 
   // Always make a local preview first. Playback no longer depends on a server token,
   // a prior publishing step, or a hard-coded file-size check.
