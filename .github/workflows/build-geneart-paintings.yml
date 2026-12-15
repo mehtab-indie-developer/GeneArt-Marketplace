@@ -1,0 +1,56 @@
+name: Build GeneArt Painting WebP Previews
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-geneart-paintings.yml"
+      - ".github/scripts/build-geneart-paintings.js"
+      - "GeneArt-Features-Button-Update/assets/paintings/full/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-painting-webp-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install WebP encoder
+        run: npm install --prefix "$RUNNER_TEMP/geneart-painting-tools" sharp@0.34.5
+
+      - name: Generate fitted WebP previews and catalogue entries
+        run: node .github/scripts/build-geneart-paintings.js
+
+      - name: Validate every painting preview and the catalogue
+        run: |
+          node --check GeneArt-Features-Button-Update/app.js
+          test "$(find GeneArt-Features-Button-Update/assets/paintings/preview -maxdepth 1 -name '*.webp' | wc -l)" -eq 97
+          grep -q "GENEART_UPLOADED_PAINTINGS_BEGIN" GeneArt-Features-Button-Update/app.js
+          grep -q "GENEART_UPLOADED_PAINTINGS_END" GeneArt-Features-Button-Update/app.js
+
+      - name: Commit WebP previews and catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/assets/paintings/preview
+          git commit -m "Add WebP previews and 97 paintings to Art gallery" || echo "No content changes"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
