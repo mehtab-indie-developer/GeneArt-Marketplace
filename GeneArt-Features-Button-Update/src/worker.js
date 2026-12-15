@@ -114,7 +114,7 @@ async function handleVrmListings(request, env, url) {
     return jsonResponse({ ok: false, code: "origin-not-allowed", error: "VRM listings must be requested from the GeneArt website." }, 403, origin);
   }
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
-  if (request.method !== "GET" && request.method !== "HEAD" && request.method !== "POST") {
+  if (request.method !== "GET" && request.method !== "POST") {
     return jsonResponse({ ok: false, code: "method-not-allowed", error: "Use GET or POST for VRM listings." }, 405, origin);
   }
   if (!env.GENEART_GITHUB_TOKEN) {
@@ -259,8 +259,8 @@ async function handleGeneArtMusicMaster(request, env, url) {
     return jsonResponse({ ok: false, code: "origin-not-allowed", error: "Music uploads must come from the GeneArt website." }, 403, origin);
   }
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
-  if (request.method !== "GET" && request.method !== "POST") {
-    return jsonResponse({ ok: false, code: "method-not-allowed", error: "Use GET or POST for the original music master." }, 405, origin);
+  if (request.method !== "GET" && request.method !== "HEAD" && request.method !== "POST") {
+    return jsonResponse({ ok: false, code: "method-not-allowed", error: "Use GET, HEAD or POST for the original music master." }, 405, origin);
   }
   if (!env.GENEART_GITHUB_TOKEN) {
     return jsonResponse({ ok: false, code: "music-storage-not-configured", error: "Secure music storage is not configured on the GeneArt Worker." }, 503, origin);
