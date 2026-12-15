@@ -88,7 +88,8 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('#typeFilter').selectOption('3d');
     await page.locator('#assetSearch').fill('this-search-must-not-carry-into-art');
     await page.locator('#categoryGrid [data-category="Art"]').click();
-    await page.locator('#assetGrid [data-open-asset="art-gothic-space-garden"]').waitFor({ state: 'visible' });
+    await page.locator('#materialSubcategoryFilters [data-asset-subcategory="Images"]').click();
+    await page.locator('#assetGrid [data-open-asset="art-met-great-wave"]').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#typeFilter').inputValue(), 'all',
       'Opening the Art category kept the previous 3D-only asset filter');
     assert.equal(await page.locator('#assetSearch').inputValue(), '',
@@ -97,7 +98,7 @@ const BASE = 'http://127.0.0.1:8787';
       'The Art category result label did not update');
 
     // Images must open the dedicated Art detail page and show the full-size artwork.
-    await page.locator('#assetGrid [data-open-asset="art-gothic-space-garden"]').click();
+    await page.locator('#assetGrid [data-open-asset="art-met-great-wave"]').click();
     await page.locator('#modalBackdrop:not([hidden]) .ga-art-detail').waitFor({ state: 'visible' });
     assert((await page.locator('.ga-art-detail-head').innerText()).includes('IMAGES'),
       'The Art image preview opened the wrong collection');
@@ -105,7 +106,7 @@ const BASE = 'http://127.0.0.1:8787';
       await img.decode();
       return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight };
     });
-    assert(artImageInfo.src.includes('gothic-space-garden-preview.webp') &&
+    assert(artImageInfo.src.includes('met-great-wave-preview.webp') &&
       artImageInfo.width > 0 && artImageInfo.height > 0,
       'The Art image preview did not load its artwork: ' + JSON.stringify(artImageInfo));
     await page.keyboard.press('Escape');
@@ -123,6 +124,20 @@ const BASE = 'http://127.0.0.1:8787';
     assert.match(await slideshowButton.innerText(), /PAUSE SLIDESHOW/,
       'The painting slideshow control did not start');
     await slideshowButton.click();
+    await page.keyboard.press('Escape');
+    await page.locator('#modalBackdrop').waitFor({ state: 'hidden' });
+
+    // Wallpapers must use the working artwork viewer and local image path.
+    await page.locator('#materialSubcategoryFilters [data-asset-subcategory="Wallpapers"]').click();
+    await page.locator('#assetGrid [data-open-asset="art-geneart-wallpaper-aurora-beyond-arctic-peaks"]').waitFor({ state: 'visible' });
+    await page.locator('#assetGrid [data-open-asset="art-geneart-wallpaper-aurora-beyond-arctic-peaks"]').click();
+    await page.locator('#modalBackdrop:not([hidden]) .ga-art-detail').waitFor({ state: 'visible' });
+    const wallpaperInfo = await page.locator('.ga-art-main-stage > img[data-art-main-preview]').evaluate(async img => {
+      await img.decode();
+      return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight };
+    });
+    assert(wallpaperInfo.src.includes('aurora-beyond-the-arctic-peaks.webp') && wallpaperInfo.width > 0 && wallpaperInfo.height > 0,
+      'The Art wallpaper preview did not load: ' + JSON.stringify(wallpaperInfo));
     await page.keyboard.press('Escape');
     await page.locator('#modalBackdrop').waitFor({ state: 'hidden' });
 
