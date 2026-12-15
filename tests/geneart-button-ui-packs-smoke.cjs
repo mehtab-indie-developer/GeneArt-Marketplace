@@ -79,7 +79,7 @@ const COMPONENT_COUNT = 80;
       const archive = fs.readFileSync(zipPath);
       assert.equal(archive.subarray(0, 4).toString('hex'), '504b0304', format.toUpperCase() + ' download is not a valid ZIP archive');
       const archiveText = archive.toString('latin1');
-      const fileNames = archiveText.match(new RegExp(PACK_ID + '/[a-z0-9_-]+\\.' + format, 'gi')) || [];
+      const fileNames = archiveText.match(new RegExp(PACK_ID + '/[a-z0-9_-]+[.]' + format, 'gi')) || [];
       assert.equal(new Set(fileNames).size, COMPONENT_COUNT, format.toUpperCase() + ' ZIP should contain 80 individual component files');
       assert(archiveText.includes('DEMO/index.html'), format.toUpperCase() + ' ZIP is missing the interactive DEMO/index.html');
       assert(archiveText.includes('80 individually downloadable UI components'), format.toUpperCase() + ' ZIP README is missing the component count');
