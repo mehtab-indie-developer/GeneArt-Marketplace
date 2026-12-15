@@ -119,8 +119,8 @@ const BASE = 'http://127.0.0.1:8787';
     await page.locator('.ga-music-detail-page').waitFor({ state: 'visible' });
     assert((await page.locator('.ga-music-hero-copy').innerText()).includes('Lost in the Shadows'),
       'Music detail did not show its scene title');
-    assert(await page.locator('[data-ga-music-load]').innerText().includes('PUBLISH MASTER MP3'),
-      'The original master publishing control is missing');
+    assert((await page.locator('[data-ga-music-load]').innerText()).includes('CHOOSE MP3 FILE'),
+      'The local MP3 selection control is missing');
     assert.equal(await page.locator('[data-ga-music-play]').isDisabled(), true,
       'Hosted playback must not claim readiness before the master MP3 is published');
     assert.equal(await page.locator('[data-ga-music-download]').getAttribute('aria-disabled'), 'true',
