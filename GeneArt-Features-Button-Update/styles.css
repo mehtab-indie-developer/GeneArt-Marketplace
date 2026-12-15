@@ -11449,3 +11449,57 @@ body:not(.modal-open):not(.about-open):not(.ga-preview-open) {
 .ga-art-panorama-static-fallback{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;background:#07110c}
 .ga-art-panorama-static-fallback img{display:block;width:100%;height:100%;object-fit:contain}
 .ga-art-panorama-static-fallback span{position:absolute;left:12px;bottom:12px;padding:8px 10px;border:1px solid rgba(174,255,195,.22);border-radius:6px;background:rgba(4,13,8,.84);color:#cbfbd8;font-size:8px;font-weight:950;letter-spacing:.1em}
+
+
+/* GENEART APP CATALOGUE — local app art, usable previews and compact related cards */
+.asset-card-app .asset-preview{background:linear-gradient(145deg,#111c2b,#080f19)}
+.ga-app-card-art{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(76,157,198,.18),transparent 58%),linear-gradient(145deg,#13253a,#080f19)}
+.ga-app-card-art:before,.ga-app-card-art:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(179,220,246,.12);border-radius:50%}
+.ga-app-card-art:before{width:78%;aspect-ratio:1}
+.ga-app-card-art:after{width:58%;aspect-ratio:1;border-style:dashed;opacity:.65}
+.ga-app-card-art img{position:relative;z-index:1;display:block;width:min(66%,190px);height:min(66%,190px);object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.3));transition:transform .35s ease}
+.asset-card-app:hover .ga-app-card-art img{transform:translateY(-4px) scale(1.035)}
+.ga-app-card-art>span:not([hidden]){position:relative;z-index:1;display:grid;place-items:center;width:118px;height:118px;border-radius:30px;background:linear-gradient(145deg,#3a789f,#172b42);color:#fff;font-size:36px;font-weight:850;letter-spacing:-.06em;box-shadow:0 14px 35px rgba(0,0,0,.3)}
+.ga-play-icon.is-fallback{display:grid;place-items:center;background:linear-gradient(145deg,#286f9e,#101d30);color:#fff;font-size:25px;font-weight:850;letter-spacing:-.06em}
+.ga-play-screenshot-strip{grid-auto-columns:minmax(270px,34%);align-items:stretch;gap:14px;padding:2px 2px 12px}
+.ga-play-screenshot-card{position:relative;display:block;width:100%;min-width:0;overflow:hidden;padding:0;border:1px solid #dfe3e8;border-radius:13px;background:#f4f6f8;scroll-snap-align:start;text-align:left;cursor:zoom-in;box-shadow:0 1px 2px rgba(16,24,40,.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.ga-play-screenshot-card:hover{transform:translateY(-3px);border-color:#9ab9dc;box-shadow:0 9px 24px rgba(16,24,40,.12)}
+.ga-play-screenshot-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#eef1f4}
+.ga-play-screenshot-card>span{position:absolute;right:9px;bottom:9px;padding:7px 10px;border-radius:999px;background:rgba(15,27,42,.86);color:#fff;font-size:9px;font-weight:800;letter-spacing:.08em;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease}
+.ga-play-screenshot-card:hover>span,.ga-play-screenshot-card:focus-visible>span{opacity:1;transform:none}
+.ga-play-screenshot-card.is-broken{min-height:130px;display:grid;place-items:center;padding:18px;color:#707987;font-size:11px;font-weight:750}
+.ga-play-preview-note{margin:8px 0 0;color:#707782;font-size:11px;line-height:1.5}
+.ga-app-preview-lightbox[hidden]{display:none!important}
+.ga-app-preview-lightbox{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:56px 26px 28px;background:rgba(5,11,18,.94);backdrop-filter:blur(10px)}
+.ga-app-preview-lightbox figure{display:grid;gap:12px;width:min(1200px,100%);max-height:100%;margin:0}
+.ga-app-preview-lightbox img{display:block;width:100%;height:auto;max-height:calc(100dvh - 120px);object-fit:contain;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:#101820}
+.ga-app-preview-lightbox figcaption{color:#d9e3ed;text-align:center;font-size:12px}
+.ga-app-preview-lightbox-close{position:absolute;top:16px;right:20px;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:29px;line-height:1;cursor:pointer}
+body.ga-app-preview-open{overflow:hidden}
+.ga-play-review-empty{padding:17px 18px;border:1px solid #e5e9ef;border-radius:12px;background:#f8fafc}
+.ga-play-review-empty strong{display:block;color:#273444;font-size:13px}
+.ga-play-review-empty p{margin:6px 0 0;color:#667085;font-size:12px;line-height:1.6}
+.ga-play-review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.ga-play-review-card{min-width:0;padding:15px;border:1px solid #e5e9ef;border-radius:12px;background:#fff}
+.ga-play-review-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ga-play-review-card-top strong{color:#273444;font-size:12px}
+.ga-play-review-card-top span{color:#e5a000;font-size:12px;white-space:nowrap}
+.ga-play-review-card h3{margin:10px 0 5px;color:#273444;font-size:13px}
+.ga-play-review-card p{margin:8px 0;color:#536171;font-size:12px;line-height:1.65}
+.ga-play-review-card>small{color:#8490a0;font-size:10px}
+.ga-app-store-page .ga-related-section{padding:18px!important;border-radius:14px!important;box-shadow:none!important}
+.ga-app-store-page .ga-related-grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.ga-app-store-page .ga-related-grid .ga-related-card{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:92px;padding:10px;border:1px solid #e5e9ef;background:#fff;border-radius:12px;text-align:left;box-shadow:none}
+.ga-app-store-page .ga-related-grid .ga-related-card:hover{transform:translateY(-2px);border-color:#a8bfdc;box-shadow:0 7px 18px rgba(16,24,40,.08)}
+.ga-app-store-page .ga-related-grid .ga-related-card .mat-related-preview{width:70px!important;height:70px!important;min-width:70px;aspect-ratio:1/1;flex:0 0 70px;border-radius:10px;background:#f1f4f8}
+.ga-app-store-page .ga-related-grid .ga-related-card .mat-related-preview img{width:100%;height:100%;object-fit:contain;transform:none}
+.ga-app-store-page .ga-related-grid .ga-related-card .mat-related-copy{min-width:0;gap:5px;padding:0}
+.ga-app-store-page .ga-related-grid .ga-related-card .mat-related-copy strong{font-size:12px;line-height:1.35}
+.ga-app-store-page .ga-related-grid .ga-related-card .mat-related-copy small{font-size:10px;line-height:1.4}
+.ga-app-store-page .ga-related-grid .ga-related-card .mat-related-copy em{font-size:9px;font-style:normal}
+@media(max-width:640px){
+ .ga-play-screenshot-strip{grid-auto-columns:minmax(235px,82%)}
+ .ga-app-store-page .ga-related-grid{grid-template-columns:1fr}
+ .ga-app-preview-lightbox{padding:58px 10px 20px}
+ .ga-play-review-grid{grid-template-columns:1fr}
+}
