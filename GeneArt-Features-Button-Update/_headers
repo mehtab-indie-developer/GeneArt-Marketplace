@@ -1,0 +1,14 @@
+# Keep the homepage shell and its runtime files in sync across Worker versions.
+# Large media and artwork remain cacheable; only the entry point and top-level
+# application bundles are revalidated on every visit.
+
+/ 
+  Cache-Control: no-store, max-age=0
+/index.html
+  Cache-Control: no-store, max-age=0
+/*.html
+  Cache-Control: no-store, max-age=0
+/*.js
+  Cache-Control: no-store, max-age=0
+/*.css
+  Cache-Control: no-store, max-age=0
