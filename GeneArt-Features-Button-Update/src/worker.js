@@ -284,7 +284,7 @@ async function handleGeneArtMusicMaster(request, env, url) {
       let contentRange = "";
       const rangeHeader = request.headers.get("Range");
       if (request.method === "GET" && rangeHeader) {
-        const match = /^bytes=(\\d*)-(\\d*)$/.exec(rangeHeader.trim());
+        const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
         if (!match || (!match[1] && !match[2])) {
           return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + published.size } });
         }
@@ -344,7 +344,7 @@ async function handleGeneArtMusicMaster(request, env, url) {
     }
     const form = await request.formData();
     const file = form.get("file");
-    if (!file || typeof file.arrayBuffer !== "function" || !/\\.mp3$/i.test(String(file.name || "")) ||
+    if (!file || typeof file.arrayBuffer !== "function" || !/\.mp3$/i.test(String(file.name || "")) ||
         file.size !== GENEART_MUSIC_MASTER_SIZE || (file.type && !["audio/mpeg", "audio/mp3", "audio/x-mpeg"].includes(file.type))) {
       return jsonResponse({ ok: false, code: "invalid-music-master", error: "Select the verified Lost in the Shadows MP3 master file." }, 400, origin);
     }
