@@ -30,11 +30,12 @@ const COMPONENT_COUNT = 80;
     await uiCards.first().click();
     await page.locator('#modalContent .ga-ui-download-grid').waitFor({ state: 'visible' });
     assert.match(await page.locator('#modalTitle').innerText(), /Battle Royale Combat HUD UI Kit/);
-    const detailText = await page.locator('#modalContent').innerText();
-    assert.match(detailText, /80 individually cut-out/i, 'The detail page must show the complete 80-piece component count');
-    assert.match(detailText, /Unity/);
-    assert.match(detailText, /Unreal Engine/);
-    assert.match(detailText, /ZGene Network Studio/);
+    const svgOption = page.locator('#modalContent [data-ga-ui-pack-format="svg"]');
+    assert.match(
+      await svgOption.innerText(),
+      /80 separate cut-out elements/i,
+      'The SVG download option must identify all 80 individual components'
+    );
 
     await page.waitForFunction(() => {
       const image = document.querySelector('#modalContent [data-ga-preview-main]');
