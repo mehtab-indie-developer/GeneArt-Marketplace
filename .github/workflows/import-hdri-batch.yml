@@ -1,4 +1,4 @@
-name: Add 10 CC0 HDRI Environments
+name: Add 20 Additional CC0 HDRI Environments
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: geneart-polyhaven-assets-import
+  group: geneart-additional-pbr-import
   cancel-in-progress: false
 
 jobs:
@@ -101,7 +101,7 @@ jobs:
               creatorUrl:'https://polyhaven.com/a/' + item.id,
               tags:Array.from(new Set(['hdr','hdri','environment','panorama'].concat(item.tags, item.info.tags || []))).slice(0,24),
               featured:true,
-              date:'2026-12-13',
+              date:'2026-12-15',
               downloads:[]
             };
             return '  ' + JSON.stringify(obj, null, 2) + ',';
