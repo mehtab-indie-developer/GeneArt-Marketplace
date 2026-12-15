@@ -114,7 +114,7 @@ async function handleVrmListings(request, env, url) {
     return jsonResponse({ ok: false, code: "origin-not-allowed", error: "VRM listings must be requested from the GeneArt website." }, 403, origin);
   }
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
-  if (request.method !== "GET" && request.method !== "POST") {
+  if (request.method !== "GET" && request.method !== "HEAD" && request.method !== "POST") {
     return jsonResponse({ ok: false, code: "method-not-allowed", error: "Use GET or POST for VRM listings." }, 405, origin);
   }
   if (!env.GENEART_GITHUB_TOKEN) {
@@ -267,11 +267,51 @@ async function handleGeneArtMusicMaster(request, env, url) {
   }
   try {
     const published = await getGeneArtMusicMaster(env.GENEART_GITHUB_TOKEN);
-    if (request.method === "GET") {
-      return jsonResponse({ ok: true, available: !!published, url: published && published.url, size: published && published.size }, 200, origin);
+    if ((request.method === "GET" || request.method === "HEAD") && published &&
+        (url.searchParams.get("stream") === "1" || url.searchParams.get("download") === "1")) {
+      const range = request.headers.get("Range");
+      const upstream = await fetch(published.url, {
+        method: request.method === "HEAD" ? "HEAD" : "GET",
+        headers: range ? { "Range": range } : {}
+      });
+      if (!upstream.ok && upstream.status !== 206) {
+        return jsonResponse({ ok: false, code: "music-stream-unavailable", error: "GitHub could not stream the published MP3." }, 502, origin);
+      }
+      const headers = new Headers({
+        "Content-Type": "audio/mpeg",
+        "Cache-Control": "public, max-age=86400",
+        "Accept-Ranges": upstream.headers.get("Accept-Ranges") || "bytes",
+        "X-Content-Type-Options": "nosniff"
+      });
+      const length = upstream.headers.get("Content-Length");
+      const contentRange = upstream.headers.get("Content-Range");
+      if (length) headers.set("Content-Length", length);
+      if (contentRange) headers.set("Content-Range", contentRange);
+      headers.set("Content-Disposition", url.searchParams.get("download") === "1"
+        ? 'attachment; filename="Lost in the Shadows.mp3"'
+        : 'inline; filename="Lost in the Shadows.mp3"');
+      if (origin) headers.set("Access-Control-Allow-Origin", origin);
+      headers.set("Vary", "Origin");
+      return new Response(request.method === "HEAD" ? null : upstream.body, { status: upstream.status, headers });
+    }
+    if (request.method === "GET" || request.method === "HEAD") {
+      return jsonResponse({
+        ok: true,
+        available: !!published,
+        url: published ? "/api/audio-master?stream=1" : null,
+        downloadUrl: published ? "/api/audio-master?download=1" : null,
+        size: published && published.size
+      }, 200, origin);
     }
     if (published) {
-      return jsonResponse({ ok: true, available: true, alreadyPublished: true, url: published.url, size: published.size }, 200, origin);
+      return jsonResponse({
+        ok: true,
+        available: true,
+        alreadyPublished: true,
+        url: "/api/audio-master?stream=1",
+        downloadUrl: "/api/audio-master?download=1",
+        size: published.size
+      }, 200, origin);
     }
     const contentLength = Number(request.headers.get("Content-Length") || 0);
     if (contentLength > GENEART_MUSIC_MASTER_SIZE + 1024 * 1024) {
@@ -311,7 +351,7 @@ async function handleGeneArtMusicMaster(request, env, url) {
       const detail = result.message ? " " + String(result.message).slice(0, 180) : "";
       return jsonResponse({ ok: false, code: "github-music-upload-failed", error: "GitHub could not store the original music master." + detail }, 502, origin);
     }
-    return jsonResponse({ ok: true, available: true, alreadyPublished: false, url: result.content.download_url, size: result.content.size }, 201, origin);
+    return jsonResponse({ ok: true, available: true, alreadyPublished: false, url: "/api/audio-master?stream=1", downloadUrl: "/api/audio-master?download=1", size: result.content.size }, 201, origin);
   } catch (error) {
     return jsonResponse({ ok: false, code: "music-master-upload-error", error: "Music master upload failed: " + String(error && error.message || error).slice(0, 200) }, 502, origin);
   }
