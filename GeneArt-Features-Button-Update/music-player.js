@@ -59,6 +59,7 @@ function showMusic(asset){
  const status=page.querySelector('[data-ga-music-status] span'),fileState=page.querySelector('[data-ga-music-file-state]'),download=page.querySelector('[data-ga-music-download]'),downloadNote=page.querySelector('[data-ga-music-download-note]');
  let objectUrl='';
  let publishAvailable=false;
+ let publishStatusPromise=null;
  const timeLabel=v=>{if(!Number.isFinite(v)||v<0)return '0:00';const n=Math.floor(v);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
  const update=()=>{const d=Number.isFinite(audio.duration)?audio.duration:0;seek.max=String(Math.max(d,1));seek.value=String(Math.min(audio.currentTime||0,d));seek.style.setProperty('--ga-music-seek-progress',(d?audio.currentTime/d*100:0)+'%');now.textContent=timeLabel(audio.currentTime);if(d)duration.textContent=timeLabel(d);};
  const setStatus=(a,b)=>{status.textContent=a;fileState.textContent=b||a;};
@@ -75,6 +76,8 @@ function showMusic(asset){
   const file=fileInput.files&&fileInput.files[0];if(!file)return;
   const validMime=!file.type||['audio/mpeg','audio/mp3','audio/x-mpeg'].includes(file.type);
   if(!/\.mp3$/i.test(file.name)||!validMime){showToast('Please choose an MP3 audio file.');fileInput.value='';return;}
+  // Wait for the server's storage check so a fast file selection cannot skip online publishing.
+  if(publishStatusPromise){try{await publishStatusPromise;}catch(_){}}
 
   // Always make a local preview first. Playback no longer depends on a server token,
   // a prior publishing step, or a hard-coded file-size check.
@@ -128,7 +131,7 @@ function showMusic(asset){
    load.disabled=false;load.textContent='CHOOSE MP3 FILE';fileInput.value='';
   }
  });
- fetch('/api/audio-master',{cache:'no-store'}).then(async response=>{
+ publishStatusPromise=fetch('/api/audio-master',{cache:'no-store'}).then(async response=>{
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok){publishAvailable=false;load.textContent='CHOOSE MP3 FILE';setStatus('LOCAL AUDIO PREVIEW AVAILABLE','CHOOSE AN MP3 FILE TO PLAY IT HERE');return;}
   publishAvailable=result.storageConfigured!==false;
