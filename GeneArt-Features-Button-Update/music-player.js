@@ -85,11 +85,6 @@ function showMusic(asset){
    ready(result.url,'Lost in the Shadows.mp3',false,result.downloadUrl);setStatus('MASTER PUBLISHED · READY TO PLAY','ORIGINAL MP3 ONLINE · AVAILABLE TO EVERY VISITOR');
    showToast('Lost in the Shadows is now published for all visitors.');
   }catch(error){
-   if(objectUrl)URL.revokeObjectURL(objectUrl);
-   objectUrl=URL.createObjectURL(file);ready(objectUrl,file.name,true);
-   setStatus('LOCAL PLAYBACK READY · PUBLISH FAILED',String(error&&error.message||error).slice(0,120));
-   showToast('Local playback is ready, but online publishing failed: '+String(error&&error.message||error).slice(0,130));
-  }catch(error){
    publishAvailable=false;
    if(objectUrl)URL.revokeObjectURL(objectUrl);
    objectUrl=URL.createObjectURL(file);ready(objectUrl,file.name,true);
