@@ -118,6 +118,11 @@ async function handleVrmListings(request, env, url) {
     return jsonResponse({ ok: false, code: "method-not-allowed", error: "Use GET or POST for VRM listings." }, 405, origin);
   }
   if (!env.GENEART_GITHUB_TOKEN) {
+    // Community VRM listings are optional. Keep the public homepage healthy when
+    // storage has not been configured, but continue to reject listing uploads.
+    if (request.method === "GET") {
+      return jsonResponse({ ok: true, listings: [], storageConfigured: false }, 200, origin);
+    }
     return jsonResponse({ ok: false, code: "vrm-storage-not-configured", error: "VRM catalogue storage is not configured on the GeneArt Worker." }, 503, origin);
   }
 
