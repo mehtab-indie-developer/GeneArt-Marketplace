@@ -15531,7 +15531,7 @@ function renderMaterialSubcategoryFilters() {
       title: 'Explore art by type',
       allLabel: 'All Art',
       groupLabel: 'Filter art by subcategory',
-      subcategories: ['Images', 'Paintings', 'Wallpapers', 'HDR Images']
+      subcategories: ['Images', 'Paintings', 'Wallpapers', 'HDR Images', 'Environment Images', 'Textures']
     },
     'VFX': {
       eyebrow: 'GENEART VFX LIBRARY',
