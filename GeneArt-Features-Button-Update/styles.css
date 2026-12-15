@@ -11503,3 +11503,8 @@ body.ga-app-preview-open{overflow:hidden}
  .ga-app-preview-lightbox{padding:58px 10px 20px}
  .ga-play-review-grid{grid-template-columns:1fr}
 }
+
+
+.ga-play-screenshot-card.is-broken{cursor:default;background:linear-gradient(145deg,#eef2f6,#e5eaf0)}
+.ga-play-screenshot-card.is-broken:before{content:"REFERENCE PREVIEW UNAVAILABLE";padding:16px;color:#667085;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center}
+.ga-play-screenshot-card.is-broken>span{display:none}
