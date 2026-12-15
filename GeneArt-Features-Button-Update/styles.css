@@ -11508,3 +11508,46 @@ body.ga-app-preview-open{overflow:hidden}
 .ga-play-screenshot-card.is-broken{cursor:default;background:linear-gradient(145deg,#eef2f6,#e5eaf0)}
 .ga-play-screenshot-card.is-broken:before{content:"REFERENCE PREVIEW UNAVAILABLE";padding:16px;color:#667085;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center}
 .ga-play-screenshot-card.is-broken>span{display:none}
+
+
+/* Compact the large category/subcategory browser into a short scrollable panel. */
+.material-subcategory-filter-panel{
+  align-items:stretch;
+}
+.material-subcategory-filter-panel > .mat-subcat-filter-options{
+  flex:1 1 auto;
+  min-width:0;
+  max-width:100%;
+  max-height:154px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  justify-content:flex-start;
+  align-content:flex-start;
+  padding:4px 10px 4px 4px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(96,180,255,.72) rgba(255,255,255,.045);
+  overscroll-behavior:contain;
+}
+.material-subcategory-filter-panel > .mat-subcat-filter-options::-webkit-scrollbar{
+  width:7px;
+}
+.material-subcategory-filter-panel > .mat-subcat-filter-options::-webkit-scrollbar-track{
+  border-radius:8px;
+  background:rgba(255,255,255,.045);
+}
+.material-subcategory-filter-panel > .mat-subcat-filter-options::-webkit-scrollbar-thumb{
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;
+  background:linear-gradient(180deg,rgba(77,185,255,.85),rgba(117,91,235,.8));
+}
+.material-subcategory-filter-panel > .mat-subcat-filter-options::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(180deg,#71d2ff,#9c8aff);
+}
+@media(max-width:700px){
+  .material-subcategory-filter-panel > .mat-subcat-filter-options{
+    width:100%;
+    max-height:138px;
+    padding-right:8px;
+    justify-content:flex-start;
+  }
+}
