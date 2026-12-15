@@ -15111,7 +15111,11 @@ const ASSETS = [
     ]
   }
 ];
- 
+
+// Publish the generated UI collections in the same live catalogue used by
+// homepage picks, category selection, search and saved-asset controls.
+ASSETS.push(...geneArtUiCutoutAssets, ...geneArtUiAssets, ...geneArtButtonPackAssets);
+
 // Real UI Audio files uploaded individually to assets/sound-1.
 const UI_AUDIO_MANIFEST = [
   {
