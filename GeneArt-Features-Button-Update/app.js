@@ -1041,16 +1041,14 @@ const ASSETS = [
     modelViewer: 'drive-gltf',
     modelViewerUrl: 'assets/3dmodel/scene.gltf',
     modelModes: ['original', 'clay', 'no-texture', 'base-color'],
-    fallbackModelViewerUrl: 'assets/LowPoly_Anime_Character_CyberStyle.usdz',
     modelResolutions: [
       { label: 'FBX', size: 'ZIP archive · direct download', url: 'https://drive.google.com/uc?export=download&id=1GU28eVsSmgx0t89r5Un6q2Hs2SYXINDx', direct: true, downloadName: 'LowPoly_Anime_Character_CyberStyle_FBX.zip', downloadLabel: 'FBX ZIP' },
       { label: 'GLB', size: 'ZIP archive · direct download', url: 'https://drive.google.com/uc?export=download&id=1w1xKOd8qud9RBYVaXUosJwYTzIuU77jQ', direct: true, downloadName: 'LowPoly_Anime_Character_CyberStyle_GLB.zip', downloadLabel: 'GLB ZIP' },
       { label: 'glTF', size: 'Direct download', url: 'https://drive.google.com/uc?export=download&id=1H8D6VDPi407PUZB84aJz6DPNziGVfvfA', direct: true, downloadName: 'LowPoly_Anime_Character_CyberStyle_glTF.zip', downloadLabel: 'glTF' },
-      { label: 'USDZ', size: '4.1 MB · direct download', url: 'assets/LowPoly_Anime_Character_CyberStyle.usdz', direct: true, downloadName: 'LowPoly_Anime_Character_CyberStyle.usdz' }
     ],
     subcategories: ['Characters', '3D Anime Character'],
-    description: 'Low-poly anime-inspired cyberstyle character. The live GeneArt Object Chamber preview uses the uploaded glTF scene, external geometry and seven texture maps, with Idle and Walk animation clips. Download the standalone USDZ version.',
-    format: 'glTF 2.0 preview · USDZ 4K download',
+    description: 'Low-poly anime-inspired cyberstyle character. The live GeneArt Object Chamber preview uses the uploaded glTF scene, external geometry and seven texture maps, with Idle and Walk animation clips. FBX, GLB and glTF ZIP downloads are available.',
+    format: 'glTF 2.0 live preview · FBX / GLB / glTF ZIP downloads',
     fileSize: 'glTF scene + scene.bin + 7 texture maps; standalone USDZ download available',
     compatibility: 'Blender · Unreal Engine · Unity',
     platforms: [{ name: 'Blender', icon: 'B' }, { name: 'Unreal Engine', icon: 'U' }, { name: 'Unity', icon: '◈' }],
