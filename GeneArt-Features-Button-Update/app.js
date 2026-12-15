@@ -783,18 +783,18 @@ function geneArtUiCutoutPreviewDataUrl(pack,slide){
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(geneArtUiCutoutPreviewSvg(pack,slide));
 }
 const geneArtUiCutoutPackDefinitions=[
- {id:'aurora-fantasy-rpg-ui',name:'Aurora Fantasy RPG Interface Kit',subtitle:'A refined fantasy RPG interface with ornate status panels, quest widgets and item controls.',theme:'fantasy',glyph:'crown',radius:16,palette:['#15212d','#c9a86a','#6fb8b1','#e9d7ac'],heroTitle:'The Aurora Chronicle',tags:['fantasy','RPG','quest','inventory','ornate UI','game interface']},
- {id:'obsidian-tactical-ui',name:'Obsidian Tactical Combat UI Kit',subtitle:'A disciplined military interface for tactical games, squad status, map controls and combat feedback.',theme:'tactical',glyph:'shield',radius:8,palette:['#171d23','#b7c3c5','#d25e55','#b0c486'],heroTitle:'Tactical operations',tags:['tactical','FPS','combat','squad','HUD','military interface']},
- {id:'solstice-cozy-life-ui',name:'Solstice Cozy Life Sim UI Kit',subtitle:'A warm, polished life-simulation interface with friendly cards, garden progress and collection elements.',theme:'cozy',glyph:'leaf',radius:22,palette:['#23352c','#a7c38b','#dfa77c','#f0dfb9'],heroTitle:'Solstice valley / daily life',tags:['cozy','life sim','farming','collection','friendly UI','simulation']},
- {id:'vertex-neon-racing-ui',name:'Vertex Neon Racing UI Kit',subtitle:'A premium motorsport HUD with telemetry, lap status, race controls and performance widgets.',theme:'racing',glyph:'bolt',radius:10,palette:['#111b2b','#42b9f1','#ff8c49','#d4e8f4'],heroTitle:'Vertex racing / circuit 07',tags:['racing','motorsport','telemetry','speedometer','HUD','sports UI']},
- {id:'monolith-saas-dashboard-ui',name:'Monolith Premium Dashboard UI Kit',subtitle:'A clean enterprise dashboard system with metric cards, navigation, activity states and data widgets.',theme:'dashboard',glyph:'orbit',radius:14,palette:['#151a2b','#718ef2','#51c5bd','#e3eaff'],heroTitle:'Monolith / analytics overview',tags:['dashboard','SaaS','admin','analytics','web app','data visualization']},
- {id:'atelier-creator-studio-ui',name:'Atelier Creator Studio UI Kit',subtitle:'A modern creator workspace with editorial panels, asset controls, toolbars and polished notifications.',theme:'creator',glyph:'petal',radius:18,palette:['#25232a','#e59b78','#b6c7ac','#f0e7d9'],heroTitle:'Atelier / creator workspace',tags:['creator','design tool','editor','toolbar','creative app','studio UI']},
- {id:'etherpunk-inventory-ui',name:'Etherpunk Inventory & Crafting UI Kit',subtitle:'A distinctive arcane-tech inventory with crafted item slots, rarity markers and stat modules.',theme:'ether',glyph:'shard',radius:13,palette:['#211b35','#c18af0','#58d5d1','#f0c477'],heroTitle:'Etherpunk / relic vault',tags:['inventory','crafting','RPG','loot','etherpunk','fantasy tech']},
- {id:'celestial-space-command-ui',name:'Celestial Space Command UI Kit',subtitle:'A high-contrast space strategy interface for fleets, star maps, resources and mission control.',theme:'space',glyph:'orbit',radius:12,palette:['#111a32','#79bfff','#a99af2','#f1d38a'],heroTitle:'Celestial fleet command',tags:['space','strategy','fleet','star map','sci-fi','command UI']},
- {id:'sakura-character-collection-ui',name:'Sakura Character Collection UI Kit',subtitle:'A premium character-collection and gacha interface with rarity cards, profile frames and reward states.',theme:'sakura',glyph:'petal',radius:20,palette:['#2a1c32','#e99bbd','#b99ce8','#f5d9a4'],heroTitle:'Sakura archive / collection',tags:['character collection','gacha','anime game','rarity','profile','reward UI']},
- {id:'kinetic-mobile-rpg-ui',name:'Kinetic Mobile RPG Touch UI Kit',subtitle:'A touch-first action RPG interface with mobile controls, compact status widgets and responsive panels.',theme:'mobile',glyph:'bolt',radius:24,palette:['#12222b','#a8d95e','#48c8df','#e7f2dc'],heroTitle:'Kinetic / mobile combat HUD',tags:['mobile','touch controls','RPG','joystick','responsive','action game']},
- {id:'game-screen-border-ui',name:'Game Screen Border & Frame UI Kit',subtitle:'A complete modular frame collection for game screens, cinematic borders, HUD edges, menu panels, map windows, item cards and status displays. Includes 60 separate cut-out elements.',theme:'screen-frame',specializedUi:'screen-frame',glyph:'shield',radius:12,palette:['#111d29','#d9b66c','#65c9c3','#f0e0b8'],heroTitle:'Game screen frame system',tags:['game screen border','screen frame','HUD frame','corner brackets','cinematic overlay','game UI','interface border','Unity','Unreal Engine']},
- {id:'battle-royale-hud-ui',name:'Battle Royale Combat HUD UI Kit',subtitle:'A complete battle royale interface kit with squad panels, minimap, compass, weapon and ammo displays, kill feed, zone alerts, hit markers, loot prompts and survival indicators. Includes 60 separate cut-out elements.',theme:'battle-royale',specializedUi:'battle-royale',glyph:'bolt',radius:10,palette:['#15231f','#c5d66a','#e59a4b','#e5eee3'],heroTitle:'Battle royale / combat HUD',tags:['battle royale','BR HUD','combat HUD','FPS','shooter','minimap','kill feed','ammo HUD','squad status','survival game']}
+  {
+    id:'battle-royale-hud-ui',
+    name:'Battle Royale Combat HUD UI Kit',
+    subtitle:'A complete battle royale interface library with 20 reusable core UI components plus 60 specialized pieces: squad status, minimap, compass, weapon and ammo displays, kill feed, zone alerts, hit markers, loot prompts and survival indicators. Includes an interactive browser demo.',
+    theme:'battle-royale',
+    specializedUi:'battle-royale',
+    glyph:'bolt',
+    radius:10,
+    palette:['#15231f','#c5d66a','#e59a4b','#e5eee3'],
+    heroTitle:'Battle royale / combat HUD',
+    tags:['battle royale','BR HUD','combat HUD','FPS','shooter','minimap','kill feed','ammo HUD','squad status','survival game','game interface','UI kit','Unity','Unreal Engine','Godot']
+  }
 ];
 const geneArtUiCutoutAssets=geneArtUiCutoutPackDefinitions.map(pack=>{
  const components=buildGeneArtUiCutoutComponents(pack);
@@ -813,17 +813,7 @@ const geneArtUiCutoutAssets=geneArtUiCutoutPackDefinitions.map(pack=>{
  };
 });
 
-const geneArtUiPackDefinitions=[
- {id:'neon-rpg-inventory',name:'Neon RPG Inventory & Loot UI',subtitle:'A neon item system for action RPGs',theme:'loot',palette:['#13122c','#32e6cf','#9c76ff','#ffc76b'],heroTitle:'Vault / item collection',modules:['Inventory grid','Rarity loot cards','Equipment profile','Item stat sheet','Shop & currency','Crafting panel'],tags:['RPG','inventory','loot','rarity','neon','game UI']},
- {id:'tactical-fps-hud',name:'Tactical FPS HUD & Combat UI',subtitle:'Precision combat overlays and tactical readouts',theme:'shooter',palette:['#101b25','#55d6bf','#edb75e','#9bb8ce'],heroTitle:'Combat / tactical display',modules:['Combat HUD frame','Ammo & weapon panel','Health armor bars','Target reticle set','Squad status panel','Hit & warning alerts'],tags:['FPS','tactical','HUD','crosshair','combat','shooter']},
- {id:'fantasy-quest-journal',name:'Fantasy Quest Journal & Dialogue UI',subtitle:'A storybook interface for fantasy adventures',theme:'fantasy',palette:['#241b1a','#d5ae6c','#b5a0d8','#f3dca6'],heroTitle:'Quest log / royal archives',modules:['Quest journal','Dialogue window','Fantasy map panel','Character portrait card','Reward & item card','Lore notification'],tags:['fantasy','quest','dialogue','journal','RPG','story']},
- {id:'mobile-game-controls',name:'Mobile Game Controls & HUD UI',subtitle:'Touch-first controls for mobile games',theme:'touch',palette:['#0c2030','#42d3e8','#7d92ff','#a4f3d2'],heroTitle:'Touch layout / player controls',modules:['Virtual joystick','Action button set','Mobile HUD frame','Touch settings panel','Quick inventory wheel','Gesture hint cards'],tags:['mobile','touch controls','joystick','buttons','HUD','responsive']},
- {id:'cozy-farm-sim-ui',name:'Cozy Farm Sim & Life Game UI',subtitle:'Warm, friendly panels for cozy simulation games',theme:'farm',palette:['#183329','#9fd18c','#e7c77d','#f3a77c'],heroTitle:'Farm day / seasonal dashboard',modules:['Crop status cards','Seed inventory','Harvest progress','Animal care panel','Daily task board','Market stall menu'],tags:['cozy','farm','simulation','farming','life sim','game UI']},
- {id:'cyber-analytics-dashboard',name:'Cyber Analytics Dashboard UI',subtitle:'A polished control room for data-heavy apps',theme:'dashboard',palette:['#11152f','#53c6ff','#8f79ff','#65e4c2'],heroTitle:'Command analytics / live metrics',modules:['KPI overview cards','Performance chart','Activity timeline','Network monitor','Data table panel','Alert & filter controls'],tags:['dashboard','analytics','data UI','charts','cyber','admin']},
- {id:'streamer-overlay-kit',name:'Streamer Overlay & Alerts UI',subtitle:'A clean streaming layout for creators',theme:'stream',palette:['#17152c','#4fe0e0','#a77bff','#ffb66f'],heroTitle:'Broadcast studio / live stream',modules:['Camera frame overlay','Live chat panel','Follower alert card','Stream status bar','Recent events list','Starting soon screen'],tags:['streamer','overlay','streaming','alerts','creator','OBS']},
- {id:'fitness-health-hud',name:'Fitness & Health Tracking UI',subtitle:'Readable activity, wellness and performance screens',theme:'health',palette:['#102932','#4ee0bc','#69b8ff','#f18eaa'],heroTitle:'Activity / daily performance',modules:['Activity rings','Heart rate panel','Workout summary','Goal progress cards','Sleep stats panel','Training notification'],tags:['fitness','health','tracking','sports','activity','mobile app']},
- {id:'space-strategy-command-ui',name:'Space Strategy Command UI',subtitle:'A strategic interface for fleets and star systems',theme:'space',palette:['#10172e','#71c8ff','#b69aff','#f1c56e'],heroTitle:'Fleet command / star chart',modules:['Star map panel','Fleet roster','Planet profile card','Mission objectives','Resource counters','Transmission window'],tags:['space','strategy','sci-fi','fleet','star map','command UI']}
-];
+const geneArtUiPackDefinitions=[];
 const geneArtUiAssets=geneArtUiPackDefinitions.map(pack=>{
  const components=buildGeneArtUiComponents(pack);
  return {
@@ -848,18 +838,7 @@ const geneArtUiAssets=geneArtUiPackDefinitions.map(pack=>{
    10 packs × 24 individual button assets = 240 buttons.
    PNG exports are transparent; JPG exports use a dark matte.
    ========================================================== */
-const geneArtButtonPackDefinitions = [
- {id:'aurora-glass-button-pack',name:'Aurora Glassmorphism Buttons',subtitle:'Translucent glass surfaces, soft edge light and layered depth for premium interfaces.',theme:'glass',radius:22,palette:['#101b32','#78d9ff','#8c80ff','#d8f5ff'],tags:['buttons','glassmorphism','modern UI','web app','mobile UI']},
- {id:'neon-circuit-button-pack',name:'Neon Circuit Gaming Buttons',subtitle:'High-energy neon buttons for sci-fi games, streaming dashboards and futuristic controls.',theme:'neon',radius:12,palette:['#101427','#28e6d1','#9e6dff','#ff5ebc'],tags:['buttons','neon','gaming','sci-fi','cyberpunk']},
- {id:'arcane-fantasy-button-pack',name:'Arcane Fantasy RPG Buttons',subtitle:'Ornate fantasy action buttons with warm metals, jewel tones and arcane highlights.',theme:'fantasy',radius:18,palette:['#251b1b','#d9ae66','#8db8a6','#f5dfad'],tags:['buttons','fantasy','RPG','gold','ornate UI']},
- {id:'monolith-minimal-button-pack',name:'Monolith Minimal SaaS Buttons',subtitle:'Clean, precise, professional controls for dashboards, productivity tools and SaaS products.',theme:'minimal',radius:14,palette:['#172033','#8ca8ff','#55c4ba','#eef3ff'],tags:['buttons','minimal','SaaS','dashboard','productivity']},
- {id:'sakura-pastel-button-pack',name:'Sakura Pastel App Buttons',subtitle:'Friendly, rounded pastel controls for lifestyle apps, creator tools and social products.',theme:'pastel',radius:28,palette:['#30243c','#f1a9cb','#a8a6f4','#ffe0a9'],tags:['buttons','pastel','cute UI','social app','mobile']},
- {id:'obsidian-luxe-button-pack',name:'Obsidian Luxury Metallic Buttons',subtitle:'Dark polished surfaces with refined metallic trim for luxury, commerce and premium apps.',theme:'luxury',radius:10,palette:['#171719','#d6b66f','#f1e3bd','#9d8a68'],tags:['buttons','luxury','metallic','premium','black and gold']},
- {id:'pixel-arcade-button-pack',name:'Pixel Arcade Retro Buttons',subtitle:'Bold retro arcade controls with crisp edges, saturated color and nostalgic game styling.',theme:'pixel',radius:5,palette:['#1b1630','#71edb1','#ffca62','#ff7197'],tags:['buttons','pixel art','retro','arcade','gaming']},
- {id:'material-mobile-button-pack',name:'Material Mobile Interaction Buttons',subtitle:'Touch-friendly mobile controls with clear hierarchy, readable labels and practical states.',theme:'material',radius:18,palette:['#172538','#79a9ff','#69d5bd','#f1f6ff'],tags:['buttons','material design','mobile','touch UI','app controls']},
- {id:'tactical-command-button-pack',name:'Tactical Command Control Buttons',subtitle:'Rugged command controls with clear status, alert and action states for technical interfaces.',theme:'tactical',radius:8,palette:['#172126','#9eb7a9','#e1b45f','#d96d5e'],tags:['buttons','tactical','HUD','military UI','industrial']},
- {id:'prism-aurora-gradient-button-pack',name:'Prism Aurora Gradient Buttons',subtitle:'Vivid multicolor gradient controls for creator platforms, launch pages and modern products.',theme:'aurora',radius:24,palette:['#17152c','#69caff','#ad83ff','#ff8fae'],tags:['buttons','gradient','colorful UI','creator tools','modern app']}
-];
+const geneArtButtonPackDefinitions = [];
 const geneArtButtonVariantDefinitions = [
  {id:'01-primary-create',title:'PRIMARY ACTION',label:'CREATE PROJECT',kind:'primary'},
  {id:'02-secondary-view',title:'SECONDARY ACTION',label:'VIEW DETAILS',kind:'secondary'},
@@ -15150,12 +15129,9 @@ const ASSETS = [
   }
 ];
 
-// Publish the generated UI collections in the same live catalogue used by
-// homepage picks, category selection, search and saved-asset controls.
-// Add the generated UI libraries to the shared catalogue before rendering categories.
-// They are generated as structured assets above, so keeping them in ASSETS makes
-// category counts, search, filters, detail pages and downloads use one source of truth.
-ASSETS.push(...geneArtUiCutoutAssets, ...geneArtUiAssets, ...geneArtButtonPackAssets);
+// Publish one complete UI resource in the shared catalogue. Its ZIP contains
+// all 80 individual SVG/PNG/JPG components, a README and an interactive HTML demo.
+ASSETS.push(...geneArtUiCutoutAssets);
 
 // Real UI Audio files uploaded individually to assets/sound-1.
 const UI_AUDIO_MANIFEST = [
@@ -17748,7 +17724,8 @@ function downloadMarkup(asset) {
       '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="svg"><span class="download-option-icon">SVG</span><span><strong>Editable SVG pack</strong><small>' + count + ' ' + componentLabel + '</small></span><b>↓</b></button>' +
       '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="png"><span class="download-option-icon">PNG</span><span><strong>PNG image pack</strong><small>' + pngLabel + '</small></span><b>↓</b></button>' +
       '<button type="button" class="download-option ga-ui-pack-button" data-ga-ui-pack-asset="' + packId + '" data-ga-ui-pack-format="jpg"><span class="download-option-icon">JPG</span><span><strong>JPG image pack</strong><small>' + jpgLabel + '</small></span><b>↓</b></button>' +
-      '</div><p class="ga-ui-pack-status" data-ga-ui-pack-status aria-live="polite">Choose a format. The ZIP includes separate UI elements plus an interactive browser demo in DEMO/index.html.</p>';
+      '<button type="button" class="download-option ga-ui-demo-open" data-ga-ui-pack-demo="' + packId + '"><span class="download-option-icon">LIVE</span><span><strong>Open interactive demo</strong><small>Try navigation, inventory, missions, toggles, sliders and modal controls</small></span><b>↗</b></button>' +
+      '</div><p class="ga-ui-pack-status" data-ga-ui-pack-status aria-live="polite">Open the interactive preview or download the complete 80-component pack with its README and DEMO/index.html.</p>';
   }
   const validDownloads = (Array.isArray(asset.downloads) ? asset.downloads : [])
     .map(item => ({ ...item, safeUrl: safeDownloadURL(item.url) }))
@@ -17930,6 +17907,24 @@ async function downloadOrbitUiPack(format, button) {
   } finally { buttons.forEach(item => { item.disabled = false; }); }
 }
 document.addEventListener('click', event => {
+  const demoButton = event.target.closest && event.target.closest('[data-ga-ui-pack-demo]');
+  if (demoButton) {
+    event.preventDefault();
+    const asset = ASSETS.find(item => item && item.id === demoButton.dataset.gaUiPackDemo);
+    if (!asset || !Array.isArray(asset.uiComponents) || !asset.uiComponents.length) return;
+    const demoUrl = URL.createObjectURL(new Blob([buildGeneArtUiInteractiveDemoHtml(asset)], { type: 'text/html;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = demoUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(demoUrl), 60000);
+    const status = demoButton.closest('.detail-download-panel')?.querySelector('[data-ga-ui-pack-status]');
+    if (status) status.textContent = 'Interactive demo opened. Test the navigation, inventory, missions and settings.';
+    return;
+  }
   const button = event.target.closest && event.target.closest('[data-ga-ui-pack-format]');
   if (!button) return;
   event.preventDefault();

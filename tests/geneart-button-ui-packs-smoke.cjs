@@ -3,18 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const BASE = 'http://127.0.0.1:8787';
-const PACK_IDS = [
-  'aurora-glass-button-pack',
-  'neon-circuit-button-pack',
-  'arcane-fantasy-button-pack',
-  'monolith-minimal-button-pack',
-  'sakura-pastel-button-pack',
-  'obsidian-luxe-button-pack',
-  'pixel-arcade-button-pack',
-  'material-mobile-button-pack',
-  'tactical-command-button-pack',
-  'prism-aurora-gradient-button-pack'
-];
+const PACK_ID = 'battle-royale-hud-ui';
+const COMPONENT_COUNT = 80;
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -31,54 +21,75 @@ const PACK_IDS = [
     await page.locator('#categoryGrid [data-category]').first().waitFor({ state: 'visible' });
     await page.locator('#assetGrid .asset-card').first().waitFor({ state: 'visible' });
 
-    const uiCategory = page.locator('#categoryGrid [data-category="UI"]');
-    await uiCategory.waitFor({ state: 'visible' });
-    await uiCategory.click();
+    await page.locator('#categoryGrid [data-category="UI"]').click();
+    const uiCards = page.locator('#assetGrid [data-open-asset]');
+    await uiCards.first().waitFor({ state: 'visible' });
+    assert.equal(await uiCards.count(), 1, 'The UI category must contain exactly one complete UI pack');
+    assert.equal(await uiCards.first().getAttribute('data-open-asset'), PACK_ID, 'The only UI listing is not the selected master pack');
 
-    for (const id of PACK_IDS) {
-      await page.locator('#assetGrid [data-open-asset="' + id + '"]').waitFor({ state: 'visible' });
-    }
-    assert.equal(
-      await page.locator('#assetGrid [data-open-asset$="-button-pack"]').count(),
-      10,
-      'The UI category should show exactly ten new button packs'
-    );
-
-    await page.locator('#assetGrid [data-open-asset="aurora-glass-button-pack"]').click();
+    await uiCards.first().click();
     await page.locator('#modalContent .ga-ui-download-grid').waitFor({ state: 'visible' });
-    assert.match(await page.locator('#modalTitle').innerText(), /Aurora Glassmorphism Buttons/);
-    assert.match(await page.locator('#modalContent').innerText(), /24 individual button designs/);
+    assert.match(await page.locator('#modalTitle').innerText(), /Battle Royale Combat HUD UI Kit/);
+    const detailText = await page.locator('#modalContent').innerText();
+    assert.match(detailText, /80 individually cut-out/i, 'The detail page must show the complete 80-piece component count');
+    assert.match(detailText, /Unity/);
+    assert.match(detailText, /Unreal Engine/);
+    assert.match(detailText, /ZGene Network Studio/);
+
     await page.waitForFunction(() => {
       const image = document.querySelector('#modalContent [data-ga-preview-main]');
       return image && image.complete && image.naturalWidth === 1600 && image.naturalHeight === 1000;
-    }, null, { timeout: 15000 });
+    }, null, { timeout: 20000 });
 
-    for (const format of ['png', 'jpg']) {
-      const selector = '#modalContent [data-ga-ui-pack-asset="aurora-glass-button-pack"][data-ga-ui-pack-format="' + format + '"]';
+    // Open the interactive demo directly from the detail page.
+    const demoButton = page.locator('#modalContent [data-ga-ui-pack-demo="' + PACK_ID + '"]');
+    await demoButton.waitFor({ state: 'visible' });
+    const [demoPage] = await Promise.all([
+      page.waitForEvent('popup', { timeout: 15000 }),
+      demoButton.click()
+    ]);
+    await demoPage.waitForLoadState('domcontentloaded');
+    assert.match(await demoPage.locator('body').innerText(), /INTERACTIVE UI TEMPLATE/);
+    await demoPage.locator('[data-screen-button="inventory"]').click();
+    await demoPage.locator('[data-item="1"]').click();
+    assert.equal(await demoPage.locator('#item-title').innerText(), 'Sentinel Shield');
+    await demoPage.locator('[data-screen-button="controls"]').click();
+    const toggle = demoPage.locator('[data-toggle]').first();
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+    await demoPage.close();
+
+    // Verify each export is a valid ZIP with all individual files and the
+    // included README plus standalone interactive demo.
+    for (const format of ['svg', 'png', 'jpg']) {
+      const selector = '#modalContent [data-ga-ui-pack-asset="' + PACK_ID + '"][data-ga-ui-pack-format="' + format + '"]';
       const button = page.locator(selector);
       await button.waitFor({ state: 'visible' });
       const [download] = await Promise.all([
-        page.waitForEvent('download', { timeout: 60000 }),
+        page.waitForEvent('download', { timeout: 180000 }),
         button.click()
       ]);
       assert.equal(
         download.suggestedFilename(),
-        'aurora-glass-button-pack-' + format.toUpperCase() + '.zip',
-        format.toUpperCase() + ' button pack download filename is incorrect'
+        PACK_ID + '-' + format.toUpperCase() + '.zip',
+        format.toUpperCase() + ' pack download filename is incorrect'
       );
       const zipPath = await download.path();
       assert(zipPath, format.toUpperCase() + ' ZIP file was not created');
       const archive = fs.readFileSync(zipPath);
       assert.equal(archive.subarray(0, 4).toString('hex'), '504b0304', format.toUpperCase() + ' download is not a valid ZIP archive');
-      const fileNames = archive.toString('latin1').match(new RegExp('\\d{2}-\\d{2}-[a-z0-9-]+\\.' + format, 'g')) || [];
-      assert.equal(new Set(fileNames).size, 24, format.toUpperCase() + ' ZIP should contain 24 individual button images');
-      assert(archive.toString('latin1').includes('24 individually downloadable UI components'), 'ZIP README is missing the pack component count');
+      const archiveText = archive.toString('latin1');
+      const fileNames = archiveText.match(new RegExp(PACK_ID + '/[a-z0-9_-]+\\.' + format, 'gi')) || [];
+      assert.equal(new Set(fileNames).size, COMPONENT_COUNT, format.toUpperCase() + ' ZIP should contain 80 individual component files');
+      assert(archiveText.includes('DEMO/index.html'), format.toUpperCase() + ' ZIP is missing the interactive DEMO/index.html');
+      assert(archiveText.includes('80 individually downloadable UI components'), format.toUpperCase() + ' ZIP README is missing the component count');
+      assert(archiveText.includes('ZGene Network Studio'), format.toUpperCase() + ' ZIP README is missing creator attribution');
     }
 
     fs.mkdirSync('test-results', { recursive: true });
-    await page.screenshot({ path: 'test-results/geneart-button-ui-packs.png', fullPage: false });
-    assert.deepEqual(errors, [], 'Button UI pack flow raised browser errors: ' + errors.join(' | '));
-    console.log('PASS: 10 button packs are listed in the UI category; each contains 24 standalone designs; individual PNG and JPG ZIP exports contain all 24 image files.');
+    await page.screenshot({ path: 'test-results/geneart-ui-single-pack.png', fullPage: false });
+    assert.deepEqual(errors, [], 'UI pack flow raised browser errors: ' + errors.join(' | '));
+    console.log('PASS: UI category contains only the 80-piece Battle Royale HUD pack; live demo interactions work; SVG, PNG and JPG ZIPs include all components, README and interactive demo.');
     await context.close();
   } finally {
     await browser.close();

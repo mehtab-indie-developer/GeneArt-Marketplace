@@ -1,4 +1,4 @@
-name: GeneArt button UI pack browser tests
+name: GeneArt single UI demo pack browser tests
 
 on:
   push:
@@ -40,12 +40,12 @@ jobs:
           done
           cat /tmp/geneart-wrangler.log
           exit 1
-      - name: Test UI category, button pack contents and PNG/JPG exports
+      - name: Test the single 80-piece UI pack, live demo and SVG/PNG/JPG exports
         run: node tests/geneart-button-ui-packs-smoke.cjs
-      - name: Upload button UI pack preview
+      - name: Upload single UI pack preview
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: geneart-button-ui-packs-preview
-          path: test-results/geneart-button-ui-packs.png
+          name: geneart-ui-single-pack-preview
+          path: test-results/geneart-ui-single-pack.png
           if-no-files-found: ignore
