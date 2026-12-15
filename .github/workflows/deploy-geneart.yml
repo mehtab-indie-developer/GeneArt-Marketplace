@@ -40,7 +40,7 @@ jobs:
             echo "config=wrangler.jsonc" >> "$GITHUB_OUTPUT"
             echo "GeneArt audio R2 bucket created."
           else
-            node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("wrangler.jsonc","utf8"));delete c.r2_buckets;fs.writeFileSync("wrangler.audio-disabled.jsonc",JSON.stringify(c,null,2)+"\\n");'
+            node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("wrangler.jsonc","utf8"));delete c.r2_buckets;fs.writeFileSync("wrangler.audio-disabled.jsonc",JSON.stringify(c,null,2)+"\n");'
             echo "config=wrangler.audio-disabled.jsonc" >> "$GITHUB_OUTPUT"
             echo "::warning::Cloudflare R2 is not enabled. GeneArt will deploy without shared music storage; enable R2 in the Cloudflare Dashboard to activate public MP3 playback and downloads."
           fi
