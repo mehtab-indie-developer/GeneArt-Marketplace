@@ -16760,7 +16760,7 @@ function showAppGameAsset(asset) {
 
   const screenshotMarkup = screenshots.length
     ? '<section class="ga-play-section ga-play-screenshots"><div class="ga-play-section-heading"><h2>Application previews</h2><span>' + screenshots.length + ' reference images</span></div><div class="ga-play-screenshot-strip">' +
-      screenshots.map((src, index) => '<button type="button" class="ga-play-screenshot-card" data-app-preview-image="' + escapeHTML(src) + '" data-app-preview-alt="' + escapeHTML(asset.name) + ' · application preview ' + (index + 1) + '" aria-label="Open application preview ' + (index + 1) + '"><img src="' + escapeHTML(src) + '" alt="' + escapeHTML(asset.name) + ' application preview ' + (index + 1) + '" loading="lazy" decoding="async"><span>VIEW PREVIEW ↗</span></button>').join('') +
+      screenshots.map((src, index) => '<button type="button" class="ga-play-screenshot-card" data-app-preview-image="' + escapeHTML(src) + '" data-app-preview-alt="' + escapeHTML(asset.name) + ' · application preview ' + (index + 1) + '" aria-label="Open application preview ' + (index + 1) + '"><img src="' + escapeHTML(src) + '" alt="' + escapeHTML(asset.name) + ' application preview ' + (index + 1) + '" loading="lazy" decoding="async" onerror="const card=this.closest(\\'.ga-play-screenshot-card\\');if(card){card.disabled=true;card.classList.add(\\'is-broken\\')}this.remove()"><span>VIEW PREVIEW ↗</span></button>').join('') +
       '</div><p class="ga-play-preview-note">Reference images show the application interface; layouts may differ between versions.</p></section>'
     : '';
 
