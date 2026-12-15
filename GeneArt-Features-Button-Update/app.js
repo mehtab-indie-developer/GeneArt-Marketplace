@@ -13995,9 +13995,7 @@ const ASSETS = [
     downloads: [
       { label: 'Download offline tool · HTML', platform: 'Single file · no installer · works offline', format: 'HTML', url: 'assets/tools/geneart-downloads/texture-memory-estimator.html', downloadName: 'GeneArt-Texture-Memory-Estimator.html', local: true }
     ]
-  }
-,
-[
+  },
   {
     "id": "unity-engine",
     "name": "Unity Engine",
