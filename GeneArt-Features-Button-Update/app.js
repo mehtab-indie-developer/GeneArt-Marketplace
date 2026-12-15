@@ -10256,7 +10256,6 @@ const ASSETS = [
   "date": "2026-12-14",
   "downloads": []
 },
-,
   {
     id: 'app-blender-5-3-0',
     name: 'Blender',
