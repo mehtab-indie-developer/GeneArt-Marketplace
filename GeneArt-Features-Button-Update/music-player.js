@@ -82,7 +82,8 @@ function showMusic(asset){
   objectUrl=URL.createObjectURL(file);
   ready(objectUrl,file.name,true,objectUrl);
   setStatus('LOCAL PREVIEW READY · STARTING PLAYBACK','LOCAL MP3 · '+file.name);
-  try{await audio.play();}
+  let previewPlaying=false;
+  try{await audio.play();previewPlaying=true;}
   catch(playError){setStatus('MP3 LOADED · PRESS PLAY','LOCAL PREVIEW READY · AUTOPLAY WAS BLOCKED');}
 
   // Only the verified ZGene master is eligible for automatic online publishing.
@@ -97,8 +98,8 @@ function showMusic(asset){
   }catch(hashError){console.warn('GeneArt could not verify the master MP3 for publishing:',hashError);}
 
   if(!publishAvailable||!isApprovedMaster){
-   if(!publishAvailable)setStatus('LOCAL PREVIEW READY · PLAYING HERE','ONLINE PUBLISHING IS NOT CONFIGURED · THIS DEVICE ONLY');
-   else setStatus('LOCAL PREVIEW READY · PLAYING HERE','THIS MP3 IS AVAILABLE FOR LOCAL PREVIEW');
+   if(!publishAvailable)setStatus(previewPlaying?'LOCAL PREVIEW PLAYING':'LOCAL PREVIEW READY · PRESS PLAY','ONLINE PUBLISHING IS NOT CONFIGURED · THIS DEVICE ONLY');
+   else setStatus(previewPlaying?'LOCAL PREVIEW PLAYING':'LOCAL PREVIEW READY · PRESS PLAY','THIS MP3 IS AVAILABLE FOR LOCAL PREVIEW');
    fileInput.value='';
    return;
   }
