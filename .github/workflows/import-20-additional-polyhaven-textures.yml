@@ -155,7 +155,7 @@ jobs:
               catch(e){fs.rmSync(path.join(destRoot,slugify(id)),{recursive:true,force:true});failures.push({id,error:e.message||String(e)});console.log('Skipped',id,e.message||e);}
             }
             if(imported.length!==target)throw Error('Only imported '+imported.length+'/'+target+' textures. '+JSON.stringify(failures.slice(0,20)));
-            app=app.replace(anchor,'\n'+imported.map(x=>'  '+JSON.stringify(x,null,2)+',').join('\n')+'\n'+anchor);
+            app=app.replace(anchor,',\n'+imported.map(x=>'  '+JSON.stringify(x,null,2)+',').join('\n')+'\n'+anchor);
             fs.writeFileSync(appPath,app);
             let html=fs.readFileSync(indexPath,'utf8');
             if(!/app\.js\?[^"'\s]+/.test(html))throw Error('Missing app.js cache key');
