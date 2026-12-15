@@ -62,7 +62,7 @@ function showMusic(asset){
  const timeLabel=v=>{if(!Number.isFinite(v)||v<0)return '0:00';const n=Math.floor(v);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
  const update=()=>{const d=Number.isFinite(audio.duration)?audio.duration:0;seek.max=String(Math.max(d,1));seek.value=String(Math.min(audio.currentTime||0,d));seek.style.setProperty('--ga-music-seek-progress',(d?audio.currentTime/d*100:0)+'%');now.textContent=timeLabel(audio.currentTime);if(d)duration.textContent=timeLabel(d);};
  const setStatus=(a,b)=>{status.textContent=a;fileState.textContent=b||a;};
- const ready=(src,name,local)=>{audio.src=src;audio.load();play.disabled=false;play.innerHTML='<span>▶</span><b>PLAY TRACK</b>';seek.disabled=false;download.href=src;download.download=name||asset.audioFilename;download.classList.remove('is-unavailable');download.removeAttribute('aria-disabled');download.removeAttribute('tabindex');downloadNote.textContent=local?'Loaded from this device · original MP3':'Original studio master · MP3';setStatus('MASTER READY · PRESS PLAY',local?'LOCAL MASTER READY · MP3 LOADED':'STUDIO MASTER READY · MP3');};
+ const ready=(src,name,local,downloadSrc)=>{audio.src=src;audio.load();play.disabled=false;play.innerHTML='<span>▶</span><b>PLAY TRACK</b>';seek.disabled=false;download.href=downloadSrc||src;download.download=name||asset.audioFilename;download.classList.remove('is-unavailable');download.removeAttribute('aria-disabled');download.removeAttribute('tabindex');downloadNote.textContent=local?'Loaded from this device · original MP3':'Original studio master · MP3';setStatus('MASTER READY · PRESS PLAY',local?'LOCAL MASTER READY · MP3 LOADED':'STUDIO MASTER READY · MP3');};
  if(hosted)ready(hosted,asset.audioFilename,false);
  audio.volume=volume?Number(volume.value):.82;
  audio.addEventListener('loadedmetadata',update);audio.addEventListener('durationchange',update);audio.addEventListener('timeupdate',update);
@@ -81,7 +81,7 @@ function showMusic(asset){
    const response=await fetch('/api/audio-master',{method:'POST',body:form,cache:'no-store'});
    const result=await response.json().catch(()=>({}));
    if(!response.ok||!result.ok||!result.available||!result.url)throw new Error(result.error||'The website could not publish the master MP3.');
-   ready(result.url,'Lost in the Shadows.mp3',false);setStatus('MASTER PUBLISHED · READY TO PLAY','ORIGINAL MP3 ONLINE · AVAILABLE TO EVERY VISITOR');
+   ready(result.url,'Lost in the Shadows.mp3',false,result.downloadUrl);setStatus('MASTER PUBLISHED · READY TO PLAY','ORIGINAL MP3 ONLINE · AVAILABLE TO EVERY VISITOR');
    showToast('Lost in the Shadows is now published for all visitors.');
   }catch(error){
    if(objectUrl)URL.revokeObjectURL(objectUrl);
@@ -93,7 +93,7 @@ function showMusic(asset){
  fetch('/api/audio-master',{cache:'no-store'}).then(async response=>{
   const result=await response.json().catch(()=>({}));
   if(response.ok&&result.ok&&result.available&&result.url){
-   ready(result.url,'Lost in the Shadows.mp3',false);
+   ready(result.url,'Lost in the Shadows.mp3',false,result.downloadUrl);
    setStatus('MASTER ONLINE · READY TO PLAY','ORIGINAL MP3 HOSTED · AVAILABLE TO EVERY VISITOR');
   }
  }).catch(error=>console.warn('GeneArt audio master status could not be checked:',error));
