@@ -3,6 +3,12 @@
   "name": "geneart",
   "main": "./GeneArt-Features-Button-Update/src/worker.js",
   "compatibility_date": "2026-12-07",
+  "r2_buckets": [
+    {
+      "binding": "GENEART_AUDIO",
+      "bucket_name": "geneart-audio"
+    }
+  ],
   "assets": {
     "directory": "./GeneArt-Features-Button-Update/",
     "binding": "ASSETS",
