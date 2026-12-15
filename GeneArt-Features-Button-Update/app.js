@@ -15116,6 +15116,11 @@ const ASSETS = [
 // homepage picks, category selection, search and saved-asset controls.
 ASSETS.push(...geneArtUiCutoutAssets, ...geneArtUiAssets, ...geneArtButtonPackAssets);
 
+// Add the generated UI libraries to the shared catalogue before rendering categories.
+// They are generated as structured assets above, so keeping them in ASSETS makes
+// category counts, search, filters, detail pages and downloads use one source of truth.
+ASSETS.push(...geneArtUiCutoutAssets, ...geneArtUiAssets, ...geneArtButtonPackAssets);
+
 // Real UI Audio files uploaded individually to assets/sound-1.
 const UI_AUDIO_MANIFEST = [
   {
@@ -16402,9 +16407,26 @@ function showAgeGate() {
 function renderCategories() {
   const grid = $('#categoryGrid');
   if (!grid) return;
-  // Category selection is handled once by the document-level delegated listener
-  // in initEvents(), so replacing this grid never creates duplicate click handlers.
   grid.innerHTML = CATEGORIES.map(categoryCard).join('');
+
+  // Keep category navigation attached to the stable grid itself. This remains
+  // functional even if an unrelated page initializer fails or the cards rerender.
+  if (grid.dataset.geneArtCategoryClicksBound !== 'true') {
+    grid.addEventListener('click', event => {
+      const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+      const button = target?.closest('[data-category]');
+      if (!button || !grid.contains(button)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      try {
+        chooseCategory(button.dataset.category || 'all');
+      } catch (error) {
+        console.error('GeneArt could not open this asset category:', error);
+        showToast('This category could not be loaded. Please refresh and try again.');
+      }
+    });
+    grid.dataset.geneArtCategoryClicksBound = 'true';
+  }
 }
 function textureBadgeMarkup(asset) {
   if (!asset || asset.category !== 'Textures & Materials') return '';
@@ -21096,7 +21118,10 @@ function initEvents() {
   if (saved) saved.addEventListener('click', showSaved);
   ['#supportButton', '#footerSupport', '#aboutSupportButton'].forEach(selector => { const button = $(selector); if (button) button.addEventListener('click', showSupport); });
   const featuresButton = $('#featuresButton');
-  if (featuresButton) featuresButton.addEventListener('click', showFeatures);
+  if (featuresButton && featuresButton.dataset.geneArtFeatureClickBound !== 'true') {
+    featuresButton.addEventListener('click', showFeatures);
+    featuresButton.dataset.geneArtFeatureClickBound = 'true';
+  }
   const mobileFeaturesButton = $('#mobileFeaturesButton');
   if (mobileFeaturesButton) mobileFeaturesButton.addEventListener('click', () => {
     const menuButton = $('#mobileMenuButton');
@@ -21277,24 +21302,49 @@ async function loadCommunityVrmListings() {
   }
 }
 
+function runGeneArtStartupStep(label, callback) {
+  try {
+    callback();
+    return true;
+  } catch (error) {
+    console.error('GeneArt startup step failed (' + label + '):', error);
+    return false;
+  }
+}
+
+function bindGeneArtFeatureButtonFallback() {
+  const button = $('#featuresButton');
+  if (!button || button.dataset.geneArtFeatureClickBound === 'true') return;
+  button.addEventListener('click', showFeatures);
+  button.dataset.geneArtFeatureClickBound = 'true';
+}
+
 function initGeneArt() {
-  resetHomeAfterReturn();
+  runGeneArtStartupStep('return-state cleanup', resetHomeAfterReturn);
   // Release the loader first so a later runtime issue cannot trap the visitor behind it.
   window.setTimeout(hideLoader, 1000);
   window.addEventListener('load', () => window.setTimeout(hideLoader, 200), { once: true });
   window.addEventListener('error', hideLoader);
-  initEvents();
-  initSound();
-  initSiteTheme();
-  initHeroShowcase();
-  renderCategories();
-  renderAssets();
-  loadCommunityVrmListings();
+
+  // Keep catalogue rendering independent from optional UI initializers. A fault in
+  // sounds, themes or the animated hero must not disable category and asset browsing.
+  runGeneArtStartupStep('event bindings', initEvents);
+  runGeneArtStartupStep('category cards', renderCategories);
+  runGeneArtStartupStep('asset catalogue', renderAssets);
+  runGeneArtStartupStep('feature button fallback', bindGeneArtFeatureButtonFallback);
+  runGeneArtStartupStep('interface sounds', initSound);
+  runGeneArtStartupStep('site theme', initSiteTheme);
+  runGeneArtStartupStep('hero showcase', initHeroShowcase);
+  runGeneArtStartupStep('community VRM listings', loadCommunityVrmListings);
+
   const deepAssetHash = window.location.hash.match(/^#asset-(.+)$/);
   if (deepAssetHash) {
     let deepAssetId = deepAssetHash[1];
     try { deepAssetId = decodeURIComponent(deepAssetId); } catch (_) {}
-    window.setTimeout(() => showAsset(deepAssetId), 220);
+    window.setTimeout(() => {
+      try { showAsset(deepAssetId); }
+      catch (error) { console.error('GeneArt could not open the linked asset:', error); }
+    }, 220);
   }
   const year = $('#currentYear');
   if (year) year.textContent = new Date().getFullYear();
