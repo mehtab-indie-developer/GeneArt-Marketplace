@@ -12720,7 +12720,7 @@ const ASSETS = [
       "Environment Images"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/kloofendal_overcast.png?width=1280&height=720&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_overcast.png?width=1280&height=720&format=webp",
     "polyhavenType": "hdri",
     "polyhavenId": "kloofendal_overcast",
     "polyhavenPage": "https://polyhaven.com/a/kloofendal_overcast",
@@ -12756,7 +12756,7 @@ const ASSETS = [
       "Environment Images"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/kloofendal_misty_morning.png?width=1280&height=720&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_misty_morning.png?width=1280&height=720&format=webp",
     "polyhavenType": "hdri",
     "polyhavenId": "kloofendal_misty_morning",
     "polyhavenPage": "https://polyhaven.com/a/kloofendal_misty_morning",
@@ -12792,7 +12792,7 @@ const ASSETS = [
       "Environment Images"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/kloofendal_43d_clear.png?width=1280&height=720&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_43d_clear.png?width=1280&height=720&format=webp",
     "polyhavenType": "hdri",
     "polyhavenId": "kloofendal_43d_clear",
     "polyhavenPage": "https://polyhaven.com/a/kloofendal_43d_clear",
@@ -12828,7 +12828,7 @@ const ASSETS = [
       "Environment Images"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/kloofendal_38d_partly_cloudy.png?width=1280&height=720&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_38d_partly_cloudy.png?width=1280&height=720&format=webp",
     "polyhavenType": "hdri",
     "polyhavenId": "kloofendal_38d_partly_cloudy",
     "polyhavenPage": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy",
@@ -12864,7 +12864,7 @@ const ASSETS = [
       "Environment Images"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/brown_photostudio_02.png?width=1280&height=720&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/brown_photostudio_02.png?width=1280&height=720&format=webp",
     "polyhavenType": "hdri",
     "polyhavenId": "brown_photostudio_02",
     "polyhavenPage": "https://polyhaven.com/a/brown_photostudio_02",
@@ -12900,7 +12900,7 @@ const ASSETS = [
       "Environment Images"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/studio_small_03.png?width=1280&height=720&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/studio_small_03.png?width=1280&height=720&format=webp",
     "polyhavenType": "hdri",
     "polyhavenId": "studio_small_03",
     "polyhavenPage": "https://polyhaven.com/a/studio_small_03",
@@ -12936,7 +12936,7 @@ const ASSETS = [
       "Environment Images"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/qwantani_dusk_2.png?width=1280&height=720&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_dusk_2.png?width=1280&height=720&format=webp",
     "polyhavenType": "hdri",
     "polyhavenId": "qwantani_dusk_2",
     "polyhavenPage": "https://polyhaven.com/a/qwantani_dusk_2",
@@ -12972,7 +12972,7 @@ const ASSETS = [
       "Environment Images"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/autumn_meadow.png?width=1280&height=720&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/autumn_meadow.png?width=1280&height=720&format=webp",
     "polyhavenType": "hdri",
     "polyhavenId": "autumn_meadow",
     "polyhavenPage": "https://polyhaven.com/a/autumn_meadow",
@@ -13008,7 +13008,7 @@ const ASSETS = [
       "Environment Images"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/autumn_hill_view.png?width=1280&height=720&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/autumn_hill_view.png?width=1280&height=720&format=webp",
     "polyhavenType": "hdri",
     "polyhavenId": "autumn_hill_view",
     "polyhavenPage": "https://polyhaven.com/a/autumn_hill_view",
@@ -13044,7 +13044,7 @@ const ASSETS = [
       "Environment Images"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/sunset_jhbcentral.png?width=1280&height=720&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/sunset_jhbcentral.png?width=1280&height=720&format=webp",
     "polyhavenType": "hdri",
     "polyhavenId": "sunset_jhbcentral",
     "polyhavenPage": "https://polyhaven.com/a/sunset_jhbcentral",
@@ -13080,7 +13080,7 @@ const ASSETS = [
       "Textures"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/rusty_metal_02.png?width=960&height=960&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/rusty_metal_02.png?width=960&height=960&format=webp",
     "polyhavenType": "texture",
     "polyhavenId": "rusty_metal_02",
     "polyhavenPage": "https://polyhaven.com/a/rusty_metal_02",
@@ -13116,7 +13116,7 @@ const ASSETS = [
       "Textures"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/aerial_beach_01.png?width=960&height=960&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/aerial_beach_01.png?width=960&height=960&format=webp",
     "polyhavenType": "texture",
     "polyhavenId": "aerial_beach_01",
     "polyhavenPage": "https://polyhaven.com/a/aerial_beach_01",
@@ -13152,7 +13152,7 @@ const ASSETS = [
       "Textures"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/marble_01.png?width=960&height=960&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/marble_01.png?width=960&height=960&format=webp",
     "polyhavenType": "texture",
     "polyhavenId": "marble_01",
     "polyhavenPage": "https://polyhaven.com/a/marble_01",
@@ -13188,7 +13188,7 @@ const ASSETS = [
       "Textures"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/snow_02.png?width=960&height=960&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/snow_02.png?width=960&height=960&format=webp",
     "polyhavenType": "texture",
     "polyhavenId": "snow_02",
     "polyhavenPage": "https://polyhaven.com/a/snow_02",
@@ -13224,7 +13224,7 @@ const ASSETS = [
       "Textures"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/concrete_floor_01.png?width=960&height=960&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_01.png?width=960&height=960&format=webp",
     "polyhavenType": "texture",
     "polyhavenId": "concrete_floor_01",
     "polyhavenPage": "https://polyhaven.com/a/concrete_floor_01",
@@ -13260,7 +13260,7 @@ const ASSETS = [
       "Textures"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/metal_plate.png?width=960&height=960&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate.png?width=960&height=960&format=webp",
     "polyhavenType": "texture",
     "polyhavenId": "metal_plate",
     "polyhavenPage": "https://polyhaven.com/a/metal_plate",
@@ -13296,7 +13296,7 @@ const ASSETS = [
       "Textures"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/rocky_terrain_02.png?width=960&height=960&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/rocky_terrain_02.png?width=960&height=960&format=webp",
     "polyhavenType": "texture",
     "polyhavenId": "rocky_terrain_02",
     "polyhavenPage": "https://polyhaven.com/a/rocky_terrain_02",
@@ -13332,7 +13332,7 @@ const ASSETS = [
       "Textures"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/forrest_ground_01.png?width=960&height=960&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/forrest_ground_01.png?width=960&height=960&format=webp",
     "polyhavenType": "texture",
     "polyhavenId": "forrest_ground_01",
     "polyhavenPage": "https://polyhaven.com/a/forrest_ground_01",
@@ -13368,7 +13368,7 @@ const ASSETS = [
       "Textures"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/metal_plate_02.png?width=960&height=960&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/metal_plate_02.png?width=960&height=960&format=webp",
     "polyhavenType": "texture",
     "polyhavenId": "metal_plate_02",
     "polyhavenPage": "https://polyhaven.com/a/metal_plate_02",
@@ -13404,7 +13404,7 @@ const ASSETS = [
       "Textures"
     ],
     "artViewerMode": "image",
-    "image": "https://cdn.polyhaven.com/asset_img/primary/concrete_floor_02.png?width=960&height=960&format=webp",
+    "image": "https://cdn.polyhaven.com/asset_img/thumbs/concrete_floor_02.png?width=960&height=960&format=webp",
     "polyhavenType": "texture",
     "polyhavenId": "concrete_floor_02",
     "polyhavenPage": "https://polyhaven.com/a/concrete_floor_02",
@@ -18540,7 +18540,13 @@ function showGeneArtArtAsset(asset) {
   const imageFallback=root.querySelector('[data-art-image-fallback]');
   const panorama=root.querySelector('[data-art-panorama]');
   image?.addEventListener('error',()=>{
-    if(runtime.items[runtime.index]?.artViewerMode==='panorama')return;
+    const current=runtime.items[runtime.index];
+    if(current?.artViewerMode==='panorama')return;
+    if(current?.polyhavenType&&current?.polyhavenId&&!image.dataset.artFallbackAttempted){
+      image.dataset.artFallbackAttempted='true';
+      image.src='https://cdn.polyhaven.com/asset_img/thumbs/'+encodeURIComponent(current.polyhavenId)+'.png?width=1280&height=720&format=webp';
+      return;
+    }
     image.hidden=true;
     if(imageFallback)imageFallback.hidden=false;
   });
