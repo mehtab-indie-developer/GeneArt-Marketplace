@@ -1,4 +1,4 @@
-name: Import 30 More Unique Poly Haven CC0 PBR Textures (Batch 3)
+name: Import 30 New Unique Poly Haven CC0 PBR Textures (Batch 3)
 
 on:
   push:
@@ -47,12 +47,14 @@ jobs:
           const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js','utf8');
           const root = 'GeneArt-Features-Button-Update/assets/materials';
           const folders = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-new-texture-'));
-          if (folders.length !== 70) throw new Error('Expected 70 total texture folders, found ' + folders.length);
+          if (folders.length !== 50) throw new Error('Expected 50 locally packaged texture folders (20 existing + 30 new), found ' + folders.length);
           const ids = [...app.matchAll(/["']?id["']?\s*:\s*["']polyhaven-new-texture-([^"']+)["']/g)].map(m => m[1]);
           const legacy = fs.readFileSync('GeneArt-Features-Button-Update/texture-library.js','utf8');
           const legacyDuplicates = ids.filter(id => legacy.includes('"id": "' + id + '"'));
           if (legacyDuplicates.length) throw new Error('Duplicate IDs in legacy texture library: ' + legacyDuplicates.join(', '));
           if (new Set(ids).size !== 70) throw new Error('Expected 70 unique texture catalogue records, found ' + new Set(ids).size);
+          const newBatch = ids.filter(id => app.includes('"id": "polyhaven-new-texture-' + id + '"') && app.includes('"date": "2026-12-16"'));
+          if (newBatch.length !== 30) throw new Error('Expected 30 new 2026-12-16 texture records, found ' + newBatch.length);
           for (const folder of folders) {
             const dir = path.join(root, folder);
             const preview = path.join(dir,'preview.webp');
@@ -70,7 +72,7 @@ jobs:
               if (bytes < 10000 || bytes > 24 * 1024 * 1024) throw new Error('Invalid or oversized ZIP ' + zip + ': ' + bytes);
             }
           }
-          console.log('Validated 70 unique Poly Haven textures, 70 WebP previews and 140 local 1K/2K PBR ZIPs.');
+          console.log('Validated 70 unique catalogue records, 50 local material packs, WebP previews and 100 local 1K/2K PBR ZIPs.');
           NODE
 
       - name: Commit new textures and catalogue records
