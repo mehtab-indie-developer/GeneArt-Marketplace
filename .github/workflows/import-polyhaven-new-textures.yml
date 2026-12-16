@@ -93,7 +93,7 @@ jobs:
           if (addedIds.length === 0) console.log('No new additions in this run; the existing 70-item batch passed validation.');
 
           const folders = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-new-texture-'));
-          if (folders.length !== 50) throw new Error('Expected 50 local packs (20 existing + 30 new), found ' + folders.length);
+          if (folders.length !== 70) throw new Error('Expected 70 local packs (40 existing + 30 new), found ' + folders.length);
           for (const id of addedIds) {
             const folder = path.join(root, 'polyhaven-new-texture-' + id);
             for (const file of ['preview.webp', 'SOURCE.txt', id + '_1k.zip', id + '_2k.zip']) {
