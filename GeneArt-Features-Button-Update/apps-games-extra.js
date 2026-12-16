@@ -281,7 +281,7 @@
     }),
     make('game',{
       id:'game-wesnoth-1-18-8',name:'The Battle for Wesnoth',
-      image: 'assets/app-demo/original-logos/wesnoth-icon.png',
+      image: 'assets/app-demo/original-logos/wesnoth-logo.png',
       developer:'The Battle for Wesnoth Project',publisherAbout:'The Battle for Wesnoth is maintained by a community of game developers, artists, writers, translators and scenario designers.',
       website:'https://www.wesnoth.org/',support:'https://wiki.wesnoth.org/',downloadUrl:'https://wiki.wesnoth.org/Download',
       version:'1.18.8 · Stable',releaseDate:'August 18, 2026',
