@@ -139,7 +139,7 @@ function normalizeMaterialName(value) {
 }
 
 function collectMaterialNameKeys(source, names) {
-  const pattern = /(?:["']name["']|\\bname)\\s*:\\s*["']([^"'\\r\\n]+)["']/gi;
+  const pattern = /(?:["']name["']|\bname)\s*:\s*["']([^"'\r\n]+)["']/gi;
   for (const match of source.matchAll(pattern)) {
     const key = normalizeMaterialName(match[1]);
     if (key) names.add(key);
