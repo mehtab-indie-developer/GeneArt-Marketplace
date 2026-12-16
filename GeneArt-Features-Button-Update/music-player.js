@@ -50,10 +50,10 @@ function riseSceneMarkup(asset){
  '<div class="ga-rise-particle-layer" aria-hidden="true">'+particles+'</div><div class="ga-music-scene-vignette"></div>'+
  '<div class="ga-music-scene-topline"><span>ZGNS / ORIGINAL SOUNDTRACK</span><span>EVERY HORIZON IS A BEGINNING</span></div>'+
  '<div class="ga-music-hero-copy"><small>A CINEMATIC ANTHEM OF POSSIBILITY</small><h1>'+escapeHTML(asset.name)+'</h1><p>Rise beyond the horizon. The world is waiting.</p></div>'+
- '<div class="ga-music-scene-state" data-ga-music-status><i></i><span>STUDIO MASTER READY · PRESS PLAY</span></div>'+
- '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play><span>▶</span><b>PLAY TRACK</b></button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
+ '<div class="ga-music-scene-state" data-ga-music-status><i></i><span>CHECKING STUDIO MASTER</span></div>'+
+ '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play disabled aria-disabled="true"><span>▶</span><b>PLAY TRACK</b></button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
  '<div class="ga-music-timeline"><span data-ga-music-current>0:00</span><input type="range" min="0" max="1000" value="0" step="1" data-ga-music-seek disabled aria-label="Seek through music"><span data-ga-music-duration>'+escapeHTML(asset.duration)+'</span></div>'+
- '<div class="ga-music-bottom-row"><span data-ga-music-file-state>ORIGINAL STUDIO MASTER · MP3</span><label>VOLUME <input type="range" min="0" max="1" step=".01" value=".82" data-ga-music-volume aria-label="Music volume"></label></div><div class="ga-music-waveform" aria-hidden="true">'+waves+'</div></div>'+
+ '<div class="ga-music-bottom-row"><span data-ga-music-file-state>CHECKING ORIGINAL MP3 AVAILABILITY</span><label>VOLUME <input type="range" min="0" max="1" step=".01" value=".82" data-ga-music-volume aria-label="Music volume"></label></div><div class="ga-music-waveform" aria-hidden="true">'+waves+'</div></div>'+
  '<audio data-ga-music-audio preload="none" playsinline aria-label="'+escapeHTML(asset.name)+' by ZGene Network Studio"></audio></section>';
 }
 function sceneMarkup(asset){
@@ -68,10 +68,10 @@ function sceneMarkup(asset){
  '<div class="ga-music-leaf-layer" aria-hidden="true">'+leaves+'</div><div class="ga-music-firefly-layer" aria-hidden="true">'+fireflies+'</div><div class="ga-music-scene-vignette"></div>'+
  '<div class="ga-music-scene-topline"><span>ZGNS / ORIGINAL SOUNDTRACK</span><span>THE LAST TRAIN THROUGH AUTUMN</span></div>'+
  '<div class="ga-music-hero-copy"><small>AN ATMOSPHERIC JOURNEY BY ZGENE NETWORK STUDIO</small><h1>'+escapeHTML(asset.name)+'</h1><p>Somewhere between the last light and the long way home.</p></div>'+
- '<div class="ga-music-scene-state" data-ga-music-status><i></i><span>STUDIO MASTER READY · PRESS PLAY</span></div>'+
- '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play><span>▶</span><b>PLAY TRACK</b></button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
+ '<div class="ga-music-scene-state" data-ga-music-status><i></i><span>CHECKING STUDIO MASTER</span></div>'+
+ '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play disabled aria-disabled="true"><span>▶</span><b>PLAY TRACK</b></button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
  '<div class="ga-music-timeline"><span data-ga-music-current>0:00</span><input type="range" min="0" max="1000" value="0" step="1" data-ga-music-seek disabled aria-label="Seek through music"><span data-ga-music-duration>'+escapeHTML(asset.duration)+'</span></div>'+
- '<div class="ga-music-bottom-row"><span data-ga-music-file-state>ORIGINAL STUDIO MASTER · MP3</span><label>VOLUME <input type="range" min="0" max="1" step=".01" value=".82" data-ga-music-volume aria-label="Music volume"></label></div><div class="ga-music-waveform" aria-hidden="true">'+waves+'</div></div>'+
+ '<div class="ga-music-bottom-row"><span data-ga-music-file-state>CHECKING ORIGINAL MP3 AVAILABILITY</span><label>VOLUME <input type="range" min="0" max="1" step=".01" value=".82" data-ga-music-volume aria-label="Music volume"></label></div><div class="ga-music-waveform" aria-hidden="true">'+waves+'</div></div>'+
  '<audio data-ga-music-audio preload="none" playsinline aria-label="Lost in the Shadows by ZGene Network Studio"></audio></section>';
 }
 function showMusic(asset){
@@ -86,7 +86,7 @@ function showMusic(asset){
  openModal('<div class="audio-detail-page ga-music-detail-page"><header class="audio-detail-header ga-music-detail-header"><button class="audio-back-link" type="button" data-ga-music-back>← <span>BACK TO MUSIC LIBRARY</span></button><div class="audio-header-title"><span>GENEART / ORIGINAL MUSIC</span><strong>ZGENE NETWORK STUDIO</strong></div><span class="audio-demo-badge ga-music-original-badge">STUDIO ORIGINAL</span></header>'+
  sceneMarkup(asset)+'<section class="ga-music-details"><div class="ga-music-details-main"><div class="ga-music-detail-kicker">ORIGINAL MUSIC · ZGNS COLLECTION</div><h2 id="modalTitle">'+escapeHTML(asset.name)+'</h2><p class="ga-music-description">'+escapeHTML(asset.description)+'</p><div class="ga-music-tags">'+tags+'</div></div>'+
  '<div class="ga-music-details-side"><div class="ga-music-metadata"><div><small>CREATOR</small><strong>'+escapeHTML(asset.creatorName)+'</strong></div><div><small>DURATION</small><strong>'+escapeHTML(asset.duration)+'</strong></div><div><small>FORMAT</small><strong>'+escapeHTML(asset.format)+'</strong></div><div><small>QUALITY</small><strong>'+escapeHTML(asset.sampleRate)+'</strong></div><div><small>FILE SIZE</small><strong>'+escapeHTML(asset.fileSize)+'</strong></div><div><small>COLLECTION</small><strong>ZGene Original Music</strong></div></div>'+
- '<div class="ga-music-download-row"><a class="ga-music-download-button" data-ga-music-download href="'+hostedDownload+'" download="'+escapeHTML(asset.audioFilename)+'"><span>↓</span> DOWNLOAD MP3</a><small data-ga-music-download-note>Original studio master · MP3</small></div><div class="ga-music-studio-signature"><span>COMPOSED &amp; CREATED BY</span><strong>ZGENE NETWORK STUDIO</strong></div></div></section>'+
+ '<div class="ga-music-download-row"><a class="ga-music-download-button is-unavailable" data-ga-music-download href="#" aria-disabled="true" tabindex="-1" download="'+escapeHTML(asset.audioFilename)+'"><span>↓</span> DOWNLOAD MP3</a><small data-ga-music-download-note>Original studio master · MP3</small></div><div class="ga-music-studio-signature"><span>COMPOSED &amp; CREATED BY</span><strong>ZGENE NETWORK STUDIO</strong></div></div></section>'+
  relatedHtml+'<footer class="audio-detail-footer ga-music-footer"><span>GENEART · ZGENE NETWORK STUDIO</span><span>'+escapeHTML(asset.name.toUpperCase())+' · ORIGINAL MUSIC</span></footer></div>');
  const panel=$('.modal-panel');if(panel)panel.classList.add('audio-viewer-panel','ga-app-store-modal-panel','ga-music-viewer-panel');
  const page=$('.ga-music-detail-page');if(!page)return;bindAssetOpeners($('#modalContent'));
@@ -96,19 +96,47 @@ function showMusic(asset){
  const timeLabel=v=>{if(!Number.isFinite(v)||v<0)return '0:00';const n=Math.floor(v);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
  const update=()=>{const d=Number.isFinite(audio.duration)?audio.duration:0;seek.max=String(Math.max(d,1));seek.value=String(Math.min(audio.currentTime||0,d));seek.style.setProperty('--ga-music-seek-progress',(d?audio.currentTime/d*100:0)+'%');now.textContent=timeLabel(audio.currentTime);if(d)duration.textContent=timeLabel(d);};
  const setStatus=(a,b)=>{status.textContent=a;fileState.textContent=b||a;};
- audio.src=hosted;
- audio.load();
  audio.volume=volume?Number(volume.value):.82;
- play.disabled=false;
+ play.disabled=true;
+ play.setAttribute('aria-disabled','true');
  play.innerHTML='<span>▶</span><b>PLAY TRACK</b>';
- seek.disabled=false;
- download.href=hostedDownload;
+ seek.disabled=true;
+ download.removeAttribute('href');
  download.download=asset.audioFilename;
- download.classList.remove('is-unavailable');
- download.removeAttribute('aria-disabled');
- download.removeAttribute('tabindex');
- downloadNote.textContent='Original studio master · MP3';
- setStatus('STUDIO MASTER READY · PRESS PLAY','ORIGINAL MP3 STREAMED DIRECTLY FROM GITHUB');
+ download.classList.add('is-unavailable');
+ download.setAttribute('aria-disabled','true');
+ download.setAttribute('tabindex','-1');
+ downloadNote.textContent='Original MP3 master not published yet';
+ setStatus('MASTER MP3 NOT AVAILABLE','The original studio master has not been published yet.');
+
+ const availabilityUrl='/api/audio-master'+(trackKey==='lost-in-the-shadows'?'':'?track='+encodeURIComponent(trackKey));
+ const checkMasterAvailability=async()=>{
+   try{
+     const response=await fetch(availabilityUrl,{headers:{Accept:'application/json'},cache:'no-store'});
+     const info=await response.json();
+     if(!page.isConnected)return;
+     if(!response.ok||info.ok!==true||info.available!==true||!info.url||!info.downloadUrl){
+       setStatus('MASTER MP3 NOT PUBLISHED','Playback and download will unlock when the original MP3 is available.');
+       return;
+     }
+     audio.src=info.url;
+     audio.load();
+     play.disabled=false;
+     play.removeAttribute('aria-disabled');
+     seek.disabled=false;
+     download.href=info.downloadUrl;
+     download.classList.remove('is-unavailable');
+     download.removeAttribute('aria-disabled');
+     download.removeAttribute('tabindex');
+     downloadNote.textContent='Original studio master · MP3';
+     setStatus('STUDIO MASTER READY · PRESS PLAY','ORIGINAL MP3 VERIFIED ON GITHUB');
+   }catch(error){
+     if(!page.isConnected)return;
+     setStatus('MASTER CHECK UNAVAILABLE','Playback remains disabled until the original MP3 can be verified.');
+     console.warn('GeneArt could not verify the music master:',error);
+   }
+ };
+ checkMasterAvailability();
  audio.addEventListener('loadedmetadata',update);audio.addEventListener('durationchange',update);audio.addEventListener('timeupdate',update);
  audio.addEventListener('playing',()=>{page.classList.add('is-playing');play.innerHTML='<span>Ⅱ</span><b>PAUSE TRACK</b>';setStatus('NOW PLAYING · ZGENE NETWORK STUDIO','PLAYING · '+asset.name.toUpperCase());});
  audio.addEventListener('pause',()=>{page.classList.remove('is-playing');play.innerHTML='<span>▶</span><b>PLAY TRACK</b>';if(!audio.ended)setStatus('PAUSED','PLAYBACK PAUSED');});
