@@ -50,12 +50,13 @@ const ids = [
   "prettier-vscode",
   "renderdoc",
   "tracy-profiler"
-;
+];
 
 function readEntry(id) {
-  const marker = '  {' + String.fromCharCode(10) + '    "id": "' + id + '",';
-  const start = source.indexOf(marker);
-  assert(start >= 0, 'Missing tool entry: ' + id);
+  const marker = new RegExp('^[\\t ]*\\{[\\t ]*\\r?\\n[\\t ]*"id": "' + id + '",', 'm');
+  const match = source.match(marker);
+  assert(match, 'Missing tool entry: ' + id);
+  const start = source.indexOf('{', match.index);
 
   let depth = 0;
   let quoted = false;
