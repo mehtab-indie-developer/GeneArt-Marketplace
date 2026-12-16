@@ -17,7 +17,8 @@
     features:d.features, platforms:d.platforms.map(name=>({name,icon:'•'})),
     systemRequirements:d.requirements, format:d.format, fileSize:d.size,
     compatibility:d.compatibility || d.platforms.join(' · '), license:d.license,
-    licenseNotes:d.licenseNotes, screenshots:d.screenshots || [],
+    licenseNotes:d.licenseNotes,
+    // Card and detail galleries use only the locally stored, source-verified publisher mark.\n    // Third-party and older reference screenshots are intentionally not displayed.\n    screenshots:[],
     previewSourceNote:d.previewNote || '',
     releaseNotes:d.releaseNotes || '',
     tags:d.tags, downloads:[{label:'Official download · '+d.name+' '+d.version,format:d.format,platform:d.platforms.join(' · '),size:d.size,url:d.downloadUrl}]
