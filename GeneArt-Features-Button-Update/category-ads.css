@@ -55,3 +55,137 @@
     min-height: 50px;
   }
 }
+
+
+/* Ad prompt shown only after a visitor chooses a download action. */
+.ga-download-ad-prompt,
+.ga-download-ad-prompt * { box-sizing: border-box; }
+.ga-download-ad-prompt {
+  position: fixed;
+  inset: 0;
+  z-index: 200000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-y: auto;
+  background: rgba(3, 8, 15, .88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.ga-download-ad-dialog {
+  position: relative;
+  width: min(540px, 100%);
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid rgba(112, 190, 232, .3);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #101d2d, #080e18 72%);
+  box-shadow: 0 28px 100px rgba(0, 0, 0, .62), 0 0 40px rgba(57, 164, 220, .12);
+  color: #edf7ff;
+}
+.ga-download-ad-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(188, 218, 239, .2);
+  border-radius: 10px;
+  background: rgba(255,255,255,.05);
+  color: #dcecf8;
+  font-size: 24px;
+  cursor: pointer;
+}
+.ga-download-ad-kicker {
+  display: block;
+  margin: 0 42px 12px 0;
+  color: #86c8ee;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .18em;
+}
+.ga-download-ad-dialog h2 {
+  margin: 0 42px 8px 0;
+  color: #f5fbff;
+  font-size: clamp(23px, 4vw, 30px);
+  line-height: 1.12;
+}
+.ga-download-ad-copy {
+  margin: 0 0 18px;
+  color: #b9cada;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.ga-download-ad-slot-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid rgba(123, 178, 211, .2);
+  border-radius: 12px;
+  background: rgba(4, 11, 19, .72);
+}
+.ga-download-ad-slot-wrap .ga-ad-slot-label {
+  justify-self: start;
+  width: 100%;
+  color: #789bb2;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+.ga-download-ad-slot-wrap .ga-ad-slot-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 468px;
+  min-height: 50px;
+  overflow: hidden;
+}
+.ga-download-ad-slot-wrap iframe {
+  display: block;
+  max-width: 100%;
+  margin-inline: auto;
+  border: 0;
+}
+.ga-download-ad-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.ga-download-ad-actions button {
+  min-height: 44px;
+  padding: 0 17px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ga-download-ad-cancel {
+  border: 1px solid rgba(185, 207, 225, .22);
+  background: transparent;
+  color: #bdcbd8;
+}
+.ga-download-ad-continue {
+  border: 1px solid #65bce9;
+  background: linear-gradient(110deg, #2389c4, #55b9e8);
+  color: #04121e;
+  box-shadow: 0 7px 22px rgba(45, 151, 207, .22);
+}
+.ga-download-ad-continue span { margin-left: 7px; font-size: 16px; }
+.ga-download-ad-foot {
+  display: block;
+  margin-top: 12px;
+  color: #8194a7;
+  font-size: 10px;
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .ga-download-ad-prompt { padding: 10px; }
+  .ga-download-ad-dialog { padding: 22px 16px 18px; border-radius: 14px; }
+  .ga-download-ad-actions { display: grid; grid-template-columns: 1fr 1.4fr; }
+  .ga-download-ad-actions button { padding-inline: 10px; }
+}
