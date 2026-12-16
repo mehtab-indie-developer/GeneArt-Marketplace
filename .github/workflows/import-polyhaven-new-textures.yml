@@ -46,20 +46,28 @@ jobs:
           const path = require('node:path');
           const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js', 'utf8');
           const root = 'GeneArt-Features-Button-Update/assets/materials';
-          const folders = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-new-texture-'));
-          if (folders.length !== 50) throw new Error('Expected 50 local packs (20 existing + 30 new), found ' + folders.length);
-
-          const ids = [...app.matchAll(/["']?id["']?\\s*:\\s*["']polyhaven-new-texture-([^"']+)["']/g)].map(match => match[1]);
-          if (new Set(ids).size !== 70) throw new Error('Expected 70 unique catalogue records, found ' + new Set(ids).size);
+          const newline = String.fromCharCode(10);
+          const marker = '"id": "polyhaven-new-texture-';
+          const ids = [];
+          for (const line of app.split(newline)) {
+            const at = line.indexOf(marker);
+            if (at < 0) continue;
+            const begin = at + marker.length;
+            const finish = line.indexOf('"', begin);
+            if (finish > begin) ids.push(line.slice(begin, finish));
+          }
+          if (ids.length !== 70 || new Set(ids).size !== 70) {
+            throw new Error('Expected 70 unique catalogue records, found ' + ids.length);
+          }
 
           const legacyIds = new Set();
           for (const filename of ['texture-library.js', 'texture-library-batch-02.js']) {
             const source = fs.readFileSync(path.join('GeneArt-Features-Button-Update', filename), 'utf8');
-            for (const line of source.split('\\n')) {
-              const marker = '"id": "';
-              const at = line.indexOf(marker);
+            for (const line of source.split(newline)) {
+              const legacyMarker = '"id": "';
+              const at = line.indexOf(legacyMarker);
               if (at < 0) continue;
-              const begin = at + marker.length;
+              const begin = at + legacyMarker.length;
               const finish = line.indexOf('"', begin);
               if (finish > begin) legacyIds.add(line.slice(begin, finish));
             }
@@ -70,9 +78,8 @@ jobs:
           const { execFileSync } = require('node:child_process');
           const diff = execFileSync('git', ['diff', '--unified=0', '--', 'GeneArt-Features-Button-Update/app.js'], { encoding: 'utf8' });
           const addedIds = [];
-          for (const line of diff.split('\\n')) {
+          for (const line of diff.split(newline)) {
             if (!line.startsWith('+') || line.startsWith('+++')) continue;
-            const marker = '"id": "polyhaven-new-texture-';
             const at = line.indexOf(marker);
             if (at < 0) continue;
             const begin = at + marker.length;
@@ -83,6 +90,8 @@ jobs:
             throw new Error('Expected exactly 30 distinct additions in this run, found ' + addedIds.length);
           }
 
+          const folders = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-new-texture-'));
+          if (folders.length !== 50) throw new Error('Expected 50 local packs (20 existing + 30 new), found ' + folders.length);
           for (const id of addedIds) {
             const folder = path.join(root, 'polyhaven-new-texture-' + id);
             for (const file of ['preview.webp', 'SOURCE.txt', id + '_1k.zip', id + '_2k.zip']) {
