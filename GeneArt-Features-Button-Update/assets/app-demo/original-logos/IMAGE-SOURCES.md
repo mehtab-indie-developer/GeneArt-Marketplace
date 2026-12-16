@@ -46,3 +46,12 @@ Updated 16 December 2026. Catalogue cards use publisher/project marks, not third
 
 ## App logo contrast
 - The 7-Zip, Inkscape and OBS Studio glyphs are official Simple Icons silhouettes recolored white for visibility on the dark catalogue card background. Their logo shapes are unchanged.
+
+
+## Tool card logo corrections — 16 December 2026
+- Blender extensions Ucupaint, Bonsai BIM and Node Wrangler use the official Blender host-application mark from Simple Icons where no separately verified extension logo is maintained. Their original official extension/editor screenshots remain in each tool's detail preview gallery.
+- Material Maker: official application icon from https://github.com/RodZill4/material-maker/blob/master/MaterialMakerLG.icon/Assets/mm.svg. The upstream node-graph screenshot remains in the detail preview.
+- Godot Engine, Unity Engine, Unreal Engine, Vulkan, Cocos, Roblox, Android Studio and Xcode: official product/API marks from Simple Icons, stored locally in `assets/apps/logos/`. Official editor screenshots remain in the detail previews where available.
+- Defold: official logo from https://github.com/defold/assets-defold/blob/master/assets-defold/logo/logo-ver-classic.svg.
+- Stride: official wordmark from https://github.com/Stride3D/stride-website/blob/master/images/svg/stride-logo-dark.svg. The editor screenshot remains in the detail preview.
+- The logo files above are real publisher/project brand marks, not generated cover artwork. Cards use contained logo presentation; detail pages retain the original authentic screenshots where the source supplied one.
