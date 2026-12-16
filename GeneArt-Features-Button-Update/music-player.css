@@ -180,3 +180,119 @@
 @keyframes gaMoonDownloadSweep{0%,55%{left:-65%;opacity:0}65%{opacity:1}100%{left:130%;opacity:0}}
 @media(max-width:760px){.ga-moon-hero .ga-music-hero-copy{max-width:90%}.ga-moon-hero .ga-music-hero-copy h1{font-size:clamp(38px,9vw,64px)}.ga-moon-hero .ga-music-player-overlay{backdrop-filter:blur(12px)}}
 @media(prefers-reduced-motion:reduce){.ga-moon-detail-page *,.ga-moon-card-art *{animation:none!important;transition:none!important}.ga-moon-detail-page .ga-music-download-button{animation:none!important}}
+
+
+/* FOLLON MOON — true viewport artwork frame and always-on atmospheric motion */
+.modal-backdrop:has(.ga-moon-detail-page){
+  place-items:stretch;
+  padding:0!important;
+  overflow-x:hidden;
+  overflow-y:auto;
+  background:#020617;
+}
+.modal-panel.audio-viewer-panel.ga-music-viewer-panel:has(.ga-moon-detail-page){
+  position:relative;
+  width:100vw!important;
+  max-width:100vw!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  min-height:100dvh;
+  margin:0!important;
+  padding:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  border:0!important;
+  border-radius:0!important;
+  scrollbar-width:thin;
+  background:#030817!important;
+}
+.modal-panel.ga-music-viewer-panel:has(.ga-moon-detail-page) .modal-close{
+  position:fixed;
+  top:12px;
+  right:14px;
+  z-index:10050;
+  float:none;
+  border:1px solid rgba(206,218,255,.42);
+  color:#f2f5ff;
+  background:rgba(8,13,35,.78);
+  box-shadow:0 4px 20px rgba(0,0,0,.28);
+}
+.ga-moon-detail-page{
+  position:relative;
+  width:100%;
+  min-height:100dvh;
+  padding:0!important;
+  overflow:visible;
+  background:#030817;
+}
+.ga-moon-detail-page>.ga-moon-detail-header{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  z-index:30;
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:13px clamp(16px,3vw,44px);
+  border:0!important;
+  background:linear-gradient(180deg,rgba(3,7,24,.82),rgba(3,7,24,.2),transparent);
+  backdrop-filter:blur(8px);
+}
+.ga-moon-detail-header .audio-demo-badge{margin-right:44px}
+.ga-moon-detail-page .ga-music-hero{
+  width:100%;
+  height:100dvh;
+  min-height:100dvh;
+  max-height:100dvh;
+  margin:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.ga-moon-detail-page .ga-moon-art-layer{position:absolute;inset:0;z-index:1;overflow:hidden}
+.ga-moon-detail-page .ga-moon-art-layer img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+  object-position:center center;
+  transform:scale(1.015);
+  animation:gaMoonSlowZoom 26s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.ga-moon-hero .ga-music-scene-topline{top:91px}
+.ga-moon-hero .ga-music-scene-state{top:124px}
+.ga-moon-hero .ga-music-hero-copy{top:clamp(190px,27vh,330px);max-width:min(800px,82%)}
+.ga-moon-star-layer i,
+.ga-moon-meteor-layer i,
+.ga-moon-ash-layer i{animation-play-state:running!important}
+.ga-moon-ash-layer i{top:auto!important;bottom:-12%}
+.ga-moon-detail-page.is-playing .ga-moon-star-layer i{opacity:1;filter:brightness(1.25)}
+.ga-moon-detail-page.is-playing .ga-moon-meteor-layer i{filter:brightness(1.3) drop-shadow(0 0 8px rgba(190,208,255,.85))}
+.ga-moon-detail-page.is-playing .ga-moon-ash-layer i{filter:brightness(1.25)}
+.ga-moon-detail-page .ga-music-details,
+.ga-moon-detail-page .ga-music-related,
+.ga-moon-detail-page .ga-music-footer{
+  background:#050b1b;
+}
+.ga-moon-detail-page .ga-music-details{padding-top:36px}
+.ga-moon-detail-page .ga-popup-ad-group{margin:12px auto 8px}
+@media(max-width:760px){
+  .modal-panel.audio-viewer-panel.ga-music-viewer-panel:has(.ga-moon-detail-page){width:100vw!important}
+  .ga-moon-detail-page>.ga-moon-detail-header{min-height:66px;padding:10px 13px;gap:8px}
+  .ga-moon-detail-header .audio-demo-badge{display:none}
+  .ga-moon-hero .ga-music-scene-topline{top:77px;left:14px;right:14px;font-size:7px;letter-spacing:.12em}
+  .ga-moon-hero .ga-music-scene-state{top:105px;right:14px}
+  .ga-moon-hero .ga-music-hero-copy{top:23vh;left:20px;max-width:88%}
+  .ga-moon-detail-page .ga-music-hero{min-height:100svh;height:100svh;max-height:100svh}
+}
+@media(prefers-reduced-motion:reduce){
+  .ga-moon-detail-page .ga-moon-art-layer img{animation:none!important;transform:none!important}
+  .ga-moon-star-layer i,.ga-moon-meteor-layer i,.ga-moon-ash-layer i{animation:none!important}
+}
