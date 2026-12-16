@@ -1,10 +1,11 @@
-name: GeneArt single UI demo pack browser tests
+name: GeneArt UI source packs and original demo pack browser tests
 
 on:
   push:
     branches: [main]
     paths:
       - 'GeneArt-Features-Button-Update/app.js'
+      - 'GeneArt-Features-Button-Update/ui-asset-packs.js'
       - 'GeneArt-Features-Button-Update/index.html'
       - 'tests/geneart-button-ui-packs-smoke.cjs'
       - '.github/workflows/geneart-button-ui-packs-smoke.yml'
@@ -46,6 +47,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: geneart-ui-single-pack-preview
+          name: geneart-ui-packs-preview
           path: test-results/geneart-ui-single-pack.png
           if-no-files-found: ignore
