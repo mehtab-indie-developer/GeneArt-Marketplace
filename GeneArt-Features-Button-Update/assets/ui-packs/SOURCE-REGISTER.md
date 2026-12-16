@@ -1,1 +1,28 @@
-# GeneArt UI source-pack register\n\nCurated free UI resources added to the UI catalogue on 16 December 2026.\n\n## Kenney UI Pack — 430+ Elements\n- Creator/source: https://kenney.nl/assets/ui-pack\n- Download mirror: https://cdn.codexve.cn/oga-ui-pack/kenney-ui-pack.zip\n- Licence: Creative Commons CC0 1.0, as stated on Kenney's source page.\n- Preview: https://cdn.codexve.cn/oga-ui-pack/preview-1247.png\n- Notes: the direct ZIP is a third-party mirror; the official Kenney page is included in the listing for source and licence verification.\n\n## AnnoMotion — Dark Fantasy UI & HUD Kit\n- Creator/source: https://annomotion.studio/public/packs/dark-fantasy-ui-hud-kit\n- Download: https://annomotion.studio/public/packs/dark-fantasy-ui-hud-kit/download\n- Licence: CC0 1.0, stated by the creator; commercial use, modification and redistribution permitted without attribution.\n- Preview: https://annomotion.studio/public/packs/dark-fantasy-ui-hud-kit/media/thumb\n- Contents: 40 transparent pieces; 8.6 MB across 2 files.\n\n## Classic Dark Fantasy RPG UI Kit — Amompharetus\n- Creator/source: https://amompharetus.itch.io/classic-dark-fantasy-rpg-ui-kit\n- Download: free download through the itch.io creator page.\n- Licence: CC0 1.0 for UI graphics, SVGs, nine-slice metadata and Godot theme; bundled fonts use SIL Open Font License 1.1.\n- Preview: https://img.itch.zone/aW1nLzMyNDMxNjc1LnBuZw==/original/KmvseL.png\n- Contents: 114 PNG, 98 SVG, Godot 4 theme, demo HUD scene and nine-slice data; 6.7 MB.\n\n## Hosting note\n\nThese entries currently link to the original creator pages or a clearly labelled third-party CDN mirror. The downloaded ZIP contents have not been copied into this repository in this batch; the catalogue does not claim that the third-party files are hosted by GeneArt. Check each creator's current licence before shipping a project.\n
+# GeneArt UI source-pack register
+
+Curated free UI resources added to the UI catalogue on 16 December 2026.
+
+## Kenney UI Pack — 430+ Elements
+- Creator/source: https://kenney.nl/assets/ui-pack
+- Download mirror: https://cdn.codexve.cn/oga-ui-pack/kenney-ui-pack.zip
+- Licence: Creative Commons CC0 1.0, as stated on Kenney's source page.
+- Preview: https://cdn.codexve.cn/oga-ui-pack/preview-1247.png
+- Notes: the direct ZIP is a third-party mirror; the official Kenney page is included in the listing for source and licence verification.
+
+## AnnoMotion — Dark Fantasy UI & HUD Kit
+- Creator/source: https://annomotion.studio/public/packs/dark-fantasy-ui-hud-kit
+- Download: https://annomotion.studio/public/packs/dark-fantasy-ui-hud-kit/download
+- Licence: CC0 1.0, stated by the creator; commercial use, modification and redistribution permitted without attribution.
+- Preview: https://annomotion.studio/public/packs/dark-fantasy-ui-hud-kit/media/thumb
+- Contents: 40 transparent pieces; 8.6 MB across 2 files.
+
+## Classic Dark Fantasy RPG UI Kit — Amompharetus
+- Creator/source: https://amompharetus.itch.io/classic-dark-fantasy-rpg-ui-kit
+- Download: free download through the itch.io creator page.
+- Licence: CC0 1.0 for UI graphics, SVGs, nine-slice metadata and Godot theme; bundled fonts use SIL Open Font License 1.1.
+- Preview: https://img.itch.zone/aW1nLzMyNDMxNjc1LnBuZw==/original/KmvseL.png
+- Contents: 114 PNG, 98 SVG, Godot 4 theme, demo HUD scene and nine-slice data; 6.7 MB.
+
+## Hosting note
+
+These entries currently link to the original creator pages or a clearly labelled third-party CDN mirror. The downloaded ZIP contents have not been copied into this repository in this batch; the catalogue does not claim that the third-party files are hosted by GeneArt. Check each creator's current licence before shipping a project.
