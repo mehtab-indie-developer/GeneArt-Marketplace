@@ -114,9 +114,23 @@ function scheduleSave(){
  },250);
 }
 function downloadBlob(blob,name){
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1200);
+ if(!blob||typeof blob.size!=='number'||blob.size<1){
+  throw new Error('The export file is empty. Process the image again, then retry.');
+ }
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement('a');
+ const safeName=String(name||'artora-export.png').replace(/[\\/:*?"<>|]+/g,'-');
+ link.href=url;link.download=safeName;link.rel='noopener';
+ link.style.position='fixed';link.style.left='-10000px';link.style.width='1px';link.style.height='1px';
+ document.body.appendChild(link);
+ try{
+  link.click();
+ }catch(error){
+  link.remove();URL.revokeObjectURL(url);throw error;
+ }
+ // Keep the object URL alive long enough for slower browsers and larger images.
+ window.setTimeout(()=>link.remove(),1000);
+ window.setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 function dataUrlBlob(url){
  const parts=url.split(','),head=parts[0],data=parts[1]||'';
@@ -1988,7 +2002,12 @@ $('#retryFailedBackground').addEventListener('click', () => {
 });
 $('#quickBackgroundCutout').addEventListener('click', runQuickBackgroundCutout);
 
-$('#downloadBackgroundResult').addEventListener('click',()=>downloadBackgroundExport().catch(error=>say(error.message||'Could not export the image.')));
+$('#downloadBackgroundResult').addEventListener('click',()=>{
+  downloadBackgroundExport().catch(error=>{
+    console.error('[Artora background export]',error);
+    say(error&&error.message?error.message:'Could not export the image. Check browser download permissions and try again.');
+  });
+});
 $('#editBackgroundResult').addEventListener('click', async () => {
   if (!backgroundFinalBlob) { say('Remove the background first.'); return; }
   try {
@@ -2151,16 +2170,39 @@ function backgroundBaseName(){
   return backgroundSourceFile&&backgroundSourceFile.name?backgroundSourceFile.name.replace(/\.[^.]+$/,''):'artora-cutout';
 }
 async function downloadBackgroundExport(){
-  if(!backgroundFinalBlob){say('Remove the background first.');return;}
-  const format=$('#bgExportFormat').value;
-  if(format==='png-transparent'){
-    downloadBlob(backgroundFinalBlob,backgroundBaseName()+'-transparent.png');
-    return;
+  const button=$('#downloadBackgroundResult');
+  if(button.disabled)return;
+  const originalLabel=button.textContent;
+  button.disabled=true;
+  button.textContent='Preparing export…';
+  button.setAttribute('aria-busy','true');
+  try{
+    // Finish a pending first render/refinement before reading the export blob.
+    if(!backgroundFinalBlob&&backgroundBaseBlob){
+      if(bgRefineTimer){clearTimeout(bgRefineTimer);bgRefineTimer=null;}
+      await showProcessedBackground();
+    }
+    if(!backgroundFinalBlob){
+      throw new Error('Remove the background first and wait until the cutout preview is ready.');
+    }
+    const format=$('#bgExportFormat').value;
+    let blob,filename;
+    if(format==='png-transparent'){
+      blob=backgroundFinalBlob;
+      filename=backgroundBaseName()+'-transparent.png';
+    }else{
+      const mime=format==='jpeg'?'jpeg':'png';
+      const quality=(Number($('#bgExportQuality').value)||92)/100;
+      blob=await makeBackgroundComposite(mime,quality);
+      filename=backgroundBaseName()+(mime==='jpeg'?'-background.jpg':'-background.png');
+    }
+    downloadBlob(blob,filename);
+    say('Export started: '+filename);
+  }finally{
+    button.disabled=false;
+    button.textContent=originalLabel||'↓ Download result';
+    button.removeAttribute('aria-busy');
   }
-  const mime=format==='jpeg'?'jpeg':'png';
-  const quality=(Number($('#bgExportQuality').value)||92)/100;
-  const blob=await makeBackgroundComposite(mime,quality);
-  downloadBlob(blob,backgroundBaseName()+(mime==='jpeg'?'-background.jpg':'-background.png'));
 }
 $('#bgExportQuality').addEventListener('input',()=>$('#bgExportQualityValue').textContent=$('#bgExportQuality').value+'%');
 $('#downloadBackgroundComposite').addEventListener('click',async()=>{
