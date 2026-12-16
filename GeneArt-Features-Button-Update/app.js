@@ -16344,8 +16344,8 @@ const ASSETS = [
     "shortDescription": "Microsoft's full-featured Windows IDE for C++, C#, .NET, desktop, cloud and game development.",
     "description": "Visual Studio Community is a full integrated development environment for Windows developers. It includes code editing, IntelliSense, debugging, profiling, testing, Git integration and workload-based toolchains for C++, .NET, desktop and cloud applications. Workloads can also support Unreal Engine and native C++ game development. Community licensing has eligibility and organization-size restrictions; review Microsoft's current terms.",
     "previewNote": "Official Visual Studio 2026 Community product icon. Visual Studio is a Windows IDE; do not confuse it with the cross-platform Visual Studio Code editor.",
-    "previewHeading": "DEVELOPER IDE",
-    "previewModeLabel": "VISUAL STUDIO · COMMUNITY",
+    "previewHeading": "OFFICIAL VISUAL STUDIO APP ICON",
+    "previewModeLabel": "VISUAL STUDIO COMMUNITY · OFFICIAL MARK",
     "appVersion": "Visual Studio 2026 Community",
     "version": "2026",
     "updatedDate": "2026 release channel · current installer on Microsoft download page",
@@ -16405,7 +16405,8 @@ const ASSETS = [
         "platform": "Windows 10/11 · choose workloads during setup",
         "url": "https://visualstudio.microsoft.com/downloads/"
       }
-    ]
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "android-studio",
