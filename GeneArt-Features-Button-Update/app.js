@@ -4862,7 +4862,7 @@ const ASSETS = [
         "url": "https://extensions.blender.org/add-ons/ucupaint/"
       }
     ],
-    "previewSourceUrl": "https://extensions.blender.org/add-ons/ucupaint/",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons",
     "toolPreviewImages": [
       "https://extensions.blender.org/media/thumbnails/ab/abcf1cdb03867f3ca3eb80700b2855b3b315fce4df195457d75aef220880c2c9_1920x1080.webp"
     ],
@@ -13807,7 +13807,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://extensions.blender.org/media/thumbnails/dd/dd133623fd8fa254a5e4c77a09256e61ccab66a66d44b16aa69c3394167ecccf_1920x1080.webp"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
   },
   {
     "id": "node-wrangler-blender",
@@ -13888,7 +13889,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://docs.blender.org/manual/ja/4.1/_images/addons_node_node_wrangler_menu.png"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
   },
   {
     "id": "material-maker",
@@ -13985,7 +13987,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://raw.githubusercontent.com/RodZill4/material-maker/master/material_maker/doc/images/screenshot.png"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/RodZill4/material-maker/blob/master/MaterialMakerLG.icon/Assets/mm.svg"
   },
   {
     "id": "godot-engine",
@@ -14075,7 +14078,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://docs.godotengine.org/en/4.5/_images/editor_intro_editor_empty.webp"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
   },
   {
     "id": "vulkan-sdk-lunarg",
@@ -14164,7 +14168,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://vulkan.lunarg.com/doc/view/1.4.335.0/windows/images/1-layers.png"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
   },
   {
     "id": "openxr-sdk",
@@ -15636,7 +15641,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://connect-mediagw.unity.com/h1/20250731/learn/images/fe2ece4d-7511-4bbd-9111-708ee9e64a2d_2.4.1_-_Set_up_the_Editor_s_Layout.png"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
   },
   {
     "id": "unreal-engine",
@@ -15740,7 +15746,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://dev.epicgames.com/community/api/documentation/image/fa122be2-b098-4ff7-87e8-32ab634916d9?height=600&resizing_type=fit&width=1200"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
   },
   {
     "id": "o3de-engine",
@@ -15933,7 +15940,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://defold.com/images/editor/nosetup-editor.png"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/defold/assets-defold/blob/master/assets-defold/logo/logo-ver-classic.svg"
   },
   {
     "id": "stride-engine",
@@ -16020,7 +16028,11 @@ const ASSETS = [
         "url": "https://www.stride3d.net/download/"
       }
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "toolPreviewImages": [
+      "https://doc.stride3d.net/latest/en/manual/get-started/media/game-editor-scene.jpg"
+    ],
+    "previewSourceUrl": "https://github.com/Stride3D/stride-website/blob/master/images/svg/stride-logo-dark.svg"
   },
   {
     "id": "cocos-creator",
@@ -16123,7 +16135,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://docs.cocos.com/creator/3.7/manual/assets/toolbarEdit.D4tbjUt0.png"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
   },
   {
     "id": "roblox-studio",
@@ -16221,7 +16234,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://cms-media.roblox.com/assets/56999d4a-a02d-44dd-bcb0-a59af40f0109.png"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
   },
   {
     "id": "visual-studio-code",
@@ -16490,7 +16504,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://developer.android.com/static/images/studio/studio-hero-image.png"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
   },
   {
     "id": "github-desktop",
@@ -16679,7 +16694,8 @@ const ASSETS = [
     "toolPreviewImages": [
       "https://docs-assets.developer.apple.com/published/9b171f99285cc30c5df4e42284a5c016/creating-an-xcode-project-for-an-app-3%402x.png"
     ],
-    "toolImageMode": "logo"
+    "toolImageMode": "logo",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
   },
   {
     "id": "blender-gis",
