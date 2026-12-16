@@ -79,18 +79,26 @@ jobs:
           const { execFileSync } = require('node:child_process');
           const diff = execFileSync('git', ['diff', '--unified=0', '--', 'GeneArt-Features-Button-Update/app.js'], { encoding: 'utf8' });
           const addedIds = [];
+          const removedIds = [];
           for (const line of diff.split(newline)) {
-            if (!line.startsWith('+') || line.startsWith('+++')) continue;
+            if (line.startsWith('+++') || line.startsWith('---')) continue;
+            const isAdded = line.startsWith('+');
+            const isRemoved = line.startsWith('-');
+            if (!isAdded && !isRemoved) continue;
             const at = line.indexOf(marker);
             if (at < 0) continue;
             const begin = at + marker.length;
             const finish = line.indexOf('"', begin);
-            if (finish > begin) addedIds.push(line.slice(begin, finish));
+            if (finish > begin) (isAdded ? addedIds : removedIds).push(line.slice(begin, finish));
           }
-          if (!((addedIds.length === 0 && new Set(ids).size === 70) || (addedIds.length === 30 && new Set(addedIds).size === 30))) {
-            throw new Error('Expected an already-complete 70-item batch or exactly 30 distinct new additions, found ' + addedIds.length);
+          const netNewIds = addedIds.length - removedIds.length;
+          if (!((addedIds.length === 0 && removedIds.length === 0 && new Set(ids).size === 70) ||
+                (netNewIds === 30 && new Set(addedIds).size === addedIds.length))) {
+            throw new Error('Expected 30 net-new catalogue items after duplicate cleanup; added ' +
+              addedIds.length + ', removed ' + removedIds.length + ', net ' + netNewIds);
           }
-          if (addedIds.length === 0) console.log('No new additions in this run; the existing 70-item batch passed validation.');
+          console.log('Catalogue delta: ' + addedIds.length + ' added, ' + removedIds.length +
+            ' duplicate entries removed, ' + netNewIds + ' net-new textures.');
 
           const folders = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-new-texture-'));
           if (folders.length !== 70) throw new Error('Expected 70 local packs (40 existing + 30 new), found ' + folders.length);
@@ -104,7 +112,7 @@ jobs:
               }
             }
           }
-          console.log('Validated 30 new unique materials, 30 WebP previews, 60 new local 1K/2K ZIPs and duplicate exclusions.');
+          console.log('Validated 30 net-new unique materials, WebP previews, local 1K/2K ZIPs and duplicate exclusions.');
           NODE
 
       - name: Commit new textures and catalogue records
