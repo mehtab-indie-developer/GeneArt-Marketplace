@@ -1,0 +1,97 @@
+name: Complete Asphalt Floor PBR Maps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/complete-asphalt-floor-pbr.yml"
+      - ".github/scripts/complete-asphalt-floor-pbr.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-asphalt-floor-pbr-repair
+  cancel-in-progress: false
+
+jobs:
+  repair-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install WebP image processor
+        run: npm install --prefix "$RUNNER_TEMP/geneart-asphalt-tools" sharp@0.34.5
+
+      - name: Download official Poly Haven maps and repair Asphalt Floor
+        run: node .github/scripts/complete-asphalt-floor-pbr.js
+
+      - name: Validate Asphalt Floor maps and archives
+        shell: bash
+        run: |
+          node --check GeneArt-Features-Button-Update/app.js
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const root = 'GeneArt-Features-Button-Update/assets/asphalt_floor';
+          const required = [
+            'asphalt_floor_diff_1k.webp',
+            'asphalt_floor_nor_gl_1k.webp',
+            'asphalt_floor_rough_1k.webp',
+            'asphalt_floor_arm_1k.webp',
+            'asphalt_floor_ao_1k.webp',
+            'asphalt_floor_disp_1k.webp',
+            'asphalt_floor_1k.zip',
+            'asphalt_floor_2k.zip',
+            'SOURCE.txt'
+          ];
+          for (const file of required) {
+            const full = path.join(root, file);
+            if (!fs.existsSync(full) || fs.statSync(full).size < 500) {
+              throw new Error('Missing or invalid Asphalt Floor asset: ' + file);
+            }
+          }
+          const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js', 'utf8');
+          const line = app.split('\n').find(item => item.includes("id:'asphalt-floor'"));
+          if (!line || !line.includes("normal:'assets/asphalt_floor/asphalt_floor_nor_gl_1k.webp'") ||
+              !line.includes("roughness:'assets/asphalt_floor/asphalt_floor_rough_1k.webp'")) {
+            throw new Error('Catalogue entry does not reference the separate Normal and Roughness maps.');
+          }
+          if (!app.includes("material.normalMap=realMaps.normal?await loadRealMap('normal'):null")) {
+            throw new Error('Material Lab Apply All is missing Normal map support.');
+          }
+          console.log('Verified Asphalt Floor Base, Normal, Roughness, ARM, AO, Height and 1K/2K ZIPs.');
+          NODE
+
+      - name: Commit Asphalt Floor repair
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/asphalt_floor
+          if ! git diff --cached --quiet; then
+            git commit -m "Complete Asphalt Floor PBR maps and downloads"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          else
+            echo "Asphalt Floor repair already present."
+          fi
+
+      - name: Deploy repaired texture to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.jsonc
