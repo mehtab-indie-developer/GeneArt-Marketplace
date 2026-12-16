@@ -49,9 +49,17 @@ jobs:
           const folders = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-new-texture-'));
           if (folders.length !== 50) throw new Error('Expected 50 locally packaged texture folders (20 existing + 30 new), found ' + folders.length);
           const ids = [...app.matchAll(/["']?id["']?\s*:\s*["']polyhaven-new-texture-([^"']+)["']/g)].map(m => m[1]);
-          const legacy = fs.readFileSync('GeneArt-Features-Button-Update/texture-library.js','utf8');
-          const legacyDuplicates = ids.filter(id => legacy.includes('"id": "' + id + '"'));
-          if (legacyDuplicates.length) throw new Error('Duplicate IDs in legacy texture library: ' + legacyDuplicates.join(', '));
+          const legacySources = ['texture-library.js', 'texture-library-batch-02.js'].map(name =>
+            fs.readFileSync(path.join('GeneArt-Features-Button-Update', name), 'utf8')
+          );
+          const legacyIds = new Set();
+          for (const source of legacySources) {
+            for (const match of source.matchAll(/["']id["']\\s*:\\s*["']([^"']+)["']/g)) {
+              legacyIds.add(match[1].toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, ''));
+            }
+          }
+          const legacyDuplicates = ids.filter(id => legacyIds.has(id));
+          if (legacyDuplicates.length) throw new Error('Duplicate IDs in earlier texture libraries: ' + legacyDuplicates.join(', '));
           if (new Set(ids).size !== 70) throw new Error('Expected 70 unique texture catalogue records, found ' + new Set(ids).size);
           const newBatch = ids.filter(id => app.includes('"id": "polyhaven-new-texture-' + id + '"') && app.includes('"date": "2026-12-16"'));
           if (newBatch.length !== 30) throw new Error('Expected 30 new 2026-12-16 texture records, found ' + newBatch.length);
