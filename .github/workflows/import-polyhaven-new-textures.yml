@@ -61,8 +61,10 @@ jobs:
           const legacyDuplicates = ids.filter(id => legacyIds.has(id));
           if (legacyDuplicates.length) throw new Error('Duplicate IDs in earlier texture libraries: ' + legacyDuplicates.join(', '));
           if (new Set(ids).size !== 70) throw new Error('Expected 70 unique texture catalogue records, found ' + new Set(ids).size);
-          const newBatch = ids.filter(id => app.includes('"id": "polyhaven-new-texture-' + id + '"') && app.includes('"date": "2026-12-16"'));
-          if (newBatch.length !== 30) throw new Error('Expected 30 new 2026-12-16 texture records, found ' + newBatch.length);
+          const { execFileSync } = require('node:child_process');
+          const appDiff = execFileSync('git', ['diff', '--unified=0', '--', 'GeneArt-Features-Button-Update/app.js'], { encoding: 'utf8' });
+          const addedIds = [...appDiff.matchAll(/^\\+\\s*"id": "polyhaven-new-texture-([^"]+)"/gm)].map(match => match[1]);
+          if (addedIds.length !== 30) throw new Error('Expected exactly 30 newly-added texture records in this run, found ' + addedIds.length);
           for (const folder of folders) {
             const dir = path.join(root, folder);
             const preview = path.join(dir,'preview.webp');
