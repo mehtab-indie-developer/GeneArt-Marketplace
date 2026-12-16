@@ -14020,7 +14020,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Game Engine · Cross-platform Development",
     "price": "Free",
-    "image": "https://europe1.discourse-cdn.com/unity/original/4X/0/d/5/0d5f51792f3171be60ff3669dbc0e6db7ac6c30a.jpeg",
+    "image": "https://connect-mediagw.unity.com/h1/20250731/learn/images/fe2ece4d-7511-4bbd-9111-708ee9e64a2d_2.4.1_-_Set_up_the_Editor_s_Layout.png",
     "subcategories": [
       "Game Engines",
       "Game Development Platforms",
@@ -14028,7 +14028,7 @@ const ASSETS = [
     ],
     "shortDescription": "A widely used real-time 2D and 3D engine for games, simulations, interactive applications and XR experiences.",
     "description": "Unity is a real-time development platform for building 2D and 3D games, simulations and interactive applications. Unity Hub manages Editor versions, projects, templates and install modules. Unity supports a broad range of deployment targets; each target can require additional build modules, platform SDKs or approval from the platform holder.",
-    "previewNote": "Unity Editor workspace reference screenshot from the Unity community. The layout and appearance can vary between Unity Editor releases.",
+    "previewNote": "Unity 6 Editor workspace screenshot from Unity's official Unity Learn tutorial for Unity 6.2, showing the Hierarchy, Scene, Inspector and Project panels.",
     "previewHeading": "EDITOR WORKSPACE PREVIEW",
     "previewModeLabel": "UNITY · SCENE / PROJECT WORKSPACE",
     "appVersion": "Unity 6.3 · install the current supported Editor through Unity Hub",
@@ -14125,7 +14125,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Game Engine · Real-time 3D · Virtual Production",
     "price": "Free to download",
-    "image": "https://img.edc-cdn.net/imgproxy/5bmtOLw5KDHAs3cvjZi3_VyshjQPIg2UTqVctnJu4xw/filename%3Aimage.png/resizing_type%3Afit/width%3A0/height%3A0/aHR0cHM6Ly9kMWl2N2RiNDR5aGd4bi5jbG91ZGZyb250Lm5ldC9kb2N1bWVudGF0aW9uL2ltYWdlcy8wNDU4ZDBkNS1lYmVmLTQ5ODUtYWUwNy0xZmMyZjRjNDc5OWIvaW1hZ2UucG5n",
+    "image": "https://dev.epicgames.com/community/api/documentation/image/fa122be2-b098-4ff7-87e8-32ab634916d9?height=600&resizing_type=fit&width=1200",
     "subcategories": [
       "Game Engines",
       "Game Development Platforms",
@@ -14133,7 +14133,7 @@ const ASSETS = [
     ],
     "shortDescription": "Epic Games' real-time 3D engine for high-end games, architectural visualization, simulation and virtual production.",
     "description": "Unreal Engine is Epic Games' real-time 3D creation platform. Developers use Unreal Editor, Blueprints visual scripting, C++, physically based rendering, animation systems, world-building tools and profiling utilities to create games and interactive experiences. The Epic Games Launcher installs and manages engine versions; source builds are also available through Epic's developer workflow.",
-    "previewNote": "Editor workspace screenshot from Epic Developer Community documentation (Unreal Engine 5 series).",
+    "previewNote": "Unreal Editor interface screenshot from Epic Developer Community documentation, showing the official Unreal Engine editor workspace.",
     "previewHeading": "EDITOR WORKSPACE PREVIEW",
     "previewModeLabel": "UNREAL ENGINE · LEVEL EDITOR",
     "appVersion": "Unreal Engine 5 · install the current release through Epic Games Launcher",
@@ -20791,7 +20791,9 @@ function geneArtToolCardImageFallback(image) {
   const localCovers = {
     'looptools-blender': 'assets/tools/looptools/cover.svg',
     'texel-density-checker-blender': 'assets/tools/texel-density-checker/cover.svg',
-    'ucupaint-blender': 'assets/tools/ucupaint/cover.svg'
+    'ucupaint-blender': 'assets/tools/ucupaint/cover.svg',
+    'unity-engine': 'assets/tools/unity-engine/cover.svg',
+    'unreal-engine': 'assets/tools/unreal-engine/cover.svg'
   };
   if (localCovers[assetId]) {
     image.onerror = null;
@@ -23071,7 +23073,7 @@ function showToolAsset(asset) {
     : '<button class="ga-tool-download-button is-disabled" type="button" disabled>↓ &nbsp; DOWNLOAD NOT ADDED</button>';
   const videoMarkup = videoUrl
     ? '<video class="ga-tool-video" controls autoplay muted loop playsinline poster="' + escapeHTML(firstImage) + '"><source src="' + escapeHTML(videoUrl) + '">Your browser does not support embedded video.</video><span class="ga-tool-preview-mode">HOW IT WORKS · VIDEO</span>'
-    : '<div class="ga-tool-image-stage"><img data-tool-slide-image src="' + escapeHTML(firstImage) + '" alt="' + escapeHTML(asset.name) + ' workflow preview 1" decoding="async">' +
+    : '<div class="ga-tool-image-stage"><img data-tool-slide-image data-tool-id="' + escapeHTML(asset.id) + '" src="' + escapeHTML(firstImage) + '" alt="' + escapeHTML(asset.name) + ' workflow preview 1" decoding="async" onerror="geneArtToolCardImageFallback(this)">' +
       (previews.length > 1
         ? '<button type="button" class="ga-tool-slide-arrow is-prev" data-tool-slide-step="-1" aria-label="Previous preview image">‹</button><button type="button" class="ga-tool-slide-arrow is-next" data-tool-slide-step="1" aria-label="Next preview image">›</button>'
         : '') +
@@ -23082,8 +23084,8 @@ function showToolAsset(asset) {
       previews.map((src,index) =>
         '<button type="button" class="ga-tool-preview-thumb' + (index === 0 ? ' is-active' : '') +
         '" data-tool-thumb="' + index + '" aria-label="Show preview image ' + (index + 1) +
-        '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '"><img src="' + escapeHTML(src) +
-        '" alt="" loading="lazy" decoding="async"><span>0' + (index + 1) + '</span></button>'
+        '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '"><img data-tool-id="' + escapeHTML(asset.id) + '" src="' + escapeHTML(src) +
+        '" alt="" loading="lazy" decoding="async" onerror="geneArtToolCardImageFallback(this)"><span>0' + (index + 1) + '</span></button>'
       ).join('') + '</div>'
     : '';
   const infoRows = [
