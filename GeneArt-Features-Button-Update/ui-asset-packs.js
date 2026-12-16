@@ -27,14 +27,19 @@
       license: 'Creative Commons CC0 1.0 Universal — free personal and commercial use; attribution is not required. Check the source page for current terms.',
       downloads: [
         {
-          label: 'Direct ZIP download (CDN mirror)',
-          platform: 'About 1.2 MB · third-party mirror',
-          url: 'https://cdn.codexve.cn/oga-ui-pack/kenney-ui-pack.zip'
+          label: 'Free download on itch.io',
+          platform: '1.1 MB ZIP · choose the $0 option',
+          url: 'https://kenney-assets.itch.io/ui-pack'
         },
         {
           label: 'Official Kenney source & licence',
           platform: 'Kenney.nl · CC0',
           url: 'https://kenney.nl/assets/ui-pack'
+        },
+        {
+          label: 'Direct ZIP mirror (optional)',
+          platform: 'About 1.2 MB · third-party CDN mirror',
+          url: 'https://cdn.codexve.cn/oga-ui-pack/kenney-ui-pack.zip'
         }
       ],
       tags: ['kenney', 'ui', 'game ui', 'buttons', 'panels', 'sliders', 'icons', '2d', 'cc0', 'unity', 'godot', 'gamemaker'],
