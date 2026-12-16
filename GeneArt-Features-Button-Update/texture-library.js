@@ -289,6 +289,20 @@
 
   if (typeof renderCategories === 'function') renderCategories();
   if (typeof renderAssets === 'function') renderAssets();
+
+  // Keep the download button in sync with the selected 1K / 2K diffuse map.
+  document.addEventListener('change', event => {
+    const select = event.target && event.target.closest
+      ? event.target.closest('[data-material-resolution]')
+      : null;
+    if (!select) return;
+    const button = select.parentElement && select.parentElement.querySelector('[data-download-material]');
+    if (!button || !/JPG MAP/i.test(button.textContent || '')) return;
+    if (select.value === '1K' || select.value === '2K') {
+      button.textContent = '↓ DOWNLOAD ' + select.value + ' JPG MAP';
+    }
+  });
+
   console.info('GeneArt Poly Haven texture additions:', {
     requested: materials.length,
     added: added,
