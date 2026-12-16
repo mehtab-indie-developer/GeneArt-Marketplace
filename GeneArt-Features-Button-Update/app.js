@@ -23751,6 +23751,7 @@ function assetCard(asset) {
   const animationCardPreview = isAnimationAsset ? '<div class="ga-animation-card-static" role="img" aria-label="'+escapeHTML(asset.name)+' still image preview" style="background-image:url(&quot;'+escapeHTML(geneArtResolveAssetUrl(asset.animationPreviewSheet))+'&quot;);background-size:600% 400%;background-position:'+String(animationCardColumn*20)+'% 0%;"></div>' : '';
   const isArtAsset = asset.category === 'Art';
   const isAppListing = asset.category === 'Apps & Games' && asset.type === 'app';
+  const isGameListing = asset.category === 'Apps & Games' && asset.type === 'game';
   const isToolListing = asset.category === 'Tools' && asset.type === 'tool';
   const isUiAsset = asset.category === 'UI' && Array.isArray(asset.uiComponents);
   const isArtPainting = isArtAsset && asset.artViewerMode === 'slideshow';
@@ -23785,7 +23786,7 @@ function assetCard(asset) {
   const originMarkup = showsCreatorOrigin ? creatorOriginBadgeMarkup(asset) : '';
   return '<article class="asset-card ' + (isAudioAsset ? 'asset-card-audio' : '') + (isAppListing ? ' asset-card-app' : '') + (isArtAsset ? ' asset-card-art' : '') + (isArtPainting ? ' asset-card-art-painting' : '') + (isUiAsset ? ' asset-card-ui' : '') + '">' +
     '<a class="asset-card-link" href="#asset-' + escapeHTML(asset.id) + '" data-open-asset="' + escapeHTML(asset.id) + '" aria-label="Open ' + escapeHTML(asset.name) + ' details">' +
-      '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + (isUiAsset ? ' asset-preview-ui' : '') + '">' +
+      '<div class="asset-preview ' + (isAudioAsset ? 'asset-preview-audio' : '') + (isArtAsset ? ' asset-preview-art' : '') + (isUiAsset ? ' asset-preview-ui' : '') + (isGameListing ? ' asset-preview-game' : '') + '">' +
         previewContent + (isArtAsset ? '<span class="ga-art-preview-fallback" hidden>ARTWORK PREVIEW UNAVAILABLE</span>' : '') + (isUiAsset ? '<span class="ga-ui-card-stamp">' + (asset.uiPackKind === 'cutout' ? 'CUT-OUT ELEMENTS' : asset.uiPackKind === 'buttons' ? 'BUTTON PACK' : 'FREE UI PACK') + '</span><span class="ga-ui-card-formats">' + (asset.uiPackKind === 'cutout' ? 'SEPARATE PNG · JPG · SVG' : asset.uiPackKind === 'buttons' ? asset.uiComponents.length + ' BUTTONS · PNG · JPG' : 'SVG · PNG · JPG') + '</span>' : '') + textureBadgeMarkup(asset) +
         '<span class="asset-kind">' + escapeHTML(asset.category) + '</span>' +
         '<span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span>' +
