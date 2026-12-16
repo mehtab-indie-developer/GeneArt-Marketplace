@@ -247,7 +247,7 @@
       skipped++;
       return;
     }
-    const preview = 'https://cdn.polyhaven.com/asset_img/thumbs/' + material.id + '.png?width=960&height=960&format=webp';
+    const preview = 'https://cdn.polyhaven.com/asset_img/thumbs/' + material.id + '.png?width=640&height=640&format=webp';
     const oneK = 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/' + material.id + '/' + material.id + '_diff_1k.jpg';
     const twoK = 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/' + material.id + '/' + material.id + '_diff_2k.jpg';
     const source = 'https://polyhaven.com/a/' + material.id;
