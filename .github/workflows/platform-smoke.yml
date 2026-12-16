@@ -63,6 +63,9 @@ jobs:
 
       # Run the GeneArt homepage + Artora regression suite before optional studios,
       # so an unrelated editor failure cannot skip Artora's own coverage.
+      - name: Validate Tools catalogue data and local previews
+        run: node tests/tools-catalog-smoke.cjs
+
       - name: Test homepage, Artora launch, tools and downloads in Chromium
         run: node tests/platform-smoke.cjs
 

@@ -16586,6 +16586,1417 @@ const ASSETS = [
         "url": "https://developer.apple.com/xcode/"
       }
     ]
+  },
+  {
+    "id": "blender-gis",
+    "name": "BlenderGIS",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Add-on · GIS & Geospatial Modeling",
+    "price": "Blender add-on ZIP",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EB%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EBLENDERGIS%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EGEOSPATIAL%20WORKFLOW%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EBlenderGIS%20%C2%B7%20Blender%20Add-on%20%C2%B7%20GIS%20%26amp%3B%20Geospatial%20Modeling%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Release archive · size shown on GitHub",
+    "shortDescription": "Bring real-world maps, GIS datasets and elevation terrain into Blender.",
+    "description": "A geospatial toolkit that connects Blender to geographic data. Import vector and raster datasets, digital elevation models and OpenStreetMap data; bring map imagery into the viewport; build terrain meshes; and work with georeferencing information. Some online data services require their own API key.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "GEOSPATIAL WORKFLOW PREVIEW",
+    "previewModeLabel": "MAPS / ELEVATION / TERRAIN",
+    "appVersion": "2.2.15",
+    "version": "2.2.15",
+    "updatedDate": "December 20, 2025 · GitHub release",
+    "format": "Official GitHub release · ZIP add-on",
+    "fileSize": "Free",
+    "compatibility": "Blender 4.x / 5.x; check the release notes for the exact Blender and Python build before installing. Some online data services require separate API credentials.",
+    "license": "GNU GPL-3.0",
+    "licenseUrl": "https://github.com/domlysz/BlenderGIS/wiki/Home",
+    "developer": "domlysz and contributors",
+    "creatorName": "domlysz and contributors",
+    "creatorUrl": "https://github.com/domlysz/BlenderGIS",
+    "documentationUrl": "https://github.com/domlysz/BlenderGIS/wiki/Home",
+    "sourceUrl": "https://github.com/domlysz/BlenderGIS",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Blender 4.x or 5.x with a compatible add-on build.",
+      "Some OpenTopography and map services require a separate API key."
+    ],
+    "features": [
+      "Import shapefile, raster, GeoTIFF elevation and OpenStreetMap data.",
+      "Display map tiles and geospatial data in the Blender viewport.",
+      "Create terrain meshes from elevation data and vector contours.",
+      "Manage georeferencing and map-aligned scenes."
+    ],
+    "installationSteps": [
+      "Download the ZIP from the official GitHub release page.",
+      "Install the ZIP using the extension/add-on workflow supported by your Blender version.",
+      "Enable BlenderGIS and consult the official Quick Start guide."
+    ],
+    "tags": [
+      "Plugins & Add-ons",
+      "Blender Add-ons",
+      "GIS & Geospatial",
+      "Terrain & Environment"
+    ],
+    "featured": [
+      "Blender",
+      "GIS",
+      "Geospatial",
+      "OpenStreetMap",
+      "GeoTIFF",
+      "Terrain",
+      "Elevation",
+      "Mapping"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "https://github.com/domlysz/BlenderGIS/releases/tag/2215",
+        "platform": "Official GitHub release · ZIP add-on",
+        "url": "https://github.com/domlysz/BlenderGIS/releases/tag/2215"
+      }
+    ]
+  },
+  {
+    "id": "measureit-blender",
+    "name": "MeasureIt",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · Measurement & Technical Visualization",
+    "price": "Blender Extension",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EM%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EMEASUREIT%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EMEASUREMENT%20TOOL%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EMeasureIt%20%C2%B7%20Blender%20Extension%20%C2%B7%20Measurement%20%26amp%3B%20Technical%20Visualization%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "28.2 KB on the listed extension version",
+    "shortDescription": "Measure distances, angles and areas directly in Blender's 3D viewport.",
+    "description": "A viewport measurement extension for technical modeling and visualization. Annotate distances, angles and areas, position labels, and render measurement overlays to communicate dimensions without leaving Blender.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "MEASUREMENT TOOL PREVIEW",
+    "previewModeLabel": "DIMENSIONS / ANGLES",
+    "appVersion": "1.8.4",
+    "version": "1.8.4",
+    "updatedDate": "October 24, 2025 · Blender Extensions release",
+    "format": "Official Blender Extensions page · install from Blender",
+    "fileSize": "Free",
+    "compatibility": "Blender 5.0 and newer, according to the official Blender Extensions version history.",
+    "license": "GNU GPL-3.0-or-later",
+    "licenseUrl": "https://docs.blender.org/manual/en/latest/addons/3d_view/measureit.html",
+    "developer": "Antonio Vazquez",
+    "creatorName": "Antonio Vazquez",
+    "creatorUrl": "https://extensions.blender.org/add-ons/measureit/",
+    "documentationUrl": "https://docs.blender.org/manual/en/latest/addons/3d_view/measureit.html",
+    "sourceUrl": "https://projects.blender.org/extensions/measureit",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Blender 5.0 or newer for the listed 1.8.4 release."
+    ],
+    "features": [
+      "Display distance measurements between selected points and edges.",
+      "Annotate angles and polygon areas in the viewport.",
+      "Place labels and measurement guides for technical presentations.",
+      "Render measurement overlays with a scene."
+    ],
+    "installationSteps": [
+      "Open the official Blender Extensions page.",
+      "Install MeasureIt from Blender's Get Extensions workflow.",
+      "Enable the extension and use its 3D View measurement tools."
+    ],
+    "tags": [
+      "Plugins & Add-ons",
+      "Blender Add-ons",
+      "Measurement & CAD",
+      "Technical Visualization"
+    ],
+    "featured": [
+      "Blender",
+      "Measurement",
+      "Dimensions",
+      "Technical Art",
+      "Architecture",
+      "Distance",
+      "Angle",
+      "Area"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "https://extensions.blender.org/add-ons/measureit/",
+        "platform": "Official Blender Extensions page · install from Blender",
+        "url": "https://extensions.blender.org/add-ons/measureit/"
+      }
+    ]
+  },
+  {
+    "id": "extra-mesh-objects-blender",
+    "name": "Extra Mesh Objects",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · Procedural Mesh Primitives",
+    "price": "Blender Extension ZIP",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EEM%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EEXTRA%20MESH%20OBJECTS%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EMESH%20PRIMITIVES%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EExtra%20Mesh%20Objects%20%C2%B7%20Blender%20Extension%20%C2%B7%20Procedural%20Mesh%20Primitives%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "130.3 KB",
+    "shortDescription": "Add extra parametric mesh primitives for modeling and blockouts.",
+    "description": "Adds extra mesh object types to Blender's Add → Mesh menu. Useful for quick blockouts and technical modeling with additional forms beyond Blender's default primitives. The community extension has limited support, so check compatibility before production use.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "MESH PRIMITIVES PREVIEW",
+    "previewModeLabel": "SHAPES / PRIMITIVES",
+    "appVersion": "0.4.1",
+    "version": "0.4.1",
+    "updatedDate": "April 1, 2026 · Blender Extensions release",
+    "format": "Official Blender Extensions page · install from Blender",
+    "fileSize": "Free",
+    "compatibility": "Blender 4.2 LTS and newer, as listed by Blender Extensions.",
+    "license": "GNU GPL-3.0-or-later",
+    "licenseUrl": "https://extensions.blender.org/add-ons/extra-mesh-objects/",
+    "developer": "Community · original add-on by multiple authors",
+    "creatorName": "Community · original add-on by multiple authors",
+    "creatorUrl": "https://extensions.blender.org/add-ons/extra-mesh-objects/",
+    "documentationUrl": "https://extensions.blender.org/add-ons/extra-mesh-objects/",
+    "sourceUrl": "https://projects.blender.org/extensions/add_mesh_extra_objects",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Blender 4.2 LTS or newer."
+    ],
+    "features": [
+      "Adds additional mesh object types to Blender's Add → Mesh menu.",
+      "Create extra procedural and parametric geometry forms.",
+      "Useful for fast blockouts and technical scenes."
+    ],
+    "installationSteps": [
+      "Open the official Blender Extensions listing.",
+      "Install with Blender's Get Extensions workflow or download the ZIP.",
+      "Find the extra primitives under Viewport → Add → Mesh."
+    ],
+    "tags": [
+      "Plugins & Add-ons",
+      "Blender Add-ons",
+      "Modeling & Geometry",
+      "Procedural Modeling"
+    ],
+    "featured": [
+      "Blender",
+      "Mesh",
+      "Primitives",
+      "Procedural Modeling",
+      "Geometry",
+      "Modeling"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "https://extensions.blender.org/add-ons/extra-mesh-objects/",
+        "platform": "Official Blender Extensions page · install from Blender",
+        "url": "https://extensions.blender.org/add-ons/extra-mesh-objects/"
+      }
+    ]
+  },
+  {
+    "id": "tissue-blender",
+    "name": "Tissue",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · Computational & Generative Design",
+    "price": "Blender Extension",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3ET%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3ETISSUE%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ECOMPUTATIONAL%20DESIGN%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3ETissue%20%C2%B7%20Blender%20Extension%20%C2%B7%20Computational%20%26amp%3B%20Generative%20Design%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "125.3 KB",
+    "shortDescription": "Create tessellations, dual meshes and computational-design patterns in Blender.",
+    "description": "A computational-design toolkit for Blender. Distribute and transfer mesh patterns, generate tessellations and dual meshes, and use geometry-driven workflows for facade studies, parametric forms and design exploration.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "COMPUTATIONAL DESIGN PREVIEW",
+    "previewModeLabel": "TESSELLATION / DUAL MESH",
+    "appVersion": "0.3.76",
+    "version": "0.3.76",
+    "updatedDate": "October 31, 2026 · Blender Extensions release",
+    "format": "Official Blender Extensions page · install from Blender",
+    "fileSize": "Free",
+    "compatibility": "Blender 4.5 LTS and newer; the listed 0.3.76 release notes updates for Blender 5.2.3 LTS.",
+    "license": "GNU GPL-3.0-or-later",
+    "licenseUrl": "https://docs.blender.org/manual/en/latest/addons/mesh/tissue.html",
+    "developer": "Alessandro Zomparelli · Co-de-iT",
+    "creatorName": "Alessandro Zomparelli · Co-de-iT",
+    "creatorUrl": "https://www.co-de-it.com/code/blender-tissue",
+    "documentationUrl": "https://docs.blender.org/manual/en/latest/addons/mesh/tissue.html",
+    "sourceUrl": "https://github.com/alessandro-zomparelli/tissue",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Blender 4.5 LTS or newer."
+    ],
+    "features": [
+      "Generate tessellations and patterned geometry from source meshes.",
+      "Create dual meshes and geometry transfers for computational design.",
+      "Useful for architecture, product design and generative modeling."
+    ],
+    "installationSteps": [
+      "Open the official Tissue extension page.",
+      "Install through Blender's Get Extensions workflow.",
+      "Enable Tissue and consult the documentation for its mesh tools."
+    ],
+    "tags": [
+      "Plugins & Add-ons",
+      "Blender Add-ons",
+      "Procedural Modeling",
+      "Computational Design"
+    ],
+    "featured": [
+      "Blender",
+      "Tissue",
+      "Computational Design",
+      "Generative Design",
+      "Tessellation",
+      "Architecture",
+      "Geometry"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "https://extensions.blender.org/add-ons/tissue/",
+        "platform": "Official Blender Extensions page · install from Blender",
+        "url": "https://extensions.blender.org/add-ons/tissue/"
+      }
+    ]
+  },
+  {
+    "id": "sverchok-blender",
+    "name": "Sverchok",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Add-on · Node-Based Parametric Modeling",
+    "price": "Blender add-on · source ZIP",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3ES%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3ESVERCHOK%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ENODE-BASED%20MODELING%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3ESverchok%20%C2%B7%20Blender%20Add-on%20%C2%B7%20Node-Based%20Parametric%20Modeling%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Source archive",
+    "shortDescription": "Build parametric models and procedural geometry with node-based visual programming.",
+    "description": "A visual-programming environment for building procedural geometry inside Blender. Connect nodes to transform mesh data, curves, surfaces, fields and other geometry. Some optional nodes require additional Python libraries.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "NODE-BASED MODELING PREVIEW",
+    "previewModeLabel": "VISUAL PROGRAMMING / GEOMETRY",
+    "appVersion": "1.4.0",
+    "version": "1.4.0",
+    "updatedDate": "March 5, 2026 · GitHub release",
+    "format": "Official GitHub source archive · Blender add-on",
+    "fileSize": "Free",
+    "compatibility": "Blender 5.1, 4.5 LTS, 3.6 and 2.8 are listed by the project README. Optional nodes may require extra libraries.",
+    "license": "GNU GPL-3.0",
+    "licenseUrl": "https://nortikin.github.io/sverchok/docs/main.html",
+    "developer": "Nortikin and contributors",
+    "creatorName": "Nortikin and contributors",
+    "creatorUrl": "https://github.com/nortikin/sverchok",
+    "documentationUrl": "https://nortikin.github.io/sverchok/docs/main.html",
+    "sourceUrl": "https://github.com/nortikin/sverchok",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Blender 5.1, 4.5 LTS, 3.6 or 2.8 as listed by the project.",
+      "Some optional nodes require separate Python packages."
+    ],
+    "features": [
+      "Create procedural geometry by connecting nodes in a visual graph.",
+      "Work with mesh data, curves, surfaces, vectors and fields.",
+      "Explore computational geometry and parametric design workflows.",
+      "Includes hundreds of nodes and example-driven workflows."
+    ],
+    "installationSteps": [
+      "Download the official source ZIP or choose a release from GitHub.",
+      "Install the add-on using Blender's ZIP installation workflow.",
+      "Enable Sverchok; install optional dependencies only when required."
+    ],
+    "tags": [
+      "Plugins & Add-ons",
+      "Blender Add-ons",
+      "Procedural Modeling",
+      "Node-Based Tools"
+    ],
+    "featured": [
+      "Blender",
+      "Sverchok",
+      "Node Editor",
+      "Parametric",
+      "Procedural Modeling",
+      "Computational Geometry"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "Download Sverchok source ZIP",
+        "platform": "Official GitHub source archive · Blender add-on",
+        "url": "https://github.com/nortikin/sverchok/archive/refs/heads/master.zip"
+      },
+      {
+        "label": "View releases",
+        "platform": "GitHub release notes and packages",
+        "url": "https://github.com/nortikin/sverchok/releases"
+      }
+    ]
+  },
+  {
+    "id": "cesium-for-unreal",
+    "name": "Cesium for Unreal",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Unreal Engine Plugin · Geospatial & 3D Tiles",
+    "price": "Unreal Engine plugin ZIP",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3ECF%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3ECESIUM%20FOR%20UNREAL%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EGEOSPATIAL%20ENGINE%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3ECesium%20for%20Unreal%20%C2%B7%20Unreal%20Engine%20Plugin%20%C2%B7%20Geospatial%20%26amp%3B%203D%20Tiles%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Separate packages by UE version and platform",
+    "shortDescription": "Stream real-world terrain, imagery and 3D Tiles into Unreal Engine.",
+    "description": "Bring real-world geospatial content into Unreal Engine. Stream global terrain, imagery and 3D Tiles, position scenes on the globe and build simulations, digital twins and location-based visualizations.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "GEOSPATIAL ENGINE PREVIEW",
+    "previewModeLabel": "EARTH / 3D TILES / TERRAIN",
+    "appVersion": "2.32.0",
+    "version": "2.32.0",
+    "updatedDate": "December 1, 2026 · official release",
+    "format": "Official GitHub release · choose your Unreal Engine ZIP",
+    "fileSize": "Free",
+    "compatibility": "Unreal Engine 5.6, 5.7 and 5.8. Separate packages are provided for supported platforms including Windows, Linux, macOS, Android and iOS.",
+    "license": "Apache License 2.0",
+    "licenseUrl": "https://cesium.com/learn/cesium-unreal/ref-doc/",
+    "developer": "CesiumGS",
+    "creatorName": "CesiumGS",
+    "creatorUrl": "https://cesium.com/platform/cesium-for-unreal/",
+    "documentationUrl": "https://cesium.com/learn/cesium-unreal/ref-doc/",
+    "sourceUrl": "https://github.com/CesiumGS/cesium-unreal",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Unreal Engine 5.6, 5.7 or 5.8; choose the matching plugin archive.",
+      "An internet connection and appropriate Cesium ion access for hosted assets."
+    ],
+    "features": [
+      "Stream global terrain, imagery and 3D Tiles into Unreal Engine.",
+      "Work with georeferenced locations and real-world coordinates.",
+      "Build digital twins and location-aware simulation environments.",
+      "v2.32.0 adds basic URL loading for 3D Tiles 2.0 tilesets."
+    ],
+    "installationSteps": [
+      "Open the official v2.32.0 release page.",
+      "Download the ZIP matching your Unreal version and operating system.",
+      "Install the plugin in the engine or project Plugins directory.",
+      "Enable the plugin and follow the official Cesium ion setup guide."
+    ],
+    "tags": [
+      "Unreal Engine Plugins",
+      "Geospatial & Mapping",
+      "Simulation & Digital Twins",
+      "3D Data Streaming"
+    ],
+    "featured": [
+      "Unreal Engine",
+      "Cesium",
+      "Geospatial",
+      "3D Tiles",
+      "Terrain",
+      "Digital Twin",
+      "Globe",
+      "Simulation"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "https://github.com/CesiumGS/cesium-unreal/releases/tag/v2.32.0",
+        "platform": "Official GitHub release · choose your Unreal Engine ZIP",
+        "url": "https://github.com/CesiumGS/cesium-unreal/releases/tag/v2.32.0"
+      }
+    ]
+  },
+  {
+    "id": "nvidia-dlss-unreal",
+    "name": "NVIDIA DLSS for Unreal Engine",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Unreal Engine Plugin · Rendering & Performance",
+    "price": "Unreal Engine plugin ZIP",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3END%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3ENVIDIA%20DLSS%20FOR%20UNREAL%20ENGINE%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EREAL-TIME%20RENDERING%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3ENVIDIA%20DLSS%20for%20Unreal%20Engine%20%C2%B7%20Unreal%20Engine%20Plugin%20%C2%B7%20Rendering%20%26amp%3B%20Performance%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Separate packages by engine version",
+    "shortDescription": "Add NVIDIA DLSS upscaling, ray reconstruction and supported frame-generation features.",
+    "description": "Integrate NVIDIA DLSS technologies into supported Unreal Engine projects. The official plugin provides Super Resolution, Ray Reconstruction, DLAA, Reflex Low Latency and Multi Frame Generation capabilities on supported hardware. Check NVIDIA's support matrix and terms before distributing a build.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "REAL-TIME RENDERING PREVIEW",
+    "previewModeLabel": "UPSCALING / FRAME GENERATION",
+    "appVersion": "8.7.2 · DLSS 4.5",
+    "version": "8.7.2 · DLSS 4.5",
+    "updatedDate": "July 21, 2026 · NVIDIA plugin archive",
+    "format": "Official NVIDIA page · select matching UE plugin package",
+    "fileSize": "Free plugin · NVIDIA terms apply",
+    "compatibility": "Stable plugin downloads listed for Unreal Engine 5.5, 5.6, 5.7 and 5.8. UE 5.9 Preview 2 is a separate experimental beta and is not the stable recommendation.",
+    "license": "NVIDIA software license terms apply; this is not an MIT or GPL open-source plugin.",
+    "licenseUrl": "https://developer.nvidia.com/rtx/dlss",
+    "developer": "NVIDIA",
+    "creatorName": "NVIDIA",
+    "creatorUrl": "https://developer.nvidia.com/rtx/dlss",
+    "documentationUrl": "https://developer.nvidia.com/rtx/dlss",
+    "sourceUrl": "https://forums.developer.nvidia.com/t/nvidia-dlss-unreal-engine-plugin-archive/377564",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Supported Unreal Engine version and compatible NVIDIA GPU for DLSS features.",
+      "Feature support differs by GPU generation and engine version."
+    ],
+    "features": [
+      "DLSS Super Resolution and DLAA on supported GPUs.",
+      "Ray Reconstruction and Reflex Low Latency integration.",
+      "Multi Frame Generation and Dynamic Multi Frame Generation where supported.",
+      "NVIDIA Image Scaling option in the plugin."
+    ],
+    "installationSteps": [
+      "Open NVIDIA's DLSS developer page.",
+      "Download the plugin build matching your Unreal Engine version.",
+      "Install and enable the plugin in your project or engine Plugins directory.",
+      "Configure supported DLSS features and read NVIDIA's license terms."
+    ],
+    "tags": [
+      "Unreal Engine Plugins",
+      "Rendering & Optimization",
+      "GPU & Performance",
+      "Graphics SDKs"
+    ],
+    "featured": [
+      "Unreal Engine",
+      "NVIDIA",
+      "DLSS",
+      "DLSS 4.5",
+      "Ray Reconstruction",
+      "Super Resolution",
+      "Frame Generation"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "Download NVIDIA DLSS for Unreal",
+        "platform": "Official NVIDIA page · select matching UE package",
+        "url": "https://developer.nvidia.com/rtx/dlss"
+      },
+      {
+        "label": "Plugin version archive",
+        "platform": "NVIDIA Developer Forums · previous releases",
+        "url": "https://forums.developer.nvidia.com/t/nvidia-dlss-unreal-engine-plugin-archive/377564"
+      }
+    ]
+  },
+  {
+    "id": "gltfruntime-unreal",
+    "name": "glTFRuntime",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Unreal Engine Plugin · Runtime 3D Asset Import",
+    "price": "Unreal Engine plugin · source/release archive",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EG%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EGLTFRUNTIME%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ERUNTIME%20ASSET%20IMPORT%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EglTFRuntime%20%C2%B7%20Unreal%20Engine%20Plugin%20%C2%B7%20Runtime%203D%20Asset%20Import%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "GitHub release assets vary",
+    "shortDescription": "Load glTF / GLB models at runtime inside Unreal Engine projects.",
+    "description": "Load glTF and GLB assets at runtime in Unreal Engine rather than relying only on editor-time imports. Companion modules support formats and features such as OBJ, STL, Draco compression, KTX2 and other texture or geometry workflows.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "RUNTIME ASSET IMPORT PREVIEW",
+    "previewModeLabel": "GLTF / GLB / SCENE",
+    "appVersion": "20260826",
+    "version": "20260826",
+    "updatedDate": "August 26, 2026 · GitHub release",
+    "format": "Official GitHub release · source/plugin package",
+    "fileSize": "Free",
+    "compatibility": "Unreal Engine 4.25 and newer, including Unreal Engine 5. Verify release and companion-plugin compatibility for your exact engine build.",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/rdeioris/glTFRuntime-docs",
+    "developer": "Roberto De Ioris",
+    "creatorName": "Roberto De Ioris",
+    "creatorUrl": "https://github.com/rdeioris",
+    "documentationUrl": "https://github.com/rdeioris/glTFRuntime-docs",
+    "sourceUrl": "https://github.com/rdeioris/glTFRuntime",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Unreal Engine 4.25 or newer; UE5 is supported.",
+      "Optional formats require companion repositories and separate setup."
+    ],
+    "features": [
+      "Load glTF 2.0 and GLB assets at runtime.",
+      "Load skeletal meshes, animations, materials and scene data supported by the file.",
+      "Add optional modules for OBJ, STL, Draco, WebP and KTX2 workflows.",
+      "Useful for user-generated content and dynamic asset pipelines."
+    ],
+    "installationSteps": [
+      "Download the plugin from the official GitHub release page.",
+      "Place the plugin in your project's Plugins directory and compile if required.",
+      "Enable glTFRuntime and follow the official runtime loading/packaging docs.",
+      "Add companion modules only for formats you need."
+    ],
+    "tags": [
+      "Unreal Engine Plugins",
+      "3D Asset Import & Export",
+      "Runtime & Data",
+      "Asset Pipeline"
+    ],
+    "featured": [
+      "Unreal Engine",
+      "glTF",
+      "GLB",
+      "Runtime Import",
+      "3D Models",
+      "Asset Pipeline",
+      "Draco",
+      "KTX2"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "Download glTFRuntime release",
+        "platform": "Official GitHub release · source/plugin package",
+        "url": "https://github.com/rdeioris/glTFRuntime/releases/tag/20260826"
+      },
+      {
+        "label": "View installation documentation",
+        "platform": "Official documentation repository",
+        "url": "https://github.com/rdeioris/glTFRuntime-docs"
+      }
+    ]
+  },
+  {
+    "id": "steam-audio-unreal",
+    "name": "Steam Audio for Unreal Engine",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Unreal Engine Plugin · Spatial Audio & Acoustics",
+    "price": "Unreal Engine plugin ZIP",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3ESA%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3ESTEAM%20AUDIO%20FOR%20UNREAL%20ENGINE%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ESPATIAL%20AUDIO%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3ESteam%20Audio%20for%20Unreal%20Engine%20%C2%B7%20Unreal%20Engine%20Plugin%20%C2%B7%20Spatial%20Audio%20%26amp%3B%20Acoustics%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Plugin archive · see Valve download page",
+    "shortDescription": "Create spatial audio, occlusion and acoustic reverb for Unreal Engine games.",
+    "description": "Add spatialized audio and acoustic simulation to Unreal Engine projects. Steam Audio supports HRTF-based spatialization, occlusion, reflections and reverb workflows. It is available free to developers subject to Valve's Steam Audio license agreement.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "SPATIAL AUDIO PREVIEW",
+    "previewModeLabel": "SPATIALIZATION / ACOUSTICS",
+    "appVersion": "4.8.1",
+    "version": "4.8.1",
+    "updatedDate": "Latest release shown on Valve's official download page · December 2026",
+    "format": "Official Valve downloads · Unreal Engine plugin ZIP",
+    "fileSize": "Free · license agreement applies",
+    "compatibility": "Unreal Engine 4.27+ and supported Unreal Engine 5 releases. Check package notes for platform and engine-version support.",
+    "license": "Free to developers under the Steam Audio license agreement; source repository is Apache-2.0. Review Valve's terms for the downloaded plugin.",
+    "licenseUrl": "https://valvesoftware.github.io/steam-audio/",
+    "developer": "Valve Software",
+    "creatorName": "Valve Software",
+    "creatorUrl": "https://valvesoftware.github.io/steam-audio/",
+    "documentationUrl": "https://valvesoftware.github.io/steam-audio/",
+    "sourceUrl": "https://github.com/ValveSoftware/steam-audio",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Compatible Unreal Engine version and supported target platform.",
+      "Some features require project-level audio configuration and baking."
+    ],
+    "features": [
+      "HRTF-based spatial audio and binaural rendering.",
+      "Occlusion, reflections and environmental reverb workflows.",
+      "Bake acoustic data for static scenes and runtime audio simulation.",
+      "Integrates with Unreal Engine audio systems."
+    ],
+    "installationSteps": [
+      "Open Valve's official Steam Audio download page.",
+      "Download the Unreal Engine plugin ZIP for your engine version.",
+      "Install the plugin in the engine or project Plugins folder and enable it.",
+      "Follow the official manual and review the Steam Audio license agreement."
+    ],
+    "tags": [
+      "Unreal Engine Plugins",
+      "Audio & Acoustics",
+      "Simulation & Spatial Audio"
+    ],
+    "featured": [
+      "Unreal Engine",
+      "Steam Audio",
+      "Valve",
+      "Spatial Audio",
+      "HRTF",
+      "Acoustics",
+      "Occlusion",
+      "Reverb"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "https://valvesoftware.github.io/steam-audio/downloads.html",
+        "platform": "Official Valve downloads · Unreal Engine plugin ZIP",
+        "url": "https://valvesoftware.github.io/steam-audio/downloads.html"
+      }
+    ]
+  },
+  {
+    "id": "cinemachine-unity",
+    "name": "Cinemachine",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Unity Package · Smart Cameras & Cinematics",
+    "price": "Unity Registry package · com.unity.cinemachine",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EC%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3ECINEMACHINE%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ECAMERA%20RIG%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3ECinemachine%20%C2%B7%20Unity%20Package%20%C2%B7%20Smart%20Cameras%20%26amp%3B%20Cinematics%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Installed through Package Manager",
+    "shortDescription": "Build smart follow cameras, camera rigs and cinematic shots in Unity.",
+    "description": "A camera toolkit for Unity that helps build follow cameras, shot compositions, blends, dolly tracks and cinematic camera rigs. Install it from Unity Package Manager so the version matches the Unity Editor used by your project.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "CAMERA RIG PREVIEW",
+    "previewModeLabel": "FOLLOW / COMPOSITION / BLEND",
+    "appVersion": "3.1.8",
+    "version": "3.1.8",
+    "updatedDate": "December 2026 · Unity package documentation",
+    "format": "Unity Registry · com.unity.cinemachine",
+    "fileSize": "Free package",
+    "compatibility": "Package 3.1.8 is released for Unity Editor 6000.0. Check Package Manager for the recommended version for newer Editor releases; upgrading from Cinemachine 2.x can require changes.",
+    "license": "Unity package license; review the package license shown in Unity Package Manager.",
+    "licenseUrl": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-cinemachine",
+    "developer": "Unity Technologies",
+    "creatorName": "Unity Technologies",
+    "creatorUrl": "https://unity.com/",
+    "documentationUrl": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-cinemachine",
+    "sourceUrl": "https://github.com/Unity-Technologies/com.unity.cinemachine",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Unity Editor; package 3.1.8 is listed for 6000.0.",
+      "Existing Cinemachine 2.x projects may require the official upgrade workflow."
+    ],
+    "features": [
+      "Create follow, aim and composition camera rigs.",
+      "Blend between virtual cameras for cutscenes and gameplay.",
+      "Build dolly, track and procedural camera behaviors.",
+      "Use camera tools inside the Unity Editor and Timeline."
+    ],
+    "installationSteps": [
+      "Open Window → Package Manager in Unity.",
+      "Choose Unity Registry and search for Cinemachine.",
+      "Install the version marked compatible with your Editor.",
+      "Read the official upgrade guide before moving from Cinemachine 2.x."
+    ],
+    "tags": [
+      "Unity Packages",
+      "Camera & Cinematics",
+      "Animation & Timeline"
+    ],
+    "featured": [
+      "Unity",
+      "Cinemachine",
+      "Camera",
+      "Cinematic",
+      "Camera Rig",
+      "Timeline",
+      "Gameplay Camera"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "INSTALL VIA PACKAGE MANAGER",
+    "downloads": [
+      {
+        "label": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-cinemachine",
+        "platform": "Unity Registry · com.unity.cinemachine",
+        "url": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-cinemachine"
+      }
+    ]
+  },
+  {
+    "id": "probuilder-unity",
+    "name": "ProBuilder",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Unity Package · In-Editor Mesh Modeling",
+    "price": "Unity Registry package · com.unity.probuilder",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EP%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EPROBUILDER%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EIN-EDITOR%20MODELING%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EProBuilder%20%C2%B7%20Unity%20Package%20%C2%B7%20In-Editor%20Mesh%20Modeling%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Installed through Package Manager",
+    "shortDescription": "Model and edit level geometry directly inside the Unity Editor.",
+    "description": "Create, edit and texture custom geometry directly in Unity. ProBuilder supports in-scene blockout, level design, collision meshes, UV editing, vertex colors, parametric shapes and mesh export for external modeling tools.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "IN-EDITOR MODELING PREVIEW",
+    "previewModeLabel": "MESH EDIT / LEVEL BLOCKOUT",
+    "appVersion": "6.0.9 / 6.1.x",
+    "version": "6.0.9 / 6.1.x",
+    "updatedDate": "December 2026 · Unity package documentation",
+    "format": "Unity Registry · com.unity.probuilder",
+    "fileSize": "Free package",
+    "compatibility": "Unity 6 (6000.x). Unity lists ProBuilder 6.0.9 for Editor 6000.0 and 6.1.x packages for newer Unity 6 editor versions; select a compatible release in Package Manager.",
+    "license": "Unity package license; review the package license shown in Unity Package Manager.",
+    "licenseUrl": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-probuilder",
+    "developer": "Unity Technologies",
+    "creatorName": "Unity Technologies",
+    "creatorUrl": "https://unity.com/",
+    "documentationUrl": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-probuilder",
+    "sourceUrl": "https://github.com/Unity-Technologies/com.unity.probuilder",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Unity 6 Editor; select the package version compatible with your exact 6000.x release."
+    ],
+    "features": [
+      "Create and edit mesh geometry without leaving Unity.",
+      "Build graybox levels, collision meshes and prototype environments.",
+      "Edit UVs, vertex colors and material assignments.",
+      "Export meshes for use in external 3D applications."
+    ],
+    "installationSteps": [
+      "Open Window → Package Manager.",
+      "Search the Unity Registry for ProBuilder.",
+      "Install the compatible 6.x version and open the ProBuilder tools.",
+      "Use the official package manual for mesh editing, UV and export workflows."
+    ],
+    "tags": [
+      "Unity Packages",
+      "Modeling & Level Design",
+      "Mesh & Geometry"
+    ],
+    "featured": [
+      "Unity",
+      "ProBuilder",
+      "Mesh Modeling",
+      "Level Design",
+      "Blockout",
+      "UV Editing",
+      "Geometry"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "INSTALL VIA PACKAGE MANAGER",
+    "downloads": [
+      {
+        "label": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-probuilder",
+        "platform": "Unity Registry · com.unity.probuilder",
+        "url": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-probuilder"
+      }
+    ]
+  },
+  {
+    "id": "input-system-unity",
+    "name": "Input System",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Unity Package · Input & Device Management",
+    "price": "Unity Registry package · com.unity.inputsystem",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EIS%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EINPUT%20SYSTEM%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EINPUT%20ACTIONS%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EInput%20System%20%C2%B7%20Unity%20Package%20%C2%B7%20Input%20%26amp%3B%20Device%20Management%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Installed through Package Manager",
+    "shortDescription": "Manage keyboard, mouse, controller, touch and XR inputs in Unity.",
+    "description": "Unity's extensible input framework for configuring actions and reading devices in games and interactive applications. Build input actions and bindings for keyboards, mice, gamepads, touchscreens and XR controllers.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "INPUT ACTIONS PREVIEW",
+    "previewModeLabel": "DEVICES / ACTION MAPS",
+    "appVersion": "1.20.2",
+    "version": "1.20.2",
+    "updatedDate": "December 2026 · Unity package documentation",
+    "format": "Unity Registry · com.unity.inputsystem",
+    "fileSize": "Free package",
+    "compatibility": "Package version 1.20.2 is released for Unity Editor 6000.0. Check Package Manager for the compatible version for your Editor release.",
+    "license": "Unity package license; review the package license shown in Unity Package Manager.",
+    "licenseUrl": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-inputsystem",
+    "developer": "Unity Technologies",
+    "creatorName": "Unity Technologies",
+    "creatorUrl": "https://unity.com/",
+    "documentationUrl": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-inputsystem",
+    "sourceUrl": "https://github.com/Unity-Technologies/InputSystem",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Unity Editor with a compatible Input System package release.",
+      "Projects may need to switch Active Input Handling in Player Settings."
+    ],
+    "features": [
+      "Create reusable action maps and device bindings.",
+      "Support keyboard, mouse, gamepad, touchscreen and XR devices.",
+      "Configure input interactions, processors and control schemes.",
+      "Use action callbacks and generated C# wrappers in gameplay code."
+    ],
+    "installationSteps": [
+      "Open Window → Package Manager and select Unity Registry.",
+      "Search for Input System and install a compatible 1.20.x release.",
+      "Set Active Input Handling in Project Settings if prompted, then restart.",
+      "Create an Input Actions asset and configure action maps and bindings."
+    ],
+    "tags": [
+      "Unity Packages",
+      "Input & Controls",
+      "Gameplay Systems"
+    ],
+    "featured": [
+      "Unity",
+      "Input System",
+      "Input Actions",
+      "Gamepad",
+      "Keyboard",
+      "Mouse",
+      "Touch",
+      "XR",
+      "Controls"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "INSTALL VIA PACKAGE MANAGER",
+    "downloads": [
+      {
+        "label": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-inputsystem",
+        "platform": "Unity Registry · com.unity.inputsystem",
+        "url": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-inputsystem"
+      }
+    ]
+  },
+  {
+    "id": "addressables-unity",
+    "name": "Addressables",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Unity Package · Asset Management & Delivery",
+    "price": "Unity Registry package · com.unity.addressables",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EADDRESSABLES%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EASSET%20DELIVERY%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EAddressables%20%C2%B7%20Unity%20Package%20%C2%B7%20Asset%20Management%20%26amp%3B%20Delivery%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Installed through Package Manager",
+    "shortDescription": "Organize, build and load game assets locally or from a CDN in Unity.",
+    "description": "Organize project assets into addressable groups, build content catalogs and load assets asynchronously at runtime. Addressables manages dependencies and lets projects load content locally or from a content delivery network.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "ASSET DELIVERY PREVIEW",
+    "previewModeLabel": "GROUPS / CATALOGS / CDN",
+    "appVersion": "2.11.2",
+    "version": "2.11.2",
+    "updatedDate": "December 2026 · Unity 6000.6 package documentation",
+    "format": "Unity Registry · com.unity.addressables",
+    "fileSize": "Free package",
+    "compatibility": "Package 2.11.2 is listed for Unity Editor 6000.6. Choose the released package version matching your Unity Editor in Package Manager.",
+    "license": "Unity package license; review the package license shown in Unity Package Manager.",
+    "licenseUrl": "https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/packages-all/pack-safe/com-unity-addressables",
+    "developer": "Unity Technologies",
+    "creatorName": "Unity Technologies",
+    "creatorUrl": "https://unity.com/",
+    "documentationUrl": "https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/packages-all/pack-safe/com-unity-addressables",
+    "sourceUrl": "https://github.com/Unity-Technologies/Addressables",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Unity Editor 6000.6 for the listed Addressables 2.11.2 release.",
+      "A configured content build and hosting location for remote delivery."
+    ],
+    "features": [
+      "Organize content into addressable groups and catalogs.",
+      "Load and release assets asynchronously at runtime.",
+      "Manage asset dependencies and location changes.",
+      "Deliver content from local storage or a configured CDN."
+    ],
+    "installationSteps": [
+      "Open Window → Package Manager and choose Unity Registry.",
+      "Search for Addressables and install version 2.11.2 when using Editor 6000.6.",
+      "Open Window → Asset Management → Addressables and run the setup workflow.",
+      "Configure groups, build paths and remote hosting for your project."
+    ],
+    "tags": [
+      "Unity Packages",
+      "Asset Management & Delivery",
+      "Build & Deployment"
+    ],
+    "featured": [
+      "Unity",
+      "Addressables",
+      "Asset Bundles",
+      "Asset Management",
+      "Content Delivery",
+      "CDN",
+      "Runtime Loading"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "INSTALL VIA PACKAGE MANAGER",
+    "downloads": [
+      {
+        "label": "https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/packages-all/pack-safe/com-unity-addressables",
+        "platform": "Unity Registry · com.unity.addressables",
+        "url": "https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/packages-all/pack-safe/com-unity-addressables"
+      }
+    ]
+  },
+  {
+    "id": "terrain3d-godot",
+    "name": "Terrain3D",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Godot Add-on · High-Performance Terrain",
+    "price": "Godot GDExtension package",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3ET%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3ETERRAIN3D%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ETERRAIN%20AUTHORING%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3ETerrain3D%20%C2%B7%20Godot%20Add-on%20%C2%B7%20High-Performance%20Terrain%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Separate build archives by platform",
+    "shortDescription": "Sculpt and texture large editable 3D terrains in Godot 4.8.",
+    "description": "A high-performance editable terrain system for Godot built as a native GDExtension. Sculpt terrain, paint textures, import heightmaps, add foliage and build large landscapes using a GPU-driven clipmap mesh.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "TERRAIN AUTHORING PREVIEW",
+    "previewModeLabel": "SCULPT / PAINT / FOLIAGE",
+    "appVersion": "1.1.0-stable",
+    "version": "1.1.0-stable",
+    "updatedDate": "October 30, 2026 · official release",
+    "format": "Official GitHub release · Godot 4.5–4.8 builds",
+    "fileSize": "Free",
+    "compatibility": "Godot 4.5–4.8+. Windows, Linux and macOS builds are listed; mobile and web support is experimental and renderer/platform notes apply.",
+    "license": "MIT",
+    "licenseUrl": "https://terrain3d.readthedocs.io/en/stable/",
+    "developer": "TokisanGames and contributors",
+    "creatorName": "TokisanGames and contributors",
+    "creatorUrl": "https://github.com/TokisanGames/Terrain3D",
+    "documentationUrl": "https://terrain3d.readthedocs.io/en/stable/",
+    "sourceUrl": "https://github.com/TokisanGames/Terrain3D",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Godot 4.5–4.8+ and the matching native plugin build.",
+      "Mobile, web, macOS and renderer support have additional platform notes."
+    ],
+    "features": [
+      "GPU-driven clipmap terrain mesh for large environments.",
+      "Sculpt, paint textures, create holes and import heightmaps.",
+      "Foliage instancing and multiple terrain texture layers.",
+      "C# bindings, ocean mesh and texture displacement in v1.1.0."
+    ],
+    "installationSteps": [
+      "Download the v1.1.0-stable package matching your Godot version and operating system.",
+      "Install the add-on or copy the plugin into your project as described in the guide.",
+      "Restart Godot and enable Terrain3D under Project Settings → Plugins.",
+      "Read platform/renderer notes before using mobile or web targets."
+    ],
+    "tags": [
+      "Godot Add-ons",
+      "Terrain & Environment",
+      "World Building"
+    ],
+    "featured": [
+      "Godot",
+      "Terrain3D",
+      "Terrain",
+      "GDExtension",
+      "Landscape",
+      "Heightmap",
+      "Foliage",
+      "3D Environment"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "Download Terrain3D v1.1.0",
+        "platform": "Official GitHub release · Godot 4.5–4.8 builds",
+        "url": "https://github.com/TokisanGames/Terrain3D/releases/tag/v1.1.0-stable"
+      },
+      {
+        "label": "Open installation guide",
+        "platform": "Official Terrain3D documentation",
+        "url": "https://terrain3d.readthedocs.io/en/stable/docs/installation.html"
+      }
+    ]
+  },
+  {
+    "id": "phantom-camera-godot",
+    "name": "Phantom Camera",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Godot Add-on · 2D / 3D Camera Rig",
+    "price": "Godot add-on ZIP",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EPC%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EPHANTOM%20CAMERA%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ECAMERA%20BEHAVIOR%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EPhantom%20Camera%20%C2%B7%20Godot%20Add-on%20%C2%B7%202D%20%2F%203D%20Camera%20Rig%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "871 KB on Godot Asset Store listing",
+    "shortDescription": "Add cinematic follow cameras, target framing and smooth camera transitions to Godot.",
+    "description": "A camera behavior add-on for Godot 4, inspired by Cinemachine. Create follow cameras, smooth damping, framing for groups of targets and transitions between camera positions in 2D and 3D projects.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "CAMERA BEHAVIOR PREVIEW",
+    "previewModeLabel": "FOLLOW / FRAME / TRANSITION",
+    "appVersion": "0.12.1.1",
+    "version": "0.12.1.1",
+    "updatedDate": "December 2, 2026 · official GitHub release",
+    "format": "Official GitHub release · Godot add-on ZIP",
+    "fileSize": "Free",
+    "compatibility": "Minimum Godot version 4.4.1. Godot Asset Store currently marks v0.12.1.1 as unstable; test it in a backup project before production use.",
+    "license": "MIT",
+    "licenseUrl": "https://phantom-camera.dev/overview/installation",
+    "developer": "Ramokz",
+    "creatorName": "Ramokz",
+    "creatorUrl": "https://phantom-camera.dev/",
+    "documentationUrl": "https://phantom-camera.dev/overview/installation",
+    "sourceUrl": "https://github.com/ramokz/phantom-camera",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Godot 4.4.1 or newer.",
+      "Current v0.12.1.1 is flagged as unstable by the publisher in the Godot Asset Store."
+    ],
+    "features": [
+      "Camera2D and Camera3D follow and look-at behaviors.",
+      "Smooth movement and damping controls.",
+      "Reframe multiple target nodes and adjust group composition.",
+      "Transition between Phantom Camera nodes on demand."
+    ],
+    "installationSteps": [
+      "Download the v0.12.1.1 release ZIP or install through Godot Asset Store / AssetLib.",
+      "Move addons/phantom_camera into your project if installing from ZIP.",
+      "Enable Phantom Camera in Project → Project Settings → Plugins.",
+      "Use example scenes to test behavior before production integration."
+    ],
+    "tags": [
+      "Godot Add-ons",
+      "Camera & Cinematics",
+      "Gameplay Systems"
+    ],
+    "featured": [
+      "Godot",
+      "Phantom Camera",
+      "Camera2D",
+      "Camera3D",
+      "Cinemachine",
+      "Camera Rig",
+      "Game Development"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "Download Phantom Camera v0.12.1.1",
+        "platform": "Official GitHub release · Godot add-on ZIP",
+        "url": "https://github.com/ramokz/phantom-camera/releases/tag/v0.12.1.1"
+      },
+      {
+        "label": "View installation guide",
+        "platform": "Official Phantom Camera documentation",
+        "url": "https://phantom-camera.dev/overview/installation"
+      }
+    ]
+  },
+  {
+    "id": "dialogic-godot",
+    "name": "Dialogic 2",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Godot Add-on · Dialogue & Narrative Systems",
+    "price": "Godot add-on · Alpha release ZIP",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3ED2%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EDIALOGIC%202%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ENARRATIVE%20TOOLKIT%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EDialogic%202%20%C2%B7%20Godot%20Add-on%20%C2%B7%20Dialogue%20%26amp%3B%20Narrative%20Systems%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Release archive",
+    "shortDescription": "Author dialogue, character conversations and visual-novel-style story flows in Godot.",
+    "description": "A dialogue and narrative authoring add-on for Godot, designed for conversations, visual novels and RPG character interactions. Dialogic 2.0 Alpha 20 includes breaking changes to subsystems and save-state behavior, so back up or commit projects before upgrading.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "NARRATIVE TOOLKIT PREVIEW",
+    "previewModeLabel": "TIMELINE / CHARACTERS / DIALOGUE",
+    "appVersion": "2.0 Alpha 20",
+    "version": "2.0 Alpha 20",
+    "updatedDate": "July 21, 2026 · official GitHub release",
+    "format": "Official GitHub release · Godot add-on ZIP",
+    "fileSize": "Free",
+    "compatibility": "Release notes explicitly fix issues with Godot 4.7. Compatibility with Godot 4.8 is not confirmed in that release note; test before upgrading.",
+    "license": "MIT",
+    "licenseUrl": "https://docs.dialogic.pro/",
+    "developer": "Jowan Spooner and Dialogic contributors",
+    "creatorName": "Jowan Spooner and Dialogic contributors",
+    "creatorUrl": "https://github.com/dialogic-godot/dialogic",
+    "documentationUrl": "https://docs.dialogic.pro/",
+    "sourceUrl": "https://github.com/dialogic-godot/dialogic",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Godot 4.7 is the engine version explicitly addressed by Alpha 20 release notes.",
+      "Godot 4.8 compatibility is not confirmed in those notes.",
+      "Back up before migrating; the release introduces breaking changes."
+    ],
+    "features": [
+      "Create dialogue events and character conversations.",
+      "Build visual novel, RPG and narrative-driven game interactions.",
+      "Organize character resources and dialogue timelines.",
+      "Extend behavior with project-specific scripts and subsystems."
+    ],
+    "installationSteps": [
+      "Back up or commit the project before installing the alpha.",
+      "Download the 2.0-alpha-20 release ZIP.",
+      "Install addons/dialogic into the Godot project and enable the plugin.",
+      "Follow migration notes and test before upgrading a production game."
+    ],
+    "tags": [
+      "Godot Add-ons",
+      "Dialogue & Narrative",
+      "Game Systems"
+    ],
+    "featured": [
+      "Godot",
+      "Dialogic",
+      "Dialogue",
+      "Visual Novel",
+      "Narrative",
+      "RPG",
+      "Character System",
+      "Storytelling"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "Download Dialogic 2 Alpha 20",
+        "platform": "Official GitHub release · Godot add-on ZIP",
+        "url": "https://github.com/dialogic-godot/dialogic/releases/tag/2.0-alpha-20"
+      },
+      {
+        "label": "Open Dialogic documentation",
+        "platform": "Official documentation and guides",
+        "url": "https://docs.dialogic.pro/"
+      }
+    ]
+  },
+  {
+    "id": "gitlens-vscode",
+    "name": "GitLens for VS Code",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "VS Code Extension · Git History & Code Review",
+    "price": "VS Code extension",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EGF%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EGITLENS%20FOR%20VS%20CODE%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ESOURCE%20CONTROL%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EGitLens%20for%20VS%20Code%20%C2%B7%20VS%20Code%20Extension%20%C2%B7%20Git%20History%20%26amp%3B%20Code%20Review%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Installed from Marketplace",
+    "shortDescription": "See Git blame, file history, branches and worktrees without leaving VS Code.",
+    "description": "Git history, inline blame, file and line history, branch and worktree views and code-review workflows inside Visual Studio Code. GitLens Community is free and open source; some additional features are part of GitLens Pro.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "SOURCE CONTROL PREVIEW",
+    "previewModeLabel": "BLAME / HISTORY / WORKTREES",
+    "appVersion": "Current Marketplace release",
+    "version": "Current Marketplace release",
+    "updatedDate": "Continuously maintained · check Marketplace for current version",
+    "format": "Official Visual Studio Marketplace extension · eamodio.gitlens",
+    "fileSize": "Free Community · optional Pro plan",
+    "compatibility": "Visual Studio Code and compatible VS Code-based editors. Feature availability depends on the editor and Git repository.",
+    "license": "MIT for core files; directories named plus use LICENSE.plus. GitLens Pro has paid features.",
+    "licenseUrl": "https://help.gitkraken.com/gitlens/",
+    "developer": "GitKraken",
+    "creatorName": "GitKraken",
+    "creatorUrl": "https://www.gitkraken.com/gitlens",
+    "documentationUrl": "https://help.gitkraken.com/gitlens/",
+    "sourceUrl": "https://github.com/gitkraken/vscode-gitlens",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Visual Studio Code or compatible VS Code-based editor.",
+      "Git installed and available in the system PATH."
+    ],
+    "features": [
+      "Show inline Git blame and code authorship context.",
+      "Explore line, file and repository history.",
+      "View branches, worktrees and working changes inside VS Code.",
+      "Review diffs and manage common Git operations."
+    ],
+    "installationSteps": [
+      "Open the Visual Studio Marketplace listing.",
+      "Select Install to add GitLens to VS Code.",
+      "Open a folder containing a Git repository and explore GitLens views.",
+      "Check the feature comparison before enabling optional Pro functionality."
+    ],
+    "tags": [
+      "Developer Utilities",
+      "VS Code Extensions",
+      "Git & Version Control"
+    ],
+    "featured": [
+      "VS Code",
+      "Git",
+      "GitLens",
+      "Version Control",
+      "Git Blame",
+      "Code Review",
+      "Worktrees",
+      "Developer Tools"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens",
+        "platform": "Official Visual Studio Marketplace extension · eamodio.gitlens",
+        "url": "https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens"
+      }
+    ]
+  },
+  {
+    "id": "prettier-vscode",
+    "name": "Prettier — Code Formatter",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "VS Code Extension · Code Formatting",
+    "price": "VS Code extension",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3EP%E2%80%94%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3EPRETTIER%20%E2%80%94%20CODE%20FORMATTER%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ECODE%20FORMATTING%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3EPrettier%20%E2%80%94%20Code%20Formatter%20%C2%B7%20VS%20Code%20Extension%20%C2%B7%20Code%20Formatting%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Installed from Marketplace",
+    "shortDescription": "Automatically format JavaScript, TypeScript, JSON, CSS, HTML, Markdown and more.",
+    "description": "Format supported source and configuration files consistently from Visual Studio Code. Prettier helps teams reduce style-only diffs by applying a shared formatting rule set to supported file types.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "CODE FORMATTING PREVIEW",
+    "previewModeLabel": "CONSISTENT CODE STYLE",
+    "appVersion": "Current Marketplace release",
+    "version": "Current Marketplace release",
+    "updatedDate": "Continuously maintained · check Marketplace for current version",
+    "format": "Official Visual Studio Marketplace extension · esbenp.prettier-vscode",
+    "fileSize": "Free",
+    "compatibility": "Visual Studio Code and compatible editors. For consistent results, use a project-local Prettier dependency and configuration.",
+    "license": "MIT",
+    "licenseUrl": "https://prettier.io/docs/",
+    "developer": "Prettier",
+    "creatorName": "Prettier",
+    "creatorUrl": "https://prettier.io/",
+    "documentationUrl": "https://prettier.io/docs/",
+    "sourceUrl": "https://github.com/prettier/prettier-vscode",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Visual Studio Code or compatible VS Code-based editor.",
+      "Install Prettier locally for consistent shared formatting when appropriate."
+    ],
+    "features": [
+      "Format supported code and configuration files from VS Code.",
+      "Use project-local Prettier versions and configuration when available.",
+      "Format on save or run formatting commands manually.",
+      "Support JavaScript, TypeScript, JSON, CSS, HTML, Markdown and YAML workflows."
+    ],
+    "installationSteps": [
+      "Open the official Marketplace listing and install the extension.",
+      "Open a project with a Prettier configuration or install Prettier as a development dependency.",
+      "Choose Prettier as the default formatter in VS Code.",
+      "Enable Format on Save after checking the project's formatting rules."
+    ],
+    "tags": [
+      "Developer Utilities",
+      "VS Code Extensions",
+      "Code Quality & Formatting"
+    ],
+    "featured": [
+      "VS Code",
+      "Prettier",
+      "Code Formatter",
+      "JavaScript",
+      "TypeScript",
+      "JSON",
+      "CSS",
+      "HTML",
+      "Markdown"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode",
+        "platform": "Official Visual Studio Marketplace extension · esbenp.prettier-vscode",
+        "url": "https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode"
+      }
+    ]
+  },
+  {
+    "id": "renderdoc",
+    "name": "RenderDoc",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Developer Application · Graphics Debugging & Frame Capture",
+    "price": "Windows MSI · Linux archive · portable builds",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3ER%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3ERENDERDOC%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EGRAPHICS%20DEBUGGING%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3ERenderDoc%20%C2%B7%20Developer%20Application%20%C2%B7%20Graphics%20Debugging%20%26amp%3B%20Frame%20Capture%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Installer size varies by platform",
+    "shortDescription": "Capture and inspect graphics frames to debug your own Vulkan, Direct3D and OpenGL applications.",
+    "description": "A standalone graphics debugger for capturing and inspecting frames from your own graphics applications. RenderDoc supports Vulkan, Direct3D 11/12, OpenGL and OpenGL ES, with tools to inspect draw calls, resources, shaders and pipeline state.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "GRAPHICS DEBUGGING PREVIEW",
+    "previewModeLabel": "FRAME CAPTURE / PIPELINE INSPECTION",
+    "appVersion": "1.47",
+    "version": "1.47",
+    "updatedDate": "October 31, 2026 · official GitHub release",
+    "format": "Official stable installer · Windows 64-bit MSI",
+    "fileSize": "Free",
+    "compatibility": "Windows, Linux and Android graphics development; supported APIs include Vulkan, Direct3D 11/12, OpenGL and OpenGL ES. Platform support varies by build.",
+    "license": "MIT",
+    "licenseUrl": "https://renderdoc.org/docs/",
+    "developer": "Baldur Karlsson and contributors",
+    "creatorName": "Baldur Karlsson and contributors",
+    "creatorUrl": "https://renderdoc.org/",
+    "documentationUrl": "https://renderdoc.org/docs/",
+    "sourceUrl": "https://github.com/baldurk/renderdoc",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Supported graphics API, GPU driver and operating system.",
+      "Only capture/debug applications you own or are authorized to test."
+    ],
+    "features": [
+      "Capture frames from supported graphics applications.",
+      "Inspect draw calls, resources, shaders and pipeline state.",
+      "Debug Vulkan, Direct3D 11/12, OpenGL and OpenGL ES rendering.",
+      "Use Python scripting and resource inspection to diagnose graphics issues."
+    ],
+    "installationSteps": [
+      "Download the installer or portable package from RenderDoc's official build page.",
+      "Install the build for your operating system.",
+      "Configure RenderDoc to launch your own graphics application.",
+      "Capture a frame and inspect draw calls, resources and pipeline state."
+    ],
+    "tags": [
+      "Developer Utilities",
+      "Graphics Debugging",
+      "Profiling & Performance"
+    ],
+    "featured": [
+      "RenderDoc",
+      "Graphics Debugging",
+      "Vulkan",
+      "Direct3D",
+      "OpenGL",
+      "GPU",
+      "Frame Capture",
+      "Rendering"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "Download RenderDoc for Windows 64-bit",
+        "platform": "Official stable installer · MSI",
+        "url": "https://renderdoc.org/stable/latest/RenderDoc_latest_64.msi"
+      },
+      {
+        "label": "View stable builds",
+        "platform": "Official RenderDoc download portal",
+        "url": "https://renderdoc.org/builds"
+      }
+    ]
+  },
+  {
+    "id": "tracy-profiler",
+    "name": "Tracy Profiler",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Developer Tool · CPU / GPU Profiling",
+    "price": "Profiler viewer + instrumented client library",
+    "image": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22675%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23101824%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2638%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22accent%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d48a5d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6a1ff%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22grid%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M28%200H0V28%22%20fill%3D%22none%22%20stroke%3D%22%239fb1c9%22%20stroke-opacity%3D%22.075%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22675%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22155%22%20r%3D%22240%22%20fill%3D%22%23d48a5d%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2234%22%20width%3D%221130%22%20height%3D%22607%22%20rx%3D%2222%22%20fill%3D%22%230d131d%22%20stroke%3D%22%238799b3%22%20stroke-opacity%3D%22.32%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2235%22%20width%3D%221128%22%20height%3D%2246%22%20rx%3D%2222%22%20fill%3D%22%23222e40%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2258%22%20r%3D%226%22%20fill%3D%22%2374849d%22%2F%3E%3Crect%20x%3D%22133%22%20y%3D%2247%22%20width%3D%2227%22%20height%3D%2227%22%20rx%3D%228%22%20fill%3D%22url(%23accent)%22%2F%3E%3Ctext%20x%3D%22146.5%22%20y%3D%2266%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23111824%22%3ETP%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2265%22%20fill%3D%22%23f1f5fb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.3%22%3ETRACY%20PROFILER%3C%2Ftext%3E%3Ctext%20x%3D%221129%22%20y%3D%2264%22%20text-anchor%3D%22end%22%20fill%3D%22%239aaac0%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20letter-spacing%3D%221.7%22%3EGENEART%20%2F%20DEVELOPER%20TOOLS%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%2297%22%20width%3D%22220%22%20height%3D%22526%22%20rx%3D%229%22%20fill%3D%22%23151f2d%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22130%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORKSPACE%3C%2Ftext%3E%3Cg%20fill%3D%22%238192aa%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2276%22%20y%3D%22174%22%3E%E2%96%B8%20Overview%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22211%22%3E%E2%96%B8%20Settings%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22248%22%3E%E2%96%B8%20Components%3C%2Ftext%3E%3Ctext%20x%3D%2276%22%20y%3D%22285%22%3E%E2%96%B8%20Tools%20%26amp%3B%20actions%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M74%20318h176%22%20stroke%3D%22%2356677e%22%20stroke-opacity%3D%22.5%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%22352%22%20fill%3D%22%239fb0c6%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPROJECT%20DATA%3C%2Ftext%3E%3Crect%20x%3D%2276%22%20y%3D%22374%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22378%22%20width%3D%22105%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22418%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22422%22%20width%3D%2293%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22462%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22466%22%20width%3D%2281%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%22506%22%20width%3D%2215%22%20height%3D%2215%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.55%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22510%22%20width%3D%2269%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23c4d0df%22%20fill-opacity%3D%22.38%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22%23131d2b%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2297%22%20width%3D%22837%22%20height%3D%22526%22%20rx%3D%2210%22%20fill%3D%22url(%23grid)%22%2F%3E%3Ctext%20x%3D%22322%22%20y%3D%22137%22%20fill%3D%22%23b8c6d8%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EPERFORMANCE%20PROFILING%20PREVIEW%3C%2Ftext%3E%3Crect%20x%3D%22355%22%20y%3D%22250%22%20width%3D%22560%22%20height%3D%22270%22%20rx%3D%229%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.17%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M375%20292h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%22279%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20335h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22440%22%20y%3D%22322%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20378h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%22365%22%20width%3D%22125%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20421h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22408%22%20width%3D%2285%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M375%20464h515%22%20stroke%3D%22%23dce7f5%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22575%22%20y%3D%22451%22%20width%3D%22105%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23b6a1ff%22%20fill-opacity%3D%22.68%22%2F%3E%3Crect%20x%3D%22323%22%20y%3D%22552%22%20width%3D%22775%22%20height%3D%2243%22%20rx%3D%2210%22%20fill%3D%22%23202d40%22%20stroke%3D%22%238196b2%22%20stroke-opacity%3D%22.3%22%2F%3E%3Ctext%20x%3D%22345%22%20y%3D%22578%22%20fill%3D%22%23e0e9f5%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%3ETracy%20Profiler%20%C2%B7%20Developer%20Tool%20%C2%B7%20CPU%20%2F%20GPU%20Profiling%3C%2Ftext%3E%3Crect%20x%3D%2253%22%20y%3D%22579%22%20width%3D%22220%22%20height%3D%2227%22%20rx%3D%2213%22%20fill%3D%22%23d48a5d%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%23d48a5d%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ctext%20x%3D%22163%22%20y%3D%22597%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9e5f3%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.4%22%3EFEATURE%20COVER%20%C2%B7%20GENEART%3C%2Ftext%3E%3Ctext%20x%3D%221101%22%20y%3D%22611%22%20text-anchor%3D%22end%22%20fill%3D%22%238fa2bb%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20letter-spacing%3D%221.7%22%3EILLUSTRATIVE%20COVER%20%C2%B7%20NOT%20AN%20OFFICIAL%20SCREENSHOT%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "subcategories": "Release package varies by platform",
+    "shortDescription": "Profile CPU/GPU timings, frame events, locks and memory in real time.",
+    "description": "A real-time profiling system for analyzing application performance. Tracy can collect instrumented zone timings, frame timelines, plots, locks, memory usage and other runtime events to help locate bottlenecks in native applications and game engines.",
+    "previewNote": "GeneArt-designed illustrative cover artwork, not an official product screenshot. Use the linked publisher page for release details and installation.",
+    "previewHeading": "PERFORMANCE PROFILING PREVIEW",
+    "previewModeLabel": "TIMELINE / ZONES / MEMORY",
+    "appVersion": "0.15.0",
+    "version": "0.15.0",
+    "updatedDate": "November 5, 2026 · official GitHub release",
+    "format": "Official GitHub release · source and binaries where provided",
+    "fileSize": "Free",
+    "compatibility": "Cross-platform native profiling client and viewer; integration requires compiling or linking the client library into your application. Check release notes for supported compilers and platforms.",
+    "license": "BSD 3-Clause",
+    "licenseUrl": "https://github.com/wolfpld/tracy",
+    "developer": "Bartosz Taudul and contributors",
+    "creatorName": "Bartosz Taudul and contributors",
+    "creatorUrl": "https://tracy.nereid.pl/",
+    "documentationUrl": "https://github.com/wolfpld/tracy",
+    "sourceUrl": "https://github.com/wolfpld/tracy",
+    "toolPreviewImages": [],
+    "systemRequirements": [
+      "Add Tracy client instrumentation to the application being profiled.",
+      "Build the viewer and client for the target platform, or use a release binary if provided."
+    ],
+    "features": [
+      "Inspect real-time CPU zone and frame timelines.",
+      "Track plots, locks and synchronization behavior.",
+      "Analyze memory usage and allocation events when instrumented.",
+      "Pin timeline lanes and plot tracks for focused performance reviews."
+    ],
+    "installationSteps": [
+      "Open the official v0.15.0 GitHub release page.",
+      "Download the available viewer/source package for your platform.",
+      "Integrate the Tracy client library and macros into your application build.",
+      "Run your instrumented application and connect the profiler viewer."
+    ],
+    "tags": [
+      "Developer Utilities",
+      "Profiling & Performance",
+      "Graphics & Runtime Diagnostics"
+    ],
+    "featured": [
+      "Tracy",
+      "Profiler",
+      "Performance",
+      "CPU",
+      "GPU",
+      "Frame Timing",
+      "Memory Profiling",
+      "Game Development",
+      "C++"
+    ],
+    "date": "2026-12-16",
+    "downloadButtonLabel": "DOWNLOAD / INSTALL",
+    "downloads": [
+      {
+        "label": "Download Tracy Profiler v0.15.0",
+        "platform": "Official GitHub release · source and binaries",
+        "url": "https://github.com/wolfpld/tracy/releases/tag/v0.15.0"
+      },
+      {
+        "label": "Open Tracy project website",
+        "platform": "Official project and documentation",
+        "url": "https://tracy.nereid.pl/"
+      }
+    ]
   }
 ,
   /* GENEART_UPLOADED_PAINTINGS_BEGIN */
@@ -22248,6 +23659,7 @@ function geneArtToolCardImageFallback(image) {
   const assetId = image.dataset.toolId || '';
   const asset = ASSETS.find(item => item && item.id === assetId);
   const title = String(asset && asset.name || image.alt || 'Creative Tool');
+  if (asset && typeof asset.image === 'string' && asset.image.startsWith('data:image/svg+xml')) { image.onerror = null; image.src = asset.image; image.alt = title + ' GeneArt cover'; return; }
   const localCovers = {
     'looptools-blender': 'assets/tools/looptools/cover.svg',
     'texel-density-checker-blender': 'assets/tools/texel-density-checker/cover.svg',
