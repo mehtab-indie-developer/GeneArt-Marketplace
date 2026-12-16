@@ -56,8 +56,9 @@ function readEntry(id) {
   return JSON.parse(source.slice(start, end));
 }
 
-const toolMarker = '"category": "Tools",' + String.fromCharCode(10) + '    "type": "tool"';
-const totalTools = source.split(toolMarker).length - 1;
+// Count tool objects independent of JSON indentation (some existing entries
+// intentionally use two spaces while others use four).
+const totalTools = (source.match(/"category":\s*"Tools",\s*"type":\s*"tool"/g) || []).length;
 assert.equal(totalTools, 44, 'Expected 44 total Tools listings');
 
 for (const id of ids) {
