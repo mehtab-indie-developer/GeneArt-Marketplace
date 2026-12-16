@@ -4483,9 +4483,9 @@ const ASSETS = [
     ],
     "shortDescription": "Free open-source Boolean and cutter-management toolkit for Blender hard-surface modeling.",
     "description": "Bool Tool adds a practical set of Boolean workflows to Blender. It includes quick Boolean operators, utilities for managing cutters and canvases, and Carver tools for drawing cutters interactively. The current 2.1.0 release includes updated workflows for Blender 5.2, including improved cutter management and safeguards for objects with shape keys. The Blender Extensions listing marks it free, GPL-3.0-or-later, and requiring no special permissions. GeneArt links to the official Blender Extensions listing; the package is downloaded from the original platform, not re-hosted by GeneArt.",
-    "previewNote": "GeneArt-created cover artwork for identification only; this is not an official screenshot or a modified copy of Bool Tool. Open the official Blender Extensions page for project information and the current package.",
-    "previewHeading": "GENEART COVER ART",
-    "previewModeLabel": "PRODUCT IDENTIFIER · NOT A UI SCREENSHOT",
+    "previewNote": "Official Blender logo from Simple Icons, used to identify the host application because this add-on does not have a separately verified product logo.",
+    "previewHeading": "OFFICIAL BLENDER HOST LOGO",
+    "previewModeLabel": "BLENDER · ADD-ON IDENTITY",
     "previewVideoUrl": "",
     "appVersion": "2.1.0",
     "version": "2.1.0",
@@ -4543,91 +4543,88 @@ const ASSETS = [
         "url": "https://extensions.blender.org/add-ons/bool-tool/"
       }
     ],
-    "previewNote": "Official Blender mark from Simple Icons. Bool Tool is a Blender extension; the card identifies its host application rather than displaying an invented add-on logo.",
     "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
-},
+  },
   {
-  "id": "looptools-blender",
-  "name": "LoopTools",
-  "category": "Tools",
-  "type": "tool",
-  "toolType": "Blender Extension · Mesh Modeling",
-  "price": "Free",
-  "image": "assets/apps/logos/blender.svg",
+    "id": "looptools-blender",
+    "name": "LoopTools",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · Mesh Modeling",
+    "price": "Free",
+    "image": "assets/apps/logos/blender.svg",
     "toolImageMode": "logo",
-  "subcategories": [
+    "subcategories": [
       "Plugins & Add-ons",
       "Blender Add-ons",
       "Mesh Modeling",
       "Edit Mode"
     ],
-  "shortDescription": "A free mesh-modeling toolkit for bridging, relaxing, flattening and spacing selected loops.",
-  "description": "LoopTools adds a collection of mesh-editing utilities to Blender's Edit Mode. Its familiar tools include Bridge, Circle, Curve, Flatten, Loft, Relax and Space, helping artists refine edge loops and selected mesh regions. The official listing states Blender 4.2 LTS and newer, a GPL-2.0-or-later license, and no special permissions. The Blender Extensions page notes that this was previously bundled with Blender 4.1 and is now provided as-is with limited support. GeneArt links to the official package listing rather than repackaging the extension.",
-  "previewNote": "Authentic Blender Edit Mode screenshot showing the LoopTools context menu and Circle, Curve, Loft, Relax and Space operators. Screenshot source: Blender Artists community discussion.",
-  "previewHeading": "REAL BLENDER WORKFLOW SCREENSHOT",
-  "previewModeLabel": "LOOPTOOLS · EDIT MODE",
-  "previewVideoUrl": "",
-  "appVersion": "4.7.7",
-  "version": "4.7.7",
-  "updatedDate": "May 14, 2024 · Official 4.7.7 release",
-  "format": "Official Blender Extension ZIP",
-  "fileSize": "29.8 KB",
-  "compatibility": "Blender 4.2 LTS and newer",
-  "platforms": [
-    {
-      "name": "Blender 4.2 LTS+",
-      "icon": "B"
-    }
-  ],
-  "license": "GNU General Public License v2.0 or later (GPL-2.0-or-later)",
-  "licenseUrl": "https://extensions.blender.org/add-ons/looptools/",
-  "creatorName": "Blender Extensions Community",
-  "developer": "Blender Extensions Community · original authors Bart Crouch and Vladimir Spivak",
-  "creatorUrl": "https://extensions.blender.org/team/community/",
-  "sourceUrl": "https://projects.blender.org/extensions/mesh_looptools",
-  "documentationUrl": "https://docs.blender.org/manual/en/4.1/addons/mesh/looptools.html",
-  "officialExtensionUrl": "https://extensions.blender.org/add-ons/looptools/",
-  "systemRequirements": [
-    "Blender 4.2 LTS or newer.",
-    "A mesh object selected in the 3D Viewport; tools are used in Edit Mode.",
-    "The official listing declares no special permissions.",
-    "Support note: the official listing describes the extension as provided as-is with limited support."
-  ],
-  "features": [
-    "Bridge selected edge loops or face regions.",
-    "Create circular and curved loop arrangements.",
-    "Flatten selected vertices or edge loops.",
-    "Loft between multiple selected loops.",
-    "Relax and space vertices along selected loops."
-  ],
-  "installationSteps": [
-    "Open Blender 4.2 LTS or newer.",
-    "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
-    "Search for LoopTools and choose Install; or open the official listing and select Get Add-on.",
-    "Select a mesh, enter Edit Mode, then find LoopTools in the 3D Viewport Sidebar Edit tab or the Edit Mode context menu."
-  ],
-  "tags": [
-    "Blender",
-    "Mesh Modeling",
-    "Edit Mode",
-    "Loops",
-    "Open Source",
-    "GPL-2.0-or-later"
-  ],
-  "featured": true,
-  "date": "2026-12-14",
-  "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
-  "downloads": [
-    {
-      "label": "Official Blender Extensions page · Get Add-on",
-      "platform": "Blender 4.2+ · 29.8 KB · click Get Add-on to download",
-      "url": "https://extensions.blender.org/add-ons/looptools/"
-    }
-  ],
-  "previewSourceUrl": "https://blenderartists.org/t/how-do-i-improve-my-topology-and-techniques/1476535",
-    "previewNote": "Official Blender mark from Simple Icons. LoopTools is a Blender extension; the card identifies its host application rather than a separate extension mark.",
+    "shortDescription": "A free mesh-modeling toolkit for bridging, relaxing, flattening and spacing selected loops.",
+    "description": "LoopTools adds a collection of mesh-editing utilities to Blender's Edit Mode. Its familiar tools include Bridge, Circle, Curve, Flatten, Loft, Relax and Space, helping artists refine edge loops and selected mesh regions. The official listing states Blender 4.2 LTS and newer, a GPL-2.0-or-later license, and no special permissions. The Blender Extensions page notes that this was previously bundled with Blender 4.1 and is now provided as-is with limited support. GeneArt links to the official package listing rather than repackaging the extension.",
+    "previewNote": "Official Blender logo from Simple Icons, used to identify the host application because this add-on does not have a separately verified product logo.",
+    "previewHeading": "OFFICIAL BLENDER HOST LOGO",
+    "previewModeLabel": "BLENDER · ADD-ON IDENTITY",
+    "previewVideoUrl": "",
+    "appVersion": "4.7.7",
+    "version": "4.7.7",
+    "updatedDate": "May 14, 2024 · Official 4.7.7 release",
+    "format": "Official Blender Extension ZIP",
+    "fileSize": "29.8 KB",
+    "compatibility": "Blender 4.2 LTS and newer",
+    "platforms": [
+      {
+        "name": "Blender 4.2 LTS+",
+        "icon": "B"
+      }
+    ],
+    "license": "GNU General Public License v2.0 or later (GPL-2.0-or-later)",
+    "licenseUrl": "https://extensions.blender.org/add-ons/looptools/",
+    "creatorName": "Blender Extensions Community",
+    "developer": "Blender Extensions Community · original authors Bart Crouch and Vladimir Spivak",
+    "creatorUrl": "https://extensions.blender.org/team/community/",
+    "sourceUrl": "https://projects.blender.org/extensions/mesh_looptools",
+    "documentationUrl": "https://docs.blender.org/manual/en/4.1/addons/mesh/looptools.html",
+    "officialExtensionUrl": "https://extensions.blender.org/add-ons/looptools/",
+    "systemRequirements": [
+      "Blender 4.2 LTS or newer.",
+      "A mesh object selected in the 3D Viewport; tools are used in Edit Mode.",
+      "The official listing declares no special permissions.",
+      "Support note: the official listing describes the extension as provided as-is with limited support."
+    ],
+    "features": [
+      "Bridge selected edge loops or face regions.",
+      "Create circular and curved loop arrangements.",
+      "Flatten selected vertices or edge loops.",
+      "Loft between multiple selected loops.",
+      "Relax and space vertices along selected loops."
+    ],
+    "installationSteps": [
+      "Open Blender 4.2 LTS or newer.",
+      "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
+      "Search for LoopTools and choose Install; or open the official listing and select Get Add-on.",
+      "Select a mesh, enter Edit Mode, then find LoopTools in the 3D Viewport Sidebar Edit tab or the Edit Mode context menu."
+    ],
+    "tags": [
+      "Blender",
+      "Mesh Modeling",
+      "Edit Mode",
+      "Loops",
+      "Open Source",
+      "GPL-2.0-or-later"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+    "downloads": [
+      {
+        "label": "Official Blender Extensions page · Get Add-on",
+        "platform": "Blender 4.2+ · 29.8 KB · click Get Add-on to download",
+        "url": "https://extensions.blender.org/add-ons/looptools/"
+      }
+    ],
     "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
-},
+  },
   {
     "id": "f2-blender",
     "name": "F2",
@@ -4645,9 +4642,9 @@ const ASSETS = [
     ],
     "shortDescription": "Speed up Edit Mode face creation with an extended Make Edge/Face workflow.",
     "description": "F2 extends Blender's Make Edge/Face functionality to make creating faces from selected vertices and edges more efficient. It is useful for polygon modeling and retopology workflows where artists build faces progressively from mesh selections. The official Blender Extensions listing shows version 1.8.5, Blender 4.2 LTS and newer, and a GPL-3.0-or-later license. The listing also notes that the extension was part of Blender 4.1's bundled add-ons and is now offered with limited support. GeneArt links to the official extension source and download page.",
-    "previewNote": "GeneArt-created cover artwork for identification only; this is not an official screenshot or a modified copy of F2. Open the official Blender Extensions page for product details and installation.",
-    "previewHeading": "GENEART COVER ART",
-    "previewModeLabel": "PRODUCT IDENTIFIER · NOT A UI SCREENSHOT",
+    "previewNote": "Official Blender logo from Simple Icons, used to identify the host application because this add-on does not have a separately verified product logo.",
+    "previewHeading": "OFFICIAL BLENDER HOST LOGO",
+    "previewModeLabel": "BLENDER · ADD-ON IDENTITY",
     "previewVideoUrl": "",
     "appVersion": "1.8.5",
     "version": "1.8.5",
@@ -4704,172 +4701,173 @@ const ASSETS = [
         "url": "https://extensions.blender.org/add-ons/f2/"
       }
     ],
-    "previewNote": "Official Blender mark from Simple Icons. F2 is a Blender extension; the card identifies its host application rather than displaying an invented add-on logo.",
     "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
-},
+  },
   {
-  "id": "texel-density-checker-blender",
-  "name": "Texel Density Checker",
-  "category": "Tools",
-  "type": "tool",
-  "toolType": "Blender Extension · UV & Texture Workflow",
-  "price": "Free",
-  "image": "assets/apps/logos/blender.svg",
+    "id": "texel-density-checker-blender",
+    "name": "Texel Density Checker",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · UV & Texture Workflow",
+    "price": "Free",
+    "image": "assets/apps/logos/blender.svg",
     "toolImageMode": "logo",
-  "subcategories": [
+    "subcategories": [
       "Plugins & Add-ons",
       "Blender Add-ons",
       "UV & Texture Workflow",
       "Texel Density"
     ],
-  "shortDescription": "Measure, match and visualize texel density across Blender meshes and UV layouts.",
-  "description": "Texel Density Checker helps artists keep texture resolution consistent across a 3D asset. It can calculate texel density for square and non-square texture sizes, rescale UVs to a target density, copy density from one object to another, select faces by matching density or UV-space size, and visualize density with checker materials and vertex colors. The official Blender Extensions package is version 2026.1.1, supports Blender 4.2 LTS and newer, and is licensed GPL-3.0-or-later. Important package note: the official Extensions build does not include the project's optional C++ backend. GeneArt links to the official package page.",
-  "previewNote": "Real Blender screenshot showing the Texel Density Checker panel beside a checker-textured UV layout. Screenshot source: GarageFarm tutorial; the official Extensions build does not include the optional C++ backend.",
-  "previewHeading": "REAL BLENDER WORKFLOW SCREENSHOT",
-  "previewModeLabel": "TEXEL DENSITY · UV WORKFLOW",
-  "previewVideoUrl": "",
-  "appVersion": "2026.1.1",
-  "version": "2026.1.1",
-  "updatedDate": "July 6, 2026 · Official 2026.1.1 release",
-  "format": "Official Blender Extension ZIP",
-  "fileSize": "25.6 KB",
-  "compatibility": "Blender 4.2 LTS and newer",
-  "platforms": [
-    {
-      "name": "Blender 4.2 LTS+",
-      "icon": "B"
-    }
-  ],
-  "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
-  "licenseUrl": "https://github.com/mrven/Blender-Texel-Density-Checker/blob/master/LICENSE",
-  "creatorName": "Ivan Vostrikov",
-  "developer": "Ivan Vostrikov",
-  "creatorUrl": "https://github.com/mrven",
-  "sourceUrl": "https://github.com/mrven/Blender-Texel-Density-Checker",
-  "documentationUrl": "https://github.com/mrven/Blender-Texel-Density-Checker#readme",
-  "officialExtensionUrl": "https://extensions.blender.org/add-ons/texel-density-checker/",
-  "systemRequirements": [
-    "Blender 4.2 LTS or newer.",
-    "A mesh with UV coordinates to inspect or adjust.",
-    "The Blender Extensions edition does not include the optional C++ backend.",
-    "The official listing declares no special permissions."
-  ],
-  "features": [
-    "Calculate texel density for square, non-square and custom texture sizes.",
-    "Rescale UVs to a target texel density.",
-    "Copy texel density between objects.",
-    "Select faces with matching density or UV-space usage.",
-    "Visualize density, UVs and islands using checker materials and vertex colors."
-  ],
-  "installationSteps": [
-    "Open Blender 4.2 LTS or newer.",
-    "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
-    "Search for Texel Density Checker and choose Install; or open the official listing and select Get Add-on.",
-    "Select a mesh or mesh faces, set the target texture dimensions and run the required density operation."
-  ],
-  "tags": [
-    "Blender",
-    "Texel Density",
-    "UV",
-    "Game Art",
-    "Texture Resolution",
-    "Open Source",
-    "GPL-3.0-or-later"
-  ],
-  "featured": true,
-  "date": "2026-12-14",
-  "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
-  "downloads": [
-    {
-      "label": "Official Blender Extensions page · Get Add-on",
-      "platform": "Blender 4.2+ · 25.6 KB · click Get Add-on to download",
-      "url": "https://extensions.blender.org/add-ons/texel-density-checker/"
-    }
-  ],
-  "previewSourceUrl": "https://garagefarm.net/blog/a-texel-density-walkthrough-for-blender-artists",
-    "previewNote": "Official Blender mark from Simple Icons. Texel Density Checker is a Blender extension; the card identifies its host application rather than a separate extension mark.",
+    "shortDescription": "Measure, match and visualize texel density across Blender meshes and UV layouts.",
+    "description": "Texel Density Checker helps artists keep texture resolution consistent across a 3D asset. It can calculate texel density for square and non-square texture sizes, rescale UVs to a target density, copy density from one object to another, select faces by matching density or UV-space size, and visualize density with checker materials and vertex colors. The official Blender Extensions package is version 2026.1.1, supports Blender 4.2 LTS and newer, and is licensed GPL-3.0-or-later. Important package note: the official Extensions build does not include the project's optional C++ backend. GeneArt links to the official package page.",
+    "previewNote": "Official Blender logo from Simple Icons, used to identify the host application because this add-on does not have a separately verified product logo.",
+    "previewHeading": "OFFICIAL BLENDER HOST LOGO",
+    "previewModeLabel": "BLENDER · ADD-ON IDENTITY",
+    "previewVideoUrl": "",
+    "appVersion": "2026.1.1",
+    "version": "2026.1.1",
+    "updatedDate": "July 6, 2026 · Official 2026.1.1 release",
+    "format": "Official Blender Extension ZIP",
+    "fileSize": "25.6 KB",
+    "compatibility": "Blender 4.2 LTS and newer",
+    "platforms": [
+      {
+        "name": "Blender 4.2 LTS+",
+        "icon": "B"
+      }
+    ],
+    "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
+    "licenseUrl": "https://github.com/mrven/Blender-Texel-Density-Checker/blob/master/LICENSE",
+    "creatorName": "Ivan Vostrikov",
+    "developer": "Ivan Vostrikov",
+    "creatorUrl": "https://github.com/mrven",
+    "sourceUrl": "https://github.com/mrven/Blender-Texel-Density-Checker",
+    "documentationUrl": "https://github.com/mrven/Blender-Texel-Density-Checker#readme",
+    "officialExtensionUrl": "https://extensions.blender.org/add-ons/texel-density-checker/",
+    "systemRequirements": [
+      "Blender 4.2 LTS or newer.",
+      "A mesh with UV coordinates to inspect or adjust.",
+      "The Blender Extensions edition does not include the optional C++ backend.",
+      "The official listing declares no special permissions."
+    ],
+    "features": [
+      "Calculate texel density for square, non-square and custom texture sizes.",
+      "Rescale UVs to a target texel density.",
+      "Copy texel density between objects.",
+      "Select faces with matching density or UV-space usage.",
+      "Visualize density, UVs and islands using checker materials and vertex colors."
+    ],
+    "installationSteps": [
+      "Open Blender 4.2 LTS or newer.",
+      "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
+      "Search for Texel Density Checker and choose Install; or open the official listing and select Get Add-on.",
+      "Select a mesh or mesh faces, set the target texture dimensions and run the required density operation."
+    ],
+    "tags": [
+      "Blender",
+      "Texel Density",
+      "UV",
+      "Game Art",
+      "Texture Resolution",
+      "Open Source",
+      "GPL-3.0-or-later"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+    "downloads": [
+      {
+        "label": "Official Blender Extensions page · Get Add-on",
+        "platform": "Blender 4.2+ · 25.6 KB · click Get Add-on to download",
+        "url": "https://extensions.blender.org/add-ons/texel-density-checker/"
+      }
+    ],
     "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
-},
+  },
   {
-  "id": "ucupaint-blender",
-  "name": "Ucupaint",
-  "category": "Tools",
-  "type": "tool",
-  "toolType": "Blender Extension · Layer-based Texture Painting",
-  "price": "Free",
-  "image": "https://extensions.blender.org/media/thumbnails/ab/abcf1cdb03867f3ca3eb80700b2855b3b315fce4df195457d75aef220880c2c9_1920x1080.webp",
-  "subcategories": [
+    "id": "ucupaint-blender",
+    "name": "Ucupaint",
+    "category": "Tools",
+    "type": "tool",
+    "toolType": "Blender Extension · Layer-based Texture Painting",
+    "price": "Free",
+    "image": "assets/apps/logos/blender.svg",
+    "subcategories": [
       "Plugins & Add-ons",
       "Blender Add-ons",
       "Materials & Texturing",
       "Texture Painting"
     ],
-  "shortDescription": "Free layer-based painting and material workflow tools for Blender Eevee and Cycles.",
-  "description": "Ucupaint is a layer-based painting extension for Blender materials in Eevee and Cycles. It lets artists build editable texture stacks with channels, layers, masks and baking tools, helping manage complex material painting workflows without flattening the source layer setup. The official Blender Extensions listing shows version 2.4.9, Blender 4.2 LTS and newer, and a GPL-3.0-or-later license. The current listing declares filesystem access for loading and saving images. GeneArt links to the original project's official extension page, documentation and source code; no modified package is distributed here.",
-  "previewNote": "Authentic Ucupaint interface screenshot from the official Blender Extensions listing, showing material channels, layers and mask controls on a textured character.",
-  "previewHeading": "OFFICIAL EXTENSION SCREENSHOT",
-  "previewModeLabel": "UCUPAINT · LAYERED MATERIALS",
-  "previewVideoUrl": "",
-  "appVersion": "2.4.9",
-  "version": "2.4.9",
-  "updatedDate": "Version 2.4.9 · Official Blender Extensions release",
-  "format": "Official Blender Extension ZIP",
-  "fileSize": "1.9 MB",
-  "compatibility": "Blender 4.2 LTS and newer",
-  "platforms": [
-    {
-      "name": "Blender 4.2 LTS+",
-      "icon": "B"
-    }
-  ],
-  "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
-  "licenseUrl": "https://github.com/ucupumar/ucupaint/blob/master/COPYING",
-  "creatorName": "ucupumar",
-  "developer": "ucupumar",
-  "creatorUrl": "https://github.com/ucupumar",
-  "sourceUrl": "https://github.com/ucupumar/ucupaint",
-  "documentationUrl": "https://ucupumar.github.io/ucupaint-wiki/",
-  "officialExtensionUrl": "https://extensions.blender.org/add-ons/ucupaint/",
-  "systemRequirements": [
-    "Blender 4.2 LTS or newer.",
-    "Filesystem permission is used to load and save image files.",
-    "Use a Blender build compatible with the extension's published Blender 4.2+ support."
-  ],
-  "features": [
-    "Layer-based texture painting for Eevee and Cycles materials.",
-    "Organize material channels into editable layers and groups.",
-    "Use masks and painting tools to control layer contributions.",
-    "Bake material channels and texture results.",
-    "Manage complex material painting workflows while keeping layer structure editable."
-  ],
-  "installationSteps": [
-    "Open Blender 4.2 LTS or newer.",
-    "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
-    "Search for Ucupaint and choose Install; or open the official listing and select Get Add-on.",
-    "Enable the extension and use its layer-based painting tools in the Shader Editor and related panels."
-  ],
-  "tags": [
-    "Blender",
-    "Texture Painting",
-    "Eevee",
-    "Cycles",
-    "PBR Materials",
-    "Layered Materials",
-    "Open Source",
-    "GPL-3.0-or-later"
-  ],
-  "featured": true,
-  "date": "2026-12-14",
-  "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
-  "downloads": [
-    {
-      "label": "Official Blender Extensions page · Get Add-on",
-      "platform": "Blender 4.2+ · 1.9 MB · click Get Add-on to download",
-      "url": "https://extensions.blender.org/add-ons/ucupaint/"
-    }
-  ],
-  "previewSourceUrl": "https://extensions.blender.org/add-ons/ucupaint/"
-},
+    "shortDescription": "Free layer-based painting and material workflow tools for Blender Eevee and Cycles.",
+    "description": "Ucupaint is a layer-based painting extension for Blender materials in Eevee and Cycles. It lets artists build editable texture stacks with channels, layers, masks and baking tools, helping manage complex material painting workflows without flattening the source layer setup. The official Blender Extensions listing shows version 2.4.9, Blender 4.2 LTS and newer, and a GPL-3.0-or-later license. The current listing declares filesystem access for loading and saving images. GeneArt links to the original project's official extension page, documentation and source code; no modified package is distributed here.",
+    "previewNote": "Official Blender logo used for the card because no separate verified Ucupaint brand mark is supplied. The original Ucupaint extension screenshot is retained in the detail preview.",
+    "previewHeading": "OFFICIAL BLENDER HOST LOGO",
+    "previewModeLabel": "BLENDER · UCUPAINT EXTENSION",
+    "previewVideoUrl": "",
+    "appVersion": "2.4.9",
+    "version": "2.4.9",
+    "updatedDate": "Version 2.4.9 · Official Blender Extensions release",
+    "format": "Official Blender Extension ZIP",
+    "fileSize": "1.9 MB",
+    "compatibility": "Blender 4.2 LTS and newer",
+    "platforms": [
+      {
+        "name": "Blender 4.2 LTS+",
+        "icon": "B"
+      }
+    ],
+    "license": "GNU General Public License v3.0 or later (GPL-3.0-or-later)",
+    "licenseUrl": "https://github.com/ucupumar/ucupaint/blob/master/COPYING",
+    "creatorName": "ucupumar",
+    "developer": "ucupumar",
+    "creatorUrl": "https://github.com/ucupumar",
+    "sourceUrl": "https://github.com/ucupumar/ucupaint",
+    "documentationUrl": "https://ucupumar.github.io/ucupaint-wiki/",
+    "officialExtensionUrl": "https://extensions.blender.org/add-ons/ucupaint/",
+    "systemRequirements": [
+      "Blender 4.2 LTS or newer.",
+      "Filesystem permission is used to load and save image files.",
+      "Use a Blender build compatible with the extension's published Blender 4.2+ support."
+    ],
+    "features": [
+      "Layer-based texture painting for Eevee and Cycles materials.",
+      "Organize material channels into editable layers and groups.",
+      "Use masks and painting tools to control layer contributions.",
+      "Bake material channels and texture results.",
+      "Manage complex material painting workflows while keeping layer structure editable."
+    ],
+    "installationSteps": [
+      "Open Blender 4.2 LTS or newer.",
+      "Go to Edit → Preferences → Get Extensions and allow online access if requested.",
+      "Search for Ucupaint and choose Install; or open the official listing and select Get Add-on.",
+      "Enable the extension and use its layer-based painting tools in the Shader Editor and related panels."
+    ],
+    "tags": [
+      "Blender",
+      "Texture Painting",
+      "Eevee",
+      "Cycles",
+      "PBR Materials",
+      "Layered Materials",
+      "Open Source",
+      "GPL-3.0-or-later"
+    ],
+    "featured": true,
+    "date": "2026-12-14",
+    "downloadButtonLabel": "OPEN OFFICIAL DOWNLOAD PAGE",
+    "downloads": [
+      {
+        "label": "Official Blender Extensions page · Get Add-on",
+        "platform": "Blender 4.2+ · 1.9 MB · click Get Add-on to download",
+        "url": "https://extensions.blender.org/add-ons/ucupaint/"
+      }
+    ],
+    "previewSourceUrl": "https://extensions.blender.org/add-ons/ucupaint/",
+    "toolPreviewImages": [
+      "https://extensions.blender.org/media/thumbnails/ab/abcf1cdb03867f3ca3eb80700b2855b3b315fce4df195457d75aef220880c2c9_1920x1080.webp"
+    ],
+    "toolImageMode": "logo"
+  },
   {
     id: 'unciv-5-0-7',
     name: 'Unciv',
@@ -13724,7 +13722,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Blender Add-on · BIM / IFC Authoring",
     "price": "Free",
-    "image": "https://extensions.blender.org/media/thumbnails/dd/dd133623fd8fa254a5e4c77a09256e61ccab66a66d44b16aa69c3394167ecccf_1920x1080.webp",
+    "image": "assets/apps/logos/blender.svg",
     "subcategories": [
       "Plugins & Add-ons",
       "Blender Add-ons",
@@ -13733,9 +13731,9 @@ const ASSETS = [
     ],
     "shortDescription": "A native open-source Building Information Modeling workflow inside Blender, built around the open IFC standard.",
     "description": "Bonsai (formerly BlenderBIM) turns Blender into an IFC-native BIM authoring environment. Create, inspect and edit building elements while preserving IFC properties and relationships; produce drawings, schedules and quantities; coordinate architecture, structure and MEP; and manage project information in an open BIM workflow. The Blender Extensions catalogue lists release 0.9.0 for Blender 5.1 and newer. The older 0.9.0-post1-py311 package is for Blender 4.2 LTS and is explicitly unsupported on Blender 5.1+, so choose the package that matches your Blender version.",
-    "previewNote": "Authentic Bonsai interface screenshot from the official Blender Extensions listing, showing an architectural IFC model and Blender workspace.",
-    "previewHeading": "OFFICIAL EXTENSION SCREENSHOT",
-    "previewModeLabel": "BONSAI · BIM WORKSPACE",
+    "previewNote": "Official Blender logo used for the card because the Bonsai project does not provide a consistently available standalone icon. The original Bonsai IFC workspace screenshot is retained in the detail preview.",
+    "previewHeading": "OFFICIAL BLENDER HOST LOGO",
+    "previewModeLabel": "BLENDER · BONSAI BIM EXTENSION",
     "appVersion": "0.9.0",
     "version": "0.9.0",
     "updatedDate": "September 29, 2026 · Official Blender Extensions release",
@@ -13805,7 +13803,11 @@ const ASSETS = [
         "platform": "Choose Windows, macOS Apple Silicon or Linux · Blender 5.1+",
         "url": "https://extensions.blender.org/add-ons/bonsai/"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://extensions.blender.org/media/thumbnails/dd/dd133623fd8fa254a5e4c77a09256e61ccab66a66d44b16aa69c3394167ecccf_1920x1080.webp"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "node-wrangler-blender",
@@ -13814,7 +13816,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Blender Add-on · Node Editor Productivity",
     "price": "Free",
-    "image": "https://docs.blender.org/manual/ja/4.1/_images/addons_node_node_wrangler_menu.png",
+    "image": "assets/apps/logos/blender.svg",
     "subcategories": [
       "Plugins & Add-ons",
       "Blender Add-ons",
@@ -13823,9 +13825,9 @@ const ASSETS = [
     ],
     "shortDescription": "A keyboard-driven toolkit for speeding up Blender shader, compositor and node-based workflows.",
     "description": "Node Wrangler adds shortcuts and context-menu actions for common node-editor tasks. It can quickly connect and arrange nodes, add Principled shader setups, create texture connections, reroute links, detach outputs, frame selections and reload images. The Blender Extensions version history lists version 3.54.0 for Blender 4.2 LTS and newer under GPL-2.0-or-later. Important availability note: the extension page currently marks it as unlisted by the author and not yet reviewed; use the official page/version history, inspect the source and install only if it suits your setup.",
-    "previewNote": "Screenshot from the Blender 4.1 Manual showing the real Node Wrangler menu and node-editor commands. The current listed package is v3.54.0; the manual screenshot is an earlier UI reference.",
-    "previewHeading": "BLENDER MANUAL SCREENSHOT",
-    "previewModeLabel": "NODE WRANGLER · NODE EDITOR",
+    "previewNote": "Official Blender logo used for the card because no separate verified Node Wrangler product logo is supplied. The original Blender Manual menu screenshot is retained in the detail preview.",
+    "previewHeading": "OFFICIAL BLENDER HOST LOGO",
+    "previewModeLabel": "BLENDER · NODE WRANGLER",
     "appVersion": "3.54.0",
     "version": "3.54.0",
     "updatedDate": "May 31, 2024 · Official Blender Extensions version history",
@@ -13882,7 +13884,11 @@ const ASSETS = [
         "platform": "Unlisted by author · not yet reviewed · Blender 4.2+",
         "url": "https://extensions.blender.org/add-ons/node-wrangler/versions/"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://docs.blender.org/manual/ja/4.1/_images/addons_node_node_wrangler_menu.png"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "material-maker",
@@ -13891,7 +13897,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Standalone Application · Procedural Materials",
     "price": "Free",
-    "image": "https://raw.githubusercontent.com/RodZill4/material-maker/master/material_maker/doc/images/screenshot.png",
+    "image": "assets/apps/logos/material-maker.svg",
     "subcategories": [
       "Asset Creation Tools",
       "Materials & Texturing",
@@ -13899,9 +13905,9 @@ const ASSETS = [
     ],
     "shortDescription": "A node-based procedural material authoring tool for generating PBR textures and reusable material graphs.",
     "description": "Material Maker is a free, open-source procedural material authoring application. Build materials from a node graph, preview the result on 3D meshes, edit pixels, use sub-nodes and modifiers, and export texture maps for game and rendering workflows. Version 1.8 was published on October 25, 2026. Official release packages are provided for Windows, Linux and macOS. The project is licensed under the MIT License.",
-    "previewNote": "Real Material Maker node-graph screenshot from the official project's documentation repository.",
-    "previewHeading": "OFFICIAL PROJECT SCREENSHOT",
-    "previewModeLabel": "MATERIAL MAKER · NODE GRAPH",
+    "previewNote": "Original Material Maker application icon from the upstream project. The official node-graph screenshot is retained in the detail preview.",
+    "previewHeading": "OFFICIAL MATERIAL MAKER APP ICON",
+    "previewModeLabel": "MATERIAL MAKER · OFFICIAL ICON",
     "appVersion": "1.8",
     "version": "1.8",
     "updatedDate": "October 25, 2026 · Official release",
@@ -13975,7 +13981,11 @@ const ASSETS = [
         "platform": "137.7 MB · v1.8",
         "url": "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8.dmg"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://raw.githubusercontent.com/RodZill4/material-maker/master/material_maker/doc/images/screenshot.png"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "godot-engine",
@@ -13984,7 +13994,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Game Engine · Development SDK",
     "price": "Free",
-    "image": "https://docs.godotengine.org/en/4.5/_images/editor_intro_editor_empty.webp",
+    "image": "assets/apps/logos/godotengine.svg",
     "subcategories": [
       "Game Engines",
       "Open-source Engines",
@@ -13992,9 +14002,9 @@ const ASSETS = [
     ],
     "shortDescription": "A free, open-source 2D and 3D game engine with visual scene editing, scripting and cross-platform export.",
     "description": "Godot is a general-purpose game engine for creating 2D and 3D games and interactive applications. It includes a scene system, visual editor, animation tools, physics, UI controls, GDScript, C# support in the .NET build, and export pipelines for supported platforms. Godot 4.8 is the stable release published on December 10, 2026. The engine is MIT-licensed; third-party components may carry their own notices.",
-    "previewNote": "Screenshot from the official Godot documentation showing the editor workspace. This reference image is from the Godot 4.5 manual; the listed current stable release is Godot 4.8.",
-    "previewHeading": "OFFICIAL DOCUMENTATION SCREENSHOT",
-    "previewModeLabel": "GODOT · EDITOR WORKSPACE",
+    "previewNote": "Official Godot Engine project mark from Simple Icons. The official editor screenshot remains in the detail preview.",
+    "previewHeading": "OFFICIAL GODOT ENGINE LOGO",
+    "previewModeLabel": "GODOT ENGINE · OFFICIAL MARK",
     "appVersion": "4.8-stable",
     "version": "4.8-stable",
     "updatedDate": "December 10, 2026 · Stable release",
@@ -14061,7 +14071,11 @@ const ASSETS = [
         "platform": "Windows · macOS · Linux · standard and .NET builds",
         "url": "https://godotengine.org/download/archive/"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://docs.godotengine.org/en/4.5/_images/editor_intro_editor_empty.webp"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "vulkan-sdk-lunarg",
@@ -14070,7 +14084,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Graphics SDK · Developer Tools",
     "price": "Free",
-    "image": "https://vulkan.lunarg.com/doc/view/1.4.335.0/windows/images/1-layers.png",
+    "image": "assets/apps/logos/vulkan.svg",
     "subcategories": [
       "SDKs & APIs",
       "Graphics & Rendering",
@@ -14078,9 +14092,9 @@ const ASSETS = [
     ],
     "shortDescription": "A cross-platform Vulkan development kit with validation layers, shader tools, loaders and graphics debugging utilities.",
     "description": "The LunarG Vulkan SDK is a curated developer toolkit for applications using the Vulkan graphics and compute API. It bundles Vulkan headers and loader components, validation layers, shader compilers and tools such as Vulkan Configurator, GFXReconstruct and the Vulkan Profiles toolset. The newest version found in LunarG's official download portal is 1.4.363.1, released November 3, 2026. It is free to download, but the SDK contains multiple components with their own open-source or third-party license notices; do not treat the whole SDK as having one blanket license.",
-    "previewNote": "Real Vulkan Configurator screenshot from LunarG documentation. This screenshot is from SDK 1.4.335.0 and shows the validation-layer configuration interface; the listing points to the newer 1.4.363.1 SDK.",
-    "previewHeading": "LUNARG DOCUMENTATION SCREENSHOT",
-    "previewModeLabel": "VULKAN CONFIGURATOR · VALIDATION LAYERS",
+    "previewNote": "Official Vulkan API mark from Simple Icons. The LunarG Vulkan Configurator screenshot remains in the detail preview.",
+    "previewHeading": "OFFICIAL VULKAN API LOGO",
+    "previewModeLabel": "VULKAN SDK · OFFICIAL MARK",
     "appVersion": "1.4.363.1",
     "version": "1.4.363.1",
     "updatedDate": "November 3, 2026 · Official SDK portal release",
@@ -14146,7 +14160,11 @@ const ASSETS = [
         "platform": "Current installers for Windows, Linux and macOS",
         "url": "https://vulkan.lunarg.com/sdk/home/"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://vulkan.lunarg.com/doc/view/1.4.335.0/windows/images/1-layers.png"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "openxr-sdk",
@@ -15518,7 +15536,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Game Engine · Cross-platform Development",
     "price": "Free",
-    "image": "https://connect-mediagw.unity.com/h1/20250731/learn/images/fe2ece4d-7511-4bbd-9111-708ee9e64a2d_2.4.1_-_Set_up_the_Editor_s_Layout.png",
+    "image": "assets/apps/logos/unity.svg",
     "subcategories": [
       "Game Engines",
       "Game Development Platforms",
@@ -15526,9 +15544,9 @@ const ASSETS = [
     ],
     "shortDescription": "A widely used real-time 2D and 3D engine for games, simulations, interactive applications and XR experiences.",
     "description": "Unity is a real-time development platform for building 2D and 3D games, simulations and interactive applications. Unity Hub manages Editor versions, projects, templates and install modules. Unity supports a broad range of deployment targets; each target can require additional build modules, platform SDKs or approval from the platform holder.",
-    "previewNote": "Unity 6 Editor workspace screenshot from Unity's official Unity Learn tutorial for Unity 6.2, showing the Hierarchy, Scene, Inspector and Project panels.",
-    "previewHeading": "EDITOR WORKSPACE PREVIEW",
-    "previewModeLabel": "UNITY · SCENE / PROJECT WORKSPACE",
+    "previewNote": "Official Unity publisher mark from Simple Icons. The Unity Editor screenshot remains in the detail preview.",
+    "previewHeading": "OFFICIAL UNITY LOGO",
+    "previewModeLabel": "UNITY ENGINE · OFFICIAL MARK",
     "appVersion": "Unity 6.3 · install the current supported Editor through Unity Hub",
     "version": "Unity 6.3",
     "updatedDate": "December 2026 · current release managed through Unity Hub",
@@ -15614,7 +15632,11 @@ const ASSETS = [
         "platform": "Windows · macOS · Linux · choose Editor and build modules in Hub",
         "url": "https://unity.com/download"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://connect-mediagw.unity.com/h1/20250731/learn/images/fe2ece4d-7511-4bbd-9111-708ee9e64a2d_2.4.1_-_Set_up_the_Editor_s_Layout.png"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "unreal-engine",
@@ -15623,7 +15645,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Game Engine · Real-time 3D · Virtual Production",
     "price": "Free to download",
-    "image": "https://dev.epicgames.com/community/api/documentation/image/fa122be2-b098-4ff7-87e8-32ab634916d9?height=600&resizing_type=fit&width=1200",
+    "image": "assets/apps/logos/unrealengine.svg",
     "subcategories": [
       "Game Engines",
       "Game Development Platforms",
@@ -15631,9 +15653,9 @@ const ASSETS = [
     ],
     "shortDescription": "Epic Games' real-time 3D engine for high-end games, architectural visualization, simulation and virtual production.",
     "description": "Unreal Engine is Epic Games' real-time 3D creation platform. Developers use Unreal Editor, Blueprints visual scripting, C++, physically based rendering, animation systems, world-building tools and profiling utilities to create games and interactive experiences. The Epic Games Launcher installs and manages engine versions; source builds are also available through Epic's developer workflow.",
-    "previewNote": "Unreal Editor interface screenshot from Epic Developer Community documentation, showing the official Unreal Engine editor workspace.",
-    "previewHeading": "EDITOR WORKSPACE PREVIEW",
-    "previewModeLabel": "UNREAL ENGINE · LEVEL EDITOR",
+    "previewNote": "Official Unreal Engine mark from Simple Icons. The Unreal Editor screenshot remains in the detail preview.",
+    "previewHeading": "OFFICIAL UNREAL ENGINE LOGO",
+    "previewModeLabel": "UNREAL ENGINE · OFFICIAL MARK",
     "appVersion": "Unreal Engine 5 · install the current release through Epic Games Launcher",
     "version": "Unreal Engine 5.x",
     "updatedDate": "December 2026 · current release available through Epic Games Launcher",
@@ -15714,7 +15736,11 @@ const ASSETS = [
         "platform": "Epic Games Launcher · install current Unreal Engine release",
         "url": "https://www.unrealengine.com/download"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://dev.epicgames.com/community/api/documentation/image/fa122be2-b098-4ff7-87e8-32ab634916d9?height=600&resizing_type=fit&width=1200"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "o3de-engine",
@@ -15813,7 +15839,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Game Engine · 2D / 3D · Cross-platform",
     "price": "Free",
-    "image": "https://defold.com/images/editor/nosetup-editor.png",
+    "image": "assets/apps/logos/defold.svg",
     "subcategories": [
       "Game Engines",
       "Open-source Engines",
@@ -15821,9 +15847,9 @@ const ASSETS = [
     ],
     "shortDescription": "A lightweight, completely free engine for desktop, mobile, web and console game development.",
     "description": "Defold is a lightweight game engine with an integrated editor, Lua scripting, visual scene and GUI editors, animation, physics and a built-in build pipeline. The editor is available for Windows, macOS and Linux. Defold states that the engine is free to use and does not charge royalties or subscription fees; console development is arranged through the relevant platform-holder process.",
-    "previewNote": "Editor screenshot from the official Defold download page.",
-    "previewHeading": "EDITOR WORKSPACE PREVIEW",
-    "previewModeLabel": "DEFOLD · EDITOR AND SCENE",
+    "previewNote": "Original Defold logo from the official Defold assets repository. The official editor screenshot remains in the detail preview.",
+    "previewHeading": "OFFICIAL DEFOLD LOGO",
+    "previewModeLabel": "DEFOLD · OFFICIAL MARK",
     "appVersion": "Current stable release via official download portal",
     "version": "Current stable",
     "updatedDate": "Current release · use the official release channel",
@@ -15903,7 +15929,11 @@ const ASSETS = [
         "platform": "Windows · macOS · Linux",
         "url": "https://defold.com/download/"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://defold.com/images/editor/nosetup-editor.png"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "stride-engine",
@@ -15912,7 +15942,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Open-source Game Engine · .NET / C#",
     "price": "Free",
-    "image": "https://doc.stride3d.net/latest/en/manual/get-started/media/game-editor-scene.jpg",
+    "image": "assets/apps/logos/stride.svg",
     "subcategories": [
       "Game Engines",
       "Open-source Engines",
@@ -15920,9 +15950,9 @@ const ASSETS = [
     ],
     "shortDescription": "An open-source C# engine for 2D and 3D games, PC/VR projects and real-time visualization.",
     "description": "Stride is an open-source 2D and 3D engine built around C# and .NET. Its Game Studio provides scene editing, asset management, materials, animation and rendering workflows. Important platform note: the stable 4.4 Game Studio editor runs on Windows; macOS and Linux can be used for code-only projects, while newer macOS editor support is available in nightly builds.",
-    "previewNote": "Editor screenshot from the official Stride manual.",
-    "previewHeading": "EDITOR WORKSPACE PREVIEW",
-    "previewModeLabel": "STRIDE · GAME STUDIO",
+    "previewNote": "Original Stride wordmark from the official Stride website repository.",
+    "previewHeading": "OFFICIAL STRIDE GAME ENGINE LOGO",
+    "previewModeLabel": "STRIDE · OFFICIAL WORDMARK",
     "appVersion": "4.4 stable · Game Studio editor",
     "version": "4.4 stable",
     "updatedDate": "Current stable editor release listed on official download page",
@@ -15989,7 +16019,8 @@ const ASSETS = [
         "platform": "Windows x64 MSI · .NET tool option",
         "url": "https://www.stride3d.net/download/"
       }
-    ]
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "cocos-creator",
@@ -15998,7 +16029,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Game Engine · Mobile / Web · 2D / 3D",
     "price": "Free download",
-    "image": "https://docs.cocos.com/creator/3.7/manual/assets/toolbarEdit.D4tbjUt0.png",
+    "image": "assets/apps/logos/cocos.svg",
     "subcategories": [
       "Game Engines",
       "Mobile & Web Games",
@@ -16006,9 +16037,9 @@ const ASSETS = [
     ],
     "shortDescription": "A lightweight 2D and 3D engine with a visual editor and TypeScript workflows for mobile, web and mini-game targets.",
     "description": "Cocos Creator combines a 2D/3D scene editor, asset manager, animation tools, TypeScript scripting, extension system and platform build pipeline. It is well suited to mobile, web and mini-game distribution workflows. Supported targets and native SDK requirements vary by Creator version and platform integration, so use the official download portal and version-matched documentation.",
-    "previewNote": "Editor screenshot from Cocos Creator documentation. The image illustrates the editor workflow; current panels and appearance may differ by version.",
-    "previewHeading": "EDITOR WORKSPACE PREVIEW",
-    "previewModeLabel": "COCOS CREATOR · SCENE EDITOR",
+    "previewNote": "Cocos project mark from Simple Icons, used as the official product identity. The original Cocos Creator editor screenshot remains in the detail preview.",
+    "previewHeading": "OFFICIAL COCOS LOGO",
+    "previewModeLabel": "COCOS CREATOR · OFFICIAL MARK",
     "appVersion": "Current release shown by official download portal",
     "version": "Current available release",
     "updatedDate": "Current release · check the official version archive",
@@ -16088,7 +16119,11 @@ const ASSETS = [
         "platform": "Current editor package · release archive and notes",
         "url": "https://www.cocos.com/en/creator-download"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://docs.cocos.com/creator/3.7/manual/assets/toolbarEdit.D4tbjUt0.png"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "roblox-studio",
@@ -16097,7 +16132,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Game Development Platform · Creator IDE",
     "price": "Free",
-    "image": "https://cms-media.roblox.com/assets/56999d4a-a02d-44dd-bcb0-a59af40f0109.png",
+    "image": "assets/apps/logos/roblox.svg",
     "subcategories": [
       "Game Development Platforms",
       "Creator Platforms",
@@ -16105,9 +16140,9 @@ const ASSETS = [
     ],
     "shortDescription": "Roblox's free integrated environment for building, scripting, testing and publishing experiences on the Roblox platform.",
     "description": "Roblox Studio is the official creation environment for the Roblox platform. It combines a 3D workspace, Luau scripting, asset and plugin tools, device emulation, playtesting, collaboration and publishing. Studio is available for Windows and macOS; the games you publish run for Roblox users across supported desktop, mobile and console devices.",
-    "previewNote": "Official Roblox newsroom screenshot showing the Studio workspace and creator tools.",
-    "previewHeading": "CREATOR WORKSPACE PREVIEW",
-    "previewModeLabel": "ROBLOX STUDIO · 3D WORKSPACE",
+    "previewNote": "Roblox project mark from Simple Icons, used as the official Studio product identity. The original Roblox Studio screenshot remains in the detail preview.",
+    "previewHeading": "OFFICIAL ROBLOX LOGO",
+    "previewModeLabel": "ROBLOX STUDIO · OFFICIAL MARK",
     "appVersion": "Current Roblox Studio release via the installer",
     "version": "Auto-updated current release",
     "updatedDate": "December 2026 · updated through official Studio installer",
@@ -16182,7 +16217,11 @@ const ASSETS = [
         "platform": "Windows · macOS · setup and installation steps",
         "url": "https://create.roblox.com/docs/studio/setup"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://cms-media.roblox.com/assets/56999d4a-a02d-44dd-bcb0-a59af40f0109.png"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "visual-studio-code",
@@ -16361,7 +16400,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "IDE · Android SDK · Mobile Development",
     "price": "Free",
-    "image": "https://developer.android.com/static/images/studio/studio-hero-image.png",
+    "image": "assets/apps/logos/androidstudio.svg",
     "subcategories": [
       "IDEs & Code Editors",
       "Mobile Development",
@@ -16370,9 +16409,9 @@ const ASSETS = [
     ],
     "shortDescription": "Google's official IDE for Android apps, with Kotlin/Java tooling, emulator, profilers and Android SDK management.",
     "description": "Android Studio is the official integrated development environment for Android application development. It includes a code editor, Gradle build system, Android SDK Manager, emulator, layout and Compose tooling, debugger, profilers and device testing. It can also be used to install and manage Android command-line tools and platform packages.",
-    "previewNote": "Official Android Developers screenshot of the Android Studio interface and emulator workflow.",
-    "previewHeading": "MOBILE IDE PREVIEW",
-    "previewModeLabel": "ANDROID STUDIO · CODE / EMULATOR",
+    "previewNote": "Official Android Studio mark from Simple Icons. The Android Developers editor screenshot remains in the detail preview.",
+    "previewHeading": "OFFICIAL ANDROID STUDIO LOGO",
+    "previewModeLabel": "ANDROID STUDIO · OFFICIAL MARK",
     "appVersion": "Current stable release via official download page",
     "version": "Current stable",
     "updatedDate": "Current stable channel · version and patch are published on Android Developers",
@@ -16447,7 +16486,11 @@ const ASSETS = [
         "platform": "Windows · macOS · Linux · ChromeOS",
         "url": "https://developer.android.com/studio"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://developer.android.com/static/images/studio/studio-hero-image.png"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "github-desktop",
@@ -16540,7 +16583,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "IDE · Apple Platform Development",
     "price": "Free",
-    "image": "https://docs-assets.developer.apple.com/published/9b171f99285cc30c5df4e42284a5c016/creating-an-xcode-project-for-an-app-3%402x.png",
+    "image": "assets/apps/logos/xcode.svg",
     "subcategories": [
       "IDEs & Code Editors",
       "Apple Platform Development",
@@ -16549,9 +16592,9 @@ const ASSETS = [
     ],
     "shortDescription": "Apple's integrated development environment for building, testing, profiling and shipping apps across Apple platforms.",
     "description": "Xcode is Apple's IDE for developing software across iPhone, iPad, Mac, Apple Watch, Apple TV and Apple Vision Pro. It includes the Swift and Objective-C source editor, build system, debugger, Instruments profiling tools, simulators, interface previews, asset management and signing/distribution workflows. Xcode runs on macOS and is required for many Apple-platform build and signing workflows.",
-    "previewNote": "Official Apple Developer screenshot showing Xcode's project navigator, source editor, iOS simulator and debug area.",
-    "previewHeading": "APPLE IDE PREVIEW",
-    "previewModeLabel": "XCODE · SWIFT / DEVICE SIMULATOR",
+    "previewNote": "Official Xcode product mark from Simple Icons. The Apple Developer Xcode screenshot remains in the detail preview.",
+    "previewHeading": "OFFICIAL XCODE LOGO",
+    "previewModeLabel": "XCODE · OFFICIAL MARK",
     "appVersion": "Current stable release via Mac App Store and Apple Developer downloads",
     "version": "Current stable",
     "updatedDate": "Current release channel · see Apple's Xcode release notes and system requirements",
@@ -16632,7 +16675,11 @@ const ASSETS = [
         "platform": "Mac App Store · Apple Developer downloads and betas",
         "url": "https://developer.apple.com/xcode/"
       }
-    ]
+    ],
+    "toolPreviewImages": [
+      "https://docs-assets.developer.apple.com/published/9b171f99285cc30c5df4e42284a5c016/creating-an-xcode-project-for-an-app-3%402x.png"
+    ],
+    "toolImageMode": "logo"
   },
   {
     "id": "blender-gis",
