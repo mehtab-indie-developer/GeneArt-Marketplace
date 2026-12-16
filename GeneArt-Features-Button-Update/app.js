@@ -23364,17 +23364,35 @@ function isGeneArtLongAudio(asset) {
   const seconds = getGeneArtAudioDurationSeconds(asset);
   return Number.isFinite(seconds) && seconds > 60;
 }
+function getGeneArtAudioGroup(asset) {
+  if (!asset || asset.category !== 'Audio') return null;
+  const subcategories = Array.isArray(asset.subcategories) ? asset.subcategories : [];
+  if (asset.musicPlayer === true || asset.audioType === 'Original music' || subcategories.includes('Music')) {
+    return 'Music';
+  }
+  if (
+    asset.uiAudio === true ||
+    String(asset.id || '').startsWith('ui-audio-') ||
+    String(asset.audioFile || '').includes('/sound-1/') ||
+    subcategories.includes('UI Sounds')
+  ) {
+    return 'UI Sounds';
+  }
+  return 'Sounds';
+}
+
 function getGeneArtShortAudioAssets() {
   return ASSETS.filter(asset =>
-    asset && asset.category === 'Audio' && asset.audioFile && !isGeneArtLongAudio(asset)
+    asset && asset.category === 'Audio' && getGeneArtAudioGroup(asset) === 'UI Sounds' &&
+    asset.audioFile && !isGeneArtLongAudio(asset)
   );
 }
-function audioPackCardMarkup(items) {
+function audioPackCardMarkup(items, titleOverride) {
   const pack = Array.isArray(items) ? items.filter(item => item && item.audioFile) : [];
   if (!pack.length) return '';
   const ids = pack.map(item => item.id).join(',');
   const categories = Array.from(new Set(pack.flatMap(item => item.subcategories || [])));
-  const title = pack.length === getGeneArtShortAudioAssets().length ? 'UI Sound Effects Pack' : 'Sound Preview Pack';
+  const title = titleOverride || (pack.length === getGeneArtShortAudioAssets().length ? 'UI Sound Effects Pack' : 'Sound Preview Pack');
   return '<article class="asset-card asset-card-audio ga-audio-pack-card">' +
     '<button class="ga-audio-pack-open" type="button" data-open-audio-pack="' + escapeHTML(ids) + '" aria-label="Open sound pack with ' + pack.length + ' sounds">' +
       '<span class="ga-audio-pack-art">' + audioArtworkMarkup(pack[0]) + '<b>' + pack.length + ' SOUNDS</b></span>' +
@@ -23383,6 +23401,22 @@ function audioPackCardMarkup(items) {
         '<em>OPEN PACK &amp; LISTEN <b>↗</b></em></span>' +
     '</button>' +
   '</article>';
+}
+function renderAudioAssetsMarkup(items) {
+  const audioAssets = Array.isArray(items) ? items.filter(asset => asset && asset.category === 'Audio') : [];
+  const music = audioAssets.filter(asset => getGeneArtAudioGroup(asset) === 'Music');
+  const sounds = audioAssets.filter(asset => getGeneArtAudioGroup(asset) === 'Sounds');
+  const uiSounds = audioAssets.filter(asset => getGeneArtAudioGroup(asset) === 'UI Sounds');
+  const shortUiSounds = uiSounds.filter(asset => asset.audioFile && !isGeneArtLongAudio(asset));
+  const longUiSounds = uiSounds.filter(asset => !asset.audioFile || isGeneArtLongAudio(asset));
+  const html = music.map(assetCard).join('') +
+    sounds.map(assetCard).join('') +
+    (shortUiSounds.length ? audioPackCardMarkup(shortUiSounds, 'UI Sound Effects Pack') : '') +
+    longUiSounds.map(assetCard).join('');
+  return {
+    html,
+    displayedCount: music.length + sounds.length + (shortUiSounds.length ? 1 : 0) + longUiSounds.length
+  };
 }
 function bindAudioPackOpeners(root) {
   if (!root) return;
@@ -23393,7 +23427,8 @@ function bindAudioPackOpeners(root) {
       event.preventDefault();
       const ids = String(opener.dataset.openAudioPack || '').split(',').filter(Boolean);
       const items = ids.map(id => ASSETS.find(asset => asset && asset.id === id)).filter(asset =>
-        asset && asset.category === 'Audio' && asset.audioFile && !isGeneArtLongAudio(asset)
+        asset && asset.category === 'Audio' && getGeneArtAudioGroup(asset) === 'UI Sounds' &&
+        asset.audioFile && !isGeneArtLongAudio(asset)
       );
       showAudioPack(items.length ? items : getGeneArtShortAudioAssets());
     });
@@ -23774,9 +23809,12 @@ function filteredAssets() {
     const searchable = String(asset.name || '') + ' ' + String(asset.category || '') + ' ' + String(asset.description || '') + ' ' + tagText + ' ' + platformText + ' ' + subcategoryText;
     const matchesSearch = !state.search || searchable.toLowerCase().includes(state.search.toLowerCase());
     const matchesCategory = state.category === 'all' || asset.category === state.category;
-    // UI Audio subcategories are intentionally combined in one shared sound-pack detail page.
-    const supportsSubcategoryFilter = state.category === 'Textures & Materials' || state.category === '3D Models' || state.category === 'Art' || state.category === 'VFX' || state.category === 'Tools';
-    const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' || (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory));
+    const supportsSubcategoryFilter = state.category === 'Audio' || state.category === 'Textures & Materials' ||
+      state.category === '3D Models' || state.category === 'Art' || state.category === 'VFX' || state.category === 'Tools';
+    const matchesSubcategory = !supportsSubcategoryFilter || state.subcategory === 'all' ||
+      (state.category === 'Audio'
+        ? getGeneArtAudioGroup(asset) === state.subcategory
+        : (Array.isArray(asset.subcategories) && asset.subcategories.includes(state.subcategory)));
     const matchesType = state.type === 'all' || asset.type === state.type;
     const matchesQuick = state.quickFilter === 'all' ||
       state.quickFilter === 'free' ||
@@ -23853,9 +23891,10 @@ function renderMaterialSubcategoryFilters() {
     },
     'Audio': {
       eyebrow: 'GENEART AUDIO LIBRARY',
-      title: 'Choose your audio collection',
+      title: 'Browse music, sounds and interface effects separately',
       allLabel: 'All Audio',
-      groupLabel: 'Filter audio by subcategory'
+      groupLabel: 'Filter audio by subcategory',
+      subcategories: ['Music', 'Sounds', 'UI Sounds']
     },
     'Tools': {
       eyebrow: 'GENEART TOOLS LIBRARY',
@@ -23879,13 +23918,6 @@ function renderMaterialSubcategoryFilters() {
       subcategories: ['Particles', 'Lightning', 'Portals', 'Energy', 'Fire', 'Atmosphere', 'Storms']
     }
   };
-  // Do not split Button Clicks, Mouse Actions, Hover & Rollover, or Switches into separate Audio collections.
-  // All short UI sounds are browsed together inside the single UI Audio pack player.
-  if (state.category === 'Audio') {
-    host.hidden = true;
-    host.innerHTML = '';
-    return;
-  }
   const config = categoryConfig[state.category];
   if (!config) {
     host.hidden = true;
@@ -23900,7 +23932,9 @@ function renderMaterialSubcategoryFilters() {
   const subcategories = Array.isArray(config.subcategories) ? config.subcategories : discoveredSubcategories;
   const countFor = name => name === 'all'
     ? categoryAssets.length
-    : categoryAssets.filter(asset => Array.isArray(asset.subcategories) && asset.subcategories.includes(name)).length;
+    : categoryAssets.filter(asset => state.category === 'Audio'
+      ? getGeneArtAudioGroup(asset) === name
+      : Array.isArray(asset.subcategories) && asset.subcategories.includes(name)).length;
   const renderChip = (value, label) => {
     const active = state.subcategory === value;
     return `<button class="mat-subcat-chip ${active ? 'is-active' : ''}" type="button"
@@ -24037,8 +24071,8 @@ function renderAssets() {
   if (!grid) return;
   const list = filteredAssets();
   const isAudioPage = state.category === 'Audio';
-  if (isAudioPage) state.subcategory = 'all';
-  const isAudioLanding = isAudioPage && !String(state.search || '').trim() && state.quickFilter === 'all';
+  const isAudioLanding = isAudioPage && state.subcategory === 'all' &&
+    !String(state.search || '').trim() && state.quickFilter === 'all';
   let displayedCount = 0;
 
   grid.classList.toggle('ga-audio-home-groups', isAudioLanding);
@@ -24046,34 +24080,26 @@ function renderAssets() {
   grid.classList.toggle('ga-art-library-grid', state.category === 'Art');
 
   if (isAudioPage) {
-    const shortSounds = list.filter(asset => asset.category === 'Audio' && !isGeneArtLongAudio(asset));
-    const longSounds = list.filter(asset => asset.category === 'Audio' && isGeneArtLongAudio(asset));
-    grid.innerHTML = (shortSounds.length ? audioPackCardMarkup(shortSounds) : '') +
-      longSounds.map(assetCard).join('');
-    displayedCount = (shortSounds.length ? 1 : 0) + longSounds.length;
+    const audioMarkup = renderAudioAssetsMarkup(list);
+    grid.innerHTML = audioMarkup.html;
+    displayedCount = audioMarkup.displayedCount;
   } else if (state.category === 'all' && String(state.search || '').trim()) {
-    const audioSounds = list.filter(asset => asset.category === 'Audio');
-    const shortSounds = audioSounds.filter(asset => !isGeneArtLongAudio(asset));
-    const longSounds = audioSounds.filter(asset => isGeneArtLongAudio(asset));
+    const audioMarkup = renderAudioAssetsMarkup(list.filter(asset => asset.category === 'Audio'));
     const otherAssets = list.filter(asset => asset.category !== 'Audio');
-    grid.innerHTML = otherAssets.map(assetCard).join('') +
-      (shortSounds.length ? audioPackCardMarkup(shortSounds) : '') +
-      longSounds.map(assetCard).join('');
-    displayedCount = otherAssets.length + (shortSounds.length ? 1 : 0) + longSounds.length;
+    grid.innerHTML = otherAssets.map(assetCard).join('') + audioMarkup.html;
+    displayedCount = otherAssets.length + audioMarkup.displayedCount;
   } else if (state.category === 'all' && !String(state.search || '').trim()) {
-    // The homepage overview shows one representative asset per top-level category.
-    // Opening a category or searching still reveals its full matching catalogue.
+    // The homepage shows the regular category picks plus separately labelled Audio collections.
     const categoryPicks = new Map();
     list.forEach(asset => {
-      if (!categoryPicks.has(asset.category)) categoryPicks.set(asset.category, asset);
+      if (asset.category !== 'Audio' && !categoryPicks.has(asset.category)) {
+        categoryPicks.set(asset.category, asset);
+      }
     });
     const homepageAssets = Array.from(categoryPicks.values());
-    displayedCount = homepageAssets.length;
-    grid.innerHTML = homepageAssets.map(asset =>
-      asset.category === 'Audio'
-        ? (getGeneArtShortAudioAssets().length ? audioPackCardMarkup(getGeneArtShortAudioAssets()) : assetCard(asset))
-        : assetCard(asset)
-    ).join('');
+    const audioMarkup = renderAudioAssetsMarkup(ASSETS.filter(asset => asset && asset.category === 'Audio'));
+    displayedCount = homepageAssets.length + audioMarkup.displayedCount;
+    grid.innerHTML = homepageAssets.map(assetCard).join('') + audioMarkup.html;
   } else {
     displayedCount = list.length;
     grid.innerHTML = list.map(assetCard).join('');
@@ -24090,10 +24116,14 @@ function renderAssets() {
   const results = $('#resultsLabel');
   if (results) {
     if (isAudioPage) {
-      const shortCount = list.filter(asset => asset.category === 'Audio' && !isGeneArtLongAudio(asset)).length;
-      const longCount = list.filter(asset => asset.category === 'Audio' && isGeneArtLongAudio(asset)).length;
-      results.textContent = (shortCount ? shortCount + ' short UI sounds in one shared player' : 'No short sounds') +
-        (longCount ? ' · ' + longCount + ' long-form sound' + (longCount === 1 ? '' : 's') + ' shown separately' : '');
+      const musicCount = list.filter(asset => getGeneArtAudioGroup(asset) === 'Music').length;
+      const soundCount = list.filter(asset => getGeneArtAudioGroup(asset) === 'Sounds').length;
+      const uiSoundCount = list.filter(asset => getGeneArtAudioGroup(asset) === 'UI Sounds').length;
+      const summary = [];
+      if (musicCount) summary.push(musicCount + ' music track' + (musicCount === 1 ? '' : 's'));
+      if (soundCount) summary.push(soundCount + ' sound' + (soundCount === 1 ? '' : 's'));
+      if (uiSoundCount) summary.push(uiSoundCount + ' UI sounds in a separate pack');
+      results.textContent = summary.join(' · ') || 'No audio assets in this collection';
     } else {
       results.textContent = displayedCount + ' ' + (displayedCount === 1 ? 'asset' : 'assets') + ' · ' +
         (state.category === 'all' ? 'all categories' : state.category) +
