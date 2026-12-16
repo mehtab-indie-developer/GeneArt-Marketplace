@@ -14272,7 +14272,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Color Management SDK · Pipeline API",
     "price": "Free",
-    "image": "https://raw.githubusercontent.com/AcademySoftwareFoundation/OpenColorIO/main/docs/site/homepage/static/images/favicon.png",
+    "image": "assets/apps/logos/opencolorio-official.png",
     "toolImageMode": "logo",
     "subcategories": [
       "SDKs & APIs",
@@ -14282,8 +14282,8 @@ const ASSETS = [
     "shortDescription": "An open-source color-management library for consistent color spaces and display transforms across creative pipelines.",
     "description": "OpenColorIO (OCIO) is a color-management library and configuration system used in visual effects, animation, games and post-production. It provides color-space and display/view transforms, supports ACES workflows, and integrates into applications through its C++ and Python APIs. Version 2.6.0 is the current official release and was published October 1, 2026. OpenColorIO is licensed under BSD 3-Clause. This is a developer library and pipeline component, not a standalone image editor.",
     "previewNote": "Screenshot from the ACES community showing OpenColorIO controls inside an application. It illustrates an OCIO integration and color-management workflow; OpenColorIO itself is a library/API rather than a standalone desktop GUI.",
-    "previewHeading": "OFFICIAL OPENCOLORIO PROJECT FAVICON",
-    "previewModeLabel": "UPSTREAM PROJECT ICON · NOT A SCREENSHOT",
+    "previewHeading": "OFFICIAL OPENCOLORIO PROJECT ICON",
+    "previewModeLabel": "UPSTREAM OPENCOLORIO ICON · ORIGINAL PROJECT ARTWORK",
     "appVersion": "2.6.0",
     "version": "2.6.0",
     "updatedDate": "October 1, 2026 · Official release",
@@ -14361,8 +14361,8 @@ const ASSETS = [
         "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO/releases"
       }
     ],
-    "previewNote": "OpenColorIO project favicon from the upstream project's own documentation assets.",
-    "previewSourceUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/main/docs/site/homepage/static/images/favicon.png"
+    "previewNote": "Original OpenColorIO project icon from the upstream repository’s Nuke integration assets. It identifies the OpenColorIO project; it is not an application screenshot.",
+    "previewSourceUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/main/share/nuke/ocio_icon.png"
 },
   {
     "id": "art-polyhaven-hdri-kloofendal_overcast",
