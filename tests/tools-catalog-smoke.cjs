@@ -6,6 +6,30 @@ const { execFileSync } = require('node:child_process');
 const appPath = path.resolve(__dirname, '..', 'GeneArt-Features-Button-Update', 'app.js');
 const source = fs.readFileSync(appPath, 'utf8');
 const ids = [
+  "bool-tool-blender",
+  "looptools-blender",
+  "f2-blender",
+  "texel-density-checker-blender",
+  "ucupaint-blender",
+  "bonsai-bim-blender",
+  "node-wrangler-blender",
+  "material-maker",
+  "godot-engine",
+  "vulkan-sdk-lunarg",
+  "openxr-sdk",
+  "opencolorio-sdk",
+  "unity-engine",
+  "unreal-engine",
+  "o3de-engine",
+  "defold-engine",
+  "stride-engine",
+  "cocos-creator",
+  "roblox-studio",
+  "visual-studio-code",
+  "visual-studio-community",
+  "android-studio",
+  "github-desktop",
+  "xcode-ide",
   "blender-gis",
   "measureit-blender",
   "extra-mesh-objects-blender",
@@ -26,7 +50,7 @@ const ids = [
   "prettier-vscode",
   "renderdoc",
   "tracy-profiler"
-];
+;
 
 function readEntry(id) {
   const marker = '  {' + String.fromCharCode(10) + '    "id": "' + id + '",';
@@ -66,7 +90,17 @@ for (const id of ids) {
   assert(Array.isArray(tool.subcategories) && tool.subcategories.length, 'Bad subcategories: ' + id);
   assert(Array.isArray(tool.tags) && tool.tags.length, 'Bad search tags: ' + id);
   assert(typeof tool.featured === 'boolean', 'Featured must be boolean: ' + id);
-  assert(tool.image.startsWith('data:image/svg+xml;charset=UTF-8,'), 'Missing embedded cover: ' + id);
+  const image = String(tool.image || '').trim();
+  assert(image, 'Missing original image: ' + id);
+  assert(['logo', 'cover'].includes(tool.toolImageMode), 'Card image must use a real logo or original project cover: ' + id);
+  assert(!/geneart-created cover artwork|geneart-designed|illustrative cover art/i.test(String(tool.previewNote || '') + ' ' + String(tool.previewHeading || '')), 'Synthetic/stale cover metadata remains: ' + id);
+  if (image.startsWith('assets/')) {
+    const localPath = path.resolve(path.dirname(appPath), image.split('?')[0]);
+    assert(fs.existsSync(localPath), 'Missing local logo/cover file: ' + id + ' -> ' + localPath);
+  } else {
+    const parsed = new URL(image);
+    assert.equal(parsed.protocol, 'https:', 'Tool image must use HTTPS: ' + id);
+  }
   assert(tool.format && tool.fileSize && tool.price, 'Missing package metadata: ' + id);
   assert(Array.isArray(tool.downloads) && tool.downloads.length, 'Missing downloads: ' + id);
   for (const download of tool.downloads) {
@@ -76,4 +110,4 @@ for (const id of ids) {
 }
 
 execFileSync(process.execPath, ['--check', appPath], { stdio: 'pipe' });
-console.log('Validated 44 tool listings, 20 category filters, search tags, featured flags, SVG covers, package metadata and labelled HTTPS downloads.');
+console.log('Validated all 44 tool listings, original logo/cover paths, card modes, preview notes, package metadata and HTTPS downloads.');
