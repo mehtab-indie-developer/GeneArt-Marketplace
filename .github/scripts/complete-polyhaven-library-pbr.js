@@ -367,7 +367,7 @@ async function main() {
   if (!html.includes(libraryAnchor)) throw new Error('Could not locate texture-library.js tag in index.html.');
   html = html.replace(libraryAnchor,
     '  <script src=\"polyhaven-pbr-catalogue.js?geneart-pbr-library-80-20261216-01\" defer></script>\n' + libraryAnchor);
-  html = html.replace(/(src=[\"'](?:\\.\\/)?app\\.js)\\?[^\"']+/, '$1?geneart-pbr-library-80-20261216-01');
+  html = html.replace(/(src=["'](?:\.\/)?app\.js)\?[^"']+/, '$1?geneart-pbr-library-80-20261216-01');
   html = html.replace(/(src=[\"'](?:\\.\\/)?texture-library\\.js)\\?[^\"']+/, '$1?geneart-pbr-library-80-20261216-01');
   html = html.replace(/(src=[\"'](?:\\.\\/)?texture-library-batch-02\\.js)\\?[^\"']+/, '$1?geneart-pbr-library-80-20261216-01');
   fs.writeFileSync(indexPath, html);
