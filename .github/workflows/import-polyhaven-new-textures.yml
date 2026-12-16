@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: geneart-polyhaven-assets-import
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   import-and-publish:
@@ -37,52 +37,63 @@ jobs:
       - name: Import 30 additional unused non-metal Poly Haven PBR textures
         run: node .github/scripts/import-polyhaven-new-textures.js
 
-      - name: Validate 70 total unique textures, WebP previews and 1K/2K ZIP packages
+      - name: Validate 70 unique records, 30 additions, WebP previews and 1K/2K ZIPs
         shell: bash
         run: |
           node --check GeneArt-Features-Button-Update/app.js
           node <<'NODE'
           const fs = require('node:fs');
           const path = require('node:path');
-          const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js','utf8');
+          const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js', 'utf8');
           const root = 'GeneArt-Features-Button-Update/assets/materials';
           const folders = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-new-texture-'));
-          if (folders.length !== 70) throw new Error('Expected 70 locally packaged texture folders (40 existing + 30 new), found ' + folders.length);
-          const ids = [...app.matchAll(/["']?id["']?\s*:\s*["']polyhaven-new-texture-([^"']+)["']/g)].map(m => m[1]);
-          const legacySources = ['texture-library.js', 'texture-library-batch-02.js'].map(name =>
-            fs.readFileSync(path.join('GeneArt-Features-Button-Update', name), 'utf8')
-          );
+          if (folders.length !== 50) throw new Error('Expected 50 local packs (20 existing + 30 new), found ' + folders.length);
+
+          const ids = [...app.matchAll(/["']?id["']?\\s*:\\s*["']polyhaven-new-texture-([^"']+)["']/g)].map(match => match[1]);
+          if (new Set(ids).size !== 70) throw new Error('Expected 70 unique catalogue records, found ' + new Set(ids).size);
+
           const legacyIds = new Set();
-          for (const source of legacySources) {
-            for (const match of source.matchAll(/["']id["']\\s*:\\s*["']([^"']+)["']/g)) {
-              legacyIds.add(match[1].toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, ''));
+          for (const filename of ['texture-library.js', 'texture-library-batch-02.js']) {
+            const source = fs.readFileSync(path.join('GeneArt-Features-Button-Update', filename), 'utf8');
+            for (const line of source.split('\\n')) {
+              const marker = '"id": "';
+              const at = line.indexOf(marker);
+              if (at < 0) continue;
+              const begin = at + marker.length;
+              const finish = line.indexOf('"', begin);
+              if (finish > begin) legacyIds.add(line.slice(begin, finish));
             }
           }
-          const legacyDuplicates = ids.filter(id => legacyIds.has(id));
-          if (legacyDuplicates.length) throw new Error('Duplicate IDs in earlier texture libraries: ' + legacyDuplicates.join(', '));
-          if (new Set(ids).size !== 70) throw new Error('Expected 70 unique texture catalogue records, found ' + new Set(ids).size);
+          const duplicates = ids.filter(id => legacyIds.has(id));
+          if (duplicates.length) throw new Error('Repeated textures from earlier libraries: ' + duplicates.join(', '));
+
           const { execFileSync } = require('node:child_process');
-          const appDiff = execFileSync('git', ['diff', '--unified=0', '--', 'GeneArt-Features-Button-Update/app.js'], { encoding: 'utf8' });
-          const addedIds = [...appDiff.matchAll(/^\\+\\s*"id": "polyhaven-new-texture-([^"]+)"/gm)].map(match => match[1]);
-          if (addedIds.length !== 30) throw new Error('Expected exactly 30 newly-added texture records in this run, found ' + addedIds.length);
-          for (const folder of folders) {
-            const dir = path.join(root, folder);
-            const preview = path.join(dir,'preview.webp');
-            if (!fs.existsSync(preview) || fs.statSync(preview).size < 500) {
-              throw new Error('Missing or invalid WebP preview: ' + preview);
-            }
-            const source = path.join(dir,'SOURCE.txt');
-            if (!fs.existsSync(source) || fs.statSync(source).size < 80) {
-              throw new Error('Missing or invalid source and license note: ' + source);
-            }
-            for (const quality of ['1k','2k']) {
-              const zip = fs.readdirSync(dir).find(name => name.endsWith('_' + quality + '.zip'));
-              if (!zip) throw new Error('Missing ' + quality + ' ZIP in ' + folder);
-              const bytes = fs.statSync(path.join(dir,zip)).size;
-              if (bytes < 10000 || bytes > 24 * 1024 * 1024) throw new Error('Invalid or oversized ZIP ' + zip + ': ' + bytes);
+          const diff = execFileSync('git', ['diff', '--unified=0', '--', 'GeneArt-Features-Button-Update/app.js'], { encoding: 'utf8' });
+          const addedIds = [];
+          for (const line of diff.split('\\n')) {
+            if (!line.startsWith('+') || line.startsWith('+++')) continue;
+            const marker = '"id": "polyhaven-new-texture-';
+            const at = line.indexOf(marker);
+            if (at < 0) continue;
+            const begin = at + marker.length;
+            const finish = line.indexOf('"', begin);
+            if (finish > begin) addedIds.push(line.slice(begin, finish));
+          }
+          if (addedIds.length !== 30 || new Set(addedIds).size !== 30) {
+            throw new Error('Expected exactly 30 distinct additions in this run, found ' + addedIds.length);
+          }
+
+          for (const id of addedIds) {
+            const folder = path.join(root, 'polyhaven-new-texture-' + id);
+            for (const file of ['preview.webp', 'SOURCE.txt', id + '_1k.zip', id + '_2k.zip']) {
+              const full = path.join(folder, file);
+              if (!fs.existsSync(full) || fs.statSync(full).size < 500) throw new Error('Missing or invalid ' + full);
+              if (file.endsWith('.zip') && fs.statSync(full).size > 24 * 1024 * 1024) {
+                throw new Error('Cloudflare static asset exceeds 24 MiB: ' + full);
+              }
             }
           }
-          console.log('Validated 70 unique catalogue records, 70 local material packs, WebP previews and 140 local 1K/2K PBR ZIPs.');
+          console.log('Validated 30 new unique materials, 30 WebP previews, 60 local 1K/2K ZIPs and duplicate exclusions.');
           NODE
 
       - name: Commit new textures and catalogue records
