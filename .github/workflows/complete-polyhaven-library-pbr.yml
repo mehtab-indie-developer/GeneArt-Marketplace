@@ -1,0 +1,92 @@
+name: Complete 80 Poly Haven Catalogue PBR Maps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/complete-polyhaven-library-pbr.yml"
+      - ".github/scripts/complete-polyhaven-library-pbr.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geneart-polyhaven-library-pbr-80
+  cancel-in-progress: false
+
+jobs:
+  import-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install WebP image processor
+        run: npm install --prefix "$RUNNER_TEMP/polyhaven-pbr-tools" sharp@0.34.5
+
+      - name: Download official PBR maps and build previews for all 80 materials
+        run: node .github/scripts/complete-polyhaven-library-pbr.js
+
+      - name: Validate all 80 maps and catalogue links
+        shell: bash
+        run: |
+          node --check GeneArt-Features-Button-Update/app.js
+          node --check GeneArt-Features-Button-Update/texture-library.js
+          node --check GeneArt-Features-Button-Update/texture-library-batch-02.js
+          node --check GeneArt-Features-Button-Update/polyhaven-pbr-catalogue.js
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const root = "GeneArt-Features-Button-Update";
+          const manifestSource = fs.readFileSync(path.join(root, "polyhaven-pbr-catalogue.js"), "utf8");
+          const start = manifestSource.indexOf(" = ") + 3;
+          const manifest = JSON.parse(manifestSource.slice(start, manifestSource.lastIndexOf(";")));
+          const ids = Object.keys(manifest);
+          if (ids.length !== 80) throw new Error("Expected 80 PBR manifests, got " + ids.length);
+          for (const id of ids) {
+            const folder = path.join(root, "assets", "materials", "polyhaven-library-" + id);
+            for (const file of ["base.webp", "normal.webp", "roughness_1k.webp", "roughness_2k.webp", "SOURCE.txt"]) {
+              const full = path.join(folder, file);
+              if (!fs.existsSync(full) || fs.statSync(full).size < 400) throw new Error("Missing PBR file " + full);
+            }
+            const entry = manifest[id];
+            if (!entry.materialMaps.base || !entry.materialMaps.normal || !entry.materialMaps.roughness ||
+                !entry.mapDownloads.oneK || !entry.mapDownloads.twoK ||
+                entry.mapDownloads.oneK.length < 3 || entry.mapDownloads.twoK.length < 3) {
+              throw new Error("Incomplete PBR catalogue links for " + id);
+            }
+          }
+          console.log("Validated 80 unique materials with Base Color, Normal, standalone Roughness and 1K/2K download links.");
+          NODE
+
+      - name: Commit complete PBR previews and catalogue updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/texture-library.js GeneArt-Features-Button-Update/texture-library-batch-02.js GeneArt-Features-Button-Update/polyhaven-pbr-catalogue.js GeneArt-Features-Button-Update/assets/materials/polyhaven-library-*
+          if ! git diff --cached --quiet; then
+            git commit -m "Complete PBR maps for 80 Poly Haven texture listings"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          else
+            echo "All 80 Poly Haven PBR entries are already up to date."
+          fi
+
+      - name: Deploy complete PBR map catalogue to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.jsonc
