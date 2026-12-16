@@ -181,7 +181,128 @@
     document.body.appendChild(script);
   }
 
+  let pendingDownloadControl = null;
+  let replayingDownload = false;
+
+  function findDownloadControl(event) {
+    const target = event.target instanceof Element ? event.target : event.target && event.target.parentElement;
+    if (!target) return null;
+    const selectors = [
+      'a.download-option',
+      'button.ga-ui-pack-button[data-ga-ui-pack-asset]',
+      '[data-art-download]',
+      '[data-art-hdr-download]',
+      '[data-art-polyhaven-download]',
+      '[data-download-ui-audio]',
+      '[data-ga-model-download]',
+      'a.ga-play-download-button[href]',
+      'a.ga-tool-download-button[href]',
+      'a.ga-animation-download-button[href]',
+      'button.ga-audio-zip-button',
+      'a[download]'
+    ].join(',');
+    const control = target.closest(selectors);
+    if (!control || control.disabled || control.getAttribute('aria-disabled') === 'true') return null;
+
+    const label = [
+      control.textContent || '',
+      control.getAttribute('aria-label') || '',
+      control.getAttribute('title') || ''
+    ].join(' ').replace(/\s+/g, ' ').trim();
+    const hasDownloadIntent = /\bdownload\b/i.test(label) ||
+      control.hasAttribute('download') ||
+      control.matches('[data-art-download], [data-art-hdr-download], [data-art-polyhaven-download], [data-download-ui-audio], [data-ga-model-download], [data-ga-ui-pack-asset]');
+    if (!hasDownloadIntent) return null;
+    if (control.tagName === 'A') {
+      const href = control.getAttribute('href');
+      if (!href || href === '#' || /^javascript:/i.test(href)) return null;
+    }
+    return control;
+  }
+
+  function dismissDownloadAdPrompt(resumeDownload) {
+    const overlay = document.getElementById('gaDownloadAdPrompt');
+    const control = pendingDownloadControl;
+    pendingDownloadControl = null;
+    if (overlay && overlay._gaEscapeHandler) {
+      document.removeEventListener('keydown', overlay._gaEscapeHandler, true);
+    }
+    if (overlay) overlay.remove();
+
+    if (resumeDownload && control && control.isConnected && !control.disabled) {
+      replayingDownload = true;
+      try {
+        control.click();
+      } finally {
+        window.setTimeout(function () { replayingDownload = false; }, 0);
+      }
+    } else if (control && control.isConnected) {
+      control.focus({ preventScroll: true });
+    }
+  }
+
+  function showDownloadAdPrompt(control) {
+    if (!control || document.getElementById('gaDownloadAdPrompt')) return;
+    pendingDownloadControl = control;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'gaDownloadAdPrompt';
+    overlay.className = 'ga-download-ad-prompt';
+    overlay.setAttribute('role', 'presentation');
+    overlay.innerHTML =
+      '<section class="ga-download-ad-dialog" role="dialog" aria-modal="true" aria-labelledby="gaDownloadAdTitle">' +
+        '<button class="ga-download-ad-close" type="button" aria-label="Close download prompt">×</button>' +
+        '<span class="ga-download-ad-kicker">GENEART / DOWNLOAD GATEWAY</span>' +
+        '<h2 id="gaDownloadAdTitle">Your download is ready</h2>' +
+        '<p class="ga-download-ad-copy">Please support the free GeneArt library by viewing this sponsored placement. Your download will continue when you choose Continue.</p>' +
+        '<div class="ga-download-ad-slot-wrap"><span class="ga-ad-slot-label">ADVERTISEMENT</span>' +
+          '<div class="ga-ad-slot-frame" data-ga-ad-slot="download-prompt" aria-label="Sponsored advertisement"></div>' +
+        '</div>' +
+        '<div class="ga-download-ad-actions">' +
+          '<button class="ga-download-ad-cancel" type="button">Cancel</button>' +
+          '<button class="ga-download-ad-continue" type="button">Continue to download <span aria-hidden="true">↓</span></button>' +
+        '</div>' +
+        '<small class="ga-download-ad-foot">The advertisement is optional to interact with. Do not click ads unless you are interested.</small>' +
+      '</section>';
+
+    overlay.addEventListener('click', function (event) {
+      if (event.target === overlay || event.target.closest('.ga-download-ad-close, .ga-download-ad-cancel')) {
+        dismissDownloadAdPrompt(false);
+        return;
+      }
+      if (event.target.closest('.ga-download-ad-continue')) {
+        event.preventDefault();
+        dismissDownloadAdPrompt(true);
+      }
+    });
+
+    const escapeHandler = function (event) {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      dismissDownloadAdPrompt(false);
+    };
+    overlay._gaEscapeHandler = escapeHandler;
+    document.addEventListener('keydown', escapeHandler, true);
+    document.body.appendChild(overlay);
+
+    const slot = overlay.querySelector('[data-ga-ad-slot="download-prompt"]');
+    createSlotAd(slot, responsiveBanner(slotWidth(slot) || window.innerWidth || document.documentElement.clientWidth));
+    const continueButton = overlay.querySelector('.ga-download-ad-continue');
+    if (continueButton) continueButton.focus({ preventScroll: true });
+  }
+
+  function captureDownloadClicks(event) {
+    if (replayingDownload || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const control = findDownloadControl(event);
+    if (!control) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    showDownloadAdPrompt(control);
+  }
+
   function init() {
+    window.addEventListener('click', captureDownloadClicks, true);
     rememberNativeWrap();
     mountStaticSlots();
     const modalHost = document.getElementById('modalContent');
