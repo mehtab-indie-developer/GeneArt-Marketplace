@@ -134,6 +134,60 @@ function cleanSlug(value) {
   return String(value || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
+function getLegacyTextureIds(root) {
+  const ids = new Set();
+  for (const filename of ['texture-library.js', 'texture-library-batch-02.js']) {
+    const fullPath = path.join(root, filename);
+    if (!fs.existsSync(fullPath)) continue;
+    const source = fs.readFileSync(fullPath, 'utf8');
+    for (const match of source.matchAll(/["']id["']\s*:\s*["']([^"']+)["']/gi)) {
+      ids.add(cleanSlug(match[1]));
+    }
+  }
+  return ids;
+}
+
+function removeDuplicateCatalogueEntry(source, entryId, sourceUrl) {
+  const token = '"id": "' + entryId + '"';
+  const idIndex = source.indexOf(token);
+  if (idIndex < 0) return source;
+
+  const objectStart = source.lastIndexOf('\n  {', idIndex);
+  if (objectStart < 0) return source;
+
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  let objectEnd = -1;
+  for (let i = objectStart + 1; i < source.length; i++) {
+    const ch = source[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') inString = true;
+    else if (ch === '{') depth++;
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0) {
+        objectEnd = i + 1;
+        break;
+      }
+    }
+  }
+
+  if (objectEnd < 0) return source;
+  const objectText = source.slice(objectStart, objectEnd);
+  if (!objectText.includes('"creatorUrl": "' + sourceUrl + '"')) return source;
+
+  let removeEnd = objectEnd;
+  if (source[removeEnd] === ',') removeEnd++;
+  if (source[removeEnd] === '\n') removeEnd++;
+  return source.slice(0, objectStart) + source.slice(removeEnd);
+}
+
 function catalogueEntry(meta, assetId, slug, folderName, mapPaths, zip1, zip2) {
   const authors = Object.keys(meta.authors || {});
   const creator = authors.length ? authors.join(' & ') : 'Poly Haven contributors';
@@ -291,6 +345,20 @@ async function main() {
   const appPath = path.join(ROOT, 'app.js');
   const indexPath = path.join(ROOT, 'index.html');
   let app = fs.readFileSync(appPath, 'utf8');
+  const legacyIds = getLegacyTextureIds(ROOT);
+
+  // Remove any overlap imported by an earlier run before topping up the target.
+  for (const legacyId of legacyIds) {
+    const entryId = 'polyhaven-new-texture-' + legacyId;
+    const sourceUrl = 'https://polyhaven.com/a/' + legacyId;
+    if (!app.includes(entryId) || !app.includes(sourceUrl)) continue;
+    const cleaned = removeDuplicateCatalogueEntry(app, entryId, sourceUrl);
+    if (cleaned !== app) {
+      app = cleaned;
+      fs.rmSync(path.join(MATERIAL_ROOT, entryId), { recursive: true, force: true });
+      console.log('Removed duplicate already listed in an earlier texture library: ' + legacyId);
+    }
+  }
 
   const existingCount = (app.match(/["']?id["']?\s*:\s*["']polyhaven-new-texture-/g) || []).length;
   const remaining = Math.max(0, TARGET_NEW_ASSETS - existingCount);
@@ -320,6 +388,7 @@ async function main() {
 
   const alreadyUsed = (assetId) => {
     const slug = cleanSlug(assetId);
+    if (legacyIds.has(slug)) return true;
     const knownIds = [
       'polyhaven-new-texture-' + slug,
       'polyhaven-metal-' + slug,
