@@ -14,7 +14,7 @@ const sharp = require(path.join(
 const ROOT = 'GeneArt-Features-Button-Update';
 const MATERIAL_ROOT = path.join(ROOT, 'assets', 'materials');
 const API = 'https://api.polyhaven.com';
-const TARGET_NEW_ASSETS = 40;
+const TARGET_NEW_ASSETS = 70;
 const MAX_STATIC_ZIP_BYTES = 24 * 1024 * 1024;
 const HEADERS = { 'User-Agent': 'GeneArtMarketplace/1.0 (Powered by Poly Haven)' };
 const REQUEST_TIMEOUT_MS = 30000;
@@ -394,7 +394,7 @@ async function main() {
 
   let html = fs.readFileSync(indexPath, 'utf8');
   if (!/app\.js\?[^"'\s]+/.test(html)) throw new Error('Could not find GeneArt app.js cache reference.');
-  html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-new-polyhaven-pbr-textures-20261216-01');
+  html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-new-polyhaven-pbr-textures-20261216-02');
   fs.writeFileSync(indexPath, html);
 
   console.log('Successfully imported ' + newEntries.length + ' additional Poly Haven PBR textures.');

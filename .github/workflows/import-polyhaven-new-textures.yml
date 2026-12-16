@@ -1,4 +1,4 @@
-name: Import 20 Additional Poly Haven CC0 PBR Textures (Batch 2)
+name: Import 30 More Unique Poly Haven CC0 PBR Textures (Batch 3)
 
 on:
   push:
@@ -34,10 +34,10 @@ jobs:
       - name: Install WebP image processor
         run: npm install --prefix "$RUNNER_TEMP/geneart-metal-tools" sharp@0.34.5
 
-      - name: Import 20 additional unused non-metal Poly Haven PBR textures
+      - name: Import 30 additional unused non-metal Poly Haven PBR textures
         run: node .github/scripts/import-polyhaven-new-textures.js
 
-      - name: Validate 40 total unique textures, previews and 1K/2K ZIP packages
+      - name: Validate 70 total unique textures, WebP previews and 1K/2K ZIP packages
         shell: bash
         run: |
           node --check GeneArt-Features-Button-Update/app.js
@@ -47,9 +47,9 @@ jobs:
           const app = fs.readFileSync('GeneArt-Features-Button-Update/app.js','utf8');
           const root = 'GeneArt-Features-Button-Update/assets/materials';
           const folders = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-new-texture-'));
-          if (folders.length !== 40) throw new Error('Expected exactly 20 new texture folders, found ' + folders.length);
+          if (folders.length !== 70) throw new Error('Expected 70 total texture folders, found ' + folders.length);
           const ids = [...app.matchAll(/["']?id["']?\s*:\s*["']polyhaven-new-texture-([^"']+)["']/g)].map(m => m[1]);
-          if (new Set(ids).size !== 40) throw new Error('Expected 20 unique new texture catalogue records, found ' + new Set(ids).size);
+          if (new Set(ids).size !== 70) throw new Error('Expected 70 unique texture catalogue records, found ' + new Set(ids).size);
           for (const folder of folders) {
             const dir = path.join(root, folder);
             const preview = path.join(dir,'preview.webp');
@@ -67,7 +67,7 @@ jobs:
               if (bytes < 10000 || bytes > 24 * 1024 * 1024) throw new Error('Invalid or oversized ZIP ' + zip + ': ' + bytes);
             }
           }
-          console.log('Validated 40 unique Poly Haven textures, 40 WebP previews and 80 local 1K/2K PBR ZIPs.');
+          console.log('Validated 70 unique Poly Haven textures, 70 WebP previews and 140 local 1K/2K PBR ZIPs.');
           NODE
 
       - name: Commit new textures and catalogue records
@@ -86,8 +86,8 @@ jobs:
           const fs = require('node:fs');
           const file = 'GeneArt-Features-Button-Update/index.html';
           let html = fs.readFileSync(file, 'utf8');
-          html = html.replace(/(src=["'](?:\.\/)?app\.js)\?[^"']+/, '$1?geneart-new-polyhaven-pbr-textures-20261216-01');
-          if (!html.includes('geneart-new-polyhaven-pbr-textures-20261216-01')) throw new Error('Could not refresh app.js cache reference after rebase.');
+          html = html.replace(/(src=["'](?:\.\/)?app\.js)\?[^"']+/, '$1?geneart-new-polyhaven-pbr-textures-20261216-02');
+          if (!html.includes('geneart-new-polyhaven-pbr-textures-20261216-02')) throw new Error('Could not refresh app.js cache reference after rebase.');
           fs.writeFileSync(file, html);
           NODE
                 git add GeneArt-Features-Button-Update/index.html
