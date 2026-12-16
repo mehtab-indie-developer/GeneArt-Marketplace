@@ -26695,8 +26695,18 @@ function showAsset(id) {
   if (asset.category === "3D Models" && (asset.modelViewer === "drive-gltf" || asset.modelViewer === "usdz")) { show3DModelAsset(asset); return; }
   if (asset.category === "Apps & Games") { showAppGameAsset(asset); return; }
   if (asset.category === "Audio") {
-    if (isGeneArtLongAudio(asset)) showAudioAsset(asset);
-    else showAudioPack(getGeneArtShortAudioAssets(), asset.id);
+    // Original music always opens its own music page, regardless of duration metadata.
+    if (asset.musicPlayer === true || getGeneArtAudioGroup(asset) === "Music") {
+      showAudioAsset(asset);
+      return;
+    }
+    // Only short interface effects belong in the combined UI sound pack.
+    if (getGeneArtAudioGroup(asset) === "UI Sounds" && !isGeneArtLongAudio(asset)) {
+      showAudioPack(getGeneArtShortAudioAssets(), asset.id);
+      return;
+    }
+    // Ordinary sound assets keep their own individual detail page.
+    showAudioAsset(asset);
     return;
   }
   if (asset.category === "Tools") { showToolAsset(asset); return; }
