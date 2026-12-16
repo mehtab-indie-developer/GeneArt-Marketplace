@@ -189,6 +189,7 @@
     if (!target) return null;
     const selectors = [
       'a.download-option',
+      'a[data-ga-music-download][href]',
       'button.ga-ui-pack-button[data-ga-ui-pack-asset]',
       '[data-art-download]',
       '[data-art-hdr-download]',
@@ -254,7 +255,7 @@
         '<button class="ga-download-ad-close" type="button" aria-label="Close download prompt">×</button>' +
         '<span class="ga-download-ad-kicker">GENEART / DOWNLOAD GATEWAY</span>' +
         '<h2 id="gaDownloadAdTitle">Your download is ready</h2>' +
-        '<p class="ga-download-ad-copy">Please support the free GeneArt library by viewing this sponsored placement. Your download will continue when you choose Continue.</p>' +
+        '<p class="ga-download-ad-copy">A sponsored placement appears below. Continue whenever you are ready; you do not need to click the advertisement.</p>' +
         '<div class="ga-download-ad-slot-wrap"><span class="ga-ad-slot-label">ADVERTISEMENT</span>' +
           '<div class="ga-ad-slot-frame" data-ga-ad-slot="download-prompt" aria-label="Sponsored advertisement"></div>' +
         '</div>' +
