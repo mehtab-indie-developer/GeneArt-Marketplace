@@ -13,7 +13,7 @@ Updated 16 December 2026. Catalogue cards use publisher/project marks, not third
 - 0 A.D.: Wildfire Games project logo, https://github.com/0ad/0ad/blob/master/binaries/data/mods/public/art/textures/ui/pregame/shell/logo/0ad_logo.png. The source project identifies its media as CC BY-SA 3.0; attribution to Wildfire Games is retained here.
 - SuperTuxKart: https://github.com/supertuxkart/stk-code/blob/master/android/icon.png
 - OpenTTD: https://github.com/OpenTTD/OpenTTD/blob/master/media/openttd.512.png
-- The Battle for Wesnoth: https://github.com/wesnoth/wesnoth/blob/master/images/icons/icon-game.png
+- The Battle for Wesnoth: https://github.com/wesnoth/wesnoth/blob/master/images/misc/logo.png (full upstream wordmark; used instead of the tiny shield-only game icon).
 - Xonotic: https://github.com/xonotic/xonotic/blob/master/misc/logos/xonotic_logo.png
 - Veloren: https://github.com/veloren/veloren/blob/master/assets/voxygen/element/v_logo.png
 - Warzone 2100: https://github.com/Warzone2100/warzone2100/blob/master/icons/warzone2100logo.png
