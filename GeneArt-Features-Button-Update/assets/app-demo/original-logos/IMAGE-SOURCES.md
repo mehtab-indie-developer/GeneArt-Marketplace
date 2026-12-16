@@ -20,3 +20,29 @@ Updated 16 December 2026. Catalogue cards use publisher/project marks, not third
 - Endless Sky: https://github.com/endless-sky/endless-sky/blob/master/icons/icon_512x512.png
 - SuperTux: https://github.com/supertux/supertux/blob/master/data/images/engine/menu/logo.png
 - Freeciv: https://github.com/freeciv/freeciv/blob/master/data/graphics/logo%2Bsplash/Freeciv_Logo.svg
+
+## Tool and extension card images
+- BlenderGIS, MeasureIt, Extra Mesh Objects, Sverchok, Bool Tool, F2, LoopTools and Texel Density Checker do not have a distinct verified product mark in their upstream projects. Their cards use the official Blender mark as the host-application identity; they do not use a made-up add-on logo.
+- Tissue: upstream project cover, https://github.com/alessandro-zomparelli/tissue/blob/master/docs/images/cover.jpg.
+- Cesium for Unreal: plugin icon, https://github.com/CesiumGS/cesium-unreal/blob/main/Resources/Icon128.png.
+- NVIDIA DLSS for Unreal: NVIDIA brand mark from Simple Icons, https://github.com/simple-icons/simple-icons.
+- glTFRuntime: plugin icon, https://github.com/rdeioris/glTFRuntime/blob/master/Resources/Icon128.png.
+- Steam Audio for Unreal: plugin icon, https://github.com/ValveSoftware/steam-audio/blob/master/unreal/src/SteamAudioUnreal/Plugins/SteamAudio/Resources/Icon128.png.
+- Cinemachine, ProBuilder, Unity Input System and Addressables: Unity publisher mark from Simple Icons, https://github.com/simple-icons/simple-icons.
+- Terrain3D: project icon, https://github.com/TokisanGames/Terrain3D/blob/main/project/icon.png.
+- Phantom Camera: plugin logo, https://github.com/ramokz/phantom-camera/blob/main/addons/phantom_camera/icons/phantom_camera_logo.png.
+- Dialogic: project logo, https://github.com/dialogic-godot/dialogic/blob/main/addons/dialogic/Editor/Images/dialogic-logo.svg.
+- GitLens: publisher/project icon, https://github.com/gitkraken/vscode-gitlens/blob/main/images/dark/icon-gitlens-filled-orange.svg.
+- Prettier for VS Code: extension icon, https://github.com/prettier/prettier-vscode/blob/main/icon.png.
+- RenderDoc: project logo, https://github.com/baldurk/renderdoc/blob/v1.x/docs/imgs/logo.png.
+- Tracy Profiler: project icon, https://github.com/wolfpld/tracy/blob/master/icon/icon.png.
+- OpenXR: Khronos OpenXR API mark, https://www.khronos.org/assets/images/api_logos/openxr.svg.
+- OpenColorIO: upstream project favicon, https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/main/docs/site/homepage/static/images/favicon.png.
+- Open 3D Engine: project artwork logo, https://github.com/o3de/artwork.
+- Visual Studio Code: official product mark, https://code.visualstudio.com/assets/branding/code-stable.png.
+- GitHub Desktop: official application mark, https://github.com/desktop/desktop/blob/development/app/static/common/logo-64x64%402x.png.
+- Tool cards no longer generate synthetic logos or gradient-initial artwork when a source image fails. A broken/missing source is marked as unavailable instead.
+- The GeneArt offline-tool preview PNGs under `assets/tools/tool-previews/` are real screenshots of the corresponding GeneArt utilities, not third-party application logos.
+
+## App logo contrast
+- The 7-Zip, Inkscape and OBS Studio glyphs are official Simple Icons silhouettes recolored white for visibility on the dark catalogue card background. Their logo shapes are unchanged.
