@@ -523,6 +523,7 @@
       date: '2026-12-16',
       downloads: []
     });
+    added++;
     seenIds.add(geneArtId);
     seenIds.add(material.id);
     seenNames.add(nameKey);
