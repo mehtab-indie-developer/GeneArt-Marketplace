@@ -41,9 +41,9 @@ jobs:
           done
           cat /tmp/geneart-wrangler.log
           exit 1
-      - name: Test the single 80-piece UI pack, live demo and SVG/PNG/JPG exports
+      - name: Test the original 80-piece pack and verify the three additional UI source listings
         run: node tests/geneart-button-ui-packs-smoke.cjs
-      - name: Upload single UI pack preview
+      - name: Upload UI library preview
         if: always()
         uses: actions/upload-artifact@v4
         with:
