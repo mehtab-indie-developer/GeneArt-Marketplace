@@ -14188,8 +14188,8 @@ const ASSETS = [
     "shortDescription": "The Khronos open-source SDK for developing applications against the OpenXR cross-platform XR API.",
     "description": "The OpenXR SDK provides headers, loader components, API layers, generated bindings and sample code for applications using the OpenXR standard. The current official GitHub release is 1.1.65, published October 16, 2026. It helps developers target compatible VR and AR runtimes through one API. Important: the SDK is not an XR runtime and does not by itself make a headset work; the target device or platform must provide a compatible OpenXR runtime.",
     "previewNote": "Hello XR sample screenshot from Magic Leap developer documentation. It shows the simple colored-cube scene used to demonstrate OpenXR rendering and controller/head-pose tracking.",
-    "previewHeading": "OPENXR SAMPLE APPLICATION",
-    "previewModeLabel": "HELLO XR · SAMPLE SCENE",
+    "previewHeading": "OFFICIAL OPENXR WORDMARK",
+    "previewModeLabel": "KHRONOS · OFFICIAL API MARK",
     "appVersion": "1.1.65",
     "version": "1.1.65",
     "updatedDate": "October 16, 2026 · Official Khronos release",
@@ -14282,8 +14282,8 @@ const ASSETS = [
     "shortDescription": "An open-source color-management library for consistent color spaces and display transforms across creative pipelines.",
     "description": "OpenColorIO (OCIO) is a color-management library and configuration system used in visual effects, animation, games and post-production. It provides color-space and display/view transforms, supports ACES workflows, and integrates into applications through its C++ and Python APIs. Version 2.6.0 is the current official release and was published October 1, 2026. OpenColorIO is licensed under BSD 3-Clause. This is a developer library and pipeline component, not a standalone image editor.",
     "previewNote": "Screenshot from the ACES community showing OpenColorIO controls inside an application. It illustrates an OCIO integration and color-management workflow; OpenColorIO itself is a library/API rather than a standalone desktop GUI.",
-    "previewHeading": "OPENCOLORIO IN-APPLICATION SCREENSHOT",
-    "previewModeLabel": "OCIO · COLOR MANAGEMENT PANEL",
+    "previewHeading": "OFFICIAL OPENCOLORIO PROJECT FAVICON",
+    "previewModeLabel": "UPSTREAM PROJECT ICON · NOT A SCREENSHOT",
     "appVersion": "2.6.0",
     "version": "2.6.0",
     "updatedDate": "October 1, 2026 · Official release",
@@ -15759,7 +15759,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Open-source Game Engine · Real-time 3D",
     "price": "Free",
-    "image": "https://raw.githubusercontent.com/o3de/artwork/main/o3de/Depricated/01_O3DE_Color%20Logo%20with%20Wordmark/O3DE%20Color%20Logo.svg",
+    "image": "assets/apps/logos/o3de-full-logo.svg",
     "toolImageMode": "logo",
     "subcategories": [
       "Game Engines",
@@ -15770,8 +15770,8 @@ const ASSETS = [
     "shortDescription": "An open-source modular 3D engine for games, simulation, robotics and interactive applications.",
     "description": "Open 3D Engine (O3DE) is a modular, open-source 3D engine with a component-based editor, Atom renderer, scripting and extensible Gems. It is designed for games and demanding interactive simulations, with source-level customization for development teams. Official downloads currently provide Windows packages and a Linux preview; verify the platform status for the release you choose.",
     "previewNote": "Community-captured O3DE Editor screenshot. The Editor interface and available features depend on the selected O3DE release.",
-    "previewHeading": "EDITOR WORKSPACE PREVIEW",
-    "previewModeLabel": "O3DE · ENTITY / SCENE EDITOR",
+    "previewHeading": "OFFICIAL O3DE LOGO",
+    "previewModeLabel": "O3DE · CURRENT FULL-COLOUR PROJECT WORDMARK",
     "appVersion": "26.10.0",
     "version": "26.10.0",
     "updatedDate": "October 2026 · official 26.10 release",
@@ -15839,8 +15839,8 @@ const ASSETS = [
         "url": "https://o3de.org/download/"
       }
     ],
-    "previewNote": "Official Open 3D Engine project wordmark from the O3DE artwork repository.",
-    "previewSourceUrl": "https://github.com/o3de/artwork/blob/main/o3de/Depricated/01_O3DE_Color%20Logo%20with%20Wordmark/O3DE%20Color%20Logo.svg"
+    "previewNote": "Current official full-colour Open 3D Engine wordmark from the upstream O3DE artwork repository.",
+    "previewSourceUrl": "https://github.com/o3de/artwork/blob/main/o3de/Full%20Logo/O3DE_Colour.svg"
 },
   {
     "id": "defold-engine",
