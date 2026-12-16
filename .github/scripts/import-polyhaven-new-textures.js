@@ -14,7 +14,7 @@ const sharp = require(path.join(
 const ROOT = 'GeneArt-Features-Button-Update';
 const MATERIAL_ROOT = path.join(ROOT, 'assets', 'materials');
 const API = 'https://api.polyhaven.com';
-const TARGET_NEW_ASSETS = 20;
+const TARGET_NEW_ASSETS = 40;
 const MAX_STATIC_ZIP_BYTES = 24 * 1024 * 1024;
 const HEADERS = { 'User-Agent': 'GeneArtMarketplace/1.0 (Powered by Poly Haven)' };
 const REQUEST_TIMEOUT_MS = 30000;
@@ -188,7 +188,7 @@ function catalogueEntry(meta, assetId, slug, folderName, mapPaths, zip1, zip2) {
     subcategories,
     tags: Array.from(new Set(tags.concat(subcategories, ['PBR', 'CC0', 'Poly Haven']))),
     featured: false,
-    date: '2026-12-15',
+    date: '2026-12-16',
     downloads: []
   };
 }
