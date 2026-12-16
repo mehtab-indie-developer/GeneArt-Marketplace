@@ -86,6 +86,49 @@ const BASE = 'http://127.0.0.1:8787';
     const initialAssetCards = await page.locator('#assetGrid .asset-card').count();
     assert(initialAssetCards > 0, 'Category browsing did not show any asset cards');
 
+    // Texture browsing regression: category navigation, subcategory chips,
+    // live search and horizontal filter scrolling must remain clickable.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.locator('#categoryGrid [data-category="Textures & Materials"]').click();
+    await page.locator('#materialSubcategoryFilters').waitFor({ state: 'visible' });
+    await page.waitForTimeout(450);
+    const textureSectionTop = await page.locator('#explore').evaluate(el => el.getBoundingClientRect().top);
+    assert(textureSectionTop < 180, 'Opening Textures & Materials did not scroll to the texture results');
+
+    const textureChips = page.locator('#materialSubcategoryFilters .mat-subcat-chip');
+    assert(await textureChips.count() > 1, 'Texture subcategory filters were not rendered');
+    await textureChips.nth(1).click();
+    assert.equal(await textureChips.nth(1).getAttribute('aria-pressed'), 'true',
+      'Texture subcategory chip did not become active after clicking');
+    assert(await page.locator('#assetGrid .asset-card').count() > 0,
+      'Texture subcategory click did not show matching materials');
+
+    await page.locator('#materialSubcategoryFilters [data-asset-subcategory="all"]').click();
+    await page.locator('#assetSearch').fill('brick');
+    const textureSearchCount = await page.locator('#assetGrid .asset-card').count();
+    assert(textureSearchCount > 0, 'Live texture search did not find matching materials');
+    const textureSearchCategories = await page.locator('#assetGrid .asset-category').allTextContents();
+    assert(textureSearchCategories.every(value => value.toLowerCase().includes('textures')),
+      'Texture search returned assets outside the Textures & Materials category');
+    await page.locator('#assetSearch').fill('');
+
+    const originalViewport = page.viewportSize();
+    await page.setViewportSize({ width: 390, height: 844 });
+    const textureFilterScroll = await page.locator('.mat-subcat-filter-options').evaluate(el => ({
+      overflowX: getComputedStyle(el).overflowX,
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth
+    }));
+    assert.equal(textureFilterScroll.overflowX, 'auto',
+      'Texture subcategory row is not horizontally scrollable on mobile');
+    if (textureFilterScroll.scrollWidth > textureFilterScroll.clientWidth) {
+      await page.locator('#materialSubcategoryFilters .mat-subcat-chip').last().click();
+      assert.equal(await page.locator('#materialSubcategoryFilters .mat-subcat-chip').last().getAttribute('aria-pressed'), 'true',
+        'The last texture subcategory chip could not be reached and selected after horizontal scrolling');
+    }
+    await page.locator('#materialSubcategoryFilters [data-asset-subcategory="all"]').click();
+    if (originalViewport) await page.setViewportSize(originalViewport);
+
     // ZGene original music uses a dedicated animated player, separate from short UI sounds.
     await page.locator('#categoryGrid [data-category="Audio"]').click();
     await page.locator('#assetGrid [data-open-asset="zgn-lost-in-the-shadows"]').waitFor({ state: 'visible' });

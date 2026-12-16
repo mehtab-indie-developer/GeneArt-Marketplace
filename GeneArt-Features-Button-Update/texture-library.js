@@ -323,3 +323,88 @@ materials.forEach(m=>{const id='polyhaven-texture-'+m.id,key=norm(m.name);if(ids
 const preview='https://cdn.polyhaven.com/asset_img/thumbs/'+m.id+'.png?width=640&height=640&format=webp',one='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/'+m.id+'/'+m.id+'_diff_1k.jpg',two='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/'+m.id+'/'+m.id+'_diff_2k.jpg',source='https://polyhaven.com/a/'+m.id;
 ASSETS.push({id,name:m.name,category:'Textures & Materials',type:'3d',price:'Free',subcategories:[m.group,'Textures'],image:preview,materialMaps:{base:preview},polyhavenType:'texture',polyhavenId:m.id,polyhavenPage:source,polyhavenDownloads:{'1k':one,'2k':two},resolutions:[{label:'1K',size:'1024 × 1024',kind:'file',url:one},{label:'2K',size:'2048 × 2048',kind:'file',url:two}],description:m.name+' is a CC0 PBR surface texture from Poly Haven. Download the diffuse JPG directly in 1K or 2K. Open the source page for the complete PBR map set, author information and available formats.',format:'JPG diffuse · direct 1K / 2K downloads',fileSize:'1K and 2K diffuse JPG · complete PBR maps on Poly Haven',compatibility:'Blender · Unreal Engine · Unity · Three.js',platforms,license:'CC0 1.0 · Poly Haven',creatorName:'Poly Haven',creatorUrl:source,tags:m.tags.concat(['Poly Haven','PBR','CC0','1K','2K']),featured:false,date:'2026-12-16',downloads:[]});ids.add(id);names.add(key);added++;});
 if(typeof renderCategories==='function')renderCategories();if(typeof renderAssets==='function')renderAssets();console.info('GeneArt Poly Haven batch 3:',{requested:materials.length,added,duplicatesSkipped:skipped});})();
+
+
+// Stable texture browsing controls. Capture handlers keep category, subcategory
+// and search interactions working after the grids and filter chips are rebuilt.
+(() => {
+  if (window.__geneArtTextureBrowseControlsInstalled) return;
+  window.__geneArtTextureBrowseControlsInstalled = true;
+
+  const eventElement = event => event.target instanceof Element
+    ? event.target
+    : event.target && event.target.parentElement instanceof Element
+      ? event.target.parentElement
+      : null;
+
+  const scrollExploreIntoView = () => {
+    const section = document.getElementById('explore');
+    if (!section) return;
+    const header = document.querySelector('.site-header');
+    const headerOffset = header ? Math.max(0, header.getBoundingClientRect().height) : 0;
+    const top = Math.max(0, section.getBoundingClientRect().top + window.scrollY - headerOffset - 12);
+    window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
+  document.addEventListener('click', event => {
+    const target = eventElement(event);
+    if (!target) return;
+
+    const categoryButton = target.closest('#categoryGrid [data-category]');
+    if (categoryButton) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      try {
+        if (typeof chooseCategory !== 'function') throw new Error('Category navigation is unavailable.');
+        chooseCategory(categoryButton.dataset.category || 'all');
+        window.requestAnimationFrame(scrollExploreIntoView);
+      } catch (error) {
+        console.error('GeneArt category navigation failed:', error);
+        if (typeof showToast === 'function') showToast('This category could not be opened. Please try again.');
+      }
+      return;
+    }
+
+    const subcategoryButton = target.closest('#materialSubcategoryFilters [data-asset-subcategory]');
+    if (!subcategoryButton) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    try {
+      if (typeof state === 'undefined' || typeof renderAssets !== 'function') {
+        throw new Error('Texture filters are not ready.');
+      }
+      const host = document.getElementById('materialSubcategoryFilters');
+      const oldOptions = host && host.querySelector('.mat-subcat-filter-options');
+      const oldScrollLeft = oldOptions ? oldOptions.scrollLeft : 0;
+      state.subcategory = subcategoryButton.dataset.assetSubcategory || 'all';
+      state.audioVisibleLimit = 30;
+      renderAssets();
+      window.requestAnimationFrame(() => {
+        const nextHost = document.getElementById('materialSubcategoryFilters');
+        const nextOptions = nextHost && nextHost.querySelector('.mat-subcat-filter-options');
+        if (nextOptions) nextOptions.scrollLeft = oldScrollLeft;
+      });
+    } catch (error) {
+      console.error('GeneArt texture subcategory filter failed:', error);
+      if (typeof showToast === 'function') showToast('This texture filter could not be applied. Please try again.');
+    }
+  }, true);
+
+  const updateSearch = event => {
+    const input = eventElement(event);
+    if (!input || !input.matches('#assetSearch')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    try {
+      if (typeof state === 'undefined' || typeof renderAssets !== 'function') return;
+      state.search = String(input.value || '').trim();
+      state.audioVisibleLimit = 30;
+      renderAssets();
+    } catch (error) {
+      console.error('GeneArt live asset search failed:', error);
+    }
+  };
+  document.addEventListener('input', updateSearch, true);
+  document.addEventListener('search', updateSearch, true);
+})();
