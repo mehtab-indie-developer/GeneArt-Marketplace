@@ -24097,7 +24097,7 @@ function renderAssets() {
       }
     });
     const homepageAssets = Array.from(categoryPicks.values());
-    const audioMarkup = renderAudioAssetsMarkup(ASSETS.filter(asset => asset && asset.category === 'Audio'));
+    const audioMarkup = renderAudioAssetsMarkup(list.filter(asset => asset.category === 'Audio'));
     displayedCount = homepageAssets.length + audioMarkup.displayedCount;
     grid.innerHTML = homepageAssets.map(assetCard).join('') + audioMarkup.html;
   } else {
