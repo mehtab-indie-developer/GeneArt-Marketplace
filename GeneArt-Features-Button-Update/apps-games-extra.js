@@ -25,7 +25,7 @@
 
   const newApps = [
     make('app',{
-      id:'app-libreoffice-26-8-3',name:'LibreOffice',image:'assets/apps/logos/libreoffice.svg',
+      id:'app-libreoffice-26-8-3',name:'LibreOffice',image: 'assets/apps/logos/libreoffice.svg',
       developer:'The Document Foundation',publisherAbout:'The Document Foundation coordinates the LibreOffice open-source office suite and its worldwide contributor community.',
       website:'https://www.libreoffice.org/',support:'https://help.libreoffice.org/',downloadUrl:'https://www.libreoffice.org/download/',
       version:'26.8.3',releaseDate:'November 12, 2026',
@@ -44,7 +44,7 @@
       tags:['LibreOffice','Office','Writer','Calc','Impress','PDF','OpenDocument','Free','Open Source','Windows','macOS','Linux']
     }),
     make('app',{
-      id:'app-freecad-26-3',name:'FreeCAD',image:'assets/apps/logos/freecad.svg',
+      id:'app-freecad-26-3',name:'FreeCAD',image: 'assets/apps/logos/freecad.svg',
       developer:'FreeCAD Project',publisherAbout:'FreeCAD is developed by an open community of contributors building parametric 3D CAD and engineering tools.',
       website:'https://www.freecad.org/',support:'https://wiki.freecad.org/',downloadUrl:'https://www.freecad.org/download/',
       version:'26.3',releaseDate:'December 3, 2026',
@@ -63,7 +63,7 @@
       tags:['FreeCAD','CAD','3D CAD','Parametric','Engineering','Mechanical Design','BIM','CAM','Open Source']
     }),
     make('app',{
-      id:'app-7zip-26-06',name:'7-Zip',image:'assets/apps/logos/7zip.svg',
+      id:'app-7zip-26-06',name:'7-Zip',image: 'assets/apps/logos/7zip.svg',
       developer:'Igor Pavlov',publisher:'7-Zip Project',publisherAbout:'7-Zip is maintained by Igor Pavlov as a compact, open-source file archiver for Windows.',
       website:'https://www.7-zip.org/',support:'https://www.7-zip.org/faq.html',downloadUrl:'https://www.7-zip.org/download.html',
       version:'26.06',releaseDate:'November 6, 2026',
@@ -81,7 +81,7 @@
       tags:['7-Zip','Archive','ZIP','7z','Compression','AES-256','File Manager','Windows','Open Source']
     }),
     make('app',{
-      id:'app-keepassxc-2-8-0',name:'KeePassXC',image:'assets/apps/logos/keepassxc.svg',
+      id:'app-keepassxc-2-8-0',name:'KeePassXC',image: 'assets/apps/logos/keepassxc.svg',
       developer:'KeePassXC Team',publisherAbout:'KeePassXC is developed by a volunteer community maintaining a cross-platform, offline-first password manager.',
       website:'https://keepassxc.org/',support:'https://keepassxc.org/docs/',downloadUrl:'https://keepassxc.org/download/',
       version:'2.8.0',releaseDate:'October 21, 2026',
@@ -99,7 +99,7 @@
       tags:['KeePassXC','Password Manager','Password Vault','Privacy','Security','Encryption','KDBX','Open Source']
     }),
     make('app',{
-      id:'app-firefox-162-0-1',name:'Mozilla Firefox',image:'https://cdn.simpleicons.org/firefox/FF7139',
+      id:'app-firefox-162-0-1',name:'Mozilla Firefox',image: 'assets/apps/logos/firefox.svg',
       developer:'Mozilla',publisherAbout:'Mozilla is a non-profit-backed technology organisation that develops Firefox and advocates for an open, accessible internet.',
       website:'https://www.firefox.com/',support:'https://support.mozilla.org/products/firefox',downloadUrl:'https://www.firefox.com/download/',
       version:'162.0.1',releaseDate:'December 15, 2026',
@@ -118,7 +118,7 @@
       tags:['Firefox','Mozilla','Web Browser','Privacy','Tracking Protection','Extensions','Open Web','Windows','macOS','Linux','Android','iOS']
     }),
     make('app',{
-      id:'app-thunderbird-162-0',name:'Mozilla Thunderbird',image:'assets/apps/logos/thunderbird.svg',
+      id:'app-thunderbird-162-0',name:'Mozilla Thunderbird',image: 'assets/apps/logos/thunderbird.svg',
       developer:'MZLA Technologies Corporation · Mozilla',publisher:'Thunderbird Project',
       publisherAbout:'The Thunderbird project builds an open-source communications application for email, calendars, contacts and tasks.',
       website:'https://www.thunderbird.net/',support:'https://support.mozilla.org/products/thunderbird',downloadUrl:'https://www.thunderbird.net/download/',
@@ -137,7 +137,7 @@
       tags:['Thunderbird','Email','Mail Client','Calendar','Contacts','Tasks','Open Source','Windows','macOS','Linux']
     }),
     make('app',{
-      id:'app-filezilla-3-72-1',name:'FileZilla Client',image:'assets/apps/logos/filezilla.svg',
+      id:'app-filezilla-3-72-1',name:'FileZilla Client',image: 'assets/apps/logos/filezilla.svg',
       developer:'Tim Kosse · FileZilla Project',publisher:'FileZilla Project',
       publisherAbout:'The FileZilla Project maintains the FileZilla file-transfer client and related open-source server tools.',
       website:'https://filezilla-project.org/',support:'https://wiki.filezilla-project.org/',downloadUrl:'https://filezilla-project.org/download.php?type=client',
@@ -157,7 +157,7 @@
       tags:['FileZilla','FTP','FTPS','SFTP','File Transfer','Client','Server','Open Source','Windows','macOS','Linux']
     }),
     make('app',{
-      id:'app-sharex-22-5-0',name:'ShareX',image:'assets/apps/logos/sharex.svg',
+      id:'app-sharex-22-5-0',name:'ShareX',image: 'assets/apps/logos/sharex.svg',
       developer:'ShareX Team',publisherAbout:'ShareX is an open-source Windows capture and productivity tool maintained by its community of contributors.',
       website:'https://getsharex.com/',support:'https://getsharex.com/docs',downloadUrl:'https://getsharex.com/downloads',
       version:'22.5.0',releaseDate:'November 26, 2026',
@@ -176,7 +176,7 @@
       tags:['ShareX','Screenshot','Screen Recording','OCR','GIF','Image Editor','Windows','Open Source']
     }),
     make('app',{
-      id:'app-powertoys-0-102-3290',name:'Microsoft PowerToys',image:'assets/apps/logos/powertoys.svg',
+      id:'app-powertoys-0-102-3290',name:'Microsoft PowerToys',image: 'assets/apps/logos/powertoys-official.png',
       developer:'Microsoft · PowerToys Team',publisherAbout:'Microsoft PowerToys is an open-source collection of Windows utilities maintained by Microsoft and community contributors.',
       website:'https://learn.microsoft.com/en-us/windows/powertoys/',profile:'https://github.com/microsoft/PowerToys',
       support:'https://learn.microsoft.com/en-us/windows/powertoys/',downloadUrl:'https://github.com/microsoft/PowerToys/releases/tag/v0.102.3290.0',
@@ -196,7 +196,7 @@
       tags:['PowerToys','Microsoft','Windows Utilities','FancyZones','PowerRename','Keyboard Manager','Productivity','MIT']
     }),
     make('app',{
-      id:'app-vscode-1-151',name:'Visual Studio Code',image:'assets/apps/logos/vscode.svg',
+      id:'app-vscode-1-151',name:'Visual Studio Code',image: 'https://code.visualstudio.com/assets/branding/code-stable.png',
       developer:'Microsoft',publisherAbout:'The Visual Studio Code team at Microsoft develops the cross-platform code editor and its extension ecosystem.',
       website:'https://code.visualstudio.com/',support:'https://code.visualstudio.com/docs',downloadUrl:'https://code.visualstudio.com/Download',
       version:'1.151',releaseDate:'December 15, 2026',
@@ -219,7 +219,7 @@
   const newGames = [
     make('game',{
       id:'game-0ad-release-28',name:'0 A.D. — Empires Ascendant',
-      image:'https://wildfiregames.com/forum/uploads/monthly_2026_01/screenshot0011.thumb.png.50d0e74bb637ddf2191fe5ad88241f75.png',
+      image: 'assets/app-demo/original-logos/0ad-logo.png',
       developer:'Wildfire Games',publisherAbout:'Wildfire Games is an international volunteer development team creating the historical real-time strategy game 0 A.D.',
       website:'https://play0ad.com/',support:'https://play0ad.com/community/',downloadUrl:'https://play0ad.com/download/',
       version:'Release 28 · Boiorix',releaseDate:'February 18, 2026',
@@ -239,7 +239,7 @@
     }),
     make('game',{
       id:'game-supertuxkart-1-5',name:'SuperTuxKart',
-      image:'https://2.bp.blogspot.com/-wBKsB0IXSJI/UMakVWsZ4eI/AAAAAAAAAH4/u-xcJqM7pPQ/s1600/sshot_island.jpg',
+      image: 'assets/app-demo/original-logos/supertuxkart-icon.png',
       developer:'SuperTuxKart Team',publisherAbout:'The SuperTuxKart community develops a free kart-racing game with original tracks, characters, cups and online play.',
       website:'https://supertuxkart.net/',support:'https://supertuxkart.net/FAQ',downloadUrl:'https://supertuxkart.net/Download.html',
       version:'1.5',releaseDate:'October 20, 2025',
@@ -258,7 +258,7 @@
     }),
     make('game',{
       id:'game-openttd-15-3',name:'OpenTTD',
-      image:'https://cdn.appmus.com/images/c68ce1e2ea16e8a130aef955235d4628.jpg',
+      image: 'assets/app-demo/original-logos/openttd-icon.png',
       developer:'OpenTTD Team',publisherAbout:'OpenTTD is maintained by an open-source community extending the classic transport and logistics simulation formula.',
       website:'https://www.openttd.org/',support:'https://wiki.openttd.org/',downloadUrl:'https://www.openttd.org/downloads/openttd-releases/latest.html',
       version:'15.3 · Stable',releaseDate:'April 4, 2026',
@@ -278,7 +278,7 @@
     }),
     make('game',{
       id:'game-wesnoth-1-18-8',name:'The Battle for Wesnoth',
-      image:'https://www.niklas-meinzer.de/img/Wesnoth/Wesnoth_gameplay.jpg',
+      image: 'assets/app-demo/original-logos/wesnoth-icon.png',
       developer:'The Battle for Wesnoth Project',publisherAbout:'The Battle for Wesnoth is maintained by a community of game developers, artists, writers, translators and scenario designers.',
       website:'https://www.wesnoth.org/',support:'https://wiki.wesnoth.org/',downloadUrl:'https://wiki.wesnoth.org/Download',
       version:'1.18.8 · Stable',releaseDate:'August 18, 2026',
@@ -298,7 +298,7 @@
     }),
     make('game',{
       id:'game-xonotic-0-8-6',name:'Xonotic',
-      image:'https://i0.wp.com/www.omgubuntu.co.uk/wp-content/uploads/2022/07/1200px-Xonotic_0.8.2_rocket.jpg?fit=1200%2C675&ssl=1',
+      image: 'assets/app-demo/original-logos/xonotic-logo.png',
       developer:'Xonotic Project',publisherAbout:'Xonotic is developed by an open community maintaining a fast, free and modifiable arena first-person shooter.',
       website:'https://xonotic.org/',support:'https://xonotic.org/faq/',downloadUrl:'https://xonotic.org/download/',
       version:'0.8.6',releaseDate:'June 20, 2023',
@@ -317,7 +317,7 @@
     }),
     make('game',{
       id:'game-veloren-0-18-0',name:'Veloren',
-      image:'https://www.gamingonlinux.com/uploads/articles/tagline_images/2010932101id28307gol.jpg',
+      image: 'assets/app-demo/original-logos/veloren-logo.png',
       developer:'Veloren Community',publisherAbout:'Veloren is a community-developed, open-source multiplayer voxel RPG built by contributors around the world.',
       website:'https://veloren.net/',support:'https://book.veloren.net/',downloadUrl:'https://veloren.net/download/',
       version:'0.18.0',releaseDate:'January 23, 2026',
@@ -337,7 +337,7 @@
     }),
     make('game',{
       id:'game-warzone-2100-4-7-0',name:'Warzone 2100',
-      image:'https://gaming.hwupgrade.it/articoli/videogames/4111/warzone2.jpg',
+      image: 'assets/app-demo/original-logos/warzone2100-logo.png',
       developer:'Warzone 2100 Project',publisherAbout:'The Warzone 2100 Project maintains the open-source real-time strategy game and its engine, assets and community multiplayer.',
       website:'https://wz2100.net/',support:'https://wz2100.net/support/',downloadUrl:'https://github.com/Warzone2100/warzone2100/releases/tag/4.7.0',
       version:'4.7.0',releaseDate:'April 7, 2026',
@@ -357,7 +357,7 @@
     }),
     make('game',{
       id:'game-endless-sky-0-11-4',name:'Endless Sky',
-      image:'https://endless-sky.github.io/images/screenshots/battle.jpg',
+      image: 'assets/app-demo/original-logos/endless-sky-icon.png',
       developer:'Endless Sky Contributors',publisherAbout:'Endless Sky is developed by an open-source community creating a space exploration, trading and combat game.',
       website:'https://endless-sky.github.io/',support:'https://github.com/endless-sky/endless-sky/wiki',downloadUrl:'https://github.com/endless-sky/endless-sky/releases',
       version:'0.11.4',releaseDate:'October 31, 2026',
@@ -377,7 +377,7 @@
     }),
     make('game',{
       id:'game-supertux-0-7-0-1',name:'SuperTux',
-      image:'https://www.supertux.org/images/0_7_0/07-1.png',
+      image: 'assets/app-demo/original-logos/supertux-logo.png',
       developer:'SuperTux Team',publisherAbout:'The SuperTux Team creates and maintains the open-source 2D platform game starring Tux, the Linux penguin mascot.',
       website:'https://www.supertux.org/',support:'https://github.com/SuperTux/supertux/wiki',downloadUrl:'https://www.supertux.org/download',
       version:'0.7.0.1',releaseDate:'November 22, 2026',
@@ -397,7 +397,7 @@
     }),
     make('game',{
       id:'game-freeciv-3-2-7',name:'Freeciv',
-      image:'https://www.fileeagle.com/data/2016/02/Screenshot_2_Freeciv.jpg',
+      image: 'assets/app-demo/original-logos/freeciv-logo.svg',
       developer:'Freeciv Project',publisherAbout:'Freeciv is maintained by an open-source project building a turn-based empire strategy game inspired by the history of civilisation.',
       website:'https://freeciv.org/',support:'https://freeciv.org/documentation/',downloadUrl:'https://freeciv.org/download.html',
       version:'3.2.7 · Stable',releaseDate:'November 6, 2026',

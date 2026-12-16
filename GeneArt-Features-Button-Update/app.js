@@ -11559,7 +11559,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'app',
     price: 'Free',
-    image: 'https://cdn.simpleicons.org/blender/E87D0D',
+    image: 'assets/apps/logos/blender.svg',
     developer: 'Blender Foundation',
     creatorName: 'Blender Foundation',
     creatorUrl: 'https://www.blender.org/',
@@ -11592,7 +11592,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'app',
     price: 'Free',
-    image: 'https://cdn.simpleicons.org/krita/3BABFF',
+    image: 'assets/apps/logos/krita.svg',
     developer: 'Krita Foundation and KDE contributors',
     creatorName: 'Krita Foundation and KDE contributors',
     creatorUrl: 'https://krita.org/',
@@ -11625,7 +11625,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'app',
     price: 'Free',
-    image: 'https://cdn.simpleicons.org/gimp/5C5543',
+    image: 'assets/apps/logos/gimp.svg',
     developer: 'The GIMP Development Team',
     creatorName: 'The GIMP Development Team',
     creatorUrl: 'https://www.gimp.org/',
@@ -11658,7 +11658,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'app',
     price: 'Free',
-    image: 'https://cdn.simpleicons.org/inkscape/000000',
+    image: 'assets/apps/logos/inkscape.svg',
     developer: 'Inkscape Project',
     creatorName: 'Inkscape Project',
     creatorUrl: 'https://inkscape.org/',
@@ -11691,7 +11691,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'app',
     price: 'Free',
-    image: 'https://cdn.simpleicons.org/obsstudio/302E31',
+    image: 'assets/apps/logos/obsstudio.svg',
     developer: 'OBS Project',
     creatorName: 'OBS Project',
     creatorUrl: 'https://obsproject.com/',
@@ -11724,7 +11724,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'app',
     price: 'Free',
-    image: 'https://cdn.simpleicons.org/audacity/0000CC',
+    image: 'assets/apps/logos/audacity.svg',
     developer: 'Audacity Team',
     creatorName: 'Audacity Team',
     creatorUrl: 'https://www.audacityteam.org/',
@@ -11756,7 +11756,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'app',
     price: 'Free',
-    image: 'https://cdn.simpleicons.org/kdenlive/527EB2',
+    image: 'assets/apps/logos/kdenlive.svg',
     developer: 'KDE Community',
     creatorName: 'KDE Community',
     creatorUrl: 'https://kdenlive.org/',
@@ -11788,7 +11788,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'app',
     price: 'Free',
-    image: 'https://cdn.simpleicons.org/shotcut/115C9B',
+    image: 'assets/apps/logos/shotcut.png',
     developer: 'Shotcut Project',
     creatorName: 'Shotcut Project',
     creatorUrl: 'https://shotcut.org/',
@@ -11821,7 +11821,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'app',
     price: 'Free',
-    image: 'https://cdn.simpleicons.org/vlcmediaplayer/FF8800',
+    image: 'assets/apps/logos/vlcmediaplayer.svg',
     developer: 'VideoLAN Organization',
     creatorName: 'VideoLAN Organization',
     creatorUrl: 'https://www.videolan.org/',
@@ -11854,7 +11854,7 @@ const ASSETS = [
     category: 'Apps & Games',
     type: 'app',
     price: 'Free',
-    image: 'https://cdn.simpleicons.org/handbrake/E95420',
+    image: 'assets/apps/logos/handbrake.png',
     developer: 'HandBrake Community',
     creatorName: 'HandBrake Community',
     creatorUrl: 'https://handbrake.fr/',
@@ -13424,7 +13424,7 @@ const ASSETS = [
     id: 'app-vscode-2026',
     name: 'Visual Studio Code',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'assets/apps/logos/vscode.svg?v=20261215-brand-02',
+    image: 'https://code.visualstudio.com/assets/branding/code-stable.png',
     developer: 'Microsoft', creatorName: 'Microsoft',
     appMark: 'VS',
     screenshots: ['https://legacy-us-images.foundryco.app/images/article/2024/01/welcome-100956498-large.jpg?auto=webp&quality=85%2C70'],
@@ -13606,7 +13606,7 @@ const ASSETS = [
     id: 'app-powertoys-2026',
     name: 'Microsoft PowerToys',
     category: 'Apps & Games', type: 'app', price: 'Free',
-    image: 'assets/apps/logos/powertoys.svg?v=20261215-brand-02',
+    image: 'assets/apps/logos/powertoys-official.png',
     developer: 'Microsoft', creatorName: 'Microsoft',
     appMark: 'PT',
     screenshots: ['https://learn.microsoft.com/nb-no/windows/images/pt-general.png'],
@@ -23755,12 +23755,12 @@ function assetCard(asset) {
   const isUiAsset = asset.category === 'UI' && Array.isArray(asset.uiComponents);
   const isArtPainting = isArtAsset && asset.artViewerMode === 'slideshow';
   if (isAudioAsset && asset.audioFile) return audioTrackCardMarkup(asset, '');
-  const appScreenshotPreview = isAppListing && Array.isArray(asset.screenshots) && asset.screenshots.length ? String(asset.screenshots[0]) : '';
+  const appScreenshotPreview = ''; // App cards display the publisher's logo only; screenshots stay in the detail gallery.
   const previewSrc = isAppListing || isArtAsset || isToolListing ? geneArtResolveAssetUrl(asset.image || '') : (asset.image || '');
   const previewContent = asset.category === 'VFX'
     ? vfxCardPreviewMarkup(asset)
     : isAppListing
-      ? '<div class="ga-app-card-art' + (appScreenshotPreview ? ' has-screenshot' : '') + '">' + (appScreenshotPreview ? '<img class="ga-app-card-screenshot" src="' + escapeHTML(appScreenshotPreview) + '" alt="' + escapeHTML(asset.name) + ' interface preview" loading="lazy" decoding="async" onerror="this.onerror=null;this.classList.add(&quot;is-unavailable&quot;);this.src=\'' + escapeHTML(previewSrc) + '\'">' : '') + '<img class="ga-app-card-logo" src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(asset.name) + ' app logo" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>' + escapeHTML(geneArtAppMark(asset)) + '</span></div>'
+      ? '<div class="ga-app-card-art' + (appScreenshotPreview ? ' has-screenshot' : '') + '">' + (appScreenshotPreview ? '<img class="ga-app-card-screenshot" src="' + escapeHTML(appScreenshotPreview) + '" alt="' + escapeHTML(asset.name) + ' interface preview" loading="lazy" decoding="async" onerror="this.onerror=null;this.classList.add(&quot;is-unavailable&quot;);this.src=\'' + escapeHTML(previewSrc) + '\'">' : '') + '<img class="ga-app-card-logo" src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(asset.name) + ' app logo" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="ga-app-card-logo-fallback" hidden>LOGO UNAVAILABLE</span></div>'
       : isAnimationAsset
       ? animationCardPreview
       : asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
