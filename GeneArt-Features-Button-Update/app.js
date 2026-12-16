@@ -536,7 +536,27 @@ function geneArtUiSpecializedSpecs(kind){
   ['match-phase-notification',740,180,'panel','MATCH PHASE NOTIFICATION'],
   ['squad-voice-status',620,180,'squad','SQUAD VOICE STATUS'],
   ['network-ping-status',480,180,'badge','NETWORK PING STATUS'],
-  ['spectator-player-card',720,260,'panel','SPECTATOR PLAYER CARD']
+  ['spectator-player-card',720,260,'panel','SPECTATOR PLAYER CARD'],
+  ['revive-teammate-progress-card',680,190,'bar','REVIVE TEAMMATE PROGRESS'],
+  ['drop-location-coordinate-tag',520,180,'marker','DROP LOCATION COORDINATES'],
+  ['aircraft-flight-path-strip',940,180,'compass','AIRCRAFT FLIGHT PATH'],
+  ['landing-zone-suggestion-card',720,240,'panel','LANDING ZONE SUGGESTION'],
+  ['safe-zone-radius-overlay',920,920,'overlay','SAFE ZONE RADIUS OVERLAY'],
+  ['team-marker-legend-panel',600,260,'panel','TEAM MARKER LEGEND'],
+  ['tactical-ping-wheel',620,620,'reticle','TACTICAL PING WHEEL'],
+  ['voice-chat-mute-status',520,170,'badge','VOICE CHAT STATUS'],
+  ['team-elimination-summary',760,250,'feed','TEAM ELIMINATION SUMMARY'],
+  ['match-placement-result-banner',980,220,'panel','MATCH PLACEMENT BANNER'],
+  ['match-results-statistics-card',820,420,'panel','MATCH RESULTS STATISTICS'],
+  ['knockdown-feed-notification',760,190,'feed','KNOCKDOWN FEED NOTIFICATION'],
+  ['respawn-beacon-location-marker',520,600,'marker','RESPAWN BEACON MARKER'],
+  ['reconnect-session-warning',700,210,'panel','RECONNECT SESSION WARNING'],
+  ['survival-resource-counter-strip',740,170,'badge','SURVIVAL RESOURCE COUNTERS'],
+  ['vehicle-speed-distance-gauge',580,580,'reticle','VEHICLE SPEED GAUGE'],
+  ['vehicle-damage-condition-panel',720,230,'panel','VEHICLE CONDITION PANEL'],
+  ['weapon-reload-progress-indicator',760,180,'bar','WEAPON RELOAD PROGRESS'],
+  ['ability-cooldown-status-strip',860,190,'bar','ABILITY COOLDOWN STATUS'],
+  ['spectator-camera-control-strip',820,200,'panel','SPECTATOR CAMERA CONTROLS']
  ];
 }
 function buildGeneArtUiSpecializedComponents(pack){
