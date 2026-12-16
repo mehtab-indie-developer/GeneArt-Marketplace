@@ -4542,8 +4542,10 @@ const ASSETS = [
         "platform": "Blender 4.5+ · 169.0 KB · click Get Add-on to download",
         "url": "https://extensions.blender.org/add-ons/bool-tool/"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Blender mark from Simple Icons. Bool Tool is a Blender extension; the card identifies its host application rather than displaying an invented add-on logo.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
   "id": "looptools-blender",
   "name": "LoopTools",
@@ -4622,7 +4624,9 @@ const ASSETS = [
       "url": "https://extensions.blender.org/add-ons/looptools/"
     }
   ],
-  "previewSourceUrl": "https://blenderartists.org/t/how-do-i-improve-my-topology-and-techniques/1476535"
+  "previewSourceUrl": "https://blenderartists.org/t/how-do-i-improve-my-topology-and-techniques/1476535",
+    "previewNote": "Official Blender mark from Simple Icons. LoopTools is a Blender extension; the card identifies its host application rather than a separate extension mark.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
 },
   {
     "id": "f2-blender",
@@ -4699,8 +4703,10 @@ const ASSETS = [
         "platform": "Blender 4.2+ · 5.4 KB · click Get Add-on to download",
         "url": "https://extensions.blender.org/add-ons/f2/"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Blender mark from Simple Icons. F2 is a Blender extension; the card identifies its host application rather than displaying an invented add-on logo.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
   "id": "texel-density-checker-blender",
   "name": "Texel Density Checker",
@@ -4780,7 +4786,9 @@ const ASSETS = [
       "url": "https://extensions.blender.org/add-ons/texel-density-checker/"
     }
   ],
-  "previewSourceUrl": "https://garagefarm.net/blog/a-texel-density-walkthrough-for-blender-artists"
+  "previewSourceUrl": "https://garagefarm.net/blog/a-texel-density-walkthrough-for-blender-artists",
+    "previewNote": "Official Blender mark from Simple Icons. Texel Density Checker is a Blender extension; the card identifies its host application rather than a separate extension mark.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
 },
   {
   "id": "ucupaint-blender",
@@ -14230,8 +14238,10 @@ const ASSETS = [
         "platform": "v1.1.65 · .NET loader package",
         "url": "https://github.com/KhronosGroup/OpenXR-SDK/releases/download/release-1.1.65/OpenXR.Loader.1.1.65.nupkg"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official OpenXR word mark from Khronos, the standards organisation behind OpenXR.",
+    "previewSourceUrl": "https://www.khronos.org/legal/trademarks"
+},
   {
     "id": "opencolorio-sdk",
     "name": "OpenColorIO",
@@ -14327,8 +14337,10 @@ const ASSETS = [
         "platform": "Source archives and release notes",
         "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO/releases"
       }
-    ]
-  },
+    ],
+    "previewNote": "OpenColorIO project favicon from the upstream project's own documentation assets.",
+    "previewSourceUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/main/docs/site/homepage/static/images/favicon.png"
+},
   {
     "id": "art-polyhaven-hdri-kloofendal_overcast",
     "name": "Kloofendal Overcast",
@@ -15790,8 +15802,10 @@ const ASSETS = [
         "platform": "Windows installer · Linux preview package · source build",
         "url": "https://o3de.org/download/"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Open 3D Engine project wordmark from the O3DE artwork repository.",
+    "previewSourceUrl": "https://github.com/o3de/artwork/blob/main/o3de/Depricated/01_O3DE_Color%20Logo%20with%20Wordmark/O3DE%20Color%20Logo.svg"
+},
   {
     "id": "defold-engine",
     "name": "Defold",
@@ -16257,8 +16271,10 @@ const ASSETS = [
         "platform": "Windows · macOS · Linux · x64 / ARM builds",
         "url": "https://code.visualstudio.com/Download"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Visual Studio Code stable product mark from Microsoft.",
+    "previewSourceUrl": "https://code.visualstudio.com/assets/branding/code-stable.png"
+},
   {
     "id": "visual-studio-community",
     "name": "Visual Studio Community",
@@ -16513,8 +16529,10 @@ const ASSETS = [
         "platform": "Windows · macOS",
         "url": "https://desktop.github.com/"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official GitHub Desktop application logo from its upstream repository.",
+    "previewSourceUrl": "https://github.com/desktop/desktop/blob/development/app/static/common/logo-64x64%402x.png"
+},
   {
     "id": "xcode-ide",
     "name": "Xcode",
@@ -16683,8 +16701,10 @@ const ASSETS = [
         "platform": "Official GitHub release · ZIP add-on",
         "url": "https://github.com/domlysz/BlenderGIS/releases/tag/2215"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Blender mark from Simple Icons. The card identifies the host application because this extension has no separately verified product logo.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
     "id": "measureit-blender",
     "name": "MeasureIt",
@@ -16751,8 +16771,10 @@ const ASSETS = [
         "platform": "Official Blender Extensions page · install from Blender",
         "url": "https://extensions.blender.org/add-ons/measureit/"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Blender mark from Simple Icons. The card identifies the host application because this extension has no separately verified product logo.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
     "id": "extra-mesh-objects-blender",
     "name": "Extra Mesh Objects",
@@ -16816,8 +16838,10 @@ const ASSETS = [
         "platform": "Official Blender Extensions page · install from Blender",
         "url": "https://extensions.blender.org/add-ons/extra-mesh-objects/"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Blender mark from Simple Icons. The card identifies the host application because this extension has no separately verified product logo.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
     "id": "tissue-blender",
     "name": "Tissue",
@@ -16882,8 +16906,10 @@ const ASSETS = [
         "platform": "Official Blender Extensions page · install from Blender",
         "url": "https://extensions.blender.org/add-ons/tissue/"
       }
-    ]
-  },
+    ],
+    "previewNote": "Project-provided Tissue cover image from the official upstream repository. This is a project cover image, not a GeneArt-generated logo.",
+    "previewSourceUrl": "https://github.com/alessandro-zomparelli/tissue/blob/master/docs/images/cover.jpg"
+},
   {
     "id": "sverchok-blender",
     "name": "Sverchok",
@@ -16955,8 +16981,10 @@ const ASSETS = [
         "platform": "GitHub release notes and packages",
         "url": "https://github.com/nortikin/sverchok/releases"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Blender mark from Simple Icons. The card identifies the host application because this extension has no separately verified product logo.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
     "id": "cesium-for-unreal",
     "name": "Cesium for Unreal",
@@ -17025,8 +17053,10 @@ const ASSETS = [
         "platform": "Official GitHub release · choose your Unreal Engine ZIP",
         "url": "https://github.com/CesiumGS/cesium-unreal/releases/tag/v2.32.0"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Cesium for Unreal plugin icon from the upstream project repository.",
+    "previewSourceUrl": "https://github.com/CesiumGS/cesium-unreal/blob/main/Resources/Icon128.png"
+},
   {
     "id": "nvidia-dlss-unreal",
     "name": "NVIDIA DLSS for Unreal Engine",
@@ -17100,8 +17130,10 @@ const ASSETS = [
         "platform": "NVIDIA Developer Forums · previous releases",
         "url": "https://forums.developer.nvidia.com/t/nvidia-dlss-unreal-engine-plugin-archive/377564"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official NVIDIA brand mark from Simple Icons, used to identify the NVIDIA DLSS Unreal Engine plugin.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
     "id": "gltfruntime-unreal",
     "name": "glTFRuntime",
@@ -17175,8 +17207,10 @@ const ASSETS = [
         "platform": "Official documentation repository",
         "url": "https://github.com/rdeioris/glTFRuntime-docs"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official glTFRuntime plugin icon from the upstream repository.",
+    "previewSourceUrl": "https://github.com/rdeioris/glTFRuntime/blob/master/Resources/Icon128.png"
+},
   {
     "id": "steam-audio-unreal",
     "name": "Steam Audio for Unreal Engine",
@@ -17244,8 +17278,10 @@ const ASSETS = [
         "platform": "Official Valve downloads · Unreal Engine plugin ZIP",
         "url": "https://valvesoftware.github.io/steam-audio/downloads.html"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Steam Audio Unreal plugin icon from Valve's upstream repository.",
+    "previewSourceUrl": "https://github.com/ValveSoftware/steam-audio/blob/master/unreal/src/SteamAudioUnreal/Plugins/SteamAudio/Resources/Icon128.png"
+},
   {
     "id": "cinemachine-unity",
     "name": "Cinemachine",
@@ -17312,8 +17348,10 @@ const ASSETS = [
         "platform": "Unity Registry · com.unity.cinemachine",
         "url": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-cinemachine"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Unity publisher mark from Simple Icons. Cinemachine is a Unity package; the card identifies its host ecosystem.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
     "id": "probuilder-unity",
     "name": "ProBuilder",
@@ -17379,8 +17417,10 @@ const ASSETS = [
         "platform": "Unity Registry · com.unity.probuilder",
         "url": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-probuilder"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Unity publisher mark from Simple Icons. ProBuilder is a Unity package; the card identifies its host ecosystem.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
     "id": "input-system-unity",
     "name": "Input System",
@@ -17449,8 +17489,10 @@ const ASSETS = [
         "platform": "Unity Registry · com.unity.inputsystem",
         "url": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-inputsystem"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Unity publisher mark from Simple Icons. Input System is a Unity package; the card identifies its host ecosystem.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
     "id": "addressables-unity",
     "name": "Addressables",
@@ -17517,8 +17559,10 @@ const ASSETS = [
         "platform": "Unity Registry · com.unity.addressables",
         "url": "https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/packages-all/pack-safe/com-unity-addressables"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Unity publisher mark from Simple Icons. Addressables is a Unity package; the card identifies its host ecosystem.",
+    "previewSourceUrl": "https://github.com/simple-icons/simple-icons"
+},
   {
     "id": "terrain3d-godot",
     "name": "Terrain3D",
@@ -17591,8 +17635,10 @@ const ASSETS = [
         "platform": "Official Terrain3D documentation",
         "url": "https://terrain3d.readthedocs.io/en/stable/docs/installation.html"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Terrain3D project icon from its upstream repository.",
+    "previewSourceUrl": "https://github.com/TokisanGames/Terrain3D/blob/main/project/icon.png"
+},
   {
     "id": "phantom-camera-godot",
     "name": "Phantom Camera",
@@ -17664,8 +17710,10 @@ const ASSETS = [
         "platform": "Official Phantom Camera documentation",
         "url": "https://phantom-camera.dev/overview/installation"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Phantom Camera plugin logo from its upstream repository.",
+    "previewSourceUrl": "https://github.com/ramokz/phantom-camera/blob/main/addons/phantom_camera/icons/phantom_camera_logo.png"
+},
   {
     "id": "dialogic-godot",
     "name": "Dialogic 2",
@@ -17739,8 +17787,10 @@ const ASSETS = [
         "platform": "Official documentation and guides",
         "url": "https://docs.dialogic.pro/"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Dialogic project logo from its upstream repository.",
+    "previewSourceUrl": "https://github.com/dialogic-godot/dialogic/blob/main/addons/dialogic/Editor/Images/dialogic-logo.svg"
+},
   {
     "id": "gitlens-vscode",
     "name": "GitLens for VS Code",
@@ -17808,8 +17858,10 @@ const ASSETS = [
         "platform": "Official Visual Studio Marketplace extension · eamodio.gitlens",
         "url": "https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official GitLens project icon from the GitKraken-maintained VS Code extension repository.",
+    "previewSourceUrl": "https://github.com/gitkraken/vscode-gitlens/blob/main/images/dark/icon-gitlens-filled-orange.svg"
+},
   {
     "id": "prettier-vscode",
     "name": "Prettier — Code Formatter",
@@ -17878,8 +17930,10 @@ const ASSETS = [
         "platform": "Official Visual Studio Marketplace extension · esbenp.prettier-vscode",
         "url": "https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official Prettier for VS Code extension icon from its upstream repository.",
+    "previewSourceUrl": "https://github.com/prettier/prettier-vscode/blob/main/icon.png"
+},
   {
     "id": "renderdoc",
     "name": "RenderDoc",
@@ -17952,8 +18006,10 @@ const ASSETS = [
         "platform": "Official RenderDoc download portal",
         "url": "https://renderdoc.org/builds"
       }
-    ]
-  },
+    ],
+    "previewNote": "Official RenderDoc project logo from its upstream repository.",
+    "previewSourceUrl": "https://github.com/baldurk/renderdoc/blob/v1.x/docs/imgs/logo.png"
+},
   {
     "id": "tracy-profiler",
     "name": "Tracy Profiler",
@@ -18027,8 +18083,10 @@ const ASSETS = [
         "platform": "Official project and documentation",
         "url": "https://tracy.nereid.pl/"
       }
-    ]
-  }
+    ],
+    "previewNote": "Official Tracy Profiler application icon from its upstream repository.",
+    "previewSourceUrl": "https://github.com/wolfpld/tracy/blob/master/icon/icon.png"
+}
 ,
   /* GENEART_UPLOADED_PAINTINGS_BEGIN */
   ...[
@@ -23760,7 +23818,7 @@ function assetCard(asset) {
       : asset.modelViewer === 'drive-gltf' || asset.modelViewer === 'usdz'
         ? modelCardPreviewMarkup(asset)
         : isToolLogo
-      ? '<div class="ga-tool-card-art"><img src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(asset.name) + ' official product logo" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="ga-tool-image-unavailable" hidden>OFFICIAL LOGO UNAVAILABLE</span></div>'
+      ? '<div class="ga-tool-card-art"><img src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(asset.name) + ' official publisher or host application logo" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="ga-tool-image-unavailable" hidden>OFFICIAL LOGO UNAVAILABLE</span></div>'
       : '<img src="' + escapeHTML(previewSrc) + '" alt="' + escapeHTML(asset.name) + ' artwork preview" loading="lazy" decoding="async" fetchpriority="low"' +
         (isToolListing ? ' data-tool-id="' + escapeHTML(asset.id) + '" onerror="geneArtToolCardImageFallback(this)"' : '') + '>';
 
