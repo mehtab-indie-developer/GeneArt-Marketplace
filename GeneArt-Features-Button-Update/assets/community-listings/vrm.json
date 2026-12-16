@@ -1,0 +1,54 @@
+[
+  {
+    "id": "community-vrm-7b2f317b-3dea-478b-b861-3e8469cc6bc9",
+    "category": "VRoid / VRM",
+    "name": "cate girl",
+    "description": "it has big ears animated rigged",
+    "creatorName": "no creator attribute",
+    "creatorUrl": "",
+    "license": "CC0 / Public Domain",
+    "tags": [
+      "vrm"
+    ],
+    "previewImages": [
+      "https://raw.githubusercontent.com/mehtab-indie-developer/GeneArt-Marketplace/main/GeneArt-Features-Button-Update/assets/marketplace-previews/vroid-vrm/cate-girl/vrm-1-p-2-934820df-b1d7-4b40-b6d0-f0b8f4444e93.png",
+      "https://raw.githubusercontent.com/mehtab-indie-developer/GeneArt-Marketplace/main/GeneArt-Features-Button-Update/assets/marketplace-previews/vroid-vrm/cate-girl/vrm-1-p-3-03a8302b-babc-48c9-a624-9225cc41dc94.png",
+      "https://raw.githubusercontent.com/mehtab-indie-developer/GeneArt-Marketplace/main/GeneArt-Features-Button-Update/assets/marketplace-previews/vroid-vrm/cate-girl/vrm1-p-1-d3860d55-2aaa-46b6-a7ef-3dc6abb2e46d.png"
+    ],
+    "vrmDownloadUrl": "https://drive.google.com/uc?export=download&id=1jDaZpt_dR-WJpfm9dzszeJU7iPw0ar-W",
+    "downloadLinks": [
+      {
+        "name": "Google Drive",
+        "downloadUrl": "https://drive.google.com/uc?export=download&id=1jDaZpt_dR-WJpfm9dzszeJU7iPw0ar-W",
+        "method": "Google Drive download URL prepared"
+      }
+    ],
+    "fields": {
+      "creatorName": "no creator attribute",
+      "shortDescription": "black cute cate",
+      "fullDescription": "it has big ears animated rigged",
+      "license": "CC0 / Public Domain",
+      "tags": "vrm",
+      "avatarType": "VRoid character",
+      "vrmVersion": "VRM 0.x",
+      "modelVersion": "1.0.0",
+      "polygonCount": "30000",
+      "textureResolution": "2k",
+      "humanoidRig": "Supported",
+      "expressions": [
+        "Joy",
+        "Angry",
+        "Sorrow",
+        "Fun"
+      ],
+      "eyeTracking": "Not supported",
+      "lipSync": "Supported",
+      "springBones": "Included",
+      "commercialUse": "Allowed",
+      "modification": "Allowed",
+      "redistribution": "Allowed"
+    },
+    "createdAt": "2026-12-16T09:50:50.997Z",
+    "status": "published"
+  }
+]
