@@ -134,6 +134,28 @@ function cleanSlug(value) {
   return String(value || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
+function normalizeMaterialName(value) {
+  return String(value || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
+function collectMaterialNameKeys(source, names) {
+  const pattern = /(?:["']name["']|\\bname)\\s*:\\s*["']([^"'\\r\\n]+)["']/gi;
+  for (const match of source.matchAll(pattern)) {
+    const key = normalizeMaterialName(match[1]);
+    if (key) names.add(key);
+  }
+}
+
+function getExistingMaterialNameKeys(root, appSource) {
+  const names = new Set();
+  collectMaterialNameKeys(appSource, names);
+  for (const filename of ['texture-library.js', 'texture-library-batch-02.js']) {
+    const fullPath = path.join(root, filename);
+    if (fs.existsSync(fullPath)) collectMaterialNameKeys(fs.readFileSync(fullPath, 'utf8'), names);
+  }
+  return names;
+}
+
 function getLegacyTextureIds(root) {
   const ids = new Set();
   for (const filename of ['texture-library.js', 'texture-library-batch-02.js']) {
@@ -346,6 +368,7 @@ async function main() {
   const indexPath = path.join(ROOT, 'index.html');
   let app = fs.readFileSync(appPath, 'utf8');
   const legacyIds = getLegacyTextureIds(ROOT);
+  const existingMaterialNameKeys = getExistingMaterialNameKeys(ROOT, app);
 
   // Remove any overlap imported by an earlier run before topping up the target.
   for (const legacyId of legacyIds) {
@@ -386,8 +409,10 @@ async function main() {
     ? fs.readFileSync(legacyLibraryPath, 'utf8')
     : '';
 
-  const alreadyUsed = (assetId) => {
+  const alreadyUsed = (assetId, meta) => {
     const slug = cleanSlug(assetId);
+    const nameKey = normalizeMaterialName(meta && meta.name);
+    if (nameKey && existingMaterialNameKeys.has(nameKey)) return true;
     if (legacyIds.has(slug)) return true;
     const knownIds = [
       'polyhaven-new-texture-' + slug,
@@ -414,7 +439,7 @@ async function main() {
     .filter(([assetId, meta]) => {
       const category = String(meta && meta.category || '').split('/')[0].trim().toLowerCase();
       return meta && meta.type === 1 && meta.thumbnail_url && meta.name &&
-        category && category !== 'metal' && meta.prepaid !== true && !alreadyUsed(assetId);
+        category && category !== 'metal' && meta.prepaid !== true && !alreadyUsed(assetId, meta);
     })
     .sort((a, b) => Number(b[1].download_count || 0) - Number(a[1].download_count || 0));
 
@@ -442,14 +467,22 @@ async function main() {
 
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'geneart-new-textures-'));
   const newEntries = [];
+  const importedNameKeys = new Set(existingMaterialNameKeys);
   const skipped = [];
   try {
     for (const [assetId, meta] of balancedCandidates) {
       if (newEntries.length >= remaining) break;
+      const nameKey = normalizeMaterialName(meta && meta.name);
+      if (nameKey && importedNameKeys.has(nameKey)) {
+        skipped.push({ id: assetId, reason: 'Duplicate material name: ' + meta.name });
+        console.log('Skipped duplicate material name:', meta.name, '(' + assetId + ')');
+        continue;
+      }
       try {
         const fileInfo = await getJson(API + '/files/' + assetId);
         const result = await importOne(assetId, meta, fileInfo, tempRoot);
         newEntries.push(result.entry);
+        if (nameKey) importedNameKeys.add(nameKey);
         console.log('Imported new texture: ' + result.entry.name +
           ' (' + result.entry.subcategories.join(' / ') + ') · ' +
           result.bytes + ' package bytes');
