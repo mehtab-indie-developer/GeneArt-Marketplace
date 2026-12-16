@@ -297,9 +297,13 @@
       : null;
     if (!select) return;
     const button = select.parentElement && select.parentElement.querySelector('[data-download-material]');
-    if (!button || !/JPG MAP/i.test(button.textContent || '')) return;
-    if (select.value === '1K' || select.value === '2K') {
-      button.textContent = '↓ DOWNLOAD ' + select.value + ' JPG MAP';
+    const selected = String(select.value || '').toUpperCase();
+    const resolution = selected.startsWith('1K') ? '1K' : selected.startsWith('2K') ? '2K' : '';
+    if (!button || !resolution) return;
+    if (/JPG MAP/i.test(button.textContent || '') || selected.includes('JPG')) {
+      button.textContent = '↓ DOWNLOAD ' + resolution + ' JPG MAP';
+    } else {
+      button.textContent = '↓ DOWNLOAD ' + resolution + ' PBR ZIP';
     }
   });
 
