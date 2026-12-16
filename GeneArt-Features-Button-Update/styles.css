@@ -11759,3 +11759,48 @@ body.ga-app-preview-open{overflow:hidden}
   object-fit:contain;
   object-position:center;
 }
+
+/* Official tool marks: keep real publisher icons clear without fabricated artwork fallbacks. */
+.asset-preview-tool-logo{
+  background:radial-gradient(circle at 50% 42%,rgba(76,157,198,.18),transparent 58%),linear-gradient(145deg,#13253a,#080f19);
+}
+.ga-tool-card-art{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+.ga-tool-card-art img{
+  display:block;
+  width:min(54%,160px);
+  height:min(64%,160px);
+  object-fit:contain;
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,.32));
+  transition:transform .35s ease;
+}
+.asset-card-tool:hover .ga-tool-card-art img{
+  transform:translateY(-4px) scale(1.035);
+}
+.ga-tool-image-unavailable{
+  position:absolute;
+  inset:auto 14px 14px;
+  z-index:3;
+  display:grid;
+  place-items:center;
+  min-height:46px;
+  padding:10px;
+  border:1px solid rgba(203,219,236,.28);
+  border-radius:8px;
+  background:rgba(6,12,22,.72);
+  color:#dbe5f0;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-align:center;
+}
+.ga-tool-card-art .ga-tool-image-unavailable{
+  position:relative;
+  inset:auto;
+  width:min(82%,240px);
+}
