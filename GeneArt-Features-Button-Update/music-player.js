@@ -20,14 +20,25 @@ subcategories:['Music'],downloadFormats:['MP3'],creatorName:'ZGene Network Studi
 platforms:[{name:'Web',icon:'◎'}],tags:['original music','cinematic','uplifting','inspirational'],
 featured:true,date:'2026-12-15',downloads:[],musicPlayer:true,musicScene:'sunrise-ascent',musicTrackKey:'let-them-rise',audioPublished:true};
 if(!ASSETS.some(item=>item&&item.id===riseTrack.id))ASSETS.push(riseTrack);
+const moonTrack={id:'zgn-follon-moon',name:'Follon Moon',category:'Audio',type:'audio',price:'Free',
+image:'assets/audio-previews/follon-moon-banner.webp',audioFile:'assets/Follon Moon Main.mp3',
+audioFilename:'Follon Moon Main.mp3',sizeBytes:1250320,description:'A moonlit anime-fantasy soundtrack from ZGene Network Studio. Under a fractured crescent moon, a lone traveller watches meteors cross a quiet lake as luminous ash drifts through the night.',
+format:'MP3 (.mp3)',fileSize:'1.2 MB',compatibility:'Web browsers and audio players supporting MPEG audio',
+audioType:'Original music',duration:'Auto-detected',durationSeconds:0,sampleRate:'MP3 audio',
+subcategories:['Music'],downloadFormats:['MP3'],creatorName:'ZGene Network Studio',creatorOrigin:'human',
+platforms:[{name:'Web',icon:'◎'}],tags:['original music','anime soundtrack','moonlit fantasy','falling stars','dreamlike'],
+featured:true,date:'2026-12-16',downloads:[],musicPlayer:true,musicScene:'fallen-moon',musicTrackKey:'follon-moon',audioPublished:true};
+if(!ASSETS.some(item=>item&&item.id===moonTrack.id))ASSETS.push(moonTrack);
 function musicCard(asset){
  const saved=Array.isArray(state.saved)&&state.saved.includes(asset.id);
  const cardScene=asset.musicScene==='sunrise-ascent'
  ?'<span class="ga-rise-card-sun"></span><span class="ga-rise-card-ray"></span><span class="ga-rise-card-ridge"></span><span class="ga-music-card-title">LET THEM RISE</span><span class="ga-music-card-studio">ZGENE NETWORK STUDIO</span>'
+ :asset.musicScene==='fallen-moon'
+ ?'<img class="ga-moon-card-image" src="assets/audio-previews/follon-moon-banner.webp" alt="Anime girl beneath a fractured moon"><span class="ga-moon-card-shimmer"></span><span class="ga-music-card-title">FOLLON MOON</span><span class="ga-music-card-studio">ZGENE NETWORK STUDIO</span>'
  :'<span class="ga-music-card-moon"></span><span class="ga-music-card-tree ga-music-card-tree-a"></span><span class="ga-music-card-tree ga-music-card-tree-b"></span><span class="ga-music-card-track"></span><span class="ga-music-card-train"></span><span class="ga-music-card-title">LOST IN THE SHADOWS</span><span class="ga-music-card-studio">ZGENE NETWORK STUDIO</span>';
  return '<article class="asset-card asset-card-audio ga-music-track-card" data-audio-asset="'+escapeHTML(asset.id)+'">'+
  '<a class="asset-card-link" href="#asset-'+escapeHTML(asset.id)+'" data-open-asset="'+escapeHTML(asset.id)+'" aria-label="Open '+escapeHTML(asset.name)+' details">'+
- '<div class="asset-preview asset-preview-audio ga-music-card-art'+(asset.musicScene==='sunrise-ascent'?' ga-rise-card-art':'')+'">'+
+ '<div class="asset-preview asset-preview-audio ga-music-card-art'+(asset.musicScene==='sunrise-ascent'?' ga-rise-card-art':asset.musicScene==='fallen-moon'?' ga-moon-card-art':'')+'">'+
  cardScene+
  '<span class="asset-kind">Audio</span><span class="asset-hover-hint" aria-hidden="true">OPEN ASSET <b>↗</b></span></div>'+
  '<div class="asset-body"><span class="asset-category">Audio</span>'+
@@ -56,7 +67,26 @@ function riseSceneMarkup(asset){
  '<div class="ga-music-bottom-row"><span data-ga-music-file-state>CHECKING ORIGINAL MP3 AVAILABILITY</span><label>VOLUME <input type="range" min="0" max="1" step=".01" value=".82" data-ga-music-volume aria-label="Music volume"></label></div><div class="ga-music-waveform" aria-hidden="true">'+waves+'</div></div>'+
  '<audio data-ga-music-audio preload="none" playsinline aria-label="'+escapeHTML(asset.name)+' by ZGene Network Studio"></audio></section>';
 }
+function moonSceneMarkup(asset){
+ const stars=Array.from({length:42},(_,i)=>'<i style="left:'+((i*37+11)%100)+'%;top:'+((i*23+7)%82)+'%;--moon-delay:-'+(((i*13)%90)/10).toFixed(1)+'s;--moon-duration:'+(5+((i*17)%80)/10).toFixed(1)+'s;--moon-size:'+(1+((i*7)%3))+'px"></i>').join('');
+ const ash=Array.from({length:34},(_,i)=>'<i style="left:'+((i*31+5)%100)+'%;top:'+(45+((i*19)%55))+'%;--ash-delay:-'+(((i*17)%100)/10).toFixed(1)+'s;--ash-duration:'+(8+((i*11)%90)/10).toFixed(1)+'s;--ash-drift:'+(((i*29)%120)-60)+'px;--ash-size:'+(2+((i*5)%4))+'px"></i>').join('');
+ const meteors=Array.from({length:6},(_,i)=>'<i style="left:'+((i*23+4)%90)+'%;top:'+((i*17+8)%48)+'%;--meteor-delay:-'+(((i*13)%60)/10).toFixed(1)+'s;--meteor-duration:'+(4+((i*7)%30)/10).toFixed(1)+'s"></i>').join('');
+ const waves=Array.from({length:42},(_,i)=>'<i style="--music-wave-height:'+(18+Math.round(Math.abs(Math.sin(i*1.7)*Math.cos(i*.39))*70))+'%;--music-wave-delay:-'+(((i*17)%80)/100).toFixed(2)+'s"></i>').join('');
+ return '<section class="ga-music-hero ga-moon-hero" data-ga-music-hero aria-label="Follon Moon anime night music scene">'+
+ '<div class="ga-moon-art-layer"><img src="assets/audio-previews/follon-moon-banner.webp" alt="" fetchpriority="high"></div>'+
+ '<div class="ga-moon-atmosphere"></div><div class="ga-moon-star-layer" aria-hidden="true">'+stars+'</div>'+
+ '<div class="ga-moon-meteor-layer" aria-hidden="true">'+meteors+'</div><div class="ga-moon-ash-layer" aria-hidden="true">'+ash+'</div>'+
+ '<div class="ga-music-scene-vignette"></div>'+
+ '<div class="ga-music-scene-topline"><span>ZGNS / ORIGINAL SOUNDTRACK</span><span>WHERE THE LAST MOON FALLS</span></div>'+
+ '<div class="ga-music-hero-copy"><small>AN ANIME-FANTASY NIGHT JOURNEY</small><h1>'+escapeHTML(asset.name)+'</h1><p>Watch the stars fall. Let the night carry the melody.</p></div>'+
+ '<div class="ga-music-scene-state" data-ga-music-status><i></i><span>CHECKING STUDIO MASTER</span></div>'+
+ '<div class="ga-music-player-overlay"><div class="ga-music-control-row"><button class="ga-music-play-button" type="button" data-ga-music-play disabled aria-disabled="true"><span>▶</span><b>PLAY TRACK</b></button><button class="ga-music-fullscreen-button" type="button" data-ga-music-fullscreen>⛶ FULL SCREEN SCENE</button></div>'+
+ '<div class="ga-music-timeline"><span data-ga-music-current>0:00</span><input type="range" min="0" max="1000" value="0" step="1" data-ga-music-seek disabled aria-label="Seek through music"><span data-ga-music-duration>'+escapeHTML(asset.duration)+'</span></div>'+
+ '<div class="ga-music-bottom-row"><span data-ga-music-file-state>CHECKING ORIGINAL MP3 AVAILABILITY</span><label>VOLUME <input type="range" min="0" max="1" step=".01" value=".82" data-ga-music-volume aria-label="Music volume"></label></div><div class="ga-music-waveform" aria-hidden="true">'+waves+'</div></div>'+
+ '<audio data-ga-music-audio preload="none" playsinline aria-label="'+escapeHTML(asset.name)+' by ZGene Network Studio"></audio></section>';
+}
 function sceneMarkup(asset){
+ if(asset.musicScene==='fallen-moon')return moonSceneMarkup(asset);
  if(asset.musicScene==='sunrise-ascent')return riseSceneMarkup(asset);
  const leaves=Array.from({length:30},(_,i)=>'<i class="ga-music-leaf" style="left:'+((i*37+6)%100)+'%;--leaf-delay:-'+(((i*13)%95)/10).toFixed(1)+'s;--leaf-duration:'+(7+((i*7)%80)/10).toFixed(1)+'s;--leaf-drift:'+(((i*29)%150)-75)+'px;--leaf-size:'+(7+((i*11)%11))+'px;--leaf-rotation:'+(((i*47)%520)+240)+'deg"></i>').join('');
  const fireflies=Array.from({length:16},(_,i)=>'<i class="ga-music-firefly" style="left:'+((i*61+7)%100)+'%;top:'+(20+(i*31)%65)+'%;--firefly-delay:-'+(((i*17)%70)/10).toFixed(1)+'s"></i>').join('');
@@ -83,7 +113,7 @@ function showMusic(asset){
  const related=ASSETS.filter(x=>x&&x.id!==asset.id&&x.category==='Audio'&&x.musicPlayer===true&&x.creatorName===asset.creatorName).slice(0,3);
  const relatedHtml=related.length?'<section class="ga-music-related"><div class="ga-music-section-heading"><div><small>FROM THE SAME STUDIO</small><h2>More original music</h2></div><span>ZGENE NETWORK STUDIO</span></div><div class="ga-music-related-grid">'+related.map(musicCard).join('')+'</div></section>':
  '<section class="ga-music-related"><div class="ga-music-section-heading"><div><small>KEEP LISTENING</small><h2>Related music</h2></div><span>ZGENE NETWORK STUDIO</span></div><div class="ga-music-related-empty">More original music from ZGene Network Studio will appear here as new tracks are added.</div></section>';
- openModal('<div class="audio-detail-page ga-music-detail-page"><header class="audio-detail-header ga-music-detail-header"><button class="audio-back-link" type="button" data-ga-music-back>← <span>BACK TO MUSIC LIBRARY</span></button><div class="audio-header-title"><span>GENEART / ORIGINAL MUSIC</span><strong>ZGENE NETWORK STUDIO</strong></div><span class="audio-demo-badge ga-music-original-badge">STUDIO ORIGINAL</span></header>'+
+ openModal('<div class="audio-detail-page ga-music-detail-page'+(asset.musicScene==='fallen-moon'?' ga-moon-detail-page':'')+'"><header class="audio-detail-header ga-music-detail-header"><button class="audio-back-link" type="button" data-ga-music-back>← <span>BACK TO MUSIC LIBRARY</span></button><div class="audio-header-title"><span>GENEART / ORIGINAL MUSIC</span><strong>ZGENE NETWORK STUDIO</strong></div><span class="audio-demo-badge ga-music-original-badge">STUDIO ORIGINAL</span></header>'+
  sceneMarkup(asset)+'<section class="ga-music-details"><div class="ga-music-details-main"><div class="ga-music-detail-kicker">ORIGINAL MUSIC · ZGNS COLLECTION</div><h2 id="modalTitle">'+escapeHTML(asset.name)+'</h2><p class="ga-music-description">'+escapeHTML(asset.description)+'</p><div class="ga-music-tags">'+tags+'</div></div>'+
  '<div class="ga-music-details-side"><div class="ga-music-metadata"><div><small>CREATOR</small><strong>'+escapeHTML(asset.creatorName)+'</strong></div><div><small>DURATION</small><strong>'+escapeHTML(asset.duration)+'</strong></div><div><small>FORMAT</small><strong>'+escapeHTML(asset.format)+'</strong></div><div><small>QUALITY</small><strong>'+escapeHTML(asset.sampleRate)+'</strong></div><div><small>FILE SIZE</small><strong>'+escapeHTML(asset.fileSize)+'</strong></div><div><small>COLLECTION</small><strong>ZGene Original Music</strong></div></div>'+
  '<div class="ga-music-download-row"><a class="ga-music-download-button is-unavailable" data-ga-music-download href="#" aria-disabled="true" tabindex="-1" download="'+escapeHTML(asset.audioFilename)+'"><span>↓</span> DOWNLOAD MP3</a><small data-ga-music-download-note>Original studio master · MP3</small></div><div class="ga-music-studio-signature"><span>COMPOSED &amp; CREATED BY</span><strong>ZGENE NETWORK STUDIO</strong></div></div></section>'+

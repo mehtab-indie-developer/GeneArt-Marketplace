@@ -134,3 +134,49 @@
 @keyframes gaRiseParticle{0%{transform:translate3d(0,0,0) scale(.35);opacity:0}12%{opacity:.95}78%{opacity:.7}100%{transform:translate3d(45px,-115vh,0) scale(1.35);opacity:0}}
 @media(max-width:700px){.ga-rise-mountains-back{bottom:24%;height:44%}.ga-rise-mountains-mid{bottom:14%;height:35%}.ga-rise-mountains-front{height:30%}.ga-rise-hero .ga-music-hero-copy{top:21%}.ga-rise-hero .ga-music-hero-copy h1{font-size:clamp(34px,9vw,62px)}.ga-rise-cloud{filter:blur(10px)}}
 @media(prefers-reduced-motion:reduce){.ga-rise-hero *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* FOLLON MOON — anime night scene, sound-reactive starfall and compact music ad */
+.ga-moon-hero{background:#070d20;border-color:rgba(152,164,255,.34)}
+.ga-moon-art-layer{position:absolute;inset:0;overflow:hidden;background:#09132e}
+.ga-moon-art-layer img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.78) saturate(1.08);transform:scale(1.015)}
+.ga-moon-atmosphere{position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,24,.64),rgba(4,10,35,.12) 58%,rgba(4,8,27,.12)),linear-gradient(0deg,rgba(3,8,25,.84),transparent 48%),linear-gradient(180deg,rgba(4,8,25,.25),transparent 34%);mix-blend-mode:normal}
+.ga-moon-star-layer,.ga-moon-meteor-layer,.ga-moon-ash-layer{position:absolute;z-index:5;inset:0;overflow:hidden;pointer-events:none}
+.ga-moon-star-layer i{position:absolute;width:var(--moon-size);height:var(--moon-size);border-radius:50%;background:#fff;box-shadow:0 0 9px 2px rgba(180,208,255,.75);opacity:.38;animation:gaMoonStarFall var(--moon-duration) linear var(--moon-delay) infinite;animation-play-state:paused}
+.ga-moon-meteor-layer i{position:absolute;width:clamp(48px,7vw,110px);height:2px;border-radius:50%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(222,235,255,.95),#fff);box-shadow:0 0 12px 2px rgba(163,193,255,.8);opacity:0;transform:rotate(-28deg);transform-origin:right center;animation:gaMoonMeteor var(--meteor-duration) ease-in var(--meteor-delay) infinite;animation-play-state:paused}
+.ga-moon-ash-layer i{position:absolute;bottom:-12%;width:var(--ash-size);height:var(--ash-size);border-radius:50%;background:radial-gradient(circle,#fff3d8 0,rgba(189,191,220,.8) 48%,rgba(150,163,206,0) 78%);box-shadow:0 0 9px 2px rgba(186,195,232,.34);opacity:0;animation:gaMoonAsh var(--ash-duration) ease-in-out var(--ash-delay) infinite;animation-play-state:paused}
+.ga-moon-hero .ga-music-scene-vignette{z-index:7;background:linear-gradient(90deg,rgba(4,8,27,.54),transparent 70%),linear-gradient(0deg,rgba(4,8,27,.9),transparent 46%),linear-gradient(180deg,rgba(3,7,22,.22),transparent 34%)}
+.ga-moon-hero .ga-music-scene-topline,.ga-moon-hero .ga-music-hero-copy,.ga-moon-hero .ga-music-scene-state{z-index:8}
+.ga-moon-hero .ga-music-hero-copy>small{color:#c9d4ff}
+.ga-moon-hero .ga-music-hero-copy h1{color:#f5f4ff;text-shadow:0 4px 35px rgba(128,154,255,.55)}
+.ga-moon-hero .ga-music-hero-copy p{color:#e2e7ff}
+.ga-moon-hero .ga-music-scene-state{border-color:rgba(169,185,255,.32);background:rgba(7,12,35,.55);color:#d8e0ff}
+.ga-moon-hero .ga-music-scene-state i{background:#b8c6ff;box-shadow:0 0 14px rgba(167,188,255,.9)}
+.ga-moon-detail-page.is-playing .ga-moon-art-layer img{animation:gaMoonSlowZoom 22s ease-in-out infinite alternate}
+.ga-moon-detail-page.is-playing .ga-moon-star-layer i,.ga-moon-detail-page.is-playing .ga-moon-meteor-layer i,.ga-moon-detail-page.is-playing .ga-moon-ash-layer i{animation-play-state:running}
+.ga-moon-detail-page.is-playing .ga-moon-star-layer i{opacity:.9}
+.ga-moon-hero:fullscreen{width:100vw;height:100vh;min-height:100vh;max-height:none;margin:0;border:0;border-radius:0}
+.ga-moon-hero:fullscreen .ga-moon-art-layer img{object-position:center 48%}
+.ga-moon-card-art{isolation:isolate;background:#0b1635!important}
+.ga-moon-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.8) saturate(1.08);transition:transform .65s ease,filter .65s ease}
+.ga-moon-card-art:after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(4,8,25,.12) 56%,rgba(4,8,25,.88) 100%);pointer-events:none}
+.ga-moon-card-shimmer{position:absolute;z-index:2;inset:-40% auto -40% -45%;width:32%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(221,231,255,.2),transparent);animation:gaMoonCardShine 7s ease-in-out infinite}
+.ga-moon-card-art .ga-music-card-title,.ga-moon-card-art .ga-music-card-studio{z-index:3}
+.ga-music-track-card:hover .ga-moon-card-image{transform:scale(1.06);filter:brightness(.94) saturate(1.16)}
+.ga-moon-detail-page .ga-music-download-button{position:relative;overflow:hidden;border-color:rgba(190,203,255,.62);background:linear-gradient(115deg,#354a91,#26366c 52%,#5365a8);box-shadow:0 0 0 rgba(130,158,255,0);animation:gaMoonDownloadPulse 2.8s ease-in-out infinite}
+.ga-moon-detail-page .ga-music-download-button:after{content:"";position:absolute;top:-35%;bottom:-35%;left:-65%;width:42%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);animation:gaMoonDownloadSweep 3.6s ease-in-out infinite;pointer-events:none}
+.ga-moon-detail-page .ga-music-download-button:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.ga-moon-detail-page .ga-music-download-button.is-unavailable{animation:none;filter:grayscale(1)}
+.ga-moon-detail-page .ga-popup-ad-group{width:min(100%,560px);margin:15px auto 6px;padding:8px 10px;gap:5px;border-color:rgba(158,177,255,.2);border-radius:10px;background:rgba(8,13,34,.55)}
+.ga-moon-detail-page .ga-popup-ad-group .ga-ad-slot-label{font-size:7px;letter-spacing:.16em;color:#8998d0}
+.ga-moon-detail-page .ga-popup-ad-group .ga-ad-slot-frame{width:100%;max-width:468px;min-height:50px;margin-inline:auto;overflow:hidden}
+.ga-moon-detail-page .ga-popup-ad-group .ga-ad-slot-frame iframe{max-width:100%;height:auto;margin-inline:auto}
+@keyframes gaMoonStarFall{0%{transform:translate3d(0,-8vh,0) scale(.5);opacity:0}18%{opacity:.95}82%{opacity:.8}100%{transform:translate3d(18px,115vh,0) scale(1.15);opacity:0}}
+@keyframes gaMoonMeteor{0%,78%{opacity:0;transform:translate3d(-36vw,-12vh,0) rotate(-28deg) scaleX(.45)}82%{opacity:1}100%{opacity:0;transform:translate3d(52vw,28vh,0) rotate(-28deg) scaleX(1.25)}}
+@keyframes gaMoonAsh{0%{transform:translate3d(0,0,0) scale(.5);opacity:0}18%{opacity:.75}80%{opacity:.55}100%{transform:translate3d(var(--ash-drift),-120vh,0) scale(1.2);opacity:0}}
+@keyframes gaMoonSlowZoom{from{transform:scale(1.015)}to{transform:scale(1.09)}}
+@keyframes gaMoonCardShine{0%,70%{transform:translateX(0) rotate(18deg);opacity:0}78%{opacity:1}100%{transform:translateX(560%) rotate(18deg);opacity:0}}
+@keyframes gaMoonDownloadPulse{0%,100%{box-shadow:0 0 0 0 rgba(130,158,255,0)}50%{box-shadow:0 0 24px 2px rgba(130,158,255,.22)}}
+@keyframes gaMoonDownloadSweep{0%,55%{left:-65%;opacity:0}65%{opacity:1}100%{left:130%;opacity:0}}
+@media(max-width:760px){.ga-moon-hero .ga-music-hero-copy{max-width:90%}.ga-moon-hero .ga-music-hero-copy h1{font-size:clamp(38px,9vw,64px)}.ga-moon-hero .ga-music-player-overlay{backdrop-filter:blur(12px)}}
+@media(prefers-reduced-motion:reduce){.ga-moon-detail-page *,.ga-moon-card-art *{animation:none!important;transition:none!important}.ga-moon-detail-page .ga-music-download-button{animation:none!important}}
