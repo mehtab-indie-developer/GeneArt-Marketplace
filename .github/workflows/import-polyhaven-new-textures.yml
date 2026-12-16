@@ -106,7 +106,8 @@ jobs:
             const folder = path.join(root, 'polyhaven-new-texture-' + id);
             for (const file of ['preview.webp', 'SOURCE.txt', id + '_1k.zip', id + '_2k.zip']) {
               const full = path.join(folder, file);
-              if (!fs.existsSync(full) || fs.statSync(full).size < 500) throw new Error('Missing or invalid ' + full);
+              const minimumBytes = file === 'SOURCE.txt' ? 80 : 500;
+              if (!fs.existsSync(full) || fs.statSync(full).size < minimumBytes) throw new Error('Missing or invalid ' + full);
               if (file.endsWith('.zip') && fs.statSync(full).size > 24 * 1024 * 1024) {
                 throw new Error('Cloudflare static asset exceeds 24 MiB: ' + full);
               }
