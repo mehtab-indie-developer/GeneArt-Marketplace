@@ -137,10 +137,18 @@ function showGeneArtVFXAsset(asset) {
   const root = $('#modalContent .ga-vfx-detail-page');
   if (!root) return;
 
-  // Use a real homepage URL for the exit control. A full navigation also clears
-  // stale modal/scroll locks if a previous viewer left the page in a bad state.
+  // Close the in-page detail modal rather than reloading the homepage.
+  // The shared close routine restores the exact card/page scroll position and
+  // clears all modal scroll locks without resetting the user's current listing.
   const backHomeButton = root.querySelector('.ga-vfx-close');
-  if (backHomeButton) backHomeButton.setAttribute('href', './index.html?home=1#top');
+  if (backHomeButton && !backHomeButton.dataset.vfxBackClickBound) {
+    backHomeButton.dataset.vfxBackClickBound = 'true';
+    backHomeButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      closeModal();
+    });
+  }
 
   // Source-pack pages do not start the live canvas runtime, so common actions
   // must be bound here rather than only inside initGeneArtVFXViewport().
