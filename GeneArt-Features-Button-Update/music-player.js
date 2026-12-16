@@ -109,34 +109,27 @@ function showMusic(asset){
  downloadNote.textContent='Original MP3 master not published yet';
  setStatus('MASTER MP3 NOT AVAILABLE','The original studio master has not been published yet.');
 
- const availabilityUrl='/api/audio-master'+(trackKey==='lost-in-the-shadows'?'':'?track='+encodeURIComponent(trackKey));
- const checkMasterAvailability=async()=>{
-   try{
-     const response=await fetch(availabilityUrl,{headers:{Accept:'application/json'},cache:'no-store'});
-     const info=await response.json();
-     if(!page.isConnected)return;
-     if(!response.ok||info.ok!==true||info.available!==true||!info.url||!info.downloadUrl){
-       setStatus('MASTER MP3 NOT PUBLISHED','Playback and download will unlock when the original MP3 is available.');
-       return;
-     }
-     audio.src=info.url;
-     audio.load();
-     play.disabled=false;
-     play.removeAttribute('aria-disabled');
-     seek.disabled=false;
-     download.href=info.downloadUrl;
-     download.classList.remove('is-unavailable');
-     download.removeAttribute('aria-disabled');
-     download.removeAttribute('tabindex');
-     downloadNote.textContent='Original studio master · MP3';
-     setStatus('STUDIO MASTER READY · PRESS PLAY','ORIGINAL MP3 VERIFIED ON GITHUB');
-   }catch(error){
-     if(!page.isConnected)return;
-     setStatus('MASTER CHECK UNAVAILABLE','Playback remains disabled until the original MP3 can be verified.');
-     console.warn('GeneArt could not verify the music master:',error);
-   }
- };
- checkMasterAvailability();
+ const directAudioUrl = new URL(asset.audioFile, document.baseURI).href;
+ audio.src = directAudioUrl;
+ download.href = directAudioUrl;
+ download.classList.remove('is-unavailable');
+ download.removeAttribute('aria-disabled');
+ download.removeAttribute('tabindex');
+ downloadNote.textContent = 'Original MP3 · GeneArt asset library';
+ setStatus('LOADING ORIGINAL MP3','Loading the original music file from GeneArt assets.');
+
+ audio.addEventListener('loadedmetadata',()=>{
+   if(!page.isConnected)return;
+   update();
+   seek.disabled=false;
+ },{once:true});
+ audio.addEventListener('canplay',()=>{
+   if(!page.isConnected)return;
+   play.disabled=false;
+   play.removeAttribute('aria-disabled');
+   setStatus('ORIGINAL MUSIC READY · PRESS PLAY','MP3 LOADED FROM THE GENEART ASSET LIBRARY');
+ },{once:true});
+ audio.load();
  audio.addEventListener('loadedmetadata',update);audio.addEventListener('durationchange',update);audio.addEventListener('timeupdate',update);
  audio.addEventListener('playing',()=>{page.classList.add('is-playing');play.innerHTML='<span>Ⅱ</span><b>PAUSE TRACK</b>';setStatus('NOW PLAYING · ZGENE NETWORK STUDIO','PLAYING · '+asset.name.toUpperCase());});
  audio.addEventListener('pause',()=>{page.classList.remove('is-playing');play.innerHTML='<span>▶</span><b>PLAY TRACK</b>';if(!audio.ended)setStatus('PAUSED','PLAYBACK PAUSED');});
