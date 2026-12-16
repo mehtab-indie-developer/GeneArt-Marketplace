@@ -394,7 +394,7 @@ async function main() {
 
   let html = fs.readFileSync(indexPath, 'utf8');
   if (!/app\.js\?[^"'\s]+/.test(html)) throw new Error('Could not find GeneArt app.js cache reference.');
-  html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-new-polyhaven-pbr-textures-20261215-01');
+  html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-new-polyhaven-pbr-textures-20261216-01');
   fs.writeFileSync(indexPath, html);
 
   console.log('Successfully imported ' + newEntries.length + ' additional Poly Haven PBR textures.');
