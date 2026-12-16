@@ -11696,3 +11696,20 @@ body.ga-app-preview-open{overflow:hidden}
     justify-content: flex-start;
   }
 }
+/* Mobile texture filters: keep category chips in one horizontally scrollable row.
+   This overrides the older compact vertical-list rule above without changing desktop. */
+@media (max-width:700px) {
+  .material-subcategory-filter-panel > .mat-subcat-filter-options {
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    max-height:none;
+    overflow-x:auto;
+    overflow-y:hidden;
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:thin;
+  }
+}
