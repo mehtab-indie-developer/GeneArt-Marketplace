@@ -150,6 +150,50 @@ function showGeneArtVFXAsset(asset) {
     });
   }
 
+  // Source-pack ZIPs are fetched explicitly and saved as a Blob. This avoids
+  // browser/static-host inconsistencies with the download attribute on large files.
+  const sourceZipLink = root.querySelector('.ga-vfx-source-download');
+  if (sourceZipLink && !sourceZipLink.dataset.vfxDownloadClickBound) {
+    sourceZipLink.dataset.vfxDownloadClickBound = 'true';
+    sourceZipLink.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (sourceZipLink.dataset.vfxDownloading === 'true') return;
+      const sourceUrl = sourceZipLink.href;
+      if (!sourceUrl) {
+        showToast('The original VFX ZIP URL is missing.');
+        return;
+      }
+      const originalLabel = sourceZipLink.textContent;
+      sourceZipLink.dataset.vfxDownloading = 'true';
+      sourceZipLink.setAttribute('aria-busy', 'true');
+      sourceZipLink.textContent = 'PREPARING SOURCE ZIP…';
+      try {
+        const response = await fetch(sourceUrl, { credentials: 'same-origin', cache: 'force-cache' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const blob = await response.blob();
+        if (!blob.size) throw new Error('The ZIP file is empty.');
+        const objectUrl = URL.createObjectURL(blob);
+        const downloadLink = document.createElement('a');
+        downloadLink.href = objectUrl;
+        downloadLink.download = sourceZipLink.getAttribute('download') || 'source-pack.zip';
+        downloadLink.style.display = 'none';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
+        showGeneArtDownloadAnimation(asset.name, 'ORIGINAL SOURCE ZIP');
+      } catch (error) {
+        console.error('GeneArt VFX source ZIP download failed:', error);
+        showToast('Could not download the original VFX ZIP. Please retry.');
+      } finally {
+        sourceZipLink.dataset.vfxDownloading = 'false';
+        sourceZipLink.removeAttribute('aria-busy');
+        if (sourceZipLink.isConnected) sourceZipLink.textContent = originalLabel;
+      }
+    });
+  }
+
   // Source-pack pages do not start the live canvas runtime, so common actions
   // must be bound here rather than only inside initGeneArtVFXViewport().
   const creatorCopyButton = root.querySelector('[data-vfx-copy-creator]');
