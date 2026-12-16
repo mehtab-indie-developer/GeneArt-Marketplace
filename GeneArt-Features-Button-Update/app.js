@@ -15711,7 +15711,7 @@ const ASSETS = [
     "type": "tool",
     "toolType": "Open-source Game Engine · Real-time 3D",
     "price": "Free",
-    "image": "https://raw.githubusercontent.com/o3de/artwork/main/o3de/01_O3DE_Color%20Logo%20with%20Wordmark/O3DE%20Color%20Logo.svg",
+    "image": "https://raw.githubusercontent.com/o3de/artwork/main/o3de/Depricated/01_O3DE_Color%20Logo%20with%20Wordmark/O3DE%20Color%20Logo.svg",
     "toolImageMode": "logo",
     "subcategories": [
       "Game Engines",
