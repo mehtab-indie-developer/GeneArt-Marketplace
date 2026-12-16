@@ -104,7 +104,7 @@ jobs:
               }
             }
           }
-          console.log('Validated 30 new unique materials, 30 WebP previews, 60 local 1K/2K ZIPs and duplicate exclusions.');
+          console.log('Validated 30 new unique materials, 30 WebP previews, 60 new local 1K/2K ZIPs and duplicate exclusions.');
           NODE
 
       - name: Commit new textures and catalogue records
