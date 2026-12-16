@@ -24,10 +24,14 @@ const COMPONENT_COUNT = 80;
     await page.locator('#categoryGrid [data-category="UI"]').click();
     const uiCards = page.locator('#assetGrid [data-open-asset]');
     await uiCards.first().waitFor({ state: 'visible' });
-    assert.equal(await uiCards.count(), 1, 'The UI category must contain exactly one complete UI pack');
-    assert.equal(await uiCards.first().getAttribute('data-open-asset'), PACK_ID, 'The only UI listing is not the selected master pack');
+    assert.equal(await uiCards.count(), 4, 'The UI category must contain the original master pack and three curated free source packs');
+    const masterCard = page.locator('#assetGrid [data-open-asset="' + PACK_ID + '"]');
+    assert.equal(await masterCard.count(), 1, 'The original master pack must remain listed exactly once');
+    for (const sourcePackId of ['kenney-ui-pack-430', 'annomotion-dark-fantasy-ui-hud', 'amompharetus-classic-dark-fantasy-rpg-ui']) {
+      assert.equal(await page.locator('#assetGrid [data-open-asset="' + sourcePackId + '"]').count(), 1, 'Missing curated UI source pack: ' + sourcePackId);
+    }
 
-    await uiCards.first().click();
+    await masterCard.click();
     await page.locator('#modalContent .ga-ui-download-grid').waitFor({ state: 'visible' });
     assert.match(await page.locator('#modalTitle').innerText(), /Battle Royale Combat HUD UI Kit/);
     const svgOption = page.locator('#modalContent [data-ga-ui-pack-format="svg"]');
