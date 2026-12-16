@@ -26,14 +26,39 @@ const ids = [
   "renderdoc",
   "tracy-profiler"
 ];
-assert.equal((source.match(/"category": "Tools",\s*"type": "tool"/g) || []).length, 44, 'Expected 44 total Tools listings');
-for (const id of ids) {
-  const start = source.indexOf('"id": "' + id + '"');
+function readEntry(id) {
+  const marker = '  {\\n    "id": "' + id + '",';
+  const start = source.indexOf(marker);
   assert(start >= 0, 'Missing tool entry: ' + id);
-  const excerpt = source.slice(start, start + 2200);
-  assert(excerpt.includes('data:image/svg+xml;charset=UTF-8,'), 'Missing embedded cover image: ' + id);
-  assert(excerpt.includes('"url": "https://'), 'Missing official download/installation link: ' + id);
+  let depth = 0, quoted = false, escaped = false, end = -1;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i];
+    if (quoted) {
+      if (escaped) escaped = false;
+      else if (ch === '\\\\') escaped = true;
+      else if (ch === '"') quoted = false;
+      continue;
+    }
+    if (ch === '"') quoted = true;
+    else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) { end = i + 1; break; }
+  }
+  assert(end > 0, 'Unclosed tool entry: ' + id);
+  return JSON.parse(source.slice(start, end));
 }
-assert(source.includes("startsWith('data:image/svg+xml')"), 'Inline cover fallback handler is missing');
+assert.equal((source.match(/"category": "Tools",\\s*"type": "tool"/g) || []).length, 44, 'Expected 44 Tools listings');
+for (const id of ids) {
+  const tool = readEntry(id);
+  assert(Array.isArray(tool.subcategories) && tool.subcategories.length, 'Bad subcategories: ' + id);
+  assert(Array.isArray(tool.tags) && tool.tags.length, 'Bad search tags: ' + id);
+  assert(typeof tool.featured === 'boolean', 'Featured must be boolean: ' + id);
+  assert(tool.image.startsWith('data:image/svg+xml;charset=UTF-8,'), 'Missing preview cover: ' + id);
+  assert(tool.format && tool.fileSize && tool.price, 'Missing package metadata: ' + id);
+  assert(Array.isArray(tool.downloads) && tool.downloads.length, 'Missing downloads: ' + id);
+  for (const download of tool.downloads) {
+    assert(download.label && !/^https?:\\/\\//.test(download.label), 'Download label must be text: ' + id);
+    assert(/^https:\\/\\//.test(download.url), 'Download link must be HTTPS: ' + id);
+  }
+}
 execFileSync(process.execPath, ['--check', appPath], { stdio: 'pipe' });
-console.log('Validated 44 tool listings, 20 embedded SVG covers, official links and app.js syntax.');
+console.log('Validated 44 tool listings, subcategory filters, search tags, featured flags, preview covers, package metadata and labelled HTTPS links.');
