@@ -425,6 +425,10 @@
   newApps.forEach(item=>{ if(!seen.has(item.id)){ASSETS.push(item);seen.add(item.id);addedApps++;} });
   newGames.forEach(item=>{ if(!seen.has(item.id)){ASSETS.push(item);seen.add(item.id);addedGames++;} });
 
+  // app.js may initialise before this deferred extension runs; refresh the current catalogue now.
+  if (typeof renderCategories === 'function') renderCategories();
+  if (typeof renderAssets === 'function') renderAssets();
+
   const style = document.createElement('style');
   style.id = 'ga-app-game-publisher-profile-style';
   style.textContent = [
