@@ -190,6 +190,9 @@
     const selectors = [
       'a.download-option',
       'a[data-ga-music-download][href]',
+      'a[data-audio-pack-download][href]',
+      '[data-download-material]',
+      '[data-vrm-download]',
       'button.ga-ui-pack-button[data-ga-ui-pack-asset]',
       '[data-art-download]',
       '[data-art-hdr-download]',
@@ -212,7 +215,7 @@
     ].join(' ').replace(/\s+/g, ' ').trim();
     const hasDownloadIntent = /\bdownload\b/i.test(label) ||
       control.hasAttribute('download') ||
-      control.matches('[data-art-download], [data-art-hdr-download], [data-art-polyhaven-download], [data-download-ui-audio], [data-ga-model-download], [data-ga-ui-pack-asset]');
+      control.matches('[data-art-download], [data-art-hdr-download], [data-art-polyhaven-download], [data-download-ui-audio], [data-ga-model-download], [data-ga-ui-pack-asset], [data-download-material], [data-vrm-download], [data-audio-pack-download]');
     if (!hasDownloadIntent) return null;
     if (control.tagName === 'A') {
       const href = control.getAttribute('href');
