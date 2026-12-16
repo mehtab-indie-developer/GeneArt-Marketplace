@@ -4,10 +4,11 @@ Curated free UI resources added to the UI catalogue on 16 December 2026.
 
 ## Kenney UI Pack — 430+ Elements
 - Creator/source: https://kenney.nl/assets/ui-pack
-- Download mirror: https://cdn.codexve.cn/oga-ui-pack/kenney-ui-pack.zip
+- Free download page: https://kenney-assets.itch.io/ui-pack (choose the $0 option on itch.io).
+- Optional direct ZIP mirror: https://cdn.codexve.cn/oga-ui-pack/kenney-ui-pack.zip
 - Licence: Creative Commons CC0 1.0, as stated on Kenney's source page.
 - Preview: https://cdn.codexve.cn/oga-ui-pack/preview-1247.png
-- Notes: the direct ZIP is a third-party mirror; the official Kenney page is included in the listing for source and licence verification.
+- Notes: the itch.io page is Kenney's publisher page; the optional direct ZIP mirror is third-party. The official Kenney website is included for source and licence verification.
 
 ## AnnoMotion — Dark Fantasy UI & HUD Kit
 - Creator/source: https://annomotion.studio/public/packs/dark-fantasy-ui-hud-kit
