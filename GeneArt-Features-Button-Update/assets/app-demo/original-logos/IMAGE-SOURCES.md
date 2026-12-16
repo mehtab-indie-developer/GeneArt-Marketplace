@@ -36,9 +36,9 @@ Updated 16 December 2026. Catalogue cards use publisher/project marks, not third
 - Prettier for VS Code: extension icon, https://github.com/prettier/prettier-vscode/blob/main/icon.png.
 - RenderDoc: project logo, https://github.com/baldurk/renderdoc/blob/v1.x/docs/imgs/logo.png.
 - Tracy Profiler: project icon, https://github.com/wolfpld/tracy/blob/master/icon/icon.png.
-- OpenXR: Khronos OpenXR API mark, https://www.khronos.org/assets/images/api_logos/openxr.svg.
+- OpenXR: official Khronos OpenXR mark, https://www.khronos.org/assets/images/api_logos/openxr.svg; Khronos lists the OpenXR word mark and logo in its official trademark directory.
 - OpenColorIO: upstream project favicon, https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/main/docs/site/homepage/static/images/favicon.png.
-- Open 3D Engine: project artwork logo, https://github.com/o3de/artwork.
+- Open 3D Engine: project artwork logo, https://github.com/o3de/artwork/blob/main/o3de/Depricated/01_O3DE_Color%20Logo%20with%20Wordmark/O3DE%20Color%20Logo.svg.
 - Visual Studio Code: official product mark, https://code.visualstudio.com/assets/branding/code-stable.png.
 - GitHub Desktop: official application mark, https://github.com/desktop/desktop/blob/development/app/static/common/logo-64x64%402x.png.
 - Tool cards no longer generate synthetic logos or gradient-initial artwork when a source image fails. A broken/missing source is marked as unavailable instead.
