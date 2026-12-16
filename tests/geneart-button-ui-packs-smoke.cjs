@@ -57,7 +57,7 @@ const COMPONENT_COUNT = 80;
     assert.match(await demoPage.locator('body').innerText(), /INTERACTIVE UI TEMPLATE/);
     await demoPage.locator('[data-screen-button="inventory"]').click();
     await demoPage.locator('[data-item="1"]').click();
-    assert.equal(await demoPage.locator('#item-title').innerText(), 'Sentinel Shield');
+    assert.equal(await demoPage.locator('#item-title').innerText(), 'Aether Relic');
     await demoPage.locator('[data-screen-button="controls"]').click();
     const toggle = demoPage.locator('[data-toggle]').first();
     await toggle.click();
@@ -94,7 +94,7 @@ const COMPONENT_COUNT = 80;
     fs.mkdirSync('test-results', { recursive: true });
     await page.screenshot({ path: 'test-results/geneart-ui-single-pack.png', fullPage: false });
     assert.deepEqual(errors, [], 'UI pack flow raised browser errors: ' + errors.join(' | '));
-    console.log('PASS: UI category contains only the 80-piece Battle Royale HUD pack; live demo interactions work; SVG, PNG and JPG ZIPs include all components, README and interactive demo.');
+    console.log('PASS: UI category contains the original 80-piece Battle Royale HUD pack plus three curated source packs; demo interactions work; SVG, PNG and JPG ZIPs include all components, README and interactive demo.');
     await context.close();
   } finally {
     await browser.close();
