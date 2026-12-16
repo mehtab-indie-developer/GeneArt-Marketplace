@@ -49,6 +49,9 @@ jobs:
           const folders = fs.readdirSync(root).filter(name => name.startsWith('polyhaven-new-texture-'));
           if (folders.length !== 70) throw new Error('Expected 70 total texture folders, found ' + folders.length);
           const ids = [...app.matchAll(/["']?id["']?\s*:\s*["']polyhaven-new-texture-([^"']+)["']/g)].map(m => m[1]);
+          const legacy = fs.readFileSync('GeneArt-Features-Button-Update/texture-library.js','utf8');
+          const legacyDuplicates = ids.filter(id => legacy.includes('"id": "' + id + '"'));
+          if (legacyDuplicates.length) throw new Error('Duplicate IDs in legacy texture library: ' + legacyDuplicates.join(', '));
           if (new Set(ids).size !== 70) throw new Error('Expected 70 unique texture catalogue records, found ' + new Set(ids).size);
           for (const folder of folders) {
             const dir = path.join(root, folder);
@@ -75,7 +78,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/materials/polyhaven-new-texture-*
-          git commit -m "Add 20 new CC0 Poly Haven PBR textures"
+          git commit -m "Add 30 new CC0 Poly Haven PBR textures"
+          pushed=0
           for attempt in $(seq 1 8); do
             git fetch origin main
             if ! git rebase origin/main; then
@@ -86,8 +90,8 @@ jobs:
           const fs = require('node:fs');
           const file = 'GeneArt-Features-Button-Update/index.html';
           let html = fs.readFileSync(file, 'utf8');
-          html = html.replace(/(src=["'](?:\.\/)?app\.js)\?[^"']+/, '$1?geneart-new-polyhaven-pbr-textures-20261216-02');
-          if (!html.includes('geneart-new-polyhaven-pbr-textures-20261216-02')) throw new Error('Could not refresh app.js cache reference after rebase.');
+          html = html.replace(/(src=["'](?:\.\/)?app\.js)\?[^"']+/, '$1?geneart-polyhaven-batch3-20261216-03');
+          if (!html.includes('geneart-polyhaven-batch3-20261216-03')) throw new Error('Could not refresh app.js cache reference after rebase.');
           fs.writeFileSync(file, html);
           NODE
                 git add GeneArt-Features-Button-Update/index.html
@@ -98,8 +102,14 @@ jobs:
                 exit 1
               fi
             fi
-            if git push origin HEAD:main; then exit 0; fi
+            if git push origin HEAD:main; then echo "Texture batch pushed to main."; pushed=1; break; fi
             echo "main moved during texture import; retrying attempt $attempt"
             sleep $((attempt * 2))
           done
-          exit 1
+          test "$pushed" -eq 1
+      - name: Deploy the new texture catalogue and WebP previews to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.jsonc

@@ -295,16 +295,29 @@ async function main() {
   const existingCount = (app.match(/["']?id["']?\s*:\s*["']polyhaven-new-texture-/g) || []).length;
   const remaining = Math.max(0, TARGET_NEW_ASSETS - existingCount);
   if (remaining === 0) {
-    console.log('The 20 new Poly Haven texture assets are already in the catalogue.');
+    console.log('The target of 70 new Poly Haven texture assets is already in the catalogue.');
     return;
   }
 
   const listed = await getJson(API + '/assets?type=textures');
-  const existingFolders = new Set(fs.readdirSync(MATERIAL_ROOT));
-  const environmentRoot = path.join(MATERIAL_ROOT, 'environment');
-  if (fs.existsSync(environmentRoot)) {
-    for (const item of fs.readdirSync(environmentRoot)) existingFolders.add('environment/' + item);
-  }
+  // Recursively scan material storage, including nested earlier imports.
+  const existingFolders = new Set();
+  const collectMaterialFolders = (directory, relative = '') => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const child = relative ? relative + '/' + entry.name : entry.name;
+      existingFolders.add(child);
+      collectMaterialFolders(path.join(directory, entry.name), child);
+    }
+  };
+  collectMaterialFolders(MATERIAL_ROOT);
+
+  // The legacy texture-library.js catalogue is loaded separately from app.js.
+  const legacyLibraryPath = path.join(ROOT, 'texture-library.js');
+  const legacyLibrary = fs.existsSync(legacyLibraryPath)
+    ? fs.readFileSync(legacyLibraryPath, 'utf8')
+    : '';
+
   const alreadyUsed = (assetId) => {
     const slug = cleanSlug(assetId);
     const knownIds = [
@@ -317,13 +330,15 @@ async function main() {
       app.includes('"id": "' + id + '"') || app.includes("id: '" + id + "'")
     )) return true;
     if (app.includes('https://polyhaven.com/a/' + assetId)) return true;
+    if (legacyLibrary.includes('"id": "' + assetId + '"') || legacyLibrary.includes("'id': '" + assetId + "'")) return true;
     const folderOptions = [
       slug,
       'polyhaven-metal-' + slug,
       'polyhaven-new-texture-' + slug,
       'environment/' + slug
     ];
-    return folderOptions.some(folder => existingFolders.has(folder));
+    return folderOptions.some(folder => existingFolders.has(folder)) ||
+      Array.from(existingFolders).some(folder => folder.endsWith('/' + slug));
   };
 
   const candidates = Object.entries(listed)
@@ -394,7 +409,7 @@ async function main() {
 
   let html = fs.readFileSync(indexPath, 'utf8');
   if (!/app\.js\?[^"'\s]+/.test(html)) throw new Error('Could not find GeneArt app.js cache reference.');
-  html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-new-polyhaven-pbr-textures-20261216-02');
+  html = html.replace(/app\.js\?[^"'\s]+/, 'app.js?geneart-polyhaven-batch3-20261216-03');
   fs.writeFileSync(indexPath, html);
 
   console.log('Successfully imported ' + newEntries.length + ' additional Poly Haven PBR textures.');
