@@ -120,7 +120,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/materials/polyhaven-new-texture-*
+          git add -A -- GeneArt-Features-Button-Update/app.js GeneArt-Features-Button-Update/index.html GeneArt-Features-Button-Update/assets/materials/
           if git diff --cached --quiet; then
             echo "No new files to commit; deploying the validated existing batch."
           else
