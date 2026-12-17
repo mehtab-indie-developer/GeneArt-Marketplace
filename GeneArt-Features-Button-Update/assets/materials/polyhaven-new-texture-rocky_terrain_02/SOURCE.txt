@@ -1,6 +1,0 @@
-Rocky Terrain 02
-Source: https://polyhaven.com/a/rocky_terrain_02
-Creator: Amal Kumar
-License: CC0 1.0 Universal (public domain dedication)
-Powered by Poly Haven: https://polyhaven.com/
-Includes local 1K and 2K PBR ZIP packages and WebP preview maps.
