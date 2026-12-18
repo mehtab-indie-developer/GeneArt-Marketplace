@@ -2169,15 +2169,67 @@ async function makeBackgroundComposite(format,quality){
 function backgroundBaseName(){
   return backgroundSourceFile&&backgroundSourceFile.name?backgroundSourceFile.name.replace(/\.[^.]+$/,''):'artora-cutout';
 }
+function requestBackgroundSavePicker(filename,mime){
+  if(!window.isSecureContext||typeof window.showSaveFilePicker!=='function')return null;
+  const isJpeg=mime==='image/jpeg';
+  try{
+    // Open the native Save dialog while the original button click still has user activation.
+    return window.showSaveFilePicker({
+      suggestedName:filename,
+      types:[{
+        description:isJpeg?'JPEG image':'PNG image',
+        accept:{[mime]:isJpeg?['.jpg','.jpeg']:['.png']}
+      }]
+    });
+  }catch(error){
+    if(error&&error.name==='AbortError')throw error;
+    return null;
+  }
+}
+async function saveBackgroundExportBlob(blob,filename,saveHandleRequest){
+  if(!blob||!blob.size)throw new Error('The export file is empty. Process the image again, then retry.');
+  let handle=null;
+  if(saveHandleRequest){
+    try{handle=await saveHandleRequest;}
+    catch(error){if(error&&error.name==='AbortError')throw error;}
+  }
+  if(handle){
+    const writable=await handle.createWritable();
+    try{
+      await writable.write(blob);
+      await writable.close();
+    }catch(error){
+      try{if(typeof writable.abort==='function')await writable.abort();}catch(_){}
+      throw error;
+    }
+    return 'Saved export: '+filename;
+  }
+  // Browsers without the File System Access API use the normal Blob download.
+  downloadBlob(blob,filename);
+  return 'Export started: '+filename;
+}
 async function downloadBackgroundExport(){
   const button=$('#downloadBackgroundResult');
   if(button.disabled)return;
+  const format=$('#bgExportFormat').value;
+  const transparent=format==='png-transparent';
+  const jpeg=format==='jpeg';
+  const filename=transparent
+    ?backgroundBaseName()+'-transparent.png'
+    :backgroundBaseName()+(jpeg?'-background.jpg':'-background.png');
+  const mime=jpeg?'image/jpeg':'image/png';
+  // Request file access before any asynchronous rendering so the browser accepts the save action.
+  let saveHandleRequest=null;
+  try{saveHandleRequest=requestBackgroundSavePicker(filename,mime);}
+  catch(error){
+    if(error&&error.name==='AbortError'){say('Export cancelled.');return;}
+    throw error;
+  }
   const originalLabel=button.textContent;
   button.disabled=true;
   button.textContent='Preparing export…';
   button.setAttribute('aria-busy','true');
   try{
-    // Finish a pending first render/refinement before reading the export blob.
     if(!backgroundFinalBlob&&backgroundBaseBlob){
       if(bgRefineTimer){clearTimeout(bgRefineTimer);bgRefineTimer=null;}
       await showProcessedBackground();
@@ -2185,19 +2237,17 @@ async function downloadBackgroundExport(){
     if(!backgroundFinalBlob){
       throw new Error('Remove the background first and wait until the cutout preview is ready.');
     }
-    const format=$('#bgExportFormat').value;
-    let blob,filename;
-    if(format==='png-transparent'){
+    let blob;
+    if(transparent){
       blob=backgroundFinalBlob;
-      filename=backgroundBaseName()+'-transparent.png';
     }else{
-      const mime=format==='jpeg'?'jpeg':'png';
       const quality=(Number($('#bgExportQuality').value)||92)/100;
-      blob=await makeBackgroundComposite(mime,quality);
-      filename=backgroundBaseName()+(mime==='jpeg'?'-background.jpg':'-background.png');
+      blob=await makeBackgroundComposite(jpeg?'jpeg':'png',quality);
     }
-    downloadBlob(blob,filename);
-    say('Export started: '+filename);
+    say(await saveBackgroundExportBlob(blob,filename,saveHandleRequest));
+  }catch(error){
+    if(error&&error.name==='AbortError'){say('Export cancelled.');return;}
+    throw error;
   }finally{
     button.disabled=false;
     button.textContent=originalLabel||'↓ Download result';
@@ -2205,9 +2255,22 @@ async function downloadBackgroundExport(){
   }
 }
 $('#bgExportQuality').addEventListener('input',()=>$('#bgExportQualityValue').textContent=$('#bgExportQuality').value+'%');
-$('#downloadBackgroundComposite').addEventListener('click',async()=>{
-  try{const blob=await makeBackgroundComposite('png',.92);downloadBlob(blob,backgroundBaseName()+'-composite.png');}
-  catch(error){say(error.message||'Could not export the composite.');}
+$('#downloadBackgroundComposite').addEventListener('click',()=>{
+  const filename=backgroundBaseName()+'-composite.png';
+  let saveHandleRequest=null;
+  try{saveHandleRequest=requestBackgroundSavePicker(filename,'image/png');}
+  catch(error){
+    if(error&&error.name==='AbortError'){say('Export cancelled.');return;}
+    say(error&&error.message?error.message:'Could not start the export.');
+    return;
+  }
+  makeBackgroundComposite('png',.92)
+    .then(blob=>saveBackgroundExportBlob(blob,filename,saveHandleRequest))
+    .then(message=>say(message))
+    .catch(error=>{
+      console.error('[Artora composite export]',error);
+      say(error&&error.message?error.message:'Could not export the composite.');
+    });
 });
 
 async function useCurrentCanvasImageForBackground(){
