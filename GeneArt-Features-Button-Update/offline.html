@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a12">
+  <title>GeneArt — Offline</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0a0a12; color: #f4f1ff; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 50% 35%, #25203d 0, #11101d 42%, #0a0a12 78%); }
+    main { width: min(100%, 520px); text-align: center; padding: 42px 30px; border: 1px solid rgba(255,255,255,.12); border-radius: 24px; background: rgba(18,17,31,.82); box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+    img { width: 76px; height: 76px; object-fit: contain; margin-bottom: 18px; }
+    p { color: #b9b5c9; line-height: 1.65; }
+    button { margin-top: 18px; padding: 12px 20px; border: 0; border-radius: 999px; background: #f2edff; color: #151221; font: inherit; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/assets/branding/geneart-logo.webp" alt="GeneArt">
+    <h1>You're offline</h1>
+    <p>GeneArt needs an internet connection to load the marketplace and its creative tools. Reconnect, then try again.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>
