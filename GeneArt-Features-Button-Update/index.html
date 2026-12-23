@@ -40,6 +40,14 @@
   <script src="music-player.js?geneart-music-playback-fix-20261216-01" defer></script>
   <script src="vfx-lab.js?geneart-vfx-zip-scroll-20261216-01" defer></script>
   <script src="ads.js?geneart-download-popup-ad-20261216-03" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js", { scope: "/" })
+          .catch((error) => console.warn("GeneArt service worker registration failed:", error));
+      });
+    }
+  </script>
 </head>
 <body>
   <div class="site-reflections" aria-hidden="true"><span></span><span></span></div>
