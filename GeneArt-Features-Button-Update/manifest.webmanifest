@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "GeneArt",
+  "short_name": "GeneArt",
+  "description": "GeneArt is a creative marketplace for 3D assets, digital art, audio, animation, VFX, interfaces and creative tools.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0a12",
+  "theme_color": "#0a0a12",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "art",
+    "design",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/assets/pwa/geneart-icon-192-20261214.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/geneart-icon-512-20261214.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/geneart-maskable-512-20261214.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
