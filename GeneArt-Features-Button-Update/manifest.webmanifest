@@ -151,7 +151,18 @@
           ".hdr",
           ".tga",
           ".tif",
-          ".tiff"
+          ".tiff",
+          ".psd",
+          ".ai",
+          ".kra",
+          ".clip",
+          ".eps"
+        ],
+        "image/svg+xml": [
+          ".svg"
+        ],
+        "application/pdf": [
+          ".pdf"
         ]
       },
       "icons": [
