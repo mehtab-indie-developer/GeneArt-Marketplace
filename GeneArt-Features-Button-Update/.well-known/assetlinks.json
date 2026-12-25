@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "zgene.geneart",
+      "sha256_cert_fingerprints": [
+        "6D:5D:A5:92:63:52:75:BC:2C:CB:40:BA:15:E7:C0:4A:6C:2D:C5:48:8C:F8:4F:F4:77:07:91:2F:67:8A:F0:2C"
+      ]
+    }
+  }
+]
