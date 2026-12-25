@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19182e"/><stop offset="1" stop-color="#090910"/></linearGradient><linearGradient id="accent" x1="0" x2="1"><stop stop-color="#8c80ff"/><stop offset="1" stop-color="#55d7dc"/></linearGradient></defs>
+  <rect width="600" height="400" rx="30" fill="#e9e9f0"/>
+  <rect x="30" y="30" width="540" height="340" rx="26" fill="url(#bg)"/>
+  <circle cx="500" cy="86" r="85" fill="#6d62d8" opacity=".16"/>
+  <text x="66" y="106" fill="#a9a2ff" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">GENEART</text>
+  <text x="66" y="155" fill="#ffffff" font-family="Arial,sans-serif" font-size="28" font-weight="700">Your creative marketplace</text>
+  <text x="66" y="187" fill="#c3c1d5" font-family="Arial,sans-serif" font-size="17">Browse assets, submit work, keep notes.</text>
+  <rect x="66" y="230" width="468" height="52" rx="14" fill="url(#accent)"/>
+  <text x="300" y="263" text-anchor="middle" fill="#111322" font-family="Arial,sans-serif" font-size="18" font-weight="700">Explore marketplace</text>
+  <rect x="66" y="300" width="224" height="42" rx="12" fill="#34334e"/>
+  <rect x="310" y="300" width="224" height="42" rx="12" fill="#34334e"/>
+  <text x="178" y="327" text-anchor="middle" fill="#f5f4ff" font-family="Arial,sans-serif" font-size="15" font-weight="700">Creator upload</text>
+  <text x="422" y="327" text-anchor="middle" fill="#f5f4ff" font-family="Arial,sans-serif" font-size="15" font-weight="700">Creator notes</text>
+</svg>
