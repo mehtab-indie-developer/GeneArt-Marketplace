@@ -673,4 +673,54 @@
   window.addEventListener('pagehide',revokePreviews,{once:true});
   destinationLink.href = UPLOAD_REQUEST_URL;
   renderCategoryButtons();
+
+  // Receive files opened from the operating system through the installed PWA.
+  // Files are routed into the existing category-specific creator submission form.
+  if ("launchQueue" in window && typeof window.launchQueue.setConsumer === "function") {
+    window.launchQueue.setConsumer(async (launchParams) => {
+      if (!launchParams || !Array.isArray(launchParams.files) || !launchParams.files.length) return;
+
+      try {
+        const openedFiles = await Promise.all(launchParams.files.map(handle => handle.getFile()));
+        const extensionOfFile = (file) => extensionOf(file && file.name);
+        const categoryForFile = (file) => {
+          const ext = extensionOfFile(file);
+          if ([".vrm", ".vroid"].includes(ext)) return "VRoid / VRM";
+          if ([".fbx", ".obj", ".glb", ".gltf", ".blend", ".usd", ".usdz", ".abc", ".stl", ".3ds", ".ma", ".mb"].includes(ext)) return "3D Models";
+          if ([".wav", ".mp3", ".ogg", ".flac", ".aiff", ".aif", ".m4a", ".aac", ".opus"].includes(ext)) return "Audio";
+          if ([".sbsar", ".exr", ".hdr", ".tga", ".tif", ".tiff"].includes(ext)) return "Textures & Materials";
+          if ([".png", ".jpg", ".jpeg", ".webp"].includes(ext)) return "Art";
+          return "";
+        };
+
+        const firstSupported = openedFiles.find(file => categoryForFile(file));
+        if (!firstSupported) {
+          setStatus("File received — choose a category",
+            "GeneArt received the file-open request, but its format is not mapped to an upload category. Choose a category manually and add the file from this device.", false);
+          return;
+        }
+
+        const category = categoryForFile(firstSupported);
+        const categoryFilesToAdd = openedFiles.filter(file =>
+          CATEGORY_CONFIG[category].extensions.includes(extensionOfFile(file))
+        );
+
+        selectCategory(category);
+        addFiles(categoryFilesToAdd);
+        setCategoryStatusForFiles();
+
+        const skipped = openedFiles.length - categoryFilesToAdd.length;
+        setStatus(
+          "Files opened in GeneArt",
+          categoryFilesToAdd.length + " supported file(s) added to the " + category + " form." +
+          (skipped ? " " + skipped + " file(s) with a different format were not added; choose their matching category separately." : "") +
+          " Review the details and files before submitting.",
+          true
+        );
+      } catch (error) {
+        setStatus("Could not open the selected files",
+          "The browser could not pass one or more files to GeneArt. Open the Upload page and select them manually.", false);
+      }
+    });
+  }
 })();
