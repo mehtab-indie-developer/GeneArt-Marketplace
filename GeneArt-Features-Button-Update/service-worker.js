@@ -12,6 +12,9 @@ const CORE_ASSETS = [
   OFFLINE_URL,
   "/manifest.webmanifest",
   "/styles.css",
+  "/pwa-window-controls.css",
+  "/widgets/geneart-quick-links-template.json",
+  "/widgets/geneart-quick-links-data.json",
   "/app.js",
   "/upload.css",
   "/upload.js",
@@ -135,20 +138,15 @@ self.addEventListener("fetch", (event) => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(request, { ignoreSearch: true });
-      const networkRequest = fetch(request).then(async response => {
+      try {
+        const response = await fetch(request);
         const contentLength = Number(response.headers.get("content-length") || 0);
         if (response && response.ok && response.type !== "opaque" && (!contentLength || contentLength <= 5 * 1024 * 1024)) {
           await cache.put(url.pathname, response.clone());
         }
         return response;
-      });
-      if (cached) {
-        event.waitUntil(networkRequest.catch(() => {}));
-        return cached;
-      }
-      try { return await networkRequest; }
-      catch (error) {
-        return new Response("This GeneArt resource is not available offline.", {
+      } catch (error) {
+        return cached || new Response("This GeneArt resource is not available offline.", {
           status: 503,
           headers: { "Content-Type": "text/plain; charset=utf-8" }
         });
@@ -217,9 +215,18 @@ self.addEventListener("notificationclick", (event) => {
 
 // Windows 11 PWA Widgets (available only in supported Windows/Edge widget hosts).
 self.addEventListener("widgetinstall", (event) => {
-  if (event.widget && event.widget.definition && (event.widget.definition.tag || WIDGET_TAG) === WIDGET_TAG) {
-    event.waitUntil(updateGeneArtWidget(event.widget));
-  }
+  if (!event.widget || !event.widget.definition || (event.widget.definition.tag || WIDGET_TAG) !== WIDGET_TAG) return;
+  event.waitUntil((async () => {
+    if (self.registration.periodicSync) {
+      try {
+        const tags = await self.registration.periodicSync.getTags();
+        if (!tags.includes(WIDGET_TAG)) {
+          await self.registration.periodicSync.register(WIDGET_TAG, { minInterval: 24 * 60 * 60 * 1000 });
+        }
+      } catch (error) {}
+    }
+    await updateGeneArtWidget(event.widget);
+  })());
 });
 
 self.addEventListener("widgetresume", (event) => {
