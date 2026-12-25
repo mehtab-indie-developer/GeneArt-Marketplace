@@ -1,0 +1,44 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "${brand}",
+      "size": "Large",
+      "weight": "Bolder",
+      "color": "Accent"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${tagline}",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${hint}",
+      "wrap": true,
+      "isSubtle": true,
+      "spacing": "Small"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Execute",
+      "title": "Explore marketplace",
+      "verb": "open-explore"
+    },
+    {
+      "type": "Action.Execute",
+      "title": "Creator upload",
+      "verb": "open-upload"
+    },
+    {
+      "type": "Action.Execute",
+      "title": "Creator notes",
+      "verb": "open-notes"
+    }
+  ]
+}
