@@ -220,5 +220,22 @@
       "update": 86400,
       "multiple": false
     }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/features/screenshots/real/artora-image-workspace.png",
+      "type": "image/png",
+      "label": "GeneArt Artora creator image workspace"
+    },
+    {
+      "src": "/assets/features/screenshots/real/artora-background-remover.png",
+      "type": "image/png",
+      "label": "GeneArt Artora background removal workspace"
+    },
+    {
+      "src": "/assets/features/screenshots/real/artora-ui-design-workspace.png",
+      "type": "image/png",
+      "label": "GeneArt Artora interface design workspace"
+    }
   ]
 }
