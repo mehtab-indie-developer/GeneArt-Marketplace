@@ -689,7 +689,7 @@
           if ([".fbx", ".obj", ".glb", ".gltf", ".blend", ".usd", ".usdz", ".abc", ".stl", ".3ds", ".ma", ".mb"].includes(ext)) return "3D Models";
           if ([".wav", ".mp3", ".ogg", ".flac", ".aiff", ".aif", ".m4a", ".aac", ".opus"].includes(ext)) return "Audio";
           if ([".sbsar", ".exr", ".hdr", ".tga", ".tif", ".tiff"].includes(ext)) return "Textures & Materials";
-          if ([".png", ".jpg", ".jpeg", ".webp"].includes(ext)) return "Art";
+          if ([".png", ".jpg", ".jpeg", ".webp", ".svg", ".psd", ".ai", ".kra", ".clip", ".pdf", ".eps"].includes(ext)) return "Art";
           return "";
         };
 
