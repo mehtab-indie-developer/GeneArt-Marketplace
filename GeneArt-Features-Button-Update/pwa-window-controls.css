@@ -1,0 +1,13 @@
+/* Optional desktop titlebar integration for installed PWAs using Window Controls Overlay.
+   env() values keep the GeneArt navigation clear of native window buttons. */
+@media (display-mode: window-controls-overlay) {
+  .site-header {
+    height: calc(80px + env(titlebar-area-height, 0px));
+    padding-top: env(titlebar-area-height, 0px);
+  }
+  .site-header .header-inner {
+    height: 80px;
+    padding-inline-start: max(16px, env(titlebar-area-x, 0px));
+    padding-inline-end: max(16px, calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw)));
+  }
+}
