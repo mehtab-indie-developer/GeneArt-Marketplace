@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a12">
+  <meta name="description" content="Private, on-device creator notes for GeneArt.">
+  <title>Creator Notes — GeneArt</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0a0a12;color:#f4f1ff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 0%,#282044 0,transparent 42%),#0a0a12}
+    .shell{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:30px 0 60px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.brand img{width:42px;height:42px;border-radius:12px}
+    a,.button{color:inherit;text-decoration:none}.button{border:1px solid #3d3858;border-radius:12px;padding:10px 15px;background:#181629;color:#f7f5ff;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+    .hero{margin-bottom:22px}.eyebrow{color:#aaa4ff;font-size:10px;font-weight:800;letter-spacing:.22em}.hero h1{font-size:clamp(30px,5vw,50px);margin:10px 0}.hero p{color:#b8b5ca;max-width:650px;line-height:1.6}
+    .layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px}.panel{border:1px solid #302c45;background:rgba(20,19,34,.88);border-radius:20px;padding:18px;box-shadow:0 18px 60px #0003}
+    .side-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.side-top h2{font-size:14px;margin:0}.note-list{display:grid;gap:8px}
+    .note-item{width:100%;text-align:left;border:1px solid transparent;border-radius:12px;padding:11px;background:#151426;color:#f2f0ff;cursor:pointer}.note-item[aria-current=true]{border-color:#7e73ed;background:#262243}.note-item strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.note-item small{display:block;color:#a8a4ba;margin-top:5px;font-size:10px}
+    .editor label{display:block;color:#aaa6bd;font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:8px}.editor input,.editor textarea{width:100%;border:1px solid #37334e;border-radius:12px;padding:13px;background:#0d0c18;color:#f7f5ff;font:inherit;outline:none}.editor input:focus,.editor textarea:focus{border-color:#8c80ff}.editor textarea{min-height:300px;resize:vertical;line-height:1.65;margin-top:8px}
+    .editor-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.primary{background:linear-gradient(100deg,#8a80ff,#52cbd1);border:0;color:#111322}.danger{border-color:#75414c;color:#ffb6c1}.muted{color:#a9a5bb;font-size:11px;line-height:1.6;margin-top:14px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.note-list{grid-template-columns:repeat(2,minmax(0,1fr))}.editor textarea{min-height:230px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <a class="brand" href="/" aria-label="Return to GeneArt"><img src="/assets/branding/geneart-logo.webp" alt=""> GENEART / CREATOR NOTES</a>
+      <a class="button" href="/">Back to marketplace</a>
+    </header>
+    <section class="hero"><div class="eyebrow">PRIVATE / STORED ON THIS DEVICE</div><h1>Creator Notes</h1><p>Keep ideas, asset research, licensing reminders and production notes alongside your GeneArt workflow. Notes stay in this browser on this device; they are not uploaded to GeneArt.</p></section>
+    <section class="layout">
+      <aside class="panel">
+        <div class="side-top"><h2>Your notes</h2><button class="button" id="newNote" type="button">+ New</button></div>
+        <div class="note-list" id="noteList" aria-label="Saved notes"></div>
+        <p class="muted" id="emptyNotes">No notes yet. Create your first creator note.</p>
+      </aside>
+      <section class="panel editor" aria-label="Note editor">
+        <label for="noteTitle">NOTE TITLE</label>
+        <input id="noteTitle" maxlength="120" placeholder="e.g. Sci-fi texture pack research">
+        <label for="noteBody" style="margin-top:16px">YOUR NOTE</label>
+        <textarea id="noteBody" maxlength="30000" placeholder="Write your idea, workflow, reference links or licensing checklist..."></textarea>
+        <div class="editor-actions">
+          <button class="button primary" id="saveNote" type="button">Save note</button>
+          <button class="button" id="exportNote" type="button">Export .txt</button>
+          <button class="button danger" id="deleteNote" type="button">Delete</button>
+        </div>
+        <p class="muted" id="noteStatus" role="status">Autosaving is not enabled. Press Save note to store your changes on this device.</p>
+      </section>
+    </section>
+  </main>
+  <script>
+  (() => {
+    const STORAGE_KEY = "geneart_creator_notes_v1";
+    const list = document.getElementById("noteList");
+    const empty = document.getElementById("emptyNotes");
+    const title = document.getElementById("noteTitle");
+    const body = document.getElementById("noteBody");
+    const status = document.getElementById("noteStatus");
+    let notes = [];
+    let activeId = null;
+    const makeId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+    const read = () => {
+      try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); return Array.isArray(value) ? value : []; }
+      catch { return []; }
+    };
+    const write = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); status.textContent = "Saved on this device. GeneArt has not uploaded or shared this note."; return true; }
+      catch { status.textContent = "Could not save. Your browser storage may be full or disabled."; return false; }
+    };
+    const render = () => {
+      list.replaceChildren(); empty.hidden = notes.length > 0;
+      notes.slice().sort((a,b) => b.updatedAt-a.updatedAt).forEach(note => {
+        const button = document.createElement("button");
+        button.type = "button"; button.className = "note-item"; button.setAttribute("aria-current", String(note.id === activeId));
+        const heading = document.createElement("strong"); heading.textContent = note.title || "Untitled note";
+        const date = document.createElement("small"); date.textContent = new Date(note.updatedAt).toLocaleString();
+        button.append(heading,date); button.addEventListener("click", () => load(note.id)); list.append(button);
+      });
+    };
+    const load = (id) => {
+      activeId = id;
+      const note = notes.find(item => item.id === id);
+      title.value = note?.title || ""; body.value = note?.body || "";
+      document.getElementById("deleteNote").disabled = !note;
+      document.getElementById("exportNote").disabled = !note;
+      render();
+    };
+    const create = () => { activeId = null; title.value = ""; body.value = ""; document.getElementById("deleteNote").disabled = true; document.getElementById("exportNote").disabled = true; render(); title.focus(); };
+    document.getElementById("newNote").addEventListener("click", create);
+    document.getElementById("saveNote").addEventListener("click", () => {
+      const now = Date.now(); let note = notes.find(item => item.id === activeId);
+      if (!note) { note = {id:makeId(),createdAt:now}; notes.push(note); activeId = note.id; }
+      note.title = title.value.trim() || "Untitled note"; note.body = body.value; note.updatedAt = now;
+      if (write()) { document.getElementById("deleteNote").disabled = false; document.getElementById("exportNote").disabled = false; render(); }
+    });
+    document.getElementById("deleteNote").addEventListener("click", () => {
+      if (!activeId || !confirm("Delete this note from this device?")) return;
+      notes = notes.filter(item => item.id !== activeId); write(); create(); status.textContent = "Note deleted from this device.";
+    });
+    document.getElementById("exportNote").addEventListener("click", () => {
+      const note = notes.find(item => item.id === activeId); if (!note) return;
+      const blob = new Blob([note.title + "\n\n" + note.body], {type:"text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob); const a = document.createElement("a");
+      a.href = url; a.download = (note.title || "GeneArt_Note").replace(/[^a-z0-9_-]+/gi,"_") + ".txt";
+      a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    notes = read(); render();
+    const first = new URLSearchParams(location.search).get("new") !== "1" ? notes.slice().sort((a,b)=>b.updatedAt-a.updatedAt)[0] : null;
+    if (first) load(first.id); else create();
+  })();
+  </script>
+</body>
+</html>
