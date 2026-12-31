@@ -2,7 +2,7 @@
   "id": "/",
   "name": "GeneArt",
   "short_name": "GeneArt",
-  "description": "GeneArt is a creative marketplace for 3D assets, digital art, audio, animation, VFX, interfaces and creative tools.",
+  "description": "Install GeneArt as an Android app to discover digital assets, save listings on this device, share content into GeneArt and use its cached app shell offline.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
